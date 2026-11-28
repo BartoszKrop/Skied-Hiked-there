@@ -38,14 +38,14 @@ function hikeOps(r, i){
   lst.forEach(x => { by[String(x.username || "").toLowerCase()] = x; });
   const lk = u => { const x = by[String(u).toLowerCase()]; return x ? {a: x.author, lk: +x.likes || 0, ld: !!x.liked} : {a: "", lk: 0, ld: false}; };
   Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (st || hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
-  lst.forEach(x => { const u = String(x.username || "").toLowerCase(); if (!u || u === me || seen.has(u) || (RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!st && !hn) return; seen.add(u); ot.push({u: x.username, st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
+  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if (u === me || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!st && !hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
   fr.sort((a, b) => b.lk - a.lk); ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
   return {fr, ot};
 }
 function hikeOpsHtml(r, i, k){
   const o = hikeOps(r, i), all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])]; if (!all.length) return "";
   const n = hkN[k] || 4, mine = a => a[0].a && store.uid && a[0].a === store.uid;
-  const row = a => `<div class="hop"><div class="hopt"><b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : (a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : "")}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}</div>` : ""}</div>`;
+  const row = a => `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : (a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : "")}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}</div>` : ""}</div>`;
   const left = all.length - n;
   return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
 }
