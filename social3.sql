@@ -15,4 +15,4 @@ language sql stable security definer set search_path = public as $$
   ) h(key)
   where coalesce(p.is_public, true) and p.username is not null and h.key ~ '^[0-9]+$'
 $$;
-grant execute on function public.get_hike_opinions(text) to authenticated;
+grant execute on function public.get_hike_opinions(text) to anon, authenticated;
