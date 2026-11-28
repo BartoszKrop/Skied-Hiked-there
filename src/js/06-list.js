@@ -1,3 +1,14 @@
+/* kolejność: kraje alfabetycznie, a w kraju miejsca „po sąsiedzku" (najbliższy kolejny od północnego zachodu) */
+function geoOrder(a){
+  const g = {}; a.forEach(r => { (g[r.c.split(",")[0]] = g[r.c.split(",")[0]] || []).push(r); });
+  const out = [];
+  Object.keys(g).sort((x, y) => cname(x).localeCompare(cname(y), "pl")).forEach(c => {
+    const L = g[c].filter(r => r.x != null && r.y != null), rest = g[c].filter(r => r.x == null || r.y == null);
+    if (L.length) { let cur = L.reduce((m, r) => (r.x + r.y < m.x + m.y ? r : m), L[0]); const left = new Set(L); while (left.size) { left.delete(cur); out.push(cur); if (!left.size) break; let best = null, bd = 1e18; left.forEach(r => { const d = (r.x - cur.x) ** 2 + (r.y - cur.y) ** 2; if (d < bd) { bd = d; best = r; } }); cur = best; } }
+    rest.sort((x, y) => y.k - x.k).forEach(r => out.push(r));
+  });
+  return out;
+}
 /* ---------- lista ---------- */
 let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
 const PT_NAMES = ["", "budżetowy", "średni", "drogi", "burżujski"];
@@ -120,7 +131,7 @@ function renderList(){ setTimeout(syncDD, 0);
   else if (fSort==="r") { const sc = r => { const q = rateOf(r.id); return q && q.n ? q.a : -1; }; a.sort((x,y)=>sc(y)-sc(x) || ((rateOf(y.id)||{}).n||0)-((rateOf(x.id)||{}).n||0) || y.k-x.k); }
   else if (fSort==="fr") { const fc = r => friendsAt(r.id).length * 2 + friendsPlan(r.id).length; a.sort((x,y)=>fc(y)-fc(x) || y.k-x.k); }
   else if (fSort==="p") a.sort((x,y)=>pr(y.id)-pr(x.id) || y.k-x.k);
-  else a.sort((x,y)=>cname(x.c.split(",")[0]).localeCompare(cname(y.c.split(",")[0]),"pl") || y.k-x.k);
+  else a = geoOrder(a);
   const W = MODE === "w";
   if (!W && fView === "h") { renderHikeList(); return; }
   $("list").innerHTML = a.length ? a.map(r => {
@@ -161,7 +172,7 @@ function renderHikeList(){
   else if (fSort === "mr") E.sort((x, y) => y.my - x.my || ga(y) - ga(x) || gn(y) - gn(x));
   else if (fSort === "r") E.sort((x, y) => ga(y) - ga(x) || gn(y) - gn(x) || y.my - x.my);
   else if (fSort === "n") E.sort((x, y) => x.h.n.localeCompare(y.h.n, "pl"));
-  else if (fSort === "c") E.sort((x, y) => cname(x.r.c.split(",")[0]).localeCompare(cname(y.r.c.split(",")[0]), "pl") || x.r.n.localeCompare(y.r.n, "pl"));
+  else if (fSort === "c") { const o = new Map(geoOrder([...new Set(E.map(e => e.r))]).map((r, i) => [r, i])); E.sort((x, y) => (o.get(x.r) - o.get(y.r)) || x.h.n.localeCompare(y.h.n, "pl")); }
   else if (fSort === "p") { const pr = r => (visits[r.id] && visits[r.id].s === "p") ? visits[r.id].pr : -1; E.sort((x, y) => pr(y.r) - pr(x.r) || x.r.n.localeCompare(y.r.n, "pl")); }
   else E.sort((x, y) => (y.r.hikes || []).length - (x.r.hikes || []).length || x.r.n.localeCompare(y.r.n, "pl"));
   $("list").innerHTML = E.length ? E.map(e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}">

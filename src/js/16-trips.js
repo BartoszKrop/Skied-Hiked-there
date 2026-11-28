@@ -816,7 +816,7 @@ function welcomePick(){
   const SEL = new Set();
   const step3 = () => {
     const W = MODE === "w", sc = r => W ? (r.k || 0) : (r.hikes || []).filter(h => !h.del).length, box = o.querySelector(".wpc"), cs = [...SEL]; let n = 0;
-    const sect = c => `<div class="wph">${flag(c)} ${esc(cname(c))}</div>` + R.filter(r => r.c.split(",")[0] === c).sort((x, y) => sc(y) - sc(x)).slice(0, cs.length > 3 ? 6 : 8).map(r => `<button type="button" class="wpi${isVis(r.id) ? " on" : ""}" data-id="${esc(r.id)}"><span><b>${esc(r.n)}</b><small>${W ? Math.round(r.k || 0) + " km" : sc(r) + " " + plur(sc(r), "szlak", "szlaki", "szlaków")}</small></span><i>✓</i></button>`).join("");
+    const sect = c => `<div class="wph">${flag(c)} ${esc(cname(c))}</div>` + geoOrder(R.filter(r => r.c.split(",")[0] === c).sort((x, y) => sc(y) - sc(x)).slice(0, cs.length > 3 ? 6 : 8)).map(r => `<button type="button" class="wpi${isVis(r.id) ? " on" : ""}" data-id="${esc(r.id)}"><span><b>${esc(r.n)}</b><small>${W ? Math.round(r.k || 0) + " km" : sc(r) + " " + plur(sc(r), "szlak", "szlaki", "szlaków")}</small></span><i>✓</i></button>`).join("");
     box.innerHTML = `<div class="wpbar"><button type="button" class="wpskip" data-back="1">${tr("← Wróć")}</button><button type="button" class="btn pri sm wpdone">${tr("Gotowe")} ✓</button></div><h2>${tr("Gdzie już byłeś?")}</h2><p>${tr(W ? "Zaznacz tyle ośrodków, ile chcesz." : "Zaznacz tyle miejsc, ile chcesz.")}</p>
       <div class="wpl">${cs.map(sect).join("")}</div>
 `;
