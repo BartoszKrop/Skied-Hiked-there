@@ -27,22 +27,36 @@ function setHikeRating(i, n){
   if (v.hr[i] === n) delete v.hr[i]; else v.hr[i] = n;
   scheduleSave(); renderAll(); renderSheet();
 }
-let szOpenSk = null; const hkOpen = new Set(), hkMore = new Set(), hkAll = new Set(), HOP = {};
+let szOpenSk = null; const hkOpen = new Set(), hkN = {}, hkAll = new Set(), HOP = {};
 const GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
 async function loadHikeOps(pid){
   if (!(SBC && store.sb)) return; const o = HOP[pid]; if (o && Date.now() - o.t < 120000) return; HOP[pid] = {t: Date.now(), list: o ? o.list : []};
   try { const r = await store.sb.rpc("get_hike_opinions", {pid}); if (r.error) throw r.error; HOP[pid] = {t: Date.now(), list: r.data || []}; if (curId === pid) renderSheet(); } catch (e) {}
 }
 function hikeOps(r, i){
-  const me = String((store.prof && store.prof.username) || "").toLowerCase(), seen = new Set(), fr = [], ot = [];
-  Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (st || hn) { fr.push({u: f, st, hn}); seen.add(f.toLowerCase()); } });
-  ((HOP[r.id] || {}).list || []).forEach(x => { if (+x.hike !== i) return; const u = String(x.username || "").toLowerCase(); if (!u || u === me || seen.has(u) || (RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!st && !hn) return; seen.add(u); ot.push({u: x.username, st, hn}); });
+  const me = String((store.prof && store.prof.username) || "").toLowerCase(), seen = new Set(), fr = [], ot = [], lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i), by = {};
+  lst.forEach(x => { by[String(x.username || "").toLowerCase()] = x; });
+  const lk = u => { const x = by[String(u).toLowerCase()]; return x ? {a: x.author, lk: +x.likes || 0, ld: !!x.liked} : {a: "", lk: 0, ld: false}; };
+  Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (st || hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
+  lst.forEach(x => { const u = String(x.username || "").toLowerCase(); if (!u || u === me || seen.has(u) || (RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!st && !hn) return; seen.add(u); ot.push({u: x.username, st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
+  fr.sort((a, b) => b.lk - a.lk); ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
   return {fr, ot};
 }
 function hikeOpsHtml(r, i, k){
   const o = hikeOps(r, i), all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])]; if (!all.length) return "";
-  const n = hkMore.has(k) ? 99 : 4, row = a => `<div class="hop"><b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}</div>` : ""}</div>`;
-  return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${all.length > n ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż kolejne (${all.length - n})</button>` : ""}</div>`;
+  const n = hkN[k] || 4, mine = a => a[0].a && store.uid && a[0].a === store.uid;
+  const row = a => `<div class="hop"><div class="hopt"><b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : (a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : "")}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}</div>` : ""}</div>`;
+  const left = all.length - n;
+  return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
+}
+async function likeHikeOp(k, author){
+  if (!store.authed) { openAccount(); return; }
+  const [pid, hs] = [k.slice(0, k.lastIndexOf(":")), +k.slice(k.lastIndexOf(":") + 1)], o = HOP[pid], x = o && o.list.find(y => y.author === author && +y.hike === hs); if (!x) return;
+  const was = !!x.liked; x.liked = !was; x.likes = (+x.likes || 0) + (x.liked ? 1 : -1); renderSheet();
+  try {
+    const r = x.liked ? await store.sb.from("hike_opinion_likes").insert({author, place_id: pid, hike: hs, liker: store.uid}) : await store.sb.from("hike_opinion_likes").delete().eq("author", author).eq("place_id", pid).eq("hike", hs).eq("liker", store.uid);
+    if (r && r.error) throw r.error;
+  } catch (e) { x.liked = was; x.likes = (+x.likes || 0) + (was ? 1 : -1); renderSheet(); }
 }
 function toggleSz(sk){
   if (!visits[curId]) visits[curId] = newEntry("v");
@@ -161,7 +175,8 @@ function renderSheet(){
     const bb = b.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px"; p.style.top = (bb.bottom + 6) + "px";
     p.onclick = ev => { const bt = ev.target.closest("button"); if (!bt) return; hideNickPop(); if (bt.dataset.a === "t") pickTripFor(r.id, h.n); else if (bt.dataset.a === "e") openHikeReport(r, h); else if (bt.dataset.a === "d") hikeDel(h); }; });
   document.querySelectorAll("#sheet .hkall").forEach(b => b.onclick = () => { if (hkAll.has(r.id)) hkAll.delete(r.id); else hkAll.add(r.id); renderSheet(); });
-  document.querySelectorAll("#sheet .hopmore").forEach(b => b.onclick = () => { hkMore.add(b.dataset.k); renderSheet(); });
+  document.querySelectorAll("#sheet .hopmore").forEach(b => b.onclick = () => { hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4; renderSheet(); });
+  document.querySelectorAll("#sheet .hopl").forEach(b => b.onclick = e => { e.stopPropagation(); likeHikeOp(b.dataset.k, b.dataset.a); });
   { const wb = $("wxn"); if (wb) wxNow(r).then(w => { if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w); }); }
   document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); toggleHike(i); });
   document.querySelectorAll("#sheet .hkhead").forEach(b => b.onclick = () => { const k = curId + ":" + b.dataset.o; if (hkOpen.has(k)) hkOpen.delete(k); else hkOpen.add(k); renderSheet(); });
