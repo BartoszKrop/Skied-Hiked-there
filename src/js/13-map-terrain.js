@@ -65,11 +65,11 @@ function mapInit(){
     lgOff.clear(); try { localStorage.setItem("sht-lgoff", ""); } catch (e) {} showAll = true;
     legSync(); renderList(); mapRefresh();
   };
-  $("mall").onclick = toggleAll; $("mall2").onclick = toggleAll;
+  $("mall").onclick = toggleAll;
   const goAdd = () => { show("lista"); setTimeout(() => $("q").focus(), 60); };
   $("zin").onclick = () => zoomAt(0.6, null); $("zout").onclick = () => zoomAt(1 / 0.6, null);
   { const nb = $("znames"); const sync = () => { nb.classList.remove("on"); nb.style.textDecoration = showNames ? "" : "line-through"; nb.style.opacity = showNames ? "" : ".6"; }; sync(); nb.onclick = () => { showNames = !showNames; try { localStorage.setItem("skibeen.names", showNames ? "1" : "0"); } catch(e){} sync(); applyVB(); }; }
-  $("mfilt").onclick = openMapFilters; $("mlist").onclick = () => show("lista"); $("madd2").onclick = () => openQuickVisit(); $("qvadd").onclick = () => { if (!RO && SBC) openSuggest($("q").value || ""); else openQuickVisit(); };
+  $("mfilt").onclick = openMapFilters; $("mlist").onclick = () => show("lista"); $("qvadd").onclick = () => { if (!RO && SBC) openSuggest($("q").value || ""); else openQuickVisit(); };
   bindMapGestures();
 }
 let showNames = true; try { showNames = localStorage.getItem("skibeen.names") !== "0"; } catch(e){}
@@ -172,9 +172,6 @@ function fChips(){
 function updateMapUI(){
   try { fChips(); } catch(e){}
   const n = R.filter(r => marked(r.id)).length;
-  const show = !n && !hintDone && !hintSeen(); { const m2 = $("mall2"); if (m2) m2.style.display = showAll ? "none" : ""; }
-  $("mapempty").style.display = show ? "flex" : "none";
-  if (show) { const W = MODE === "w"; $("welh").textContent = W ? "Gdzie już zjechałeś?" : "Gdzie już byłeś w górach?"; $("wels").textContent = W ? "Zaznacz ośrodki, w których jeździłeś." : "Zaznacz miejsca i szlaki, które już zrobiłeś."; }
   $("mall").textContent = tr("Usuń filtry"); $("mall").style.display = (!showAll || lgOff.size || filtN() || fStat !== "all") ? "" : "none"; $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : ""); $("mfilt").classList.toggle("pri", !!filtN());
 }
 function chipify(sl, lab){ const f = sl.closest(".fld"); if (!f) return; f.classList.add("chf"); sl.style.display = "none";
