@@ -1,9 +1,10 @@
 /* ---------- nowa mapa (test): MapLibre + OpenFreeMap + cieniowanie gór ---------- */
+function mlRdy(){ window.__mapRdy = 1; try { if (window.__spl && __spl.map) __spl.map(); } catch (e) {} }
 let ML = null, mlOn = true; try { mlOn = localStorage.getItem("skibeen.ml") !== "0"; } catch (e) {}
 const ML_SRC = window.__MLSRC || "https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/";
 function mlLoad(){ if (window.maplibregl) return Promise.resolve(); if (mlLoad._p) return mlLoad._p;
   mlLoad._p = new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = ML_SRC + "maplibre-gl.css"; document.head.append(l); const sc = document.createElement("script"); sc.src = ML_SRC + "maplibre-gl.js"; sc.onload = res; sc.onerror = () => { mlLoad._p = null; rej(new Error("maplibre")); }; document.head.append(sc); }); return mlLoad._p; }
-if (mlOn) { try { mlLoad().catch(() => {}); } catch (e) {} }
+if (mlOn) { try { mlLoad().catch(() => {}); } catch (e) {} } else mlRdy();
 async function mlStyle(){
   const light = document.body.classList.contains("light"), sum = document.body.classList.contains("summer");
   let src = {type: "vector", url: "https://tiles.openfreemap.org/planet"}, glyphs = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
@@ -53,13 +54,13 @@ function mlLayers(){
 }
 async function mlStart(){
   if (ML) return; const box = $("v-mapa"); if (!box) return;
-  const stP = mlStyle(); try { await mlLoad(); } catch (e) { toast("Nie udało się wczytać nowej mapy"); return; }
+  const stP = mlStyle(); try { await mlLoad(); } catch (e) { toast("Nie udało się wczytać nowej mapy"); mlRdy(); return; }
   let el = $("mlmap"); if (!el) { el = document.createElement("div"); el.id = "mlmap"; svg.after(el); }
   const style = await stP; if (!mlOn) return;
   svg.style.display = "none"; document.body.classList.add("mlon");
   ML = new maplibregl.Map({container: el, style, bounds: [[vb.x / COS, -(vb.y + vb.h)], [(vb.x + vb.w) / COS, -vb.y]], attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: true, maxZoom: 15, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), fadeDuration: 120, refreshExpiredTiles: false});
   ML.touchZoomRotate.disableRotation();
-  ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure);
+  ML.once("idle", mlRdy); ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure);
   ML.on("moveend", () => { const b = ML.getBounds(); try { localStorage.setItem("skibeen.vb", JSON.stringify([b.getWest() * COS, -b.getNorth(), (b.getEast() - b.getWest()) * COS, b.getNorth() - b.getSouth()].map(n => +n.toFixed(3)))); } catch (e) {} });
   ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 14, p.y - 14], [p.x + 14, p.y + 14]], {layers: ["pm-p", "pu-p"]}); if (!f.length) return;
     const pm = f.find(x => x.layer.id === "pm-p"), x = pm || f[0];

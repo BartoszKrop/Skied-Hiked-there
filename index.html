@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("spl")}catch(e){}</script>
+<script>try{document.documentElement.classList.add("spl")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Mountained there – gdzie byłem na nartach i w górach</title>
 <meta name="description" content="Zaznacz ośrodki narciarskie i górskie szlaki, w których byłeś. Mapa, tier lista, plany i podsumowanie sezonu.">
@@ -90,14 +90,14 @@
 <div id="sheet"></div>
 
 <script src="assets/data.e758d3dd46.js"></script>
-<script src="assets/app.733dc2ec50.js"></script>
+<script src="assets/app.a5ebcfcfc3.js"></script>
 <div id="splash"><div class="spw"><div class="spi"><img src="icon-512.png?v=5" alt="" width="104" height="104" decoding="sync"><i class="spr"></i><i class="spr r2"></i></div><div class="spt"><b>Mountained</b> there</div><div class="spg">Gdzie byłeś w górach?</div><div class="spb"><i></i></div></div></div><script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;if(!h.classList.contains("spl")){sp.remove();return}
-var t0=Date.now(),app=0,sw=0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
+var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
 function hide(){if(done)return;done=1;sp.classList.add("out");setTimeout(function(){sp.remove();h.classList.remove("spl")},500)}
-function chk(){if(done||!app||!sw)return;var w=Math.max(0,(again?500:1100)-(Date.now()-t0));setTimeout(hide,w)}
-window.__spl={app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
-setTimeout(function(){app=1;sw=1;chk()},4500);
+function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,(again?500:1100)-(Date.now()-t0));setTimeout(hide,w)}
+window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
+setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
 if(!("serviceWorker" in navigator))sw=1;})()</script>
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});

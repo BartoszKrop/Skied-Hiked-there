@@ -794,7 +794,7 @@ function offerTour(fresh){
   const close = go => { try { localStorage.setItem("skibeen.tour", "1"); } catch (e) {} b.classList.add("out"); setTimeout(() => b.remove(), 200); try { if (!sessionStorage.getItem("skibeen.join")) show("mapa"); } catch (e) {} if (go) startTour(true); else instAfterOnboarding(); };
   b.querySelector(".tay").onclick = () => close(true); b.querySelector(".tan").onclick = () => close(false); b.querySelector(".tax").onclick = () => close(false);
 }
-$("gear").onclick = openSettings; $("frbtn").onclick = openFriends; $("bell").onclick = openInbox; $("acct").onclick = openAccount; updateAcct(); initListControls(); mapInit(); if (mlOn) setTimeout(() => { if (mlOn) mlStart(); }, 50); show(location.hash.slice(1) || "mapa"); setTimeout(welcomePick, 1200);
+$("gear").onclick = openSettings; $("frbtn").onclick = openFriends; $("bell").onclick = openInbox; $("acct").onclick = openAccount; updateAcct(); initListControls(); mapInit(); if (mlOn) setTimeout(() => { if (mlOn) mlStart(); }, 50); show(location.hash.slice(1) || "mapa"); { const ws = () => document.getElementById("splash") ? setTimeout(ws, 250) : setTimeout(welcomePick, 500); setTimeout(ws, 1200); }
 try { if (localStorage.getItem(LSM) !== "w") setMode("s"); } catch(e){}
 document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : "";
 initStore(); startI18n();
