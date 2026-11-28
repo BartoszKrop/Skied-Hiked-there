@@ -132,6 +132,7 @@ function renderList(){ setTimeout(syncDD, 0);
   else if (fSort==="fr") { const fc = r => friendsAt(r.id).length * 2 + friendsPlan(r.id).length; a.sort((x,y)=>fc(y)-fc(x) || y.k-x.k); }
   else if (fSort==="p") a.sort((x,y)=>pr(y.id)-pr(x.id) || y.k-x.k);
   else a = geoOrder(a);
+  LISTIDS = a.map(r => r.id);
   const W = MODE === "w";
   if (!W && fView === "h") { renderHikeList(); return; }
   $("list").innerHTML = a.length ? a.map(r => {
