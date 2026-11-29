@@ -883,3 +883,11 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 #splash .spg{color:#fff;opacity:.92;text-shadow:0 1px 10px rgba(40,20,10,.45)}
 #splash .spcut line{stroke:rgba(255,255,255,.35);stroke-width:1;filter:none}
 @keyframes sptw{0%,100%{opacity:.3}50%{opacity:1;box-shadow:0 0 5px 1px rgba(207,227,255,.5)}}
+
+@keyframes sptw{0%,100%{opacity:.3}50%{opacity:1}}
+#splash .sst{box-shadow:none;will-change:opacity;animation-delay:calc(var(--d) + .7s)}
+@keyframes sptitle{from{transform:translateY(14px) scale(1.06);opacity:0}to{transform:none;opacity:1}}
+#splash .spt{letter-spacing:.14em;will-change:transform,opacity}
+#splash .spsum{will-change:opacity}
+#splash .spm path,#splash .spsum svg path{will-change:transform,opacity}
+#splash{contain:strict;transform:translateZ(0)}
