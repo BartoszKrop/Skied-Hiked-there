@@ -843,3 +843,8 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 @keyframes sptitle{from{transform:translateY(14px);opacity:0;letter-spacing:.42em}to{transform:none;opacity:1;letter-spacing:.14em}}
 #splash.again .spm path,#splash.again .spf{animation:none}#splash.again .spf{display:none}
 @media (prefers-reduced-motion:reduce){#splash .spm path,#splash .spf{animation:none}#splash .spf{display:none}}
+
+#splash .sst{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation:sptw var(--t) ease-in-out var(--d) infinite;pointer-events:none}
+@keyframes sptw{0%,100%{opacity:.08}50%{opacity:.9;box-shadow:0 0 6px 1px rgba(207,227,255,.6)}}
+#splash.again .sst{animation:none;display:none}
+@media (prefers-reduced-motion:reduce){#splash .sst{animation:none;opacity:.5}}
