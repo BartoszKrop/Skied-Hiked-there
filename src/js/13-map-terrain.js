@@ -67,6 +67,7 @@ function mapInit(){
   };
   $("mall").onclick = toggleAll;
   const goAdd = () => { show("lista"); setTimeout(() => $("q").focus(), 60); };
+  $("mfs").onclick = () => { const w = $("mapwrap"); try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen(); } catch (e) {} };
   $("zin").onclick = () => zoomAt(0.6, null); $("zout").onclick = () => zoomAt(1 / 0.6, null);
   { const nb = $("znames"); const sync = () => { nb.classList.remove("on"); nb.style.textDecoration = showNames ? "" : "line-through"; nb.style.opacity = showNames ? "" : ".6"; }; sync(); nb.onclick = () => { showNames = !showNames; try { localStorage.setItem("skibeen.names", showNames ? "1" : "0"); } catch(e){} sync(); applyVB(); }; }
   $("mfilt").onclick = openMapFilters; $("mlist").onclick = () => show("lista"); $("qvadd").onclick = () => { if (!RO && SBC) openSuggest($("q").value || ""); else openQuickVisit(); };
