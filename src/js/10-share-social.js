@@ -431,7 +431,7 @@ function dpEnh(inp) {
   lab();
 }
 document.addEventListener("toggle", e => { const d = e.target; if (!d || d.tagName !== "DETAILS" || !d.open || Date.now() - (window.__rrT || 0) < 600) return; d.classList.add("anim"); setTimeout(() => d.classList.remove("anim"), 320); }, true);
-const APPV = "v325";
+const APPV = "v326";
 function settingsCard(){
   return `<div class="card"><h3>Ustawienia</h3><div class="fld"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tourbtn" type="button">Pokaż przewodnik</button><button class="btn sm" id="bugbtn" type="button">Zgłoś błąd lub pomysł</button></span></div><div class="fld"><label>JĘZYK / LANGUAGE / SPRACHE / LINGUA</label><select class="sel" id="langsel"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>MAPA</label><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:4px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div>${(isStandalone() || !SBC) ? "" : `<div class="fld" style="margin-top:12px"><label>APLIKACJA</label><button class="btn" id="instset" style="width:100%">${IC.phone} Dodaj do ekranu głównego</button><div class="small" id="instmsg" style="margin-top:6px"></div></div>`}<div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div><div class="small" style="opacity:.55;margin-top:10px;text-align:center">Wersja ${APPV}</div></div>`;
 }
@@ -887,7 +887,7 @@ function renderStats(){
   const OPTS = W
     ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["km", "Największe (km tras)"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
     : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
-  const COPTS = W ? [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by pojechali"], ["cr", "Najwyżej oceniane"]] : [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by poszli"], ["cr", "Najwyżej oceniane miejsca"], ["ch", "Najwyżej oceniane szlaki"], ["cs", "Szarlotki (ranking ogólny)"]];
+  const COPTS = W ? [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by pojechali"], ["cr", "Najwyżej oceniane"]] : [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by poszli"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["cs", "Szarlotki (ranking ogólny)"]];
   const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
   if (!OP.some(o => o[0] === statRank[com ? ck : MODE])) statRank[com ? ck : MODE] = OP[0][0];
   const pick = statRank[com ? ck : MODE]; if (com) loadCommunity();

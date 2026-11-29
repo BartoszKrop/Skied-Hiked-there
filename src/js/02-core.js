@@ -5,6 +5,8 @@ const CN = {AE:"Zjednoczone Emiraty Arabskie",TN:"Tunezja",DM:"Dominika",VC:"Sai
 const flag = cc => cc.length===2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(ch => 127397 + ch.charCodeAt(0))) : "";
 const CATI = {g:"🥾",j:"🏞️",w:"💧",k:"🪨"};
 const CATN = {g:"Góry",j:"Jeziora",w:"Wodospady",k:"Kaniony i formacje",p:"Parki narodowe"};
+const HUBRATE = false; /* true = pokaż oceny miejsc-hubów (tryb letni); szlaki mają własne oceny */
+const rateOn = () => MODE === "w" || HUBRATE;
 const cname = cc => CN[cc] || cc;
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const matchT = (t, q) => !q || String(q).split(/\s+/).every(w => t.includes(w));

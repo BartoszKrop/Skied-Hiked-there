@@ -52,7 +52,7 @@ async function wxAllLoad(){
   return WXL;
 }
 const passF = r => passF0(r) && (!RO || showAll || fStat === "no" || marked(r.id)); /* na cudzym profilu filtry zawężają jego miejsca (chyba że pokazujesz wszystkie) */
-const passF0 = r => (fStat==="all" || (fStat==="mine" && (marked(r.id) || !!fQ)) || (fStat==="yes" && isVis(r.id)) || (fStat==="plan" && isPlan(r.id)) || (fStat==="no" && !visits[r.id]) || (fStat==="fp" && friendsPlan(r.id).length > 0) || (fStat==="tog" && isPlan(r.id) && friendsPlan(r.id).length > 0) || (fStat==="pfv" && isPlan(r.id) && !isVis(r.id) && friendsAt(r.id).length > 0) || (fStat==="fv" && !isVis(r.id) && friendsAt(r.id).length > 0)) && (!fCountry || r.c.split(",").includes(fCountry)) && (!fMinKm || r.k >= fMinKm) && (!fMinEl || (r.e || 0) >= fMinEl) && (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) && (!fMinR || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) && (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) && (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) && (MODE === "w" || (filmMode ? ((r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm))) : !r.fo)) && wxOk(r);
+const passF0 = r => (fStat==="all" || (fStat==="mine" && (marked(r.id) || !!fQ)) || (fStat==="yes" && isVis(r.id)) || (fStat==="plan" && isPlan(r.id)) || (fStat==="no" && !visits[r.id]) || (fStat==="fp" && friendsPlan(r.id).length > 0) || (fStat==="tog" && isPlan(r.id) && friendsPlan(r.id).length > 0) || (fStat==="pfv" && isPlan(r.id) && !isVis(r.id) && friendsAt(r.id).length > 0) || (fStat==="fv" && !isVis(r.id) && friendsAt(r.id).length > 0)) && (!fCountry || r.c.split(",").includes(fCountry)) && (!fMinKm || r.k >= fMinKm) && (!fMinEl || (r.e || 0) >= fMinEl) && (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) && (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) && (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) && (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) && (MODE === "w" || (filmMode ? ((r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm))) : !r.fo)) && wxOk(r);
 const filtN = () => !!fCat + !!fWx + !!fWs + !!fWc + (fStat !== "all" && fStat !== "mine") + !!fCountry + !!fGroup + !!fMinKm + !!fMinEl + !!fMinR + !!fPrice;
 const mainCountries = () => ["PL", "AT", "CH", "IT", "FR", "DE", "SI"].concat(MODE === "w" ? [] : ["NZ", "CA", "KG", "IS", "NO", "US", "GL"]);
 function buildCountrySelect(){
@@ -120,6 +120,7 @@ function emptyFix(){
   return `<br><button type="button" class="btn sm" id="efix" data-id="${best.id || ""}" data-d="${best.d == null ? "" : best.d}" data-q="${best.q ? 1 : ""}" style="margin-top:10px">Zdejmij: ${esc(best.t)} → ${best.n}</button>`;
 }
 function renderList(){ setTimeout(syncDD, 0);
+  { const on = rateOn(); const r4 = $("frow4"); if (r4) r4.style.display = on ? "" : "none"; const fs = $("fsort"); if (fs) { [...fs.options].forEach(o => { if (o.value === "mr" || o.value === "r") { o.hidden = !on; o.disabled = !on; } }); if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") { fSort = "k"; fs.value = "k"; } } }
   { const n = filtN() - (fStat !== "all" && fStat !== "mine") - !!fCountry; const m = $("fmoren"); if (m) m.textContent = n > 0 ? " · " + n : ""; const b = $("fmore"); if (b) b.classList.toggle("act", n > 0); }
   if (wxOn() && !WXL && Date.now() - WXFAIL > 6e4 && R.some(r => r.y != null && !wxa(r.id))) wxAllLoad().then(() => {});
   try { updMore(); } catch(e){}
@@ -144,7 +145,7 @@ function renderList(){ setTimeout(syncDD, 0);
       extra = " · " + (W ? (n ? n + " " + plur(n,"wizyta","wizyty","wizyt") + (() => { const dd = v.stays.reduce((q, x) => q + (+x.d || 0), 0); return dd ? ", " + dd + " " + plur(dd,"dzień","dni","dni") : ""; })() + (lastYear(r.id) ? ", ostatnio " + lastYear(r.id) : "") : "byłem") : (() => { const ys = [...new Set(v.stays.map(x => x.y).filter(Boolean))].sort(); return ys.length ? "byłem: " + ys.join(", ") : "byłem"; })()) + (v.t ? " · tier " + v.t : "");
       if (!W) { const dn = Object.keys(v.done).length; if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków"; }
     } else if (v && v.s === "p") extra = " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
-    { const q = rateOf(r.id); if (q && q.n) extra += " · ★ " + fmtAvg(q.a); }
+    if (rateOn()) { const q = rateOf(r.id); if (q && q.n) extra += " · ★ " + fmtAvg(q.a); }
     if (wxOn()) extra += wxChip(r);
     return `<div class="item ${v ? (v.s==="v"?"v":"p") : ""}" data-id="${esc(r.id)}">
       <div class="flg">${flag(r.c.split(",")[0])}</div>
