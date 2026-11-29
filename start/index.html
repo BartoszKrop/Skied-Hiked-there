@@ -211,7 +211,14 @@ let LG = "pl"; const tt = k => (LG === "pl" ? PL : T[LG])[k] || PL[k];
 function shots() { document.querySelectorAll(".grid img").forEach((im, i) => { im.src = "shot-" + ["map", "sheet", "trip"][i] + "-" + season + "-" + LG + ".webp"; im.alt = tt("a" + (i + 1)); }); const c2 = document.querySelector("[data-t=c2]"); if (c2) c2.innerHTML = tt(season === "w" ? "c2w" : "c2"); }
 function fitH1() {
   const h = document.querySelector("h1"); if (!h) return;
-  if (innerWidth < 900) { h.style.fontSize = ""; h.style.width = ""; return; }
+  if (innerWidth < 900) {
+    h.style.whiteSpace = "nowrap"; h.style.lineHeight = ".99"; h.style.fontSize = "54px"; h.style.width = "max-content";
+    const w0 = h.scrollWidth, box = (h.parentElement.clientWidth || document.querySelector(".hero").clientWidth) - 2; h.style.width = "";
+    let fs = Math.min(54, Math.floor(54 * box / w0 * 0.98));
+    if (fs < 40) { fs = 40; h.style.whiteSpace = "normal"; }
+    h.style.fontSize = fs + "px"; return;
+  }
+  h.style.whiteSpace = ""; h.style.lineHeight = "";
   h.style.fontSize = ""; h.style.display = "block";
   const box = (h.parentElement.clientWidth || document.querySelector(".hero").clientWidth) - 2; let fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
   h.style.width = "max-content"; const w0 = h.scrollWidth; h.style.width = "";
