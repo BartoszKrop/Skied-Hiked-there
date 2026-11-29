@@ -7,7 +7,7 @@ import { transform } from "esbuild";
 const rd = p => readFileSync(p, "utf8");
 const hash = s => createHash("sha256").update(s).digest("hex").slice(0, 10);
 
-const jsFiles = readdirSync("src/js").filter(f => /^\d\d-.*\.js$/.test(f)).sort();
+const jsFiles = readdirSync("src/js").filter(f => /^\d\d[a-z]?-.*\.js$/.test(f)).sort();
 const appSrc = jsFiles.map(f => rd("src/js/" + f)).join("");
 const appVer = (appSrc.match(/const APPV = "(v\d+)"/) || [])[1];
 if (!appVer) throw new Error("Brak const APPV w src/js");

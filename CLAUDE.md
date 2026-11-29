@@ -5,7 +5,7 @@ Strona statyczna na GitHub Pages (gałąź `main`, katalog główny). Kod źród
 ## Struktura
 - `src/index.html` – znaczniki strony; `<!--@CSS-->` i `<!--@JS-->` podmienia build.
 - `src/app.css` – wszystkie style.
-- `src/js/NN-nazwa.js` – kod aplikacji w kolejności ładowania. To zwykły skrypt (nie moduł ES): pliki są sklejane w jeden `assets/app.<hash>.js`, funkcje są globalne i wołane m.in. z atrybutów `onclick`. Podział jest tylko po sekcjach; żeby znaleźć funkcję, użyj `grep -n "function nazwa(" src/js/*.js`.
+- `src/js/NN-nazwa.js` – kod aplikacji w kolejności ładowania. To zwykły skrypt (nie moduł ES): pliki są sklejane w jeden `assets/app.<hash>.js`, funkcje są globalne i wołane m.in. z atrybutów `onclick`. Podział jest tylko po sekcjach (nazwy `NNx-…`, litera utrzymuje kolejność; pierwsza linia każdego pliku to opis zawartości); żeby znaleźć funkcję, użyj `grep -n "function nazwa(" src/js/*.js`.
 - `src/js/data.js` – baza miejsc (`const DATA = {...}`), ładowana jako osobny plik przed kodem.
 - `src/js/01-i18n.js` – tłumaczenia EN/DE: klucze to polskie teksty interfejsu.
 - `src/sw.js` – szablon service workera (`__VER__`, `"__ASSETS__"` wypełnia build).
@@ -19,7 +19,7 @@ Strona statyczna na GitHub Pages (gałąź `main`, katalog główny). Kod źród
 
 ## #PRZED-PUBLIKACJĄ (lista do zweryfikowania, gdy właściciel zacznie publikować aplikację)
 Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypomnij o tej liście. Nie jest widoczna dla użytkowników ani admina.
-- Atrybucja map i danych: stopka Ustawień (`src/js/10-share-social.js`, komentarz `#PRZED-PUBLIKACJĄ`). Atrybucja MapLibre w rogu mapy jest ukryta w CSS (`body.mlon .maplibregl-ctrl-attrib`), a wymagane przez licencje (OSM/ODbL, OpenMapTiles, OpenFreeMap, Mapzen/AWS Terrain) uznanie autorstwa jest tylko w Ustawieniach. Sprawdzić z prawnikiem lub w warunkach dostawców, czy to wystarcza.
+- Atrybucja map i danych: stopka Ustawień (`src/js/10d-settings-tour.js`, komentarz `#PRZED-PUBLIKACJĄ`). Atrybucja MapLibre w rogu mapy jest ukryta w CSS (`body.mlon .maplibregl-ctrl-attrib`), a wymagane przez licencje (OSM/ODbL, OpenMapTiles, OpenFreeMap, Mapzen/AWS Terrain) uznanie autorstwa jest tylko w Ustawieniach. Sprawdzić z prawnikiem lub w warunkach dostawców, czy to wystarcza.
 - Nominatim (wyszukiwanie miejsc w zgłoszeniach): publiczny serwer ma limity użycia (ok. 1 zapytanie/s, wymagana identyfikacja aplikacji); przy większym ruchu potrzebny własny lub płatny geokoder.
 - OpenFreeMap i kafelki terenu: sprawdzić warunki użycia przy większym ruchu.
 - Polityka prywatności i regulamin (konta, Supabase, profile publiczne, notatki), zgody RODO, ewentualny baner cookies.
@@ -29,7 +29,7 @@ Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypom
 Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supabase, nowy plik `social*.sql`, flaga, pułapka w testach, nowa konwencja), w tym samym commicie zaktualizuj odpowiednią sekcję tego pliku. Usuń też zapisy, które przestały być prawdziwe (np. znacznik `/*TEST*/` po cofnięciu). Nie opisuj zwykłych poprawek ani treści danych.
 
 ## Oszczędzanie tokenów (czytaj to przed szukaniem w kodzie)
-- **Nigdy nie czytaj całych plików.** Kilka plików ma bardzo długie linie: `data.js` (450 KB, praktycznie 1 linia!), `16-trips.js` (148 KB), `10-share-social.js` (143 KB), `01-i18n.js` (156 KB), `01-i18n-ds-en.js`. Zawsze: `grep -n "function nazwa(" src/js/*.js | cut -c1-200`, potem `sed -n 'A,Bp' plik | cut -c1-600`. `Read` tylko z `offset`/`limit`.
+- **Nigdy nie czytaj całych plików.** `data.js` (450 KB, praktycznie 1 linia!) i `01-i18n*.js` mają bardzo długie linie. Największe pliki kodu: `16b-trips-render.js` (56 KB), `16d-trips-fab.js` (41 KB), `10f-places-admin.js` (37 KB). Zawsze: `grep -n "function nazwa(" src/js/*.js | cut -c1-200`, potem `sed -n 'A,Bp' plik | cut -c1-600`. `Read` tylko z `offset`/`limit`. Pierwsza linia pliku mówi, co w nim jest: `head -1 src/js/*.js`.
 - **Dane (`data.js`) czytaj i zmieniaj pythonem**, nie przez Read/Edit: `json.loads` po obcięciu `const DATA = ` i końcowego `;`, zapis `ensure_ascii=False, separators=(',',':')` plus `;`.
 - **Tłumaczenia** dopisuj na końcu `01-i18n.js` jako `Object.assign(I18N.en, {...})` (klucz = polski tekst). Opisy miejsc EN: `DS_EN` w `01-i18n-ds-en.js` (id → tekst). DE/IT nie mają opisów.
 - **Nie buduj i nie testuj po każdej drobnej edycji** – jeden build i jeden test na zmianę.
@@ -41,7 +41,8 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Stan użytkownika: `03-state.js` (`visits[id]` = `newEntry('v'|'p')`: s, stays, r, n, done{}, sz{}, hr{}, hp{}, hn{}; ustawienia, localStorage, synchronizacja z Supabase).
 - Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`. Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
 - Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`, `noteUi`, szlaki `hikeOps`). Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`); chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
-- Znajomi i social: `10-share-social.js` (znajomi `FRD`, profil, opinie, obrazek do udostępnienia `shareCanvasBase`/`drawMapPanel`, eksport GPX/KML, **`APPV`**). Wyjazdy, zgłoszenia, panel admina: `16-trips.js`.
+- Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu). **`APPV`** jest w `00-boot.js`.
+- Pliki `16*` (wyjazdy i start): `16-trips` (dane wyjazdów, waluty, pogoda), `16b-trips-render` (`renderTrips`), `16c-trips-tools` (ICS, mapa, nawigacja, podział kosztów), `16d-trips-fab` (przycisk Obecny wyjazd, szybkie akcje, wybór szlaku), `16e-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).
 - Rankingi: `07-ranking.js`; statystyki: `09-stats.js`, `08-groups.js`; tłumaczenia: `tr()`, `I18N`, `I18P`.
 
 ## Supabase
@@ -50,6 +51,7 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
 
 ## Testy (Playwright, szablon)
+- Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony). Ręcznie:
 - Serwer: `(pgrep -f "http.server 8123" >/dev/null || (setsid nohup python3 -m http.server 8123 >/dev/null 2>&1 &))`.
 - Strona ma splash 4 s: po `goto` czekaj ~6,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.

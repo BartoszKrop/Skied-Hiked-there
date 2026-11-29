@@ -1,0 +1,160 @@
+/* === konto, znajomi (overlay), podsumowania/statystyki, zgłoszenie błędu, analityka === */
+function openFriends(){ SOC.ov = "friends"; ovBox().innerHTML = friendsCard(); bindFriends(); }
+function openAccount(){
+  SOC.ov = "";
+  const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
+}
+function closeAccount(){ SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none" || ov.classList.contains("out")) return; clearTimeout(closeAccount._t); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { ov.style.display = "none"; return; } ov.classList.remove("in"); ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.style.display = "none"; ov.classList.remove("out"); }, 170); }
+function bindAccount(){
+  const us = $("usave"); if (us) us.onclick = async () => {
+    const u = ($("uname").value || "").trim().toLowerCase(), m = $("umsg");
+    if (!/^[a-z0-9_-]{3,20}$/.test(u)) { m.textContent = "Nazwa: 3–20 znaków, małe litery, cyfry, _ lub -."; return; }
+    if (await saveProf({username: u}, m)) { openAccount(); }
+  };
+  const up = $("upriv"); if (up) up.onclick = async e => { const b = e.target.closest("button"); if (!b) return; const pub = b.dataset.v === "1"; if (await saveProf({is_public: pub}, $("umsg"))) { up.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("uprivd").textContent = pub ? "Każdy może Cię obserwować i zobaczyć Twoją mapę." : "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący."; } };
+  const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username);
+  const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  const ad = $("ladm"); if (ad) ad.onclick = openAdmin;
+  const rf = $("lrfsh"); if (rf) rf.onclick = async () => { rf.disabled = true; rf.textContent = "Odświeżam…"; await refreshSb(); closeAccount(); };
+  const o = $("lout"); if (o) o.onclick = async () => { await store.sb.auth.signOut(); closeAccount(); };
+  const pw = async up => {
+    const em = ($("lemail").value || "").trim(), pa = $("lpass").value || "";
+    if (!/^\S+@\S+\.\S+$/.test(em)) { $("lmsg").textContent = "Podaj poprawny adres e-mail."; return; }
+    if (pa.length < 6) { $("lmsg").textContent = "Hasło: minimum 6 znaków."; return; }
+    let nick = ""; if (up) { nick = ($("lnick").value || "").trim().toLowerCase().replace(/^@/, ""); if (!/^[a-z0-9_-]{3,20}$/.test(nick)) { $("lmsg").textContent = "Nick: 3–20 znaków, małe litery, cyfry, _ lub -."; $("lnick").focus(); return; }
+      try { const fr = await store.sb.rpc("nick_free", {q: nick}); if (fr && !fr.error && fr.data === false) { $("lmsg").textContent = "Ten nick jest już zajęty."; $("lnick").focus(); return; } } catch (e) {} }
+    $("lmsg").textContent = "Chwilę…";
+    const r = up ? await store.sb.auth.signUp({email: em, password: pa, options: {data: {nick}}}) : await store.sb.auth.signInWithPassword({email: em, password: pa});
+    if (r.error) { $("lmsg").textContent = (/invalid login/i.test(r.error.message) ? "Zły e-mail lub hasło (albo konto jeszcze nie istnieje)." : r.error.message); return; }
+    if (up && !r.data.session) { $("lmsg").textContent = "Konto utworzone, ale Supabase wymaga potwierdzenia e-mailem. Wyłącz „Confirm email”."; return; }
+    const u = r.data && (r.data.user || (r.data.session && r.data.session.user)); if (u && store.uid !== u.id) attachUser(u); closeAccount();
+  };
+  const pi = $("lin"), pu = $("lup"); if (pi) pi.onclick = () => pw(false); if (pu) pu.onclick = () => pw(true);
+  const sw = $("lsw"); if (sw) { let up = false; sw.onclick = () => { up = !up; $("lnick").style.display = up ? "" : "none"; $("lup").style.display = up ? "" : "none"; $("lin").style.display = up ? "none" : ""; $("lsend").style.display = up ? "none" : ""; $("lgh").textContent = tr(up ? "Załóż konto" : "Zaloguj się"); $("lgs").textContent = tr(up ? "Wybierz nick, żeby inni mogli Cię znaleźć, i podaj e-mail oraz hasło." : "Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze."); sw.textContent = tr(up ? "Masz już konto? Zaloguj się" : "Nie masz konta? Załóż konto"); $("lpass").autocomplete = up ? "new-password" : "current-password"; $("lmsg").textContent = ""; (up ? $("lnick") : $("lemail")).focus(); }; }
+  const b = $("lsend"); if (b) b.onclick = async () => {
+    const em = ($("lemail").value || "").trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { $("lmsg").textContent = "Podaj poprawny adres e-mail."; return; }
+    b.disabled = true; $("lmsg").textContent = "Wysyłam…";
+    const r = await store.sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin + location.pathname});
+    b.disabled = false; $("lmsg").textContent = r.error ? "Nie udało się wysłać: " + r.error.message : "Jeśli konto z tym e-mailem istnieje, wysłaliśmy link do ustawienia nowego hasła (sprawdź też spam).";
+  };
+}
+function openRecovery(){
+  ovBox().innerHTML = `<div class="card" style="width:min(380px,94vw)"><h3>Nowe hasło</h3><div class="sub">Ustaw nowe hasło do konta.</div><input id="rnp" class="lin" type="password" autocomplete="new-password" placeholder="nowe hasło (min. 6 znaków)" style="margin-top:10px"><div class="small" id="rmsg" style="min-height:16px;margin-top:6px"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="rcx" style="flex:1">Anuluj</button><button class="btn pri" id="rok" style="flex:2">Zapisz hasło</button></div></div>`;
+  $("rcx").onclick = closeAccount;
+  $("rok").onclick = async () => { const p = $("rnp").value || ""; if (p.length < 6) { $("rmsg").textContent = "Hasło: minimum 6 znaków."; return; } $("rok").disabled = true; const r = await store.sb.auth.updateUser({password: p}); $("rok").disabled = false; if (r.error) { $("rmsg").textContent = r.error.message; return; } closeAccount(); toast("Hasło zmienione ✓"); };
+}
+function szCard(){
+  const m = {}; R.forEach(r => { const v = visits[r.id]; if (v && v.sz) Object.keys(v.sz).forEach(k => { (m[k] = m[k] || {hub:r.n, rs:[]}).rs.push(v.sz[k].r || 0); }); });
+  const a = Object.keys(m).map(k => ({k, hub:m[k].hub, r:Math.max(...m[k].rs)})).sort((x,y) => y.r - x.r || x.k.localeCompare(y.k, "pl"));
+  if (!a.length) return `<div class="card"><h3>Ranking szarlotek</h3><div class="sub">Przy szlakach do schronisk w Polsce zaznacz „Jadłem” i oceń szarlotkę. Tu pojawi się ranking.</div></div>`;
+  return `<div class="card"><h3>Ranking szarlotek</h3><div class="sub">Zjedzonych: ${a.length}</div><table>` + a.map(x => `<tr><td>${esc(x.k)}</td><td class="r" style="color:var(--warn)">${x.r ? "★".repeat(x.r) : "bez oceny"}</td></tr>`).join("") + `</table></div>`;
+}
+function renderStats(){
+  const s = stats(), W = MODE === "w";
+  const vis = R.filter(r => isVis(r.id));
+  const nv = r => visits[r.id].stays.length, rt = r => visits[r.id].r || 0, hd = r => Object.keys(visits[r.id].done).length;
+  const tb = (h, rows) => { if (!rows.length) return `<div class="sub">Brak danych. Zaznacz miejsca, w których byłeś.</div>`; const key = statScope + MODE + statRank[statScope === "c" ? "c" + MODE : MODE], open = !!RKOPEN[key], tot = rows.length, shown = open ? rows : rows.slice(0, 10);
+    return `<table><tr>${h.map((x, k) => `<th${k ? ' class="r"' : ""}>${x}</th>`).join("")}</tr>${shown.join("")}</table>${tot > 10 ? `<button class="btn" id="rkmore" data-k="${key}" style="width:100%;margin-top:8px">${open ? "Pokaż tylko top 10" : "Pokaż wszystkie (" + tot + ")"}</button>` : ""}`; };
+  const nm = r => `${flag(r.c.split(",")[0])} ${esc(r.n)}`;
+  const stars = n => n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`;
+  const OPTS = W
+    ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["km", "Największe (km tras)"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
+    : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
+  const COPTS = W ? [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by pojechali"], ["cr", "Najwyżej oceniane"]] : [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by poszli"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["cs", "Szarlotki (ranking ogólny)"]];
+  const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
+  if (!OP.some(o => o[0] === statRank[com ? ck : MODE])) statRank[com ? ck : MODE] = OP[0][0];
+  const pick = statRank[com ? ck : MODE]; if (com) loadCommunity();
+  const by = {}; R.forEach(r => { const c = r.c.split(",")[0]; (by[c] = by[c] || {t:0, v:0, m:0}); by[c].t++; if (isVis(r.id)) { by[c].v++; by[c].m += W ? r.k : hd(r); } });
+  const years = {}; vis.forEach(r => { const seen = new Set(); visits[r.id].stays.forEach(st => { const k = st.y || "bez roku"; if (W) years[k] = (years[k]||0) + 1; else if (!seen.has(k)) { seen.add(k); years[k] = (years[k]||0) + 1; } }); });
+  let rankBody = "";
+  if (pick === "visits") rankBody = tb(["#  Ośrodek", "Wizyty", "Ostatnio"], vis.slice().sort((a, b) => nv(b) - nv(a) || (lastYear(b.id) || "").localeCompare(lastYear(a.id) || "") || b.k - a.k).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${nv(r)}</td><td class="r">${lastYear(r.id) || "–"}</td></tr>`));
+  else if (pick === "hikerate") { const hr = []; vis.forEach(r => { const m = visits[r.id].hr || {}; Object.keys(m).forEach(i => { if (m[i] && r.hikes[i] && !r.hikes[i].del) hr.push({h: r.hikes[i], r, v: m[i]}); }); });
+    rankBody = tb(["#  Szlak / miejsce", "Ocena"], hr.sort((a, b) => b.v - a.v || a.h.n.localeCompare(b.h.n, "pl")).map((x, k) => `<tr><td>${k + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${stars(x.v)}</td></tr>`)); }
+  else if (pick === "rating") rankBody = tb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocena"], vis.filter(r => rt(r)).sort((a, b) => rt(b) - rt(a) || (W ? b.k - a.k : hd(b) - hd(a))).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${stars(rt(r))}</td></tr>`));
+  else if (pick === "km") rankBody = tb(["#  Ośrodek", "Trasy"], vis.slice().sort((a, b) => b.k - a.k).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${Math.round(r.k)} km</td></tr>`));
+  else if (pick === "hikes") rankBody = tb(["#  Miejsce", "Szlaki"], vis.filter(r => hd(r)).sort((a, b) => hd(b) - hd(a)).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${hd(r)} / ${r.hikes.length}</td></tr>`));
+  else if (pick === "country") rankBody = tb(["Kraj", "Byłem", W ? "Trasy" : "Szlaki"], Object.keys(by).sort((a, b) => by[b].v - by[a].v || by[b].t - by[a].t).map(c => `<tr><td>${flag(c)} ${esc(cname(c))}</td><td class="r">${by[c].v} / ${by[c].t}</td><td class="r">${Math.round(by[c].m)}${W ? " km" : ""}</td></tr>`));
+  else if (pick === "year") rankBody = tb(["Rok", W ? "Wizyty" : "Miejsca"], Object.keys(years).sort().reverse().map(y => `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y],"wizyta","wizyty","wizyt") : plur(years[y],"miejsce","miejsca","miejsc")}</td></tr>`));
+  if (com) {
+    const cm = COM[MODE], pl = x => plur(x, "osoba", "osoby", "osób"), ctb = (h, rows, empty) => rows.length ? tb(h, rows) : `<div class="sub">${empty}</div>`;
+    if (!cm) rankBody = skel(6);
+    else if (cm.err) rankBody = `<div class="sub">Ranking społeczności nie jest jeszcze włączony. Właściciel apki musi uruchomić plik SQL w Supabase.</div>`;
+    else if (pick === "cv" || pick === "cp") { const k = pick === "cv" ? "v" : "p", rows = R.filter(r => cm[r.id] && cm[r.id][k] > 0).sort((a, b) => cm[b.id][k] - cm[a.id][k] || (cm[b.id][k === "v" ? "p" : "v"] - cm[a.id][k === "v" ? "p" : "v"]) || a.n.localeCompare(b.n, "pl")).slice(0, 50);
+      rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), pick === "cv" ? "Byli" : "Chcą"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${cm[r.id][k]} ${pl(cm[r.id][k])}</td></tr>`), pick === "cv" ? "Jeszcze nikt z publicznych kont nie zaznaczył tu odwiedzin." : "Jeszcze nikt z publicznych kont nie dodał tu planów."); }
+    else if (pick === "cr") { const rr = RATE[MODE] || {}, rows = R.filter(r => rr[r.id] && rr[r.id].n > 0).sort((a, b) => rr[b.id].a - rr[a.id].a || rr[b.id].n - rr[a.id].n).slice(0, 50);
+      rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Średnia"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(rr[r.id].a)}</span> <span class="small">(${rr[r.id].n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił miejsc."); }
+    else if (pick === "cs") { const cp = COMP; if (!cp) rankBody = skel(6); else if (cp.err) rankBody = `<div class="sub">Ranking szarlotek wymaga uruchomienia pliku SQL w Supabase.</div>`;
+      else rankBody = ctb(["#  Szarlotka", "Średnia"], cp.slice().sort((a, b) => (a.a == null) - (b.a == null) || (b.a || 0) - (a.a || 0) || b.nr - a.nr || b.ate - a.ate || a.n.localeCompare(b.n, "pl")).map((x, i) => `<tr><td>${i + 1}. ${esc(x.n)}<div class="small">${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}jadło: ${x.ate}</div></td><td class="r">${x.a == null ? `<span class="small">bez ocen</span>` : `<span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.nr})</span>`}</td></tr>`), "Jeszcze nikt z publicznych kont nie zaznaczył szarlotki."); }
+    else { const hr = []; R.forEach(r => { const m = RATEH[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({h: r.hikes[i], r, a: m[i].a, n: m[i].n}); }); });
+      rankBody = ctb(["#  Szlak / miejsce", "Średnia"], hr.sort((a, b) => b.a - a.a || b.n - a.n).slice(0, 50).map((x, i) => `<tr><td>${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił szlaków."); }
+  }
+  let rankCard = com ? `<div class="card">${rankBody}</div><div class="small" style="margin:-4px 4px 8px">Liczone tylko z publicznych kont, bez nazwisk.</div>` : pick === "sz" ? szCard() : pick === "groups" ? groupsHtml() : `<div class="card">${rankBody}</div>`;
+  const planned = R.filter(r => isPlan(r.id)).length;
+  const mx = (L, f) => L.reduce((m, r) => (!m || f(r) > f(m)) ? r : m, null), shortN = r => esc(r.n.length > 22 ? r.n.slice(0, 21) + "…" : r.n);
+  const cCnt = {}; vis.forEach(r => r.c.split(",").forEach(c => { cCnt[c] = (cCnt[c] || 0) + 1; })); const favC = Object.keys(cCnt).sort((a, b) => cCnt[b] - cCnt[a])[0];
+  const hi = W ? mx(vis.filter(r => r.e), r => r.e) : null, bigR = W ? mx(vis, r => r.k) : null, yr = String(new Date().getFullYear());
+  const cards = W
+    ? [[hi ? hi.e + " m" : "–", hi ? "najwyżej: " + shortN(hi) : "najwyższy punkt"], [bigR ? Math.round(bigR.k) + " km" : "–", bigR ? "największy: " + shortN(bigR) : "największy ośrodek"], [favC ? flag(favC) + " " + cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"], [planned, "w planach"]]
+    : [[R.filter(r => isVis(r.id) && visits[r.id].stays.some(x => x.y === yr)).length, "miejsc w tym roku"], [favC ? flag(favC) + " " + cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"], [R.reduce((a, r) => a + (r.hikes || []).filter(h => !h.del).length, 0), "szlaków do zrobienia"], [planned, "w planach"]];
+  /* postęp w krajach */
+  const allC = {}; R.forEach(r => r.c.split(",").forEach(c => { allC[c] = (allC[c] || 0) + 1; }));
+  const bar = (lab, a, b, extra) => { const pc = b ? Math.min(100, Math.round(100 * a / b)) : 0; return `<div class="pg${a >= b && b ? " full" : ""}"><div class="pgt"><span>${lab}</span><b>${a}<small> / ${b}</small></b></div><div class="pgb"><i style="width:${pc}%"></i></div>${extra || ""}</div>`; };
+  const cs = Object.keys(allC).sort((a, b) => ((cCnt[b] || 0) / allC[b] - (cCnt[a] || 0) / allC[a]) || allC[b] - allC[a]), cOpen = !!RKOPEN["pgc" + MODE];
+  const cList = cs.filter(c => cCnt[c]), cRest = cs.filter(c => !cCnt[c]);
+  const cShow = cOpen ? cList.concat(cRest) : cList.length ? cList : cRest.slice(0, 5);
+  const cCard = `<div class="card pgc">${cList.length ? "" : `<div class="sub">${W ? "Zaznacz ośrodki, a tu zobaczysz, ile już zaliczyłeś w każdym kraju." : "Zaznacz miejsca, a tu zobaczysz, ile już zaliczyłeś w każdym kraju."}</div>`}${cShow.map(c => bar(flag(c) + " " + esc(cname(c)), cCnt[c] || 0, allC[c])).join("")}${(cOpen || cRest.length > (cList.length ? 0 : 5)) ? `<button class="btn" id="pgmore" style="width:100%;margin-top:8px">${cOpen ? "Pokaż tylko moje kraje" : "Pokaż wszystkie kraje (" + cs.length + ")"}</button>` : ""}</div>`;
+  if (!com && pick === "cprog") rankCard = cCard;
+  $("stats").innerHTML = `
+    <div class="big">${cards.map(c => `<div class="card"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join("")}</div>
+    <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
+    ${rankCard}</div>
+    <div class="card"><h3>Udostępnij i eksportuj</h3>
+      <div class="sub">Obraz do wrzucenia na TikToka/Instagram oraz pliki z Twoimi miejscami do map.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${W ? `<button class="btn pri" id="shrank">${IC.img} Obraz: ranking</button>` : ""}<button class="btn pri" id="shmap">${IC.img} Obraz: mapa</button></div>
+      <div class="fld" style="margin-top:12px"><label>PODSUMOWANIE SEZONU / ROKU</label><div style="display:flex;gap:8px"><select class="sel" id="shper">${periodOptions().map(o => `<option value="${o.v}">${o.label}</option>`).join("") || `<option value="">${W ? "brak wizyt" : "brak lat"}</option>`}</select><button class="btn pri" id="shyear" style="white-space:nowrap">${IC.img} Obraz</button></div><div class="small" style="margin-top:6px">${W ? "Na podstawie dodanych wizyt (rok i miesiąc). Km to suma długości tras w ośrodkach, w których byłeś." : "Na podstawie dodanych lat (i miesięcy) przy odwiedzonych miejscach."}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="exgpx">Eksport GPX</button><button class="btn" id="exkml">Eksport KML (Google My Maps)</button></div>
+      <div class="small" id="exmsg" style="margin-top:6px"></div>
+    </div>
+    ${RO ? "" : `<div class="card"><h3>Kopia zapasowa</h3>
+      <div class="sub">Zapis: ${store.mode==="db" ? "na Twoim koncie Claude (przetrwa zmianę telefonu)" : "tylko w tej przeglądarce. Zrób kopię poniżej, żeby nie stracić danych"}. Kopia obejmuje zimę i lato.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bcopy">Kopiuj dane</button><button class="btn" id="bdl">Pobierz plik</button></div>
+      <div class="fld"><label>Wklej dane, żeby je wczytać (zastąpią obecne)</label><textarea id="bimp" placeholder='{"visits":{…},"hvisits":{…}}'></textarea></div>
+      <button class="btn" id="bload">Wczytaj</button> <span class="small" id="bmsg"></span>
+    </div>`}
+    <!-- #PRZED-PUBLIKACJĄ: zweryfikować prawnie to miejsce i treść licencji (OSM/ODbL, OpenFreeMap, OpenMapTiles, Mapzen/AWS Terrain). Pełna lista w CLAUDE.md. Komentarz niewidoczny dla użytkowników. -->
+    <div class="small" style="margin:6px 4px 24px">Ośrodki: © współtwórcy OpenStreetMap / OpenSkiMap (licencja ODbL); długości tras bywają zaniżone tam, gdzie mapowanie jest niepełne. Szlaki letnie to ręcznie wybrana lista orientacyjna, czasy i trudność sprawdź w mapach turystycznych przed wyjściem.</div>
+    <div class="small" style="margin:-14px 4px 24px">Mapy: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--accent)">współtwórcy OpenStreetMap</a> (ODbL), kafelki <a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenFreeMap</a>, dane <a href="https://openmaptiles.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenMapTiles</a>, ukształtowanie terenu: Mapzen / AWS Terrain Tiles.</div>`;
+  $("rkpick").onchange = e => { statRank[com ? ck : MODE] = e.target.value; renderStats(); };
+  { const pm = $("pgmore"); if (pm) pm.onclick = () => { RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE]; renderStats(); }; }
+  { const mb = $("rkmore"); if (mb) mb.onclick = () => { RKOPEN[mb.dataset.k] = !RKOPEN[mb.dataset.k]; renderStats(); }; }
+  { const sc = $("rkscope"); if (sc) sc.onclick = e => { const b = e.target.closest("button"); if (!b) return; statScope = b.dataset.s; try { localStorage.setItem("sht_rks", statScope); } catch (x) {} renderStats(); }; }
+  $("shyear").onclick = () => { const o = periodOptions().find(x => x.v === $("shper").value); if (o) openShare("period", o); };
+  if ($("shrank")) $("shrank").onclick = () => openShare("ranking"); $("shmap").onclick = () => openShare("map");
+  $("exgpx").onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".gpx", new Blob([exportGPX()], {type:"application/gpx+xml"}), $("exmsg"));
+  $("exkml").onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".kml", new Blob([exportKML()], {type:"application/vnd.google-earth.kml+xml"}), $("exmsg"));
+  if ($("bcopy")) $("bcopy").onclick = async () => { try { await navigator.clipboard.writeText(exportJSON()); $("bmsg").textContent = "Skopiowano ✓"; } catch(e){ $("bmsg").textContent = "Nie udało się skopiować, skopiuj ręcznie z pola poniżej."; $("bimp").value = exportJSON(); } };
+  if ($("bload")) $("bload").onclick = () => {
+    try { const o = JSON.parse($("bimp").value); if (!o || typeof o.visits !== "object") throw 0;
+      wVisits = migrate(o.visits); if (o.hvisits) sVisits = migrate(o.hvisits); syncVisits(); scheduleSave(); renderAll(); $("bmsg").textContent = "Wczytano ✓"; }
+    catch(e){ $("bmsg").textContent = "To nie wygląda na poprawne dane."; } };
+  if ($("bdl")) $("bdl").onclick = () => saveBlob("ski-been-backup.json", new Blob([exportJSON(true)], {type:"application/json"}), $("bmsg"));
+}
+
+
+/* ogólne zgłoszenie błędu lub pomysłu (trafia do tabeli suggestions, jak inne zgłoszenia) */
+function openBugReport(){
+  const can = SBC && store && store.sb && store.uid;
+  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Zgłoś błąd lub pomysł</h3>
+    <div class="sub">Napisz, co nie działa albo co byś zmienił. Wersja aplikacji i telefon dołączą się same.</div>
+    ${can ? `<textarea id="bgt" rows="5" maxlength="1500" placeholder="Np. po kliknięciu X dzieje się Y…" style="width:100%;margin-top:8px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bgc" style="flex:1">Anuluj</button><button class="btn pri" id="bgs" style="flex:2">Wyślij</button></div><div class="small" id="bgm" style="margin-top:6px"></div>`
+    : `<div class="sub" style="margin-top:8px">Żeby wysłać zgłoszenie, zaloguj się (ikona osób u góry).</div><button class="btn" id="bgc" style="width:100%;margin-top:10px">Zamknij</button>`}</div>`;
+  $("bgc").onclick = closeAccount; const t = $("bgt"); if (!t) return; setTimeout(() => t.focus(), 50);
+  $("bgs").onclick = async () => { const v = t.value.trim(); if (v.length < 3) { $("bgm").textContent = "Napisz kilka słów."; return; } $("bgs").disabled = true;
+    try { const {error} = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: MODE, name: ("Zgłoszenie: " + v.split("\n")[0]).slice(0, 120), country: "", note: (v + " · " + APPV + " · " + navigator.userAgent.slice(0, 160)).slice(0, 1900)});
+      if (error) throw error; closeAccount(); toast("Wysłano, dzięki!"); track("zgloszenie"); } catch (e) { $("bgs").disabled = false; $("bgm").textContent = "Nie udało się wysłać. Spróbuj jeszcze raz."; } };
+}
+/* analityka: anonimowa (GoatCounter, bez cookies). Pusta nazwa = wyłączona. */
+const GC = "";
+function track(ev){ try { if (!GC || !window.goatcounter || !window.goatcounter.count) return; window.goatcounter.count({path: "ev-" + ev, title: ev, event: true}); } catch (e) {} }
+if (GC && !/localhost|127\.0\.0\.1/.test(location.hostname)) { const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = "https://" + GC + ".goatcounter.com/count"; document.head.append(sc); }

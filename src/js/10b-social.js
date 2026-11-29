@@ -1,0 +1,183 @@
+/* === znajomi, powiadomienia, skrzynka (SOC, Supabase RPC) === */
+function accountCard(){
+  if (!SBC || !window.supabase) return "";
+  const on = store.mode === "sb" || !!store.authed;
+  return `<div class="card">` + (on ? `<h3>Konto</h3>` : "") + (on
+    ? `<div class="sub">Zalogowano jako <b>${esc((store.prof && store.prof.username) ? "@" + store.prof.username : (store.name || "konto"))}</b>. E-mail służy tylko do awaryjnego resetu hasła. Dane zapisują się tylko na koncie, więc masz to samo na telefonie i komputerze.</div>${(() => { const p = store.prof || {}; const link = p.username && p.is_public !== false ? location.origin + location.pathname + "#u/" + p.username : ""; return `<div class="fld" style="margin-top:12px"><label>NAZWA UŻYTKOWNIKA (żeby inni Cię znaleźli)</label><div style="display:flex;gap:8px"><input id="uname" class="lin" value="${esc(p.username || "")}" placeholder="np. bartek_ski" autocapitalize="none" style="flex:1"><button class="btn pri" id="usave">Zapisz</button></div></div><div class="fld" style="margin-top:12px"><label>WIDOCZNOŚĆ KONTA</label><div class="seg big" id="upriv"><button data-v="1" class="${p.is_public !== false ? "on" : ""}">Publiczne</button><button data-v="0" class="${p.is_public === false ? "on" : ""}">Prywatne</button></div><div class="small" id="uprivd" style="margin-top:6px">${p.is_public === false ? "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący." : "Każdy może Cię obserwować i zobaczyć Twoją mapę."}</div></div><div class="small" style="margin:6px 0">Twoje notatki i gwiazdki pokazują się jako opinie na kartach miejsc i pomagają innym.</div><div class="small" id="umsg" style="min-height:16px"></div>${link ? `<div class="small" style="word-break:break-all">Twój link: ${esc(link)} <button class="btn sm" id="ucopy">${navigator.share ? "Udostępnij" : "Kopiuj"}</button></div>` : ""}`; })()}${store.admin ? `<button class="btn" id="ladm" style="width:100%;margin-top:10px">${IC.tool} Zgłoszone miejsca (admin)</button>` : ""}<button class="btn" id="lrfsh" style="width:100%;margin-top:10px">↻ Odśwież dane z konta</button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn bad" id="lout" style="flex:1">Wyloguj</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div>`
+    : `<div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
+       <div class="sub" style="margin-bottom:14px" id="lgs">Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze.</div></div>
+       <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="margin-bottom:8px;display:none">
+       <input id="lemail" class="lin" type="email" inputmode="email" autocomplete="email" placeholder="e-mail (tylko do resetu hasła)">
+       <input id="lpass" class="lin" type="password" autocomplete="current-password" placeholder="hasło (min. 6 znaków)" style="margin-top:8px">
+       <div style="display:flex;gap:8px"><button class="btn pri lbtn" id="lin" style="flex:1">Zaloguj</button><button class="btn pri lbtn" id="lup" style="flex:1;display:none">Załóż konto</button></div>
+       <button class="btn lcl" id="lsend" style="margin-top:8px;font-size:13px">Nie pamiętam hasła</button>
+       <button class="btn lcl" id="lsw" type="button" style="margin-top:4px;font-size:13px">Nie masz konta? Załóż konto</button>
+       <div class="small" id="lmsg" style="margin-top:10px;text-align:center;min-height:16px"></div>
+       <div class="small" style="margin-top:6px;text-align:center">Po nicku inni Cię znajdą. E-mail jest używany tylko awaryjnie, do resetu hasła. Jeśli konto jest puste, dołączą do niego dane wpisane w tej przeglądarce.</div>
+       <button class="btn lcl" id="lclose">Zamknij</button>`) + `</div>`;
+}
+function updateAcct(){
+  const b = $("acct"); if (!b) return;
+  if (!SBC || !window.supabase) { b.style.display = "none"; return; }
+  b.style.display = ""; const on = store.mode === "sb" || !!store.authed;
+  b.innerHTML = IC.user; b.title = on ? "Profil: " + ((store.prof && store.prof.username) ? "@" + store.prof.username : (store.name || "konto")) : "Zaloguj się"; b.setAttribute("aria-label", b.title); b.classList.toggle("on", on); updateBell(); { const rb = $("rfsh"); if (rb) rb.style.display = store.mode === "sb" ? "" : "none"; }
+}
+/* znajomi, zaproszenia, powiadomienia */
+const SOC = {followers: [], friends: [], inReq: [], outReq: [], inInv: [], outInv: [], notes: [], seen: false, ov: "", sig: "", fsig: "", tk: 0, err: "", newIds: new Set(), rt: null};
+const ago = d => { const x = (Date.now() - new Date(d).getTime()) / 1000; return x < 60 ? "teraz" : x < 3600 ? Math.floor(x / 60) + " min temu" : x < 86400 ? Math.floor(x / 3600) + " godz. temu" : Math.floor(x / 86400) + " dn. temu"; };
+const socOn = () => !!(SBC && window.supabase && store.sb && store.authed && store.mode === "sb" && !RO);
+const SOCERR = {"user not found": "Nie ma takiego użytkownika.", "set username first": "Najpierw ustaw nazwę użytkownika w koncie.", "that is you": "To Ty.", "already member": "Ta osoba już jest w wyjeździe.", "only owner invites": "Zapraszać może tylko właściciel wyjazdu.", "no such request": "To zaproszenie już nie jest aktualne.", "no such invite": "To zaproszenie już nie jest aktualne."};
+async function socAct(rpc, args){
+  try { const r = await store.sb.rpc(rpc, args); if (r.error) throw r.error; return r.data == null ? true : r.data; }
+  catch(e){ const m = String((e && e.message) || e); toast(SOCERR[m] || ("Nie udało się: " + m.slice(0, 70))); return null; }
+}
+async function sendFriendReq(u){
+  const r = await socAct("send_friend_request", {uname: u});
+  if (r) { toast(r === "following" ? "Obserwujesz @" + u + " ✓" : r === "already" ? "Już obserwujesz @" + u : "Wysłano prośbę do @" + u + ". Czeka na akceptację."); await socLoad(); }
+  return r;
+}
+function updateBell(){
+  const b = $("bell"); if (!b) return;
+  const on = !!(SBC && window.supabase && store && store.authed && !RO); b.style.display = on ? "" : "none";
+  const n = SOC.inReq.length + SOC.inInv.length + SOC.notes.filter(x => !x.read && x.kind !== "friend_req" && x.kind !== "trip_inv").length, g = $("bdg");
+  if (g) { g.style.display = n ? "flex" : "none"; g.textContent = n > 9 ? "9+" : String(n); }
+  b.title = n ? "Powiadomienia (" + n + ")" : "Powiadomienia";
+}
+async function socLoad(){
+  if (!socOn()) { updateBell(); return; }
+  const tk = ++SOC.tk;
+  try {
+    const me = String((store.prof && store.prof.username) || "").toLowerCase(), sb = store.sb;
+    const [a, b, c0, c1] = await Promise.all([sb.from("friend_requests").select("*"), sb.from("trip_invites").select("*").eq("status", "pending"), sb.from("notifications").select("*").eq("read", false).order("created_at", {ascending: false}), sb.from("notifications").select("*").eq("read", true).order("created_at", {ascending: false}).limit(25)]);
+    if (tk !== SOC.tk) return;
+    const er = a.error || b.error || c0.error || c1.error, c = {data: [...(c0.data || []), ...(c1.data || [])]};
+    if (er) { SOC.err = String(er.message || er.code || "błąd"); updateBell(); return; }
+    SOC.err = "";
+    const fr = a.data || [], iv = b.data || [], low = x => String(x || "").toLowerCase();
+    SOC.friends = fr.filter(r => r.status === "accepted" && low(r.from_name) === me).map(r => low(r.to_name)).sort();
+    SOC.followers = fr.filter(r => r.status === "accepted" && low(r.to_name) === me).map(r => low(r.from_name)).sort();
+    SOC.inReq = fr.filter(r => r.status === "pending" && low(r.to_name) === me);
+    SOC.outReq = fr.filter(r => r.status === "pending" && low(r.from_name) === me);
+    SOC.inInv = iv.filter(r => low(r.to_name) === me); SOC.outInv = iv.filter(r => low(r.from_name) === me);
+    const key = n => n.id + "|" + n.created_at, known = new Set(SOC.notes.map(key));
+    SOC.notes = c.data;
+    const fresh = SOC.seen ? SOC.notes.filter(n => !n.read && !known.has(key(n))) : [];
+    SOC.seen = true;
+    if (fresh.length) {
+      toast(fresh[0].text + (fresh.length > 1 ? "  (+" + (fresh.length - 1) + ")" : ""));
+      fresh.forEach(n => SOC.newIds.add(n.id));
+      if (fresh.some(n => /^trip_/.test(n.kind) && n.kind !== "trip_inv")) loadShared(true);
+    }
+    if (!SOC.migrated && (store.friends || []).length) { SOC.migrated = true; const old = (store.friends || []).map(x => String(x).toLowerCase()).filter(x => x && x !== me && !SOC.friends.includes(x)); setFriends([]); for (const u of old) { try { await store.sb.rpc("send_friend_request", {uname: u}); } catch(e){} } socLoad(); return; }
+    if (SOC.friends.join(",") !== SOC.fsig) { SOC.fsig = SOC.friends.join(","); loadFriendsData(); }
+    updateBell();
+    const sig = JSON.stringify([SOC.friends, SOC.inReq.map(r => r.id), SOC.outReq.map(r => r.id), SOC.inInv.map(r => r.id), SOC.outInv.map(r => r.id), SOC.notes.map(key)]);
+    if (sig !== SOC.sig) { SOC.sig = sig; redrawSoc(); }
+  } catch(e){ if (tk === SOC.tk) { SOC.err = String((e && e.message) || e); updateBell(); } }
+}
+function redrawSoc(){
+  const ov = $("acctov"); if (!ov || ov.style.display === "none") return;
+  if (SOC.ov === "inbox") { ov.innerHTML = inboxCard(); bindInbox(); }
+  else if (SOC.ov === "friends") { const ae = document.activeElement; if (ae && ae.id === "fsq") return; const q = ($("fsq") && $("fsq").value) || ""; openFriends(); if (q) { $("fsq").value = q; $("fsgo").click(); } }
+  else if (SOC.ov === "share") { const m = $("tmm"); if (m && !SOC.shareRedraw) return; if (SOC.shareRedraw) SOC.shareRedraw(); }
+}
+function socStart(){
+  socLoad();
+  if (SOC.iv) return; SOC.iv = setInterval(() => { if (!document.hidden) socLoad(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") socLoad(); });
+  window.addEventListener("focus", () => socLoad());
+}
+function socRealtime(){
+  try { if (SOC.rt || !store.sb || !store.sb.channel) return; SOC.rt = store.sb.channel("notif-" + store.uid).on("postgres_changes", {event: "*", schema: "public", table: "notifications", filter: "user_id=eq." + store.uid}, () => socLoad()).subscribe(); } catch(e){}
+}
+function groupNotes(L){
+  const G = [], idx = {}, LB = {trip_comment: "komentarz", trip_item: "nowy cel", trip_cost: "wydatek", trip_edit: "zmiana"};
+  L.forEach(n => {
+    if (!LB[n.kind]) { G.push(n); return; }
+    const k = n.ref + "|" + (n.read ? 1 : 0); let g = idx[k];
+    if (!g) { g = idx[k] = {id: n.id, ids: [], kind: n.kind, ref: n.ref, read: n.read, created_at: n.created_at, who: [], what: [], nm: ((n.text || "").match(/„(.*)”/) || [])[1] || "Wyjazd", cnt: 0}; G.push(g); }
+    g.ids.push(n.id); g.cnt++; const u = ((n.text || "").match(/^@(\S+)/) || [])[1]; if (u && !g.who.includes(u)) g.who.push(u); if (!g.what.includes(LB[n.kind])) g.what.push(LB[n.kind]);
+    if (n.created_at > g.created_at) g.created_at = n.created_at;
+  });
+  G.forEach(g => { if (g.ids) { g.text = g.cnt === 1 && g.who.length ? "@" + g.who[0] + " wprowadził(a) zmianę w wyjeździe „" + g.nm + "”: " + g.what[0] : "Zmiany w wyjeździe „" + g.nm + "”: " + g.what.join(", ") + (g.who.length ? " · " + g.who.map(x => "@" + x).join(", ") : ""); g.kind = "trip_edit"; } });
+  return G.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+}
+function followBack(n){
+  if (n.kind !== "follow" || !n.ref) return "";
+  const u = String(n.ref).toLowerCase(), fl = new Set([...(store.friends || []), ...SOC.friends].map(x => String(x).toLowerCase()));
+  if (fl.has(u)) return `<span class="small" style="flex:none;color:var(--ok)">obserwujesz ✓</span>`;
+  if ((SOC.outReq || []).some(r => String(r.to_name).toLowerCase() === u && r.status !== "accepted")) return `<span class="small" style="flex:none">prośba wysłana</span>`;
+  return `<button class="btn sm pri fbk" data-u="${esc(u)}" style="flex:none">Zaobserwuj też</button>`;
+}
+function inboxCard(){
+  const acts = [
+    ...SOC.inReq.map(r => `<div class="frow"><span>🤝 <b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</span><span style="display:flex;gap:6px;flex:none"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></span></div>`),
+    ...SOC.inInv.map(r => `<div class="frow"><span>👥 <b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu „${esc(r.trip_name || "Wyjazd")}”</span><span style="display:flex;gap:6px;flex:none"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></span></div>`)];
+  const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv")), nw = notes.filter(n => !n.read), old = notes.filter(n => n.read);
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Powiadomienia</h3>
+    ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
+    ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div>${acts.join("")}` : ""}
+    <div class="sech">Aktywność</div>
+    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}"><i class="dot"></i><div style="flex:1;min-width:0"><div>${esc(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.read ? " · ✓ widziane" : ""}</div></div>${followBack(n)}</div>`; return (nw.length ? `<div class="small" style="margin:6px 0 2px;font-weight:700">Nowe (${nw.length})</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="small" style="margin:10px 0 2px;color:var(--mute)">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}
+    <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
+}
+function bindInbox(){
+  const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("fra"); if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); });
+  document.querySelectorAll("#acctov .tia,#acctov .tid").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("tia"); if (await socAct("respond_trip_invite", {iid: b.dataset.id, acc})) { toast(acc ? "Dołączono do wyjazdu ✓" : "Odrzucono"); if (acc) await loadShared(true); } await socLoad(); });
+  document.querySelectorAll("#acctov .fbk").forEach(b => b.onclick = async e => { e.stopPropagation(); b.disabled = true; b.textContent = "…"; await sendFriendReq(b.dataset.u); if (SOC.ov === "inbox") { const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } } });
+  document.querySelectorAll("#acctov .nrow").forEach(r => r.onclick = () => {
+    const k = r.dataset.k, id = r.dataset.r;
+    if (/^trip_/.test(k)) { const tj = SHT.find(x => x.id === id); closeAccount(); if (tj) { if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s"); tripOpen = id; } show("wyjazdy"); renderTrips(); }
+    else if (k === "friend_ok" || k === "follow") openFriends();
+  });
+}
+async function openInbox(){
+  if (!socOn()) return;
+  SOC.ov = "inbox"; SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
+  const ov = ovBox(); ov.innerHTML = inboxCard(); ov.scrollTop = 0; bindInbox();
+  const ids = SOC.notes.filter(n => !n.read).map(n => n.id);
+  if (ids.length) { SOC.notes.forEach(n => { n.read = true; }); updateBell(); try { await store.sb.from("notifications").update({read: true}).in("id", ids); } catch(e){} }
+  socLoad();
+}
+function friendsCard(){
+  if (!(SBC && window.supabase && store.sb)) return `<div class="card"><h3>Obserwowani</h3><div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div><div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
+  const F = SOC.friends, fr = (u, btns, sub) => `<div class="frow"><span>@${esc(u)}${sub ? ` <span class="small">· ${sub}</span>` : ""}</span><span style="display:flex;gap:6px;flex:none">${btns}</span></div>`;
+  const tab = SOC.ftab === "ers" ? "ers" : "ing", nIn = SOC.inReq.length;
+  const ing = `<div class="sub">Wyszukaj kogoś po nazwie użytkownika. Publiczne konto obserwujesz od razu, a prywatne dopiero po akceptacji właściciela. Na karcie miejsca zobaczysz, kto z obserwowanych tam był.</div>
+    ${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
+    ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
+    ${store.authed && store.prof && store.prof.username ? `<button class="btn" id="fshare" style="width:100%;margin-bottom:10px">${navigator.share ? "Wyślij" : "Skopiuj"} link do mojej mapy</button>${store.prof.is_public === false ? `<div class="small" style="margin:-6px 0 10px">Masz konto prywatne, więc link pokaże mapę tylko osobom, które zaakceptujesz.</div>` : ""}` : ""}
+    <div style="display:flex;gap:8px"><input id="fsq" class="lin" placeholder="nazwa użytkownika" autocapitalize="none" style="flex:1"><button class="btn pri" id="fsgo">Szukaj</button></div><div id="fsres" class="small" style="margin:8px 0"></div>
+    ${F.length ? F.map(u => fr(u, `<button class="btn sm pri fgo" data-u="${esc(u)}">Zobacz</button><button class="btn sm bad ffr" data-u="${esc(u)}">Przestań</button>`)).join("") : `<div class="small">Jeszcze nikogo. Wyszukaj kogoś powyżej.</div>`}
+    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div>${SOC.outReq.map(r => fr(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}` : ""}`;
+  const ers = `<div class="sub">Osoby, które Cię obserwują. Możesz usunąć kogoś z obserwujących.</div>
+    ${nIn ? `<div class="sech">Prośby o obserwowanie Ciebie</div>${SOC.inReq.map(r => fr(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`)).join("")}<div class="sech">Obserwujący</div>` : ""}
+    ${SOC.followers.length ? SOC.followers.map(u => fr(u, `<button class="btn sm fgo" data-u="${esc(u)}">Zobacz</button><button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`)).join("") : `<div class="small">Nikt Cię jeszcze nie obserwuje.</div>`}`;
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Obserwowani</h3>
+    <div class="seg big" id="ftabs" style="margin:6px 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}${nIn ? ` <span class="bdg" style="position:static;display:inline-block;margin-left:3px">${nIn}</span>` : ""}</button></div>
+    ${tab === "ing" ? ing : ers}
+    <div style="margin-top:12px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
+}
+function bindFriends(){
+  const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  { const sh = $("fshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username); }
+  document.querySelectorAll("#ftabs button").forEach(b => b.onclick = () => { SOC.ftab = b.dataset.t; openFriends(); });
+  document.querySelectorAll("#acctov .fgo").forEach(b => b.onclick = () => openProfile(b.dataset.u));
+  const reopen = q => { openFriends(); if (q) { $("fsq").value = q; $("fsgo").click(); } }, curq = () => ($("fsq") && $("fsq").value) || "";
+  document.querySelectorAll("#acctov .ffl").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_follower", {uname: b.dataset.u}); await socLoad(); reopen(q); });
+  document.querySelectorAll("#acctov .ffr").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
+  document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { const q = curq(), acc = b.classList.contains("fra"); b.disabled = true; if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); reopen(q); });
+  const fg = $("fsgo"); if (fg) { const go = async () => {
+    const q = ($("fsq").value || "").trim().toLowerCase().replace(/^@/, ""), m = $("fsres"); if (q.length < 2) { m.textContent = "Wpisz co najmniej 2 znaki."; return; }
+    m.textContent = "Szukam…";
+    try { const r = await store.sb.rpc("find_users", {q}); if (r.error) throw r.error;
+      m.innerHTML = (r.data || []).length ? r.data.map(x => { const u = String(x.username).toLowerCase(), isF = SOC.friends.includes(u), out = SOC.outReq.find(y => String(y.to_name).toLowerCase() === u), inn = SOC.inReq.find(y => String(y.from_name).toLowerCase() === u);
+        const act = isF ? `<button class="btn sm ffr2" data-u="${esc(u)}">Obserwujesz ✓</button>` : out ? `<button class="btn sm ffr2" data-u="${esc(u)}">Wysłano · anuluj</button>` : store.authed ? `<button class="btn sm pri fiv" data-u="${esc(u)}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>` : "";
+        return `<div class="frow"><span>@${esc(x.username)}${x.is_public === false ? ` <span class="small">· prywatne ${IC.lock}</span>` : ""}</span><span style="display:flex;gap:6px;flex:none">${x.is_public !== false || isF ? `<button class="btn sm fgo2" data-u="${esc(x.username)}">Zobacz</button>` : ""}${act}</span></div>`; }).join("") : "Nikogo nie znaleziono.";
+      m.querySelectorAll(".fgo2").forEach(b => b.onclick = () => openProfile(b.dataset.u));
+      m.querySelectorAll(".fiv").forEach(b => b.onclick = async () => { b.disabled = true; await sendFriendReq(b.dataset.u); reopen(q); });
+      m.querySelectorAll(".ffr2").forEach(b => b.onclick = async () => { b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
+    } catch(e){ m.textContent = "Nie udało się wyszukać: " + String((e && e.message) || e).slice(0,70); } };
+    fg.onclick = go; $("fsq").onkeydown = e => { if (e.key === "Enter") go(); }; }
+}
