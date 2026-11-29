@@ -822,3 +822,8 @@ body.mlon .maplibregl-ctrl-attrib{display:none!important}
 #sheet .hbtns .hgear .ic{width:20px;height:20px;fill:currentColor;stroke:none}
 #sheet .hbtns .hclose .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #sheet .hbtns button:focus-visible{outline:2px solid var(--accent)}
+
+#sheet .offl{min-height:52px;margin:12px 0 0;padding:0 18px;border-radius:14px;font-size:16px;font-weight:700;box-sizing:border-box}
+#sheet .two{margin-top:10px}
+#sheet .two .btn{min-height:52px;padding:0 12px;border-radius:14px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+#sheet .hero.hsil{padding-right:56px}#sheet .hero.hsil:has(.hgear){padding-right:92px}
