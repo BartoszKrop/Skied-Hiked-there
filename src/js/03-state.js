@@ -200,7 +200,7 @@ async function initSb(){
   store = {mode:"local", sb, uid:null, email:"", name:"", rev:""};
   setSaveState("zapis: ta przeglądarka");
   updateAcct(); $("acct").onclick = openAccount; renderStats(); loadExtra(); loadRatings();
-  try { if (!RO && sessionStorage.getItem("skibeen.openlogin") === "1") { sessionStorage.removeItem("skibeen.openlogin"); setTimeout(() => { if (!store.authed) openAccount(); }, 700); } } catch(e){}
+  try { if (!RO && sessionStorage.getItem("skibeen.openlogin") === "1") { sessionStorage.removeItem("skibeen.openlogin"); sessionStorage.setItem("skibeen.haveacct", "1"); setTimeout(() => { if (!store.authed) openAccount(); }, 700); } } catch(e){}
   if (RO) loadRO();
   try { const hp = new URLSearchParams((location.hash||"").replace(/^#/,"") + "&" + (location.search||"").replace(/^\?/,"")); const er = hp.get("error_description") || hp.get("error"); if (er) { setSaveState("logowanie nie wyszło: " + decodeURIComponent(er.replace(/\+/g," ")).slice(0,90)); history.replaceState(null,"",location.pathname); } } catch(e){}
   sb.auth.onAuthStateChange((ev, ses) => {

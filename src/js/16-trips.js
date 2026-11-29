@@ -804,6 +804,8 @@ try { applyTheme(); setTimeout(buildFx, 0); matchMedia('(prefers-color-scheme: l
 
 /* pierwsze uruchomienie: wybór zima / lato */
 function welcomePick(){
+  /* konto: po „Mam już konto” albo przy zapisanej sesji nie pytamy „od czego zaczynasz” */
+  try { if (!RO && (sessionStorage.getItem("skibeen.haveacct") === "1" || Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)))) { offerTour(false); return; } } catch (e) {}
   try { if (localStorage.getItem("skibeen.tour") === "1" || localStorage.getItem("skibeen.picked") === "1" || RO || Object.keys(wVisits).length + Object.keys(sVisits).length) { offerTour(false); return; } } catch (e) { offerTour(false); return; }
   if ($("wpick")) return; try { if (!sessionStorage.getItem("skibeen.join")) show("mapa"); } catch (e) {} const o = document.createElement("div"); o.id = "wpick";
   o.innerHTML = `<div class="wpc"><h2>Od czego zaczynasz?</h2><p>Zaznaczasz miejsca, w których już byłeś, i planujesz kolejne.</p>

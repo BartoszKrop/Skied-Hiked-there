@@ -162,7 +162,7 @@ function tr(s){
   if (LANG === "pl" || !s || typeof s !== "string") return s;
   if (trC.has(s)) return trC.get(s);
   const m0 = s.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m0[2], T = I18N[LANG]; let r = T[core]; if (r === undefined) r = T[core.replace(/\s+/g, " ")]; if (r === undefined && core.includes("\n")) r = core.split("\n").map(x => tr(x)).join("\n");
-  if (r === undefined) { for (const p of I18P) if (core.startsWith(p[0])) { r = (LANG === "en" ? p[1] : LANG === "it" ? (I18PIT[p[0]] || p[1]) : p[2]) + core.slice(p[0].length); break; } }
+  if (r === undefined) { for (const p of I18P) if (core.startsWith(p[0])) { r = (LANG === "en" ? p[1] : LANG === "it" ? (I18PIT[p[0]] || p[1]) : p[2]) + (T[core.slice(p[0].length)] !== undefined ? T[core.slice(p[0].length)] : core.slice(p[0].length)); break; } }
   if (r === undefined && core.includes(" · ")) r = core.split(" · ").map(x => { const q = T[x] !== undefined ? T[x] : trSeg(x); return q; }).join(" · ");
   if (r === undefined) r = trSeg(core);
   if (r === core) { for (const k of I18L) if (core.includes(k)) { r = core.split(k).join(T[k]); break; } }
