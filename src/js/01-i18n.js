@@ -343,3 +343,6 @@ Zachodnia|West|West|Ovest`;
   R.split("\n").forEach(l => { const p = l.split("|"); if (p.length === 4) { I18N.en[p[0]] = p[1]; I18N.de[p[0]] = p[2]; I18N.it[p[0]] = p[3]; } });
 })();
 Object.assign(I18N.en, {"Pełny ekran": "Full screen"}); Object.assign(I18N.de, {"Pełny ekran": "Vollbild"}); Object.assign(I18N.it, {"Pełny ekran": "Schermo intero"});
+Object.assign(I18N.en, {"Dla kogo? ": "For whom? ", "(puste = dla wszystkich)": "(empty = for everyone)", "DLA KOGO? (PUSTE = DLA WSZYSTKICH)": "FOR WHOM? (EMPTY = FOR EVERYONE)", "· dla: ": "· for: "});
+Object.assign(I18N.de, {"Dla kogo? ": "Für wen? ", "(puste = dla wszystkich)": "(leer = für alle)", "DLA KOGO? (PUSTE = DLA WSZYSTKICH)": "FÜR WEN? (LEER = FÜR ALLE)", "· dla: ": "· für: "});
+Object.assign(I18N.it, {"Dla kogo? ": "Per chi? ", "(puste = dla wszystkich)": "(vuoto = per tutti)", "DLA KOGO? (PUSTE = DLA WSZYSTKICH)": "PER CHI? (VUOTO = PER TUTTI)", "· dla: ": "· per: "});
