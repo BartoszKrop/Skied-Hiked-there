@@ -897,3 +897,11 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 #splash .spf,#splash .spdot,#splash .spr{display:none}
 #splash .sst{opacity:.8}#splash .sst:nth-of-type(3n){opacity:.45}#splash .sst:nth-of-type(5n){opacity:1}
 #splash .spsum .c1{top:37%}#splash .spsum .c2{top:28%}
+
+#splash .spmw{position:absolute;left:-20%;top:6%;width:110%;height:46%;transform:rotate(-24deg);background:radial-gradient(ellipse 50% 22% at 50% 50%,rgba(150,185,255,.16),rgba(150,185,255,.06) 55%,transparent 75%);pointer-events:none;filter:blur(6px)}
+#splash .sst{background:#e8f0ff;opacity:.7}
+#splash .sst:nth-of-type(4n+1){background:#fff4dc}
+#splash .sst:nth-of-type(5n+2){background:#bcd4ff}
+#splash .sst:nth-of-type(3n){opacity:.4}
+#splash .sst[style*="--s:3px"]{opacity:1;box-shadow:0 0 6px 1px rgba(200,220,255,.55)}
+#splash .sst[style*="--s:2px"]{box-shadow:0 0 3px rgba(200,220,255,.4)}
