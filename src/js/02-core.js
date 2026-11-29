@@ -48,7 +48,7 @@ const useCap = n => (window.claude && claude.use) ? claude.use(n) : Promise.reso
 const DIFF = ["łatwa","średnia","trudna"];
 let hkDir = 1; try { hkDir = localStorage.getItem("sht-hkdir") === "-1" ? -1 : 1; } catch (e) {}
 function toggleHkDir(){ hkDir = -hkDir; try { localStorage.setItem("sht-hkdir", String(hkDir)); } catch (e) {} renderSheet(); }
-function hikeOrder(r){ const ix = r.hikes.map((h, i) => i); if (r.id === "h-camino") return ix; const dv = h => { const k = DIFF.indexOf(h.d); return k < 0 ? 1 : k; }; return ix.sort((a, b) => (dv(r.hikes[a]) - dv(r.hikes[b])) * hkDir || a - b); }
+function hikeOrder(r){ const ix = r.hikes.map((h, i) => i); if (r.id === "h-camino") return ix; const dv = h => { const k = DIFF.indexOf(h.d); return k < 0 ? 1 : k; }; const rt = i => { const q = (typeof RATEH !== "undefined" && RATEH[r.id]) ? RATEH[r.id][i] : null; return q && q.n ? q : null; }; return ix.sort((a, b) => (dv(r.hikes[a]) - dv(r.hikes[b])) * hkDir || ((rt(b) ? rt(b).a : -1) - (rt(a) ? rt(a).a : -1)) || ((rt(b) ? rt(b).n : 0) - (rt(a) ? rt(a).n : 0)) || a - b); }
 const MONTHS = ["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
 const SHORT = ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
 const cy = new Date().getFullYear();
