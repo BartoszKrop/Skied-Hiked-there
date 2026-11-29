@@ -10,7 +10,7 @@ function geoOrder(a){
   return out;
 }
 /* ---------- lista ---------- */
-let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
+let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fMinN = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
 const PT_NAMES = ["", "budżetowy", "średni", "drogi", "burżujski"];
 const PT_TOP = /zermatt|st\.? moritz|courchevel|tignes|val d.is[eè]re|4 vall[eé]es|verbier|lech|z[uü]rs|cortina|kitz|gstaad|meg[eè]ve|m[eé]ribel|val thorens|davos|klosters|parsenn|crans-montana|st\. anton/i;
 function priceTier(r){
@@ -52,8 +52,9 @@ async function wxAllLoad(){
   return WXL;
 }
 const passF = r => passF0(r) && (!RO || showAll || fStat === "no" || marked(r.id)); /* na cudzym profilu filtry zawężają jego miejsca (chyba że pokazujesz wszystkie) */
-const passF0 = r => (fStat==="all" || (fStat==="mine" && (marked(r.id) || !!fQ)) || (fStat==="yes" && isVis(r.id)) || (fStat==="plan" && isPlan(r.id)) || (fStat==="no" && !visits[r.id]) || (fStat==="fp" && friendsPlan(r.id).length > 0) || (fStat==="tog" && isPlan(r.id) && friendsPlan(r.id).length > 0) || (fStat==="pfv" && isPlan(r.id) && !isVis(r.id) && friendsAt(r.id).length > 0) || (fStat==="fv" && !isVis(r.id) && friendsAt(r.id).length > 0)) && (!fCountry || r.c.split(",").includes(fCountry)) && (!fMinKm || r.k >= fMinKm) && (!fMinEl || (r.e || 0) >= fMinEl) && (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) && (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) && (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) && (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) && (MODE === "w" || (filmMode ? ((r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm))) : !r.fo)) && wxOk(r);
-const filtN = () => !!fCat + !!fWx + !!fWs + !!fWc + (fStat !== "all" && fStat !== "mine") + !!fCountry + !!fGroup + !!fMinKm + !!fMinEl + !!fMinR + !!fPrice;
+const nOk = r => { const k = fMinN; if (MODE === "w") { const q = rateOf(r.id); return !!(q && q.n >= k); } const hh = RATEH[r.id] || {}; return (r.hikes || []).some((h, i) => !h.del && hh[i] && hh[i].n >= k); };
+const passF0 = r => (fStat==="all" || (fStat==="mine" && (marked(r.id) || !!fQ)) || (fStat==="yes" && isVis(r.id)) || (fStat==="plan" && isPlan(r.id)) || (fStat==="no" && !visits[r.id]) || (fStat==="fp" && friendsPlan(r.id).length > 0) || (fStat==="tog" && isPlan(r.id) && friendsPlan(r.id).length > 0) || (fStat==="pfv" && isPlan(r.id) && !isVis(r.id) && friendsAt(r.id).length > 0) || (fStat==="fv" && !isVis(r.id) && friendsAt(r.id).length > 0)) && (!fCountry || r.c.split(",").includes(fCountry)) && (!fMinKm || r.k >= fMinKm) && (!fMinEl || (r.e || 0) >= fMinEl) && (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) && (!fMinN || nOk(r)) && (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) && (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) && (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) && (MODE === "w" || (filmMode ? ((r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm))) : !r.fo)) && wxOk(r);
+const filtN = () => !!fCat + !!fWx + !!fWs + !!fWc + (fStat !== "all" && fStat !== "mine") + !!fCountry + !!fGroup + !!fMinKm + !!fMinEl + !!fMinR + !!fMinN + !!fPrice;
 const mainCountries = () => ["PL", "AT", "CH", "IT", "FR", "DE", "SI"].concat(MODE === "w" ? [] : ["NZ", "CA", "KG", "IS", "NO", "US", "GL"]);
 function buildCountrySelect(){
   const cs = {}; R.forEach(r => r.c.split(",").forEach(c => cs[c] = (cs[c]||0) + 1));
@@ -97,6 +98,7 @@ function initListControls(){
   fixWxOpts(MODE);
   document.querySelectorAll(".legend [data-c]").forEach(sp => sp.onclick = () => legToggle(sp.dataset.c)); { const fb = $("mfrm"); if (fb) fb.onclick = () => { const o = ["n"].concat(Object.keys(FRD).length ? ["f"] : [], ["m"]); setView(o[(o.indexOf(viewVal()) + 1) % o.length]); }; document.querySelectorAll(".legend span.lgf[data-f]").forEach(c => c.onclick = () => { if (frOff.has(c.dataset.f)) frOff.delete(c.dataset.f); else frOff.add(c.dataset.f); legSync(); applyVB(); }); } legSync();
   $("fminr").addEventListener("change", e => { fMinR = +e.target.value; renderList(); mapRefresh(); });
+  $("fminn").addEventListener("change", e => { fMinN = +e.target.value; renderList(); mapRefresh(); });
   $("fminkm").addEventListener("change", e => { fMinKm = +e.target.value; renderList(); mapRefresh(); });
   $("fminel").addEventListener("change", e => { fMinEl = +e.target.value; renderList(); mapRefresh(); });
   $("fstat").addEventListener("change", e => {
@@ -112,7 +114,7 @@ function initListControls(){
   });
 }
 function emptyFix(){
-  const F = {fstat:[() => fStat, v => { fStat = v; }, "all"], fcountry:[() => fCountry, v => { fCountry = v; }, ""], fgroup:[() => fGroup, v => { fGroup = v; }, ""], fminr:[() => fMinR, v => { fMinR = v; }, 0], fminkm:[() => fMinKm, v => { fMinKm = v; }, 0], fminel:[() => fMinEl, v => { fMinEl = v; }, 0], fprice:[() => fPrice, v => { fPrice = v; }, 0], fwx:[() => fWx, v => { fWx = v; }, ""], fws:[() => fWs, v => { fWs = v; }, 0], fwc:[() => fWc, v => { fWc = v; }, 0]};
+  const F = {fstat:[() => fStat, v => { fStat = v; }, "all"], fcountry:[() => fCountry, v => { fCountry = v; }, ""], fgroup:[() => fGroup, v => { fGroup = v; }, ""], fminr:[() => fMinR, v => { fMinR = v; }, 0], fminn:[() => fMinN, v => { fMinN = v; }, 0], fminkm:[() => fMinKm, v => { fMinKm = v; }, 0], fminel:[() => fMinEl, v => { fMinEl = v; }, 0], fprice:[() => fPrice, v => { fPrice = v; }, 0], fwx:[() => fWx, v => { fWx = v; }, ""], fws:[() => fWs, v => { fWs = v; }, 0], fwc:[() => fWc, v => { fWc = v; }, 0]};
   let best = null; const cnt = () => R.filter(r => passF(r) && matchR(r, fQ)).length;
   Object.keys(F).forEach(id => { const [g, st, d] = F[id], cur = g(); if (cur === d || cur === "" || cur == null) return; const el = $(id), o = el && [...el.options].find(x => x.value === String(cur)); st(d); const n = cnt(); st(cur); if (n > 0 && (!best || n > best.n)) best = {n, id, d, t: o ? o.textContent.trim() : id}; });
   if (fQ) { const q = fQ; fQ = ""; const n = cnt(); fQ = q; if (n > 0 && (!best || n > best.n)) best = {n, q: 1, t: "„" + q + "\""}; }
@@ -120,7 +122,7 @@ function emptyFix(){
   return `<br><button type="button" class="btn sm" id="efix" data-id="${best.id || ""}" data-d="${best.d == null ? "" : best.d}" data-q="${best.q ? 1 : ""}" style="margin-top:10px">Zdejmij: ${esc(best.t)} → ${best.n}</button>`;
 }
 function renderList(){ setTimeout(syncDD, 0);
-  { const on = rateOn(); const r4 = $("frow4"); if (r4) r4.style.display = on ? "" : "none"; const fs = $("fsort"); if (fs) { [...fs.options].forEach(o => { if (o.value === "mr" || o.value === "r") { o.hidden = !on; o.disabled = !on; } }); if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") { fSort = "k"; fs.value = "k"; } } }
+  { const on = rateOn(); const r4 = $("fminr"); if (r4) r4.style.display = on ? "" : "none"; const fs = $("fsort"); if (fs) { [...fs.options].forEach(o => { if (o.value === "mr" || o.value === "r") { o.hidden = !on; o.disabled = !on; } }); if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") { fSort = "k"; fs.value = "k"; } } }
   { const n = filtN() - (fStat !== "all" && fStat !== "mine") - !!fCountry; const m = $("fmoren"); if (m) m.textContent = n > 0 ? " · " + n : ""; const b = $("fmore"); if (b) b.classList.toggle("act", n > 0); }
   if (wxOn() && !WXL && Date.now() - WXFAIL > 6e4 && R.some(r => r.y != null && !wxa(r.id))) wxAllLoad().then(() => {});
   try { updMore(); } catch(e){}
@@ -170,7 +172,7 @@ function hikeFriendsRow(r, i){
 }
 function renderHikeList(){
   const E = [];
-  R.filter(r => passF(r)).forEach(r => { const v = visits[r.id] || {}; (r.hikes || []).forEach((h, i) => { if (h.del) return; if (fCat && (h.ct || "g") !== fCat) return; if (filmMode && !(h.fm || []).length) return; if (fFilm && !(h.fm || []).includes(fFilm)) return; if (fQ && !matchR(r, fQ) && !matchT(norm(h.n), fQ)) return; const g = RATEH[r.id] && RATEH[r.id][i]; E.push({r, h, i, my: (v.hr && v.hr[i]) || 0, g: g && g.n ? g : null, done: !!(v.done && v.done[i])}); }); });
+  R.filter(r => passF(r)).forEach(r => { const v = visits[r.id] || {}; (r.hikes || []).forEach((h, i) => { if (h.del) return; if (fCat && (h.ct || "g") !== fCat) return; if (fMinN && !(RATEH[r.id] && RATEH[r.id][i] && RATEH[r.id][i].n >= fMinN)) return; if (filmMode && !(h.fm || []).length) return; if (fFilm && !(h.fm || []).includes(fFilm)) return; if (fQ && !matchR(r, fQ) && !matchT(norm(h.n), fQ)) return; const g = RATEH[r.id] && RATEH[r.id][i]; E.push({r, h, i, my: (v.hr && v.hr[i]) || 0, g: g && g.n ? g : null, done: !!(v.done && v.done[i])}); }); });
   const ga = e => e.g ? e.g.a : -1, gn = e => e.g ? e.g.n : 0;
   if (fSort === "ws" || fSort === "wd" || fSort === "wp" || fSort === "wc") { const mt = e => { const x = wxMetric(e.r, fSort); return x == null ? -1e9 : x; }; E.sort((x, y) => mt(y) - mt(x)); }
   else if (fSort === "mr") E.sort((x, y) => y.my - x.my || ga(y) - ga(x) || gn(y) - gn(x));

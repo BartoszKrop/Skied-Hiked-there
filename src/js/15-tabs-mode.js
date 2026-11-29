@@ -75,7 +75,7 @@ function viewSync(){ dotsIn(); ["fview", "mfv"].forEach(i => { const e = $(i); i
 function filmBar(){ $("filmchips").innerHTML = FILMS.map(([v, l]) => `<button data-f="${v}" class="${fFilm === v ? "on" : ""}">${l}</button>`).join(""); }
 function enterFilm(){
   if (MODE === "w") setMode("s");
-  filmMode = true; fFilm = ""; fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; fMinR = 0; fPrice = 0; fCat = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fQ = ""; $("q").value = "";
+  filmMode = true; fFilm = ""; fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; fMinR = 0; fMinN = 0; fPrice = 0; fCat = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fQ = ""; $("q").value = "";
   [["fcountry", ""], ["fminr", "0"], ["fcat", ""], ["fwx", ""], ["fwd", "0"], ["fwc", "0"]].forEach(([i, v]) => { const e = $(i); if (e) e.value = v; });
   setFStat("all"); showAll = true; document.body.classList.add("film"); filmBar(); renderList(); mapRefresh(); show("mapa"); buildDots();
 }
@@ -96,7 +96,7 @@ function setMode(m){
   document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : ""; requestAnimationFrame(() => navPill(true));
   if (tripOpen) { const tt = allTrips().find(x => x.id === tripOpen); if (!tt || (tt.mode || "s") !== m) tripOpen = null; } packOpen = null; if ($("v-wyjazdy").classList.contains("on")) renderTrips();
   try { localStorage.setItem(LSM, m); } catch(e){}
-  exitFilm(true); fCountry = ""; fCat = ""; $("fcat").value = ""; $("frow6").style.display = "none"; $("frow5").classList.toggle("sm", m !== "w"); fQ = ""; fSort = "k"; fMinKm = 0; fMinEl = 0; fGroup = ""; fMinR = 0; fPrice = 0; $("fminr").value = "0"; $("fminkm").value = "0"; $("fminel").value = "0"; $("frow2").style.display = m === "w" ? "" : "none"; $("q").value = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fixWxOpts(m); $("fwc").value = "0"; $("fwx").value = ""; $("fwd").value = "0"; $("fws").value = "0"; $("fwsort").value = ""; $("fsort").value = "k"; setFStat("all"); mineDone[m] = false;
+  exitFilm(true); fCountry = ""; fCat = ""; $("fcat").value = ""; $("frow6").style.display = "none"; $("frow5").classList.toggle("sm", m !== "w"); fQ = ""; fSort = "k"; fMinKm = 0; fMinEl = 0; fGroup = ""; fMinR = 0; fMinN = 0; fPrice = 0; $("fminr").value = "0"; $("fminkm").value = "0"; $("fminel").value = "0"; $("frow2").style.display = m === "w" ? "" : "none"; $("q").value = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fixWxOpts(m); $("fwc").value = "0"; $("fwx").value = ""; $("fwd").value = "0"; $("fws").value = "0"; $("fwsort").value = ""; $("fsort").value = "k"; setFStat("all"); mineDone[m] = false;
   $("fsort").options[0].textContent = m === "w" ? "Najwięksi" : "Najwięcej szlaków"; $("lview").style.display = m === "s" ? "" : "none";
   buildCountrySelect(); buildGroupSelect(); showAll = !RO && !R.some(r => marked(r.id)); buildDots(); renderAll();
   const cur = (document.querySelector(".view.on") || {}).id || "v-mapa";

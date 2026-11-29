@@ -60,8 +60,8 @@ function mapInit(){
   new ResizeObserver(() => { const rc = svg.getBoundingClientRect(); if (rc.width) { vb.h = vb.w * rc.height / rc.width; applyVB(); } }).observe(svg);
 
   const toggleAll = () => {
-    fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; fMinR = 0; fPrice = 0; fCat = ""; fFilm = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fStat = "all";
-    [["fcountry", ""], ["fgroup", ""], ["fminkm", "0"], ["fminel", "0"], ["fminr", "0"], ["fcat", ""], ["fwx", ""], ["fwd", "0"], ["fws", "0"], ["fwc", "0"], ["fstat", "all"]].forEach(([i, v]) => { const e = $(i); if (e) { e.value = v; e.dispatchEvent(new Event("change")); } });
+    fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; fMinR = 0; fMinN = 0; fPrice = 0; fCat = ""; fFilm = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fStat = "all";
+    [["fcountry", ""], ["fgroup", ""], ["fminkm", "0"], ["fminel", "0"], ["fminr", "0"], ["fminn", "0"], ["fcat", ""], ["fwx", ""], ["fwd", "0"], ["fws", "0"], ["fwc", "0"], ["fstat", "all"]].forEach(([i, v]) => { const e = $(i); if (e) { e.value = v; e.dispatchEvent(new Event("change")); } });
     lgOff.clear(); try { localStorage.setItem("sht-lgoff", ""); } catch (e) {} showAll = true;
     legSync(); renderList(); mapRefresh();
   };
@@ -164,7 +164,7 @@ function hintDismiss(){ if (hintDone) return; hintDone = true; try { localStorag
 addEventListener("pointerdown", () => { if ($("mapempty") && $("mapempty").style.display === "flex") hintDismiss(); }, true);
 function fChips(){
   const bx = $("mapfc"); if (!bx) return;
-  const L = [["fstat", fStat, "all"], ["fcountry", fCountry, ""], ["fgroup", fGroup, ""], ["fcat", fCat, ""], ["fminr", fMinR, 0], ["fminkm", fMinKm, 0], ["fminel", fMinEl, 0], ["fprice", fPrice, 0], ["fwx", fWx, ""], ["fws", fWs, 0], ["fwc", fWc, 0]];
+  const L = [["fstat", fStat, "all"], ["fcountry", fCountry, ""], ["fgroup", fGroup, ""], ["fcat", fCat, ""], ["fminr", fMinR, 0], ["fminn", fMinN, 0], ["fminkm", fMinKm, 0], ["fminel", fMinEl, 0], ["fprice", fPrice, 0], ["fwx", fWx, ""], ["fws", fWs, 0], ["fwc", fWc, 0]];
   const out = [];
   if (!filmMode && !frMode) L.forEach(([id, v, d]) => { if (v === d || v === "" || v == null || (id === "fstat" && v === "mine")) return; const el = $(id); if (!el) return; const o = [...el.options].find(x => x.value === String(v)); if (!o) return; out.push(`<button type="button" class="fc2" data-id="${id}" data-d="${d}">${esc(o.textContent.trim())}<i>×</i></button>`); });
   [bx, $("listfc")].forEach(x => { if (!x) return; x.innerHTML = out.join(""); x.style.display = out.length ? "flex" : "none";
@@ -204,7 +204,7 @@ function openMapFilters(){
     $("mfwc").onchange = e => { fWc = +e.target.value; $("fwc").value = e.target.value; upd(); };
     $("mfc").onchange = e => { fCountry = e.target.value; $("fcountry").value = fCountry; upd(); };
     if (W) { $("mfg").onchange = e => { fGroup = e.target.value; $("fgroup").value = fGroup; upd(); }; $("mfk").onchange = e => { fMinKm = +e.target.value; $("fminkm").value = String(fMinKm); upd(); }; $("mfe").onchange = e => { fMinEl = +e.target.value; $("fminel").value = String(fMinEl); upd(); }; }
-    $("mfclr").onclick = () => { setView("n"); fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; $("fcountry").value = ""; $("fgroup").value = ""; $("fminkm").value = "0"; $("fminel").value = "0"; fMinR = 0; $("fminr").value = "0"; fCat = ""; $("fcat").value = ""; fWx = ""; $("fwx").value = ""; fWd = 0; $("fwd").value = "0"; fWc = 0; $("fwc").value = "0"; setFStat("all"); upd(); draw(); };
+    $("mfclr").onclick = () => { setView("n"); fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; $("fcountry").value = ""; $("fgroup").value = ""; $("fminkm").value = "0"; $("fminel").value = "0"; fMinR = 0; fMinN = 0; $("fminn").value = "0"; $("fminr").value = "0"; fCat = ""; $("fcat").value = ""; fWx = ""; $("fwx").value = ""; fWd = 0; $("fwd").value = "0"; fWc = 0; $("fwc").value = "0"; setFStat("all"); upd(); draw(); };
     $("mfok").onclick = closeAccount;
     const SH = {mfr: t => t.replace(/\s*i więcej/, "+"), mfk: t => t.replace(/^od (\d+) km.*/, "$1+ km"), mfe: t => t.replace(/^powyżej (\d+) m/, "$1+ m"), mfwc: t => t.replace(/^Chmury\s*/, "")};
     ["mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => { const sl = $(id); if (sl) chipify(sl, (t, i) => i === 0 && !["mfv", "mfwd"].includes(id) ? "Wszystkie" : (SH[id] ? SH[id](t) : t)); });
