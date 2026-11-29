@@ -200,3 +200,145 @@ Object.assign(I18N.en, {"Pokaż na mapie": "Show on map", "Nawiguj (Mapy Google)
 Object.assign(I18N.en, {"＋ Dodaj brakujący szlak": "＋ Add a missing trail"});
 Object.assign(I18N.de, {"＋ Dodaj brakujący szlak": "＋ Fehlenden Weg hinzufügen"});
 Object.assign(I18N.it, {"＋ Dodaj brakujący szlak": "＋ Aggiungi un sentiero mancante"});
+(function(){ const R = `Kolumbia Brytyjska|British Columbia|British Columbia|Columbia Britannica
+Kolorado|Colorado|Colorado|Colorado
+Kalifornia|California|Kalifornien|California
+Nowy Meksyk|New Mexico|New Mexico|Nuovo Messico
+Waszyngton|Washington|Washington|Washington
+Berno|Bern|Bern|Berna
+Gryzonia (Engadyna)|Graubünden (Engadin)|Graubünden (Engadin)|Grigioni (Engadina)
+Gryzonia|Graubünden|Graubünden|Grigioni
+Górna Austria|Upper Austria|Oberösterreich|Alta Austria
+Dolna Austria|Lower Austria|Niederösterreich|Bassa Austria
+Karyntia|Carinthia|Kärnten|Carinzia
+Bawaria|Bavaria|Bayern|Baviera
+Owernia-Rodan-Alpy|Auvergne-Rhône-Alpes|Auvergne-Rhône-Alpes|Alvernia-Rodano-Alpi
+Oksytania (Pireneje)|Occitanie (Pyrenees)|Okzitanien (Pyrenäen)|Occitania (Pirenei)
+Oksytania (Pireneje Wschodnie)|Occitanie (Eastern Pyrenees)|Okzitanien (Ostpyrenäen)|Occitania (Pirenei orientali)
+Nowa Akwitania (Pireneje)|Nouvelle-Aquitaine (Pyrenees)|Neu-Aquitanien (Pyrenäen)|Nuova Aquitania (Pirenei)
+Lazurowe Wybrzeże (Alpy Nadmorskie)|Côte d'Azur (Maritime Alps)|Côte d'Azur (Seealpen)|Costa Azzurra (Alpi Marittime)
+Wielki Wschód|Grand Est|Grand Est|Grand Est
+Bretania|Brittany|Bretagne|Bretagna
+Normandia|Normandy|Normandie|Normandia
+Wenecja Euganejska (Dolomity)|Veneto (Dolomites)|Venetien (Dolomiten)|Veneto (Dolomiti)
+Dolomity (Auronzo, Misurina)|Dolomites (Auronzo, Misurina)|Dolomiten (Auronzo, Misurina)|Dolomiti (Auronzo, Misurina)
+Południowy Tyrol (Dolomity)|South Tyrol (Dolomites)|Südtirol (Dolomiten)|Alto Adige (Dolomiti)
+Południowy Tyrol|South Tyrol|Südtirol|Alto Adige
+Dolina Aosty|Aosta Valley|Aostatal|Valle d'Aosta
+Wenecja Euganejska|Veneto|Venetien|Veneto
+Dolomity|Dolomites|Dolomiten|Dolomiti
+Lombardia|Lombardy|Lombardei|Lombardia
+Kampania|Campania|Kampanien|Campania
+Sycylia|Sicily|Sizilien|Sicilia
+Sardynia|Sardinia|Sardinien|Sardegna
+Piemont|Piedmont|Piemont|Piemonte
+Abruzja|Abruzzo|Abruzzen|Abruzzo
+Trydent|Trentino|Trentino|Trentino
+Tyrol Wschodni|East Tyrol|Osttirol|Tirolo Orientale
+Małopolska|Lesser Poland|Kleinpolen|Piccola Polonia
+Małopolskie|Lesser Poland|Kleinpolen|Piccola Polonia
+Śląsk (Beskidy)|Silesia (Beskids)|Schlesien (Beskiden)|Slesia (Beschidi)
+Dolny Śląsk / Świętokrzyskie|Lower Silesia / Świętokrzyskie|Niederschlesien / Heiligkreuz|Bassa Slesia / Santa Croce
+Dolny Śląsk|Lower Silesia|Niederschlesien|Bassa Slesia
+Śląsk|Silesia|Schlesien|Slesia
+Śląskie|Silesia|Schlesien|Slesia
+Podkarpacie|Subcarpathia|Karpatenvorland|Precarpazia
+Lubelskie|Lublin|Lublin|Lublino
+Preszów|Prešov|Prešov|Prešov
+Żylina|Žilina|Žilina|Žilina
+Kraj Hradecki|Hradec Králové|Königgrätz|Hradec Králové
+Kraj Ujście|Ústí nad Labem|Aussig|Ústí nad Labem
+Morawy|Moravia|Mähren|Moravia
+Aragonia (Pireneje)|Aragon (Pyrenees)|Aragonien (Pyrenäen)|Aragona (Pirenei)
+Asturia|Asturias|Asturien|Asturie
+Andaluzja|Andalusia|Andalusien|Andalusia
+Galicja / cała Hiszpania|Galicia / all of Spain|Galicien / ganz Spanien|Galizia / tutta la Spagna
+Katalonia|Catalonia|Katalonien|Catalogna
+Pireneje Katalońskie|Catalan Pyrenees|Katalanische Pyrenäen|Pirenei catalani
+Baleary|Balearic Islands|Balearen|Isole Baleari
+Wyspy Kanaryjskie|Canary Islands|Kanarische Inseln|Isole Canarie
+Madera|Madeira|Madeira|Madeira
+Azory|Azores|Azoren|Azzorre
+Kraj Basków|Basque Country|Baskenland|Paesi Baschi
+Środkowa Szwajcaria|Central Switzerland|Zentralschweiz|Svizzera centrale
+Fryburg|Fribourg|Freiburg|Friburgo
+Saksonia-Anhalt|Saxony-Anhalt|Sachsen-Anhalt|Sassonia-Anhalt
+Saksonia|Saxony|Sachsen|Sassonia
+Górna Sabaudia|Haute-Savoie|Haute-Savoie|Alta Savoia
+Sabaudia|Savoie|Savoie|Savoia
+Alpy Delfinackie|Dauphiné Alps|Dauphiné-Alpen|Alpi del Delfinato
+Prowansja|Provence|Provence|Provenza
+Korsyka|Corsica|Korsika|Corsica
+Lika|Lika|Lika|Lika
+Dalmacja|Dalmatia|Dalmatien|Dalmazia
+Czarnogóra|Montenegro|Montenegro|Montenegro
+Dubrownik|Dubrovnik|Dubrovnik|Ragusa
+Szybenik|Šibenik|Šibenik|Sebenico
+Karpaty Południowe|Southern Carpathians|Südkarpaten|Carpazi meridionali
+Szkodra|Shkodër|Shkodra|Scutari
+Hercegowina|Herzegovina|Herzegowina|Erzegovina
+Epir|Epirus|Epirus|Epiro
+Tesalia|Thessaly|Thessalien|Tessaglia
+Magnezja|Magnesia|Magnesia|Magnesia
+Wyspy Jońskie|Ionian Islands|Ionische Inseln|Isole Ionie
+Kreta|Crete|Kreta|Creta
+Cyklady|Cyclades|Kykladen|Cicladi
+Laponia|Lapland|Lappland|Lapponia
+Walia|Wales|Wales|Galles
+Szkocja|Scotland|Schottland|Scozia
+Irlandia Północna|Northern Ireland|Nordirland|Irlanda del Nord
+Stolica i półwysep Reykjanes|Capital area and Reykjanes|Hauptstadtregion und Reykjanes|Capitale e Reykjanes
+Złoty Krąg|Golden Circle|Goldener Kreis|Circolo d'Oro
+Hveragerði, południe|Hveragerði, South|Hveragerði, Süden|Hveragerði, sud
+Wyżyny, Fjallabak|Highlands, Fjallabak|Hochland, Fjallabak|Altopiani, Fjallabak
+Południe, wyżyny|South, Highlands|Süden, Hochland|Sud, altopiani
+Południe|South|Süden|Sud
+Park Narodowy Vatnajökull|Vatnajökull National Park|Vatnajökull-Nationalpark|Parco nazionale del Vatnajökull
+Północ|North|Norden|Nord
+Półwysep Snæfellsnes|Snæfellsnes Peninsula|Halbinsel Snæfellsnes|Penisola di Snæfellsnes
+Fiordy Zachodnie|Westfjords|Westfjorde|Fiordi occidentali
+Wyżyny, północny wschód|Highlands, Northeast|Hochland, Nordosten|Altopiani, nord-est
+Zachodnia Islandia|West Iceland|Westisland|Islanda occidentale
+Wschodnia Islandia|East Iceland|Ostisland|Islanda orientale
+Południowo-wschodnia Islandia|Southeast Iceland|Südostisland|Islanda sud-orientale
+Południowa Islandia|South Iceland|Südisland|Islanda meridionale
+Ałmaty|Almaty|Almaty|Almaty
+Pawłodar|Pavlodar|Pawlodar|Pavlodar
+Dżalalabad|Jalal-Abad|Dschalalabad|Jalal-Abad
+Czuj|Chüy|Tschüi|Čuj
+Osz|Osh|Osch|Osh
+Swanetia|Svaneti|Swanetien|Svaneti
+Kachetia|Kakheti|Kachetien|Cachezia
+Imeretia|Imereti|Imeretien|Imereti
+Samcche-Dżawachetia|Samtskhe-Javakheti|Samzche-Dschawachetien|Samtskhe-Javakheti
+Adżaria|Adjara|Adscharien|Agiaria
+Taszkent|Tashkent|Taschkent|Tashkent
+Południowy Gobi|South Gobi|Südgobi|Gobi meridionale
+Ułan Bator|Ulaanbaatar|Ulaanbaatar|Ulaanbaatar
+Przylądkowa|Western Cape|Westkap|Capo Occidentale
+Kilimandżaro|Kilimanjaro|Kilimandscharo|Kilimangiaro
+Jawa Wschodnia|East Java|Ostjava|Giava orientale
+Wyspa Północna|North Island|Nordinsel|Isola del Nord
+Wyspa Południowa|South Island|Südinsel|Isola del Sud
+Marrakesz-Safi|Marrakech-Safi|Marrakesch-Safi|Marrakech-Safi
+Akaba|Aqaba|Akaba|Aqaba
+Nowa Fundlandia|Newfoundland|Neufundland|Terranova
+Nowa Szkocja|Nova Scotia|Neuschottland|Nuova Scozia
+Hawaje|Hawaii|Hawaii|Hawaii
+Dakota Południowa|South Dakota|South Dakota|Dakota del Sud
+Teksas|Texas|Texas|Texas
+Floryda|Florida|Florida|Florida
+Wirginia Zachodnia|West Virginia|West Virginia|Virginia Occidentale
+Wirginia|Virginia|Virginia|Virginia
+Nowy Jork|New York|New York|New York
+Pensylwania|Pennsylvania|Pennsylvanien|Pennsylvania
+Ziemia Ognista|Tierra del Fuego|Feuerland|Terra del Fuoco
+Matabeleland Północny|Matabeleland North|Matabeleland Nord|Matabeleland Settentrionale
+Terytorium Północne|Northern Territory|Northern Territory|Territorio del Nord
+Karaiby|Caribbean|Karibik|Caraibi
+Dolina Soczy|Soča Valley|Sočatal|Valle dell'Isonzo
+Abu Zabi|Abu Dhabi|Abu Dhabi|Abu Dhabi
+Środkowa Kenia|Central Kenya|Zentralkenia|Kenya centrale
+Zachodnia|West|West|Ovest`;
+  R.split("\n").forEach(l => { const p = l.split("|"); if (p.length === 4) { I18N.en[p[0]] = p[1]; I18N.de[p[0]] = p[2]; I18N.it[p[0]] = p[3]; } });
+})();
