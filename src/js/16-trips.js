@@ -14,7 +14,7 @@ async function loadShared(force){
     const prev = sig(SHT), old = SHT; SHT = (r.data || []).map(shNorm).map(n => { const o = old.find(x => x.id === n.id); if (!o) return n;
       if (JSON.stringify(shData(o)) !== o._snap) { o.members = n.members; o.invite = n.invite; o.owner_name = n.owner_name; return o; }
       const ui = {}; Object.keys(n).forEach(k => { o[k] = n[k]; }); return o; });
-    if (sig(SHT) !== prev) renderTrips();
+    if (sig(SHT) !== prev || shPend) { const ae = document.activeElement, vw = $("v-wyjazdy"), typing = !!(shopEd || costEditId || (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && vw && vw.contains(ae)) || document.querySelector("#v-wyjazdy .spblk")); if (typing) shPend = true; else { shPend = false; renderTrips(); } }
   } catch(e){}
   shBusy = false;
 }
@@ -103,7 +103,7 @@ const PACK_DEF_W = ["Buty narciarskie", "Kask", "Gogle", "Rękawice", "Kurtka na
 const PACK_DEF = ["Buty trekkingowe", "Kurtka przeciwdeszczowa", "Polar / warstwa ocieplająca", "Czapka i rękawiczki", "Czapka z daszkiem + okulary", "Krem z filtrem", "Bidon / woda", "Powerbank", "Apteczka + plastry", "Czołówka", "Kijki trekkingowe", "Przekąski / batony", "Mapa offline", "Dowód / EKUZ", "Gotówka / karta", "Zapasowe skarpety", "Pokrowiec na plecak", "Ładowarka"];
 function applyTheme(){ let v = "auto"; try { v = localStorage.getItem("skibeen.theme") || "auto"; } catch(e){} const light = v === "light" || (v === "auto" && matchMedia("(prefers-color-scheme: light)").matches); document.body.classList.toggle("light", light); try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#f2f6fc" : "#08111f"; } catch(e){} }
 const dayCol = new Set();
-let shopEd = null, costEditId = null, cmOpen = new Set(), pkOpen = new Set(), tripPrev = 0;
+let shPend = false, shopEd = null, costEditId = null, cmOpen = new Set(), pkOpen = new Set(), tripPrev = 0;
 const PCOL = ["#ff7b8a", "#5ad1ff", "#ffd35a", "#38e0a0", "#c792ff", "#ff9f5a", "#7ab8ff", "#b6e35a"]; let PCM = {};
 const pcHash = n => { let h = 0; for (const ch of String(n || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % PCOL.length; };
 const pc = n => PCM[n] || PCOL[pcHash(n)];

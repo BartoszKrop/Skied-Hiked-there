@@ -112,7 +112,7 @@ function applyVB(light){
   if (mapFitted) { clearTimeout(_vbSave); _vbSave = setTimeout(() => { try { localStorage.setItem("skibeen.vb", JSON.stringify([vb.x, vb.y, vb.w, vb.h].map(n => +n.toFixed(3)))); } catch(e){} }, 500); }
   if (light !== true) _vbFull = true;
   if (_vbq) return;
-  _vbq = requestAnimationFrame(() => { _vbq = 0; const f = _vbFull; _vbFull = false; vbHeavy(f); });
+  _vbq = requestAnimationFrame(() => { _vbq = 0; const f = _vbFull; _vbFull = false; vbHeavy(f); if (f && typeof ML !== "undefined" && ML) { try { mlData(); } catch (e) {} } });
 }
 function vbHeavy(full){
   try { terrUpd(); } catch (e) {}
