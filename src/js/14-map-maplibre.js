@@ -60,9 +60,12 @@ async function mlStart(){
   ML.touchZoomRotate.disableRotation();
   ML.once("idle", mlRdy); ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure);
   ML.on("moveend", () => { const b = ML.getBounds(); try { localStorage.setItem("skibeen.vb", JSON.stringify([b.getWest() * COS, -b.getNorth(), (b.getEast() - b.getWest()) * COS, b.getNorth() - b.getSouth()].map(n => +n.toFixed(3)))); } catch (e) {} });
-  ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 14, p.y - 14], [p.x + 14, p.y + 14]], {layers: ["pm-p", "pu-p"]}); if (!f.length) return;
-    const pm = f.find(x => x.layer.id === "pm-p"), x = pm || f[0];
-    openSheet(x.properties.id); });
+  ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 22, p.y - 22], [p.x + 22, p.y + 22]], {layers: ["pm-p", "pu-p"]}); if (!f.length) return;
+    const seen = new Map();
+    f.forEach(x => { const id = x.properties.id; if (seen.has(id)) return; let d = 0; try { const q = ML.project(x.geometry.coordinates); d = Math.hypot(q.x - p.x, q.y - p.y); } catch (er) {} seen.set(id, {id, d, pm: x.layer.id === "pm-p"}); });
+    const c = [...seen.values()].sort((a, b) => a.d - b.d), L = c.filter(x => x.d < c[0].d + 12).slice(0, 5);
+    if (L.length < 2) { const pm = c.find(x => x.pm && x.d < c[0].d + 12) || c[0]; openSheet(pm.id); return; }
+    const ev = e.originalEvent; tapPick(L.map(x => x.id), ev && ev.clientX != null ? ev.clientX : p.x, ev && ev.clientY != null ? ev.clientY : p.y); });
   ["pm-p", "pu-p"].forEach(l => { ML.on("mouseenter", l, () => ML.getCanvas().style.cursor = "pointer"); ML.on("mouseleave", l, () => ML.getCanvas().style.cursor = ""); });
 }
 function mlStop(){  document.body.classList.remove("mlon"); if (ML) { ML.remove(); ML = null; } const el = $("mlmap"); if (el) el.remove(); svg.style.display = ""; mapRefresh(); }
@@ -127,9 +130,13 @@ function tapAt(cx, cy){
   if (!c.length) return; c.sort((p, q) => p.dist - q.dist);
   const L = c.filter(x => x.dist < c[0].dist + 12).slice(0, 5);
   if (L.length < 2) { openSheet(c[0].d.r.id); return; }
+  tapPick(L.map(x => x.d.r.id), cx, cy);
+}
+function tapPick(ids, cx, cy){
+  const nm = id => { const r = (typeof R !== "undefined" && R.find(q => q.id === id)) || (typeof SUMMER !== "undefined" && SUMMER.R && SUMMER.R.find(q => q.id === id)); return r ? dname(r) : id; };
   const old = $("tappick"); if (old) old.remove();
   const bx = document.createElement("div"); bx.id = "tappick";
-  bx.innerHTML = L.map(x => `<button type="button" data-id="${esc(x.d.r.id)}">${esc(dname(x.d.r))}</button>`).join("");
+  bx.innerHTML = ids.map(id => `<button type="button" data-id="${esc(id)}">${esc(nm(id))}</button>`).join("");
   document.body.append(bx);
   const w = bx.offsetWidth, h = bx.offsetHeight; bx.style.left = Math.max(8, Math.min(innerWidth - w - 8, cx - w / 2)) + "px"; bx.style.top = Math.max(8, Math.min(innerHeight - h - 8, cy + 14)) + "px";
   const close = () => { bx.remove(); document.removeEventListener("pointerdown", out, true); };
