@@ -425,24 +425,6 @@ body.light span.d2{background:rgba(209,56,74,.15)!important;color:#b02a3b!import
 body.light #fx b{background:rgba(255,255,255,.92);filter:drop-shadow(0 1px 1.5px rgba(110,130,160,.3))}
 body.light #fx.sun::before{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(255,150,30,.5),transparent 65%),repeating-conic-gradient(from 200deg at 100% 0%,rgba(255,150,40,.3) 0 5deg,transparent 5deg 14deg)}
 .offl{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;padding:11px 14px;border-radius:13px;background:var(--accentbg);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
-html.spl,html.spl body{background:#08111f}
-html.spl body>*:not(#splash):not(script){visibility:hidden}
-#splash{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 38%,#12284a 0,#08111f 62%);transition:opacity .5s ease}
-html.spl #splash{display:flex}#splash.out{opacity:0;pointer-events:none}
-#splash .spw{display:flex;flex-direction:column;align-items:center;gap:0}
-#splash .spi{position:relative;width:104px;height:104px;border-radius:26px;animation:spin .7s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-#splash .spi img{width:100%;height:100%;display:block;border-radius:26px}
-#splash .spr{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #38e0a0;opacity:0;animation:spring 1.9s ease-out .9s infinite}
-#splash .spr.r2{animation-delay:1.5s}
-@keyframes spring{0%{transform:scale(1);opacity:.85}100%{transform:scale(7.5);opacity:0}}
-#splash .spt{margin-top:22px;font-family:var(--fd,"Barlow Condensed",sans-serif);font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#cfe3ff;animation:spin .7s cubic-bezier(.2,.8,.2,1) .12s both}#splash .spt b{font-weight:700;color:#fff}
-#splash .spg{margin-top:6px;font-size:14px;color:#7f93b3;animation:spin .7s cubic-bezier(.2,.8,.2,1) .24s both}
-#splash .spb{margin-top:26px;width:92px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;animation:spin .6s ease .35s both}
-#splash .spb i{display:block;width:40%;height:100%;border-radius:3px;background:#38e0a0;animation:spbar 1.2s ease-in-out infinite}
-@keyframes spbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-#splash.again .spi,#splash.again .spt,#splash.again .spg,#splash.again .spb{animation:none}
-@media (prefers-reduced-motion:reduce){#splash .spi,#splash .spt,#splash .spg,#splash .spb,#splash .spr,#splash .spb i{animation:none}#splash .spr{display:none}}
-@keyframes spin{from{transform:translateY(14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .hero.hsil .hsv{position:absolute;right:34px;top:50%;transform:translateY(-50%);height:58px;width:auto;fill:var(--accent);opacity:.07;pointer-events:none}.hero.hsil>*:not(.hsv){position:relative;z-index:1}.hero.hsil .hgear{position:absolute}
 
 /* wyjazdy: porządki */
@@ -833,86 +815,10 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 .legend span[data-c],.legend span[data-f]{padding:7px 3px;margin:-7px -3px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #sheet .tshc,.tsd .tshc{min-height:34px}
 
-#splash .spm{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh;max-height:260px;pointer-events:none}
-#splash .spm path{transform-box:fill-box;transform-origin:50% 100%;animation:sprise 1.1s cubic-bezier(.2,.8,.2,1) both}
-#splash .spm .r1{fill:#10223f;animation-delay:.05s}#splash .spm .r2{fill:#0b1a31;animation-delay:.2s}
-@keyframes sprise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
-#splash .spf{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#cfe3ff;opacity:0;animation:spfall var(--t) linear var(--d) infinite;pointer-events:none}
-@keyframes spfall{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(18px,105vh);opacity:.1}}
-#splash .spt{animation:sptitle .9s cubic-bezier(.2,.8,.2,1) .12s both}
-@keyframes sptitle{from{transform:translateY(14px);opacity:0;letter-spacing:.42em}to{transform:none;opacity:1;letter-spacing:.14em}}
-#splash.again .spm path,#splash.again .spf{animation:none}#splash.again .spf{display:none}
-@media (prefers-reduced-motion:reduce){#splash .spm path,#splash .spf{animation:none}#splash .spf{display:none}}
 
-#splash .sst{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation:sptw var(--t) ease-in-out var(--d) infinite;pointer-events:none}
-@keyframes sptw{0%,100%{opacity:.08}50%{opacity:.9;box-shadow:0 0 6px 1px rgba(207,227,255,.6)}}
-#splash.again .sst{animation:none;display:none}
-@media (prefers-reduced-motion:reduce){#splash .sst{animation:none;opacity:.5}}
 
-#splash .spw{position:relative;z-index:2}
-#splash .spsum{position:absolute;inset:0;z-index:1;clip-path:polygon(60% 0,100% 0,100% 100%,36% 100%);background:linear-gradient(180deg,#e2693a 0,#f08a4b 45%,#f7b267 100%);animation:spsumin .9s ease .1s both;pointer-events:none}
-@keyframes spsumin{from{opacity:0}to{opacity:1}}
-#splash .spsum .sun{position:absolute;right:12%;top:10%;width:74px;height:74px;border-radius:50%;background:#fff1c9;box-shadow:0 0 0 14px rgba(255,241,201,.18),0 0 60px 20px rgba(255,226,150,.5)}
-#splash .spsum .cl{position:absolute;height:12px;border-radius:12px;background:rgba(255,255,255,.55)}
-#splash .spsum .c1{left:58%;top:30%;width:70px}#splash .spsum .c2{left:78%;top:22%;width:46px}
-#splash .spsum svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh;max-height:260px}
-#splash .spsum .g1{fill:#2f7d4f}#splash .spsum .g2{fill:#1f5e3b}
-#splash .spsum svg path{transform-box:fill-box;transform-origin:50% 100%;animation:sprise 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
-#splash .spt{text-shadow:0 2px 14px rgba(0,0,0,.35)}#splash .spg{color:#dbe6f5;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-#splash.again .spsum,#splash.again .spsum svg path{animation:none}
-@media (prefers-reduced-motion:reduce){#splash .spsum,#splash .spsum svg path{animation:none}}
 
-#splash .spw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
-#splash .spsum .spw{z-index:2}
-#splash .spt{margin-top:0;font-size:clamp(40px,12vw,64px);font-weight:700;letter-spacing:.14em;padding-left:.14em}
-#splash .spsum .spt{color:#34140a;text-shadow:none}#splash .spsum .spt b{color:#34140a}
-#splash .spt b{font-weight:700}
-#splash .spg{margin-top:10px;font-size:15px}
-#splash .spsum .spg{color:#5a2a10;text-shadow:none}
-#splash .spsum svg:not(.x){z-index:1}
-#splash .spcut{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
-#splash .spcut line{stroke:rgba(255,255,255,.85);stroke-width:1.5;filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
-#splash .spdot{position:absolute;z-index:4;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.8);animation:spslide 1.6s cubic-bezier(.45,.05,.55,.95) infinite;pointer-events:none}
-@keyframes spslide{0%{left:60%;top:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:36%;top:100%;opacity:0}}
-#splash.again .spdot{animation:spslide 1.2s linear infinite}
-@media (prefers-reduced-motion:reduce){#splash .spdot{animation:none;opacity:0}}
-#splash>.spw{z-index:0}
 
-#splash>.spw{z-index:3}
-#splash .spt,#splash .spt b{color:#fff;text-shadow:0 2px 16px rgba(40,20,10,.35)}
-#splash .spg{color:#fff;opacity:.92;text-shadow:0 1px 10px rgba(40,20,10,.45)}
-#splash .spcut line{stroke:rgba(255,255,255,.35);stroke-width:1;filter:none}
-@keyframes sptw{0%,100%{opacity:.3}50%{opacity:1;box-shadow:0 0 5px 1px rgba(207,227,255,.5)}}
 
-@keyframes sptw{0%,100%{opacity:.3}50%{opacity:1}}
-#splash .sst{box-shadow:none;will-change:opacity;animation-delay:calc(var(--d) + .7s)}
-@keyframes sptitle{from{transform:translateY(14px) scale(1.06);opacity:0}to{transform:none;opacity:1}}
-#splash .spt{letter-spacing:.14em;will-change:transform,opacity}
-#splash .spsum{will-change:opacity}
-#splash .spm path,#splash .spsum svg path{will-change:transform,opacity}
-#splash{contain:strict;transform:translateZ(0)}
-/* ekran ładowania: statyczny, bez animacji (płynny start) */
-#splash,#splash *{animation:none!important;will-change:auto!important}
-#splash .sst{opacity:.75}#splash .sst:nth-of-type(3n){opacity:.4}#splash .sst:nth-of-type(4n){opacity:.95}
-#splash .spf,#splash .spdot,#splash .spr{display:none}
-#splash .sst{opacity:.8}#splash .sst:nth-of-type(3n){opacity:.45}#splash .sst:nth-of-type(5n){opacity:1}
-#splash .spsum .c1{top:37%}#splash .spsum .c2{top:28%}
 
-#splash .spmw{position:absolute;left:-20%;top:6%;width:110%;height:46%;transform:rotate(-24deg);background:radial-gradient(ellipse 50% 22% at 50% 50%,rgba(150,185,255,.16),rgba(150,185,255,.06) 55%,transparent 75%);pointer-events:none;filter:blur(6px)}
-#splash .sst{background:#e8f0ff;opacity:.7}
-#splash .sst:nth-of-type(4n+1){background:#fff4dc}
-#splash .sst:nth-of-type(5n+2){background:#bcd4ff}
-#splash .sst:nth-of-type(3n){opacity:.4}
-#splash .sst[style*="--s:3px"]{opacity:1;box-shadow:0 0 6px 1px rgba(200,220,255,.55)}
-#splash .sst[style*="--s:2px"]{box-shadow:0 0 3px rgba(200,220,255,.4)}
 
-/* wariant ekranu ładowania: data-v="night" (cała noc) albo "split" (skos zima/lato) – zmiana atrybutu w src/index.html */
-#splash .sst.sr{display:none}
-#splash[data-v=night] .sst.sr{display:block}
-#splash[data-v=night] .spsum,#splash[data-v=night] .spcut{display:none}
-#splash[data-v=night] .spmw{left:-10%;width:120%;top:12%}
-#splash[data-v=night] .spm .r1{fill:#13264a}#splash[data-v=night] .spm .r2{fill:#0b1a31}
-#splash[data-v=night] .spm{height:34vh}
-#splash[data-v=split] .spcut line{stroke:rgba(255,255,255,.45)}
-#splash[data-v=split] .spsum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgba(255,205,140,.22));pointer-events:none}
-#splash[data-v=split] .spmw{display:none}
