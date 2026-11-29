@@ -812,3 +812,6 @@ body.mlon .maplibregl-ctrl-attrib{display:none!important}
 #mlinfo,#mlleg{display:none!important}
 .hopt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hopl{margin-left:auto;padding:2px 9px;min-height:0;font-size:12px}.hopl0{margin-left:auto}
 .hopan{opacity:.7;font-weight:600}
+
+.wps2{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2,transparent);color:inherit;font:inherit;font-size:14px}.wps2:focus-visible{outline:2px solid var(--accent)}
+.wpmore{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--accent)}.wpmore:focus-visible{outline:2px solid var(--accent)}

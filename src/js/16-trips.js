@@ -818,11 +818,20 @@ function welcomePick(){
   const SEL = new Set();
   const step3 = () => {
     const W = MODE === "w", sc = r => W ? (r.k || 0) : (r.hikes || []).filter(h => !h.del).length, box = o.querySelector(".wpc"), cs = [...SEL]; let n = 0;
-    const sect = c => `<div class="wph">${flag(c)} ${esc(cname(c))}</div>` + geoOrder(R.filter(r => r.c.split(",")[0] === c).sort((x, y) => sc(y) - sc(x)).slice(0, cs.length > 3 ? 6 : 8)).map(r => `<button type="button" class="wpi${isVis(r.id) ? " on" : ""}" data-id="${esc(r.id)}"><span><b>${esc(r.n)}</b><small>${W ? Math.round(r.k || 0) + " km" : sc(r) + " " + plur(sc(r), "szlak", "szlaki", "szlaków")}</small></span><i>✓</i></button>`).join("");
+    const lim = {}; let q = "";
+    const row = r => `<button type="button" class="wpi${isVis(r.id) ? " on" : ""}" data-id="${esc(r.id)}"><span><b>${esc(r.n)}</b><small>${W ? Math.round(r.k || 0) + " km" : sc(r) + " " + plur(sc(r), "szlak", "szlaki", "szlaków")}</small></span><i>✓</i></button>`;
+    const sect = c => { const all = R.filter(r => r.c.split(",")[0] === c).sort((x, y) => sc(y) - sc(x)), n0 = lim[c] || 5, more = all.length - n0;
+      return `<div class="wph">${flag(c)} ${esc(cname(c))}</div>` + geoOrder(all.slice(0, n0)).map(row).join("") + (more > 0 ? `<button type="button" class="wpmore" data-more="${esc(c)}">${tr("Pokaż więcej")} (${Math.min(10, more)})</button>` : ""); };
+    const listHtml = () => { const nq = norm(q.trim()); if (!nq) return cs.map(sect).join("");
+      const hit = R.filter(r => cs.includes(r.c.split(",")[0]) && norm(r.n + " " + (r.l || "") + " " + (r.r || "")).includes(nq)).sort((x, y) => sc(y) - sc(x)).slice(0, 40);
+      return hit.length ? hit.map(row).join("") : `<div class="wph">${tr("Nic nie znaleziono")}</div>`; };
     box.innerHTML = `<div class="wpbar"><button type="button" class="wpskip" data-back="1">${tr("← Wróć")}</button><button type="button" class="btn pri sm wpdone">${tr("Gotowe")} ✓</button></div><h2>${tr("Gdzie już byłeś?")}</h2><p>${tr(W ? "Zaznacz tyle ośrodków, ile chcesz." : "Zaznacz tyle miejsc, ile chcesz.")}</p>
-      <div class="wpl">${cs.map(sect).join("")}</div>
+      <input type="search" class="wps2" id="wpq" placeholder="${esc(tr("Szukaj w wybranych krajach…"))}" autocomplete="off" aria-label="${esc(tr("Szukaj w wybranych krajach…"))}">
+      <div class="wpl" id="wpl">${listHtml()}</div>
 `;
-    box.onclick = e => { const it = e.target.closest(".wpi"); if (it) { const id = it.dataset.id; if (isVis(id)) { if (visits[id] && Object.keys(visits[id]).length <= 6) delete visits[id]; else visits[id].s = "n"; } else visits[id] = Object.assign(newEntry("v"), {s: "v"}); it.classList.toggle("on", isVis(id)); n++; scheduleSave(); return; }
+    const redraw = () => { $("wpl").innerHTML = listHtml(); };
+    $("wpq").oninput = e => { q = e.target.value; redraw(); $("wpl").scrollTop = 0; };
+    box.onclick = e => { const mb = e.target.closest("[data-more]"); if (mb) { const c = mb.dataset.more; lim[c] = (lim[c] || 5) + 10; const t = $("wpl").scrollTop; redraw(); $("wpl").scrollTop = t; return; } const it = e.target.closest(".wpi"); if (it) { const id = it.dataset.id; if (isVis(id)) { if (visits[id] && Object.keys(visits[id]).length <= 6) delete visits[id]; else visits[id].s = "n"; } else visits[id] = Object.assign(newEntry("v"), {s: "v"}); it.classList.toggle("on", isVis(id)); n++; scheduleSave(); return; }
       if (e.target.closest("[data-back]")) { step2(); return; } if (e.target.closest(".wpdone")) { if (n) track("start-zaznaczone-" + n); finish(cs.length === 1 ? cs[0] : ""); } };
   };
   const step2 = () => {
