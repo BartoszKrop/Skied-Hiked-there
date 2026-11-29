@@ -96,7 +96,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
 function hide(){if(done)return;done=1;sp.classList.add("out");setTimeout(function(){sp.remove();h.classList.remove("spl")},500)}
-function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,(again?500:1100)-(Date.now()-t0));setTimeout(hide,w)}
+function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,(again?4000:4000)-(Date.now()-t0));setTimeout(hide,w)}
 window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
 setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
