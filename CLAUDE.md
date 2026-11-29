@@ -24,3 +24,32 @@ Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypom
 - OpenFreeMap i kafelki terenu: sprawdzić warunki użycia przy większym ruchu.
 - Polityka prywatności i regulamin (konta, Supabase, profile publiczne, notatki), zgody RODO, ewentualny baner cookies.
 - Zdjęcia, nazwy i znaki towarowe ośrodków oraz nazwa aplikacji (dostępność nazwy, znak towarowy).
+
+## Oszczędzanie tokenów (czytaj to przed szukaniem w kodzie)
+- **Nigdy nie czytaj całych plików.** Kilka plików ma bardzo długie linie: `data.js` (450 KB, praktycznie 1 linia!), `16-trips.js` (148 KB), `10-share-social.js` (143 KB), `01-i18n.js` (156 KB), `01-i18n-ds-en.js`. Zawsze: `grep -n "function nazwa(" src/js/*.js | cut -c1-200`, potem `sed -n 'A,Bp' plik | cut -c1-600`. `Read` tylko z `offset`/`limit`.
+- **Dane (`data.js`) czytaj i zmieniaj pythonem**, nie przez Read/Edit: `json.loads` po obcięciu `const DATA = ` i końcowego `;`, zapis `ensure_ascii=False, separators=(',',':')` plus `;`.
+- **Tłumaczenia** dopisuj na końcu `01-i18n.js` jako `Object.assign(I18N.en, {...})` (klucz = polski tekst). Opisy miejsc EN: `DS_EN` w `01-i18n-ds-en.js` (id → tekst). DE/IT nie mają opisów.
+- **Nie buduj i nie testuj po każdej drobnej edycji** – jeden build i jeden test na zmianę.
+- Zmiany robione hurtowo (np. opisy 40 miejsc) pisz jednym skryptem pythona, nie wieloma edycjami.
+
+## Mapa kodu
+- Dwa tryby: `MODE === "w"` zima (ośrodki `DATA.resorts` → `R`), `MODE === "s"` lato (huby `DATA.hubs` → `SUMMER.R`, szlaki w hubie, kategorie `ct` g/j/w/k). `setMode()` w `15-tabs-mode.js`.
+- **Dwie mapy**: stara SVG (`12-map.js`, `13-map-terrain.js`, kliknięcie → `tapAt`) i nowa MapLibre (`14-map-maplibre.js`, kliknięcie → `ML.on("click")`). Zmiany zachowania mapy rób w obu. Mini lista przy kilku kropkach: `tapPick(ids, x, y)`.
+- Stan użytkownika: `03-state.js` (`visits[id]` = `newEntry('v'|'p')`: s, stays, r, n, done{}, sz{}, hr{}, hp{}, hn{}; ustawienia, localStorage, synchronizacja z Supabase).
+- Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`. Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
+- Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`, `noteUi`, szlaki `hikeOps`). Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`); chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
+- Znajomi i social: `10-share-social.js` (znajomi `FRD`, profil, opinie, obrazek do udostępnienia `shareCanvasBase`/`drawMapPanel`, eksport GPX/KML, **`APPV`**). Wyjazdy, zgłoszenia, panel admina: `16-trips.js`.
+- Rankingi: `07-ranking.js`; statystyki: `09-stats.js`, `08-groups.js`; tłumaczenia: `tr()`, `I18N`, `I18P`.
+
+## Supabase
+- Tabele używane z kodu: `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`. RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_community_stats`, `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `nick_free`.
+- Zmiany bazy: pliki `social*.sql` w katalogu głównym (nowe numerujemy dalej). Właściciel uruchamia je ręcznie w Supabase → SQL Editor; po dodaniu nowego pliku przypomnij mu o tym. Wersje SQL są idempotentne (`create or replace`, `if not exists`).
+- Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
+
+## Testy (Playwright, szablon)
+- Serwer: `(pgrep -f "http.server 8123" >/dev/null || (setsid nohup python3 -m http.server 8123 >/dev/null 2>&1 &))`.
+- Strona ma splash 4 s: po `goto` czekaj ~6,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
+- Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.
+
+## Znane tymczasowości
+- `start/index.html`: znacznik `/*TEST*/` – gratulacje po PIERWSZEJ kropce. Przywróć warunek `s.length === PTS[season].length && !wonS[season]`, gdy właściciel powie „cofnij".
