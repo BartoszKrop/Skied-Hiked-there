@@ -155,6 +155,8 @@ function renderSheet(){
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
   $("sclose").onclick = closeSheet; { const hc = $("hclose"); if (hc) hc.onclick = closeSheet; }
   document.querySelectorAll("#sheet .fgo3").forEach(b => b.onclick = () => openProfile(b.dataset.u));
+  const grow = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * .4)) + "px"; };
+  document.querySelectorAll("#sheet textarea").forEach(t => { grow(t); t.addEventListener("input", () => grow(t)); });
   document.querySelectorAll("#sheet .hnote").forEach(t => t.oninput = () => { const v = visits[curId]; if (!v) return; v.hn = v.hn || {}; const i = +t.dataset.h; if (t.value.trim()) v.hn[i] = t.value; else delete v.hn[i]; scheduleSave(); });
   { const fx = $("sgfix"); if (fx) fx.onclick = () => { closeSheet(); openSuggest(r.n, r); };
   { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
