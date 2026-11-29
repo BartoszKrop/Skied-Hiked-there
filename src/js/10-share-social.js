@@ -14,12 +14,12 @@ function noteFor(r, v){
 }
 function exportGPX(){
   const w = markedList().map(({r, v}) => `<wpt lat="${r.y}" lon="${r.x}"><name>${xmlEsc(r.n)}</name><desc>${xmlEsc(noteFor(r, v))}</desc><type>${v.s === "v" ? "visited" : "planned"}</type></wpt>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Mountained there" xmlns="http://www.topografix.com/GPX/1/1">\n${w}\n</gpx>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Peaked" xmlns="http://www.topografix.com/GPX/1/1">\n${w}\n</gpx>`;
 }
 function exportKML(){
   const pm = markedList().map(({r, v}) => `<Placemark><name>${xmlEsc(r.n)}</name><description>${xmlEsc(noteFor(r, v))}</description><styleUrl>#${v.s}</styleUrl><Point><coordinates>${r.x},${r.y},0</coordinates></Point></Placemark>`).join("\n");
   const st = (id, col) => `<Style id="${id}"><IconStyle><color>${col}</color><scale>1.1</scale></IconStyle></Style>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Mountained there</name>${st("v","ff8ae038")}${st("p","ff5cc6ff")}\n${pm}\n</Document></kml>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Peaked</name>${st("v","ff8ae038")}${st("p","ff5cc6ff")}\n${pm}\n</Document></kml>`;
 }
 function periodOptions(){
   const ys = new Set(); R.forEach(r => { if (isVis(r.id)) visits[r.id].stays.forEach(x => { if (+x.y) ys.add(+x.y); }); });
@@ -160,7 +160,7 @@ function shareCanvasBase(kind, per){
   }
   { const un = store && store.prof && store.prof.username, url = (location.protocol.indexOf("http") === 0 ? location.host + location.pathname.replace(/\/$/, "") : "bartoszkrop.github.io/Skied-Hiked-there");
     c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(60, 1284, 960, 2);
-    c.textAlign = "left"; c.fillStyle = acc; c.font = `800 34px ${FD}`; c.fillText("MOUNTAINED THERE" + (un ? "  ·  @" + un : ""), 60, 1324);
+    c.textAlign = "left"; c.fillStyle = acc; c.font = `800 34px ${FD}`; c.fillText("PEAKED" + (un ? "  ·  @" + un : ""), 60, 1324);
     c.textAlign = "right"; c.fillStyle = "#8ea3c6"; c.font = `500 22px ${F}`; c.fillText(url, 1020, 1322); c.textAlign = "left"; }
   return cv;
 }
@@ -431,7 +431,7 @@ function dpEnh(inp) {
   lab();
 }
 document.addEventListener("toggle", e => { const d = e.target; if (!d || d.tagName !== "DETAILS" || !d.open || Date.now() - (window.__rrT || 0) < 600) return; d.classList.add("anim"); setTimeout(() => d.classList.remove("anim"), 320); }, true);
-const APPV = "v291";
+const APPV = "v292";
 function settingsCard(){
   return `<div class="card"><h3>Ustawienia</h3><div class="fld"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tourbtn" type="button">Pokaż przewodnik</button><button class="btn sm" id="bugbtn" type="button">Zgłoś błąd lub pomysł</button></span></div><div class="fld"><label>JĘZYK / LANGUAGE / SPRACHE / LINGUA</label><select class="sel" id="langsel"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>MAPA</label><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:4px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div>${(isStandalone() || !SBC) ? "" : `<div class="fld" style="margin-top:12px"><label>APLIKACJA</label><button class="btn" id="instset" style="width:100%">${IC.phone} Dodaj do ekranu głównego</button><div class="small" id="instmsg" style="margin-top:6px"></div></div>`}<div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div><div class="small" style="opacity:.55;margin-top:10px;text-align:center">Wersja ${APPV}</div></div>`;
 }

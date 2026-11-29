@@ -1,7 +1,7 @@
 /* ---------- nagłówek ---------- */
 function renderHeader(){
   const s = stats(), W = MODE === "w";
-  document.title = (W ? "Skied there" : "Hiked there") + " · Mountained there";
+  document.title = (W ? "Skied there" : "Hiked there") + " · Peaked";
   $("progBar").style.width = (100 * s.n / R.length) + "%"; countUp();
   $("hstats").innerHTML =
     `<div><b>${s.n}</b><small>z ${R.length} ${W ? "ośrodków" : "miejsc"}</small></div>` +

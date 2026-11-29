@@ -6,9 +6,9 @@
 <script>/* pierwsza wizyta na tym urządzeniu: strona startowa (start/ zapisuje skibeen.seen) */
 try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen.seen")&&!k.some(function(x){return x.indexOf("skibeen.")===0||/^sb-.+-auth-token$/.test(x)})&&!navigator.webdriver&&!/^#(u\/|trip\/)|access_token|error|type=|refresh_token/.test(l.hash)&&!/[?&](code|error|error_description|app)=/.test(l.search))l.replace("start/")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Mountained there – gdzie byłem na nartach i w górach</title>
+<title>Peaked – gdzie byłem na nartach i w górach</title>
 <meta name="description" content="Zaznacz ośrodki narciarskie i górskie szlaki, w których byłeś. Mapa, tier lista, plany i podsumowanie sezonu.">
-<meta property="og:title" content="Mountained there">
+<meta property="og:title" content="Peaked">
 <meta property="og:description" content="Gdzie byłeś na nartach i w górach? Zaznacz na mapie, ułóż tier listę i pochwal się podsumowaniem sezonu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bartoszkrop.github.io/Skied-Hiked-there/">
@@ -25,7 +25,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mountained">
+<meta name="apple-mobile-web-app-title" content="Peaked">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -92,7 +92,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 <div id="sheet"></div>
 
 <!--@JS-->
-<div id="splash"><div class="spw"><div class="spi"><img src="icon-512.png?v=5" alt="" width="104" height="104" decoding="sync"><i class="spr"></i><i class="spr r2"></i></div><div class="spt"><b>Mountained</b> there</div><div class="spg">Gdzie byłeś w górach?</div><div class="spb"><i></i></div></div></div><script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;if(!h.classList.contains("spl")){sp.remove();return}
+<div id="splash"><div class="spw"><div class="spi"><img src="icon-512.png?v=5" alt="" width="104" height="104" decoding="sync"><i class="spr"></i><i class="spr r2"></i></div><div class="spt"><b>Peaked</b> there</div><div class="spg">Gdzie byłeś w górach?</div><div class="spb"><i></i></div></div></div><script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;if(!h.classList.contains("spl")){sp.remove();return}
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
 function hide(){if(done)return;done=1;sp.classList.add("out");setTimeout(function(){sp.remove();h.classList.remove("spl")},500)}
