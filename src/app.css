@@ -832,3 +832,14 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 #mapwrap:fullscreen{background:var(--bg)}
 .legend span[data-c],.legend span[data-f]{padding:7px 3px;margin:-7px -3px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #sheet .tshc,.tsd .tshc{min-height:34px}
+
+#splash .spm{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh;max-height:260px;pointer-events:none}
+#splash .spm path{transform-box:fill-box;transform-origin:50% 100%;animation:sprise 1.1s cubic-bezier(.2,.8,.2,1) both}
+#splash .spm .r1{fill:#10223f;animation-delay:.05s}#splash .spm .r2{fill:#0b1a31;animation-delay:.2s}
+@keyframes sprise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+#splash .spf{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#cfe3ff;opacity:0;animation:spfall var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes spfall{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(18px,105vh);opacity:.1}}
+#splash .spt{animation:sptitle .9s cubic-bezier(.2,.8,.2,1) .12s both}
+@keyframes sptitle{from{transform:translateY(14px);opacity:0;letter-spacing:.42em}to{transform:none;opacity:1;letter-spacing:.14em}}
+#splash.again .spm path,#splash.again .spf{animation:none}#splash.again .spf{display:none}
+@media (prefers-reduced-motion:reduce){#splash .spm path,#splash .spf{animation:none}#splash .spf{display:none}}
