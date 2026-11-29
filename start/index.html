@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Mountained there – mapa Twoich gór</title>
 <meta name="description" content="Zaznacz ośrodki narciarskie i górskie szlaki, na których byłeś. Mapa, plany wyjazdów ze znajomymi i obrazki do udostępnienia.">
 <meta property="og:title" content="Mountained there">
@@ -119,6 +119,7 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
   .final .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body data-season="w">
@@ -262,6 +263,11 @@ document.getElementById("lgf").onsubmit = async e => {
     location.href = "../";
   } catch (x) { lerr.textContent = tt("e4"); go.disabled = false; }
 };
+</script>
+<script>
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()})});
+document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&(e.key==="+"||e.key==="-"||e.key==="="||e.key==="0"))e.preventDefault()});
 </script>
 </body>
 </html>
