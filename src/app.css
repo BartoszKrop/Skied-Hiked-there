@@ -905,3 +905,11 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 #splash .sst:nth-of-type(3n){opacity:.4}
 #splash .sst[style*="--s:3px"]{opacity:1;box-shadow:0 0 6px 1px rgba(200,220,255,.55)}
 #splash .sst[style*="--s:2px"]{box-shadow:0 0 3px rgba(200,220,255,.4)}
+
+/* wariant ekranu ładowania: data-v="night" (cała noc) albo "split" (skos zima/lato) – zmiana atrybutu w src/index.html */
+#splash .sst.sr{display:none}
+#splash[data-v=night] .sst.sr{display:block}
+#splash[data-v=night] .spsum,#splash[data-v=night] .spcut{display:none}
+#splash[data-v=night] .spmw{left:-10%;width:120%;top:12%}
+#splash[data-v=night] .spm .r1{fill:#13264a}#splash[data-v=night] .spm .r2{fill:#0b1a31}
+#splash[data-v=night] .spm{height:34vh}
