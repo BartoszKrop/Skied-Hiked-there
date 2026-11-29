@@ -861,3 +861,19 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 #splash .spt{text-shadow:0 2px 14px rgba(0,0,0,.35)}#splash .spg{color:#dbe6f5;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 #splash.again .spsum,#splash.again .spsum svg path{animation:none}
 @media (prefers-reduced-motion:reduce){#splash .spsum,#splash .spsum svg path{animation:none}}
+
+#splash .spw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+#splash .spsum .spw{z-index:2}
+#splash .spt{margin-top:0;font-size:clamp(40px,12vw,64px);font-weight:700;letter-spacing:.14em;padding-left:.14em}
+#splash .spsum .spt{color:#34140a;text-shadow:none}#splash .spsum .spt b{color:#34140a}
+#splash .spt b{font-weight:700}
+#splash .spg{margin-top:10px;font-size:15px}
+#splash .spsum .spg{color:#5a2a10;text-shadow:none}
+#splash .spsum svg:not(.x){z-index:1}
+#splash .spcut{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+#splash .spcut line{stroke:rgba(255,255,255,.85);stroke-width:1.5;filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+#splash .spdot{position:absolute;z-index:4;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.8);animation:spslide 1.6s cubic-bezier(.45,.05,.55,.95) infinite;pointer-events:none}
+@keyframes spslide{0%{left:60%;top:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:36%;top:100%;opacity:0}}
+#splash.again .spdot{animation:spslide 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){#splash .spdot{animation:none;opacity:0}}
+#splash>.spw{z-index:0}
