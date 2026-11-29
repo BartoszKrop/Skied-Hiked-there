@@ -46,7 +46,7 @@ html.spl #splash{display:block}#splash.out{opacity:0;pointer-events:none}
 #splash .sn{font-weight:700;font-size:clamp(40px,12vw,64px);letter-spacing:.14em;padding-left:.14em;text-shadow:0 2px 16px rgba(40,20,10,.35)}
 #splash .sg{margin-top:10px;font-size:15px;opacity:.92;text-shadow:0 1px 10px rgba(40,20,10,.45)}
 #splash .sb{margin-top:30px;width:min(44vw,170px);height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
-#splash .sb i{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:spbar 5s cubic-bezier(.25,.6,.3,1) both}
+#splash .sb i{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:spbar 4s cubic-bezier(.25,.6,.3,1) both}
 @keyframes spbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </head>
@@ -56,7 +56,7 @@ html.spl #splash{display:block}#splash.out{opacity:0;pointer-events:none}
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
 function hide(){if(done)return;done=1;sp.classList.add("out");setTimeout(function(){sp.remove();h.classList.remove("spl")},500)}
-function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,5000-(Date.now()-t0));setTimeout(hide,w)}
+function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,4000-(Date.now()-t0));setTimeout(hide,w)}
 window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
 setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
@@ -122,7 +122,7 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/data.1bbde76f0a.js"></script>
-<script src="assets/app.65b3c1440e.js"></script>
+<script src="assets/app.ee4b957276.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>
