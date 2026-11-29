@@ -25,6 +25,9 @@ Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypom
 - Polityka prywatności i regulamin (konta, Supabase, profile publiczne, notatki), zgody RODO, ewentualny baner cookies.
 - Zdjęcia, nazwy i znaki towarowe ośrodków oraz nazwa aplikacji (dostępność nazwy, znak towarowy).
 
+## Aktualność tego pliku (obowiązkowe)
+Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supabase, nowy plik `social*.sql`, flaga, pułapka w testach, nowa konwencja), w tym samym commicie zaktualizuj odpowiednią sekcję tego pliku. Usuń też zapisy, które przestały być prawdziwe (np. znacznik `/*TEST*/` po cofnięciu). Nie opisuj zwykłych poprawek ani treści danych.
+
 ## Oszczędzanie tokenów (czytaj to przed szukaniem w kodzie)
 - **Nigdy nie czytaj całych plików.** Kilka plików ma bardzo długie linie: `data.js` (450 KB, praktycznie 1 linia!), `16-trips.js` (148 KB), `10-share-social.js` (143 KB), `01-i18n.js` (156 KB), `01-i18n-ds-en.js`. Zawsze: `grep -n "function nazwa(" src/js/*.js | cut -c1-200`, potem `sed -n 'A,Bp' plik | cut -c1-600`. `Read` tylko z `offset`/`limit`.
 - **Dane (`data.js`) czytaj i zmieniaj pythonem**, nie przez Read/Edit: `json.loads` po obcięciu `const DATA = ` i końcowego `;`, zapis `ensure_ascii=False, separators=(',',':')` plus `;`.
