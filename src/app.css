@@ -830,3 +830,5 @@ body.mlon .maplibregl-ctrl-attrib{display:none!important}
 
 body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:calc(60px + var(--safe-b,0px))}
 #mapwrap:fullscreen{background:var(--bg)}
+.legend span[data-c],.legend span[data-f]{padding:7px 3px;margin:-7px -3px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#sheet .tshc,.tsd .tshc{min-height:34px}
