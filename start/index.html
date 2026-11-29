@@ -115,7 +115,8 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
   .grid figure{max-width:340px}
   .final{grid-template-columns:1fr}
   .hint{text-align:left;flex-basis:100%}
-  .btn{flex:1 1 200px}
+  .cta{flex-wrap:nowrap;gap:10px}.cta .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:15px;line-height:1.2;text-align:center;min-height:56px}
+  .final .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}}
 </style>
