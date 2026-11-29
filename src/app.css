@@ -825,3 +825,6 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 
 /* pola tekstowe w arkuszu: rosną z tekstem, potem przewijają się w środku (bez przewijania całego okna) */
 #sheet textarea{max-height:40vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* przycisk szybkich akcji wyjazdu nie jest potrzebny, gdy otwarta jest karta miejsca */
+body.shopen #fabw{display:none!important}

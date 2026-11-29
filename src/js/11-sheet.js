@@ -2,11 +2,11 @@
 let curId = null, confirmDel = false, armedStay = -1;
 const stayKey = st => st.y + "-" + (st.m || "00");
 function openSheet(id){
-  if (curId !== id) hkOpen.clear(); curId = id; confirmDel = false; armedStay = -1;
+  if (curId !== id) hkOpen.clear(); curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a,b) => stayKey(b).localeCompare(stayKey(a)));
   renderSheet(); clearTimeout(closeSheet._t); const bg = $("sheetbg"); bg.classList.remove("out"); bg.style.display = "block"; const sh = $("sheet"); const was = sh.style.display === "block" && !sh.classList.contains("out"); sh.classList.remove("out"); sh.style.display = "block"; if (was) { sh.scrollTop = 0; mapRefresh(); return; } sh.classList.remove("open"); void sh.offsetWidth; sh.classList.add("open"); sh.scrollTop = 0; mapRefresh();
 }
-function closeSheet(){ const sh = $("sheet"), bg = $("sheetbg"), vis = sh.style.display === "block" && !sh.classList.contains("out"); curId = null; mapRefresh(); if (_vPulse && Date.now() - _vPulse.t < 8000 && !document.body.classList.contains("wide")) { const pid = _vPulse.id; _vPulse = null; setTimeout(() => mapPulse(pid), 180); } clearTimeout(closeSheet._t);
+function closeSheet(){ const sh = $("sheet"), bg = $("sheetbg"), vis = sh.style.display === "block" && !sh.classList.contains("out"); curId = null; document.body.classList.remove("shopen"); mapRefresh(); if (_vPulse && Date.now() - _vPulse.t < 8000 && !document.body.classList.contains("wide")) { const pid = _vPulse.id; _vPulse = null; setTimeout(() => mapPulse(pid), 180); } clearTimeout(closeSheet._t);
   if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.style.display = "none"; sh.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); return; }
   sh.classList.remove("open"); sh.classList.add("out"); bg.classList.add("out"); closeSheet._t = setTimeout(() => { sh.style.display = "none"; bg.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); }, 200); }
 $("sheetbg").addEventListener("click", closeSheet);
