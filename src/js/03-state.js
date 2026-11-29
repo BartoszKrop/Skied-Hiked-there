@@ -105,7 +105,7 @@ async function loadRO(){
     const r = await sb.rpc("get_friend_profile", {uname: RO.username});
     if (r.error) throw r.error;
     if (!r.data) { setSaveState("nie znaleziono profilu @" + RO.username + " (albo jest prywatny)"); renderRoBar(); return; }
-    wVisits = migrate(cloneJ(r.data.visits)); sVisits = migrate(cloneJ(r.data.hvisits)); RO.username = r.data.username || RO.username; RO.ok = true;
+    wVisits = migrate(cloneJ(r.data.visits)); sVisits = migrate(cloneJ(r.data.hvisits)); RO.username = r.data.username || RO.username; RO.ok = true; try { if (fStat === "all") setFStat("mine"); } catch(e){}
     syncVisits(); renderAll(); renderRoBar(); setSaveState("podgląd profilu @" + RO.username + " · tylko do odczytu"); try { fit(); } catch(e){}
   } catch(e){ setSaveState("nie udało się wczytać profilu: " + String((e && (e.message || e.code)) || e).slice(0,70)); }
 }
