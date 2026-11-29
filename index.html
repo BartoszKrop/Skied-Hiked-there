@@ -6,9 +6,9 @@
 <script>/* pierwsza wizyta na tym urządzeniu: strona startowa (start/ zapisuje skibeen.seen) */
 try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen.seen")&&!k.some(function(x){return x.indexOf("skibeen.")===0||/^sb-.+-auth-token$/.test(x)})&&!navigator.webdriver&&!/^#(u\/|trip\/)|access_token|error|type=|refresh_token/.test(l.hash)&&!/[?&](code|error|error_description|app)=/.test(l.search))l.replace("start/")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Peaked – gdzie byłem na nartach i w górach</title>
+<title>Mountained – gdzie byłem na nartach i w górach</title>
 <meta name="description" content="Zaznacz ośrodki narciarskie i górskie szlaki, w których byłeś. Mapa, tier lista, plany i podsumowanie sezonu.">
-<meta property="og:title" content="Peaked">
+<meta property="og:title" content="Mountained">
 <meta property="og:description" content="Gdzie byłeś na nartach i w górach? Zaznacz na mapie, ułóż tier listę i pochwal się podsumowaniem sezonu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bartoszkrop.github.io/Skied-Hiked-there/">
@@ -24,7 +24,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Peaked">
+<meta name="apple-mobile-web-app-title" content="Mountained">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -43,7 +43,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 #splash .g1{fill:#2f7d4f}#splash .g2{fill:#1f5e3b}
 #splash svg.cut{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#splash .cut line{stroke:rgba(255,255,255,.45);stroke-width:1}
 #splash .sw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
-#splash .sn{font-weight:700;font-size:clamp(40px,12vw,64px);letter-spacing:.14em;padding-left:.14em;text-shadow:0 2px 16px rgba(40,20,10,.35)}
+#splash .sn{font-weight:700;font-size:clamp(26px,8.2vw,60px);letter-spacing:.1em;padding-left:.1em;white-space:nowrap;text-shadow:0 2px 16px rgba(40,20,10,.35)}
 #splash .sg{margin-top:10px;font-size:15px;opacity:.92;text-shadow:0 1px 10px rgba(40,20,10,.45)}
 #splash .sb{margin-top:30px;width:min(44vw,170px);height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
 #splash .sb i{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:spbar 4s cubic-bezier(.25,.6,.3,1) both}
@@ -51,7 +51,7 @@ try{var l=location,k=Object.keys(localStorage);if(!localStorage.getItem("skibeen
 </style>
 </head>
 <body>
-<div id="splash"><div class="st"></div><svg class="rw" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 170V92l38-34 26 22 46-62 40 50 30-24 58 70 36-40 44 36 38-30 44 42v68z"/><path class="r2" d="M0 170v-52l50-30 34 26 56-40 52 52 44-30 62 46 48-32 54 34v26z"/></svg><div class="su" aria-hidden="true"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><svg viewBox="0 0 400 170" preserveAspectRatio="none"><path class="g1" d="M0 170V84l44 30 40-56 52 54 36-36 58 62 42-46 44 38 40-30 44 40v60z"/><path class="g2" d="M0 170v-40l56-26 42 28 50-34 60 44 52-30 66 40 74-28v46z"/></svg></div><svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="60" y1="0" x2="36" y2="100" vector-effect="non-scaling-stroke"/></svg><div class="sw"><div class="sn">PEAKED</div><div class="sg">Gdzie już byłeś?</div><div class="sb"><i></i></div></div></div>
+<div id="splash"><div class="st"></div><svg class="rw" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 170V92l38-34 26 22 46-62 40 50 30-24 58 70 36-40 44 36 38-30 44 42v68z"/><path class="r2" d="M0 170v-52l50-30 34 26 56-40 52 52 44-30 62 46 48-32 54 34v26z"/></svg><div class="su" aria-hidden="true"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><svg viewBox="0 0 400 170" preserveAspectRatio="none"><path class="g1" d="M0 170V84l44 30 40-56 52 54 36-36 58 62 42-46 44 38 40-30 44 40v60z"/><path class="g2" d="M0 170v-40l56-26 42 28 50-34 60 44 52-30 66 40 74-28v46z"/></svg></div><svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="60" y1="0" x2="36" y2="100" vector-effect="non-scaling-stroke"/></svg><div class="sw"><div class="sn">MOUNTAINED</div><div class="sg">Gdzie już byłeś?</div><div class="sb"><i></i></div></div></div>
 <script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;if(!h.classList.contains("spl")){sp.remove();return}
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
@@ -122,7 +122,7 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/data.967ea8c13f.js"></script>
-<script src="assets/app.2530a3cfd8.js"></script>
+<script src="assets/app.09707e1b49.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>

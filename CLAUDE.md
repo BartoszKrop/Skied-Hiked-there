@@ -1,4 +1,4 @@
-# Peaked (Skied there / Hiked there)
+# Mountained (Skied there / Hiked there)
 
 Strona statyczna na GitHub Pages (gałąź `main`, katalog główny). Kod źródłowy jest w `src/`, a pliki w katalogu głównym (`index.html`, `sw.js`, `assets/`) są **generowane** przez `npm run build`. Nie edytuj ich ręcznie.
 
