@@ -105,7 +105,7 @@ function renderSheet(){
     const note = (v && v.hn && v.hn[i]) || "";
     const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : (d ? `<textarea class="hnote" data-h="${i}" rows="2" placeholder="Notatka do tego szlaku…">${esc(note)}</textarea>` : "");
     const hk = curId + ":" + i, op = hkOpen.has(hk);
-    const q = RATEH[r.id] && RATEH[r.id][i], avg = (q && q.n) ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : "";
+    const q = RATEH[r.id] && RATEH[r.id][i], avg = (q && q.n) ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
     const myR = (d && v.hr && v.hr[i]) ? `<span class="hkmy">${"★".repeat(v.hr[i])}</span>` : "";
     const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
     const frH = hikeFriends(r, i, v), ho = hikeOps(r, i), nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);

@@ -431,7 +431,7 @@ function dpEnh(inp) {
   lab();
 }
 document.addEventListener("toggle", e => { const d = e.target; if (!d || d.tagName !== "DETAILS" || !d.open || Date.now() - (window.__rrT || 0) < 600) return; d.classList.add("anim"); setTimeout(() => d.classList.remove("anim"), 320); }, true);
-const APPV = "v280";
+const APPV = "v281";
 function settingsCard(){
   return `<div class="card"><h3>Ustawienia</h3><div class="fld"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tourbtn" type="button">Pokaż przewodnik</button><button class="btn sm" id="bugbtn" type="button">Zgłoś błąd lub pomysł</button></span></div><div class="fld"><label>JĘZYK / LANGUAGE / SPRACHE / LINGUA</label><select class="sel" id="langsel"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>MAPA</label><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:4px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div>${(isStandalone() || !SBC) ? "" : `<div class="fld" style="margin-top:12px"><label>APLIKACJA</label><button class="btn" id="instset" style="width:100%">${IC.phone} Dodaj do ekranu głównego</button><div class="small" id="instmsg" style="margin-top:6px"></div></div>`}<div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div><div class="small" style="opacity:.55;margin-top:10px;text-align:center">Wersja ${APPV}</div></div>`;
 }
@@ -536,6 +536,7 @@ function bindSettings(){
 const OPN = {}, OPS = {sort: "likes"};
 let RATE = {w: {}, s: {}}, RATEH = {}, rateT = 0;
 const opKey = id => MODE + "|" + id;
+const nRat = n => n + " " + (LANG === "en" ? (n === 1 ? "rating" : "ratings") : LANG === "de" ? (n === 1 ? "Bewertung" : "Bewertungen") : LANG === "it" ? (n === 1 ? "voto" : "voti") : plur(n, "ocena", "oceny", "ocen"));
 const fmtAvg = a => (Math.round(a * 10) / 10).toFixed(1).replace(".", ",");
 async function loadRatings(force){
   if (!(SBC && store && store.sb)) return; if (!force && Date.now() - rateT < 300000) return; rateT = Date.now();
@@ -554,7 +555,7 @@ async function loadCommunity(force){
   if (statScope === "c" && $("v-statystyki").classList.contains("on") && MODE === md) renderStats();
 }
 const rateOf = id => (RATE[MODE] || {})[id];
-function ratingLine(id){ const q = rateOf(id); return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${q.n} ${plur(q.n, "ocena", "oceny", "ocen")})</span>` : ""; }
+function ratingLine(id){ const q = rateOf(id); return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${nRat(q.n)})</span>` : ""; }
 function opinionsHtml(id){
   const o = OPN[opKey(id)]; if (!o) return "";
   const fr = (store.friends || []).map(x => String(x).toLowerCase());
