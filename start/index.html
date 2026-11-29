@@ -118,13 +118,16 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
   .cta{flex-wrap:nowrap;gap:10px}.cta .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:15px;line-height:1.2;text-align:center;min-height:56px}
   .final .btn{flex:1 1 auto}
 }
-.win{position:fixed;left:50%;top:50%;z-index:96;transform:translate(-50%,-50%) scale(.9);width:min(88vw,360px);padding:26px 24px 22px;background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.win{position:fixed;left:50%;top:50%;z-index:96;transform:translate(-50%,-46%) scale(.86);width:min(88vw,380px);padding:0 0 22px;background:var(--paper);color:var(--ink);border-radius:24px;box-shadow:0 28px 80px rgba(8,20,40,.45),0 0 0 1px var(--line);text-align:center;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.25)}
 .win.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;cursor:pointer}
-.win b{display:block;font:700 28px/1.1 "Instrument Sans",sans-serif;margin-bottom:8px;color:var(--hit)}
-.win .w3{display:block;margin-top:12px;font-size:14px;font-style:italic}
-.win span{font:500 16px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
+.win .wh{height:116px;display:grid;place-items:center;background:radial-gradient(120% 140% at 50% 0%,rgba(255,255,255,.35),transparent 60%),linear-gradient(160deg,var(--hit),var(--deep))}
+.win .wh svg{width:76px;height:76px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));transform:scale(.4) rotate(-12deg);transition:transform .7s .15s cubic-bezier(.2,1.4,.4,1)}
+.win.on .wh svg{transform:none}
+.win b{display:block;margin:18px 24px 8px;font:900 40px/.95 "Big Shoulders Display",Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;color:var(--ink)}
+.win span{display:block;margin:0 26px;font:500 16px/1.45 "Instrument Sans",sans-serif;color:var(--mute)}
+.win .w3{margin:16px 26px 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-style:italic}
 #cf{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}.win{transition:opacity .2s}#cf{display:none}}
+@media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}.win,.win .wh svg{transition:opacity .2s}#cf{display:none}}
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
 @media(min-width:900px){h1{font-size:clamp(56px,6.6vw,112px)}}
@@ -270,7 +273,7 @@ document.getElementById("map").addEventListener("click", e => {
 document.getElementById("map").addEventListener("pointerover", e => { const c = e.target.closest(".d"); if (!c || e.pointerType === "touch") return; const P = PTS[season][+c.dataset.i]; lastName = P[2] + " · " + P[3]; hintUpdate(); });
 document.querySelector(".seas").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.s === season) return; season = b.dataset.s; lastName = ""; document.body.dataset.season = season; shots(); document.querySelectorAll(".seas button").forEach(x => x.setAttribute("aria-pressed", x === b)); build(); };
 matchMedia("(max-width:860px)").addEventListener("change", vb); vb();
-Object.assign(PL, {w3: "Nie do końca rozumiem, czemu to zrobiłeś, ale szacunek tak czy siak.", w1: "Gratulacje!", w2: "Zaznaczyłeś wszystkie miejsca na mapie. Jesteś pierwszą osobą, której się to udało."});
+Object.assign(PL, {w3: "Nie do końca rozumiem, czemu to zrobiłeś/aś, ale szacunek tak czy siak.", w1: "Gratulacje!", w2: "Zaznaczyłeś/aś wszystkie miejsca na mapie. Jesteś pierwszą osobą, której się to udało."});
 Object.assign(T.en, {w3: "I don't quite get why you did it, but respect either way.", w1: "Congratulations!", w2: "You ticked every place on the map. You are the first person to do it."});
 Object.assign(T.de, {w3: "Ich verstehe nicht ganz, warum du das gemacht hast, aber Respekt trotzdem.", w1: "Glückwunsch!", w2: "Du hast alle Orte auf der Karte abgehakt. Du bist der Erste, dem das gelungen ist."});
 Object.assign(T.it, {w3: "Non capisco bene perché tu l'abbia fatto, ma rispetto comunque.", w1: "Complimenti!", w2: "Hai spuntato tutti i luoghi sulla mappa. Sei la prima persona a esserci riuscita."});
@@ -288,7 +291,7 @@ function confetti() {
     if (k < 4200) requestAnimationFrame(f); else x.clearRect(0, 0, w, h);
   })(t0);
 }
-function win() { winEl.innerHTML = "<b>" + tt("w1") + "</b><span>" + tt("w2") + "</span><span class=\"w3\">" + tt("w3") + "</span>"; winEl.classList.add("on"); confetti(); clearTimeout(win.t); win.t = setTimeout(() => winEl.classList.remove("on"), 7000); }
+function win() { winEl.innerHTML = "<div class=\"wh\"><svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M4 54 24 20l10 16 6-9 20 27z\" fill=\"#fff\"/><path d=\"M24 20l-6.5 11 4 2.5 2.5-3 2.5 3 4-2.5z\" fill=\"#cfe1f7\"/><path d=\"M44 6v22\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M44 7h13l-4 5 4 5H44z\" fill=\"#ffd23f\"/></svg></div><b>" + tt("w1") + "</b><span>" + tt("w2") + "</span><span class=\"w3\">" + tt("w3") + "</span>"; winEl.classList.add("on"); confetti(); clearTimeout(win.t); win.t = setTimeout(() => winEl.classList.remove("on"), 7000); }
 let L = ""; try { L = localStorage.getItem("skibeen.lang") || ""; } catch (e) {}
 if (!L) { const n = (navigator.language || "en").slice(0, 2); L = ["pl", "en", "de", "it"].includes(n) ? n : "en"; }
 setLang(L); build();
