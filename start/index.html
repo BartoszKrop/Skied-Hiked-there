@@ -123,6 +123,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
 @media(min-width:900px){h1{font-size:clamp(56px,6.6vw,112px)}}
 @media(max-width:720px){.hud{gap:10px 22px}.seas{width:100%}.seas button{flex:1}.stat b{font-size:40px}.hint{flex-basis:100%;text-align:left}}
+@media(max-width:899px){h1{white-space:normal;font-size:clamp(52px,16vw,96px);line-height:.9}}
 </style>
 </head>
 <body data-season="w">
@@ -210,6 +211,7 @@ let LG = "pl"; const tt = k => (LG === "pl" ? PL : T[LG])[k] || PL[k];
 function shots() { document.querySelectorAll(".grid img").forEach((im, i) => { im.src = "shot-" + ["map", "sheet", "trip"][i] + "-" + season + "-" + LG + ".webp"; im.alt = tt("a" + (i + 1)); }); const c2 = document.querySelector("[data-t=c2]"); if (c2) c2.innerHTML = tt(season === "w" ? "c2w" : "c2"); }
 function fitH1() {
   const h = document.querySelector("h1"); if (!h) return;
+  if (innerWidth < 900) { h.style.fontSize = ""; h.style.width = ""; return; }
   h.style.fontSize = ""; h.style.display = "block";
   const box = (h.parentElement.clientWidth || document.querySelector(".hero").clientWidth) - 2; let fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
   h.style.width = "max-content"; const w0 = h.scrollWidth; h.style.width = "";
