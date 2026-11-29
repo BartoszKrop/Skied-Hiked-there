@@ -121,6 +121,7 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
 .win{position:fixed;left:50%;top:50%;z-index:96;transform:translate(-50%,-50%) scale(.9);width:min(88vw,360px);padding:26px 24px 22px;background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
 .win.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;cursor:pointer}
 .win b{display:block;font:700 28px/1.1 "Instrument Sans",sans-serif;margin-bottom:8px;color:var(--hit)}
+.win .w3{display:block;margin-top:12px;font-size:14px;font-style:italic}
 .win span{font:500 16px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
 #cf{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}.win{transition:opacity .2s}#cf{display:none}}
@@ -269,10 +270,10 @@ document.getElementById("map").addEventListener("click", e => {
 document.getElementById("map").addEventListener("pointerover", e => { const c = e.target.closest(".d"); if (!c || e.pointerType === "touch") return; const P = PTS[season][+c.dataset.i]; lastName = P[2] + " · " + P[3]; hintUpdate(); });
 document.querySelector(".seas").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.s === season) return; season = b.dataset.s; lastName = ""; document.body.dataset.season = season; shots(); document.querySelectorAll(".seas button").forEach(x => x.setAttribute("aria-pressed", x === b)); build(); };
 matchMedia("(max-width:860px)").addEventListener("change", vb); vb();
-Object.assign(PL, {w1: "Gratulacje!", w2: "Zaznaczyłeś wszystkie miejsca na mapie. Jesteś pierwszą osobą, której się to udało."});
-Object.assign(T.en, {w1: "Congratulations!", w2: "You ticked every place on the map. You are the first person to do it."});
-Object.assign(T.de, {w1: "Glückwunsch!", w2: "Du hast alle Orte auf der Karte abgehakt. Du bist der Erste, dem das gelungen ist."});
-Object.assign(T.it, {w1: "Complimenti!", w2: "Hai spuntato tutti i luoghi sulla mappa. Sei la prima persona a esserci riuscita."});
+Object.assign(PL, {w3: "Nie do końca rozumiem, czemu to zrobiłeś, ale szacunek tak czy siak.", w1: "Gratulacje!", w2: "Zaznaczyłeś wszystkie miejsca na mapie. Jesteś pierwszą osobą, której się to udało."});
+Object.assign(T.en, {w3: "I don't quite get why you did it, but respect either way.", w1: "Congratulations!", w2: "You ticked every place on the map. You are the first person to do it."});
+Object.assign(T.de, {w3: "Ich verstehe nicht ganz, warum du das gemacht hast, aber Respekt trotzdem.", w1: "Glückwunsch!", w2: "Du hast alle Orte auf der Karte abgehakt. Du bist der Erste, dem das gelungen ist."});
+Object.assign(T.it, {w3: "Non capisco bene perché tu l'abbia fatto, ma rispetto comunque.", w1: "Complimenti!", w2: "Hai spuntato tutti i luoghi sulla mappa. Sei la prima persona a esserci riuscita."});
 const wonS = {}, winEl = document.createElement("div"), cfEl = document.createElement("canvas"); winEl.className = "win"; winEl.setAttribute("role", "status"); cfEl.id = "cf"; document.body.append(cfEl, winEl);
 winEl.onclick = () => winEl.classList.remove("on");
 function confetti() {
@@ -287,7 +288,7 @@ function confetti() {
     if (k < 4200) requestAnimationFrame(f); else x.clearRect(0, 0, w, h);
   })(t0);
 }
-function win() { winEl.innerHTML = "<b>" + tt("w1") + "</b><span>" + tt("w2") + "</span>"; winEl.classList.add("on"); confetti(); clearTimeout(win.t); win.t = setTimeout(() => winEl.classList.remove("on"), 7000); }
+function win() { winEl.innerHTML = "<b>" + tt("w1") + "</b><span>" + tt("w2") + "</span><span class=\"w3\">" + tt("w3") + "</span>"; winEl.classList.add("on"); confetti(); clearTimeout(win.t); win.t = setTimeout(() => winEl.classList.remove("on"), 7000); }
 let L = ""; try { L = localStorage.getItem("skibeen.lang") || ""; } catch (e) {}
 if (!L) { const n = (navigator.language || "en").slice(0, 2); L = ["pl", "en", "de", "it"].includes(n) ? n : "en"; }
 setLang(L); build();
