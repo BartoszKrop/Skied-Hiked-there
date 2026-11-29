@@ -231,7 +231,7 @@ select.sel{width:100%;background:var(--glass2);border:1px solid var(--line);colo
 #shareov{position:fixed;inset:0;z-index:200;background:rgba(3,8,16,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
 #shareov canvas{max-width:100%;max-height:calc(100% - 120px);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 body.ro .item .tick{pointer-events:none;opacity:.55}
-body.ro #sheet button:not(#sclose),body.ro #sheet select,body.ro #sheet textarea,body.ro #sheet input{pointer-events:none}
+body.ro #sheet button:not(#sclose):not(#hclose),body.ro #sheet select,body.ro #sheet textarea,body.ro #sheet input{pointer-events:none}
 body.ro #sheet .btn.sm,body.ro #sheet .x{display:none}
 #robar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;font-size:13px;background:rgba(90,209,255,.1);border-bottom:1px solid var(--line)}
 #robar .sp{flex:1}
@@ -815,3 +815,10 @@ body.mlon .maplibregl-ctrl-attrib{display:none!important}
 
 .wps2{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2,transparent);color:inherit;font:inherit;font-size:14px}.wps2:focus-visible{outline:2px solid var(--accent)}
 .wpmore{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--accent)}.wpmore:focus-visible{outline:2px solid var(--accent)}
+
+#sheet .hero.hsil{padding-right:92px}
+#sheet .hbtns{position:absolute;top:-2px;right:0;display:flex;gap:8px;z-index:2}
+#sheet .hbtns button{position:static;width:38px;height:38px;border-radius:12px;border:0;background:rgba(127,127,127,.18);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer}
+#sheet .hbtns .hgear .ic{width:20px;height:20px;fill:currentColor;stroke:none}
+#sheet .hbtns .hclose .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#sheet .hbtns button:focus-visible{outline:2px solid var(--accent)}
