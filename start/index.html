@@ -120,6 +120,8 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
 }
 @media (prefers-reduced-motion:reduce){.d{animation:none}.ping{display:none}body{transition:none}}
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
+@media(min-width:900px){h1{font-size:clamp(56px,6.6vw,112px)}}
 </style>
 </head>
 <body data-season="w">
@@ -205,11 +207,20 @@ const PL = {}; document.querySelectorAll("[data-t]").forEach(e => PL[e.dataset.t
 Object.assign(PL, PLX); PL.c2w = "Karta ośrodka: kilometry tras, oceny i notatki z każdej wizyty."; Object.assign(PL, {a1: "Mapa z zaznaczonymi ośrodkami", a2: "Karta ośrodka ze szlakami i ocenami", a3: "Wyjazd z kosztami podzielonymi między znajomych"}); PL.hint0 = "Dotknij kropek, w których byłeś."; PL.hint1 = "Tak dalej, ślad idzie za Tobą.";
 let LG = "pl"; const tt = k => (LG === "pl" ? PL : T[LG])[k] || PL[k];
 function shots() { document.querySelectorAll(".grid img").forEach((im, i) => { im.src = "shot-" + ["map", "sheet", "trip"][i] + "-" + season + "-" + LG + ".webp"; im.alt = tt("a" + (i + 1)); }); const c2 = document.querySelector("[data-t=c2]"); if (c2) c2.innerHTML = tt(season === "w" ? "c2w" : "c2"); }
+function fitH1() {
+  const h = document.querySelector("h1"); if (!h) return;
+  h.style.fontSize = ""; h.style.display = "block";
+  const box = h.parentElement.clientWidth - 2; let fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
+  h.style.width = "max-content"; const w0 = h.scrollWidth; h.style.width = "";
+  if (w0 > box) { fs = Math.floor(fs * box / w0 * 0.98); h.style.fontSize = Math.max(22, fs) + "px"; }
+}
+addEventListener("resize", () => fitH1());
 function setLang(l) {
   LG = l; document.documentElement.lang = l;
   document.querySelectorAll("[data-t]").forEach(e => { const v = tt(e.dataset.t); if (v) e.innerHTML = v; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
   try { localStorage.setItem("skibeen.lang", l); } catch (e) {}
+  fitH1();
   hintUpdate(); if (typeof countryLabels === "function" && typeof cl !== "undefined") countryLabels();
   shots();
 }
