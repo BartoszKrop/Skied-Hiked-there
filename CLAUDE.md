@@ -32,6 +32,7 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - **Nigdy nie czytaj całych plików.** `data.js` (450 KB, praktycznie 1 linia!) i `01-i18n*.js` mają bardzo długie linie. Największe pliki kodu: `16b-trips-render.js` (56 KB), `16d-trips-fab.js` (41 KB), `10f-places-admin.js` (37 KB). Zawsze: `grep -n "function nazwa(" src/js/*.js | cut -c1-200`, potem `sed -n 'A,Bp' plik | cut -c1-600`. `Read` tylko z `offset`/`limit`. Pierwsza linia pliku mówi, co w nim jest: `head -1 src/js/*.js`.
 - **Dane (`data.js`) czytaj i zmieniaj pythonem**, nie przez Read/Edit: `json.loads` po obcięciu `const DATA = ` i końcowego `;`, zapis `ensure_ascii=False, separators=(',',':')` plus `;`.
 - **Tłumaczenia** dopisuj na końcu `01-i18n.js` jako `Object.assign(I18N.en, {...})` (klucz = polski tekst). Opisy miejsc EN: `DS_EN` w `01-i18n-ds-en.js` (id → tekst). DE/IT nie mają opisów.
+- **Skrypty w `tools/` (używaj zamiast pisać od nowa):** `data.py` (`load`/`save`/`places` dla `data.js`), `add_descriptions.py` (opisy PL→`ds`, EN→`DS_EN` z JSON `{id:{pl,en}}`; `--missing [KRAJ]` listuje miejsca bez opisu), `add_translations.py` (tłumaczenia UI z JSON `{en:{pl:tekst}}`), `smoke.py` (test strony), `supabase-social345.sql`.
 - **Nie buduj i nie testuj po każdej drobnej edycji** – jeden build i jeden test na zmianę.
 - Zmiany robione hurtowo (np. opisy 40 miejsc) pisz jednym skryptem pythona, nie wieloma edycjami.
 
