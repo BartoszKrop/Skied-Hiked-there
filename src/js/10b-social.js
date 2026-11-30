@@ -109,7 +109,8 @@ function followBack(n){
   if ((SOC.outReq || []).some(r => String(r.to_name).toLowerCase() === u && r.status !== "accepted")) return `<span class="small" style="flex:none">prośba wysłana</span>`;
   return `<button class="btn sm pri fbk" data-u="${esc(u)}" style="flex:none">Zaobserwuj też</button>`;
 }
-function nIcon(k){
+function nIcon(k, ref){
+  if (/^trip_/.test(k) && k !== "trip_inv" && ref && typeof SHT !== "undefined") { const tj = SHT.find(x => x.id === ref); if (tj) { const cv = tripCover(tj); return `<span class="nic ntc" style="background:${cv.bg}">${cv.e}</span>`; } }
   const m = {follow: ["user", "a"], friend_ok: ["check", "o"], trip_ok: ["check", "o"], trip_inv: ["users", "a"], trip_comment: ["chat", "t"], trip_cost: ["wallet", "t"], trip_item: ["pin", "t"], trip_edit: ["plane", "t"]}[k] || ["note", "t"];
   return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
 }
@@ -123,7 +124,7 @@ function inboxCard(){
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">
-    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
+    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
 function bindInbox(){
@@ -145,44 +146,49 @@ async function openInbox(){
   if (ids.length) { SOC.notes.forEach(n => { n.read = true; }); updateBell(); try { await store.sb.from("notifications").update({read: true}).in("id", ids); } catch(e){} }
   socLoad();
 }
+const fAv = u => `<span class="nic na fav">${esc(String(u || "?").charAt(0).toUpperCase())}</span>`;
+const fRow = (u, btns, sub, go) => `<div class="frow frc${go ? " go" : ""}"${go ? ` data-go="${esc(u)}"` : ""}>${fAv(u)}<div class="nbd"><div class="fnm">@${esc(u)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div><span class="fbt">${btns}</span></div>`;
+const fEmpty = (ic, t) => `<div class="fempty">${IC[ic] || ""}<div>${t}</div></div>`;
 function friendsCard(){
   if (!(SBC && window.supabase && store.sb)) return `<div class="card"><h3>Obserwowani</h3><div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div><div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
-  const F = SOC.friends, fr = (u, btns, sub) => `<div class="frow"><span>@${esc(u)}${sub ? ` <span class="small">· ${sub}</span>` : ""}</span><span style="display:flex;gap:6px;flex:none">${btns}</span></div>`;
-  const tab = SOC.ftab === "ers" ? "ers" : "ing", nIn = SOC.inReq.length;
-  const ing = `<div class="sub">Wyszukaj kogoś po nazwie użytkownika. Publiczne konto obserwujesz od razu, a prywatne dopiero po akceptacji właściciela. Na karcie miejsca zobaczysz, kto z obserwowanych tam był.</div>
-    ${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
+  const F = SOC.friends, tab = SOC.ftab === "ers" ? "ers" : "ing", nIn = SOC.inReq.length;
+  const ing = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
     ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
-    ${store.authed && store.prof && store.prof.username ? `<button class="btn" id="fshare" style="width:100%;margin-bottom:10px">${navigator.share ? "Wyślij" : "Skopiuj"} link do mojej mapy</button>${store.prof.is_public === false ? `<div class="small" style="margin:-6px 0 10px">Masz konto prywatne, więc link pokaże mapę tylko osobom, które zaakceptujesz.</div>` : ""}` : ""}
-    <div style="display:flex;gap:8px"><input id="fsq" class="lin" placeholder="nazwa użytkownika" autocapitalize="none" style="flex:1"><button class="btn pri" id="fsgo">Szukaj</button></div><div id="fsres" class="small" style="margin:8px 0"></div>
-    ${F.length ? F.map(u => fr(u, `<button class="btn sm pri fgo" data-u="${esc(u)}">Zobacz</button><button class="btn sm bad ffr" data-u="${esc(u)}">Przestań</button>`)).join("") : `<div class="small">Jeszcze nikogo. Wyszukaj kogoś powyżej.</div>`}
-    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div>${SOC.outReq.map(r => fr(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}` : ""}`;
-  const ers = `<div class="sub">Osoby, które Cię obserwują. Możesz usunąć kogoś z obserwujących.</div>
-    ${nIn ? `<div class="sech">Prośby o obserwowanie Ciebie</div>${SOC.inReq.map(r => fr(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`)).join("")}<div class="sech">Obserwujący</div>` : ""}
-    ${SOC.followers.length ? SOC.followers.map(u => fr(u, `<button class="btn sm fgo" data-u="${esc(u)}">Zobacz</button><button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`)).join("") : `<div class="small">Nikt Cię jeszcze nie obserwuje.</div>`}`;
-  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Obserwowani</h3>
+    <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm pri" id="fsgo">Szukaj</button></div>
+    <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji właściciela.</div>
+    <div id="fsres" class="nlist"></div>
+    ${store.authed && store.prof && store.prof.username ? `<div class="nrow go fshr" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mojej mapy</div><div class="tm">${store.prof.is_public === false ? "Konto prywatne: mapę zobaczą tylko zaakceptowani" : (navigator.share ? "Wyślij i pokaż znajomym, gdzie byłeś" : "Skopiuj i pokaż znajomym, gdzie byłeś")}</div></div><span class="fbt" style="color:var(--mute)">${IC.share}</span></div>` : ""}
+    <div class="sech">Obserwujesz</div><div class="nlist">
+    ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, "", true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
+    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
+  const ers = `${nIn ? `<div class="sech" style="margin-top:4px">Prośby o obserwowanie Ciebie</div><div class="nlist">${SOC.inReq.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`)).join("")}</div>` : ""}
+    <div class="sech"${nIn ? "" : ` style="margin-top:4px"`}>Obserwujący</div><div class="nlist">
+    ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, "", true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
+  return `<div class="card fcard" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Obserwowani</h3>
     <div class="seg big" id="ftabs" style="margin:6px 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}${nIn ? ` <span class="bdg" style="position:static;display:inline-block;margin-left:3px">${nIn}</span>` : ""}</button></div>
     ${tab === "ing" ? ing : ers}
-    <div style="margin-top:12px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
+    <button class="btn" id="lclose" style="width:100%;margin-top:14px">Zamknij</button></div>`;
 }
 function bindFriends(){
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   { const sh = $("fshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username); }
   document.querySelectorAll("#ftabs button").forEach(b => b.onclick = () => { SOC.ftab = b.dataset.t; openFriends(); });
-  document.querySelectorAll("#acctov .fgo").forEach(b => b.onclick = () => openProfile(b.dataset.u));
+  document.querySelectorAll("#acctov .frc[data-go]").forEach(b => b.onclick = () => openProfile(b.dataset.go));
+  document.querySelectorAll("#acctov .frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
   const reopen = q => { openFriends(); if (q) { $("fsq").value = q; $("fsgo").click(); } }, curq = () => ($("fsq") && $("fsq").value) || "";
   document.querySelectorAll("#acctov .ffl").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_follower", {uname: b.dataset.u}); await socLoad(); reopen(q); });
   document.querySelectorAll("#acctov .ffr").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
   document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { const q = curq(), acc = b.classList.contains("fra"); b.disabled = true; if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); reopen(q); });
   const fg = $("fsgo"); if (fg) { const go = async () => {
-    const q = ($("fsq").value || "").trim().toLowerCase().replace(/^@/, ""), m = $("fsres"); if (q.length < 2) { m.textContent = "Wpisz co najmniej 2 znaki."; return; }
-    m.textContent = "Szukam…";
+    const q = ($("fsq").value || "").trim().toLowerCase().replace(/^@/, ""), m = $("fsres"); if (q.length < 2) { m.innerHTML = `<div class="small">Wpisz co najmniej 2 znaki.</div>`; return; }
+    m.innerHTML = `<div class="small">Szukam…</div>`;
     try { const r = await store.sb.rpc("find_users", {q}); if (r.error) throw r.error;
-      m.innerHTML = (r.data || []).length ? r.data.map(x => { const u = String(x.username).toLowerCase(), isF = SOC.friends.includes(u), out = SOC.outReq.find(y => String(y.to_name).toLowerCase() === u), inn = SOC.inReq.find(y => String(y.from_name).toLowerCase() === u);
+      m.innerHTML = (r.data || []).length ? r.data.map(x => { const u = String(x.username).toLowerCase(), isF = SOC.friends.includes(u), out = SOC.outReq.find(y => String(y.to_name).toLowerCase() === u);
         const act = isF ? `<button class="btn sm ffr2" data-u="${esc(u)}">Obserwujesz ✓</button>` : out ? `<button class="btn sm ffr2" data-u="${esc(u)}">Wysłano · anuluj</button>` : store.authed ? `<button class="btn sm pri fiv" data-u="${esc(u)}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>` : "";
-        return `<div class="frow"><span>@${esc(x.username)}${x.is_public === false ? ` <span class="small">· prywatne ${IC.lock}</span>` : ""}</span><span style="display:flex;gap:6px;flex:none">${x.is_public !== false || isF ? `<button class="btn sm fgo2" data-u="${esc(x.username)}">Zobacz</button>` : ""}${act}</span></div>`; }).join("") : "Nikogo nie znaleziono.";
-      m.querySelectorAll(".fgo2").forEach(b => b.onclick = () => openProfile(b.dataset.u));
+        return fRow(x.username, act, x.is_public === false ? "konto prywatne " + IC.lock : "", x.is_public !== false || isF); }).join("") : `<div class="small">Nikogo nie znaleziono.</div>`;
+      m.querySelectorAll(".frc[data-go]").forEach(b => b.onclick = () => openProfile(b.dataset.go)); m.querySelectorAll(".frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
       m.querySelectorAll(".fiv").forEach(b => b.onclick = async () => { b.disabled = true; await sendFriendReq(b.dataset.u); reopen(q); });
       m.querySelectorAll(".ffr2").forEach(b => b.onclick = async () => { b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
-    } catch(e){ m.textContent = "Nie udało się wyszukać: " + String((e && e.message) || e).slice(0,70); } };
+    } catch(e){ m.innerHTML = `<div class="small">${esc("Nie udało się wyszukać: " + String((e && e.message) || e).slice(0,70))}</div>`; } };
     fg.onclick = go; $("fsq").onkeydown = e => { if (e.key === "Enter") go(); }; }
 }

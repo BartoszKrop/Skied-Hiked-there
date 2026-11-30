@@ -6,6 +6,7 @@ let TOURME = "", TOURDEMO = null, TOURSA = null;
 let TRIPS = [], tripOpen = null, PACKS = [], packOpen = null, tripsTab = "trips";
 try { PACKS = JSON.parse(localStorage.getItem("skibeen.packs") || "[]") || []; } catch(e){ PACKS = []; }
 try { TRIPS = JSON.parse(localStorage.getItem(LST) || "[]") || []; } catch(e){ TRIPS = []; }
+let TCOV = {}; try { TCOV = JSON.parse(localStorage.getItem("skibeen.tcov") || "{}") || {}; } catch(e){ TCOV = {}; }   // okładki wyjazdów per konto: id → {c, e}
 let store = {mode:"local", ref:null};
 const ROU = ((location.hash.match(/^#u\/([A-Za-z0-9_-]{3,24})$/) || [])[1] || "");
 let RO = ROU ? {username: ROU.toLowerCase()} : null;
@@ -32,9 +33,9 @@ function migrate(o){
 }
 function syncVisits(){ visits = MODE === "w" ? wVisits : sVisits; }
 function loadLocal(){ try { const t = localStorage.getItem(LS); if (t) wVisits = migrate(JSON.parse(t)); const h = localStorage.getItem(LSH); if (h) sVisits = migrate(JSON.parse(h)); } catch(e){} syncVisits(); }
-function saveLocal(){ if (RO) return; if (typeof store !== "undefined" && store && store.mode === "sb") return; try { localStorage.setItem(LS, JSON.stringify(wVisits)); localStorage.setItem(LSH, JSON.stringify(sVisits)); localStorage.setItem(LST, JSON.stringify(TRIPS)); localStorage.setItem("skibeen.packs", JSON.stringify(PACKS)); } catch(e){} }
+function saveLocal(){ if (RO) return; if (typeof store !== "undefined" && store && store.mode === "sb") return; try { localStorage.setItem(LS, JSON.stringify(wVisits)); localStorage.setItem(LSH, JSON.stringify(sVisits)); localStorage.setItem(LST, JSON.stringify(TRIPS)); localStorage.setItem("skibeen.packs", JSON.stringify(PACKS)); localStorage.setItem("skibeen.tcov", JSON.stringify(TCOV)); } catch(e){} }
 const exportJSON = pretty => JSON.stringify({visits: wVisits, hvisits: sVisits}, null, pretty ? 1 : 0);
-function wipeLocal(){ try { localStorage.removeItem(LS); localStorage.removeItem(LSH); localStorage.removeItem(LST); localStorage.removeItem("skibeen.packs"); } catch(e){} }
+function wipeLocal(){ try { localStorage.removeItem(LS); localStorage.removeItem(LSH); localStorage.removeItem(LST); localStorage.removeItem("skibeen.packs"); localStorage.removeItem("skibeen.tcov"); } catch(e){} }
 function setSaveState(t){
   /* pokazujemy tylko problemy i tryb podglądu; zwykłe "zapisano" nie jest potrzebne */
   if (/^odświeżono/.test(t)) { try { toast("Odświeżono ✓"); } catch(e){} t = ""; }
@@ -54,7 +55,7 @@ async function flush(){
   writing = true; dirty = false;
   if (store.mode === "sb") {
     try {
-      const r = await store.sb.from("profiles").upsert({user_id: store.uid, data: {visits: wVisits, hvisits: sVisits, friends: store.friends || [], trips: TRIPS, packs: PACKS}, updated_at: new Date().toISOString()}).select("updated_at").single();
+      const r = await store.sb.from("profiles").upsert({user_id: store.uid, data: {visits: wVisits, hvisits: sVisits, friends: store.friends || [], trips: TRIPS, packs: PACKS, tcov: TCOV}, updated_at: new Date().toISOString()}).select("updated_at").single();
       if (r.error) throw r.error; store.rev = r.data.updated_at; setSaveState("zapisano ✓ · konto");
     } catch(e){ dirty = true; setSaveState("błąd zapisu, spróbuję ponownie"); setTimeout(flush, 8000); }
   } else {
@@ -74,7 +75,7 @@ async function attachUser(user){
     store.admin = false; try { sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle().then(x => { store.admin = !!(x && x.data); }).catch(() => {}); } catch(e){}
     if (RO) { store.mode = "local"; setSaveState("podgląd profilu @" + RO.username); updateAcct(); renderRoBar(); roRel(); renderStats(); return; }
     const empty = !Object.keys(rv).length && !Object.keys(rh).length;   // pierwsze logowanie: dane gościa przechodzą na konto; potem konto jest jedynym źródłem
-    if (!empty) { wVisits = rv; sVisits = rh; } if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips; if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs;
+    if (!empty) { wVisits = rv; sVisits = rh; } if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips; if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs; if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
     syncVisits(); store.mode = "sb"; wipeLocal(); store.rev = r.data ? r.data.updated_at : "";
     dirty = true; await flush(); { const nk = String(um.nick || "").toLowerCase(); if (nk && !store.prof.username) { try { const sr = await sb.from("profiles").update({username: nk}).eq("user_id", user.id); if (!sr.error) store.prof.username = nk; else toast(sr.error.code === "23505" ? "Nick @" + nk + " jest już zajęty, ustaw inny w koncie" : "Nie udało się ustawić nicku"); } catch (e) {} } } renderAll(); updateAcct(); closeAccount(); loadFriendsData(); loadShared(true).then(() => tryJoin()); socStart(); socRealtime();
   } catch(e){ store.mode = "local"; setSaveState("zalogowano, ale sync nie działa: " + String((e && (e.message || e.code)) || e).slice(0,90)); renderAll(); updateAcct(); closeAccount(); }
@@ -86,7 +87,7 @@ async function refreshSb(){
     if (dirty || writing) { clearTimeout(saveTimer); dirty = true; let n = 0; while (writing && n++ < 20) await new Promise(r => setTimeout(r, 200)); await flush(); }
     const r = await store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid).maybeSingle();
     if (r.error) throw r.error;
-    if (r.data) { const rd = r.data.data || {}; store.friends = Array.isArray(rd.friends) ? rd.friends : (store.friends || []); wVisits = migrate(cloneJ(rd.visits)); sVisits = migrate(cloneJ(rd.hvisits)); if (Array.isArray(rd.trips)) TRIPS = rd.trips; if (Array.isArray(rd.packs)) PACKS = rd.packs; syncVisits(); store.rev = r.data.updated_at; closeSheet(); renderAll(); }
+    if (r.data) { const rd = r.data.data || {}; store.friends = Array.isArray(rd.friends) ? rd.friends : (store.friends || []); wVisits = migrate(cloneJ(rd.visits)); sVisits = migrate(cloneJ(rd.hvisits)); if (Array.isArray(rd.trips)) TRIPS = rd.trips; if (Array.isArray(rd.packs)) PACKS = rd.packs; if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov; syncVisits(); store.rev = r.data.updated_at; closeSheet(); renderAll(); }
     setSaveState("odświeżono ✓ · konto"); loadFriendsData(); loadShared(true);
   } catch(e){ setSaveState("nie udało się odświeżyć: " + String((e && (e.message || e.code)) || e).slice(0,70)); }
   if (b) b.disabled = false;
@@ -96,7 +97,7 @@ async function pullSb(){
   try {
     const r = await store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid).maybeSingle();
     if (r.error || !r.data || r.data.updated_at === store.rev) return;
-    const rd = r.data.data || {}; wVisits = migrate(cloneJ(rd.visits)); sVisits = migrate(cloneJ(rd.hvisits)); if (Array.isArray(rd.trips)) TRIPS = rd.trips; if (Array.isArray(rd.packs)) PACKS = rd.packs; syncVisits(); store.rev = r.data.updated_at; renderAll(); setSaveState("zapisano ✓ · konto");
+    const rd = r.data.data || {}; wVisits = migrate(cloneJ(rd.visits)); sVisits = migrate(cloneJ(rd.hvisits)); if (Array.isArray(rd.trips)) TRIPS = rd.trips; if (Array.isArray(rd.packs)) PACKS = rd.packs; if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov; syncVisits(); store.rev = r.data.updated_at; renderAll(); setSaveState("zapisano ✓ · konto");
   } catch(e){}
 }
 async function loadRO(){
