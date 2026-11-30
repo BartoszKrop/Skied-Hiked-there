@@ -297,5 +297,20 @@ const DS_EN = {
 "r-elm": "Family-friendly resort at the end of the Sernftal valley in canton Glarus, about 40 km of pistes between 1,020 and 2,105 m below the Kärpf massif. Uncrowded, close to the Martinsloch and the Sardona Tectonic Arena (UNESCO).",
 "r-jakobshorn": "Second-largest area of Davos Klosters: about 41 km of mostly wide, open pistes up to 2,568 m. Known for its snowparks; the Davos Klosters pass also covers Parsenn, Rinerhorn, Madrisa and Pischa.",
 "r-rinerhorn": "Quieter Davos Klosters area with about 51 km of mostly intermediate pistes (1,459–2,490 m), largely above the tree line. Long valley run and a night piste; a local favourite.",
-"h-ch-flumserberg": "Terraced mountains above Lake Walensee, about 20 km from Vaduz: over 150 km of trails with views of the Churfirsten. Lifts reach about 2,000 m, and a path runs along the lake right above the water."
+"h-ch-flumserberg": "Terraced mountains above Lake Walensee, about 20 km from Vaduz: over 150 km of trails with views of the Churfirsten. Lifts reach about 2,000 m, and a path runs along the lake right above the water.",
+"r-hoch-ybrig": "Largest ski area in canton Schwyz: about 50 km of mostly wide, intermediate pistes (1,050–1,820 m) with a snowpark.",
+"r-stoos": "About 35 km of pistes (1,300–1,935 m) on Fronalpstock and Klingenstock, wide mostly intermediate runs above Lake Lucerne.",
+"r-braunwald": "Quiet car-free resort in canton Glarus: about 32 km of pistes (1,300–1,910 m) with views of the Tödi.",
+"r-schoeneben-haideralm": "Sunny ski area above Lake Reschen in South Tyrol: 65 km of pistes (1,460–2,390 m), mostly easy and intermediate, with a long valley run.",
+"h-ch-scuol": "Lower Engadine around Scuol: S-charl and Uina valleys, stone-pine forest and 3,000 m peaks, close to the Swiss National Park.",
+"h-at-paznaun": "Paznaun valley between the Silvretta and Verwall ranges, with 75+ hikes and summer lifts from Ischgl.",
+"h-ch-greina-disentis": "Upper Rhine valley (Surselva): the high Greina plateau, Disentis and Piz Mundaun.",
+"h-ch-vals": "Vals valley and the Zervreila reservoir, with alpine lakes reachable on foot.",
+"h-ch-andermatt": "Urseren valley at the Gotthard, Oberalp and Furka passes: Schöllenen Gorge and the Four Springs Trail.",
+"h-ch-bergell": "Bergell (Val Bregaglia) on the Italian border: Sciora and Piz Badile granite spires and the village of Soglio.",
+"h-at-lechtal": "Lech valley in Tyrol: wild river, Lechtal and Allgäu Alps, from riverside walks to high-level ridges.",
+"h-at-tannheimer-tal": "Gentle Tyrolean valley in the Allgäu Alps with hiking on three levels.",
+"h-at-kleinwalsertal": "Kleinwalsertal: limestone plateau Gottesacker, Hoher Ifen and Großer Widderstein.",
+"h-de-nagelfluhkette": "Nagelfluh conglomerate ridge in the Allgäu; the Hochgrat–Stuiben ridge walk is the regional classic.",
+"h-ch-braunwald": "Glarnerland: Braunwald with views of the Tödi, Oberblegisee and Klöntalersee."
 };
