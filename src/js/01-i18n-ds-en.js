@@ -314,5 +314,7 @@ const DS_EN = {
 "h-de-nagelfluhkette": "Nagelfluh conglomerate ridge in the Allgäu; the Hochgrat–Stuiben ridge walk is the regional classic.",
 "h-ch-braunwald": "Glarnerland: Braunwald with views of the Tödi, Oberblegisee and Klöntalersee.",
 "h-ch-toggenburg": "Thur valley and the seven Churfirsten peaks, 25–30 km from St. Gallen: Chäserrugg ridge, Thur waterfalls and Gräppelensee.",
-"h-ch-appenzell-hills": "Rolling Appenzell hills in front of the Alpstein, 15–20 km from St. Gallen: Gäbris and Hundwiler Höhi with views of Lake Constance and Säntis."
+"h-ch-appenzell-hills": "Rolling Appenzell hills in front of the Alpstein, 15–20 km from St. Gallen: Gäbris and Hundwiler Höhi with views of Lake Constance and Säntis.",
+"h-at-dornbirn-hohe-kugel": "Mountains above the Rhine valley and Lake Constance near Dornbirn: Karren viewpoint and Hohe Kugel (1,645 m).",
+"h-de-hegau": "Hegau volcanic cones west of Lake Constance: Hohentwiel fortress ruins and Hohenkrähen with lake and Alps views."
 };
