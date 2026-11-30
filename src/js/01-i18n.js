@@ -360,3 +360,6 @@ Object.assign(I18N.it, {"Grenlandia": "Groenlandia"});
 Object.assign(I18N.en, {"Wróć": "Back"});
 Object.assign(I18N.de, {"Wróć": "Zurück"});
 if (I18N.it) Object.assign(I18N.it, {"Wróć": "Indietro"});
+Object.assign(I18N.en, {"Obserwuj (dodaj do znajomych)": "Follow (add friend)"});
+Object.assign(I18N.de, {"Obserwuj (dodaj do znajomych)": "Folgen (als Freund hinzufügen)"});
+if (I18N.it) Object.assign(I18N.it, {"Obserwuj (dodaj do znajomych)": "Segui (aggiungi amico)"});
