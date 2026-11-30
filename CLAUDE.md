@@ -62,6 +62,3 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Serwer: `(pgrep -f "http.server 8123" >/dev/null || (setsid nohup python3 -m http.server 8123 >/dev/null 2>&1 &))`.
 - Strona ma splash 4 s: po `goto` czekaj ~6,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.
-
-## Znane tymczasowości
-- `start/index.html`: znacznik `/*TEST*/` – gratulacje po PIERWSZEJ kropce. Przywróć warunek `s.length === PTS[season].length && !wonS[season]`, gdy właściciel powie „cofnij".

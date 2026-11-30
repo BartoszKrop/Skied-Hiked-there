@@ -268,7 +268,7 @@ document.getElementById("map").addEventListener("click", e => {
   const c = e.target.closest(".d"); if (!c) return; const i = +c.dataset.i, s = sel[season], k = s.indexOf(i);
   if (k >= 0) { s.splice(k, 1); c.classList.remove("on"); } else { s.push(i); c.classList.add("on"); const p = mk("circle", {class: "ping", cx: c.getAttribute("cx"), cy: c.getAttribute("cy"), r: c.getAttribute("r")}); dots.appendChild(p); p.addEventListener("animationend", () => p.remove()); }
   const P = PTS[season][i]; lastName = P[2] + " · " + P[3]; trace(); stats();
-  if (k < 0 && s.length === 1 && !wonS[season] /*TEST*/) { wonS[season] = 1; win(); }
+  if (k < 0 && s.length === PTS[season].length && !wonS[season]) { wonS[season] = 1; win(); }
 });
 document.getElementById("map").addEventListener("pointerover", e => { const c = e.target.closest(".d"); if (!c || e.pointerType === "touch") return; const P = PTS[season][+c.dataset.i]; lastName = P[2] + " · " + P[3]; hintUpdate(); });
 document.querySelector(".seas").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.s === season) return; season = b.dataset.s; lastName = ""; document.body.dataset.season = season; shots(); document.querySelectorAll(".seas button").forEach(x => x.setAttribute("aria-pressed", x === b)); build(); };
