@@ -1,11 +1,13 @@
 /* === wyjścia: jednodniowe publiczne lobby (lista, tworzenie, dołączanie, czat; social7.sql) === */
 const OUT = {list: [], loaded: false, err: "", open: null, tk: 0, poll: null, view: "list"};
 let OUTF = null; /* filtr mapy/listy: zbiór id miejsc z wyjściami, do których można dołączyć; null = wyłączony */
-Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "not member": "Nie jesteś w tym wyjściu."});
+Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "trail required": "Wybierz konkretny szlak.", "not member": "Nie jesteś w tym wyjściu."});
 const outOn = () => socOn();
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const outDate = s => { const d = new Date(s + "T12:00:00"); return d.toLocaleDateString("pl-PL", {weekday: "short", day: "numeric", month: "numeric"}); };
 const outPlace = id => byId[id] || null;
+const outTitle = o => { const p = outPlace(o.place_id); return o.hike ? o.hike : p ? p.n : "?"; };
+const outWhere = o => { const p = outPlace(o.place_id); return o.hike && p ? p.n : ""; };
 const outJoinable = o => !o.mine && !o.my_status && !(o.join_mode === "open" && o.cnt >= o.lim);
 
 async function loadOutings(){
@@ -16,14 +18,14 @@ async function loadOutings(){
   OUT.loaded = true; renderOutings();
 }
 function outCard(o){
-  const p = outPlace(o.place_id), nm = p ? p.n : "?", fl = p && p.c ? flag(p.c.split(",")[0]) : "";
+  const p = outPlace(o.place_id), nm = outTitle(o), fl = p && p.c ? flag(p.c.split(",")[0]) : "";
   let act;
   if (o.mine) act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Zarządzaj</button>`;
   else if (o.my_status === "joined") act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Czat i szczegóły</button>`;
   else if (o.my_status === "requested") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Prośba wysłana</button>`;
   else if (o.join_mode === "open" && o.cnt >= o.lim) act = `<span class="small">Komplet</span>`;
   else act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="join">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>`;
-  return `<div class="card"><h3>${fl} ${esc(nm)}</h3><div class="sub">${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim} osób · ${o.join_mode === "open" ? "otwarte" : "na zatwierdzenie"}</div>${o.descr ? `<div style="margin-bottom:10px">${esc(o.descr)}</div>` : ""}<div style="display:flex;gap:8px;align-items:center">${act}</div></div>`;
+  return `<div class="card"><h3>${fl} ${esc(nm)}</h3><div class="sub">${esc(outWhere(o) ? outWhere(o) + " · " : "")}${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim} osób · ${o.join_mode === "open" ? "otwarte" : "na zatwierdzenie"}</div>${o.descr ? `<div style="margin-bottom:10px">${esc(o.descr)}</div>` : ""}<div style="display:flex;gap:8px;align-items:center">${act}</div></div>`;
 }
 function renderOutings(){
   const el = $("outs"); if (!el) return;
@@ -54,28 +56,31 @@ function outAsk(title, hint, okTxt){
   });
 }
 function outForm(pre){
-  pre = pre || {}; const ov = ovBox(); SOC.ov = "outform"; let pid = pre.pid || "";
+  pre = pre || {}; const ov = ovBox(); SOC.ov = "outform"; let pid = pre.pid || "", hk = pre.hike || "";
   const today = isoDay(new Date());
   ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
-    <div class="fld"><label>MIEJSCE</label><input id="outp" class="lin" placeholder="Szukaj miejsca…" autocomplete="off" value="${esc(pid ? (outPlace(pid) || {}).n || "" : "")}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
+    <div class="fld"><label>${MODE === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${MODE === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (outPlace(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="lin"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
     <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="3" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
     <div class="fld"><label>PUNKT ZBIÓRKI (widoczny po przyjęciu)</label><input id="outm" class="lin" maxlength="200"></div>
     <div style="display:flex;gap:8px"><button class="btn" id="outc" style="flex:1">Anuluj</button><button class="btn pri" id="outs2" style="flex:1">Stwórz</button></div></div>`;
   const inp = $("outp"), res = $("outpr");
+  const pickHit = (id, h) => { pid = id; hk = h || ""; inp.value = h || (outPlace(id) || {}).n || ""; const r = outPlace(id); res.innerHTML = "Wybrano ✓" + (h && r ? " · " + esc(r.n) : ""); };
   inp.oninput = () => {
-    const q = norm(inp.value.trim()); pid = ""; res.innerHTML = ""; if (q.length < 2) return;
-    const hits = R.filter(r => norm(r.n).includes(q) || norm(r.full || "").includes(q)).slice(0, 8);
-    res.innerHTML = hits.map(r => `<button class="btn sm" style="margin:2px 4px 2px 0" data-p="${esc(r.id)}">${flag((r.c || "").split(",")[0])} ${esc(r.n)}</button>`).join("") || "Brak wyników";
-    res.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { pid = b.dataset.p; inp.value = (outPlace(pid) || {}).n || ""; res.innerHTML = "Wybrano ✓"; });
+    const q = norm(inp.value.trim()); pid = ""; hk = ""; res.innerHTML = ""; if (q.length < 2) return;
+    let hits;
+    if (MODE === "s") { hits = []; for (const r of R) { const hubHit = norm(r.n).includes(q); for (const h of (r.hikes || [])) { if (h.del) continue; if (hubHit || norm(h.n).includes(q)) hits.push({id: r.id, h: h.n, t: h.n + " · " + r.n, c: r.c}); if (hits.length >= 12) break; } if (hits.length >= 12) break; } }
+    else hits = R.filter(r => norm(r.n).includes(q) || norm(r.full || "").includes(q)).slice(0, 8).map(r => ({id: r.id, h: "", t: r.n, c: r.c}));
+    res.innerHTML = hits.map((x, k) => `<button class="btn sm" style="margin:2px 4px 2px 0" data-k="${k}">${flag((x.c || "").split(",")[0])} ${esc(x.t)}</button>`).join("") || "Brak wyników";
+    res.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const x = hits[+b.dataset.k]; pickHit(x.id, x.h); });
   };
   $("outc").onclick = closeAccount;
   $("outs2").onclick = async () => {
-    if (!pid) { toast("Wybierz miejsce z listy."); return; }
+    if (!pid || (MODE === "s" && !hk)) { toast(MODE === "s" ? "Wybierz szlak z listy." : "Wybierz miejsce z listy."); return; }
     const d = $("outd").value; if (!d || d < today) { toast("Wybierz poprawną datę."); return; }
     $("outs2").disabled = true;
-    const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim(), ptrip: pre.trip || null, ptday: pre.tday || null});
+    const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim(), ptrip: pre.trip || null, ptday: pre.tday || null, phike: hk || null});
     if (!r) { $("outs2").disabled = false; return; }
     closeAccount(); toast("Wyjście utworzone ✓"); await loadOutings();
   };
@@ -107,7 +112,7 @@ function outDetail(o, mem, meet, msgs, joined){
   const p = outPlace(o.place_id), joinedM = mem.filter(m => m.status === "joined"), req = mem.filter(m => m.status === "requested");
   const reqs = o.mine ? req.map(m => `<div class="nrow nact"><div class="nbd"><div class="ntx"><b>@${esc(m.username)}</b>${m.msg ? ": " + esc(m.msg) : " prosi o dołączenie"}</div><div class="nbt"><button class="btn sm pri" data-ra="${esc(m.user_id)}">Przyjmij</button><button class="btn sm" data-rd="${esc(m.user_id)}">Odrzuć</button></div></div></div>`).join("") : "";
   const chat = joined ? `<div class="sech">Czat</div><div id="outlog" style="max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0">${msgs.length ? msgs.map(m => `<div><b>@${esc(m.username)}</b> ${esc(m.txt)}</div>`).join("") : `<div class="small">Czat jest do głównych spraw (np. gdzie się spotykamy).</div>`}</div><div style="display:flex;gap:8px"><input id="outmsg" class="lin" maxlength="500" placeholder="Wiadomość…" style="flex:1"><button class="btn pri" id="outsend">Wyślij</button></div>` : `<div class="small" style="margin-top:8px">Czat i punkt zbiórki będą widoczne po przyjęciu.</div>`;
-  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${esc(p ? p.n : "Wyjście")}</h3><div class="sub">${esc(outDate(o.day))} · organizator @${esc(o.owner_name)} · ${joinedM.length}/${o.lim} osób</div>
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${esc(outTitle(o))}</h3><div class="sub">${esc(outWhere(o) ? outWhere(o) + " · " : "")}${esc(outDate(o.day))} · organizator @${esc(o.owner_name)} · ${joinedM.length}/${o.lim} osób</div>
     ${o.descr ? `<div style="margin-bottom:8px">${esc(o.descr)}</div>` : ""}
     ${joined && meet ? `<div style="margin-bottom:8px"><b>Zbiórka:</b> ${esc(meet)}</div>` : ""}
     <div class="small">Uczestnicy: ${joinedM.map(m => "@" + esc(m.username)).join(", ") || "—"}</div>
@@ -124,12 +129,12 @@ function bindOutDetail(o){
   if (g("outdel")) g("outdel").onclick = async () => { if (!(await dlgBox("Usunąć to wyjście razem z czatem?", [{t: "Anuluj", v: false}, {t: "Usuń", v: true, pri: true}]))) return; if (await socAct("delete_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Usunięto"); loadOutings(); } };
   if (g("outleave")) g("outleave").onclick = async () => { if (await socAct("leave_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Gotowe"); loadOutings(); } };
 }
-function dayPlaceId(t, d){
-  const it = (t.items || []).find(i => i.day === d && !i.custom && tripHike(i).r); if (it) return tripHike(it).r.id;
-  return t.mode === "w" && t.base ? t.base : "";
+function dayPlace(t, d){
+  const it = (t.items || []).find(i => i.day === d && !i.custom && tripHike(i).r); if (it) { const z = tripHike(it); return {pid: z.r.id, hike: t.mode === "s" && z.h ? z.h.n : ""}; }
+  return {pid: t.mode === "w" && t.base ? t.base : "", hike: ""};
 }
 function outFromTrip(t, d){
   if (!outOn()) { toast("Zaloguj się, żeby tworzyć wyjścia."); return; }
   const iso = dayISO(t.from, d); if (!iso) { toast("Ustaw datę początku wyjazdu."); return; }
-  outForm({pid: dayPlaceId(t, d), day: iso, trip: t.shared ? t.id : null, tday: String(d)});
+  outForm({pid: dayPlace(t, d).pid, hike: dayPlace(t, d).hike, day: iso, trip: t.shared ? t.id : null, tday: String(d)});
 }

@@ -16,6 +16,8 @@ create table if not exists public.outings (
   trip_day text,
   created_at timestamptz not null default now()
 );
+-- szlak (nazwa w obrębie huba); latem wymagany: wyjście dotyczy konkretnego szlaku, nie miejscowości
+alter table public.outings add column if not exists hike text;
 create index if not exists outings_day_idx on public.outings (day);
 
 create table if not exists public.outing_members (
@@ -69,14 +71,15 @@ drop policy if exists omsg_sel on public.outing_messages;
 create policy omsg_sel on public.outing_messages for select to authenticated using (public.is_outing_member(outing_id));
 -- zapisy tylko przez funkcje poniżej (security definer)
 
-create or replace function public.list_outings(pmode text) returns table(
-  id uuid, owner_name text, place_id text, day date, descr text, lim int, join_mode text, trip_id text,
+drop function if exists public.list_outings(text);
+create function public.list_outings(pmode text) returns table(
+  id uuid, owner_name text, place_id text, hike text, day date, descr text, lim int, join_mode text, trip_id text,
   cnt int, my_status text, mine boolean)
 language plpgsql security definer set search_path = public as $$
 begin
   delete from public.outings where day < current_date;
   return query
-    select o.id, o.owner_name, o.place_id, o.day, o.descr, o.lim, o.join_mode, o.trip_id,
+    select o.id, o.owner_name, o.place_id, o.hike, o.day, o.descr, o.lim, o.join_mode, o.trip_id,
            (select count(*) from public.outing_members m where m.outing_id = o.id and m.status = 'joined')::int,
            (select m.status from public.outing_members m where m.outing_id = o.id and m.user_id = auth.uid()),
            o.owner = auth.uid()
@@ -86,15 +89,17 @@ begin
 end $$;
 grant execute on function public.list_outings(text) to authenticated;
 
-create or replace function public.create_outing(pid text, pmode text, pday date, pdescr text, plim int, pjoin text, pmeet text, ptrip text default null, ptday text default null)
+drop function if exists public.create_outing(text, text, date, text, int, text, text, text, text);
+create function public.create_outing(pid text, pmode text, pday date, pdescr text, plim int, pjoin text, pmeet text, ptrip text default null, ptday text default null, phike text default null)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare me text := public.my_username(); oid uuid;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   if me is null or me = '' then raise exception 'set username first'; end if;
   if pday < current_date then raise exception 'date in past'; end if;
-  insert into public.outings(owner, owner_name, place_id, mode, day, descr, lim, join_mode, trip_id, trip_day)
-    values (auth.uid(), me, pid, pmode, pday, left(coalesce(pdescr, ''), 300), greatest(2, least(50, coalesce(plim, 6))), pjoin, ptrip, ptday)
+  if pmode = 's' and coalesce(trim(phike), '') = '' then raise exception 'trail required'; end if;
+  insert into public.outings(owner, owner_name, place_id, hike, mode, day, descr, lim, join_mode, trip_id, trip_day)
+    values (auth.uid(), me, pid, nullif(left(trim(coalesce(phike, '')), 200), ''), pmode, pday, left(coalesce(pdescr, ''), 300), greatest(2, least(50, coalesce(plim, 6))), pjoin, ptrip, ptday)
     returning id into oid;
   insert into public.outing_members(outing_id, user_id, username, status) values (oid, auth.uid(), me, 'joined');
   insert into public.outing_meet(outing_id, meet) values (oid, left(coalesce(pmeet, ''), 200));
@@ -112,7 +117,7 @@ begin
   end if;
   return oid;
 end $$;
-grant execute on function public.create_outing(text, text, date, text, int, text, text, text, text) to authenticated;
+grant execute on function public.create_outing(text, text, date, text, int, text, text, text, text, text) to authenticated;
 
 create or replace function public.join_outing(oid uuid, pmsg text default '') returns text
 language plpgsql security definer set search_path = public as $$
