@@ -60,7 +60,7 @@ async function mlStart(){
   ML.touchZoomRotate.disableRotation();
   ML.once("idle", mlRdy); ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure);
   ML.on("moveend", () => { const b = ML.getBounds(); try { localStorage.setItem("skibeen.vb", JSON.stringify([b.getWest() * COS, -b.getNorth(), (b.getEast() - b.getWest()) * COS, b.getNorth() - b.getSouth()].map(n => +n.toFixed(3)))); } catch (e) {} });
-  ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 22, p.y - 22], [p.x + 22, p.y + 22]], {layers: ["pm-p", "pu-p"]}); if (!f.length) return;
+  ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 22, p.y - 22], [p.x + 22, p.y + 22]], {layers: ["pm-p", "pu-p"]}); if (!f.length) { emptyMapTap(); return; }
     const seen = new Map();
     f.forEach(x => { const id = x.properties.id; if (seen.has(id)) return; let d = 0; try { const q = ML.project(x.geometry.coordinates); d = Math.hypot(q.x - p.x, q.y - p.y); } catch (er) {} seen.set(id, {id, d, pm: x.layer.id === "pm-p"}); });
     const c = [...seen.values()].sort((a, b) => a.d - b.d), L = c.filter(x => x.d < c[0].d + 12).slice(0, 5);
@@ -127,7 +127,7 @@ function tapAt(cx, cy){
   { let best = null; CLU.forEach(q => { const sx = rc.left + (q.x - vb.x) * s, sy = rc.top + (q.y - vb.y) * s, dd = Math.hypot(sx - cx, sy - cy); if (dd < q.r * s + 6 && (!best || dd < best.dd)) best = {dd, sx, sy}; });
     if (best) { const fr = 0.35, steps = 10; let i = 0; const st = () => { i++; zoomAt(Math.pow(fr, 1 / steps), {x: best.sx, y: best.sy}); if (i < steps) requestAnimationFrame(st); }; st(); return; } }
   dots.forEach(d => { if (d.c.style.display === "none") return; const sx = rc.left + (px(d.r.x) + (d._k || 0) * WW - vb.x) * s, sy = rc.top + (py(d.r.y) + (d._ky || 0) * WH - vb.y) * s; const dist = Math.hypot(sx - cx, sy - cy) - d.rad; if (dist < 22) c.push({d, dist}); });
-  if (!c.length) return; c.sort((p, q) => p.dist - q.dist);
+  if (!c.length) { emptyMapTap(); return; } c.sort((p, q) => p.dist - q.dist);
   const L = c.filter(x => x.dist < c[0].dist + 12).slice(0, 5);
   if (L.length < 2) { openSheet(c[0].d.r.id); return; }
   tapPick(L.map(x => x.d.r.id), cx, cy);

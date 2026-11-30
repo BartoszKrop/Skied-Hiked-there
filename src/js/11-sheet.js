@@ -10,6 +10,7 @@ function closeSheet(){ const sh = $("sheet"), bg = $("sheetbg"), vis = sh.style.
   if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.style.display = "none"; sh.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); return; }
   sh.classList.remove("open"); sh.classList.add("out"); bg.classList.add("out"); closeSheet._t = setTimeout(() => { sh.style.display = "none"; bg.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); }, 200); }
 $("sheetbg").addEventListener("click", closeSheet);
+function emptyMapTap(){ if (document.body.classList.contains("wide") && curId) closeSheet(); } // tryb szeroki: klik w puste miejsce mapy zamyka kartę miejsca
 function toggleHike(i){
   if (!visits[curId]) visits[curId] = newEntry("v");
   const v = visits[curId]; v.s = "v"; v.hr = v.hr || {}; v.hp = v.hp || {}; if (v.done[i]) { delete v.done[i]; delete v.hr[i]; } else { v.done[i] = 1; delete v.hp[i]; }
