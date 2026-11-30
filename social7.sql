@@ -76,8 +76,9 @@ create function public.list_outings(pmode text) returns table(
   id uuid, owner_name text, place_id text, hike text, day date, descr text, lim int, join_mode text, trip_id text,
   cnt int, my_status text, mine boolean)
 language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
 begin
-  delete from public.outings where day < current_date;
+  delete from public.outings x where x.day < current_date;
   return query
     select o.id, o.owner_name, o.place_id, o.hike, o.day, o.descr, o.lim, o.join_mode, o.trip_id,
            (select count(*) from public.outing_members m where m.outing_id = o.id and m.status = 'joined')::int,
