@@ -186,3 +186,7 @@ begin
   insert into public.outing_messages(outing_id, user_id, username, txt) values (oid, auth.uid(), coalesce(me, '?'), left(trim(ptxt), 500));
 end $$;
 grant execute on function public.send_outing_msg(uuid, text) to authenticated;
+
+-- uprawnienia do odczytu (zapisy tylko przez funkcje powyżej)
+grant select on public.outings, public.outing_members, public.outing_meet, public.outing_messages to authenticated;
+grant execute on function public.is_outing_member(uuid), public.is_outing_owner(uuid) to authenticated;
