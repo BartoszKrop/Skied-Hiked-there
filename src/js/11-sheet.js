@@ -104,7 +104,7 @@ function renderSheet(){
     const dfi = DIFF.indexOf(h.d), dfh = (!secOn && dfi !== lastDf && r.hikes.length > 3) ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>` : ""; if (!secOn) lastDf = dfi;
     const sh = dfh + ((secOn && h.s && h.s !== lastSec) ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>` : ""); if (secOn && h.s) lastSec = h.s;
     const note = (v && v.hn && v.hn[i]) || "";
-    const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? `<textarea class="hnote" data-h="${i}" rows="2" placeholder="Notatka do tego szlaku…">${esc(note)}</textarea>` : "");
+    const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? `<textarea class="hnote" data-h="${i}" rows="2" placeholder="Notatka do tego szlaku…">${esc(note)}</textarea><div class="svrow"><button type="button" class="btn sm svbtn">Zapisz</button></div>` : "");
     const hk = curId + ":" + i, op = hkOpen.has(hk);
     const q = RATEH[r.id] && RATEH[r.id][i], avg = (q && q.n) ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
     const myR = (d && v.hr && v.hr[i]) ? `<span class="hkmy">${"★".repeat(v.hr[i])}</span>` : "";
@@ -143,7 +143,7 @@ function renderSheet(){
     } else {
       mid = "";
     }
-    top = seg; body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label><textarea id="snote" placeholder="np. śnieg, kolejki, z kim, gdzie jedliśmy…">${esc(v.n||"")}</textarea></div>` : "") + ``;
+    top = seg; body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label><textarea id="snote" placeholder="np. śnieg, kolejki, z kim, gdzie jedliśmy…">${esc(v.n||"")}</textarea><div class="svrow"><button type="button" class="btn sm svbtn">Zapisz</button></div></div>` : "") + ``;
   }
   const t1 = W ? `<div class="tile"><b>${Math.round(r.k*10)/10}</b><span>km tras zjazdowych</span></div>` : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
   const gpill = (W && r.g.length) ? `<span class="gpill">${esc(r.g[r.g.length-1])}</span>` : "", t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;

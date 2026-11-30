@@ -8,6 +8,8 @@ setInterval(() => { try { updateFab(); } catch (e) {} }, 60000);
     fetch("./?v=" + n, {cache: "no-store"}).then(r => r.ok ? r.text() : "").then(h => { const m = /const APPV = "(v\d+)"/.exec(h); if (m && m[1] !== APPV) { const busy = document.querySelector("#appdlg, .ov.on, .overlay.on, textarea:focus, input:focus"); if (!busy) location.reload(); } }).catch(() => {}); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") upd(); }); window.addEventListener("pageshow", upd); setTimeout(upd, 4000); }
 
+/* przycisk „Zapisz” przy notatkach: zapis i tak dzieje się na bieżąco przy pisaniu; przycisk tylko wymusza natychmiastowy zapis i potwierdza go */
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".svbtn"); if (!b) return; try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); scheduleSave(); clearTimeout(saveTimer); flush(); toast("Zapisano ✓"); } catch (x) {} });
 document.addEventListener("click", e => { if (e.target && e.target.id === "sgbtn") openSuggest(fQ ? ($("q").value || "") : ""); });
 /* instalacja jako aplikacja (PWA) */
 let instPrompt = null;

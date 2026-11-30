@@ -879,3 +879,4 @@ body.shopen #fabw{display:none!important}
 .tdout span{flex:1}.tdout i{font-style:normal;font-weight:700;color:var(--text)}
 .tdout.on{border-style:solid;color:var(--text);background:var(--glass2)}
 .instl{font-weight:600;margin:2px 0 2px}.inst{margin:2px 0 0;padding-left:20px;line-height:1.45}.inst li{margin:1px 0}.instn{margin-top:4px;opacity:.8}
+.svrow{display:flex;justify-content:flex-end;margin-top:4px}
