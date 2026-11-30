@@ -11,6 +11,8 @@ let store = {mode:"local", ref:null};
 const ROU = ((location.hash.match(/^#u\/([A-Za-z0-9_-]{3,24})$/) || [])[1] || "");
 let RO = ROU ? {username: ROU.toLowerCase()} : null;
 if (RO) document.body.classList.add("ro");
+const goStart = () => { try { sessionStorage.removeItem("skibeen.rofresh"); } catch(e){} location.href = location.pathname.replace(/[^/]*$/, "") + "start/"; };
+try { if (RO && sessionStorage.getItem("skibeen.rofresh") === "1") { history.pushState({ro: 1}, ""); window.addEventListener("popstate", () => { if (!store.authed && !SOC.ov) goStart(); }); } } catch(e){}   // nowa osoba z linku: systemowe „wstecz" prowadzi na stronę startową
 let writing = false, dirty = false, saveTimer = null;
 
 function sortStays(a) { return a.map((x, i) => [x, i]).sort((p, q) => { const ky = z => +z[0].y || 9999, km = z => +z[0].m || 0; return ky(p) - ky(q) || km(p) - km(q) || p[1] - q[1]; }).map(z => z[0]); }
@@ -126,7 +128,8 @@ function renderRoBar(){
   const low = RO.username.toLowerCase();
   b.style.display = "flex";
   const st = RO.ok ? stats() : null; b.innerHTML = `<span>${IC.eye} Mapa: <b>@${esc(RO.username)}</b>${(SOC.followers || []).includes(low) ? ` <span class="small">· obserwuje Cię</span>` : ""}${RO.ok ? ` · ${st.n} ${plur(st.n, "miejsce", "miejsca", "miejsc")} · ${st.countries.size} ${plur(st.countries.size, "kraj", "kraje", "krajów")}` : " (nie wczytano)"}</span><span class="robtn">${store.authed && low !== String((store.prof && store.prof.username) || "").toLowerCase() ? (!SOC.roReady ? `<button class="btn sm" disabled>…</button>` : SOC.friends.includes(low) ? `<button class="btn sm" id="rofr" data-a="un">Obserwujesz ✓</button>` : SOC.outReq.some(r => String(r.to_name).toLowerCase() === low) ? `<button class="btn sm" id="rofr" data-a="un">Wysłano · anuluj</button>` : `<button class="btn sm pri" id="rofr" data-a="fo">${(SOC.followers || []).includes(low) ? "+ Obserwuj też" : "+ Obserwuj"}</button>`) : ""}<button class="btn sm pri" id="roback">Wróć</button></span>`;
-  $("roback").onclick = () => { if (!store.authed) { try { sessionStorage.setItem("skibeen.openlogin", "1"); } catch(e){} } history.replaceState(null, "", location.pathname); location.reload(); };
+  $("roback").onclick = () => { let nw = false; try { nw = sessionStorage.getItem("skibeen.rofresh") === "1"; sessionStorage.removeItem("skibeen.rofresh"); } catch(e){} if (nw && !store.authed) { goStart(); return; }   // nowa osoba z linku do mapy: najpierw strona startowa
+  if (!store.authed) { try { sessionStorage.setItem("skibeen.openlogin", "1"); } catch(e){} } history.replaceState(null, "", location.pathname); location.reload(); };
   const f = $("rofr"); if (f) f.onclick = async () => { if (f.dataset.a === "un" && SOC.friends.includes(low) && !(await appConfirm("Przestać obserwować @" + RO.username + "?"))) return; f.disabled = true; if (f.dataset.a === "un") await socAct("remove_friend", {uname: low}); else await sendFriendReq(low); await roRel(); };
 }
 let FRD = {};

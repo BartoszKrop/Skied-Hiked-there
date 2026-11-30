@@ -9,7 +9,7 @@ Strona statyczna na GitHub Pages (gałąź `main`, katalog główny). Kod źród
 - `src/js/data.js` – baza miejsc (`const DATA = {...}`), ładowana jako osobny plik przed kodem.
 - `src/js/01-i18n.js` – tłumaczenia EN/DE: klucze to polskie teksty interfejsu.
 - `src/sw.js` – szablon service workera (`__VER__`, `"__ASSETS__"` wypełnia build).
-- `start/` – strona startowa pod link z bio. `og.png` – obraz podglądu linku.
+- `start/` – strona startowa pod link z bio. Nowa osoba (bez `skibeen.seen`) z linku `#u/nick` widzi najpierw mapę; flaga `sessionStorage skibeen.rofresh` (ustawiana w `src/index.html`) sprawia, że „Wróć” i systemowe „wstecz” prowadzą na `start/` (`goStart` w `03-state.js`). `og.png` – obraz podglądu linku.
 - `tools/sprawdz_wspolrzedne.ipynb` – notatnik Colab do porównania współrzędnych z OSM.
 
 ## Praca
