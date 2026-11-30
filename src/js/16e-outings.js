@@ -30,13 +30,13 @@ function outCard(o){
 function renderOutings(){
   const el = $("outs"); if (!el) return;
   if (!outOn()) { el.innerHTML = `<div class="card"><h3>Wyjścia</h3><div class="sub">Zaloguj się, żeby tworzyć wyjścia i dołączać do cudzych.</div></div>`; return; }
-  const l = OUT.list, j = l.filter(outJoinable).length;
+  const l = OUT.list, j = new Set(l.map(o => o.place_id)).size;
   el.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn pri" id="outnew" style="flex:1">Stwórz wyjście</button><button class="btn" id="outmap" style="flex:1"${j ? "" : " disabled"}>Pokaż na mapie (${j})</button></div>
     ${OUT.err ? `<div class="small" style="color:#ff8a8a;margin-bottom:8px">Wyjścia nie działają: ${esc(OUT.err.slice(0, 90))}. Uruchom w Supabase plik social7.sql.</div>` : ""}
     <div class="sech" style="margin-top:0">Znajdź wyjście</div>
     ${!OUT.loaded ? `<div class="small">Ładowanie…</div>` : l.length ? l.map(outCard).join("") : `<div class="small">Nie ma jeszcze żadnych wyjść. Stwórz pierwsze.</div>`}`;
   $("outnew").onclick = () => outForm();
-  $("outmap").onclick = () => { OUTF = new Set(OUT.list.filter(outJoinable).map(o => o.place_id)); show("mapa"); try { renderAll(); } catch(e){} toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)"); };
+  $("outmap").onclick = () => { OUTF = new Set(OUT.list.map(o => o.place_id)); show("mapa"); try { renderAll(); } catch(e){} toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)"); };
   el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const o = OUT.list.find(x => x.id === b.dataset.o); if (!o) return; if (b.dataset.a === "join") outJoin(o); else outOpen(o); });
 }
 async function outJoin(o){
