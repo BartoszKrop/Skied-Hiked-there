@@ -89,13 +89,14 @@ function hiMatchName(name) {
   }
   return best && !tie ? best : null;
 }
-function hiNearest(lat, lon) {
-  let best = null, bd = HI.maxKm; const rad = Math.PI / 180;
+function hiNearest(lat, lon, max) {
+  let best = null, bd = max || HI.maxKm; const rad = Math.PI / 180;
   for (const r of WINTER.R) {
     const y = +r.y, x = +r.x; if (!isFinite(y) || !isFinite(x)) continue;
     const a = Math.sin((y - lat) * rad / 2) ** 2 + Math.cos(lat * rad) * Math.cos(y * rad) * Math.sin((x - lon) * rad / 2) ** 2, d = 12742 * Math.asin(Math.sqrt(a));
     if (d < bd) { bd = d; best = r; }
   }
+  HI.lastD = best ? bd : null;
   return best;
 }
 function hiFirstPt(gpx) { const m = gpx.match(/<trkpt\s[^>]*>/); if (!m) return null; const t = hiAttrs(m[0]), la = hiNum(t.lat), lo = hiNum(t.lon); return la == null || lo == null ? null : [la, lo]; }
@@ -107,13 +108,26 @@ async function hiBuild(work, gpxOf) {
     let id = null, key, label;
     if (w.name) { const r = hiMatchName(w.name); if (r) id = r.id; key = id || "n:" + hiNorm(w.name); label = w.name; }
     else {
-      let r = null; if (w.route && gpxOf) { try { const pt = hiFirstPt(await gpxOf(w.route) || ""); if (pt) r = hiNearest(pt[0], pt[1]); } catch (e) {} }
-      if (r) id = r.id; key = id || "n:"; label = "Bez nazwy miejsca";
+      let r = null, hint = ""; if (w.route && gpxOf) { try { const pt = hiFirstPt(await gpxOf(w.route) || ""); if (pt) { r = hiNearest(pt[0], pt[1]); if (!r) { const q = hiNearest(pt[0], pt[1], 150); if (q) hint = q.n + " (~" + Math.round(HI.lastD) + " km)"; } } } catch (e) {} }
+      if (r) id = r.id; key = id || "d:" + w.date; label = "Bez nazwy miejsca"; w.hint = hint;   // dni bez nazwy: osobny wiersz na każdy dzień (mogły być w różnych miejscach)
     }
-    let g = G.get(key); if (!g) G.set(key, g = {key, label, id, days: new Map()});
+    let g = G.get(key); if (!g) G.set(key, g = {key, label, id, days: new Map(), hint: w.hint || ""});
     const d = g.days.get(w.date); if (d) { d.km += w.km; d.vm = Math.max(d.vm || 0, w.vm || 0) || null; } else g.days.set(w.date, {km: w.km, vm: w.vm});
   }
   return [...G.values()];
+}
+
+/* nierozpoznane nazwy: wyszukanie w OpenStreetMap (Nominatim, jak przy zgłaszaniu brakującego miejsca) i najbliższy ośrodek z bazy; wysyłana jest tylko sama nazwa, max 1 zapytanie/s */
+async function hiSearchNames(say) {
+  const todo = HI.G.filter(g => !g.id && g.key.startsWith("n:") && g.key.length > 2);
+  for (let i = 0; i < todo.length; i++) {
+    const g = todo[i]; if (say) say(`Szukam nazw w OpenStreetMap… ${i + 1}/${todo.length}`);
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&accept-language=en&q=" + encodeURIComponent(g.label)), j = await r.json();
+      for (const x of Array.isArray(j) ? j : []) { const rs = hiNearest(+x.lat, +x.lon); if (rs) { g.id = rs.id; g.via = true; break; } }
+    } catch (e) {}
+    if (i < todo.length - 1) await new Promise(res => setTimeout(res, 1100));
+  }
 }
 
 /* dni jednego ośrodka → wizyty (kolejne dni, także z jednym dniem przerwy; dłuższa przerwa = nowa wizyta) */
@@ -130,7 +144,7 @@ function hiVisits(days) {
 function hiSum(v) { v.d = v.dl.length; v.km = Math.round(v.dl.reduce((a, x) => a + x.km, 0) * 10) / 10; v.vm = v.dl.reduce((a, x) => Math.max(a, x.vm || 0), 0) || null; return v; }
 function hiPlaces() {
   const by = new Map();
-  HI.G.forEach(g => { if (!g.id) return; let p = by.get(g.id); if (!p) by.set(g.id, p = {id: g.id, days: new Map()});
+  HI.G.forEach(g => { if (!g.id) return; let p = by.get(g.id); if (!p) by.set(g.id, p = {id: g.id, days: new Map(), via: []}); if (g.via) p.via.push(g.label);
     g.days.forEach((x, t) => { const d = p.days.get(t); if (d) { d.km += x.km; d.vm = Math.max(d.vm || 0, x.vm || 0) || null; } else p.days.set(t, {km: x.km, vm: x.vm}); }); });
   return [...by.values()].map(p => { p.visits = hiVisits(p.days); p.on = !HI.off.has(p.id); return p; }).sort((a, b) => (byIdW[a.id].n || "").localeCompare(byIdW[b.id].n || ""));
 }
@@ -166,7 +180,7 @@ function hiStayDet(st) { return st && st.dl && st.dl.length ? `<div class="hidet
 function openHealthImport() {
   HI.G = []; HI.off = new Set();
   ovBox().innerHTML = `<div class="card"><h3>Import z Apple Health</h3>
-    <div class="small">Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany. Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość.</div>
+    <div class="small">Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość.</div>
     <div class="fld" style="margin-top:10px"><input type="file" id="hifile" accept=".zip,.xml,application/zip,text/xml"></div>
     <div class="small" id="histat"></div><div id="hires"></div>
     <div style="margin-top:10px"><button class="btn" id="hiclose" style="width:100%">Zamknij</button></div></div>`;
@@ -187,18 +201,18 @@ async function hiRun(file) {
       await hiScanXml(await hiZipStream(file, xml), b => { const w = hiParseWorkout(b); if (w) work.push(w); }, n => say("Czytam treningi… " + Math.min(99, Math.round(n / Math.max(1, xml.us) * 100)) + "%"));
     } else await hiScanXml(file.stream(), b => { const w = hiParseWorkout(b); if (w) work.push(w); }, n => say("Czytam treningi… " + Math.min(99, Math.round(n / Math.max(1, file.size) * 100)) + "%"));
     if (!work.length) { say("Nie znalazłem treningów narciarskich w tym pliku."); HI.busy = false; return; }
-    say("Dopasowuję ośrodki…"); HI.G = await hiBuild(work, gpxOf); HI.off = new Set(); say(`Znaleziono ${work.length} ${plur(work.length, "trening", "treningi", "treningów")} narciarskich.`);
+    say("Dopasowuję ośrodki…"); HI.G = await hiBuild(work, gpxOf); HI.off = new Set(); await hiSearchNames(say); say(`Znaleziono ${work.length} ${plur(work.length, "trening", "treningi", "treningów")} narciarskich.`);
     hiRender();
   } catch (e) { say("Nie udało się odczytać pliku: " + (e && e.message || e)); }
   HI.busy = false;
 }
 function hiRender() {
   const box = $("hires"); if (!box) return;
-  const places = hiPlaces(), un = HI.G.filter(g => !g.id), opts = `<option value="">— wybierz ośrodek —</option>` + WINTER.R.slice().sort((a, b) => a.n.localeCompare(b.n)).map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`).join("");
+  const places = hiPlaces(), un = HI.G.filter(g => !g.id).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])), opts = `<option value="">— wybierz ośrodek —</option>` + WINTER.R.slice().sort((a, b) => a.n.localeCompare(b.n)).map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`).join("");
   const on = places.filter(p => p.on), tv = on.reduce((a, p) => a + p.visits.length, 0), td = on.reduce((a, p) => a + p.days.size, 0);
-  box.innerHTML = (un.length ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych nazw nie rozpoznałem. Wybierz ośrodek albo zostaw bez wyboru, żeby je pominąć.</div>${un.map((g, i) => `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${g.days.size} ${plur(g.days.size, "dzień", "dni", "dni")}</span></div><select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`).join("")}</div>` : "")
+  box.innerHTML = (un.length ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych nazw nie rozpoznałem. Wybierz ośrodek albo zostaw bez wyboru, żeby je pominąć.</div>${un.map((g, i) => `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${g.days.size} ${plur(g.days.size, "dzień", "dni", "dni")}</span></div><div class="small">${[...g.days.keys()].sort().map(t => hiDm(t) + "." + t.slice(0, 4) + " (" + hiF(g.days.get(t).km) + " km)").join(", ")}</div>${g.hint ? `<div class="small">Najbliższy ośrodek w bazie: ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`).join("")}</div>` : "")
     + `<div class="sect"><div class="sh"><b>Ośrodki (${places.length})</b></div>${places.map(p => { const r = byIdW[p.id], km = p.visits.reduce((a, v) => a + v.km, 0), vm = p.visits.reduce((a, v) => Math.max(a, v.vm || 0), 0);
-      return `<div class="hipl"><label class="hihead"><input type="checkbox" class="hion" data-id="${esc(p.id)}" ${p.on ? "checked" : ""}><span><b>${esc(r.n)}</b><span class="small"> ${esc(r.c)} · ${p.visits.length} ${plur(p.visits.length, "wizyta", "wizyty", "wizyt")} · ${p.days.size} ${plur(p.days.size, "dzień", "dni", "dni")} · ${hiF(km)} km${vm ? " · max " + hiF(vm) + " km/h" : ""}</span></span></label>${p.visits.slice().reverse().map(v => `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiDays(v)}</div></div>`).join("")}</div>`; }).join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'}</div>`
+      return `<div class="hipl"><label class="hihead"><input type="checkbox" class="hion" data-id="${esc(p.id)}" ${p.on ? "checked" : ""}><span><b>${esc(r.n)}</b><span class="small"> ${esc(r.c)} · ${p.visits.length} ${plur(p.visits.length, "wizyta", "wizyty", "wizyt")} · ${p.days.size} ${plur(p.days.size, "dzień", "dni", "dni")} · ${hiF(km)} km${vm ? " · max " + hiF(vm) + " km/h" : ""}</span></span></label>${p.via && p.via.length ? `<div class="small" style="margin:2px 0 4px 26px">Dopasowane przez wyszukiwanie nazwy: ${p.via.map(x => "„" + esc(x) + "”").join(", ")}. Jeśli to pomyłka, odznacz.</div>` : ""}${p.visits.slice().reverse().map(v => `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiDays(v)}</div></div>`).join("")}</div>`; }).join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'}</div>`
     + `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hisel").forEach(s => s.onchange = () => { const g = HI.G.find(x => x.key === s.dataset.k); if (g) { g.id = s.value || null; hiRender(); } });
   box.querySelectorAll(".hion").forEach(c => c.onchange = () => { if (c.checked) HI.off.delete(c.dataset.id); else HI.off.add(c.dataset.id); hiRender(); });
