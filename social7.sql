@@ -91,6 +91,7 @@ end $$;
 grant execute on function public.list_outings(text) to authenticated;
 
 drop function if exists public.create_outing(text, text, date, text, int, text, text, text, text);
+drop function if exists public.create_outing(text, text, date, text, int, text, text, text, text, text);
 create function public.create_outing(pid text, pmode text, pday date, pdescr text, plim int, pjoin text, pmeet text, ptrip text default null, ptday text default null, phike text default null)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare me text := public.my_username(); oid uuid;
