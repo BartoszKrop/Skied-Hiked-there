@@ -14,25 +14,51 @@ let instPrompt = null;
 const isStandalone = () => (navigator.standalone === true) || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
 const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\//i.test(navigator.userAgent);
-function installText(){ return isIOS() ? (isIOSSafari() ? "Na iPhonie działa to tylko w Safari: dotknij ikony Udostępnij (kwadrat ze strzałką na dole), przewiń i wybierz „Dodaj do ekranu początkowego”, a na końcu „Dodaj”." : "Na iPhonie da się to zrobić tylko w Safari. Skopiuj link do tej strony, otwórz go w Safari, dotknij Udostępnij (kwadrat ze strzałką) i wybierz „Dodaj do ekranu początkowego”.") : "Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”."; }
+/* wskazówki instalacji zależne od systemu i przeglądarki; każdy krok to osobny tekst (tłumaczenia po kluczu) */
+function instEnv(){
+  const ua = navigator.userAgent || "", ios = isIOS() || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua);
+  const os = ios ? (/ipad/i.test(ua) || /Macintosh/.test(ua) ? "iPad" : "iPhone") : android ? "Android" : /windows/i.test(ua) ? "Windows" : /cros/i.test(ua) ? "ChromeOS" : /mac/i.test(ua) ? "macOS" : /linux|x11/i.test(ua) ? "Linux" : "";
+  let br = /fxios|firefox/i.test(ua) ? "Firefox" : /samsungbrowser/i.test(ua) ? "Samsung Internet" : /edg(e|a|ios)?\//i.test(ua) ? "Edge" : /opr\/|opios|opera/i.test(ua) ? "Opera" : /crios|chrome|chromium/i.test(ua) ? (navigator.brave ? "Brave" : "Chrome") : /safari/i.test(ua) ? "Safari" : "";
+  return { os, br, ios, android, desk: !ios && !android };
+}
+function installInfo(){
+  const e = instEnv(), label = [e.os, e.br].filter(Boolean).join(" · "); let steps = [], note = "";
+  if (e.ios) {
+    if (e.br === "Safari") steps = ["Dotknij ikony Udostępnij (kwadrat ze strzałką) w dolnym lub górnym pasku.", "Przewiń listę i wybierz „Dodaj do ekranu początkowego”.", "Potwierdź przyciskiem „Dodaj”."];
+    else { steps = ["Otwórz menu przeglądarki i dotknij „Udostępnij”.", "Wybierz „Dodaj do ekranu początkowego” (przewiń listę, jeśli nie widać).", "Potwierdź przyciskiem „Dodaj”."]; note = "Jeśli nie ma takiej opcji, otwórz tę stronę w Safari."; }
+  } else if (e.android) {
+    if (e.br === "Firefox") { steps = ["Otwórz menu przeglądarki (⋮).", "Wybierz „Zainstaluj”."]; note = "Firefox dodaje tylko skrót do strony. Pełną aplikację zainstalujesz w Chrome."; }
+    else if (e.br === "Samsung Internet") steps = ["Otwórz menu (≡).", "Wybierz „Dodaj stronę do”, a potem „Ekran główny”.", "Potwierdź przyciskiem „Dodaj”."];
+    else steps = ["Otwórz menu przeglądarki (⋮).", "Wybierz „Zainstaluj aplikację” (czasem „Dodaj do ekranu głównego”).", "Potwierdź przyciskiem „Zainstaluj”."];
+  } else if (e.br === "Firefox") note = "Firefox na komputerze nie potrafi instalować aplikacji. Otwórz tę stronę w Chrome lub Edge albo dodaj zakładkę.";
+  else if (e.br === "Safari" && e.os === "macOS") { steps = ["W menu „Plik” wybierz „Dodaj do Docka”.", "Potwierdź przyciskiem „Dodaj”."]; note = "Wymaga macOS Sonoma lub nowszego."; }
+  else if (e.br === "Edge") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Albo: menu (⋯) → „Aplikacje” → „Zainstaluj tę witrynę jako aplikację”.", "Potwierdź przyciskiem „Zainstaluj”."];
+  else if (e.br === "Chrome" || e.br === "Brave" || e.br === "Opera") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Jeśli jej nie ma: menu (⋮) → „Zapisz i udostępnij” → „Zainstaluj stronę jako aplikację”.", "Potwierdź przyciskiem „Zainstaluj”."];
+  else steps = ["Otwórz menu przeglądarki.", "Poszukaj opcji „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”."];
+  return { label, steps, note };
+}
+function instStepsHtml(){
+  const i = installInfo();
+  return (i.label ? `<div class="instl">${esc(i.label)}</div>` : "") + (i.steps.length ? `<ol class="inst">${i.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "") + (i.note ? `<div class="instn">${esc(i.note)}</div>` : "");
+}
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instPrompt = e; scheduleInstBar(); });
 window.addEventListener("appinstalled", () => { instPrompt = null; hideInstBar(); });
 function hideInstBar(){ const b = $("instbar"); if (b) b.style.display = "none"; }
 async function doInstall(){ if (instPrompt) { instPrompt.prompt(); try { await instPrompt.userChoice; } catch(e){} instPrompt = null; hideInstBar(); return true; } return false; }
 function showInstBar(){
-  if (isStandalone() || !SBC || location.protocol.indexOf("http") !== 0) return;
+  if (isStandalone() || location.protocol.indexOf("http") !== 0) return;
   try { if (localStorage.getItem("skibeen.instdismiss")) return; } catch(e){}
   if (!instPrompt && !isIOS()) return;
   let b = $("instbar"); if (!b) { b = document.createElement("div"); b.id = "instbar"; document.body.append(b); }
-  b.innerHTML = `<div class="t"><b>${IC.phone} Dodaj do ekranu głównego</b>${instPrompt ? "Dzięki temu strona będzie działała jak aplikacja: na pełnym ekranie, także bez zasięgu." : "Dzięki temu strona będzie działała jak aplikacja. " + esc(installText())}</div>${instPrompt ? `<button class="btn pri sm" id="instgo">Zainstaluj</button>` : (isIOS() && !isIOSSafari() ? `<button class="btn pri sm" id="instcp">Kopiuj link</button>` : "")}<button class="btn sm" id="instx" aria-label="Zamknij">✕</button>`;
+  b.innerHTML = `<div class="t"><b>${IC.phone} Dodaj do ekranu głównego</b>${instPrompt ? "Dzięki temu strona będzie działała jak aplikacja: na pełnym ekranie, także bez zasięgu." : "Dzięki temu strona będzie działała jak aplikacja." + instStepsHtml()}</div>${instPrompt ? `<button class="btn pri sm" id="instgo">Zainstaluj</button>` : (isIOS() && !isIOSSafari() ? `<button class="btn pri sm" id="instcp">Kopiuj link</button>` : "")}<button class="btn sm" id="instx" aria-label="Zamknij">✕</button>`;
   b.style.display = "flex";
   const go = $("instgo"); if (go) go.onclick = doInstall;
   const cp = $("instcp"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href.split("#")[0]); cp.textContent = "Skopiowano ✓"; } catch(e){ cp.textContent = "Nie udało się"; } };
   $("instx").onclick = () => { hideInstBar(); try { localStorage.setItem("skibeen.instdismiss", "1"); } catch(e){} };
 }
-/* instrukcja instalacji pokazuje się 15 s po zakończeniu powitania i propozycji poradnika */
+/* instrukcja instalacji pokazuje się 40 s po zakończeniu lub odrzuceniu powitania i propozycji poradnika */
 let instT = null, instReady = false;
-function scheduleInstBar(){ if (instT || !instReady) return; instT = setTimeout(showInstBar, 15000); }
+function scheduleInstBar(){ if (instT || !instReady) return; instT = setTimeout(showInstBar, 40000); }
 function instAfterOnboarding(){ instReady = true; if (isIOS() || instPrompt) scheduleInstBar(); }
 function offerTour(fresh){
   let seen = false; try { seen = localStorage.getItem("skibeen.tour") === "1"; } catch (e) {}
