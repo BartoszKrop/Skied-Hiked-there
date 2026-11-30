@@ -104,9 +104,6 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt){
   pts.forEach(r => { const X = TX(px(r.x)), Y = TY(py(r.y));
     c.fillStyle = "rgba(56,224,160,.3)"; c.beginPath(); c.arc(X, Y, rad * 2, 0, 7); c.fill();
     c.fillStyle = "#38e0a0"; c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.arc(X, Y, rad, 0, 7); c.fill(); c.stroke(); });
-  if (opt.route && opt.route.length > 1) { c.save(); c.textAlign = "center"; c.font = "800 17px Barlow, system-ui, sans-serif";
-    opt.route.forEach((it, i) => { const X = TX(px(it.r.x)) + rad + 9, Y = TY(py(it.r.y)) - rad - 9; c.fillStyle = "#5ad1ff"; c.strokeStyle = "#0b1626"; c.lineWidth = 3; c.beginPath(); c.arc(X, Y, 14, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#0b1626"; c.fillText(String(i + 1), X, Y + 6); });
-    c.restore(); }
   if (opt.labels) {
     const F2 = "Barlow, system-ui, -apple-system, 'Segoe UI', sans-serif", fs = pts.length > 40 ? 19 : pts.length > 22 ? 22 : 26, dots = pts.map(r => ({x: TX(px(r.x)), y: TY(py(r.y))})), boxes = [];
     c.font = `700 ${fs}px ${F2}`; c.textAlign = "left"; c.lineJoin = "round";
@@ -156,14 +153,13 @@ function shareCanvasBase(kind, per){
     if (!pts.length) { c.fillStyle = "rgba(255,255,255,.05)"; c.beginPath(); c.roundRect(60, 350, 960, 880, 26); c.fill(); c.fillStyle = "#cdd8ee"; c.font = `500 30px ${F}`; c.fillText(kind === "period" ? tr(W ? "Brak wizyt w tym okresie." : "Brak miejsc w tym okresie.") : tr("Oznacz miejsca, a pojawią się tutaj na mapie."), 100, 420); }
     else {
       const RT = kind === "period" && PD.route && PD.route.length > 1 ? PD.route : null;
-      drawMapPanel(c, pts, 60, 350, 960, 770, RT ? 13 : 11, {labels: !RT, route: RT});
-      if (RT) { const EM2 = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif", show = RT.length > 8 ? RT.slice(0, 7) : RT;
-        show.forEach((it, i) => { const X = 60 + (i % 4) * 242, Y = 1134 + Math.floor(i / 4) * 62;
-          c.fillStyle = "rgba(255,255,255,.07)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill();
-          c.fillStyle = "#5ad1ff"; c.beginPath(); c.arc(X + 26, Y + 26, 16, 0, 7); c.fill(); c.fillStyle = "#0b1626"; c.textAlign = "center"; c.font = `800 20px ${FD}`; c.fillText(String(i + 1), X + 26, Y + 33); c.textAlign = "left";
-          let nm = String(it.r.n).split(/\s[-–]\s|\s?\(|\s?\/|,/)[0].trim(); c.font = `600 22px ${F}`; while (nm.length > 3 && c.measureText(nm).width > 158) nm = nm.slice(0, -2) + "…";
-          c.fillStyle = "#e8f0ff"; c.fillText(nm, X + 50, Y + 25); c.fillStyle = "#8ea3c6"; c.font = `500 17px ${F}`; c.fillText(it.lab, X + 50, Y + 44); });
-        if (RT.length > 8) { const i = 7, X = 60 + (i % 4) * 242, Y = 1134 + 62; c.fillStyle = "rgba(255,255,255,.04)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill(); c.font = `700 24px ${F}`; c.fillStyle = acc; c.fillText("+" + (RT.length - 7) + " " + tr("ośrodków"), X + 20, Y + 35); } }
+      drawMapPanel(c, pts, 60, 350, 960, 770, 11, {labels: true, route: RT});
+      if (RT) { const show = RT.length > 8 ? RT.slice(0, 7) : RT; c.textBaseline = "alphabetic";
+        show.forEach((it, i) => { const X = 60 + Math.floor(i / 4) * 490, Y = 1152 + (i % 4) * 34;
+          c.fillStyle = acc; c.font = `700 21px ${F}`; c.fillText(it.lab, X, Y);
+          let nm = String(it.r.n).split(/\s[-–]\s|\s?\(|\s?\/|,/)[0].trim(); c.font = `600 23px ${F}`; while (nm.length > 3 && c.measureText(nm).width > 330) nm = nm.slice(0, -2) + "…";
+          c.fillStyle = "#e8f0ff"; c.fillText(nm, X + 118, Y); });
+        if (RT.length > 8) { c.fillStyle = "#8ea3c6"; c.font = `600 22px ${F}`; c.fillText("+" + (RT.length - 7) + " " + tr("ośrodków"), 60 + 490 + 118, 1152 + 3 * 34); } }
       const cc = {}; pts.forEach(r => { const k = r.c.split(",")[0]; cc[k] = (cc[k] || 0) + 1; });
       const ks = Object.keys(cc).sort((a, b) => cc[b] - cc[a] || a.localeCompare(b)), top = ks.length > 8 ? ks.slice(0, 7) : ks, EM = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
       if (!RT) top.forEach((k, i) => { const X = 60 + (i % 4) * 242, Y = 1134 + Math.floor(i / 4) * 62;
@@ -173,7 +169,7 @@ function shareCanvasBase(kind, per){
         c.textAlign = "right"; c.font = `800 28px ${FD}`; c.fillStyle = acc; c.fillText(String(cc[k]), X + 214, Y + 36); c.textAlign = "left"; });
       if (!RT && ks.length > 8) { const i = 7, X = 60 + (i % 4) * 242, Y = 1134 + 62; c.fillStyle = "rgba(255,255,255,.04)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill(); c.font = `700 24px ${F}`; c.fillStyle = acc; c.fillText("+" + (ks.length - 7) + " " + tr("krajów"), X + 20, Y + 35); }
     }
-    c.fillStyle = "#38e0a0"; c.beginPath(); c.arc(80, 1264, 9, 0, 7); c.fill(); c.fillStyle = "#cdd8ee"; c.font = `500 24px ${F}`; c.fillText(tr("byłem") + " · " + pts.length, 100, 1272);
+    if (!(kind === "period" && PD.route && PD.route.length > 1)) { c.fillStyle = "#38e0a0"; c.beginPath(); c.arc(80, 1264, 9, 0, 7); c.fill(); c.fillStyle = "#cdd8ee"; c.font = `500 24px ${F}`; c.fillText(tr("byłem") + " · " + pts.length, 100, 1272); }
   }
   { const un = store && store.prof && store.prof.username, url = (location.protocol.indexOf("http") === 0 ? location.host + location.pathname.replace(/\/$/, "") : "bartoszkrop.github.io/Skied-Hiked-there");
     c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(60, 1284, 960, 2);
