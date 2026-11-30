@@ -312,5 +312,7 @@ const DS_EN = {
 "h-at-tannheimer-tal": "Gentle Tyrolean valley in the Allgäu Alps with hiking on three levels.",
 "h-at-kleinwalsertal": "Kleinwalsertal: limestone plateau Gottesacker, Hoher Ifen and Großer Widderstein.",
 "h-de-nagelfluhkette": "Nagelfluh conglomerate ridge in the Allgäu; the Hochgrat–Stuiben ridge walk is the regional classic.",
-"h-ch-braunwald": "Glarnerland: Braunwald with views of the Tödi, Oberblegisee and Klöntalersee."
+"h-ch-braunwald": "Glarnerland: Braunwald with views of the Tödi, Oberblegisee and Klöntalersee.",
+"h-ch-toggenburg": "Thur valley and the seven Churfirsten peaks, 25–30 km from St. Gallen: Chäserrugg ridge, Thur waterfalls and Gräppelensee.",
+"h-ch-appenzell-hills": "Rolling Appenzell hills in front of the Alpstein, 15–20 km from St. Gallen: Gäbris and Hundwiler Höhi with views of Lake Constance and Säntis."
 };
