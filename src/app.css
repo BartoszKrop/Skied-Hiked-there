@@ -828,3 +828,23 @@ body.wide #fabx{bottom:calc(18px + var(--safe-b,0px))}body.wide #fabm{bottom:cal
 
 /* przycisk szybkich akcji wyjazdu nie jest potrzebny, gdy otwarta jest karta miejsca */
 body.shopen #fabw{display:none!important}
+
+.nlist{display:grid;gap:6px;margin-top:4px}
+.nrow{align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:transform .12s,background .2s,border-color .2s}
+.nrow:last-child{border-bottom:1px solid var(--line)}
+.nrow.go:active{transform:scale(.985)}
+.nrow.nw{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,var(--bg2))}
+.nrow .dot{width:7px;height:7px;margin:0;background:var(--accent)}
+.nic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.nic .ic{width:17px;height:17px}
+.nic.na{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.nic.no{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.nic.nt{background:rgba(255,255,255,.07);color:var(--text)}
+.nbd{flex:1;min-width:0}
+.ntx{line-height:1.38}
+.ntx b{font-weight:700}
+.ntx .ntr{color:var(--accent);font-weight:600}
+.nrow .tm{margin-top:2px}
+.nbt{display:flex;gap:6px;margin-top:8px}
+.nsub{font-size:11px;font-weight:700;color:var(--accent);margin:8px 2px 0;letter-spacing:.03em}
+.nsub.old{color:var(--mute);margin-top:12px}

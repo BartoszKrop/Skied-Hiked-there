@@ -109,16 +109,21 @@ function followBack(n){
   if ((SOC.outReq || []).some(r => String(r.to_name).toLowerCase() === u && r.status !== "accepted")) return `<span class="small" style="flex:none">prośba wysłana</span>`;
   return `<button class="btn sm pri fbk" data-u="${esc(u)}" style="flex:none">Zaobserwuj też</button>`;
 }
+function nIcon(k){
+  const m = {follow: ["user", "a"], friend_ok: ["check", "o"], trip_ok: ["check", "o"], trip_inv: ["users", "a"], trip_comment: ["chat", "t"], trip_cost: ["wallet", "t"], trip_item: ["pin", "t"], trip_edit: ["plane", "t"]}[k] || ["note", "t"];
+  return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
+}
+function nFmt(t){ return esc(t || "").replace(/@([\w.\-]+)/g, "<b>@$1</b>").replace(/„([^”]*)”/g, '<b class="ntr">„$1”</b>'); }
 function inboxCard(){
   const acts = [
-    ...SOC.inReq.map(r => `<div class="frow"><span>🤝 <b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</span><span style="display:flex;gap:6px;flex:none"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></span></div>`),
-    ...SOC.inInv.map(r => `<div class="frow"><span>👥 <b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu „${esc(r.trip_name || "Wyjazd")}”</span><span style="display:flex;gap:6px;flex:none"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></span></div>`)];
+    ...SOC.inReq.map(r => `<div class="nrow nact">${nIcon("follow")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`),
+    ...SOC.inInv.map(r => `<div class="nrow nact">${nIcon("trip_inv")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`)];
   const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv")), nw = notes.filter(n => !n.read), old = notes.filter(n => n.read);
   return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Powiadomienia</h3>
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
-    ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div>${acts.join("")}` : ""}
-    <div class="sech">Aktywność</div>
-    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}"><i class="dot"></i><div style="flex:1;min-width:0"><div>${esc(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.read ? " · ✓ widziane" : ""}</div></div>${followBack(n)}</div>`; return (nw.length ? `<div class="small" style="margin:6px 0 2px;font-weight:700">Nowe (${nw.length})</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="small" style="margin:10px 0 2px;color:var(--mute)">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}
+    ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
+    <div class="sech">Aktywność</div><div class="nlist">
+    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
 function bindInbox(){
