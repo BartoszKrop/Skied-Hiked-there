@@ -36,7 +36,8 @@ function periodData(per){
   const cs = new Set(); places.forEach(r => r.c.split(",").forEach(c => cs.add(c)));
   const stays = places.reduce((a, r) => a + visits[r.id].stays.filter(per.test).length, 0);
   const days = places.reduce((a, r) => a + visits[r.id].stays.filter(per.test).reduce((q, x) => q + (+x.d || 0), 0), 0);
-  return {places, countries:cs, stays, days, km:places.reduce((a, r) => a + r.k, 0)};
+  const skied = places.reduce((a, r) => a + visits[r.id].stays.filter(per.test).reduce((q, x) => q + (+x.km || 0), 0), 0);
+  return {places, countries:cs, stays, days, kmSki: skied > 0, km: skied > 0 ? skied : places.reduce((a, r) => a + r.k, 0), vm: Math.max(0, ...places.map(r => Math.max(0, ...visits[r.id].stays.filter(per.test).map(x => +x.vm || 0)))), route: MODE === "w" ? routeOrder(places.map(r => ({r, stays: visits[r.id].stays.filter(per.test)}))) : null};
 }
 let GEO = null, GEOP = null, LANDR = null, mapFitted = false;
 function decodeTopo(t){
@@ -93,9 +94,19 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt){
     for (let lo = Math.ceil(lx0 / st) * st; lo <= lx1; lo += st) { const X = TX(px(lo)); c.beginPath(); c.moveTo(X, PY); c.lineTo(X, PY + PH); c.stroke(); c.fillText(lo + "°", X + 4, PY + PH - 12); }
     for (let la = Math.ceil(la0 / st) * st; la <= la1; la += st) { const Y = TY(py(la)); c.beginPath(); c.moveTo(PX, Y); c.lineTo(PX + PW, Y); c.stroke(); c.fillText(la + "°", PX + 8, Y - 4); }
   }
+  if (opt.route && opt.route.length > 1) { /* strzałki w kolejności wizyt */
+    c.save(); c.lineCap = "round"; c.lineJoin = "round";
+    for (let i = 1; i < opt.route.length; i++) { const a = opt.route[i - 1].r, b = opt.route[i].r, ax = TX(px(a.x)), ay = TY(py(a.y)), bx = TX(px(b.x)), by = TY(py(b.y)), d = Math.hypot(bx - ax, by - ay); if (d < rad * 3 + 14) continue;
+      const ux = (bx - ax) / d, uy = (by - ay) / d, sx = ax + ux * (rad + 8), sy = ay + uy * (rad + 8), ex = bx - ux * (rad + 10), ey = by - uy * (rad + 10);
+      c.strokeStyle = "rgba(90,209,255,.9)"; c.lineWidth = 4; c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+      c.fillStyle = "#5ad1ff"; c.beginPath(); c.moveTo(ex + ux * 6, ey + uy * 6); c.lineTo(ex - ux * 16 - uy * 10, ey - uy * 16 + ux * 10); c.lineTo(ex - ux * 16 + uy * 10, ey - uy * 16 - ux * 10); c.closePath(); c.fill(); }
+    c.restore(); }
   pts.forEach(r => { const X = TX(px(r.x)), Y = TY(py(r.y));
     c.fillStyle = "rgba(56,224,160,.3)"; c.beginPath(); c.arc(X, Y, rad * 2, 0, 7); c.fill();
     c.fillStyle = "#38e0a0"; c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.arc(X, Y, rad, 0, 7); c.fill(); c.stroke(); });
+  if (opt.route && opt.route.length > 1) { c.save(); c.textAlign = "center"; c.font = "800 17px Barlow, system-ui, sans-serif";
+    opt.route.forEach((it, i) => { const X = TX(px(it.r.x)) + rad + 9, Y = TY(py(it.r.y)) - rad - 9; c.fillStyle = "#5ad1ff"; c.strokeStyle = "#0b1626"; c.lineWidth = 3; c.beginPath(); c.arc(X, Y, 14, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#0b1626"; c.fillText(String(i + 1), X, Y + 6); });
+    c.restore(); }
   if (opt.labels) {
     const F2 = "Barlow, system-ui, -apple-system, 'Segoe UI', sans-serif", fs = pts.length > 40 ? 19 : pts.length > 22 ? 22 : 26, dots = pts.map(r => ({x: TX(px(r.x)), y: TY(py(r.y))})), boxes = [];
     c.font = `700 ${fs}px ${F2}`; c.textAlign = "left"; c.lineJoin = "round";
@@ -122,8 +133,8 @@ function shareCanvasBase(kind, per){
   c.textAlign = "left"; c.fillStyle = "#fff"; { const ttl = (per ? tr(per.label) : tr(W ? "Moje ośrodki narciarskie" : "Moje górskie szlaki")).toUpperCase(); let fs = 72; do { c.font = `800 ${fs}px ${FD}`; fs -= 2; } while (c.measureText(ttl).width > 960 && fs > 30); c.fillText(ttl, 60, 108); }
   c.fillStyle = acc; c.font = `700 32px ${FD}`; c.fillText((W ? "SKIED THERE  ·  ❄️" : "HIKED THERE  ·  ☀️"), 60, 152);
   const PD = per ? periodData(per) : null;
-  const st = PD ? (W ? [[PD.places.length, "ośrodków"], [PD.countries.size, "krajów"], [Math.round(PD.km), "km tras"], PD.days > 0 ? [PD.days, "dni na nartach"] : [PD.stays, "wizyt"]] : [[PD.places.length, "miejsc"], [PD.countries.size, "krajów"]]) : W ? [[S.n, "ośrodków"], [S.countries.size, "krajów"], [Math.round(S.km), "km tras"], S.days > 0 ? [S.days, "dni na nartach"] : [S.stays, "wizyt"]] : [[S.n, "miejsc"], [S.countries.size, "krajów"], [S.hikes, "szlaków"]];
-  st.forEach((x, i) => { const px0 = 60 + i * 240; c.fillStyle = "rgba(255,255,255,.07)"; c.beginPath(); c.roundRect(px0, 190, 225, 130, 22); c.fill(); c.fillStyle = acc; c.font = `800 66px ${FD}`; c.fillText(String(x[0]), px0 + 22, 262); c.fillStyle = "#9db0d0"; c.font = `500 24px ${F}`; c.fillText(tr(x[1]), px0 + 22, 295); });
+  const st = PD ? (W ? [[PD.places.length, "ośrodków"], PD.days > 0 ? [PD.days, "dni na nartach"] : [PD.stays, "wizyt"], ...(PD.kmSki ? [[Math.round(PD.km), "km przejechane"]] : []), ...(PD.vm > 0 ? [[Math.round(PD.vm), "km/h max"]] : []), [PD.countries.size, "krajów"]].slice(0, 4) : [[PD.places.length, "miejsc"], [PD.countries.size, "krajów"]]) : W ? [[S.n, "ośrodków"], [S.countries.size, "krajów"], [Math.round(S.km), S.kmSki ? "km przejechane" : "km tras"], S.days > 0 ? [S.days, "dni na nartach"] : [S.stays, "wizyt"]] : [[S.n, "miejsc"], [S.countries.size, "krajów"], [S.hikes, "szlaków"]];
+  st.forEach((x, i) => { const tw = (960 - (st.length - 1) * 15) / st.length, px0 = 60 + i * (tw + 15); c.fillStyle = "rgba(255,255,255,.07)"; c.beginPath(); c.roundRect(px0, 190, tw, 130, 22); c.fill(); c.fillStyle = acc; c.font = `800 66px ${FD}`; c.fillText(String(x[0]), px0 + 22, 262); c.fillStyle = "#9db0d0"; c.font = `500 24px ${F}`; c.fillText(tr(x[1]), px0 + 22, 295); });
   const vis = R.filter(r => isVis(r.id));
   if (kind === "ranking") {
     const rows = TIERS.map(([t, gr]) => ({t, col:(gr.match(/#[0-9a-f]{6}/i)||["#ccc"])[0], a: vis.filter(r => visits[r.id].t === t).sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)}));
@@ -144,15 +155,23 @@ function shareCanvasBase(kind, per){
     const pts = kind === "period" ? PD.places : vis;
     if (!pts.length) { c.fillStyle = "rgba(255,255,255,.05)"; c.beginPath(); c.roundRect(60, 350, 960, 880, 26); c.fill(); c.fillStyle = "#cdd8ee"; c.font = `500 30px ${F}`; c.fillText(kind === "period" ? tr(W ? "Brak wizyt w tym okresie." : "Brak miejsc w tym okresie.") : tr("Oznacz miejsca, a pojawią się tutaj na mapie."), 100, 420); }
     else {
-      drawMapPanel(c, pts, 60, 350, 960, 770, 11, {labels: true});
+      const RT = kind === "period" && PD.route && PD.route.length > 1 ? PD.route : null;
+      drawMapPanel(c, pts, 60, 350, 960, 770, RT ? 13 : 11, {labels: !RT, route: RT});
+      if (RT) { const EM2 = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif", show = RT.length > 8 ? RT.slice(0, 7) : RT;
+        show.forEach((it, i) => { const X = 60 + (i % 4) * 242, Y = 1134 + Math.floor(i / 4) * 62;
+          c.fillStyle = "rgba(255,255,255,.07)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill();
+          c.fillStyle = "#5ad1ff"; c.beginPath(); c.arc(X + 26, Y + 26, 16, 0, 7); c.fill(); c.fillStyle = "#0b1626"; c.textAlign = "center"; c.font = `800 20px ${FD}`; c.fillText(String(i + 1), X + 26, Y + 33); c.textAlign = "left";
+          let nm = String(it.r.n).split(/\s[-–]\s|\s?\(|\s?\/|,/)[0].trim(); c.font = `600 22px ${F}`; while (nm.length > 3 && c.measureText(nm).width > 158) nm = nm.slice(0, -2) + "…";
+          c.fillStyle = "#e8f0ff"; c.fillText(nm, X + 50, Y + 25); c.fillStyle = "#8ea3c6"; c.font = `500 17px ${F}`; c.fillText(it.lab, X + 50, Y + 44); });
+        if (RT.length > 8) { const i = 7, X = 60 + (i % 4) * 242, Y = 1134 + 62; c.fillStyle = "rgba(255,255,255,.04)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill(); c.font = `700 24px ${F}`; c.fillStyle = acc; c.fillText("+" + (RT.length - 7) + " " + tr("ośrodków"), X + 20, Y + 35); } }
       const cc = {}; pts.forEach(r => { const k = r.c.split(",")[0]; cc[k] = (cc[k] || 0) + 1; });
       const ks = Object.keys(cc).sort((a, b) => cc[b] - cc[a] || a.localeCompare(b)), top = ks.length > 8 ? ks.slice(0, 7) : ks, EM = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-      top.forEach((k, i) => { const X = 60 + (i % 4) * 242, Y = 1134 + Math.floor(i / 4) * 62;
+      if (!RT) top.forEach((k, i) => { const X = 60 + (i % 4) * 242, Y = 1134 + Math.floor(i / 4) * 62;
         c.fillStyle = "rgba(255,255,255,.07)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill();
         c.font = `34px ${EM}`; c.fillStyle = "#fff"; c.fillText(flag(k), X + 12, Y + 39);
         let nm = cname(k); if (nm.length > 11) nm = nm.slice(0, 10) + "…"; c.font = `600 23px ${F}`; c.fillStyle = "#e8f0ff"; c.fillText(nm, X + 62, Y + 35);
         c.textAlign = "right"; c.font = `800 28px ${FD}`; c.fillStyle = acc; c.fillText(String(cc[k]), X + 214, Y + 36); c.textAlign = "left"; });
-      if (ks.length > 8) { const i = 7, X = 60 + (i % 4) * 242, Y = 1134 + 62; c.fillStyle = "rgba(255,255,255,.04)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill(); c.font = `700 24px ${F}`; c.fillStyle = acc; c.fillText("+" + (ks.length - 7) + " " + tr("krajów"), X + 20, Y + 35); }
+      if (!RT && ks.length > 8) { const i = 7, X = 60 + (i % 4) * 242, Y = 1134 + 62; c.fillStyle = "rgba(255,255,255,.04)"; c.beginPath(); c.roundRect(X, Y, 228, 52, 16); c.fill(); c.font = `700 24px ${F}`; c.fillStyle = acc; c.fillText("+" + (ks.length - 7) + " " + tr("krajów"), X + 20, Y + 35); }
     }
     c.fillStyle = "#38e0a0"; c.beginPath(); c.arc(80, 1264, 9, 0, 7); c.fill(); c.fillStyle = "#cdd8ee"; c.font = `500 24px ${F}`; c.fillText(tr("byłem") + " · " + pts.length, 100, 1272);
   }

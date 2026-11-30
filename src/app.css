@@ -886,3 +886,6 @@ body.shopen #fabw{display:none!important}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hidet{margin:-2px 0 6px 6px}.hisum{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px;background:none;border:0;color:var(--faint);font-size:12px;padding:3px 6px;text-align:left;cursor:pointer}.hisum .hic{transition:transform .15s}.hidet.open .hic{transform:rotate(180deg)}.hidl{display:none;padding:2px 8px 4px}.hidet.open .hidl{display:block}.hid{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid var(--line)}
 .hipl{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:6px}.hihead{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.hihead input{margin-top:3px}.hiun{margin:6px 0}.hiun .hisel{width:100%;margin-top:4px}
+
+.rkl{cursor:pointer}
+#stats td.rkl:hover,#stats .rkl:hover{color:var(--accent)}

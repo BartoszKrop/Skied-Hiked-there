@@ -11,4 +11,4 @@ function groupsHtml(){
         <div class="members">${g.m.map(id => `<button class="m ${isVis(id)?"on":""}" data-id="${esc(id)}">${esc(byId[id].n)}</button>`).join("")}</div></div>`;
     }).join("");
 }
-$("stats").addEventListener("click", e => { const b = e.target.closest(".m"); if (b) openSheet(b.dataset.id); });
+$("stats").addEventListener("click", e => { const b = e.target.closest(".m"); if (b && b.dataset.id && byId[b.dataset.id]) { openSheet(b.dataset.id); return; } const k = e.target.closest(".rkl"); if (k && k.dataset.id && byId[k.dataset.id]) openSheet(k.dataset.id); });

@@ -11,10 +11,11 @@ function setStatus(id, st){
 function stats(){
   const v = R.filter(r => isVis(r.id));
   const countries = new Set(); v.forEach(r => r.c.split(",").forEach(c => countries.add(c)));
-  const km = v.reduce((s, r) => s + r.k, 0);
-  let stays = 0, hikes = 0, days = 0; v.forEach(r => { stays += visits[r.id].stays.length; visits[r.id].stays.forEach(x => { days += +x.d || 0; }); hikes += Object.keys(visits[r.id].done).length; });
+  let skied = 0;
+  let stays = 0, hikes = 0, days = 0; v.forEach(r => { stays += visits[r.id].stays.length; visits[r.id].stays.forEach(x => { days += +x.d || 0; skied += +x.km || 0; }); hikes += Object.keys(visits[r.id].done).length; });
   const gdone = G.filter(g => g.m.length >= 2 && g.m.every(isVis)).length;
-  return {n:v.length, countries, km, stays, days, hikes, gdone};
+  const kmSki = skied > 0, km = kmSki ? skied : v.reduce((s, r) => s + r.k, 0); /* km przejechane (z wizyt), a bez nich km tras ośrodków */
+  return {n:v.length, countries, km, kmSki, stays, days, hikes, gdone};
 }
 const lastYear = id => { const y = visits[id].stays.map(x => x.y).filter(Boolean).sort(); return y.length ? y[y.length-1] : ""; };
 

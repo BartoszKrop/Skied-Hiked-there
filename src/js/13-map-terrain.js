@@ -117,6 +117,7 @@ function applyVB(light){
 }
 function vbHeavy(full){
   try { terrUpd(); } catch (e) {}
+  try { rtSvg(); } catch (e) {}
   if (!base) return;
   const rc = svg.getBoundingClientRect(), s = (rc.width || 360) / vb.w, z = s / ((rc.width || 360) / (base.x1 - base.x0));
   const fn = full ? filtN() : 0, mx = vb.w * .04, my = vb.h * .04, X0 = vb.x - mx, X1 = vb.x + vb.w + mx, Y0 = vb.y - my, Y1 = vb.y + vb.h + my;
