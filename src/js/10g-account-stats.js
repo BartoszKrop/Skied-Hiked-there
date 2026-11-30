@@ -1,10 +1,14 @@
 /* === konto, znajomi (overlay), podsumowania/statystyki, zgłoszenie błędu, analityka === */
-function openFriends(){ SOC.ov = "friends"; ovBox().innerHTML = friendsCard(); bindFriends(); }
+function openFriends(){
+  const h = friendsCard(), ov = ovBox(), fr = SOC.ov === "friends"; SOC.ov = "friends"; ov.innerHTML = h; ov.classList.toggle("full", h.includes("fcard")); bindFriends();
+  if (!fr) try { history.pushState({fov: 1}, ""); } catch(e){}   // systemowe „wstecz" zamyka pełnoekranowych Obserwowanych
+}
+window.addEventListener("popstate", () => { if (SOC.ov === "friends") closeAccount(); });
 function openAccount(){
   SOC.ov = "";
   const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
 }
-function closeAccount(){ SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none" || ov.classList.contains("out")) return; clearTimeout(closeAccount._t); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { ov.style.display = "none"; return; } ov.classList.remove("in"); ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.style.display = "none"; ov.classList.remove("out"); }, 170); }
+function closeAccount(){ if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none" || ov.classList.contains("out")) return; clearTimeout(closeAccount._t); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { ov.style.display = "none"; return; } ov.classList.remove("in"); ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.style.display = "none"; ov.classList.remove("out"); }, 170); }
 function bindAccount(){
   const us = $("usave"); if (us) us.onclick = async () => {
     const u = ($("uname").value || "").trim().toLowerCase(), m = $("umsg");

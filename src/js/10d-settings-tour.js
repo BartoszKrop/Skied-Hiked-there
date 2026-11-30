@@ -4,7 +4,7 @@ function settingsCard(){
 }
 function ovBox(){
   let ov = $("acctov"); if (!ov) { ov = document.createElement("div"); ov.id = "acctov"; document.body.append(ov); ov.addEventListener("click", e => { if (e.target === ov) closeAccount(); }); }
-  clearTimeout(closeAccount._t); const fresh = ov.style.display !== "flex" || ov.classList.contains("out"); ov.classList.remove("out"); ov.style.display = "flex"; ov.style.flexDirection = "column"; ov.style.alignItems = "center"; if (fresh) { ov.classList.remove("in"); void ov.offsetWidth; ov.classList.add("in"); } return ov;
+  clearTimeout(closeAccount._t); ov.classList.remove("full"); const fresh = ov.style.display !== "flex" || ov.classList.contains("out"); ov.classList.remove("out"); ov.style.display = "flex"; ov.style.flexDirection = "column"; ov.style.alignItems = "center"; if (fresh) { ov.classList.remove("in"); void ov.offsetWidth; ov.classList.add("in"); } return ov;
 }
 const tripsPre = () => { tripOpen = null; tripsTab = "trips"; renderTrips(); };
 function tourDemo(){

@@ -124,7 +124,7 @@ function inboxCard(){
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">
-    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
+    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.slice(0, 5).map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
 function bindInbox(){
@@ -164,10 +164,9 @@ function friendsCard(){
   const ers = `${nIn ? `<div class="sech" style="margin-top:4px">Prośby o obserwowanie Ciebie</div><div class="nlist">${SOC.inReq.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`)).join("")}</div>` : ""}
     <div class="sech"${nIn ? "" : ` style="margin-top:4px"`}>Obserwujący</div><div class="nlist">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, "", true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
-  return `<div class="card fcard" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Obserwowani</h3>
-    <div class="seg big" id="ftabs" style="margin:6px 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}${nIn ? ` <span class="bdg" style="position:static;display:inline-block;margin-left:3px">${nIn}</span>` : ""}</button></div>
-    ${tab === "ing" ? ing : ers}
-    <button class="btn" id="lclose" style="width:100%;margin-top:14px">Zamknij</button></div>`;
+  return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
+    <div class="seg big" id="ftabs" style="margin:0 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}${nIn ? ` <span class="bdg" style="position:static;display:inline-block;margin-left:3px">${nIn}</span>` : ""}</button></div>
+    ${tab === "ing" ? ing : ers}</div></div>`;
 }
 function bindFriends(){
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
