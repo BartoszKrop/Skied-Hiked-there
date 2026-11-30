@@ -873,3 +873,7 @@ body.shopen #fabw{display:none!important}
 .fback:active{background:var(--line)}.fback .ic{width:22px;height:22px}
 .fbody{flex:1;overflow:auto;padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 @media (min-width:700px){#acctov.full{align-items:center!important;justify-content:center;padding:24px}#acctov.full .card.fcard{width:520px;height:min(760px,90vh);border-radius:20px;border:1px solid var(--line);flex:none;margin:auto 0}}
+
+.tdout{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 8px;padding:8px 10px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.tdout span{flex:1}.tdout i{font-style:normal;font-weight:700;color:var(--text)}
+.tdout.on{border-style:solid;color:var(--text);background:var(--glass2)}

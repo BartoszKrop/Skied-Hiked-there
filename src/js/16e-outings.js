@@ -82,7 +82,7 @@ function outForm(pre){
     $("outs2").disabled = true;
     const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim(), ptrip: pre.trip || null, ptday: pre.tday || null, phike: hk || null});
     if (!r) { $("outs2").disabled = false; return; }
-    closeAccount(); toast("Wyjście utworzone ✓"); await loadOutings();
+    closeAccount(); toast("Wyjście utworzone ✓"); await loadOutings(); if ($("v-wyjazdy").classList.contains("on")) renderTrips();
   };
 }
 async function outOpen(o){
@@ -137,4 +137,10 @@ function outFromTrip(t, d){
   if (!outOn()) { toast("Zaloguj się, żeby tworzyć wyjścia."); return; }
   const iso = dayISO(t.from, d); if (!iso) { toast("Ustaw datę początku wyjazdu."); return; }
   outForm({pid: dayPlace(t, d).pid, hike: dayPlace(t, d).hike, day: iso, trip: t.shared ? t.id : null, tday: String(d)});
+}
+const outForDay = (t, d) => { const iso = dayISO(t.from, d); return iso ? OUT.list.find(o => o.trip_id === t.id && o.day === iso) || null : null; };
+function outDayRow(t, d){
+  if (!t.from || !outOn() || (t.shared && t.owner !== store.uid)) return "";
+  const o = outForDay(t, d), ic = '<svg class="i" viewBox="0 0 24 24" width="16" height="16"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.2c.6-.2 1.3-.2 2-.2 2.2 0 4 1.8 4 4"/></svg>';
+  return `<button class="tdout${o ? " on" : ""}" data-d="${d}">${ic}<span>${o ? `Wyjście otwarte · ${o.cnt}/${o.lim} osób` : "Zaproś innych na ten dzień"}</span><i>${o ? "Otwórz" : "＋"}</i></button>`;
 }
