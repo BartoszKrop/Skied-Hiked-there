@@ -62,7 +62,7 @@ function renderStats(){
   const nm = r => `${flag(r.c.split(",")[0])} ${esc(r.n)}`;
   const stars = n => n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`;
   const OPTS = W
-    ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["km", "Największe (km tras)"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
+    ? [["season", "Sezony narciarskie"], ["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["km", "Największe (km tras)"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
     : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
   const COPTS = W ? [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by pojechali"], ["cr", "Najwyżej oceniane"]] : [["cv", "Gdzie ludzie najczęściej byli"], ["cp", "Gdzie najchętniej by poszli"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["cs", "Szarlotki (ranking ogólny)"]];
   const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
@@ -70,8 +70,20 @@ function renderStats(){
   const pick = statRank[com ? ck : MODE]; if (com) loadCommunity();
   const by = {}; R.forEach(r => { const c = r.c.split(",")[0]; (by[c] = by[c] || {t:0, v:0, m:0}); by[c].t++; if (isVis(r.id)) { by[c].v++; by[c].m += W ? r.k : hd(r); } });
   const years = {}; vis.forEach(r => { const seen = new Set(); visits[r.id].stays.forEach(st => { const k = st.y || "bez roku"; if (W) years[k] = (years[k]||0) + 1; else if (!seen.has(k)) { seen.add(k); years[k] = (years[k]||0) + 1; } }); });
+  /* sezony narciarskie: wrzesień–grudzień roku X + styczeń–czerwiec X+1 = sezon X/X+1 (ta sama reguła co periodOptions; bez miesiąca = sezon kończący się w danym roku) */
+  const seasOf = x => { const y = +x.y, m = +x.m; return y ? (m && m >= 7 ? y : y - 1) : null; };
+  const SE = {}, seLab = s => "Sezon " + s + "/" + String(s + 1).slice(2); let seNoY = 0;
+  if (W) vis.forEach(r => visits[r.id].stays.forEach(x => { const s = seasOf(x); if (s === null) { seNoY++; return; } const o = SE[s] || (SE[s] = {p: {}, n: 0, d: 0}); (o.p[r.id] = o.p[r.id] || []).push(x); o.n++; o.d += +x.d || 0; }));
+  const seMo = x => +x.m ? (+x.m >= 7 ? +x.m - 7 : +x.m + 5) : 99;
+  const seBody = () => { const ks = Object.keys(SE).map(Number).sort((a, b) => b - a); if (!ks.length) return `<div class="sub">Brak danych. Dodaj wizyty z rokiem (i najlepiej miesiącem), a zobaczysz je pogrupowane w sezony.</div>`;
+    return `<table><tr><th>Sezon</th><th class="r">Ośrodki</th><th class="r">Wizyty</th></tr>${ks.map(s => { const o = SE[s], ids = Object.keys(o.p), open = !!RKOPEN["se" + s];
+      const row = `<tr class="serow" data-s="${s}"><td>${open ? "▾" : "▸"} <b>${seLab(s)}</b></td><td class="r">${ids.length}</td><td class="r">${o.n}</td></tr>`;
+      if (!open) return row;
+      const pl = R.filter(r => o.p[r.id]).sort((a, b) => Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl"));
+      return row + `<tr class="sedet"><td colspan="3">${pl.map(r => `<div class="seplace">${nm(r)}<div class="small">${o.p[r.id].slice().sort((a, b) => seMo(a) - seMo(b)).map(x => (+x.m ? MONTHS[+x.m - 1] + " " : "") + x.y + (+x.d ? " · " + x.d + " " + plur(+x.d, "dzień", "dni", "dni") : "")).join(", ")}</div></div>`).join("")}<button class="btn pri senmap" data-s="${s}" style="width:100%;margin-top:8px">Pokaż na mapie (${pl.length})</button></td></tr>`; }).join("")}</table>${seNoY ? `<div class="small" style="margin-top:8px">Wizyty bez roku (${seNoY}) nie należą do żadnego sezonu.</div>` : ""}`; };
   let rankBody = "";
-  if (pick === "visits") rankBody = tb(["#  Ośrodek", "Wizyty", "Ostatnio"], vis.slice().sort((a, b) => nv(b) - nv(a) || (lastYear(b.id) || "").localeCompare(lastYear(a.id) || "") || b.k - a.k).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${nv(r)}</td><td class="r">${lastYear(r.id) || "–"}</td></tr>`));
+  if (pick === "season") rankBody = seBody();
+  else if (pick === "visits") rankBody = tb(["#  Ośrodek", "Wizyty", "Ostatnio"], vis.slice().sort((a, b) => nv(b) - nv(a) || (lastYear(b.id) || "").localeCompare(lastYear(a.id) || "") || b.k - a.k).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${nv(r)}</td><td class="r">${lastYear(r.id) || "–"}</td></tr>`));
   else if (pick === "hikerate") { const hr = []; vis.forEach(r => { const m = visits[r.id].hr || {}; Object.keys(m).forEach(i => { if (m[i] && r.hikes[i] && !r.hikes[i].del) hr.push({h: r.hikes[i], r, v: m[i]}); }); });
     rankBody = tb(["#  Szlak / miejsce", "Ocena"], hr.sort((a, b) => b.v - a.v || a.h.n.localeCompare(b.h.n, "pl")).map((x, k) => `<tr><td>${k + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${stars(x.v)}</td></tr>`)); }
   else if (pick === "rating") rankBody = tb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocena"], vis.filter(r => rt(r)).sort((a, b) => rt(b) - rt(a) || (W ? b.k - a.k : hd(b) - hd(a))).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${stars(rt(r))}</td></tr>`));
@@ -128,6 +140,8 @@ function renderStats(){
     <!-- #PRZED-PUBLIKACJĄ: zweryfikować prawnie to miejsce i treść licencji (OSM/ODbL, OpenFreeMap, OpenMapTiles, Mapzen/AWS Terrain). Pełna lista w CLAUDE.md. Komentarz niewidoczny dla użytkowników. -->
     <div class="small" style="margin:6px 4px 24px">Ośrodki: © współtwórcy OpenStreetMap / OpenSkiMap (licencja ODbL); długości tras bywają zaniżone tam, gdzie mapowanie jest niepełne. Szlaki letnie to ręcznie wybrana lista orientacyjna, czasy i trudność sprawdź w mapach turystycznych przed wyjściem.</div>
     <div class="small" style="margin:-14px 4px 24px">Mapy: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--accent)">współtwórcy OpenStreetMap</a> (ODbL), kafelki <a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenFreeMap</a>, dane <a href="https://openmaptiles.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenMapTiles</a>, ukształtowanie terenu: Mapzen / AWS Terrain Tiles.</div>`;
+  document.querySelectorAll("#stats .serow").forEach(tr => tr.onclick = () => { const k = "se" + tr.dataset.s; RKOPEN[k] = !RKOPEN[k]; renderStats(); });
+  document.querySelectorAll("#stats .senmap").forEach(b => b.onclick = () => { const o = SE[b.dataset.s]; if (!o) return; OUTF = new Set(R.filter(r => o.p[r.id]).map(r => r.id)); show("mapa"); try { renderAll(); } catch (e) {} toast(seLab(+b.dataset.s) + ": tylko miejsca z tego sezonu (Pokaż wszystko = reset)"); });
   $("rkpick").onchange = e => { statRank[com ? ck : MODE] = e.target.value; renderStats(); };
   { const pm = $("pgmore"); if (pm) pm.onclick = () => { RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE]; renderStats(); }; }
   { const mb = $("rkmore"); if (mb) mb.onclick = () => { RKOPEN[mb.dataset.k] = !RKOPEN[mb.dataset.k]; renderStats(); }; }

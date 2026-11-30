@@ -10,7 +10,7 @@ function geoOrder(a){
   return out;
 }
 /* ---------- lista ---------- */
-let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fMinN = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
+let statRank = {w:"season", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fMinN = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
 const PT_NAMES = ["", "budżetowy", "średni", "drogi", "burżujski"];
 const PT_TOP = /zermatt|st\.? moritz|courchevel|tignes|val d.is[eè]re|4 vall[eé]es|verbier|lech|z[uü]rs|cortina|kitz|gstaad|meg[eè]ve|m[eé]ribel|val thorens|davos|klosters|parsenn|crans-montana|st\. anton/i;
 function priceTier(r){

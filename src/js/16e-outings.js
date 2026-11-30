@@ -1,6 +1,6 @@
 /* === wyjścia: jednodniowe publiczne lobby (lista, tworzenie, dołączanie, czat; social7.sql) === */
 const OUT = {list: [], loaded: false, err: "", open: null, cur: null, stale: false, tk: 0, poll: null, tk2: 0, view: "list"};
-let OUTF = null; /* filtr mapy/listy: zbiór id miejsc z wyjściami, do których można dołączyć; null = wyłączony */
+let OUTF = null; /* filtr mapy/listy: zbiór id miejsc (wyjścia, do których można dołączyć; też „Pokaż na mapie” przy sezonie w statystykach, 10g); null = wyłączony */
 Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "trail required": "Wybierz konkretny szlak.", "not member": "Nie jesteś w tym wyjściu."});
 const outOn = () => socOn();
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
