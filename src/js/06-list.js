@@ -144,7 +144,7 @@ function renderList(){ setTimeout(syncDD, 0);
     const v = visits[r.id]; let extra = "";
     if (v && v.s === "v") {
       const n = v.stays.length;
-      extra = " · " + (W ? (n ? n + " " + plur(n,"wizyta","wizyty","wizyt") + (() => { const dd = v.stays.reduce((q, x) => q + (+x.d || 0), 0); return dd ? ", " + dd + " " + plur(dd,"dzień","dni","dni") : ""; })() + (lastYear(r.id) ? ", ostatnio " + lastYear(r.id) : "") : "byłem") : (() => { const ys = [...new Set(v.stays.map(x => x.y).filter(Boolean))].sort(); return ys.length ? "byłem: " + ys.join(", ") : "byłem"; })()) + (v.t ? " · tier " + v.t : "");
+      extra = " · " + (W ? (n ? n + " " + plur(n,"wizyta","wizyty","wizyt") + (() => { const dd = v.stays.reduce((q, x) => q + (+x.d || 0), 0); return dd ? ", " + dd + " " + plur(dd,"dzień","dni","dni") : ""; })() + (() => { const km = v.stays.reduce((q, x) => q + (+x.km || 0), 0); return km ? ", " + Math.round(km) + " km" : ""; })() + (lastYear(r.id) ? ", ostatnio " + lastYear(r.id) : "") : "byłem") : (() => { const ys = [...new Set(v.stays.map(x => x.y).filter(Boolean))].sort(); return ys.length ? "byłem: " + ys.join(", ") : "byłem"; })()) + (v.t ? " · tier " + v.t : "");
       if (!W) { const dn = Object.keys(v.done).length; if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków"; }
     } else if (v && v.s === "p") extra = " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
     if (rateOn()) { const q = rateOf(r.id); if (q && q.n) extra += " · ★ " + fmtAvg(q.a); }

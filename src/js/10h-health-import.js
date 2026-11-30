@@ -217,7 +217,7 @@ function hiRange(v) { const a = v.dl[0].t, b = v.dl[v.dl.length - 1].t; return a
 const hiSumTxt = v => `${v.d} ${plur(v.d, "dzień", "dni", "dni")} · ${hiF(v.km)} km${v.vm ? " · max " + hiF(v.vm) + " km/h" : ""}`;
 function hiDays(v) { return v.dl.map(x => `<div class="hid"><span>${hiDm(x.t)}.${x.t.slice(0, 4)}</span><span>${hiF(x.km)} km${x.vm ? " · max " + hiF(x.vm) + " km/h" : ""}</span></div>`).join(""); }
 /* rozwijane podsumowanie wizyty pod wierszem wizyty w karcie ośrodka (11-sheet.js) */
-function hiStayDet(st) { return st && st.dl && st.dl.length ? `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiSumTxt(hiSum({dl: st.dl}))} <span class="hic">▾</span></button><div class="hidl">${hiDays(st)}</div></div>` : ""; }
+function hiStayDet(st, rng) { return st && st.dl && st.dl.length ? `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${rng ? hiRange(st) + " · " : ""}${hiSumTxt(hiSum({dl: st.dl}))} <span class="hic">▾</span></button><div class="hidl">${hiDays(st)}</div></div>` : ""; }
 
 function openHealthImport() {
   HI.G = []; HI.off = new Set();
