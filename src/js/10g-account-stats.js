@@ -62,7 +62,7 @@ function renderStats(){
   const nm = r => `<span class="rkl" data-id="${esc(r.id)}">${flag(r.c.split(",")[0])} ${esc(r.n)}</span>`;
   const stars = n => n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`;
   const OPTS = W
-    ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
+    ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["kmr", "Najwięcej km przejechanych"], ["days", "Najwięcej dni na nartach"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
     : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
   const COPTS = W ? [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cr", "Najwyżej oceniane"], ["cn", "Najwięcej ocen"], ["cw", "Najpopularniejsze (byli + planują)"]] : [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cw", "Najpopularniejsze (byli + planują)"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"], ["cn", "Najwięcej ocen miejsc"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["chn", "Najwięcej ocen szlaków"], ["cs", "Szarlotki (ranking ogólny)"]];
   const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
@@ -86,6 +86,8 @@ function renderStats(){
   else if (pick === "hikerate") { const hr = []; vis.forEach(r => { const m = visits[r.id].hr || {}; Object.keys(m).forEach(i => { if (m[i] && r.hikes[i] && !r.hikes[i].del) hr.push({h: r.hikes[i], r, v: m[i]}); }); });
     rankBody = tb(["#  Szlak / miejsce", "Ocena"], hr.sort((a, b) => b.v - a.v || a.h.n.localeCompare(b.h.n, "pl")).map((x, k) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${k + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${stars(x.v)}</td></tr>`)); }
   else if (pick === "rating") rankBody = tb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocena"], vis.filter(r => rt(r)).sort((a, b) => rt(b) - rt(a) || (W ? b.k - a.k : hd(b) - hd(a))).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${stars(rt(r))}</td></tr>`));
+  else if (pick === "kmr" || pick === "days") { const f = pick === "kmr" ? r => visits[r.id].stays.reduce((q, x) => q + (+x.km || 0), 0) : r => visits[r.id].stays.reduce((q, x) => q + (+x.d || 0), 0), u = pick === "kmr" ? " km" : "";
+    rankBody = tb(["#  Ośrodek", pick === "kmr" ? "Km" : "Dni"], vis.filter(r => f(r) > 0).sort((a, b) => f(b) - f(a) || a.n.localeCompare(b.n, "pl")).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${Math.round(f(r) * 10) / 10}${u}</td></tr>`)); if (!vis.some(r => f(r) > 0)) rankBody = `<div class="sub">${pick === "kmr" ? "Brak km. Pojawią się po imporcie z Apple Health albo po wpisaniu km przy wizytach." : "Brak dni. Dodaj dni narciarskie przy wizytach."}</div>`; }
   else if (pick === "hikes") rankBody = tb(["#  Miejsce", "Szlaki"], vis.filter(r => hd(r)).sort((a, b) => hd(b) - hd(a)).map((r, k) => `<tr><td>${k + 1}. ${nm(r)}</td><td class="r">${hd(r)} / ${r.hikes.length}</td></tr>`));
   else if (pick === "country") rankBody = tb(["Kraj", "Byłem", W ? "Trasy" : "Szlaki"], Object.keys(by).sort((a, b) => by[b].v - by[a].v || by[b].t - by[a].t).map(c => `<tr><td>${flag(c)} ${esc(cname(c))}</td><td class="r">${by[c].v} / ${by[c].t}</td><td class="r">${Math.round(by[c].m)}${W ? " km" : ""}</td></tr>`));
   else if (pick === "year") rankBody = tb(["Rok", W ? "Wizyty" : "Miejsca"], Object.keys(years).sort().reverse().map(y => `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y],"wizyta","wizyty","wizyt") : plur(years[y],"miejsce","miejsca","miejsc")}</td></tr>`));
@@ -126,7 +128,7 @@ function renderStats(){
   if (!com && pick === "cprog") rankCard = cCard;
   $("stats").innerHTML = `
     <div class="big">${cards.map(c => `<div class="card"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join("")}</div>
-    ${W && !com ? `<div class="card"><h3>Sezony narciarskie</h3>${seBody()}</div>` : ""}
+    ${W ? `<div class="card"><h3>Sezony narciarskie</h3>${seBody()}</div>` : ""}
     <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
     ${rankCard}</div>
     <div class="card"><h3>Udostępnij i eksportuj</h3>
