@@ -1,6 +1,6 @@
 /* === import dni narciarskich z Apple Health (export.zip / export.xml): parser w przeglądarce, dopasowanie ośrodków, grupowanie w wizyty, ekran importu; pola stay.km/vm/dl === */
 // Zapis wizyty z importu: stay = {y, m, d (dni), km, vm (max km/h), dl:[{t:"RRRR-MM-DD", km, vm}]}; migrate() w 03-state.js zachowuje te pola.
-const HI = {gap: 2, maxKm: 40, G: [], off: new Set(), busy: false};   // gap: największa różnica dat dwóch dni narciarskich w jednej wizycie (2 = jeden dzień przerwy)
+const HI = {gap: 2, maxKm: 40, vmMax: 150, G: [], off: new Set(), busy: false};   // gap: największa różnica dat dwóch dni narciarskich w jednej wizycie (2 = jeden dzień przerwy)
 
 const hiNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const hiUnent = s => s.replace(/&(#x?[0-9a-fA-F]+|amp|lt|gt|quot|apos);/g, (m, e) => e[0] === "#" ? String.fromCodePoint(e[1] === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ({amp: "&", lt: "<", gt: ">", quot: '"', apos: "'"}[e]));
@@ -23,7 +23,16 @@ function hiParseWorkout(block) {
   for (const m of block.matchAll(/<WorkoutStatistics\s[^>]*>/g)) { const t = hiAttrs(m[0]); if (/DistanceDownhillSnowSports/.test(t.type || "") && t.sum != null) km = (km || 0) + (hiKm(t.sum, t.unit) || 0); }
   if (km == null && a.totalDistance != null) km = hiKm(a.totalDistance, a.totalDistanceUnit);
   const f = block.match(/<FileReference\s[^>]*>/); if (f) route = hiAttrs(f[0]).path || "";
-  return {date, km: km || 0, vm, name, route};
+  if (vm != null && vm > HI.vmMax) vm = null;   // błędy GPS (np. 308 km/h) odpadają
+  const tm = x => Date.parse(String(x || "").replace(" ", "T").replace(" ", "").replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
+  return {date, km: km || 0, vm, name, route, s: tm(a.startDate), e: tm(a.endDate)};
+}
+/* ten sam dzień bywa zapisany kilka razy (Ski Tracks + kopia ze Stravy lub zegarka, także krótkie puste wpisy): zostaje jeden trening na przedział czasu,
+   pierwszeństwo ma wpis z nazwą miejsca (Ski Tracks), potem z trasą GPS, potem dłuższy; wpisy bez dystansu odpadają */
+function hiDedup(work) {
+  const L = work.filter(w => w.km >= 0.05).sort((a, b) => (!!b.name - !!a.name) || (!!b.route - !!a.route) || ((b.e - b.s) || 0) - ((a.e - a.s) || 0)), keep = [];
+  for (const w of L) if (!(isFinite(w.s) && isFinite(w.e) && keep.some(k => k.s <= w.e && w.s <= k.e))) keep.push(w);
+  return keep;
 }
 
 /* przepływowe czytanie export.xml: nie trzyma w pamięci całego pliku (bywa >1 GB), bierze tylko bloki <Workout> */
@@ -87,8 +96,19 @@ function hiMatchName(name) {
     else if (ks.some(k => k.length >= 4 && (" " + q + " ").includes(" " + k + " "))) s = 30;
     if (s > bs) { bs = s; best = r; tie = false; } else if (s && s === bs && s < 100) tie = true;
   }
-  return best && !tie ? best : null;
+  if (best && !tie) return best;
+  if (best || tie) return null;
+  // po słowach: wszystkie znaczące słowa nazwy muszą wystąpić w nazwie ośrodka (także jako przedrostek, np. pitztal ≈ pitztaler); mniej nadmiarowych słów = lepiej
+  const qt = hiTok(q); if (!qt.length) return null; let b2 = null, bx = 99, t2 = false;
+  for (const r of WINTER.R) {
+    const kt = [...new Set([r.n, r.full, r.l].flatMap(x => hiTok(hiNorm(x))))];
+    if (!qt.every(t => kt.some(k => k === t || (t.length >= 5 && k.length >= 5 && (k.startsWith(t) || t.startsWith(k)))))) continue;
+    const x = kt.length - qt.length; if (x < bx) { bx = x; b2 = r; t2 = false; } else if (x === bx) t2 = true;
+  }
+  return b2 && !t2 ? b2 : null;
 }
+const HI_STOP = new Set("gletscher glacier ski skigebiet skiarena arena resort region dorf village di del della am im in an der die das und and de la le les the st sankt".split(" "));
+const hiTok = q => q.split(" ").filter(t => t.length >= 3 && !HI_STOP.has(t));
 function hiNearest(lat, lon, max) {
   let best = null, bd = max || HI.maxKm; const rad = Math.PI / 180;
   for (const r of WINTER.R) {
@@ -101,20 +121,40 @@ function hiNearest(lat, lon, max) {
 }
 function hiFirstPt(gpx) { const m = gpx.match(/<trkpt\s[^>]*>/); if (!m) return null; const t = hiAttrs(m[0]), la = hiNum(t.lat), lo = hiNum(t.lon); return la == null || lo == null ? null : [la, lo]; }
 
-/* lista treningów → grupy (klucz = ośrodek albo nierozpoznana nazwa), każda z mapą dni */
+/* lista treningów → grupy (klucz = ośrodek, "n:nazwa" nierozpoznana nazwa albo "d:data" dzień bez nazwy), każda z mapą dni.
+   Kolejność rozpoznawania: nazwa z Ski Tracks → trasa GPS (nazwa lub jej brak) → OpenStreetMap (hiSearchNames) → sąsiednie dni (hiInferDays) → ręcznie */
 async function hiBuild(work, gpxOf) {
   const G = new Map();
   for (const w of work) {
-    let id = null, key, label;
+    let id = null, key, label, via = "", hint = "";
     if (w.name) { const r = hiMatchName(w.name); if (r) id = r.id; key = id || "n:" + hiNorm(w.name); label = w.name; }
     else {
-      let r = null, hint = ""; if (w.route && gpxOf) { try { const pt = hiFirstPt(await gpxOf(w.route) || ""); if (pt) { r = hiNearest(pt[0], pt[1]); if (!r) { const q = hiNearest(pt[0], pt[1], 150); if (q) hint = q.n + " (~" + Math.round(HI.lastD) + " km)"; } } } catch (e) {} }
-      if (r) id = r.id; key = id || "d:" + w.date; label = "Bez nazwy miejsca"; w.hint = hint;   // dni bez nazwy: osobny wiersz na każdy dzień (mogły być w różnych miejscach)
+      let r = null; if (w.route && gpxOf) { try { const pt = hiFirstPt(await gpxOf(w.route) || ""); if (pt) { r = hiNearest(pt[0], pt[1]); if (!r) { const q = hiNearest(pt[0], pt[1], 150); if (q) hint = q.n + " (~" + Math.round(HI.lastD) + " km)"; } } } catch (e) {} }
+      if (r) { id = r.id; via = "trasa GPS"; } key = id || "d:" + w.date; label = "Bez nazwy miejsca";   // dni bez nazwy: osobny wiersz na każdy dzień
     }
-    let g = G.get(key); if (!g) G.set(key, g = {key, label, id, days: new Map(), hint: w.hint || ""});
-    const d = g.days.get(w.date); if (d) { d.km += w.km; d.vm = Math.max(d.vm || 0, w.vm || 0) || null; } else g.days.set(w.date, {km: w.km, vm: w.vm});
+    let g = G.get(key); if (!g) G.set(key, g = {key, label, id, days: new Map(), hint, routes: []});
+    if (!id && w.route && g.routes.length < 8) g.routes.push(w.route);
+    const d = g.days.get(w.date); if (d) { d.km += w.km; d.vm = Math.max(d.vm || 0, w.vm || 0) || null; if (via) d.via = via; } else g.days.set(w.date, via ? {km: w.km, vm: w.vm, via} : {km: w.km, vm: w.vm});
   }
-  return [...G.values()];
+  const gs = [...G.values()];
+  if (gpxOf) for (const g of gs) if (!g.id && g.key.startsWith("n:")) await hiByGps(g, gpxOf);
+  return gs;
+}
+/* nazwa nieznana w bazie (np. „St Moritz Dorf”): pierwszy punkt trasy z każdego dnia → najbliższy ośrodek, wygrywa większość dni (jeden dzień „obok” nie zmienia wyniku) */
+async function hiByGps(g, gpxOf) {
+  const votes = new Map();
+  for (const path of g.routes) { try { const pt = hiFirstPt(await gpxOf(path) || ""), r = pt && hiNearest(pt[0], pt[1], 30); if (r) votes.set(r.id, (votes.get(r.id) || 0) + 1); } catch (e) {} }
+  let best = null, bn = 0; votes.forEach((n, id) => { if (n > bn) { bn = n; best = id; } });
+  if (best) { g.id = best; g.via = "trasa GPS"; }
+}
+/* dzień bez nazwy i bez trasy: bierze ośrodek z sąsiednich dni (ten sam dzień, potem ±1, ±2), ale tylko gdy nie ma wątpliwości */
+const hiIso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+function hiInferDays() {
+  const at = new Map(); HI.G.forEach(g => { if (g.id) g.days.forEach((x, t) => at.set(t, g.id)); });
+  HI.G.forEach(g => { if (g.id || !g.key.startsWith("d:")) return;
+    const n = hiDn([...g.days.keys()][0]), ids = new Set();
+    for (const k of [0, 1, 2]) { [at.get(hiIso(n - k)), at.get(hiIso(n + k))].forEach(i => { if (i) ids.add(i); }); if (ids.size) break; }
+    if (ids.size === 1) { g.id = [...ids][0]; g.via = "sąsiednie dni"; } });
 }
 
 /* nierozpoznane nazwy: wyszukanie w OpenStreetMap (Nominatim, jak przy zgłaszaniu brakującego miejsca) i najbliższy ośrodek z bazy; wysyłana jest tylko sama nazwa, max 1 zapytanie/s */
@@ -124,7 +164,7 @@ async function hiSearchNames(say) {
     const g = todo[i]; if (say) say(`Szukam nazw w OpenStreetMap… ${i + 1}/${todo.length}`);
     try {
       const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&accept-language=en&q=" + encodeURIComponent(g.label)), j = await r.json();
-      for (const x of Array.isArray(j) ? j : []) { const rs = hiNearest(+x.lat, +x.lon); if (rs) { g.id = rs.id; g.via = true; break; } }
+      for (const x of Array.isArray(j) ? j : []) { const rs = hiNearest(+x.lat, +x.lon); if (rs) { g.id = rs.id; g.via = "wyszukiwanie nazwy"; break; } }
     } catch (e) {}
     if (i < todo.length - 1) await new Promise(res => setTimeout(res, 1100));
   }
@@ -144,9 +184,11 @@ function hiVisits(days) {
 function hiSum(v) { v.d = v.dl.length; v.km = Math.round(v.dl.reduce((a, x) => a + x.km, 0) * 10) / 10; v.vm = v.dl.reduce((a, x) => Math.max(a, x.vm || 0), 0) || null; return v; }
 function hiPlaces() {
   const by = new Map();
-  HI.G.forEach(g => { if (!g.id) return; let p = by.get(g.id); if (!p) by.set(g.id, p = {id: g.id, days: new Map(), via: []}); if (g.via) p.via.push(g.label);
-    g.days.forEach((x, t) => { const d = p.days.get(t); if (d) { d.km += x.km; d.vm = Math.max(d.vm || 0, x.vm || 0) || null; } else p.days.set(t, {km: x.km, vm: x.vm}); }); });
-  return [...by.values()].map(p => { p.visits = hiVisits(p.days); p.on = !HI.off.has(p.id); return p; }).sort((a, b) => (byIdW[a.id].n || "").localeCompare(byIdW[b.id].n || ""));
+  HI.G.forEach(g => { if (!g.id) return; let p = by.get(g.id); if (!p) by.set(g.id, p = {id: g.id, days: new Map(), notes: [], gps: []});
+    const ds = [...g.days.keys()].sort();
+    if (g.via) p.notes.push(g.key[0] === "d" ? `${hiDm(ds[0])}.${ds[0].slice(0, 4)} bez nazwy (${g.via})` : `„${g.label}” (${g.via})`);
+    g.days.forEach((x, t) => { if (x.via && !g.via) p.gps.push(t); const d = p.days.get(t); if (d) { d.km += x.km; d.vm = Math.max(d.vm || 0, x.vm || 0) || null; } else p.days.set(t, {km: x.km, vm: x.vm}); }); });
+  return [...by.values()].map(p => { if (p.gps.length) p.notes.push(`bez nazwy ${p.gps.sort().map(hiDm).join(", ")} (trasa GPS)`); p.visits = hiVisits(p.days); p.on = !HI.off.has(p.id); return p; }).sort((a, b) => (byIdW[a.id].n || "").localeCompare(byIdW[b.id].n || ""));
 }
 
 /* zapis do wVisits; powtórny import nie dubluje dni (porównanie po dl[].t), ręczną wizytę z tego samego miesiąca bez dl uzupełnia danymi */
@@ -200,8 +242,9 @@ async function hiRun(file) {
       gpxOf = async path => { const en = rt.get(String(path).split("/").pop()); return en ? hiZipText(file, en) : ""; };
       await hiScanXml(await hiZipStream(file, xml), b => { const w = hiParseWorkout(b); if (w) work.push(w); }, n => say("Czytam treningi… " + Math.min(99, Math.round(n / Math.max(1, xml.us) * 100)) + "%"));
     } else await hiScanXml(file.stream(), b => { const w = hiParseWorkout(b); if (w) work.push(w); }, n => say("Czytam treningi… " + Math.min(99, Math.round(n / Math.max(1, file.size) * 100)) + "%"));
+    const raw = work.length; work.splice(0, raw, ...hiDedup(work.slice()));
     if (!work.length) { say("Nie znalazłem treningów narciarskich w tym pliku."); HI.busy = false; return; }
-    say("Dopasowuję ośrodki…"); HI.G = await hiBuild(work, gpxOf); HI.off = new Set(); await hiSearchNames(say); say(`Znaleziono ${work.length} ${plur(work.length, "trening", "treningi", "treningów")} narciarskich.`);
+    say("Dopasowuję ośrodki…"); HI.G = await hiBuild(work, gpxOf); HI.off = new Set(); await hiSearchNames(say); hiInferDays(); say(`Znaleziono ${work.length} ${plur(work.length, "trening", "treningi", "treningów")} narciarskich` + (raw > work.length ? ` (pominięto ${raw - work.length} zdublowanych lub pustych wpisów, np. kopii ze Stravy).` : "."));
     hiRender();
   } catch (e) { say("Nie udało się odczytać pliku: " + (e && e.message || e)); }
   HI.busy = false;
@@ -212,7 +255,7 @@ function hiRender() {
   const on = places.filter(p => p.on), tv = on.reduce((a, p) => a + p.visits.length, 0), td = on.reduce((a, p) => a + p.days.size, 0);
   box.innerHTML = (un.length ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych nazw nie rozpoznałem. Wybierz ośrodek albo zostaw bez wyboru, żeby je pominąć.</div>${un.map((g, i) => `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${g.days.size} ${plur(g.days.size, "dzień", "dni", "dni")}</span></div><div class="small">${[...g.days.keys()].sort().map(t => hiDm(t) + "." + t.slice(0, 4) + " (" + hiF(g.days.get(t).km) + " km)").join(", ")}</div>${g.hint ? `<div class="small">Najbliższy ośrodek w bazie: ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`).join("")}</div>` : "")
     + `<div class="sect"><div class="sh"><b>Ośrodki (${places.length})</b></div>${places.map(p => { const r = byIdW[p.id], km = p.visits.reduce((a, v) => a + v.km, 0), vm = p.visits.reduce((a, v) => Math.max(a, v.vm || 0), 0);
-      return `<div class="hipl"><label class="hihead"><input type="checkbox" class="hion" data-id="${esc(p.id)}" ${p.on ? "checked" : ""}><span><b>${esc(r.n)}</b><span class="small"> ${esc(r.c)} · ${p.visits.length} ${plur(p.visits.length, "wizyta", "wizyty", "wizyt")} · ${p.days.size} ${plur(p.days.size, "dzień", "dni", "dni")} · ${hiF(km)} km${vm ? " · max " + hiF(vm) + " km/h" : ""}</span></span></label>${p.via && p.via.length ? `<div class="small" style="margin:2px 0 4px 26px">Dopasowane przez wyszukiwanie nazwy: ${p.via.map(x => "„" + esc(x) + "”").join(", ")}. Jeśli to pomyłka, odznacz.</div>` : ""}${p.visits.slice().reverse().map(v => `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiDays(v)}</div></div>`).join("")}</div>`; }).join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'}</div>`
+      return `<div class="hipl"><label class="hihead"><input type="checkbox" class="hion" data-id="${esc(p.id)}" ${p.on ? "checked" : ""}><span><b>${esc(r.n)}</b><span class="small"> ${esc(r.c)} · ${p.visits.length} ${plur(p.visits.length, "wizyta", "wizyty", "wizyt")} · ${p.days.size} ${plur(p.days.size, "dzień", "dni", "dni")} · ${hiF(km)} km${vm ? " · max " + hiF(vm) + " km/h" : ""}</span></span></label>${p.notes && p.notes.length ? `<div class="small" style="margin:2px 0 4px 26px">Dopasowane automatycznie: ${p.notes.map(esc).join("; ")}. Jeśli to pomyłka, odznacz.</div>` : ""}${p.visits.slice().reverse().map(v => `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiDays(v)}</div></div>`).join("")}</div>`; }).join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'}</div>`
     + `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hisel").forEach(s => s.onchange = () => { const g = HI.G.find(x => x.key === s.dataset.k); if (g) { g.id = s.value || null; hiRender(); } });
   box.querySelectorAll(".hion").forEach(c => c.onchange = () => { if (c.checked) HI.off.delete(c.dataset.id); else HI.off.add(c.dataset.id); hiRender(); });
