@@ -357,3 +357,6 @@ Object.assign(I18N.it, {"Chcą": "Vogliono andare", "Gdzie ludzie najczęściej 
 Object.assign(I18N.en, {"Grenlandia": "Greenland"});
 Object.assign(I18N.de, {"Grenlandia": "Grönland"});
 Object.assign(I18N.it, {"Grenlandia": "Groenlandia"});
+Object.assign(I18N.en, {"Wróć": "Back"});
+Object.assign(I18N.de, {"Wróć": "Zurück"});
+if (I18N.it) Object.assign(I18N.it, {"Wróć": "Indietro"});

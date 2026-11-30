@@ -233,8 +233,8 @@ select.sel{width:100%;background:var(--glass2);border:1px solid var(--line);colo
 body.ro .item .tick{pointer-events:none;opacity:.55}
 body.ro #sheet button:not(#sclose):not(#hclose),body.ro #sheet select,body.ro #sheet textarea,body.ro #sheet input{pointer-events:none}
 body.ro #sheet .btn.sm,body.ro #sheet .x{display:none}
-#robar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;font-size:13px;background:rgba(90,209,255,.1);border-bottom:1px solid var(--line)}
-#robar .sp{flex:1}
+#robar{display:none;align-items:center;gap:8px;flex-wrap:nowrap;padding:8px 14px;font-size:13px;background:rgba(90,209,255,.1);border-bottom:1px solid var(--line)}
+#robar>span:first-child{flex:1;min-width:0}#robar .robtn{display:flex;gap:6px;flex-shrink:0;margin-left:auto}#robar .robtn .btn{white-space:nowrap}
 .hnote{margin:6px 0 4px;min-height:48px;font-size:13px}.hnro{margin:6px 0 4px;font-size:13px;color:var(--text);opacity:.9;white-space:pre-wrap}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0;color:var(--text)}.chk input{width:18px;height:18px}
 .pbadge{position:relative;display:inline-block;vertical-align:middle;margin:0 6px 0 0;white-space:nowrap;padding:1px 8px 0;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px;line-height:15px;background:var(--pb,rgba(120,140,170,.18));color:var(--pc,var(--text))}
