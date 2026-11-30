@@ -52,6 +52,7 @@ h1{margin:0;font:900 clamp(64px,8.4vw,128px)/.88 "Big Shoulders Display",Impact,
 .btn.pri{background:var(--sign);color:var(--onsign);border-color:var(--sign);box-shadow:0 4px 0 rgba(0,0,0,.38)}
 .btn.pri:active{box-shadow:0 2px 0 rgba(0,0,0,.38)}
 .btn.sec{background:none;color:var(--ink)}
+.cta .btn{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 4px 0 rgba(0,0,0,.25)}.cta .btn:active{box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .note{margin:16px 0 0;color:var(--mute);font-size:14px;max-width:34em}
 .mapbox{position:relative}
 #map{display:block;width:100%;height:auto;aspect-ratio:1057/660;touch-action:manipulation;-webkit-mask-image:radial-gradient(ellipse 68% 74% at 50% 50%,#000 48%,transparent 100%);mask-image:radial-gradient(ellipse 68% 74% at 50% 50%,#000 48%,transparent 100%)}
@@ -149,9 +150,9 @@ h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
         <h1 data-t="h1">Gdzie już byłeś?</h1>
         <p class="lede" data-t="lede">Odhacz ośrodki narciarskie zimą i szlaki latem. Jedna mapa i wspólne plany ze znajomymi.</p>
         <div class="cta">
-          <a class="btn pri" href="../" data-t="go">Zacznij bez konta</a>
-          <button type="button" class="btn sec" id="login" data-t="login">Zaloguj się</button>
-          <button type="button" class="btn sec" id="reg" data-t="reg">Załóż konto</button>
+          <button type="button" class="btn" id="login" data-t="login">Zaloguj się</button>
+          <a class="btn" href="../" data-t="go">Zacznij bez konta</a>
+          <button type="button" class="btn" id="reg" data-t="reg">Załóż konto</button>
         </div>
         <p class="note" data-t="note">Za darmo, działa w przeglądarce. Konto jest potrzebne dopiero, żeby mieć dane na telefonie i komputerze.</p>
       </div>
