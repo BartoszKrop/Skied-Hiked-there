@@ -4,7 +4,7 @@ let OUTF = null; /* filtr mapy/listy: zbiór id miejsc z wyjściami, do których
 Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "trail required": "Wybierz konkretny szlak.", "not member": "Nie jesteś w tym wyjściu."});
 const outOn = () => socOn();
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-const outDate = s => { const d = new Date(s + "T12:00:00"); return d.toLocaleDateString("pl-PL", {weekday: "short", day: "numeric", month: "numeric"}); };
+const outDate = s => { const d = new Date(s + "T12:00:00"); return d.toLocaleDateString(LOC(), {weekday: "short", day: "numeric", month: "numeric"}); };
 const outPlace = id => byId[id] || null;
 const outTitle = o => { const p = outPlace(o.place_id); return o.hike ? o.hike : p ? p.n : "?"; };
 const outWhere = o => { const p = outPlace(o.place_id); return o.hike && p ? p.n : ""; };
