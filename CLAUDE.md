@@ -53,7 +53,7 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Flaga `profiles.show_notes` jest martwa (od `social6.sql` domyślnie true i ignorowana w `get_hike_opinions`): komentarze są zawsze publiczne, ale tylko do odhaczonych szlaków (`done`).
 - Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
 
-- Wyjścia (`social7.sql`): wygasają dzień po terminie (czyszczenie w `list_outings`, bez crona); punkt zbiórki w osobnej tabeli `outing_meet` widocznej tylko dla przyjętych. Brak jeszcze „Zaproś innych na ten dzień” z poziomu wyjazdu (etap 3) i wpisu w polityce prywatności (dopisać do #PRZED-PUBLIKACJĄ).
+- Wyjścia (`social7.sql`): wygasają dzień po terminie (czyszczenie w `list_outings`, bez crona); punkt zbiórki w osobnej tabeli `outing_meet` widocznej tylko dla przyjętych. „Zaproś innych na ten dzień”: zębatka przy dniu wyjazdu (`.tdinv` w `16b`, `outFromTrip` w `16e-outings`) → `create_outing` z `ptrip`/`ptday`; osoby z wyjazdu (`shared_trips.members`) trafiają do wyjścia automatycznie, tylko właściciel wyjazdu.
 
 ## Testy (Playwright, szablon)
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony). Ręcznie:

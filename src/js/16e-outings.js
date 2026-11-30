@@ -53,12 +53,12 @@ function outAsk(title, hint, okTxt){
     $("outqn").onclick = () => { closeAccount(); res(null); }; $("outqy").onclick = () => { const v = $("outq").value.trim(); closeAccount(); res(v); };
   });
 }
-function outForm(){
-  const ov = ovBox(); SOC.ov = "outform"; let pid = "";
+function outForm(pre){
+  pre = pre || {}; const ov = ovBox(); SOC.ov = "outform"; let pid = pre.pid || "";
   const today = isoDay(new Date());
-  ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Stwórz wyjście</h3><div class="sub">Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie.</div>
-    <div class="fld"><label>MIEJSCE</label><input id="outp" class="lin" placeholder="Szukaj miejsca…" autocomplete="off"><div id="outpr" class="small" style="margin-top:6px"></div></div>
-    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" min="${today}" value="${today}"></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
+  ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
+    <div class="fld"><label>MIEJSCE</label><input id="outp" class="lin" placeholder="Szukaj miejsca…" autocomplete="off" value="${esc(pid ? (outPlace(pid) || {}).n || "" : "")}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="lin"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
     <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="3" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
     <div class="fld"><label>PUNKT ZBIÓRKI (widoczny po przyjęciu)</label><input id="outm" class="lin" maxlength="200"></div>
@@ -75,7 +75,7 @@ function outForm(){
     if (!pid) { toast("Wybierz miejsce z listy."); return; }
     const d = $("outd").value; if (!d || d < today) { toast("Wybierz poprawną datę."); return; }
     $("outs2").disabled = true;
-    const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim()});
+    const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim(), ptrip: pre.trip || null, ptday: pre.tday || null});
     if (!r) { $("outs2").disabled = false; return; }
     closeAccount(); toast("Wyjście utworzone ✓"); await loadOutings();
   };
@@ -123,4 +123,13 @@ function bindOutDetail(o){
   ov.querySelectorAll("[data-ra],[data-rd]").forEach(b => b.onclick = async () => { b.disabled = true; const acc = !!b.dataset.ra; if (await socAct("respond_outing", {oid: o.id, uid: b.dataset.ra || b.dataset.rd, acc})) toast(acc ? "Przyjęto ✓" : "Odrzucono"); outRefresh(o, false); loadOutings(); });
   if (g("outdel")) g("outdel").onclick = async () => { if (!(await dlgBox("Usunąć to wyjście razem z czatem?", [{t: "Anuluj", v: false}, {t: "Usuń", v: true, pri: true}]))) return; if (await socAct("delete_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Usunięto"); loadOutings(); } };
   if (g("outleave")) g("outleave").onclick = async () => { if (await socAct("leave_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Gotowe"); loadOutings(); } };
+}
+function dayPlaceId(t, d){
+  const it = (t.items || []).find(i => i.day === d && !i.custom && tripHike(i).r); if (it) return tripHike(it).r.id;
+  return t.mode === "w" && t.base ? t.base : "";
+}
+function outFromTrip(t, d){
+  if (!outOn()) { toast("Zaloguj się, żeby tworzyć wyjścia."); return; }
+  const iso = dayISO(t.from, d); if (!iso) { toast("Ustaw datę początku wyjazdu."); return; }
+  outForm({pid: dayPlaceId(t, d), day: iso, trip: t.shared ? t.id : null, tday: String(d)});
 }

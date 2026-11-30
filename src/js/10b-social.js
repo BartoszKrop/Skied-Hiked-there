@@ -134,7 +134,7 @@ function bindInbox(){
   document.querySelectorAll("#acctov .fbk").forEach(b => b.onclick = async e => { e.stopPropagation(); b.disabled = true; b.textContent = "…"; await sendFriendReq(b.dataset.u); if (SOC.ov === "inbox") { const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } } });
   document.querySelectorAll("#acctov .nrow").forEach(r => r.onclick = () => {
     const k = r.dataset.k, id = r.dataset.r;
-    if (/^trip_/.test(k)) { const tj = SHT.find(x => x.id === id); closeAccount(); if (tj) { if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s"); tripOpen = id; } show("wyjazdy"); renderTrips(); }
+    if (/^trip_/.test(k)) { const tj = SHT.find(x => x.id === id); closeAccount(); setTimeout(() => { if (tj) { if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s"); tripOpen = id; } show("wyjazdy"); renderTrips(); }, 0); }
     else if (k === "friend_ok" || k === "follow") openFriends();
     else if (/^outing_/.test(k)) { closeAccount(); show("wyjscia"); }
   });

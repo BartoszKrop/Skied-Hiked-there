@@ -98,6 +98,18 @@ begin
     returning id into oid;
   insert into public.outing_members(outing_id, user_id, username, status) values (oid, auth.uid(), me, 'joined');
   insert into public.outing_meet(outing_id, meet) values (oid, left(coalesce(pmeet, ''), 200));
+  if ptrip is not null then
+    -- wyjście z wyjazdu: tylko właściciel wyjazdu; osoby z wyjazdu są w wyjściu automatycznie
+    if not exists (select 1 from public.shared_trips s where s.id::text = ptrip and s.owner = auth.uid()) then raise exception 'only owner invites'; end if;
+    insert into public.outing_members(outing_id, user_id, username, status)
+      select oid, p.user_id, p.username, 'joined'
+      from public.shared_trips s
+      cross join lateral jsonb_array_elements_text(to_jsonb(s.members)) mn(name)
+      join public.profiles p on lower(p.username) = lower(mn.name)
+      where s.id::text = ptrip and p.user_id <> auth.uid()
+      on conflict do nothing;
+    update public.outings set lim = greatest(lim, (select count(*) from public.outing_members where outing_id = oid)::int) where id = oid;
+  end if;
   return oid;
 end $$;
 grant execute on function public.create_outing(text, text, date, text, int, text, text, text, text) to authenticated;
