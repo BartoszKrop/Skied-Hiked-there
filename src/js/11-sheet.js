@@ -2,7 +2,7 @@
 let curId = null, confirmDel = false, armedStay = -1;
 const stayKey = st => st.y + "-" + (st.m || "00");
 function openSheet(id){
-  if (curId !== id) hkOpen.clear(); curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
+  if (curId !== id) { hkOpen.clear(); hkAll.clear(); } curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a,b) => stayKey(b).localeCompare(stayKey(a)));
   renderSheet(); clearTimeout(closeSheet._t); const bg = $("sheetbg"); bg.classList.remove("out"); bg.style.display = "block"; const sh = $("sheet"); const was = sh.style.display === "block" && !sh.classList.contains("out"); sh.classList.remove("out"); sh.style.display = "block"; if (was) { sh.scrollTop = 0; mapRefresh(); return; } sh.classList.remove("open"); void sh.offsetWidth; sh.classList.add("open"); sh.scrollTop = 0; mapRefresh();
 }
@@ -159,7 +159,7 @@ function renderSheet(){
   document.querySelectorAll("#sheet textarea").forEach(t => { grow(t); t.addEventListener("input", () => grow(t)); });
   document.querySelectorAll("#sheet .hnote").forEach(t => t.oninput = () => { const v = visits[curId]; if (!v) return; v.hn = v.hn || {}; const i = +t.dataset.h; if (t.value.trim()) v.hn[i] = t.value; else delete v.hn[i]; scheduleSave(); });
   { const fx = $("sgfix"); if (fx) fx.onclick = () => { closeSheet(); openSuggest(r.n, r); };
-  { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
+  { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); hkAll.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
   const hg = $("hgear"); if (hg) hg.onclick = e => { e.stopPropagation(); let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
     const canRep = !RO && SBC && store.sb; p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${(canRep && store.admin) ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button><button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`; p.style.display = "flex";
     const b = hg.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.right - w)) + "px"; p.style.top = (b.bottom + 6) + "px";
@@ -181,9 +181,9 @@ function renderSheet(){
   document.querySelectorAll("#sheet .hopmore").forEach(b => b.onclick = () => { hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4; renderSheet(); });
   document.querySelectorAll("#sheet .hopl").forEach(b => b.onclick = e => { e.stopPropagation(); likeHikeOp(b.dataset.k, b.dataset.a); });
   { const wb = $("wxn"); if (wb) wxNow(r).then(w => { if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w); }); }
-  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); toggleHike(i); });
+  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); hkAll.add(curId); toggleHike(i); });
   document.querySelectorAll("#sheet .hkhead").forEach(b => b.onclick = () => { const k = curId + ":" + b.dataset.o; if (hkOpen.has(k)) hkOpen.delete(k); else hkOpen.add(k); renderSheet(); });
-  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(b => b.onclick = () => togglePlanHike(+b.dataset.p));
+  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(b => b.onclick = () => { hkAll.add(curId); togglePlanHike(+b.dataset.p); });
   document.querySelectorAll("#sheet .szb").forEach(b => b.onclick = () => toggleSz(b.dataset.sk));
   document.querySelectorAll("#sheet .hkpie:not([disabled])").forEach(b => b.onclick = () => openSzPop(b.dataset.sk));
   document.querySelectorAll("#sheet .hs button").forEach(b => b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i));
