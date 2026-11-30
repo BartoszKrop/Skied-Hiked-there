@@ -15,6 +15,8 @@ const goStart = () => { try { sessionStorage.removeItem("skibeen.rofresh"); } ca
 try { if (RO && sessionStorage.getItem("skibeen.rofresh") === "1") { history.pushState({ro: 1}, ""); window.addEventListener("popstate", () => { if (!store.authed && !SOC.ov) goStart(); }); } } catch(e){}   // nowa osoba z linku: systemowe „wstecz" prowadzi na stronę startową
 let writing = false, dirty = false, saveTimer = null;
 
+// import z Apple Health (10h-health-import.js): wizyta może nieść km, vm (max km/h) i dl (dni: t, km, vm)
+function stayKeep(x, o){ if (Array.isArray(x.dl) && x.dl.length) { o.dl = x.dl.filter(q => q && /^\d{4}-\d\d-\d\d$/.test(q.t)).map(q => ({t:q.t, km:+q.km || 0, vm:q.vm == null ? null : +q.vm})); o.km = +x.km || 0; o.vm = x.vm == null ? null : +x.vm; } return o; }
 function sortStays(a) { return a.map((x, i) => [x, i]).sort((p, q) => { const ky = z => +z[0].y || 9999, km = z => +z[0].m || 0; return ky(p) - ky(q) || km(p) - km(q) || p[1] - q[1]; }).map(z => z[0]); }
 function migrate(o){
   const out = {};
@@ -22,7 +24,7 @@ function migrate(o){
     if (!o[id]) return;
     const v = Object.assign({}, o[id]);
     v.s = v.s === "p" ? "p" : "v";
-    let st = (Array.isArray(v.stays) ? v.stays : []).map(x => x.y !== undefined ? {y:String(x.y||""), m:String(x.m||""), d:Math.min(99, Math.max(0, Math.round(+x.d) || 0))} : {y:(x.f||x.e||"").slice(0,4), m:(x.f||"").slice(5,7), d:0}).filter(x => x);
+    let st = (Array.isArray(v.stays) ? v.stays : []).map(x => x.y !== undefined ? stayKeep(x, {y:String(x.y||""), m:String(x.m||""), d:Math.min(99, Math.max(0, Math.round(+x.d) || 0))}) : {y:(x.f||x.e||"").slice(0,4), m:(x.f||"").slice(5,7), d:0}).filter(x => x);
     if (v.d !== undefined) { if (v.s === "p") v.pd = v.pd || v.d || ""; else if (v.d && !st.length) st = [{y:v.d.slice(0,4), m:v.d.slice(5,7)}]; delete v.d; }
     v.stays = sortStays(st); v.pd = String(v.pd || "").slice(0,7);
     v.pr = +v.pr || 0; v.r = v.r || 0; v.t = v.t || ""; v.n = v.n || "";
