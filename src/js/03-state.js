@@ -46,6 +46,7 @@ function setSaveState(t){
 }
 function scheduleSave(){
   if (RO) return;
+  try { mineDone[MODE] = true; } catch (e) {} /* własna akcja: domyślne „moje" (mineDefault) nie może się potem włączyć samo i ukryć reszty */
   saveLocal(); dirty = true;
   if (store.mode !== "db" && store.mode !== "sb") { setSaveState("zapis: ta przeglądarka"); return; }
   setSaveState("zapisuję…"); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
