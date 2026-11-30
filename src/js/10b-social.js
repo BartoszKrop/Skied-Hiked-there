@@ -141,12 +141,15 @@ function nIcon(k, ref){
   return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
 }
 function nFmt(t){ return esc(t || "").replace(/@([\w.\-]+)/g, "<b>@$1</b>").replace(/„([^”]*)”/g, '<b class="ntr">„$1”</b>'); }
+const NCAT = {z: ["Znajomi", k => k === "follow" || k === "friend_ok" || k === "friend_req"], w: ["Wyjazdy", k => /^trip_/.test(k)], o: ["Wyjścia", k => /^outing_/.test(k)]};
 function inboxCard(){
+  const cat = SOC.cat && NCAT[SOC.cat] ? SOC.cat : "", inCat = k => !cat || NCAT[cat][1](k);
   const acts = [
-    ...SOC.inReq.map(r => `<div class="nrow nact">${nIcon("follow")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`),
-    ...SOC.inInv.map(r => `<div class="nrow nact">${nIcon("trip_inv")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`)];
-  const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv")), nw = notes.filter(n => !n.read), old = notes.filter(n => n.read);
+    ...(inCat("friend_req") ? SOC.inReq : []).map(r => `<div class="nrow nact">${nIcon("follow")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`),
+    ...(inCat("trip_inv") ? SOC.inInv : []).map(r => `<div class="nrow nact">${nIcon("trip_inv")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`)];
+  const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))), nw = notes.filter(n => !n.read), old = notes.filter(n => n.read);
   return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Powiadomienia</h3>
+    <div class="ncats" style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<button class="btn sm${k === cat ? " pri" : ""}" data-nc="${k}">${l}</button>`).join("")}</div>
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">
@@ -155,6 +158,7 @@ function inboxCard(){
 }
 function bindInbox(){
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  document.querySelectorAll("#acctov .ncats [data-nc]").forEach(b => b.onclick = () => { SOC.cat = b.dataset.nc; const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } });
   document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("fra"); if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); });
   document.querySelectorAll("#acctov .tia,#acctov .tid").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("tia"); if (await socAct("respond_trip_invite", {iid: b.dataset.id, acc})) { toast(acc ? "Dołączono do wyjazdu ✓" : "Odrzucono"); if (acc) await loadShared(true); } await socLoad(); });
   document.querySelectorAll("#acctov .fbk").forEach(b => b.onclick = async e => { e.stopPropagation(); b.disabled = true; b.textContent = "…"; await sendFriendReq(b.dataset.u); if (SOC.ov === "inbox") { const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } } });
