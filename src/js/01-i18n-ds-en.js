@@ -293,5 +293,9 @@ const DS_EN = {
 "45625a91e8f6714ebecb456492ca9e39b1bc677b": "Sulden (Solda) beneath the Ortler, the highest peak in South Tyrol. High altitude, a glacier and plenty of snow.",
 "a69a57ca1f64eda684455dfe6c096108b9b5dee7": "Schnalstal (Val Senales) in South Tyrol, with a glacier near Kurzras. Skiing above 3,000 m and a long season.",
 "d45b83e0e69c153a4880dd640f9e6c00a53401a7": "Bormio in the Valtellina, with the Stelvio run known from the World Cup downhill and used in the 2026 Olympics. Hot springs and a medieval town.",
-"1bba0722fca7212bd8f83bb2be93a17087299287": "Kaunertal Glacier is a glacier resort in Tyrol, above 3,000 m. A long season and reliable snow, reached from Landeck."
+"1bba0722fca7212bd8f83bb2be93a17087299287": "Kaunertal Glacier is a glacier resort in Tyrol, above 3,000 m. A long season and reliable snow, reached from Landeck.",
+"r-elm": "Family-friendly resort at the end of the Sernftal valley in canton Glarus, about 40 km of pistes between 1,020 and 2,105 m below the Kärpf massif. Uncrowded, close to the Martinsloch and the Sardona Tectonic Arena (UNESCO).",
+"r-jakobshorn": "Second-largest area of Davos Klosters: about 41 km of mostly wide, open pistes up to 2,568 m. Known for its snowparks; the Davos Klosters pass also covers Parsenn, Rinerhorn, Madrisa and Pischa.",
+"r-rinerhorn": "Quieter Davos Klosters area with about 51 km of mostly intermediate pistes (1,459–2,490 m), largely above the tree line. Long valley run and a night piste; a local favourite.",
+"h-ch-flumserberg": "Terraced mountains above Lake Walensee, about 20 km from Vaduz: over 150 km of trails with views of the Churfirsten. Lifts reach about 2,000 m, and a path runs along the lake right above the water."
 };
