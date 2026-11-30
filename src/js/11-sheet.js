@@ -37,8 +37,8 @@ function hikeOps(r, i){
   const me = String((store.prof && store.prof.username) || "").toLowerCase(), seen = new Set(), fr = [], ot = [], lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i), by = {};
   lst.forEach(x => { by[String(x.username || "").toLowerCase()] = x; });
   const lk = u => { const x = by[String(u).toLowerCase()]; return x ? {a: x.author, lk: +x.likes || 0, ld: !!x.liked} : {a: "", lk: 0, ld: false}; };
-  Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e || !(e.done && e.done[i])) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (st || hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
-  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if ((u && u === me) || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!st && !hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
+  Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e || !(e.done && e.done[i])) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
+  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if ((u && u === me) || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
   fr.sort((a, b) => b.lk - a.lk); ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
   return {fr, ot};
 }
