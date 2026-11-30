@@ -23,6 +23,7 @@ Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypom
 - Nominatim (wyszukiwanie miejsc w zgłoszeniach): publiczny serwer ma limity użycia (ok. 1 zapytanie/s, wymagana identyfikacja aplikacji); przy większym ruchu potrzebny własny lub płatny geokoder.
 - OpenFreeMap i kafelki terenu: sprawdzić warunki użycia przy większym ruchu.
 - Polityka prywatności i regulamin (konta, Supabase, profile publiczne, notatki), zgody RODO, ewentualny baner cookies.
+- Polityka prywatności: dopisek o wyjściach i czatach wyjść (`outings`, `outing_messages`).
 - Zdjęcia, nazwy i znaki towarowe ośrodków oraz nazwa aplikacji (dostępność nazwy, znak towarowy).
 
 ## Aktualność tego pliku (obowiązkowe)
@@ -43,14 +44,16 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`. Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
 - Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`, `noteUi`, szlaki `hikeOps`). Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`); chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka; w skrzynce przeczytane tylko 5 ostatnich; Obserwowani to pełny ekran: klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu). **`APPV`** jest w `00-boot.js`.
-- Pliki `16*` (wyjazdy i start): `16-trips` (dane wyjazdów, waluty, pogoda), `16b-trips-render` (`renderTrips`), `16c-trips-tools` (ICS, mapa, nawigacja, podział kosztów), `16d-trips-fab` (przycisk Obecny wyjazd, szybkie akcje, wybór szlaku), `16e-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).
+- Pliki `16*` (wyjazdy, wyjścia i start): `16-trips` (dane wyjazdów, waluty, pogoda), `16b-trips-render` (`renderTrips`), `16c-trips-tools` (ICS, mapa, nawigacja, podział kosztów), `16d-trips-fab` (przycisk Obecny wyjazd, szybkie akcje, wybór szlaku), `16e-outings` (wyjścia: `loadOutings`, `outForm`, `outOpen`, czat odpytywany co 7 s tylko przy otwartym oknie; filtr mapy/listy `OUTF` w `passF0`), `17-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).
 - Rankingi: `07-ranking.js`; statystyki: `09-stats.js`, `08-groups.js`; tłumaczenia: `tr()`, `I18N`, `I18P`.
 
 ## Supabase
-- Tabele używane z kodu: `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`. RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_community_stats`, `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `nick_free`.
+- Tabele używane z kodu: `outings`, `outing_members`, `outing_meet`, `outing_messages`, `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`. RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_community_stats`, `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `list_outings`, `create_outing`, `join_outing`, `respond_outing`, `leave_outing`, `delete_outing`, `send_outing_msg`, `nick_free`.
 - Zmiany bazy: pliki `social*.sql` w katalogu głównym (nowe numerujemy dalej). Właściciel uruchamia je ręcznie w Supabase → SQL Editor; po dodaniu nowego pliku przypomnij mu o tym. Wersje SQL są idempotentne (`create or replace`, `if not exists`).
 - Flaga `profiles.show_notes` jest martwa (od `social6.sql` domyślnie true i ignorowana w `get_hike_opinions`): komentarze są zawsze publiczne, ale tylko do odhaczonych szlaków (`done`).
 - Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
+
+- Wyjścia (`social7.sql`): wygasają dzień po terminie (czyszczenie w `list_outings`, bez crona); punkt zbiórki w osobnej tabeli `outing_meet` widocznej tylko dla przyjętych. Brak jeszcze „Zaproś innych na ten dzień” z poziomu wyjazdu (etap 3) i wpisu w polityce prywatności (dopisać do #PRZED-PUBLIKACJĄ).
 
 ## Testy (Playwright, szablon)
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony). Ręcznie:

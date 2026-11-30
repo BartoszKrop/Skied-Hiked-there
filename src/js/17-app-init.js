@@ -46,7 +46,7 @@ function offerTour(fresh){
 }
 $("gear").onclick = openSettings; $("frbtn").onclick = openFriends; $("bell").onclick = openInbox; $("acct").onclick = openAccount; updateAcct(); initListControls(); mapInit(); if (mlOn) setTimeout(() => { if (mlOn) mlStart(); }, 50); show(location.hash.slice(1) || "mapa"); { const ws = () => document.getElementById("splash") ? setTimeout(ws, 250) : setTimeout(welcomePick, 500); setTimeout(ws, 1200); }
 try { if (localStorage.getItem(LSM) !== "w") setMode("s"); } catch(e){}
-document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : "";
+document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : ""; document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : "";
 initStore(); startI18n();
 try { if (!RO && !R.some(r => marked(r.id))) { showAll = true; mapRefresh(); } } catch(e){}
 

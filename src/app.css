@@ -630,7 +630,7 @@ body.wide .mapchips2{top:12px}
 body.wide .mapchips{left:calc(12px + var(--m2w,86px))}
 /* wyjazdy na szerokim ekranie: bez mapy, treść wyśrodkowana */
 body.wide.wtr #v-mapa{display:none!important}
-body.wide.wtr #v-wyjazdy{width:auto;right:0;border-right:0;padding-left:max(18px,calc((100% - 880px)/2));padding-right:max(18px,calc((100% - 880px)/2))}
+body.wide.wtr #v-wyjazdy,body.wide.wtr #v-wyjscia{width:auto;right:0;border-right:0;padding-left:max(18px,calc((100% - 880px)/2));padding-right:max(18px,calc((100% - 880px)/2))}
 body.wide.wtr nav{grid-column:1/-1;border-right:0}
 }
 

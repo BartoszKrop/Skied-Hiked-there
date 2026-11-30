@@ -18,15 +18,16 @@ function navPill(anim){ const nv = $("nav"); if (!nv) return; let pl = $("navpil
 function show(t){
   if (document.body.classList.contains("wide") && t === "lista") t = "mapa";
   if (t === "grupy") { statRank.w = "groups"; t = "statystyki"; if (MODE === "w") renderStats(); }
-  if (!["mapa","lista","ranking","grupy","statystyki","wyjazdy"].includes(t) || (t === "ranking" && MODE !== "w") || (t === "wyjazdy" && RO)) t = "mapa";
-  { const ord = ["mapa", "lista", "ranking", "statystyki", "wyjazdy"], np = ord.indexOf(t), pp = ord.indexOf(show._t);
+  if (!["mapa","lista","ranking","grupy","statystyki","wyjazdy","wyjscia"].includes(t) || (t === "ranking" && MODE !== "w") || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
+  { const ord = ["mapa", "lista", "ranking", "statystyki", "wyjscia", "wyjazdy"], np = ord.indexOf(t), pp = ord.indexOf(show._t);
     if (show._t && show._t !== t && np >= 0 && pp >= 0) show._dir = np > pp ? "sl-r" : "sl-l"; else show._dir = ""; show._t = t; }
-  document.body.classList.toggle("wtr", t === "wyjazdy"); document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t)); if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on"); updateFab(); if (window.__hc) window.__hc();
+  document.body.classList.toggle("wtr", t === "wyjazdy" || t === "wyjscia"); document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t)); if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on"); updateFab(); if (window.__hc) window.__hc();
   if (show._dir) { const vw = $("v-" + t); if (vw) { vw.classList.remove("sl-l", "sl-r"); void vw.offsetWidth; vw.classList.add(show._dir); setTimeout(() => vw.classList.remove("sl-l", "sl-r"), 420); } }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === (t === "lista" ? "mapa" : t))); navPill(true);
   try { if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash)) history.replaceState(null, "", "#" + t); } catch(e){}
   if (t === "mapa") requestAnimationFrame(() => { if (mapFitted) applyVB(); else fit(); });
   if (t === "wyjazdy") loadShared(false);
+  if (t === "wyjscia") loadOutings();
 }
 $("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const t = b.dataset.t, same = show._t === t || (t === "mapa" && show._t === "lista"); if (t === "mapa" && (filmMode || frMode)) setView("n");
   if (same) { try {
@@ -93,7 +94,7 @@ function setMode(m){
   document.body.classList.toggle("summer", m === "s"); flipUI(); try { if (ML) setTimeout(mlTheme, 0); } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
     document.querySelector('#nav button[data-t="ranking"]').style.display = m === "w" ? "" : "none";
-  document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : ""; requestAnimationFrame(() => navPill(true));
+  document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : ""; document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : ""; OUTF = null; if ($("v-wyjscia").classList.contains("on")) loadOutings(); requestAnimationFrame(() => navPill(true));
   if (tripOpen) { const tt = allTrips().find(x => x.id === tripOpen); if (!tt || (tt.mode || "s") !== m) tripOpen = null; } packOpen = null; if ($("v-wyjazdy").classList.contains("on")) renderTrips();
   try { localStorage.setItem(LSM, m); } catch(e){}
   exitFilm(true); fCountry = ""; fCat = ""; $("fcat").value = ""; $("frow6").style.display = "none"; $("frow5").classList.toggle("sm", m !== "w"); fQ = ""; fSort = "k"; fMinKm = 0; fMinEl = 0; fGroup = ""; fMinR = 0; fMinN = 0; fPrice = 0; $("fminr").value = "0"; $("fminkm").value = "0"; $("fminel").value = "0"; $("frow2").style.display = m === "w" ? "" : "none"; $("q").value = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fixWxOpts(m); $("fwc").value = "0"; $("fwx").value = ""; $("fwd").value = "0"; $("fws").value = "0"; $("fwsort").value = ""; $("fsort").value = "k"; setFStat("all"); mineDone[m] = false;

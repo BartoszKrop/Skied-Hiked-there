@@ -111,7 +111,7 @@ function followBack(n){
 }
 function nIcon(k, ref){
   if (/^trip_/.test(k) && k !== "trip_inv" && ref && typeof SHT !== "undefined") { const tj = SHT.find(x => x.id === ref); if (tj) { const cv = tripCover(tj); return `<span class="nic ntc" style="background:${cv.bg}">${cv.e}</span>`; } }
-  const m = {follow: ["user", "a"], friend_ok: ["check", "o"], trip_ok: ["check", "o"], trip_inv: ["users", "a"], trip_comment: ["chat", "t"], trip_cost: ["wallet", "t"], trip_item: ["pin", "t"], trip_edit: ["plane", "t"]}[k] || ["note", "t"];
+  const m = {follow: ["user", "a"], friend_ok: ["check", "o"], trip_ok: ["check", "o"], trip_inv: ["users", "a"], trip_comment: ["chat", "t"], trip_cost: ["wallet", "t"], trip_item: ["pin", "t"], trip_edit: ["plane", "t"], outing_req: ["users", "a"], outing_ok: ["check", "o"], outing_join: ["users", "t"]}[k] || ["note", "t"];
   return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
 }
 function nFmt(t){ return esc(t || "").replace(/@([\w.\-]+)/g, "<b>@$1</b>").replace(/„([^”]*)”/g, '<b class="ntr">„$1”</b>'); }
@@ -136,6 +136,7 @@ function bindInbox(){
     const k = r.dataset.k, id = r.dataset.r;
     if (/^trip_/.test(k)) { const tj = SHT.find(x => x.id === id); closeAccount(); if (tj) { if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s"); tripOpen = id; } show("wyjazdy"); renderTrips(); }
     else if (k === "friend_ok" || k === "follow") openFriends();
+    else if (/^outing_/.test(k)) { closeAccount(); show("wyjscia"); }
   });
 }
 async function openInbox(){

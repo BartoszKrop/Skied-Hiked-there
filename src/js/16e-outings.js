@@ -1,0 +1,126 @@
+/* === wyjścia: jednodniowe publiczne lobby (lista, tworzenie, dołączanie, czat; social7.sql) === */
+const OUT = {list: [], loaded: false, err: "", open: null, tk: 0, poll: null, view: "list"};
+let OUTF = null; /* filtr mapy/listy: zbiór id miejsc z wyjściami, do których można dołączyć; null = wyłączony */
+Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "not member": "Nie jesteś w tym wyjściu."});
+const outOn = () => socOn();
+const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const outDate = s => { const d = new Date(s + "T12:00:00"); return d.toLocaleDateString("pl-PL", {weekday: "short", day: "numeric", month: "numeric"}); };
+const outPlace = id => byId[id] || null;
+const outJoinable = o => !o.mine && !o.my_status && !(o.join_mode === "open" && o.cnt >= o.lim);
+
+async function loadOutings(){
+  if (!outOn()) { OUT.list = []; OUT.loaded = true; renderOutings(); return; }
+  const tk = ++OUT.tk;
+  try { const r = await store.sb.rpc("list_outings", {pmode: MODE}); if (r.error) throw r.error; if (tk !== OUT.tk) return; OUT.list = r.data || []; OUT.err = ""; }
+  catch(e){ OUT.err = String((e && e.message) || e); }
+  OUT.loaded = true; renderOutings();
+}
+function outCard(o){
+  const p = outPlace(o.place_id), nm = p ? p.n : "?", fl = p && p.c ? flag(p.c.split(",")[0]) : "";
+  let act;
+  if (o.mine) act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Zarządzaj</button>`;
+  else if (o.my_status === "joined") act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Czat i szczegóły</button>`;
+  else if (o.my_status === "requested") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Prośba wysłana</button>`;
+  else if (o.join_mode === "open" && o.cnt >= o.lim) act = `<span class="small">Komplet</span>`;
+  else act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="join">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>`;
+  return `<div class="card"><h3>${fl} ${esc(nm)}</h3><div class="sub">${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim} osób · ${o.join_mode === "open" ? "otwarte" : "na zatwierdzenie"}</div>${o.descr ? `<div style="margin-bottom:10px">${esc(o.descr)}</div>` : ""}<div style="display:flex;gap:8px;align-items:center">${act}</div></div>`;
+}
+function renderOutings(){
+  const el = $("outs"); if (!el) return;
+  if (!outOn()) { el.innerHTML = `<div class="card"><h3>Wyjścia</h3><div class="sub">Zaloguj się, żeby tworzyć wyjścia i dołączać do cudzych.</div></div>`; return; }
+  const l = OUT.list, j = l.filter(outJoinable).length;
+  el.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn pri" id="outnew" style="flex:1">Stwórz wyjście</button><button class="btn" id="outmap" style="flex:1"${j ? "" : " disabled"}>Pokaż na mapie (${j})</button></div>
+    ${OUT.err ? `<div class="small" style="color:#ff8a8a;margin-bottom:8px">Wyjścia nie działają: ${esc(OUT.err.slice(0, 90))}. Uruchom w Supabase plik social7.sql.</div>` : ""}
+    <div class="sech" style="margin-top:0">Znajdź wyjście</div>
+    ${!OUT.loaded ? `<div class="small">Ładowanie…</div>` : l.length ? l.map(outCard).join("") : `<div class="small">Nie ma jeszcze żadnych wyjść. Stwórz pierwsze.</div>`}`;
+  $("outnew").onclick = () => outForm();
+  $("outmap").onclick = () => { OUTF = new Set(OUT.list.filter(outJoinable).map(o => o.place_id)); show("mapa"); try { renderAll(); } catch(e){} toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)"); };
+  el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const o = OUT.list.find(x => x.id === b.dataset.o); if (!o) return; if (b.dataset.a === "join") outJoin(o); else outOpen(o); });
+}
+async function outJoin(o){
+  let msg = "";
+  if (o.join_mode === "approval") {
+    const m = await outAsk("Prośba o dołączenie", "Możesz dopisać wiadomość do organizatora (opcjonalnie).", "Wyślij prośbę"); if (m === null) return; msg = m;
+  }
+  const r = await socAct("join_outing", {oid: o.id, pmsg: msg}); if (!r) return;
+  toast(r === "joined" ? "Dołączono ✓" : "Prośba wysłana ✓"); await loadOutings();
+  if (r === "joined") { const n = OUT.list.find(x => x.id === o.id); if (n) outOpen(n); }
+}
+function outAsk(title, hint, okTxt){
+  return new Promise(res => {
+    const ov = ovBox(); SOC.ov = "outask";
+    ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><h3>${esc(title)}</h3><div class="sub">${esc(hint)}</div><textarea id="outq" class="lin" rows="3" maxlength="200"></textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="outqn" style="flex:1">Anuluj</button><button class="btn pri" id="outqy" style="flex:1">${esc(okTxt)}</button></div></div>`;
+    $("outqn").onclick = () => { closeAccount(); res(null); }; $("outqy").onclick = () => { const v = $("outq").value.trim(); closeAccount(); res(v); };
+  });
+}
+function outForm(){
+  const ov = ovBox(); SOC.ov = "outform"; let pid = "";
+  const today = isoDay(new Date());
+  ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Stwórz wyjście</h3><div class="sub">Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie.</div>
+    <div class="fld"><label>MIEJSCE</label><input id="outp" class="lin" placeholder="Szukaj miejsca…" autocomplete="off"><div id="outpr" class="small" style="margin-top:6px"></div></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" min="${today}" value="${today}"></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
+    <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="lin"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
+    <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="3" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
+    <div class="fld"><label>PUNKT ZBIÓRKI (widoczny po przyjęciu)</label><input id="outm" class="lin" maxlength="200"></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="outc" style="flex:1">Anuluj</button><button class="btn pri" id="outs2" style="flex:1">Stwórz</button></div></div>`;
+  const inp = $("outp"), res = $("outpr");
+  inp.oninput = () => {
+    const q = norm(inp.value.trim()); pid = ""; res.innerHTML = ""; if (q.length < 2) return;
+    const hits = R.filter(r => norm(r.n).includes(q) || norm(r.full || "").includes(q)).slice(0, 8);
+    res.innerHTML = hits.map(r => `<button class="btn sm" style="margin:2px 4px 2px 0" data-p="${esc(r.id)}">${flag((r.c || "").split(",")[0])} ${esc(r.n)}</button>`).join("") || "Brak wyników";
+    res.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { pid = b.dataset.p; inp.value = (outPlace(pid) || {}).n || ""; res.innerHTML = "Wybrano ✓"; });
+  };
+  $("outc").onclick = closeAccount;
+  $("outs2").onclick = async () => {
+    if (!pid) { toast("Wybierz miejsce z listy."); return; }
+    const d = $("outd").value; if (!d || d < today) { toast("Wybierz poprawną datę."); return; }
+    $("outs2").disabled = true;
+    const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim()});
+    if (!r) { $("outs2").disabled = false; return; }
+    closeAccount(); toast("Wyjście utworzone ✓"); await loadOutings();
+  };
+}
+async function outOpen(o){
+  OUT.open = o.id; SOC.ov = "outing"; const ov = ovBox();
+  ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><div class="small">Ładowanie…</div></div>`;
+  await outRefresh(o, true);
+  clearInterval(OUT.poll); OUT.poll = setInterval(() => { if (SOC.ov !== "outing" || OUT.open !== o.id || document.hidden) { if (SOC.ov !== "outing") { clearInterval(OUT.poll); OUT.open = null; } return; } outRefresh(o, false); }, 7000);
+}
+async function outRefresh(o, first){
+  const sb = store.sb, id = o.id, joined = o.mine || o.my_status === "joined";
+  try {
+    const mem = await sb.from("outing_members").select("*").eq("outing_id", id).order("created_at"); if (mem.error) throw mem.error;
+    let meet = "", msgs = [];
+    if (joined) {
+      const [a, b] = await Promise.all([sb.from("outing_meet").select("meet").eq("outing_id", id).maybeSingle(), sb.from("outing_messages").select("*").eq("outing_id", id).order("created_at", {ascending: false}).limit(80)]);
+      meet = (a.data && a.data.meet) || ""; msgs = (b.data || []).reverse();
+    }
+    if (SOC.ov !== "outing" || OUT.open !== id) return;
+    const ov = $("acctov"), old = ov && ov.querySelector("#outlog"), keep = old ? {top: old.scrollTop, bot: old.scrollHeight - old.scrollTop - old.clientHeight < 40} : null;
+    const typed = ov && ov.querySelector("#outmsg") ? ov.querySelector("#outmsg").value : "";
+    ov.innerHTML = outDetail(o, mem.data || [], meet, msgs, joined); ov.querySelector(".card").scrollTop = 0; bindOutDetail(o);
+    const lg = ov.querySelector("#outlog"), mi = ov.querySelector("#outmsg"); if (mi) mi.value = typed;
+    if (lg) lg.scrollTop = first || !keep || keep.bot ? lg.scrollHeight : keep.top;
+  } catch(e){ if (first) { const ov = $("acctov"); if (ov) ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><div class="small" style="color:#ff8a8a">Nie udało się wczytać: ${esc(String((e && e.message) || e).slice(0, 90))}</div><button class="btn" id="outx0" style="width:100%;margin-top:12px">Zamknij</button></div>`; const b = $("outx0"); if (b) b.onclick = closeAccount; } }
+}
+function outDetail(o, mem, meet, msgs, joined){
+  const p = outPlace(o.place_id), joinedM = mem.filter(m => m.status === "joined"), req = mem.filter(m => m.status === "requested");
+  const reqs = o.mine ? req.map(m => `<div class="nrow nact"><div class="nbd"><div class="ntx"><b>@${esc(m.username)}</b>${m.msg ? ": " + esc(m.msg) : " prosi o dołączenie"}</div><div class="nbt"><button class="btn sm pri" data-ra="${esc(m.user_id)}">Przyjmij</button><button class="btn sm" data-rd="${esc(m.user_id)}">Odrzuć</button></div></div></div>`).join("") : "";
+  const chat = joined ? `<div class="sech">Czat</div><div id="outlog" style="max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0">${msgs.length ? msgs.map(m => `<div><b>@${esc(m.username)}</b> ${esc(m.txt)}</div>`).join("") : `<div class="small">Czat jest do głównych spraw (np. gdzie się spotykamy).</div>`}</div><div style="display:flex;gap:8px"><input id="outmsg" class="lin" maxlength="500" placeholder="Wiadomość…" style="flex:1"><button class="btn pri" id="outsend">Wyślij</button></div>` : `<div class="small" style="margin-top:8px">Czat i punkt zbiórki będą widoczne po przyjęciu.</div>`;
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${esc(p ? p.n : "Wyjście")}</h3><div class="sub">${esc(outDate(o.day))} · organizator @${esc(o.owner_name)} · ${joinedM.length}/${o.lim} osób</div>
+    ${o.descr ? `<div style="margin-bottom:8px">${esc(o.descr)}</div>` : ""}
+    ${joined && meet ? `<div style="margin-bottom:8px"><b>Zbiórka:</b> ${esc(meet)}</div>` : ""}
+    <div class="small">Uczestnicy: ${joinedM.map(m => "@" + esc(m.username)).join(", ") || "—"}</div>
+    ${reqs ? `<div class="sech">Prośby o dołączenie</div><div class="nlist">${reqs}</div>` : ""}
+    ${chat}
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="outclose" style="flex:1">Zamknij</button>${o.mine ? `<button class="btn" id="outdel" style="flex:1">Usuń wyjście</button>` : joined || o.my_status === "requested" ? `<button class="btn" id="outleave" style="flex:1">${joined ? "Opuść" : "Wycofaj prośbę"}</button>` : ""}</div></div>`;
+}
+function bindOutDetail(o){
+  const ov = $("acctov"), g = id => ov.querySelector("#" + id);
+  g("outclose").onclick = () => { OUT.open = null; closeAccount(); };
+  const send = async () => { const i = g("outmsg"), t = i.value.trim(); if (!t) return; i.value = ""; if (await socAct("send_outing_msg", {oid: o.id, ptxt: t})) outRefresh(o, true); };
+  if (g("outsend")) { g("outsend").onclick = send; g("outmsg").onkeydown = e => { if (e.key === "Enter") send(); }; }
+  ov.querySelectorAll("[data-ra],[data-rd]").forEach(b => b.onclick = async () => { b.disabled = true; const acc = !!b.dataset.ra; if (await socAct("respond_outing", {oid: o.id, uid: b.dataset.ra || b.dataset.rd, acc})) toast(acc ? "Przyjęto ✓" : "Odrzucono"); outRefresh(o, false); loadOutings(); });
+  if (g("outdel")) g("outdel").onclick = async () => { if (!(await dlgBox("Usunąć to wyjście razem z czatem?", [{t: "Anuluj", v: false}, {t: "Usuń", v: true, pri: true}]))) return; if (await socAct("delete_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Usunięto"); loadOutings(); } };
+  if (g("outleave")) g("outleave").onclick = async () => { if (await socAct("leave_outing", {oid: o.id})) { OUT.open = null; closeAccount(); toast("Gotowe"); loadOutings(); } };
+}
