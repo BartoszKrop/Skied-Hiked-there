@@ -91,7 +91,7 @@ function renderSheet(){
   const link = `<a class="lnk" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Strona ośrodka ↗" : "Więcej informacji ↗") : "Więcej informacji ↗"}</a>`;
   const showOp = !RO && SBC && store.sb && !(v && v.s === "v");
   const fa = [];
-  const opblock = !showOp ? "" : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`;
+  const hubOp = MODE === "w" || rateOn(), opblock = !showOp ? "" : !hubOp ? (friendsHtml(r.id) ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>` : "") : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`;
   const secOn = r.id === "h-camino";
   let lastSec = null, lastDf = -2;
   const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length, hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
