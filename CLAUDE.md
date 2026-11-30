@@ -49,6 +49,7 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 
 ## Supabase
 - Tabele używane z kodu: `outings`, `outing_members`, `outing_meet`, `outing_messages`, `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`. RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_community_stats`, `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `list_outings`, `create_outing`, `join_outing`, `respond_outing`, `leave_outing`, `delete_outing`, `send_outing_msg`, `nick_free`.
+- `tools/schema-snapshot.sql` – zrzut struktury tabel z Supabase (30.11.2026), tylko do wglądu, nie do uruchamiania; bez funkcji, RLS i uprawnień. Po większych zmianach bazy poproś właściciela o nowy zrzut (Supabase → Table Editor/Schema).
 - Zmiany bazy: pliki `social*.sql` w katalogu głównym (nowe numerujemy dalej). Właściciel uruchamia je ręcznie w Supabase → SQL Editor; po dodaniu nowego pliku przypomnij mu o tym. Wersje SQL są idempotentne (`create or replace`, `if not exists`).
 - Flaga `profiles.show_notes` jest martwa (od `social6.sql` domyślnie true i ignorowana w `get_hike_opinions`): komentarze są zawsze publiczne, ale tylko do odhaczonych szlaków (`done`).
 - Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
