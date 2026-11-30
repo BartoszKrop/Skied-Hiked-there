@@ -60,7 +60,7 @@ function outForm(pre){
   const today = isoDay(new Date());
   ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
     <div class="fld"><label>${MODE === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${MODE === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (outPlace(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
-    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="lin"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
     <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="3" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
     <div class="fld"><label>PUNKT ZBIÓRKI (widoczny po przyjęciu)</label><input id="outm" class="lin" maxlength="200"></div>
@@ -78,7 +78,7 @@ function outForm(pre){
   $("outc").onclick = closeAccount;
   $("outs2").onclick = async () => {
     if (!pid || (MODE === "s" && !hk)) { toast(MODE === "s" ? "Wybierz szlak z listy." : "Wybierz miejsce z listy."); return; }
-    const d = $("outd").value; if (!d || d < today) { toast("Wybierz poprawną datę."); return; }
+    const d = pre.trip && pre.day ? pre.day : $("outd").value; if (!d || d < today) { toast("Wybierz poprawną datę."); return; }
     $("outs2").disabled = true;
     const r = await socAct("create_outing", {pid, pmode: MODE, pday: d, pdescr: $("outx").value.trim(), plim: +$("outl").value || 6, pjoin: $("outj").value, pmeet: $("outm").value.trim(), ptrip: pre.trip || null, ptday: pre.tday || null, phike: hk || null});
     if (!r) { $("outs2").disabled = false; return; }
