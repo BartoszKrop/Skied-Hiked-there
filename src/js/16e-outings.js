@@ -1,5 +1,5 @@
 /* === wyjścia: jednodniowe publiczne lobby (lista, tworzenie, dołączanie, czat; social7.sql) === */
-const OUT = {list: [], loaded: false, err: "", open: null, tk: 0, poll: null, view: "list"};
+const OUT = {list: [], loaded: false, err: "", open: null, cur: null, stale: false, tk: 0, poll: null, tk2: 0, view: "list"};
 let OUTF = null; /* filtr mapy/listy: zbiór id miejsc z wyjściami, do których można dołączyć; null = wyłączony */
 Object.assign(SOCERR, {"outing full": "Wyjście jest już pełne.", "no such outing": "To wyjście już nie istnieje.", "date in past": "Data jest już za nami.", "only owner": "Tylko organizator może to zrobić.", "trail required": "Wybierz konkretny szlak.", "not member": "Nie jesteś w tym wyjściu."});
 const outOn = () => socOn();
@@ -86,10 +86,10 @@ function outForm(pre){
   };
 }
 async function outOpen(o){
-  OUT.open = o.id; SOC.ov = "outing"; const ov = ovBox();
+  OUT.open = o.id; OUT.cur = o; SOC.ov = "outing"; const ov = ovBox();
   ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><div class="small">Ładowanie…</div></div>`;
   await outRefresh(o, true);
-  clearInterval(OUT.poll); OUT.poll = setInterval(() => { if (SOC.ov !== "outing" || OUT.open !== o.id || document.hidden) { if (SOC.ov !== "outing") { clearInterval(OUT.poll); OUT.open = null; } return; } outRefresh(o, false); }, 7000);
+  clearInterval(OUT.poll); OUT.poll = setInterval(() => { if (SOC.ov !== "outing" || OUT.open !== o.id || document.hidden) { if (SOC.ov !== "outing") { clearInterval(OUT.poll); OUT.open = null; } return; } if (!SOC.live || ++OUT.tk2 % 4 === 0) outRefresh(o, false); }, 7000);
 }
 async function outRefresh(o, first){
   const sb = store.sb, id = o.id, joined = o.mine || o.my_status === "joined";

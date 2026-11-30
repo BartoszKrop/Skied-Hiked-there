@@ -23,7 +23,7 @@ function updateAcct(){
   b.innerHTML = IC.user; b.title = on ? "Profil: " + ((store.prof && store.prof.username) ? "@" + store.prof.username : (store.name || "konto")) : "Zaloguj się"; b.setAttribute("aria-label", b.title); b.classList.toggle("on", on); updateBell(); { const rb = $("rfsh"); if (rb) rb.style.display = store.mode === "sb" ? "" : "none"; }
 }
 /* znajomi, zaproszenia, powiadomienia */
-const SOC = {followers: [], friends: [], inReq: [], outReq: [], inInv: [], outInv: [], notes: [], seen: false, ov: "", sig: "", fsig: "", tk: 0, err: "", newIds: new Set(), rt: null};
+const SOC = {followers: [], friends: [], inReq: [], outReq: [], inInv: [], outInv: [], notes: [], seen: false, ov: "", sig: "", fsig: "", tk: 0, tick: 0, live: false, softT: 0, err: "", newIds: new Set(), rt: null};
 const ago = d => { const x = (Date.now() - new Date(d).getTime()) / 1000; return x < 60 ? "teraz" : x < 3600 ? Math.floor(x / 60) + " min temu" : x < 86400 ? Math.floor(x / 3600) + " godz. temu" : Math.floor(x / 86400) + " dn. temu"; };
 const socOn = () => !!(SBC && window.supabase && store.sb && store.authed && store.mode === "sb" && !RO);
 const SOCERR = {"user not found": "Nie ma takiego użytkownika.", "set username first": "Najpierw ustaw nazwę użytkownika w koncie.", "that is you": "To Ty.", "already member": "Ta osoba już jest w wyjeździe.", "only owner invites": "Zapraszać może tylko właściciel wyjazdu.", "no such request": "To zaproszenie już nie jest aktualne.", "no such invite": "To zaproszenie już nie jest aktualne."};
@@ -83,13 +83,39 @@ function redrawSoc(){
 }
 function socStart(){
   socLoad();
-  if (SOC.iv) return; SOC.iv = setInterval(() => { if (!document.hidden) socLoad(); }, 15000);
+  if (SOC.iv) return; SOC.iv = setInterval(() => { if (!document.hidden && (!SOC.live || ++SOC.tick % 4 === 0)) socLoad(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") socLoad(); });
   window.addEventListener("focus", () => socLoad());
 }
 function socRealtime(){
-  try { if (SOC.rt || !store.sb || !store.sb.channel) return; SOC.rt = store.sb.channel("notif-" + store.uid).on("postgres_changes", {event: "*", schema: "public", table: "notifications", filter: "user_id=eq." + store.uid}, () => socLoad()).subscribe(); } catch(e){}
+  try {
+    if (SOC.rt || !store.sb || !store.sb.channel) return;
+    const db = (fn, ms) => { let t = 0; return () => { clearTimeout(t); t = setTimeout(fn, ms || 500); }; };
+    const onTrips = db(() => { if (!document.hidden) loadShared(false); }, 600);
+    const onSoc = db(() => socLoad(), 400);
+    const onOut = db(() => { const el = $("outs"); if (document.hidden || !(el && el.offsetParent)) { OUT.stale = true; return; } loadOutings(); if (OUT.cur && OUT.open === OUT.cur.id) outRefresh(OUT.cur, false); }, 500);
+    const onMsg = db(() => { if (!document.hidden && OUT.cur && OUT.open === OUT.cur.id && SOC.ov === "outing") outRefresh(OUT.cur, false); }, 250);
+    const tb = t => ({event: "*", schema: "public", table: t});
+    SOC.rt = store.sb.channel("live-" + store.uid)
+      .on("postgres_changes", Object.assign(tb("notifications"), {filter: "user_id=eq." + store.uid}), onSoc)
+      .on("postgres_changes", tb("friend_requests"), onSoc)
+      .on("postgres_changes", tb("trip_invites"), onSoc)
+      .on("postgres_changes", tb("shared_trips"), onTrips)
+      .on("postgres_changes", tb("outings"), onOut)
+      .on("postgres_changes", tb("outing_members"), onOut)
+      .on("postgres_changes", {event: "INSERT", schema: "public", table: "outing_messages"}, onMsg)
+      .subscribe(st => { SOC.live = st === "SUBSCRIBED"; });
+  } catch(e){}
 }
+/* wolne odświeżanie rzeczy bez realtime (oceny, dane znajomych) po powrocie do aplikacji; max raz na minutę */
+function liveSoft(){
+  const now = Date.now(); if (document.hidden || now - (SOC.softT || 0) < 60000 || !socOn()) return; SOC.softT = now;
+  try { loadRatings(true); } catch(e){}
+  try { if (SOC.friends.length || (store.friends || []).length) loadFriendsData(); } catch(e){}
+  try { const el = $("outs"); if (OUT.stale && el && el.offsetParent) { OUT.stale = false; loadOutings(); } } catch(e){}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") liveSoft(); });
+window.addEventListener("focus", liveSoft);
 function groupNotes(L){
   const G = [], idx = {}, LB = {trip_comment: "komentarz", trip_item: "nowy cel", trip_cost: "wydatek", trip_edit: "zmiana"};
   L.forEach(n => {

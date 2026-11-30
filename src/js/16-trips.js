@@ -23,7 +23,7 @@ function saveSharedSoon(){ clearTimeout(shTimer); shTimer = setTimeout(async () 
     try { const r = await store.sb.from("shared_trips").update({data: Object.assign(shData(t), {ed: meName()})}).eq("id", t.id); if (r && r.error) throw r.error; t._snap = js; t.ed = meName(); setSaveState("wyjazd zapisany ✓"); }
     catch(e){ setSaveState("nie udało się zapisać wyjazdu"); if (!t._warned) { t._warned = 1; alert("Nie udało się zapisać zmian we wspólnym wyjeździe: " + String((e && e.message) || e).slice(0, 90) + "\nSprawdź, czy SQL dla wyjazdów został uruchomiony."); } setTimeout(saveSharedSoon, 8000); } } }, 700); }
 const tripSave = () => { scheduleSave(); if (SHT.length) saveSharedSoon(); };
-setInterval(() => { const v = $("v-wyjazdy"); if (v && v.classList.contains("on") && !document.hidden) loadShared(false); }, 20000);
+let shTick = 0; setInterval(() => { const v = $("v-wyjazdy"); if (v && v.classList.contains("on") && !document.hidden && (!SOC.live || ++shTick % 3 === 0)) loadShared(false); }, 20000);
 /* zaproszenia linkiem */
 (function(){ const m = /^#trip\/([0-9a-f-]{36})\.([0-9a-z]+)$/i.exec(location.hash); if (m) { try { sessionStorage.setItem("skibeen.join", m[1] + "." + m[2]); history.replaceState(null, "", location.pathname + location.search); } catch(e){} } })();
 async function tryJoin(){
