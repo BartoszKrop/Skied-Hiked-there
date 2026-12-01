@@ -31,7 +31,7 @@ async function mlStyle(){
 const mlEmpty = () => ({type: "FeatureCollection", features: []});
 function mlData(){
   if (!ML || !ML.getSource("pm")) return;
-  try { mlRoute(); } catch (e) {}
+  try { mlRoute(); } catch (e) {} try { rtBar(); } catch (e) {}
   try { vbHeavy(true); } catch (e) {}
   const on = [], off = [], sg = [];
   dots.forEach(d => { if (!d._show) return; sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : "")); const f = {type: "Feature", geometry: {type: "Point", coordinates: [d.r.x, d.r.y]}, properties: {id: d.r.id, n: dname(d.r), col: d._col || "#7aa8ff", sel: d._sel ? 1 : 0, k: d.r.k || 0}}; (d._on || d._sel ? on : off).push(f); });

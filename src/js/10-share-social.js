@@ -202,6 +202,8 @@ async function openShare(kind, per){
   const msg = document.createElement("div"); msg.className = "small";
   sv.onclick = () => cv.toBlob(b => saveBlob("ski-been-" + kind + "-9x16.png", b, msg), "image/png");
   sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("ski-been-" + kind + "-4x5.png", b, msg), "image/png");
-  cl.onclick = () => { ov.style.display = "none"; };
-  row.append(sv, sq, cl); ov.append(row, msg); ov.style.display = "flex";
+  const shut = () => { ov.style.display = "none"; document.removeEventListener("keydown", esc2); }, esc2 = e => { if (e.key === "Escape") shut(); };
+  cl.onclick = shut; ov.onclick = e => { if (e.target === ov) shut(); }; document.addEventListener("keydown", esc2);
+  const x = Object.assign(document.createElement("button"), {className: "btn", id: "shx", textContent: "✕", title: "Zamknij"}); x.setAttribute("aria-label", "Zamknij"); x.onclick = shut;
+  row.append(sv, sq, cl); ov.append(row, msg, x); ov.style.display = "flex";
 }

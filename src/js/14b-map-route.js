@@ -50,3 +50,12 @@ function rtFit(items){
   const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, rc = svg.getBoundingClientRect(), Wd = rc.width || 360, H = rc.height || 500, bw = x1 - x0, bh = y1 - y0, s = Math.min(Wd / bw, H / bh);
   vbRestore = null; vb.w = Wd / s; vb.h = H / s; vb.x = x0 - (vb.w - bw) / 2; vb.y = y0 - (vb.h - bh) / 2; applyVB();
 }
+/* przycisk wyjścia z widoku sezonu (po „Pokaż na mapie” przy sezonie): czyści filtr OUTF i trasę */
+function rtBar(){
+  let b = $("rtx");
+  if (!rtActive()) { if (b) b.remove(); return; }
+  if (b) return;
+  b = Object.assign(document.createElement("button"), {id: "rtx", className: "btn pri sm", textContent: "✕ Wyjdź z widoku sezonu"});
+  b.onclick = () => { OUTF = null; SEAROUTE = null; b.remove(); try { renderAll(); } catch (e) {} };
+  $("v-mapa").append(b);
+}

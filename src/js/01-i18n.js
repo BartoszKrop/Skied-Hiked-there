@@ -400,3 +400,5 @@ Object.assign(I18N.en, {"Nowe": "New", "prosi o możliwość obserwowania Cię":
 Object.assign(I18N.de, {"Nowe": "Neu", "prosi o możliwość obserwowania Cię": "möchte dir folgen", "zaczął(a) Cię obserwować": "folgt dir jetzt", "Obserwuj też": "Auch folgen", "Chcą tu pojechać": "Wollen hierhin", "Planujecie razem": "Ihr plant zusammen", "Przestać obserwować": "Nicht mehr folgen", "Przejechane kilometry": "Gefahrene Kilometer", "Maksymalna prędkość": "Höchstgeschwindigkeit"});
 Object.assign(I18N.en, {"Najpopularniejsze": "Most popular"});
 Object.assign(I18N.de, {"Najpopularniejsze": "Beliebteste"});
+Object.assign(I18N.en, {"✕ Wyjdź z widoku sezonu": "✕ Exit season view", "Zamknij": "Close"});
+Object.assign(I18N.de, {"✕ Wyjdź z widoku sezonu": "✕ Saisonansicht verlassen"});
