@@ -316,5 +316,15 @@ const DS_EN = {
 "h-ch-toggenburg": "Thur valley and the seven Churfirsten peaks: Chäserrugg ridge, Thur waterfalls and Gräppelensee.",
 "h-ch-appenzell-hills": "Rolling Appenzell hills in front of the Alpstein: Gäbris and Hundwiler Höhi with views of Lake Constance and Säntis.",
 "h-at-dornbirn-hohe-kugel": "Mountains above the Rhine valley and Lake Constance near Dornbirn: Karren viewpoint and Hohe Kugel (1,645 m).",
-"h-de-hegau": "Hegau volcanic cones west of Lake Constance: Hohentwiel fortress ruins and Hohenkrähen with lake and Alps views."
+"h-de-hegau": "Hegau volcanic cones west of Lake Constance: Hohentwiel fortress ruins and Hohenkrähen with lake and Alps views.",
+"r-klewenalp-stockhuette": "A sunny resort above Lake Lucerne, reached by a cable car from Beckenried, with views of the lake and the Alps. Sources disagree on slope length (about 20 to 40 km), so the kilometres are approximate.",
+"r-mythenregion": "Rickenbach, Ibergeregg and Haggenegg beneath the two Mythen peaks, at 1,070–1,593 m. Gentle family slopes and an easy trip from Lucerne and Zurich.",
+"h-ch-soerenberg": "The Entlebuch biosphere reserve with the karst Schrattenfluh massif and the Brienzer Rothorn from its western side. A quieter area close to Lucerne.",
+"h-ch-klewenalp": "Terraces above Lake Lucerne between Beckenried and Seelisberg, with views of the lake and the Uri Alps along gentle trails.",
+"h-ch-isenthal": "The Isenthal valley with the remote Uri Rotstock massif. Quieter trails on the Urnersee side.",
+"h-ch-nidwalden": "Pre-Alpine peaks above Stans and Buochs with views of Lake Lucerne. Cable cars help, but the trails are demanding.",
+"h-ch-napf": "The gentle hills of the Emmental with a lookout tower on the Napf. Easy trails and wide views, with the Alps in the distance.",
+"h-ch-muotathal": "The Muotathal valley with one of the last primeval forests in the Alps.",
+"h-ch-goescheneralp": "A high valley with a dam and the Göscheneralpsee beneath the granite peaks of the Dammastock massif.",
+"h-ch-thun": "The Bernese Prealps above Lake Thun: the pyramid of the Niesen, the sharp Stockhorn and the Gantrisch ridge, with views of the Bernese Alps and the lake."
 };
