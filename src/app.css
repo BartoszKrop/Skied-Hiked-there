@@ -1150,3 +1150,29 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .csett .csw{font-size:13px}.csett .csl2{font-size:13.5px}
 .csett .csr .tset{min-height:28px;padding:0 10px;font-size:12px}
 .csett .cbd{padding:8px 0 2px}.csett .cbd>summary{font-size:12px}
+
+/* v424: wiersze wydatków jako płaska lista */
+.view .card.cx,.card.cx{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none;margin:0;padding:11px 2px;align-items:center;gap:12px}
+.cday+.swr .card.cx,.cday+.card.cx{border-top:0!important}
+.swr:first-child .card.cx{border-top:0!important}
+.card.cx .av{width:32px;height:32px;font-size:14px;align-self:center}
+.cx .cxw{font-size:15px;font-weight:700;line-height:1.25}
+.cx .cxf{margin-top:3px;font-size:12.5px;gap:5px;flex-wrap:wrap}.cx .cxf b{font-weight:700}
+.cx .cxar{color:var(--mute);margin:0 1px}.cx .cxt{margin-left:4px;color:var(--faint);font-size:12px}
+.cx .cxc{background:none;padding:0;border-radius:0;font-size:12.5px}.cx .cxc em{margin-left:5px}.cx .cxall{color:var(--mute)}
+.cx .cxa{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.cx .cxv{font-size:16px}.cx .cxa .cxs{font-size:11.5px;color:var(--mute);line-height:1.25}
+.cx .cxi{margin-top:2px;gap:0;opacity:.55}.cx .cxi .tdel{padding:5px 7px;min-height:0}.cx .cxi svg{width:15px;height:15px}
+.cday{margin:16px 2px 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.clist .swr{border:0}
+.clist .swr{border-radius:0;margin:0}
+@media (hover:none){.cx .cxi{display:none}}
+
+/* v426: waluta jako miękka pigułka w kolorach motywu, wyrównanie wydatków */
+.tcsel,.tcsel+.dd .ddb{background:var(--glass2)!important;border:1px solid var(--line)!important;color:var(--accent)!important;font-weight:700!important;border-radius:999px!important;min-height:28px!important;padding:2px 10px!important;font-size:12.5px!important;box-shadow:none!important}
+.csett .cseth{align-items:center}.csett .cseth .dd,.csett .cseth select.tcsel{width:auto;flex:none;margin-left:auto}
+.tcd>summary .dd{margin-left:auto}
+.tcd .cwh,.tcd .clist,.tcd .csett{margin-left:12px;margin-right:12px}
+.view .card.csett{margin-left:12px!important;margin-right:12px!important}
+.card.cx{padding:10px 0}.cx .cxa{min-width:84px}
+.cday{margin-left:0;margin-right:0}
