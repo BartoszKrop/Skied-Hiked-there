@@ -416,3 +416,5 @@ Object.assign(I18N.de, {"Najwięcej km jednego dnia": "Meiste km an einem Tag", 
 
 Object.assign(I18N.en, {"✕ Wyjdź z sezonu": "✕ Exit season"});
 Object.assign(I18N.de, {"✕ Wyjdź z sezonu": "✕ Saison verlassen"});
+Object.assign(I18N.en, {"Regulamin": "Terms", "Polityka prywatności": "Privacy policy", "Źródła danych": "Data sources"});
+Object.assign(I18N.de, {"Regulamin": "Nutzungsbedingungen", "Polityka prywatności": "Datenschutzerklärung", "Źródła danych": "Datenquellen"});

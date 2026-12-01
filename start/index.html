@@ -187,7 +187,7 @@ h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
     </div></section>
 </main>
 <div class="wrap">
-  <footer><span>Mountained</span><span data-t="data">Dane: © współtwórcy OpenStreetMap</span></footer>
+  <footer><span>Mountained</span><span data-t="data">Dane: © współtwórcy OpenStreetMap</span><span data-t="legal"><a href="../prawne/">Regulamin i prywatność</a></span></footer>
 </div>
 <dialog id="lg" aria-labelledby="lgt">
   <form method="dialog" id="lgf" novalidate>
@@ -197,6 +197,7 @@ h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
     <label for="lem" data-t="lem">E-mail</label><input id="lem" type="email" autocomplete="email" inputmode="email" required>
     <label for="lpw" data-t="lpw">Hasło</label><input id="lpw" type="password" autocomplete="current-password" minlength="6" required>
     <p class="err" id="lerr" role="alert"></p>
+    <p id="ltos" hidden data-t="tos" style="font-size:12px;color:var(--mute);margin:6px 0 0">Zakładając konto akceptujesz <a href="../prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="../prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</p>
     <div class="row"><button type="button" class="btn sec" id="lcl" data-t="lcl">Anuluj</button><button type="submit" class="btn pri" id="lgo" data-t="lgo">Zaloguj się</button></div>
     <small><a href="#" id="lsw" data-t="lsw1">Nie masz konta? Załóż konto</a><br><a href="../" data-t="lno2">Zacznij bez logowania</a></small>
   </form>
@@ -220,6 +221,9 @@ Object.assign(T.en, {c2w: "Resort card: km of runs, ratings and notes from every
 Object.assign(T.en, {reg: "Create account", rt: "Create account", rs: "Pick a nickname so friends can find you, then enter your email and password.", lnk: "Nickname", rgo: "Create account", lsw1: "No account? Create one", lsw2: "Already have an account? Log in", busy2: "Creating account…", e5: "Nickname: 3–20 characters, lowercase letters, digits, _ or -.", e6: "This nickname is already taken.", e7: "Password: at least 6 characters.", e8: "Enter a valid email address.", e9: "An account with this email already exists. Log in.", e10: "Account created. Confirm your email address (check your inbox), then log in."});
 Object.assign(T.de, {reg: "Konto erstellen", rt: "Konto erstellen", rs: "Wähle einen Nick, damit Freunde dich finden, und gib E-Mail und Passwort ein.", lnk: "Nick", rgo: "Konto erstellen", lsw1: "Noch kein Konto? Konto erstellen", lsw2: "Schon ein Konto? Anmelden", busy2: "Erstelle Konto…", e5: "Nick: 3–20 Zeichen, Kleinbuchstaben, Ziffern, _ oder -.", e6: "Dieser Nick ist schon vergeben.", e7: "Passwort: mindestens 6 Zeichen.", e8: "Gib eine gültige E-Mail-Adresse ein.", e9: "Ein Konto mit dieser E-Mail existiert schon. Melde dich an.", e10: "Konto erstellt. Bestätige deine E-Mail-Adresse (Posteingang prüfen) und melde dich dann an."});
 Object.assign(T.it, {reg: "Crea account", rt: "Crea account", rs: "Scegli un nickname così gli amici ti trovano, poi inserisci email e password.", lnk: "Nickname", rgo: "Crea account", lsw1: "Non hai un account? Creane uno", lsw2: "Hai già un account? Accedi", busy2: "Creo l'account…", e5: "Nickname: 3–20 caratteri, lettere minuscole, cifre, _ o -.", e6: "Questo nickname è già preso.", e7: "Password: almeno 6 caratteri.", e8: "Inserisci un indirizzo email valido.", e9: "Esiste già un account con questa email. Accedi.", e10: "Account creato. Conferma il tuo indirizzo email (controlla la posta) e poi accedi."});
+Object.assign(T.en, {legal: "<a href=\"../prawne/\">Terms and privacy</a>", tos: "By creating an account you accept the <a href=\"../prawne/#regulamin\" target=\"_blank\" rel=\"noopener\">Terms</a> and the <a href=\"../prawne/#prywatnosc\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (in Polish)."});
+Object.assign(T.de, {legal: "<a href=\"../prawne/\">Nutzungsbedingungen und Datenschutz</a>", tos: "Mit der Kontoerstellung akzeptierst du die <a href=\"../prawne/#regulamin\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> und die <a href=\"../prawne/#prywatnosc\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> (auf Polnisch)."});
+Object.assign(T.it, {legal: "<a href=\"../prawne/\">Termini e privacy</a>", tos: "Creando un account accetti i <a href=\"../prawne/#regulamin\" target=\"_blank\" rel=\"noopener\">Termini</a> e l'<a href=\"../prawne/#prywatnosc\" target=\"_blank\" rel=\"noopener\">Informativa sulla privacy</a> (in polacco)."});
 const PLX = {e1:"Nieprawidłowy e-mail lub hasło.",e2:"Najpierw potwierdź adres e-mail (sprawdź skrzynkę).",e3:"Wpisz e-mail i hasło.",e4:"Nie udało się połączyć. Spróbuj ponownie.",busy:"Loguję…",reg:"Załóż konto",rt:"Załóż konto",rs:"Wybierz nick, żeby znajomi Cię znaleźli, i podaj e-mail oraz hasło.",lnk:"Nick",rgo:"Załóż konto",lsw1:"Nie masz konta? Załóż konto",lsw2:"Masz już konto? Zaloguj się",busy2:"Zakładam konto…",e5:"Nick: 3–20 znaków, małe litery, cyfry, _ lub -.",e6:"Ten nick jest już zajęty.",e7:"Hasło: minimum 6 znaków.",e8:"Podaj poprawny adres e-mail.",e9:"Konto z tym e-mailem już istnieje. Zaloguj się.",e10:"Konto utworzone. Potwierdź adres e-mail (sprawdź skrzynkę) i zaloguj się."};
 const PL = {}; document.querySelectorAll("[data-t]").forEach(e => PL[e.dataset.t] = e.innerHTML);
 Object.assign(PL, PLX); PL.c2w = "Karta ośrodka: kilometry tras, oceny i notatki z każdej wizyty."; Object.assign(PL, {a1: "Mapa z zaznaczonymi ośrodkami", a2: "Karta ośrodka ze szlakami i ocenami", a3: "Wyjazd z kosztami podzielonymi między znajomych"}); PL.hint0 = "Dotknij kropek, w których byłeś."; PL.hint1 = "Tak dalej, ślad idzie za Tobą.";
@@ -309,7 +313,7 @@ const $i = id => document.getElementById(id), applyT = id => { const e = $i(id);
 function setReg(on) {
   regMode = on; lerr.textContent = "";
   [["lgt", on ? "rt" : "lt"], ["lgs", on ? "rs" : "ls"], ["lgo", on ? "rgo" : "lgo"], ["lsw", on ? "lsw2" : "lsw1"]].forEach(([id, k]) => { $i(id).dataset.t = k; applyT(id); });
-  $i("lnw").hidden = !on; $i("lpw").autocomplete = on ? "new-password" : "current-password";
+  $i("lnw").hidden = !on; $i("ltos").hidden = !on; $i("lpw").autocomplete = on ? "new-password" : "current-password";
 }
 function openDlg(on) { setReg(on); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); $i(on ? "lnk" : "lem").focus(); }
 $i("login").onclick = () => openDlg(false);
