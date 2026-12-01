@@ -74,6 +74,7 @@ function szCard(){
   if (!a.length) return `<div class="card"><h3>Ranking szarlotek</h3><div class="sub">Przy szlakach do schronisk w Polsce zaznacz „Jadłem” i oceń szarlotkę. Tu pojawi się ranking.</div></div>`;
   return `<div class="card"><h3>Ranking szarlotek</h3><div class="sub">Zjedzonych: ${a.length}</div><table>` + a.map(x => `<tr><td>${esc(x.k)}</td><td class="r" style="color:var(--warn)">${x.r ? "★".repeat(x.r) : "bez oceny"}</td></tr>`).join("") + `</table></div>`;
 }
+let comKind = {cv: "h", cp: "h"}; /* ranking społeczności latem: h = szlaki (domyślnie), p = miejsca */
 function renderStats(){
   const s = stats(), W = MODE === "w";
   const vis = R.filter(r => isVis(r.id));
@@ -85,8 +86,9 @@ function renderStats(){
   const OPTS = W
     ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["kmr", "Najwięcej km przejechanych"], ["days", "Najwięcej dni na nartach"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
     : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
-  const COPTS = W ? [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cr", "Najwyżej oceniane"], ["cn", "Najwięcej ocen"], ["cw", "Najpopularniejsze (byli + planują)"]] : [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cw", "Najpopularniejsze (byli + planują)"], ["chv", "Najwięcej osób było: szlaki"], ["chp", "Najczęściej planowane: szlaki"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"], ["cn", "Najwięcej ocen miejsc"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["chn", "Najwięcej ocen szlaków"], ["cs", "Szarlotki (ranking ogólny)"]];
+  const COPTS = W ? [["cv", "Najpopularniejsze"], ["cp", "Najczęściej planowane"], ["cr", "Najwyżej oceniane"], ["cn", "Najwięcej ocen"]] : [["ch", "Najwyżej oceniane szlaki"], ["cv", "Najpopularniejsze"], ["cp", "Najczęściej planowane"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"], ["cn", "Najwięcej ocen miejsc"]] : []), ["chn", "Najwięcej ocen szlaków"], ["cs", "Szarlotki (ranking ogólny)"]];
   const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
+  if (com) { const old = statRank[ck], lg = {chv: "cv", chp: "cp", cw: "cv"}[old]; if (lg) { if (!W) comKind[lg] = old === "cw" ? "p" : "h"; statRank[ck] = lg; } }
   if (!OP.some(o => o[0] === statRank[com ? ck : MODE])) statRank[com ? ck : MODE] = OP[0][0];
   const pick = statRank[com ? ck : MODE]; if (com) loadCommunity();
   const by = {}; R.forEach(r => { const c = r.c.split(",")[0]; (by[c] = by[c] || {t:0, v:0, m:0}); by[c].t++; if (isVis(r.id)) { by[c].v++; by[c].m += W ? r.k : hd(r); } });
@@ -114,12 +116,15 @@ function renderStats(){
   else if (pick === "year") rankBody = tb(["Rok", W ? "Wizyty" : "Miejsca"], Object.keys(years).sort().reverse().map(y => `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y],"wizyta","wizyty","wizyt") : plur(years[y],"miejsce","miejsca","miejsc")}</td></tr>`));
   if (com) {
     const cm = COM[MODE], pl = x => plur(x, "osoba", "osoby", "osób"), ctb = (h, rows, empty) => rows.length ? tb(h, rows) : `<div class="sub">${empty}</div>`;
+    const hikePop = k => { const ch = COMH;
+      if (!ch) return skel(6); if (ch.err) return `<div class="sub">Ranking szlaków wymaga uruchomienia pliku social10.sql w Supabase.</div>`;
+      const rows = []; R.forEach(r => { const m = ch[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({h: r.hikes[i], r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"]}); }); });
+      return ctb(["#  Szlak / miejsce", k === "v" ? "Byli" : "Planują"], rows.sort((a, b) => b.n - a.n || b.o - a.o || a.h.n.localeCompare(b.h.n, "pl")).slice(0, 50).map((x, i) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`), k === "v" ? "Jeszcze nikt z publicznych kont nie odhaczył tu szlaków." : "Jeszcze nikt z publicznych kont nie zaplanował tu szlaków."); };
     if (!cm) rankBody = skel(6);
     else if (cm.err) rankBody = `<div class="sub">Ranking społeczności nie jest jeszcze włączony. Właściciel apki musi uruchomić plik SQL w Supabase.</div>`;
+    else if ((pick === "cv" || pick === "cp") && !W && comKind[pick] === "h") rankBody = hikePop(pick === "cv" ? "v" : "p");
     else if (pick === "cv" || pick === "cp") { const k = pick === "cv" ? "v" : "p", rows = R.filter(r => cm[r.id] && cm[r.id][k] > 0).sort((a, b) => cm[b.id][k] - cm[a.id][k] || (cm[b.id][k === "v" ? "p" : "v"] - cm[a.id][k === "v" ? "p" : "v"]) || a.n.localeCompare(b.n, "pl")).slice(0, 50);
       rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), pick === "cv" ? "Byli" : "Planują"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${cm[r.id][k]} ${pl(cm[r.id][k])}</td></tr>`), pick === "cv" ? "Jeszcze nikt z publicznych kont nie zaznaczył tu odwiedzin." : "Jeszcze nikt z publicznych kont nie dodał tu planów."); }
-    else if (pick === "cw") { const rows = R.filter(r => cm[r.id] && cm[r.id].v + cm[r.id].p > 0).sort((a, b) => (cm[b.id].v + cm[b.id].p) - (cm[a.id].v + cm[a.id].p) || cm[b.id].v - cm[a.id].v || a.n.localeCompare(b.n, "pl")).slice(0, 50);
-      rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Byli / planują"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${cm[r.id].v} / ${cm[r.id].p}</td></tr>`), "Jeszcze nikt z publicznych kont nie zaznaczył tu wizyt ani planów."); }
     else if (pick === "cn") { const rr = RATE[MODE] || {}, rows = R.filter(r => rr[r.id] && rr[r.id].n > 0).sort((a, b) => rr[b.id].n - rr[a.id].n || rr[b.id].a - rr[a.id].a).slice(0, 50);
       rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocen"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${rr[r.id].n} <span class="small">(★ ${fmtAvg(rr[r.id].a)})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił miejsc."); }
     else if (pick === "chn") { const hr = []; R.forEach(r => { const m = RATEH[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({h: r.hikes[i], r, a: m[i].a, n: m[i].n}); }); });
@@ -128,10 +133,6 @@ function renderStats(){
       rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Średnia"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(rr[r.id].a)}</span> <span class="small">(${rr[r.id].n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił miejsc."); }
     else if (pick === "cs") { const cp = COMP; if (!cp) rankBody = skel(6); else if (cp.err) rankBody = `<div class="sub">Ranking szarlotek wymaga uruchomienia pliku SQL w Supabase.</div>`;
       else rankBody = ctb(["#  Szarlotka", "Średnia"], cp.slice().sort((a, b) => (a.a == null) - (b.a == null) || (b.a || 0) - (a.a || 0) || b.nr - a.nr || b.ate - a.ate || a.n.localeCompare(b.n, "pl")).map((x, i) => `<tr><td>${i + 1}. ${esc(x.n)}<div class="small">${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}jadło: ${x.ate}</div></td><td class="r">${x.a == null ? `<span class="small">bez ocen</span>` : `<span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.nr})</span>`}</td></tr>`), "Jeszcze nikt z publicznych kont nie zaznaczył szarlotki."); }
-    else if (pick === "chv" || pick === "chp") { const k = pick === "chv" ? "v" : "p", ch = COMH;
-      if (!ch) rankBody = skel(6); else if (ch.err) rankBody = `<div class="sub">Ranking szlaków wymaga uruchomienia pliku social10.sql w Supabase.</div>`;
-      else { const rows = []; R.forEach(r => { const m = ch[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({h: r.hikes[i], r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"]}); }); });
-        rankBody = ctb(["#  Szlak / miejsce", pick === "chv" ? "Byli" : "Planują"], rows.sort((a, b) => b.n - a.n || b.o - a.o || a.h.n.localeCompare(b.h.n, "pl")).slice(0, 50).map((x, i) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`), pick === "chv" ? "Jeszcze nikt z publicznych kont nie odhaczył tu szlaków." : "Jeszcze nikt z publicznych kont nie zaplanował tu szlaków."); } }
     else { const hr = []; R.forEach(r => { const m = RATEH[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({h: r.hikes[i], r, a: m[i].a, n: m[i].n}); }); });
       rankBody = ctb(["#  Szlak / miejsce", "Średnia"], hr.sort((a, b) => b.a - a.a || b.n - a.n).slice(0, 50).map((x, i) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił szlaków."); }
   }
@@ -154,7 +155,7 @@ function renderStats(){
   $("stats").innerHTML = `
     <div class="big">${cards.map(c => `<div class="card"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join("")}</div>
     ${W ? `<div class="card"><h3>Sezony narciarskie</h3>${seBody()}</div>` : ""}
-    <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
+    <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}${com && !W && (pick === "cv" || pick === "cp") ? `<div class="seg" id="rkkind" style="margin-bottom:8px"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
     ${rankCard}</div>
     <div class="card"><h3>Udostępnij i eksportuj</h3>
       <div class="sub">Obraz do wrzucenia na TikToka/Instagram oraz pliki z Twoimi miejscami do map.</div>
@@ -177,6 +178,7 @@ function renderStats(){
   document.querySelectorAll("#stats .senmap").forEach(b => b.onclick = () => { const o = SE[b.dataset.s]; if (!o) return; const items = routeOrder(R.filter(r => o.p[r.id]).map(r => ({r, stays: o.p[r.id]})));
     OUTF = new Set(items.map(i => i.r.id)); SEAROUTE = {set: OUTF, items}; show("mapa"); try { renderAll(); } catch (e) {} setTimeout(() => rtFit(items), 150); toast(seLab(+b.dataset.s) + ": " + items.length + " " + plur(items.length, "ośrodek", "ośrodki", "ośrodków") + " w kolejności wizyt (Pokaż wszystko = reset)"); });
   document.querySelectorAll("#stats .senimg").forEach(b => b.onclick = () => { const o = periodOptions().find(x => x.v === "s" + b.dataset.s); if (o) openShare("period", o); });
+  { const kd = $("rkkind"); if (kd) kd.onclick = e => { const b = e.target.closest("button"); if (!b) return; comKind[pick] = b.dataset.k; renderStats(); }; }
   $("rkpick").onchange = e => { statRank[com ? ck : MODE] = e.target.value; renderStats(); };
   { const pm = $("pgmore"); if (pm) pm.onclick = () => { RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE]; renderStats(); }; }
   { const mb = $("rkmore"); if (mb) mb.onclick = () => { RKOPEN[mb.dataset.k] = !RKOPEN[mb.dataset.k]; renderStats(); }; }
