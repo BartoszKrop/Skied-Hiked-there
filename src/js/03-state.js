@@ -81,9 +81,9 @@ async function attachUser(user){
     if (RO) { store.mode = "local"; setSaveState("podgląd profilu @" + RO.username); updateAcct(); renderRoBar(); roRel(); renderStats(); return; }
     const empty = !Object.keys(rv).length && !Object.keys(rh).length;   // pierwsze logowanie: dane gościa przechodzą na konto; potem konto jest jedynym źródłem
     if (!empty) { wVisits = rv; sVisits = rh; } if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips; if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs; if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
-    syncVisits(); store.mode = "sb"; wipeLocal(); store.rev = r.data ? r.data.updated_at : "";
+    syncVisits(); store.mode = "sb"; authPending = false; showAll = autoAll(); wipeLocal(); store.rev = r.data ? r.data.updated_at : "";
     dirty = true; await flush(); { const nk = String(um.nick || "").toLowerCase(); if (nk && !store.prof.username) { try { const sr = await sb.from("profiles").update({username: nk}).eq("user_id", user.id); if (!sr.error) store.prof.username = nk; else toast(sr.error.code === "23505" ? "Nick @" + nk + " jest już zajęty, ustaw inny w koncie" : "Nie udało się ustawić nicku"); } catch (e) {} } } renderAll(); updateAcct(); closeAccount(); loadFriendsData(); loadShared(true).then(() => tryJoin()); socStart(); socRealtime();
-  } catch(e){ store.mode = "local"; setSaveState("zalogowano, ale sync nie działa: " + String((e && (e.message || e.code)) || e).slice(0,90)); renderAll(); updateAcct(); closeAccount(); }
+  } catch(e){ authReady(); store.mode = "local"; setSaveState("zalogowano, ale sync nie działa: " + String((e && (e.message || e.code)) || e).slice(0,90)); renderAll(); updateAcct(); closeAccount(); }
 }
 async function refreshSb(){
   if (store.mode !== "sb") return;
@@ -140,6 +140,11 @@ let FRD = {};
 try { ["skibeen.vb", "sht-lgoff", "sht-showfr"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
 let showFr = false; try { showFr = localStorage.getItem("sht-showfr") === "1"; } catch (e) {}
 function frIds(){ if (frIds._k !== FRD || frIds._m !== MODE) { const st = new Set(); Object.keys(FRD).forEach(f => { const m = MODE === "w" ? FRD[f].visits : FRD[f].hvisits; m && Object.keys(m).forEach(id => { if (m[id] && m[id].s === "v") st.add(id); }); }); frIds._k = FRD; frIds._m = MODE; frIds._s = st; } return frIds._s; }
+/* Przy starcie z zapisaną sesją konta dane przychodzą z opóźnieniem: do tego czasu (authPending) nie wolno uznać, że „nic nie jest odznaczone”, bo mapa pokazałaby wszystkie miejsca. showAll włącza się samo tylko gdy dane są wczytane i naprawdę nic nie odznaczono (autoAll). */
+let authPending = false; try { authPending = !RO && Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (e) {}
+const autoAll = () => !RO && !authPending && !R.some(r => marked(r.id));
+const authReady = () => { if (!authPending) return; authPending = false; try { showAll = autoAll(); mapRefresh(); } catch (e) {} };
+if (authPending) setTimeout(authReady, 10000);
 let lgOff = new Set(); try { lgOff = new Set((localStorage.getItem("sht-lgoff") || "").split(",").filter(Boolean)); } catch (e) {}
 let frMode = false; const frOff = new Set(), FRC = {A: "#2dd4bf", B: "#e6f46a", C: "#c58bff", D: "#ff7eb6"};
 function frCat(id){
@@ -224,13 +229,14 @@ async function initSb(){
   sb.auth.onAuthStateChange((ev, ses) => {
     if (ev === "PASSWORD_RECOVERY") { setTimeout(openRecovery, 300); }
     if (ses && ses.user && store.uid !== ses.user.id) setTimeout(() => attachUser(ses.user), 0);
-    else if (!ses && !RO && (store.mode === "sb" || store.authed)) { store.mode = "local"; store.authed = false; store.uid = null; store.name = ""; SOC.friends = []; SOC.inReq = []; SOC.outReq = []; SOC.inInv = []; SOC.outInv = []; SOC.notes = []; SOC.seen = false; SOC.sig = ""; SOC.fsig = ""; try { if (SOC.rt) { store.sb.removeChannel(SOC.rt); SOC.rt = null; } } catch(e){} wipeLocal(); wVisits = {}; sVisits = {}; syncVisits(); closeSheet(); setSaveState("wylogowano · bez konta dane zapisują się tylko w tej przeglądarce"); renderAll(); updateAcct(); }
+    else if (!ses) authReady();
+    if (!ses && !RO && (store.mode === "sb" || store.authed)) { store.mode = "local"; store.authed = false; store.uid = null; store.name = ""; SOC.friends = []; SOC.inReq = []; SOC.outReq = []; SOC.inInv = []; SOC.outInv = []; SOC.notes = []; SOC.seen = false; SOC.sig = ""; SOC.fsig = ""; try { if (SOC.rt) { store.sb.removeChannel(SOC.rt); SOC.rt = null; } } catch(e){} wipeLocal(); wVisits = {}; sVisits = {}; syncVisits(); closeSheet(); setSaveState("wylogowano · bez konta dane zapisują się tylko w tej przeglądarce"); renderAll(); updateAcct(); }
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullSb(); });
 }
 async function initStore(){
   if (SBC && window.supabase) return initSb();
-  loadLocal(); renderAll();
+  loadLocal(); authReady(); renderAll();
   try {
     const user = await useCap("user"), db = await useCap("db");
     if (!user || !db) { setSaveState("zapis: ta przeglądarka"); return; }
