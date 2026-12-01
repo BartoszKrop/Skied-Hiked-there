@@ -3,7 +3,7 @@ function openFriends(){
   const h = friendsCard(), ov = ovBox(), fr = SOC.ov === "friends"; SOC.ov = "friends"; ov.innerHTML = h; ov.classList.toggle("full", h.includes("fcard")); bindFriends();
   if (!fr) try { history.pushState({fov: 1}, ""); } catch(e){}   // systemowe „wstecz" zamyka pełnoekranowych Obserwowanych
 }
-window.addEventListener("popstate", () => { if (SOC.ov === "friends") closeAccount(); });
+window.addEventListener("popstate", () => { if (PC.open || PC.pop) return; if (SOC.ov === "friends") closeAccount(); });
 function openAccount(){
   SOC.ov = "";
   const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();

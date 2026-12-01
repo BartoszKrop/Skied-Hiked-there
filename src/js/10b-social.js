@@ -140,7 +140,7 @@ function nIcon(k, ref){
   const m = {follow: ["user", "a"], friend_ok: ["check", "o"], trip_ok: ["check", "o"], trip_inv: ["users", "a"], trip_comment: ["chat", "t"], trip_cost: ["wallet", "t"], trip_item: ["pin", "t"], trip_edit: ["plane", "t"], outing_req: ["users", "a"], outing_ok: ["check", "o"], outing_join: ["users", "t"]}[k] || ["note", "t"];
   return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
 }
-function nFmt(t){ return esc(t || "").replace(/@([\w.\-]+)/g, "<b>@$1</b>").replace(/„([^”]*)”/g, '<b class="ntr">„$1”</b>'); }
+function nFmt(t){ return esc(t || "").replace(/@([\w.\-]+)/g, '<b class="nick" data-u="$1">@$1</b>').replace(/„([^”]*)”/g, '<b class="ntr">„$1”</b>'); }
 const NCAT = {z: ["Znajomi", k => k === "follow" || k === "friend_ok" || k === "friend_req"], w: ["Wyjazdy", k => /^trip_/.test(k)], o: ["Wyjścia", k => /^outing_/.test(k)]};
 function inboxCard(){
   const cat = SOC.cat && NCAT[SOC.cat] ? SOC.cat : "", inCat = k => !cat || NCAT[cat][1](k);
@@ -203,7 +203,7 @@ function bindFriends(){
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   { const sh = $("fshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username); }
   document.querySelectorAll("#ftabs button").forEach(b => b.onclick = () => { SOC.ftab = b.dataset.t; openFriends(); });
-  document.querySelectorAll("#acctov .frc[data-go]").forEach(b => b.onclick = () => openProfile(b.dataset.go));
+  document.querySelectorAll("#acctov .frc[data-go]").forEach(b => b.onclick = () => openPerson(b.dataset.go));
   document.querySelectorAll("#acctov .frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
   const reopen = q => { openFriends(); if (q) { $("fsq").value = q; $("fsgo").click(); } }, curq = () => ($("fsq") && $("fsq").value) || "";
   document.querySelectorAll("#acctov .ffl").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_follower", {uname: b.dataset.u}); await socLoad(); reopen(q); });
@@ -216,7 +216,7 @@ function bindFriends(){
       m.innerHTML = (r.data || []).length ? r.data.map(x => { const u = String(x.username).toLowerCase(), isF = SOC.friends.includes(u), out = SOC.outReq.find(y => String(y.to_name).toLowerCase() === u);
         const act = isF ? `<button class="btn sm ffr2" data-u="${esc(u)}">Obserwujesz ✓</button>` : out ? `<button class="btn sm ffr2" data-u="${esc(u)}">Wysłano · anuluj</button>` : store.authed ? `<button class="btn sm pri fiv" data-u="${esc(u)}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>` : "";
         return fRow(x.username, act, x.is_public === false ? "konto prywatne " + IC.lock : "", x.is_public !== false || isF); }).join("") : `<div class="small">Nikogo nie znaleziono.</div>`;
-      m.querySelectorAll(".frc[data-go]").forEach(b => b.onclick = () => openProfile(b.dataset.go)); m.querySelectorAll(".frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
+      m.querySelectorAll(".frc[data-go]").forEach(b => b.onclick = () => openPerson(b.dataset.go)); m.querySelectorAll(".frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
       m.querySelectorAll(".fiv").forEach(b => b.onclick = async () => { b.disabled = true; await sendFriendReq(b.dataset.u); reopen(q); });
       m.querySelectorAll(".ffr2").forEach(b => b.onclick = async () => { b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
     } catch(e){ m.innerHTML = `<div class="small">${esc("Nie udało się wyszukać: " + String((e && e.message) || e).slice(0,70))}</div>`; } };

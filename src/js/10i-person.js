@@ -1,0 +1,141 @@
+/* === karta osoby (@nick): profil, mapa, staty, liczniki Obserwujący/Obserwowani i obserwowanie, bez przeładowania strony; wspólne wejście ze wszystkich kliknięć w nick (`openPerson`). Pełna interaktywna mapa to nadal `openProfile` (przeładowanie z #u/nick) === */
+const PC = {open: false, pop: 0, u: "", d: undefined, cnt: undefined, tab: "p", mode: "w", lst: null, stack: []};
+const pLow = x => String(x || "").toLowerCase(), pMe = () => pLow(store && store.prof && store.prof.username);
+const pT = s => esc(tr(s));
+const pStars = n => "★".repeat(n) + "☆".repeat(5 - n);
+const pHas = (d, m) => !!d && Object.values((m === "w" ? d.visits : d.hvisits) || {}).some(e => e && e.s === "v");
+
+/* statystyki cudzych wizyt (bez globalnych `visits`/`R`, żeby nie ruszać stanu własnej mapy) */
+function pcCalc(d, W){
+  const V = (W ? d.visits : d.hvisits) || {}, byId = W ? byIdW : byIdS, places = [], cs = {};
+  let plans = 0, stays = 0, days = 0, km = 0, vm = 0, hikes = 0;
+  for (const id in V) { const e = V[id], r = byId[id]; if (!e || !r) continue;
+    if (e.s === "p") { plans++; continue; } if (e.s !== "v") continue;
+    const st = e.stays || [], dn = Object.keys(e.done || {}).length;
+    let last = 0, dd = 0; st.forEach(x => { stays++; days += +x.d || 0; dd += +x.d || 0; km += +x.km || 0; vm = Math.max(vm, +x.vm || 0); last = Math.max(last, (+x.y || 0) * 100 + (+x.m || 0)); }); hikes += dn;
+    r.c.split(",").forEach(c => { cs[c] = (cs[c] || 0) + 1; });
+    places.push({r, e, last, cnt: W ? (dd || st.length) : dn, dd, stn: st.length});
+  }
+  const ks = Object.keys(cs).sort((a, b) => cs[b] - cs[a] || a.localeCompare(b));
+  return {places, plans, stays, days, km, vm, hikes, cs, ks,
+    recent: places.slice().sort((a, b) => b.last - a.last).filter(x => x.last).slice(0, 6),
+    top: places.filter(x => x.e.r > 0).sort((a, b) => b.e.r - a.e.r || b.cnt - a.cnt).slice(0, 5),
+    most: places.filter(x => x.cnt > 0).sort((a, b) => b.cnt - a.cnt).slice(0, 5)};
+}
+const pcWhen = x => { const y = Math.floor(x.last / 100), m = x.last % 100; return y ? (m ? String(m).padStart(2, "0") + "." : "") + y : ""; };
+const pcNm = r => esc(String(r.n).split(/\s[-–]\s|\s?\(/)[0].trim());
+
+function pcBox(){
+  let o = $("pcbg"); if (o) return o;
+  o = document.createElement("div"); o.id = "pcbg"; o.innerHTML = '<div id="pc" role="dialog" aria-modal="true"></div>'; document.body.append(o);
+  o.addEventListener("click", e => { if (e.target === o) closePerson(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && PC.open) closePerson(); });
+  window.addEventListener("popstate", () => { if (PC.pop) { PC.pop = 0; return; } if (PC.open) { PC.open = false; o.classList.remove("on"); } });
+  return o;
+}
+function closePerson(){
+  if (!PC.open) return; PC.open = false; const o = $("pcbg"); if (o) o.classList.remove("on");
+  if (history.state && history.state.pc) { PC.pop = 1; try { history.back(); } catch (e) { PC.pop = 0; } }
+}
+function openPerson(u, push){
+  u = pLow(u).replace(/^@/, ""); if (!u) return;
+  if (!(store && store.sb)) { openProfile(u); return; }
+  if (PC.open && push) PC.stack.push({u: PC.u, tab: PC.tab, mode: PC.mode}); else if (!PC.open) PC.stack = [];
+  PC.u = u; PC.tab = "p"; PC.mode = MODE; PC.lst = null; PC.d = undefined; PC.cnt = undefined;
+  const o = pcBox(); if (!PC.open) { PC.open = true; try { history.pushState({pc: 1}, ""); } catch (e) {} } o.classList.add("on");
+  try { hideNickPop(); } catch (e) {}
+  pcRender(); pcLoad(u);
+}
+async function pcLoad(u){
+  const mine = u === pMe() && !RO;
+  const jd = mine ? Promise.resolve({visits: wVisits, hvisits: sVisits}) : store.sb.rpc("get_friend_profile", {uname: u}).then(r => (r.error || !r.data) ? null : {visits: migrate(cloneJ(r.data.visits)), hvisits: migrate(cloneJ(r.data.hvisits))}).catch(() => null);
+  const jc = mine ? Promise.resolve({followers: SOC.followers.length, following: SOC.friends.length, is_public: !store.prof || store.prof.is_public !== false}) : store.sb.rpc("get_follow_counts", {uname: u}).then(r => r.error ? false : r.data).catch(() => false);
+  const [d, c] = await Promise.all([jd, jc]);
+  if (PC.u !== u) return;
+  PC.d = d; PC.cnt = c;
+  if (d && !pHas(d, PC.mode) && pHas(d, PC.mode === "w" ? "s" : "w")) PC.mode = PC.mode === "w" ? "s" : "w";   // brak miejsc w bieżącym trybie, a w drugim są: pokaż drugi
+  pcRender();
+}
+async function pcFollow(){
+  const u = PC.u;
+  if (!(store.authed && store.sb)) { closePerson(); openAccount(); return; }
+  const isF = (SOC.friends || []).map(pLow).includes(u), pend = (SOC.outReq || []).some(r => pLow(r.to_name) === u), b = $("pcfol"); if (b) b.disabled = true;
+  if (isF || pend) await socAct("remove_friend", {uname: u}); else await sendFriendReq(u);
+  await socLoad(); try { loadFriendsData(); } catch (e) {}
+  try { if (curId) renderSheet(); renderList(); } catch (e) {}
+  if (PC.u === u) pcLoad(u);
+}
+async function pcOpenList(kind){
+  const u = PC.u; PC.lst = {kind, rows: undefined}; pcRender();
+  let rows = null;
+  if (u === pMe() && !RO) rows = (kind === "followers" ? SOC.followers : SOC.friends).map(pLow);
+  else { try { const r = await store.sb.rpc("get_follow_list", {uname: u, kind}); if (r.error) throw r.error; rows = r.data; } catch (e) { rows = false; } }
+  if (PC.u !== u || !PC.lst || PC.lst.kind !== kind) return; PC.lst.rows = rows; pcRender();
+}
+
+function pcTiles(S, W){
+  const t = (n, l) => `<div class="tile"><b>${n}</b><span>${pT(l)}</span></div>`;
+  return `<div class="tiles">${t(S.places.length, W ? "ośrodków" : "miejsc")}${t(S.ks.length, "krajów")}${W ? (S.days > 0 ? t(S.days, "dni na nartach") : t(S.stays, "wizyt")) + (S.km > 0 ? t(Math.round(S.km), "km przejechane") : "") + (S.vm > 0 ? t(Math.round(S.vm), "km/h max") : "") : t(S.hikes, "szlaków")}${S.plans ? t(S.plans, "w planach") : ""}</div>`;
+}
+const pcRow = (r, sub, e) => `<div class="pcl"><span class="pcf">${flag(r.c.split(",")[0])}</span><div class="nbd"><div class="fnm">${pcNm(r)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div>${e && e.r ? `<span class="pcs">${pStars(e.r)}</span>` : ""}</div>`;
+function pcBody(){
+  const d = PC.d, W = PC.mode === "w", S = pcCalc(d, W);
+  const seg = `<div class="seg pcm"><button data-m="w" class="${W ? "on" : ""}">${pT("Zima")}</button><button data-m="s" class="${W ? "" : "on"}">${pT("Lato")}</button></div>`;
+  if (!S.places.length && !S.plans) return seg + `<div class="fempty">${IC.eye || ""}<div>${pT(W ? "Brak zaznaczonych ośrodków." : "Brak zaznaczonych miejsc.")}</div></div>`;
+  if (PC.tab === "m") {
+    return seg + (S.places.length ? `<canvas id="pcmap" width="720" height="450"></canvas><div class="small" style="margin:8px 2px">${S.places.length} ${pT("zaznaczonych")} · ${S.ks.length} ${pT("krajów")}</div>` : `<div class="fempty"><div>${pT("Brak odwiedzonych miejsc na mapie.")}</div></div>`)
+      + `<button class="btn" id="pcfull" style="width:100%;margin-top:6px">${pT("Otwórz pełną mapę")} @${esc(PC.u)} ↗</button>`;
+  }
+  if (PC.tab === "s") {
+    const mx = Math.max(1, ...S.ks.map(c => S.cs[c]));
+    return seg + pcTiles(S, W)
+      + (S.ks.length ? `<div class="sech">${pT("Kraje")}</div>${S.ks.slice(0, 8).map(c => `<div class="pcb2"><span class="pcf">${flag(c)}</span><span class="pcc">${esc(cname(c))}</span><span class="pcbar"><i style="width:${Math.round(S.cs[c] / mx * 100)}%"></i></span><b>${S.cs[c]}</b></div>`).join("")}${S.ks.length > 8 ? `<div class="small" style="margin:4px 2px">+${S.ks.length - 8} ${pT("krajów")}</div>` : ""}` : "")
+      + (S.top.length ? `<div class="sech">${pT("Najwyżej oceniane")}</div>${S.top.map(x => pcRow(x.r, "", x.e)).join("")}` : "")
+      + (S.most.length ? `<div class="sech">${pT(W ? "Najwięcej dni" : "Najwięcej szlaków")}</div>${S.most.map(x => pcRow(x.r, x.cnt + " " + tr(W ? (x.dd ? "dni" : "wizyt") : "szlaków"))).join("")}` : "");
+  }
+  return seg + pcTiles(S, W)
+    + (S.ks.length ? `<div class="pcfl">${S.ks.slice(0, 14).map(c => `<span title="${esc(cname(c))}">${flag(c)}</span>`).join("")}${S.ks.length > 14 ? `<small>+${S.ks.length - 14}</small>` : ""}</div>` : "")
+    + (S.recent.length ? `<div class="sech">${pT("Ostatnio")}</div>${S.recent.map(x => pcRow(x.r, pcWhen(x), x.e)).join("")}` : (S.places.length ? `<div class="sech">${pT(W ? "Ośrodki" : "Miejsca")}</div>${S.places.slice(0, 6).map(x => pcRow(x.r, "", x.e)).join("")}` : ""));
+}
+function pcList(){
+  const L = PC.lst, ttl = L.kind === "followers" ? "Obserwujący" : "Obserwowani", me = pMe(), fol = (SOC.friends || []).map(pLow);
+  let h = `<button class="pclb" id="pclb">‹ ${pT("Wróć do karty")}</button><div class="sech" style="margin-top:6px">${pT(ttl)}</div>`;
+  if (L.rows === undefined) h += `<div class="small">${pT("Wczytuję…")}</div>`;
+  else if (L.rows === false) h += `<div class="small">${pT("Lista niedostępna (wymaga social9.sql w Supabase).")}</div>`;
+  else if (L.rows === null) h += `<div class="fempty">${IC.lock || ""}<div>${pT("Lista jest ukryta: konto prywatne.")}</div></div>`;
+  else if (!L.rows.length) h += `<div class="fempty">${IC.users || ""}<div>${pT(L.kind === "followers" ? "Nikt jeszcze nie obserwuje tej osoby." : "Ta osoba nikogo jeszcze nie obserwuje.")}</div></div>`;
+  else h += L.rows.map(n => `<div class="pcr" data-u="${esc(n)}">${fAv(n)}<div class="nbd"><div class="fnm">@${esc(n)}</div></div>${n === me ? `<span class="tm">${pT("To Ty")}</span>` : fol.includes(n) ? `<span class="tm">${pT("obserwujesz")} ✓</span>` : ""}<span class="pcg">›</span></div>`).join("");
+  return h;
+}
+function pcRender(){
+  const o = pcBox(), el = $("pc"), u = PC.u, me = pMe(), mine = u === me && !RO && !!me, d = PC.d, c = PC.cnt, L = PC.lst;
+  const isF = (SOC.friends || []).map(pLow).includes(u), pend = (SOC.outReq || []).some(r => pLow(r.to_name) === u), fm = (SOC.followers || []).map(pLow).includes(u) || !!(c && c.follows_me);
+  const priv = c && c.is_public === false, nf = c ? c.followers : null, ng = c ? c.following : null;
+  const act = mine ? `<button class="btn" id="pcshare" style="width:100%">${IC.share || ""} ${pT("Wyślij link do mojej mapy")}</button>`
+    : !store.authed ? `<button class="btn pri" id="pcfol" style="width:100%">${pT("Zaloguj się, żeby obserwować")}</button>`
+    : isF ? `<button class="btn" id="pcfol" style="width:100%">${pT("Obserwujesz")} ✓ · ${pT("przestań")}</button>`
+    : pend ? `<button class="btn" id="pcfol" style="width:100%">${pT("Wysłano prośbę · anuluj")}</button>`
+    : `<button class="btn pri" id="pcfol" style="width:100%">${pT(priv ? "Poproś o obserwowanie" : "Obserwuj")}</button>`;
+  let body;
+  if (L) body = pcList();
+  else if (d === undefined) body = `<div class="small" style="padding:18px 2px">${pT("Wczytuję…")}</div>`;
+  else if (d === null) body = c === null ? `<div class="fempty">${IC.user || ""}<div>${pT("Nie znaleziono użytkownika.")}</div></div>`
+    : `<div class="fempty">${IC.lock || ""}<div>${pT(pend ? "Prośba wysłana. Mapę i statystyki zobaczysz po akceptacji." : "Konto prywatne. Mapę i statystyki zobaczysz po zaakceptowaniu Twojej prośby o obserwowanie.")}</div></div>`;
+  else body = pcBody();
+  const tabs = d && !L ? `<div class="pct">${[["p", "Profil"], ["m", "Mapa"], ["s", "Staty"]].map(([k, l]) => `<button data-t="${k}" class="${PC.tab === k ? "on" : ""}">${pT(l)}</button>`).join("")}</div>` : "";
+  const cn = (k, n, l) => `<button class="pcn" data-l="${k}"><b>${n == null ? "–" : n}</b><span>${pT(l)}</span></button>`;
+  el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:17px">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div></div>
+    ${c || mine ? `<div class="pcnt">${cn("followers", nf, "Obserwujący")}${cn("following", ng, "Obserwowani")}</div>` : ""}
+    <div class="pcact">${act}</div><div class="pcb">${body}</div>${tabs}`;
+  const q = s => el.querySelector(s), qa = s => el.querySelectorAll(s);
+  q("#pcx").onclick = () => { if (PC.stack.length) { const s = PC.stack.pop(); PC.u = s.u; PC.tab = s.tab; PC.mode = s.mode; PC.lst = null; PC.d = undefined; PC.cnt = undefined; pcRender(); pcLoad(s.u); } else closePerson(); };
+  const f = q("#pcfol"); if (f) f.onclick = pcFollow;
+  const sh = q("#pcshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username);
+  qa(".pcn").forEach(b => b.onclick = () => pcOpenList(b.dataset.l));
+  const lb = q("#pclb"); if (lb) lb.onclick = () => { PC.lst = null; pcRender(); };
+  qa(".pcr").forEach(b => b.onclick = () => openPerson(b.dataset.u, true));
+  qa(".pct button").forEach(b => b.onclick = () => { PC.tab = b.dataset.t; pcRender(); });
+  qa(".pcm button").forEach(b => b.onclick = () => { PC.mode = b.dataset.m; pcRender(); });
+  const fl = q("#pcfull"); if (fl) fl.onclick = () => openProfile(PC.u);
+  const cv = q("#pcmap"); if (cv && d) { const pts = pcCalc(d, PC.mode === "w").places.map(x => x.r), draw = () => { if (!$("pcmap")) return; const g = cv.getContext("2d"); g.clearRect(0, 0, 720, 450); drawMapPanel(g, pts, 0, 0, 720, 450, 7, {}); }; draw(); loadGeo().then(draw).catch(() => {}); }
+}

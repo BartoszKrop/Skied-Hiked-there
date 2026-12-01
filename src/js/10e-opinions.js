@@ -69,16 +69,4 @@ async function likeOpinion(id, author){
   catch(e){ x.liked = was; x.likes += was ? 1 : -1; paintOpinions(id); }
 }
 function hideNickPop(){ const p = $("nickpop"); if (p) p.style.display = "none"; }
-function showNickPop(el, u){
-  let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
-  const lu = String(u).toLowerCase(), isFr = (SOC.friends || []).map(x => String(x).toLowerCase()).includes(lu), pend = (SOC.outReq || []).some(r => String(r.to_name).toLowerCase() === lu), canF = lu !== String((store.prof && store.prof.username) || "").toLowerCase();
-  p.innerHTML = `<div class="nh">@${esc(u)}</div><button data-a="p">${IC.user} Profil</button>${canF ? `<button data-a="f">${isFr ? "✕ Przestań obserwować" : pend ? "✕ Anuluj prośbę" : `${IC.users} Obserwuj (dodaj do znajomych)`}</button>` : ""}`;
-  p.style.display = "flex";
-  const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
-  p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + "px";
-  p.style.top = (r.bottom + 6 + h > window.innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + "px";
-  p.onclick = async e => { const b = e.target.closest("button"); if (!b) return; hideNickPop();
-    if (b.dataset.a === "p") openProfile(u);
-    else { if (!(store.authed && store.sb)) { openAccount(); return; } if (isFr || pend) await socAct("remove_friend", {uname: lu}); else await sendFriendReq(lu); await socLoad(); try { await loadFriendsData(); } catch(e){} if (curId) renderSheet(); renderList(); } };
-}
-document.addEventListener("click", e => { const n = e.target.closest && e.target.closest(".nick"); if (n) { e.stopPropagation(); showNickPop(n, n.dataset.u); return; } if (!e.target.closest || !e.target.closest("#nickpop")) hideNickPop(); }, true);
+document.addEventListener("click", e => { const n = e.target.closest && e.target.closest(".nick"); if (n) { e.stopPropagation(); openPerson(n.dataset.u); return; } if (!e.target.closest || !e.target.closest("#nickpop")) hideNickPop(); }, true);
