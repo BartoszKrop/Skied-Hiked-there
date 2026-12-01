@@ -424,3 +424,6 @@ Object.assign(I18N.it, {"Kurs": "Cambio", "Wyjazd": "Viaggio", "Wydatki": "Spese
 Object.assign(I18N.en, {"pusty dzień": "empty day", "Dla": "For", "Zapłacił(a) ": "Paid by ", "Łącznie ok. ": "Total approx. "});
 Object.assign(I18N.de, {"pusty dzień": "leerer Tag", "Dla": "Für", "Zapłacił(a) ": "Bezahlt von ", "Łącznie ok. ": "Insgesamt ca. "});
 Object.assign(I18N.it, {"pusty dzień": "giorno vuoto", "Dla": "Per", "Zapłacił(a) ": "Pagato da ", "Łącznie ok. ": "In totale circa "});
+Object.assign(I18N.en, {"dostaje": "receives"});
+Object.assign(I18N.de, {"dostaje": "erhält"});
+Object.assign(I18N.it, {"dostaje": "riceve"});
