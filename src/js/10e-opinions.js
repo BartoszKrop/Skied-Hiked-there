@@ -13,12 +13,12 @@ async function loadRatings(force){
     RATE = out; RATEH = oh; renderList(); if (curId) renderSheet();
   } catch(e){}
 }
-const RKOPEN = {}; let COMP = null, compT = 0; let COM = {w: null, s: null}, comT = {w: 0, s: 0}, statScope = (() => { try { return localStorage.getItem("sht_rks") === "c" ? "c" : "m"; } catch (e) { return "m"; } })();
+const RKOPEN = {}; let COMP = null, COMH = null, compT = 0; let COM = {w: null, s: null}, comT = {w: 0, s: 0}, statScope = (() => { try { return localStorage.getItem("sht_rks") === "c" ? "c" : "m"; } catch (e) { return "m"; } })();
 async function loadCommunity(force){
   const md = MODE; if (!(SBC && store && store.sb)) return; if (!force && COM[md] && Date.now() - comT[md] < 300000) return; comT[md] = Date.now();
   try { const r = await store.sb.rpc("get_community_stats", {md}); if (r.error) throw r.error; const o = {}; (r.data || []).forEach(x => { o[x.place_id] = {v: +x.visited, p: +x.planned}; }); COM[md] = o; }
   catch (e) { COM[md] = {err: 1}; }
-  if (md === "s" && (force || !COMP || Date.now() - compT > 300000)) { compT = Date.now(); try { const r = await store.sb.rpc("get_community_pies"); if (r.error) throw r.error; COMP = (r.data || []).map(x => ({n: x.pie, pid: x.place_id, a: x.avg_rating == null ? null : +x.avg_rating, nr: +x.n_rated, ate: +x.n_ate})); } catch (e) { COMP = {err: 1}; } }
+  if (md === "s" && (force || !COMP || Date.now() - compT > 300000)) { compT = Date.now(); try { const r = await store.sb.rpc("get_community_pies"); if (r.error) throw r.error; COMP = (r.data || []).map(x => ({n: x.pie, pid: x.place_id, a: x.avg_rating == null ? null : +x.avg_rating, nr: +x.n_rated, ate: +x.n_ate})); } catch (e) { COMP = {err: 1}; } try { const r = await store.sb.rpc("get_hike_stats"); if (r.error) throw r.error; const o = {}; (r.data || []).forEach(x => { (o[x.place_id] = o[x.place_id] || {})[x.hike] = {v: +x.visited, p: +x.planned}; }); COMH = o; } catch (e) { COMH = {err: 1}; } }
   if (statScope === "c" && $("v-statystyki").classList.contains("on") && MODE === md) renderStats();
 }
 const rateOf = id => (RATE[MODE] || {})[id];

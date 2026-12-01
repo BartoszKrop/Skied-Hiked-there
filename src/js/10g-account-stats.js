@@ -9,6 +9,24 @@ function openAccount(){
   const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
 }
 function closeAccount(){ if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in", "out"); ov.style.display = "none"; }
+/* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
+function openDelAcct(){
+  const nick = String((store.prof && store.prof.username) || "").toLowerCase(), ov = ovBox();
+  if (!nick) { toast("Najpierw ustaw nazwę użytkownika."); return; }
+  ov.innerHTML = `<div class="card"><h3>${esc(tr("Usuń konto"))}</h3><div class="sub">${esc(tr("Konto i wszystkie Twoje dane (mapa, oceny, notatki, wyjazdy, wyjścia, obserwowanie) zostaną usunięte na stałe. Tego nie da się cofnąć."))}</div>
+    <div class="fld" style="margin-top:12px"><label>${esc(tr("Aby potwierdzić, wpisz swój nick małymi literami:"))} <b>${esc(nick)}</b></label><input id="dnick" class="lin" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="${esc(nick)}"></div>
+    <button class="btn bad" id="dgo" disabled style="width:100%;margin-top:10px">${esc(tr("Usuń konto na zawsze"))}</button><button class="btn" id="dno" style="width:100%;margin-top:8px">${esc(tr("Anuluj"))}</button><div class="small" id="dmsg" style="min-height:16px;margin-top:8px"></div></div>`;
+  const inp = $("dnick"), go = $("dgo"), msg = $("dmsg");
+  inp.oninput = () => { go.disabled = inp.value.trim() !== nick; };
+  $("dno").onclick = openAccount;
+  go.onclick = async () => {
+    if (inp.value.trim() !== nick) return; go.disabled = true; inp.disabled = true; msg.textContent = tr("Usuwam…");
+    try { const r = await store.sb.rpc("delete_my_account"); if (r.error) throw r.error; }
+    catch (e) { msg.textContent = tr("Nie udało się usunąć konta:") + " " + String((e && e.message) || e).slice(0, 90) + (/function|schema cache/i.test(String((e && e.message) || e)) ? " (wymaga social10.sql w Supabase)" : ""); inp.disabled = false; go.disabled = inp.value.trim() !== nick; return; }
+    try { await store.sb.auth.signOut(); } catch (e) {}
+    closeAccount(); toast(tr("Konto zostało usunięte"));
+  };
+}
 function bindAccount(){
   const us = $("usave"); if (us) us.onclick = async () => {
     const u = ($("uname").value || "").trim().toLowerCase(), m = $("umsg");
@@ -19,6 +37,7 @@ function bindAccount(){
   const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username);
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   const ad = $("ladm"); if (ad) ad.onclick = openAdmin;
+  const ld = $("ldel"); if (ld) ld.onclick = openDelAcct;
   const rf = $("lrfsh"); if (rf) rf.onclick = async () => { rf.disabled = true; rf.textContent = "Odświeżam…"; await refreshSb(); closeAccount(); };
   const o = $("lout"); if (o) o.onclick = async () => { await store.sb.auth.signOut(); closeAccount(); };
   const pw = async up => {
@@ -64,7 +83,7 @@ function renderStats(){
   const OPTS = W
     ? [["visits", "Najczęściej odwiedzane"], ["rating", "Najwyżej oceniane"], ["kmr", "Najwięcej km przejechanych"], ["days", "Najwięcej dni na nartach"], ["country", "Według kraju"], ["year", "Wizyty według roku"], ["groups", "Grupy (domeny narciarskie)"], ["cprog", "Postęp w krajach"]]
     : [["hikerate", "Najwyżej oceniane szlaki"], ["rating", "Najwyżej oceniane miejsca"], ["hikes", "Najwięcej szlaków"], ["country", "Według kraju"], ["year", "Odwiedzone miejsca według roku"], ["sz", "Szarlotki"], ["cprog", "Postęp w krajach"]];
-  const COPTS = W ? [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cr", "Najwyżej oceniane"], ["cn", "Najwięcej ocen"], ["cw", "Najpopularniejsze (byli + planują)"]] : [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cw", "Najpopularniejsze (byli + planują)"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"], ["cn", "Najwięcej ocen miejsc"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["chn", "Najwięcej ocen szlaków"], ["cs", "Szarlotki (ranking ogólny)"]];
+  const COPTS = W ? [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cr", "Najwyżej oceniane"], ["cn", "Najwięcej ocen"], ["cw", "Najpopularniejsze (byli + planują)"]] : [["cv", "Najwięcej osób było"], ["cp", "Najczęściej planowane"], ["cw", "Najpopularniejsze (byli + planują)"], ["chv", "Najwięcej osób było: szlaki"], ["chp", "Najczęściej planowane: szlaki"], ...(HUBRATE ? [["cr", "Najwyżej oceniane miejsca"], ["cn", "Najwięcej ocen miejsc"]] : []), ["ch", "Najwyżej oceniane szlaki"], ["chn", "Najwięcej ocen szlaków"], ["cs", "Szarlotki (ranking ogólny)"]];
   const com = statScope === "c" && SBC && store && store.sb && !RO, OP = com ? COPTS : OPTS, ck = "c" + MODE;
   if (!OP.some(o => o[0] === statRank[com ? ck : MODE])) statRank[com ? ck : MODE] = OP[0][0];
   const pick = statRank[com ? ck : MODE]; if (com) loadCommunity();
@@ -107,6 +126,10 @@ function renderStats(){
       rankBody = ctb(["#  " + (W ? "Ośrodek" : "Miejsce"), "Średnia"], rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(rr[r.id].a)}</span> <span class="small">(${rr[r.id].n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił miejsc."); }
     else if (pick === "cs") { const cp = COMP; if (!cp) rankBody = skel(6); else if (cp.err) rankBody = `<div class="sub">Ranking szarlotek wymaga uruchomienia pliku SQL w Supabase.</div>`;
       else rankBody = ctb(["#  Szarlotka", "Średnia"], cp.slice().sort((a, b) => (a.a == null) - (b.a == null) || (b.a || 0) - (a.a || 0) || b.nr - a.nr || b.ate - a.ate || a.n.localeCompare(b.n, "pl")).map((x, i) => `<tr><td>${i + 1}. ${esc(x.n)}<div class="small">${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}jadło: ${x.ate}</div></td><td class="r">${x.a == null ? `<span class="small">bez ocen</span>` : `<span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.nr})</span>`}</td></tr>`), "Jeszcze nikt z publicznych kont nie zaznaczył szarlotki."); }
+    else if (pick === "chv" || pick === "chp") { const k = pick === "chv" ? "v" : "p", ch = COMH;
+      if (!ch) rankBody = skel(6); else if (ch.err) rankBody = `<div class="sub">Ranking szlaków wymaga uruchomienia pliku social10.sql w Supabase.</div>`;
+      else { const rows = []; R.forEach(r => { const m = ch[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({h: r.hikes[i], r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"]}); }); });
+        rankBody = ctb(["#  Szlak / miejsce", pick === "chv" ? "Byli" : "Planują"], rows.sort((a, b) => b.n - a.n || b.o - a.o || a.h.n.localeCompare(b.h.n, "pl")).slice(0, 50).map((x, i) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`), pick === "chv" ? "Jeszcze nikt z publicznych kont nie odhaczył tu szlaków." : "Jeszcze nikt z publicznych kont nie zaplanował tu szlaków."); } }
     else { const hr = []; R.forEach(r => { const m = RATEH[r.id] || {}; Object.keys(m).forEach(i => { if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({h: r.hikes[i], r, a: m[i].a, n: m[i].n}); }); });
       rankBody = ctb(["#  Szlak / miejsce", "Średnia"], hr.sort((a, b) => b.a - a.a || b.n - a.n).slice(0, 50).map((x, i) => `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`), "Jeszcze nikt z publicznych kont nie ocenił szlaków."); }
   }

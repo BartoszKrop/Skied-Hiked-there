@@ -957,3 +957,9 @@ body.shopen #fabw{display:none!important}
 #pc .pcbar{flex:1;height:6px;background:var(--glass2);border-radius:4px;overflow:hidden}#pc .pcbar i{display:block;height:100%;background:var(--accent);border-radius:4px}
 #pc .pclb{background:none;border:0;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer;padding:6px 0}
 #pc .sech{margin-top:12px}
+#pc .pcxt{cursor:pointer}#pc .pcxt:active{transform:scale(.985)}
+#pc .pct2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 6px 28px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);font-size:13px}
+#pc .pcoh{cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+#pc .pco{padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:6px}
+#pc .pcot{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13.5px}
+#pc .pcon{margin-top:4px;font-size:13px;line-height:1.45;color:var(--text);white-space:pre-wrap;word-break:break-word}
