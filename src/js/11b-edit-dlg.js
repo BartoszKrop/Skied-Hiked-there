@@ -31,8 +31,8 @@ function stayEdit(i) {
     if (km > 0 || st.dl) st.km = km; else delete st.km; if (vm > 0) st.vm = vm; else if (st.dl) st.vm = null; else delete st.vm;
     if (!pushed) { v.stays.push(st); pushed = true; } v.stays = sortStays(v.stays); scheduleSave(); };
   editDlg({title: tr(i < 0 ? "Nowa wizyta" : "Edytuj wizytę"),
-    html: `<div class="edr"><div class="edf1"><label>${tr("Rok")}</label><select class="sel" id="edy">${yearOpts(s0.y, cy, Math.min(1980, +s0.y || 1980), true)}</select></div><div class="edf1"><label>${tr("Miesiąc")}</label><select class="sel" id="edm">${monthOpts(s0.m)}</select></div></div>
-      <div class="edr"><div class="edf1"><label>${tr("Dni na nartach")}</label><input class="lin" id="edd" inputmode="numeric" maxlength="2" value="${val(own.d)}"></div><div class="edf1"><label>${tr("Przejechane kilometry")}</label><input class="lin" id="edk" inputmode="decimal" maxlength="6" value="${val(own.km)}"></div><div class="edf1"><label>${tr("Maksymalna prędkość")} (km/h)</label><input class="lin" id="edv" inputmode="decimal" maxlength="5" value="${val(own.vm)}"></div></div>`,
+    html: `<div class="edr"><div class="edf1"><label>${tr("Rok")}</label><select class="sel" id="edy">${yearOpts(s0.y, cy, Math.min(1980, +s0.y || 1980), true)}</select></div><div class="edf1 w2"><label>${tr("Miesiąc")}</label><select class="sel" id="edm">${monthOpts(s0.m)}</select></div></div>
+      <div class="edr"><div class="edf1"><label>${tr("Dni")}</label><input class="lin" id="edd" inputmode="numeric" maxlength="2" value="${val(own.d)}"></div><div class="edf1"><label>${tr("Kilometry")}</label><input class="lin" id="edk" inputmode="decimal" maxlength="6" value="${val(own.km)}"></div><div class="edf1"><label>${tr("Maks. km/h")}</label><input class="lin" id="edv" inputmode="decimal" maxlength="5" value="${val(own.vm)}"></div></div>`,
     mount: b => b.querySelectorAll("select,input").forEach(e => { e.oninput = e.onchange = () => apply(b); }),
     del: () => { gone = true; if (pushed) { const k = v.stays.indexOf(st); if (k >= 0) v.stays.splice(k, 1); scheduleSave(); } },
     close: () => { renderAll(); renderSheet(); } });

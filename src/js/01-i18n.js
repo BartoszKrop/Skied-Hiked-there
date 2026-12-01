@@ -408,3 +408,6 @@ Object.assign(I18N.de, {"Usunąć?": "Löschen?", "Usuń": "Löschen", "Nowa wiz
 
 Object.assign(I18N.en, {"Zmiany zapisują się automatycznie": "Changes are saved automatically", "Zapisz": "Save"});
 Object.assign(I18N.de, {"Zmiany zapisują się automatycznie": "Änderungen werden automatisch gespeichert", "Zapisz": "Speichern"});
+
+Object.assign(I18N.en, {"Maks. km/h": "Max km/h", "Kilometry": "Kilometres", "Dni": "Days"});
+Object.assign(I18N.de, {"Maks. km/h": "Max km/h", "Kilometry": "Kilometer", "Dni": "Tage"});
