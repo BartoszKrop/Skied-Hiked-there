@@ -107,7 +107,7 @@ function renderTrips(){
     <div class="fld"><label>NOTATKI</label><textarea id="tnote" class="lin" rows="2" placeholder="Nocleg, dojazd, kto co bierze…">${esc(t.note || "")}</textarea></div>
     ${t.from ? "" : `<div class="small" style="margin:-4px 0 8px;opacity:.7">Ustaw datę „OD", żeby zobaczyć pogodę przy ${t.mode === "w" ? "ośrodkach" : "szlakach"}.</div>`}
     </div><div class="tmeta"><div class="tsum"><span>${t.items.length} ${unitT(t, t.items.length)}${total ? " · " + fmtH(total) : ""}</span>${t.shared ? `<span class="tppl">${ppl.map(p => pn(p)).join(" ")}</span>` : ""}</div>
-    <div class="tact"><button class="btn sm" id="tics">${IC.cal} Kalendarz</button><button class="btn sm" id="tmap">${IC.map} Mapa</button>${(SBC && store.authed) ? `<button class="btn sm" id="tshare">${IC.users} ${t.shared ? "Uczestnicy i zaproszenie (" + ppl.length + ")" : "Współdziel ze znajomymi"}</button>` : ""}</div></div></div>
+    <div class="tact"><button class="btn sm" id="tics">${IC.cal} Kalendarz</button>${(SBC && store.authed) ? `<button class="btn sm" id="tshare">${IC.users} ${t.shared ? "Uczestnicy (" + ppl.length + ")" : "Współdziel"}</button>` : ""}</div></div></div>
     <button class="btn pri" id="tadd" style="width:100%;margin:0 0 12px">＋ Dodaj cel</button>
     ${D >= 3 && body ? `<div style="display:flex;justify-content:flex-end;margin:0 0 -12px"><button type="button" class="btn sm" id="dcall" style="padding:3px 10px;font-size:12px"></button></div>` : ""}${body || `<div class="empty">Dodaj pierwsze szlaki do wyjazdu.</div>`}
     </div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}${packHtml}
@@ -186,7 +186,6 @@ function renderTrips(){
   box.querySelectorAll(".tdout").forEach(b => b.onclick = e => { e.stopPropagation(); const o = outForDay(t, +b.dataset.d); if (o) outOpen(o); else outFromTrip(t, +b.dataset.d); });
   if (outOn() && !OUT.loaded && !OUT.tripTried) { OUT.tripTried = true; loadOutings().then(() => { if ($("v-wyjazdy").classList.contains("on") && OUT.loaded) renderTrips(); }); }
   $("tics").onclick = () => tripICS(t);
-  $("tmap").onclick = () => tripMap(t);
   { const sb = $("tshare"); if (sb) sb.onclick = () => openTripShare(t); }
   $("tarch").innerHTML = IC.arch + " " + (t.ar ? "Przywróć z archiwum" : "Archiwizuj wyjazd");
   $("tarch").onclick = async () => { if (!t.ar && !(await appConfirm("Zarchiwizować wyjazd „" + (t.name || "") + "”? Nie będzie już pojawiał się przy dodawaniu wydatków. Możesz go przywrócić w każdej chwili." + (t.shared ? " Dotyczy wszystkich uczestników." : "")))) return; t.ar = t.ar ? 0 : 1; tripSave(); renderTrips(); };

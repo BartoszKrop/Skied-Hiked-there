@@ -427,3 +427,6 @@ Object.assign(I18N.it, {"pusty dzień": "giorno vuoto", "Dla": "Per", "Zapłaci�
 Object.assign(I18N.en, {"dostaje": "receives"});
 Object.assign(I18N.de, {"dostaje": "erhält"});
 Object.assign(I18N.it, {"dostaje": "riceve"});
+Object.assign(I18N.en, {"Współdziel": "Share"});
+Object.assign(I18N.de, {"Współdziel": "Teilen"});
+Object.assign(I18N.it, {"Współdziel": "Condividi"});

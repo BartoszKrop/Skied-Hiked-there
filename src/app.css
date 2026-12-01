@@ -1068,22 +1068,7 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .csr .csl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.csr .csar{color:var(--mute);font-weight:700}.csr .cst{flex-basis:100%;font-size:13px;color:var(--mute)}
 .csr .csv{background:var(--glass2);padding:4px 11px;border-radius:999px}
 .cbr .cbn{display:flex;align-items:center;gap:10px}.cbr{align-items:center}
-.tmcard{width:min(520px,94vw)}
-.tmsvg{width:100%;display:block;border-radius:14px;background:var(--soft);border:1px solid var(--softb);color:var(--text)}
-.tmsvg .tmd{fill:var(--text);opacity:.12}
-.tmsvg .tmland{fill:var(--text);fill-opacity:.07;stroke:var(--text);stroke-opacity:.25}
-.tmsvg .tmr{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 6;opacity:.95}
-.tmsvg .tma{fill:var(--accent)}
-.tmsvg .tmh{fill:var(--accent);opacity:.22}.tmsvg .tmc{fill:var(--accent);stroke:var(--bg2,#fff);stroke-width:2}
-.tmsvg .tmn{font-size:12px;font-weight:800;fill:#1b1b1b}
-.tmsvg .tml{fill:var(--bg2,#fff);stroke:var(--line);opacity:.92}
-.tmsvg .tmt{font-size:10.5px;font-weight:600;fill:var(--text)}
-.tmleg{margin-top:10px;display:grid;gap:2px}
-.tmlr{display:flex;align-items:center;gap:10px;padding:6px 2px;border-top:1px solid var(--line)}.tmlr:first-child{border-top:0}
-.tmlr .tmb{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#1b1b1b;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-.tmlr .tmln{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.tmlr .tmln small{font-size:12px;color:var(--mute)}
-.tmlr .tmkm{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.tmtot{margin-top:8px}
+
 
 /* v416b: wydatki i rozliczenie */
 .tcplus{width:auto!important;padding:0 12px 0 9px!important;border-radius:999px!important;height:30px;font-size:13px!important;font-weight:700!important;display:inline-flex;align-items:center;gap:4px}.tcplus span{font-size:18px;line-height:1}
@@ -1184,3 +1169,5 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcd .cexp .cwh+.clist .cday:first-child{border-top:0}
 .cx .cxf{gap:2px 6px}
 .tcd .cexp{padding:10px 10px 2px;margin-left:12px;margin-right:12px}.tcd .cexp .card.cx{gap:10px}.tcd .cexp .cx .cxa{min-width:0}
+
+.tact{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tact .btn{justify-content:center;white-space:nowrap;min-height:38px}

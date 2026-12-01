@@ -34,29 +34,6 @@ function tripICS(t){
   const blob = new Blob([L.join("\r\n")], {type: "text/calendar;charset=utf-8"}), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (String(t.name || "wyjazd").replace(/[^\w\-]+/g, "_") || "wyjazd") + ".ics"; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 /* mapa wyjazdu */
-function tripMap(t){
-  const seq = []; [...(t.items || [])].filter(i => i.day).sort((a, b) => a.day - b.day).forEach(i => { const r = tripHike(i).r; if (r && r.y != null && (!seq.length || seq[seq.length - 1].r !== r)) seq.push({r, day: i.day}); });
-  const pts = seq.length ? seq : [...new Set((t.items || []).map(i => tripHike(i).r).filter(r => r && r.y != null))].map(r => ({r, day: 0}));
-  if (!pts.length && t.mode === "w" && t.base && byIdW[t.base] && byIdW[t.base].y != null) pts.push({r: byIdW[t.base], day: 0});
-  if (!pts.length) { alert("Dodaj szlaki do wyjazdu, żeby zobaczyć mapę."); return; }
-  const la0 = pts.reduce((s, p) => s + +p.r.y, 0) / pts.length, k = Math.cos(la0 * Math.PI / 180), X = p => +p.r.x * k, Y = p => -+p.r.y;
-  const xs = pts.map(X), ys = pts.map(Y), mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys), w = Mx - mx, h = My - my, sc = Math.min(230 / Math.max(w, .05), 170 / Math.max(h, .05)), ox = 65 + (230 - w * sc) / 2, oy = 50 + (170 - h * sc) / 2;
-  const P = p => [ox + (X(p) - mx) * sc, oy + (Y(p) - my) * sc];
-  const XY = pts.map(P);
-  const seg = XY.map((c, i) => { if (!i) return ""; const a = XY[i - 1], dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy) || 1, bend = Math.min(26, L * .18) * (i % 2 ? 1 : -1), mx2 = (a[0] + c[0]) / 2 - dy / L * bend, my2 = (a[1] + c[1]) / 2 + dx / L * bend, ex = .25 * a[0] + .5 * mx2 + .25 * c[0], ey = .25 * a[1] + .5 * my2 + .25 * c[1], ang = Math.atan2(c[1] - a[1], c[0] - a[0]) * 180 / Math.PI;
-    return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx2.toFixed(1)} ${my2.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}" class="tmr"/><path d="M-5 -4L4 0L-5 4Z" class="tma" transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${ang.toFixed(0)})"/>`; }).join("");
-  const mk = pts.map((p, i) => { const [x, y] = XY[i], up = XY.length < 2 || i % 2 === 0, nm = esc(p.r.n.length > 22 ? p.r.n.slice(0, 21) + "…" : p.r.n), tw = Math.min(150, nm.length * 5.6 + 12), ly = up ? y - 25 : y + 29, lx = Math.max(tw / 2 + 4, Math.min(356 - tw / 2, x));
-    return `<g class="tmk"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" class="tmh"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" class="tmc"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" class="tmn">${i + 1}</text><rect x="${(lx - tw / 2).toFixed(1)}" y="${(ly - 11).toFixed(1)}" width="${tw.toFixed(0)}" height="16" rx="8" class="tml"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="tmt">${nm}</text></g>`; }).join("");
-  let tot = 0; const leg = pts.map((p, i) => { const dk = i ? km2(pts[i - 1].r, p.r) : 0; tot += dk; return `<div class="tmlr"><span class="tmb">${i + 1}</span><span class="tmln"><b>${esc(p.r.n)}</b>${p.day ? `<small>Dzień ${p.day}${dayDate(t.from, p.day) ? " · " + dayDate(t.from, p.day) : ""}</small>` : ""}</span>${i ? `<span class="tmkm">${Math.round(dk)} km</span>` : ""}</div>`; }).join("");
-  ovBox().innerHTML = `<div class="card tmcard"><h3>Mapa: ${esc(t.name || "wyjazd")}</h3><svg id="tmsvg" class="tmsvg" viewBox="0 0 360 270"><defs><pattern id="tmdot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" class="tmd"/></pattern></defs><rect width="360" height="270" fill="url(#tmdot)"/><g id="tmland"></g>${seg}${mk}</svg><div class="tmleg">${leg}</div>${pts.length > 1 ? `<div class="small tmtot">Łącznie ok. ${Math.round(tot)} km w linii prostej · kolejność wg dni wyjazdu</div>` : `<div class="small tmtot">Schematyczny widok bez mapy tła.</div>`}<button class="btn" id="lclose" style="width:100%;margin-top:8px">Zamknij</button></div>`;
-  $("lclose").onclick = closeAccount;
-  const paintLand = () => { const G = GEO || LANDR, g = $("tmland"); if (!G || !g) return;
-    const lo0 = (mx + (0 - ox) / sc) / k, lo1 = (mx + (360 - ox) / sc) / k, la1 = -(my + (0 - oy) / sc), la0 = -(my + (270 - oy) / sc); let d = "";
-    G.forEach(rg => { let a = 1e9, b = -1e9, e = 1e9, f = -1e9; for (const p of rg) { if (p[0] < a) a = p[0]; if (p[0] > b) b = p[0]; if (p[1] < e) e = p[1]; if (p[1] > f) f = p[1]; }
-      if (b < lo0 || a > lo1 || f < la0 || e > la1) return; d += "M" + rg.map(p => P({r: {x: p[0], y: p[1]}}).map(v => v.toFixed(1)).join(" ")).join("L") + "Z"; });
-    if (d) g.innerHTML = `<path d="${d}" class="tmland" stroke-width="1" stroke-linejoin="round"/>`; };
-  if (GEO || LANDR) paintLand(); else loadGeo().then(paintLand);
-}
 /* zrobione szlaki do mojego profilu */
 async function tripToProfile(t){
   const done = (t.items || []).filter(i => i.ok); if (!done.length) { alert("Najpierw odhacz ✓ szlaki, które zrobiłeś."); return; }
