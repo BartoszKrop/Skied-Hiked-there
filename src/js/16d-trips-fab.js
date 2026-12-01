@@ -112,23 +112,30 @@ function openQuickCost(st) {
   const ppl = tripPeople(t), shared = t.shared && ppl.length > 1, cur = baseC(t); let lc = ""; try { lc = localStorage.getItem("sht_lc_" + t.id) || ""; } catch (e) {}
   const cu0 = st.cu && allC(t).includes(st.cu) ? st.cu : (lc && allC(t).includes(lc) ? lc : cur);
   const opts = (arr, f) => arr.map(f).join("");
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj wydatek</h3>
-    <div class="fld"><label>1. CO I ZA ILE</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" value="${esc(st.w || "")}"><div style="display:flex;gap:6px;margin-top:6px"><input id="qca" class="lin" inputmode="decimal" placeholder="Kwota" value="${esc(st.a || "")}" style="flex:1"><select id="qccu" class="sel" style="width:auto;flex:none">${opts(allC(t), k => `<option value="${esc(k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div></div>
-    <div class="fld"><label>2. WYJAZD</label><select id="qct" class="sel">${opts(L, x => `<option value="${esc(x.id)}" ${x.id === t.id ? "selected" : ""}>${esc((x.name || "Wyjazd") + (tripRange(x) ? " · " + tripRange(x) : ""))}</option>`)}</select></div>
-    ${shared ? `<div class="fld"><label>3. KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
+  const multi = L.length > 1, chips = ["Jedzenie", "Paliwo", "Nocleg", "Parking", t.mode === "w" ? "Karnet" : "Bilety", "Zakupy"];
+  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj wydatek</h3>${multi ? "" : `<div class="sub">${esc(t.name || "Wyjazd")}</div>`}
+    <div class="fld"><label>Kwota</label><div class="qcrow"><input id="qca" class="lin qcbig" inputmode="decimal" placeholder="0" value="${esc(st.a || "")}"><select id="qccu" class="sel">${opts(allC(t), k => `<option value="${esc(k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div><div class="small qcconv" id="qcconv"></div></div>
+    <div class="fld"><label>Co</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" maxlength="80" value="${esc(st.w || "")}"><div class="qcchips">${chips.map(c => `<button type="button" class="qcc">${c}</button>`).join("")}</div></div>
+    ${multi ? `<div class="fld"><label>Wyjazd</label><select id="qct" class="sel">${opts(L, x => `<option value="${esc(x.id)}" ${x.id === t.id ? "selected" : ""}>${esc((x.name || "Wyjazd") + (tripRange(x) ? " · " + tripRange(x) : ""))}</option>`)}</select></div>` : ""}
+    ${shared ? `<div class="fld"><label>KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
     ${splitBlock("qc", ppl, p => st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n", "Dzielimy na:")}` : ""}
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="qcx" style="flex:1">Anuluj</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
   const cur_ = () => ({w: $("qcw").value, a: $("qca").value, cu: $("qccu").value, by: $("qcby") && $("qcby").value, sr: shared ? splitRead(document.querySelector('.spblk[data-k="qc"]'), parseFloat(String($("qca").value).replace(",", "."))) : null});
   splitWire(ovBox(), () => parseFloat(String($("qca").value).replace(",", ".")));
   $("qcx").onclick = closeAccount;
-  $("qct").onchange = () => { const v = cur_(); openQuickCost({id: 1, tid: $("qct").value, w: v.w, a: v.a}); };
+  { const conv = () => { const el = $("qcconv"); if (!el) return; const a = parseFloat(String($("qca").value).replace(",", ".")), k = cNorm($("qccu").value), r = cRate(t, k); el.textContent = (a > 0 && k !== cur && r) ? "≈ " + money(a * r, cur) : ""; };
+    $("qca").addEventListener("input", conv); $("qccu").addEventListener("change", conv); conv();
+    ovBox().querySelectorAll(".qcc").forEach(b => b.onclick = () => { $("qcw").value = b.textContent; $("qca").focus(); });
+    $("qcw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!parseFloat(String($("qca").value).replace(",", "."))) $("qca").focus(); else $("qcadd").click(); } });
+    $("qca").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!$("qcw").value.trim()) $("qcw").focus(); else $("qcadd").click(); } }); }
+  if ($("qct")) $("qct").onchange = () => { const v = cur_(); openQuickCost({id: 1, tid: $("qct").value, w: v.w, a: v.a}); };
   $("qcadd").onclick = async () => { const v = cur_(), w = v.w.trim().slice(0, 80), a = parseFloat(String(v.a).replace(",", ".")); if (!w || !(a > 0)) { alert("Wpisz, co to było, i kwotę."); return; }
     const cu = cNorm(v.cu); if (cu !== cur && cRate(t, cu) == null) { await fxRefresh(t, true); if (cRate(t, cu) == null) { alert("Brak kursu dla " + cu + ". Ustaw go w wyjeździe, w „Waluty i kursy”."); return; } }
     if (shared && v.sr.err) { alert(v.sr.err); return; } if (shared && !v.sr.sp.length) { alert("Zaznacz, na kogo dzielimy."); return; } v.sp = shared ? v.sr.sp : null; v.sh = shared ? v.sr.sh : null;
     const dt = dtNow(), fx = await fxAt(t, cu, dt); if (fx.fail) toast("Nie udało się pobrać kursu z tego dnia, użyto bieżącego"); const nid = newTripId(); t.costs.push({id: nid, w, a, cu, fr: cu !== cur ? fx.fr : undefined, fd: fx.fd, dt, by: (shared && v.by) || me || "ja", ad: me || "ja", sp: shared && (v.sh || v.sp.length < ppl.length) ? v.sp : null, sh: v.sh || undefined, at: Date.now()});
     try { localStorage.setItem("sht_qt", t.id); localStorage.setItem("sht_lc_" + t.id, cu); } catch (e) {}
     tripSave(); closeAccount(); toast("Dodano: " + w + " · " + money(a, cu)); goTrip(t); setTimeout(() => { const d = document.querySelector(".tcd"); if (!d) return; d.open = true; const b = d.querySelector('.tced[data-c="' + nid + '"]'), cd = b && b.closest(".card"); (cd || d).scrollIntoView({behavior: "smooth", block: "center"}); if (cd) cd.style.animation = "ringpulse .9s ease-out 1"; }, 120); };
-  setTimeout(() => { const i = $("qcw"); if (i && !i.value) i.focus(); }, 60);
+  setTimeout(() => { const i = $("qca"), w = $("qcw"); if (i && !i.value) i.focus(); else if (w && !w.value) w.focus(); }, 60);
 }
 function openTripAdd(t, day0){
   const W = t.mode === "w";
