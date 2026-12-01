@@ -411,3 +411,5 @@ Object.assign(I18N.de, {"Zmiany zapisują się automatycznie": "Änderungen werd
 
 Object.assign(I18N.en, {"Maks. km/h": "Max km/h", "Kilometry": "Kilometres", "Dni": "Days"});
 Object.assign(I18N.de, {"Maks. km/h": "Max km/h", "Kilometry": "Kilometer", "Dni": "Tage"});
+Object.assign(I18N.en, {"Najwięcej km jednego dnia": "Most km in one day", "Najwięcej km w jednej wizycie": "Most km in one visit", "Najszybsze dni": "Fastest days", "Max km/h": "Max km/h", "Brak prędkości. Pojawią się po imporcie z Apple Health albo po wpisaniu max km/h przy wizytach.": "No speeds yet. They appear after an Apple Health import or when you enter max km/h for visits."});
+Object.assign(I18N.de, {"Najwięcej km jednego dnia": "Meiste km an einem Tag", "Najwięcej km w jednej wizycie": "Meiste km in einem Besuch", "Najszybsze dni": "Schnellste Tage", "Max km/h": "Max km/h", "Brak prędkości. Pojawią się po imporcie z Apple Health albo po wpisaniu max km/h przy wizytach.": "Noch keine Geschwindigkeiten. Sie erscheinen nach einem Apple-Health-Import oder wenn du max. km/h bei Besuchen einträgst."});
