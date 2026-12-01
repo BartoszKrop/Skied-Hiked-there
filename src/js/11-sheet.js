@@ -133,7 +133,7 @@ function renderSheet0(){
     const dfi = DIFF.indexOf(h.d), dfh = (!secOn && dfi !== lastDf && r.hikes.length > 3) ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>` : ""; if (!secOn) lastDf = dfi;
     const sh = dfh + ((secOn && h.s && h.s !== lastSec) ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>${RO ? "" : stageRangeHtml(r, h.s)}` : ""); if (secOn && h.s) lastSec = h.s;
     const note = (v && v.hn && v.hn[i]) || "";
-    const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? `<textarea class="hnote" data-h="${i}" rows="2" placeholder="Notatka do tego szlaku…">${esc(note)}</textarea>` : "");
+    const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? noteView(note, "h" + i, IC.edit) : "");
     const hk = curId + ":" + i, op = hkOpen.has(hk);
     const q = RATEH[r.id] && RATEH[r.id][i], avg = (q && q.n) ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
     const myR = (d && v.hr && v.hr[i]) ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
@@ -142,7 +142,7 @@ function renderSheet0(){
     const pieBtn = (h.sk && (!RO || ate)) ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>🥧</button>` : "";
     const stars = (d && !RO) ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1,2,3,4,5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${(v.hr && v.hr[i] >= k) ? "on" : ""}">★</button>`).join("")}</div></div>` : "";
     const hasMenu = !RO && (true || SBC);
-    const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${(!RO && (d || v)) ? `<button type="button" class="btn sm svbtn">Zapisz</button>` : ""}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
+    const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
     const tkBtns = RO ? "" : `${onlyPlan ? "" : `<button class="tick ${d?"on":""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl?"pon":""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
     const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${(h.t || h.km) ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
     const descH = (h.o && LANG === "pl") ? `<p class="hkd">${esc(h.o)}</p>` : "", exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${noteUi}${acts}</div>` : "";
@@ -165,18 +165,17 @@ function renderSheet0(){
     let mid = "";
     if (v.s === "v") {
       mid = `<div class="sect"><div class="sh"><b>${W ? "Wizyty" : "Kiedy byłem"}</b><button class="btn sm pri" id="saddstay">${W ? "+ Dodaj wizytę" : "+ Dodaj rok"}</button></div>
-        ${v.stays.length ? v.stays.map((st,i) => `<div class="stay" data-i="${i}">
+        ${v.stays.length ? v.stays.map((st,i) => W ? stayRoHtml(st, i) + hiStayDet(st, false, i) : `<div class="stay" data-i="${i}">
             <div class="dt"><select class="sel" data-k="y">${yearOpts(st.y, cy, Math.min(1980, +st.y || 1980), true)}</select></div>
             <div class="dt"><select class="sel" data-k="m">${monthOpts(st.m)}</select></div>
-            ${W ? `<input class="lin sdy" inputmode="numeric" maxlength="2" placeholder="dni" aria-label="Dni na nartach" value="${+st.d > 0 ? +st.d : ""}">` : ""}
-            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>${W ? `<div class="stkm" data-i="${i}"><input class="lin skm" inputmode="decimal" maxlength="6" placeholder="km" aria-label="Przejechane kilometry" value="${+st.km > 0 ? +st.km : ""}"><span>km</span><input class="lin svm" inputmode="decimal" maxlength="5" placeholder="max" aria-label="Maksymalna prędkość" value="${+st.vm > 0 ? +st.vm : ""}"><span>km/h max</span></div>${hiStayDet(st, false, i)}` : ""}`).join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
+            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>`).join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
       </div>
-      ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div><button type="button" class="btn sm svbtn">Zapisz</button></div></div>` : ""}
+      ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div></div></div>` : ""}
       `;
     } else {
       mid = "";
     }
-    top = seg; body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label><textarea id="snote" placeholder="np. śnieg, kolejki, z kim, gdzie jedliśmy…">${esc(v.n||"")}</textarea>${rateOn() ? "" : `<div class="svrow"><button type="button" class="btn sm svbtn">Zapisz</button></div>`}</div>` : "") + ``;
+    top = seg; body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label>${noteView(v.n, "res")}</div>` : "") + ``;
   }
   const t1 = W ? `<div class="tile"><b>${Math.round(r.k*10)/10}</b><span>km tras zjazdowych</span></div>` : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
   const gpill = (W && r.g.length) ? `<span class="gpill">${esc(r.g[r.g.length-1])}</span>` : "", t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
@@ -191,7 +190,7 @@ function renderSheet0(){
   document.querySelectorAll("#sheet .fgo3").forEach(b => b.onclick = () => openPerson(b.dataset.u));
   const grow = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * .4)) + "px"; };
   document.querySelectorAll("#sheet textarea").forEach(t => { grow(t); t.addEventListener("input", () => grow(t)); });
-  document.querySelectorAll("#sheet .hnote").forEach(t => t.oninput = () => { const v = visits[curId]; if (!v) return; v.hn = v.hn || {}; const i = +t.dataset.h; if (t.value.trim()) v.hn[i] = t.value; else delete v.hn[i]; scheduleSave(); });
+  document.querySelectorAll("#sheet .nedit").forEach(b => b.onclick = e => { e.stopPropagation(); noteEdit(b.dataset.nk); });
   { const fx = $("sgfix"); if (fx) fx.onclick = () => { closeSheet(); openSuggest(r.n, r); };
   { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); hkAll.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
   const hg = $("hgear"); if (hg) hg.onclick = e => { e.stopPropagation(); let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
@@ -230,12 +229,12 @@ function renderSheet0(){
       const bk = JSON.parse(JSON.stringify(v)), bid = curId; delete visits[curId]; scheduleSave(); renderAll(); renderSheet(); toastUndo("Usunięto z mapy", () => { visits[bid] = bk; scheduleSave(); renderAll(); if (curId === bid) renderSheet(); }); return;
     }
     setStatus(curId, b.dataset.s); renderSheet(); };
-  let nt; if ($("snote")) $("snote").oninput = e => { visits[curId].n = e.target.value; clearTimeout(nt); nt = setTimeout(scheduleSave, 400); };
   if (v.s === "p") {
     return;
   }
-  $("saddstay").onclick = () => { visits[curId].stays.push({y: "", m: "", d: 0}); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); };
-  document.querySelectorAll("#sheet .stay").forEach(row => {
+  $("saddstay").onclick = () => { if (W) { stayEdit(-1); return; } visits[curId].stays.push({y: "", m: "", d: 0}); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); };
+  document.querySelectorAll("#sheet .stay.ro .sgear").forEach(b => b.onclick = () => stayEdit(+b.dataset.i));
+  document.querySelectorAll("#sheet .stay:not(.ro)").forEach(row => {
     const i = +row.dataset.i;
     row.querySelectorAll("select").forEach(inp => inp.onchange = e => { visits[curId].stays[i][inp.dataset.k] = e.target.value; visits[curId].stays = sortStays(visits[curId].stays); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); });
     const kb = row.nextElementSibling, det = kb && kb.nextElementSibling, num = (el, max) => { const n = parseFloat(String(el.value).replace(",", ".")); return isFinite(n) && n > 0 ? Math.min(max, Math.round(n * 10) / 10) : 0; };

@@ -402,3 +402,6 @@ Object.assign(I18N.en, {"Najpopularniejsze": "Most popular"});
 Object.assign(I18N.de, {"Najpopularniejsze": "Beliebteste"});
 Object.assign(I18N.en, {"✕ Wyjdź z widoku sezonu": "✕ Exit season view", "Zamknij": "Close"});
 Object.assign(I18N.de, {"✕ Wyjdź z widoku sezonu": "✕ Saisonansicht verlassen"});
+
+Object.assign(I18N.en, {"Usunąć?": "Delete?", "Usuń": "Delete", "Nowa wizyta": "New visit", "Edytuj wizytę": "Edit visit", "Rok": "Year", "Miesiąc": "Month", "Dni na nartach": "Ski days", "Brak notatki": "No note", "Edytuj notatkę": "Edit note", "Notatka": "Note", "Anuluj": "Cancel", "Zatwierdź": "Confirm", "Zapisano ✓": "Saved ✓"});
+Object.assign(I18N.de, {"Usunąć?": "Löschen?", "Usuń": "Löschen", "Nowa wizyta": "Neuer Besuch", "Edytuj wizytę": "Besuch bearbeiten", "Rok": "Jahr", "Miesiąc": "Monat", "Dni na nartach": "Skitage", "Brak notatki": "Keine Notiz", "Edytuj notatkę": "Notiz bearbeiten", "Notatka": "Notiz", "Anuluj": "Abbrechen", "Zatwierdź": "Bestätigen", "Zapisano ✓": "Gespeichert ✓"});
