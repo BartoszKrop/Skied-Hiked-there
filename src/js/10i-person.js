@@ -53,19 +53,21 @@ function openPerson(u, push){
   pcRender(); pcLoad(u);
 }
 async function pcLoad(u){
-  const mine = u === pMe() && !RO;
+  const had = PC.d !== undefined, mine = u === pMe() && !RO;
   const jd = mine ? Promise.resolve({visits: wVisits, hvisits: sVisits}) : store.sb.rpc("get_friend_profile", {uname: u}).then(r => (r.error || !r.data) ? null : {visits: migrate(cloneJ(r.data.visits)), hvisits: migrate(cloneJ(r.data.hvisits))}).catch(() => null);
   const jc = mine ? Promise.resolve({followers: SOC.followers.length, following: SOC.friends.length, is_public: !store.prof || store.prof.is_public !== false}) : store.sb.rpc("get_follow_counts", {uname: u}).then(r => r.error ? false : r.data).catch(() => false);
   const [d, c] = await Promise.all([jd, jc]);
   if (PC.u !== u) return;
   PC.d = d; PC.cnt = c;
   if (d && !pHas(d, PC.mode) && pHas(d, PC.mode === "w" ? "s" : "w")) PC.mode = PC.mode === "w" ? "s" : "w";   // brak miejsc w bieżącym trybie, a w drugim są: pokaż drugi
-  pcRender();
+  pcRender(had);
 }
 async function pcFollow(){
   const u = PC.u;
   if (!(store.authed && store.sb)) { closePerson(); openAccount(); return; }
-  const isF = (SOC.friends || []).map(pLow).includes(u), pend = (SOC.outReq || []).some(r => pLow(r.to_name) === u), b = $("pcfol"); if (b) b.disabled = true;
+  const isF = (SOC.friends || []).map(pLow).includes(u), pend = (SOC.outReq || []).some(r => pLow(r.to_name) === u);
+  if (isF && !(await dlgBox(tr("Przestać obserwować") + " @" + u + "?", [{t: tr("Anuluj"), v: false}, {t: tr("Przestań obserwować"), v: true, pri: true}]))) return;
+  const b = $("pcfol"); if (b) b.disabled = true;
   if (isF || pend) await socAct("remove_friend", {uname: u}); else await sendFriendReq(u);
   await socLoad(); try { loadFriendsData(); } catch (e) {}
   try { if (curId) renderSheet(); renderList(); } catch (e) {}
@@ -93,22 +95,21 @@ const pcOpns = S => { if (!S.ops.length) return ""; const o = PC.opn, L = o === 
   return `<div class="sech pcoh" id="pcoh">${pT("Opinie")} · ${S.ops.length} <span class="pcg">${o ? "▾" : "▸"}</span></div>` + (o ? L.map(x => `<div class="pco"><div class="pcot"><b>${esc(String(x.t).split(/\s[-–]\s|\s?\(/)[0].trim())}</b>${x.r ? `<span class="pcs">${pStars(x.r)}</span>` : ""}</div>${x.sub ? `<div class="tm">${esc(x.sub)}</div>` : ""}<div class="pcon">${esc(x.n)}</div></div>`).join("") + (S.ops.length > 5 ? `<button class="btn" id="pcopall" style="width:100%;margin-bottom:6px">${pT(o === 2 ? "Pokaż mniej" : "Pokaż wszystkie")}${o === 2 ? "" : " (" + S.ops.length + ")"}</button>` : "") : ""); };
 function pcBody(){
   const d = PC.d, W = PC.mode === "w", S = pcCalc(d, W);
-  const seg = `<div class="seg pcm"><button data-m="w" class="${W ? "on" : ""}">${pT("Zima")}</button><button data-m="s" class="${W ? "" : "on"}">${pT("Lato")}</button></div>`;
-  if (!S.places.length && !S.plans) return seg + `<div class="fempty">${IC.eye || ""}<div>${pT(W ? "Brak zaznaczonych ośrodków." : "Brak zaznaczonych miejsc.")}</div></div>`;
+  if (!S.places.length && !S.plans) return `<div class="fempty">${IC.eye || ""}<div>${pT(W ? "Brak zaznaczonych ośrodków." : "Brak zaznaczonych miejsc.")}</div></div>`;
   if (PC.tab === "m") {
     const MP = W ? S.places : S.places.filter(x => x.tl.length);   // latem na mapie tylko huby, w których odhaczono szlaki
-    return seg + (MP.length ? `<canvas id="pcmap" width="720" height="450"></canvas><div class="small" style="margin:8px 2px">${MP.length} ${pT(W ? "zaznaczonych" : "miejsc ze szlakami")} · ${S.tlN} ${pcPl(S.tlN)}</div>` : `<div class="fempty"><div>${pT("Brak odwiedzonych miejsc na mapie.")}</div></div>`)
+    return (MP.length ? `<canvas id="pcmap" width="720" height="450"></canvas><div class="small" style="margin:8px 2px">${MP.length} ${pT(W ? "zaznaczonych" : "miejsc ze szlakami")} · ${S.tlN} ${pcPl(S.tlN)}</div>` : `<div class="fempty"><div>${pT("Brak odwiedzonych miejsc na mapie.")}</div></div>`)
       + `<button class="btn" id="pcfull" style="width:100%;margin-top:6px">${pT("Otwórz pełną mapę")} @${esc(PC.u)} ↗</button>`;
   }
   if (PC.tab === "s") {
     const mx = Math.max(1, ...S.ks.map(c => S.cs[c]));
-    return seg + pcTiles(S, W)
+    return pcTiles(S, W)
       + (S.ks.length ? `<div class="sech">${pT("Kraje")}</div>${S.ks.slice(0, 8).map(c => `<div class="pcb2"><span class="pcf">${flag(c)}</span><span class="pcc">${esc(cname(c))}</span><span class="pcbar"><i style="width:${Math.round(S.cs[c] / mx * 100)}%"></i></span><b>${S.cs[c]}</b></div>`).join("")}${S.ks.length > 8 ? `<div class="small" style="margin:4px 2px">+${S.ks.length - 8} ${pT("krajów")}</div>` : ""}` : "")
       + (W && S.top.length ? `<div class="sech">${pT("Najwyżej oceniane")}</div>${S.top.map(x => pcRow(x.r, "", x.e)).join("")}` : "")
       + (!W && S.topT.length ? `<div class="sech">${pT("Najwyżej oceniane szlaki")}</div>${S.topT.map(t => `<div class="pcl"><div class="nbd"><div class="fnm">${esc(t.nm)}</div><div class="tm">${esc(t.hub)}</div></div><span class="pcs">${pStars(t.r)}</span></div>`).join("")}` : "")
       + (S.most.length ? `<div class="sech">${pT(W ? "Najwięcej dni" : "Najwięcej szlaków")}</div>${S.most.map(x => pcRow(x.r, x.cnt + " " + tr(W ? (x.dd ? "dni" : "wizyt") : "szlaków"))).join("")}` : "");
   }
-  return seg + pcTiles(S, W)
+  return pcTiles(S, W)
     + (S.ks.length ? `<div class="pcfl">${S.ks.slice(0, 14).map(c => `<span title="${esc(cname(c))}">${flag(c)}</span>`).join("")}${S.ks.length > 14 ? `<small>+${S.ks.length - 14}</small>` : ""}</div>` : "")
     + (W ? (S.recent.length ? `<div class="sech">${pT("Ostatnio")}</div>${S.recent.map(x => pcRow(x.r, pcWhen(x), x.e)).join("")}` : (S.places.length ? `<div class="sech">${pT("Ośrodki")}</div>${S.places.slice(0, 6).map(x => pcRow(x.r, "", x.e)).join("")}` : ""))
         : (S.places.length ? `<div class="sech">${pT("Miejsca")}</div>${S.places.slice().sort((a, b) => b.tl.length - a.tl.length || b.last - a.last).map(pcHub).join("")}` : ""))
@@ -124,26 +125,28 @@ function pcList(){
   else h += L.rows.map(n => `<div class="pcr" data-u="${esc(n)}">${fAv(n)}<div class="nbd"><div class="fnm">@${esc(n)}</div></div>${n === me ? `<span class="tm">${pT("To Ty")}</span>` : fol.includes(n) ? `<span class="tm">${pT("obserwujesz")} ✓</span>` : ""}<span class="pcg">›</span></div>`).join("");
   return h;
 }
-function pcRender(){
-  const o = pcBox(), el = $("pc"), u = PC.u, me = pMe(), mine = u === me && !RO && !!me, d = PC.d, c = PC.cnt, L = PC.lst;
+function pcRender(keep){   /* keep: zachowaj przewinięcie listy (rozwijanie, „pokaż wszystkie”, odświeżenie po obserwowaniu) */
+  const o = pcBox(), el = $("pc"), oldB = keep ? el.querySelector(".pcb") : null, st0 = oldB ? oldB.scrollTop : 0, u = PC.u, me = pMe(), mine = u === me && !RO && !!me, d = PC.d, c = PC.cnt, L = PC.lst;
   const isF = (SOC.friends || []).map(pLow).includes(u), pend = (SOC.outReq || []).some(r => pLow(r.to_name) === u), fm = (SOC.followers || []).map(pLow).includes(u) || !!(c && c.follows_me);
   const priv = c && c.is_public === false, nf = c ? c.followers : null, ng = c ? c.following : null;
-  const act = mine ? `<button class="btn" id="pcshare" style="width:100%">${IC.share || ""} ${pT("Wyślij link do mojej mapy")}</button>`
-    : !store.authed ? `<button class="btn pri" id="pcfol" style="width:100%">${pT("Zaloguj się, żeby obserwować")}</button>`
-    : isF ? `<button class="btn" id="pcfol" style="width:100%">${pT("Obserwujesz")} ✓ · ${pT("przestań")}</button>`
-    : pend ? `<button class="btn" id="pcfol" style="width:100%">${pT("Wysłano prośbę · anuluj")}</button>`
-    : `<button class="btn pri" id="pcfol" style="width:100%">${pT(priv ? "Poproś o obserwowanie" : "Obserwuj")}</button>`;
+  const act = mine ? `<button class="btn sm" id="pcshare" title="${esc(tr("Wyślij link do mojej mapy"))}" aria-label="${esc(tr("Wyślij link do mojej mapy"))}">${IC.share || ""} ${pT("Link")}</button>`
+    : !store.authed ? `<button class="btn sm pri" id="pcfol">${pT("Obserwuj")}</button>`
+    : isF ? `<button class="btn sm" id="pcfol">${pT("Obserwujesz")} ✓</button>`
+    : pend ? `<button class="btn sm" id="pcfol">${pT("Wysłano prośbę · anuluj")}</button>`
+    : `<button class="btn sm pri" id="pcfol">${pT(priv ? "Poproś o obserwowanie" : "Obserwuj")}</button>`;
   let body;
   if (L) body = pcList();
   else if (d === undefined) body = `<div class="small" style="padding:18px 2px">${pT("Wczytuję…")}</div>`;
   else if (d === null) body = c === null ? `<div class="fempty">${IC.user || ""}<div>${pT("Nie znaleziono użytkownika.")}</div></div>`
     : `<div class="fempty">${IC.lock || ""}<div>${pT(pend ? "Prośba wysłana. Mapę i statystyki zobaczysz po akceptacji." : "Konto prywatne. Mapę i statystyki zobaczysz po zaakceptowaniu Twojej prośby o obserwowanie.")}</div></div>`;
   else body = pcBody();
+  const Wm = PC.mode === "w", seg = d && !L ? `<div class="pcmw"><div class="seg pcm"><button data-m="w" class="${Wm ? "on" : ""}">${pT("Zima")}</button><button data-m="s" class="${Wm ? "" : "on"}">${pT("Lato")}</button></div></div>` : "";   // Zima/Lato zawsze widoczne, poza przewijaną treścią
   const tabs = d && !L ? `<div class="pct">${[["p", "Profil"], ["m", "Mapa"], ["s", "Staty"]].map(([k, l]) => `<button data-t="${k}" class="${PC.tab === k ? "on" : ""}">${pT(l)}</button>`).join("")}</div>` : "";
   const cn = (k, n, l) => `<button class="pcn" data-l="${k}"><b>${n == null ? "–" : n}</b><span>${pT(l)}</span></button>`;
-  el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:17px">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div></div>
+  el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:17px">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div>${act}</div>
     ${c || mine ? `<div class="pcnt">${cn("followers", nf, "Obserwujący")}${cn("following", ng, "Obserwowani")}</div>` : ""}
-    <div class="pcact">${act}</div><div class="pcb">${body}</div>${tabs}`;
+    ${seg}<div class="pcb">${body}</div>${tabs}`;
+  if (st0) { const nb = el.querySelector(".pcb"); if (nb) nb.scrollTop = st0; }
   const q = s => el.querySelector(s), qa = s => el.querySelectorAll(s);
   q("#pcx").onclick = () => { if (PC.stack.length) { const s = PC.stack.pop(); PC.u = s.u; PC.tab = s.tab; PC.mode = s.mode; PC.lst = null; PC.d = undefined; PC.cnt = undefined; PC.exp = {}; PC.opn = 0; pcRender(); pcLoad(s.u); } else closePerson(); };
   const f = q("#pcfol"); if (f) f.onclick = pcFollow;
@@ -153,9 +156,9 @@ function pcRender(){
   qa(".pcr").forEach(b => b.onclick = () => openPerson(b.dataset.u, true));
   qa(".pct button").forEach(b => b.onclick = () => { PC.tab = b.dataset.t; pcRender(); });
   qa(".pcm button").forEach(b => b.onclick = () => { PC.mode = b.dataset.m; pcRender(); });
-  qa(".pcxt").forEach(b => b.onclick = () => { PC.exp[b.dataset.x] = !PC.exp[b.dataset.x]; pcRender(); });
-  const oh = q("#pcoh"); if (oh) oh.onclick = () => { PC.opn = PC.opn ? 0 : 1; pcRender(); };
-  const oa = q("#pcopall"); if (oa) oa.onclick = () => { PC.opn = PC.opn === 2 ? 1 : 2; pcRender(); };
+  qa(".pcxt").forEach(b => b.onclick = () => { PC.exp[b.dataset.x] = !PC.exp[b.dataset.x]; pcRender(1); });
+  const oh = q("#pcoh"); if (oh) oh.onclick = () => { PC.opn = PC.opn ? 0 : 1; pcRender(1); };
+  const oa = q("#pcopall"); if (oa) oa.onclick = () => { PC.opn = PC.opn === 2 ? 1 : 2; pcRender(1); };
   const fl = q("#pcfull"); if (fl) fl.onclick = () => openProfile(PC.u);
   const cv = q("#pcmap"); if (cv && d) { const W2 = PC.mode === "w", S2 = pcCalc(d, W2), pts = (W2 ? S2.places : S2.places.filter(x => x.tl.length)).map(x => x.r), draw = () => { if (!$("pcmap")) return; const g = cv.getContext("2d"); g.clearRect(0, 0, 720, 450); drawMapPanel(g, pts, 0, 0, 720, 450, 7, {}); }; draw(); loadGeo().then(draw).catch(() => {}); }
 }

@@ -62,11 +62,11 @@ async function loadHikeOps(pid){
   try { const r = await store.sb.rpc("get_hike_opinions", {pid}); if (r.error) throw r.error; HOP[pid] = {t: Date.now(), list: r.data || []}; if (curId === pid) renderSheet(); } catch (e) {}
 }
 function hikeOps(r, i){
-  const me = String((store.prof && store.prof.username) || "").toLowerCase(), seen = new Set(), fr = [], ot = [], lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i), by = {};
+  const me = String((store.prof && store.prof.username) || "").toLowerCase(), fl = new Set(frLow()), seen = new Set(), fr = [], ot = [], lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i), by = {};
   lst.forEach(x => { by[String(x.username || "").toLowerCase()] = x; });
   const lk = u => { const x = by[String(u).toLowerCase()]; return x ? {a: x.author, lk: +x.likes || 0, ld: !!x.liked} : {a: "", lk: 0, ld: false}; };
   Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e || !(e.done && e.done[i])) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
-  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if ((u && u === me) || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
+  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if ((u && u === me) || (u && fl.has(u)) || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
   fr.sort((a, b) => b.lk - a.lk); ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
   return {fr, ot};
 }
@@ -111,7 +111,9 @@ function sheetNav(){
   const cc = (byId[curId].c || "").split(",")[0], C = L.filter(id => byId[id] && (byId[id].c || "").split(",")[0] === cc), k = C.indexOf(curId);
   return `<div class="snav"><button type="button" id="sprev" ${i ? "" : "disabled"} aria-label="Poprzednie">‹</button><span>${C.length > 1 ? `${esc(cname(cc))} · ${k + 1} / ${C.length}` : `${i + 1} / ${L.length}`}</span><button type="button" id="snext" ${i < L.length - 1 ? "" : "disabled"} aria-label="Następne">›</button></div>`;
 }
-function renderSheet(){
+let SHK = "";   /* klucz ostatnio narysowanej karty: ta sama karta = zachowaj przewinięcie (kliknięcie nic nie przerzuca) */
+function renderSheet(){ const sh = $("sheet"), k = curId + "|" + MODE, st = sh ? sh.scrollTop : 0, same = SHK === k; renderSheet0(); SHK = k; if (same && sh && st) sh.scrollTop = st; }
+function renderSheet0(){
   const r = byId[curId]; if (!r) return; const v = visits[curId], W = MODE === "w";
   const tags = W ? r.g.map(g => `<span>${esc(g)}</span>`).join("") : "";
   const href = (W && r.w) ? esc(r.w) : "https://www.google.com/search?q=" + encodeURIComponent(W ? r.n + " skipass cennik" : r.n + " szlaki piesze");
@@ -167,7 +169,7 @@ function renderSheet(){
             <div class="dt"><select class="sel" data-k="y">${yearOpts(st.y, cy, Math.min(1980, +st.y || 1980), true)}</select></div>
             <div class="dt"><select class="sel" data-k="m">${monthOpts(st.m)}</select></div>
             ${W ? `<input class="lin sdy" inputmode="numeric" maxlength="2" placeholder="dni" aria-label="Dni na nartach" value="${+st.d > 0 ? +st.d : ""}">` : ""}
-            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>${W ? hiStayDet(st) : ""}`).join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
+            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>${W ? `<div class="stkm" data-i="${i}"><input class="lin skm" inputmode="decimal" maxlength="6" placeholder="km" aria-label="Przejechane kilometry" value="${+st.km > 0 ? +st.km : ""}"><span>km</span><input class="lin svm" inputmode="decimal" maxlength="5" placeholder="max" aria-label="Maksymalna prędkość" value="${+st.vm > 0 ? +st.vm : ""}"><span>km/h max</span></div>${hiStayDet(st, false, i)}` : ""}`).join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
       </div>
       ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div><button type="button" class="btn sm svbtn">Zapisz</button></div></div>` : ""}
       `;
@@ -183,7 +185,7 @@ function renderSheet(){
     ${(() => { const t = LANG === "pl" ? r.ds : (LANG === "en" && DS_EN[r.id]); return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : ""; })()}
     <div class="tiles">${t1}${t2}${W && r.e ? `<div class="tile"><b>${r.e} m</b><span>najwyższy punkt</span></div>` : W ? "" : (() => { const L = r.hikes.filter(x => !x.del), c = [0,1,2].map(i => L.filter(x => x.d === DIFF[i]).length); const T = c[0] + c[1] + c[2] || 1; return `<div class="tile dbt"><div class="dbar">${c.map((n, k) => n ? `<i class="db${k}" style="flex:${n}"></i>` : "").join("")}</div><span>${["łatwe", "średnie", "trudne"].map((w, k) => c[k] ? `${c[k]}&nbsp;<em class="dbl">${w}</em>` : "").filter(Boolean).join(" · ")}</span></div>`; })()}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
     <a class="offl" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Oficjalna strona ośrodka" : "Więcej informacji") : "Więcej informacji"} <span>↗</span></a>
-    ${(W && r.auto && !RO && SBC) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : (W && r.auto) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${opblock}${frsec}${hikes}${szsec}${body}
+    ${(W && r.auto && !RO && SBC) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : (W && r.auto) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
   $("sclose").onclick = closeSheet; { const hc = $("hclose"); if (hc) hc.onclick = closeSheet; }
   document.querySelectorAll("#sheet .fgo3").forEach(b => b.onclick = () => openPerson(b.dataset.u));
@@ -236,7 +238,12 @@ function renderSheet(){
   document.querySelectorAll("#sheet .stay").forEach(row => {
     const i = +row.dataset.i;
     row.querySelectorAll("select").forEach(inp => inp.onchange = e => { visits[curId].stays[i][inp.dataset.k] = e.target.value; visits[curId].stays = sortStays(visits[curId].stays); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); });
-    const dy = row.querySelector(".sdy"); if (dy) dy.oninput = () => { const n = Math.min(99, Math.max(0, parseInt(dy.value, 10) || 0)); visits[curId].stays[i].d = n; scheduleSave(); renderAll(); };
+    const kb = row.nextElementSibling, det = kb && kb.nextElementSibling, num = (el, max) => { const n = parseFloat(String(el.value).replace(",", ".")); return isFinite(n) && n > 0 ? Math.min(max, Math.round(n * 10) / 10) : 0; };
+    const upd = () => { if (det && det.classList.contains("hidet")) { const q = det.querySelector(".hist"); if (q) q.textContent = hiSumTxt(hiOwn(visits[curId].stays[i])); } };   // edycja sum wizyty (także z importu): podsumowanie odświeża się bez przebudowy karty
+    const dy = row.querySelector(".sdy"); if (dy) dy.oninput = () => { const n = Math.min(99, Math.max(0, parseInt(dy.value, 10) || 0)); visits[curId].stays[i].d = n; scheduleSave(); renderAll(); upd(); };
+    if (kb && kb.classList.contains("stkm")) { const km = kb.querySelector(".skm"), vm = kb.querySelector(".svm");
+      km.oninput = () => { const st = visits[curId].stays[i], n = num(km, 99999); if (n > 0 || st.dl) st.km = n; else delete st.km; scheduleSave(); renderAll(); upd(); };
+      vm.oninput = () => { const st = visits[curId].stays[i], n = num(vm, 250); if (n > 0) st.vm = n; else if (st.dl) st.vm = null; else delete st.vm; scheduleSave(); renderAll(); upd(); }; }
     row.querySelector(".x").onclick = () => {
       if (armedStay !== i) { armedStay = i; renderSheet(); setTimeout(() => { if (armedStay === i) { armedStay = -1; if (curId) renderSheet(); } }, 3000); }
       else { visits[curId].stays.splice(i, 1); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); }

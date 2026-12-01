@@ -16,7 +16,7 @@ try { if (RO && sessionStorage.getItem("skibeen.rofresh") === "1") { history.pus
 let writing = false, dirty = false, saveTimer = null;
 
 // import z Apple Health (10h-health-import.js): wizyta może nieść km, vm (max km/h) i dl (dni: t, km, vm)
-function stayKeep(x, o){ if (Array.isArray(x.dl) && x.dl.length) { o.dl = x.dl.filter(q => q && /^\d{4}-\d\d-\d\d$/.test(q.t)).map(q => ({t:q.t, km:+q.km || 0, vm:q.vm == null ? null : +q.vm})); o.km = +x.km || 0; o.vm = x.vm == null ? null : +x.vm; } return o; }
+function stayKeep(x, o){ if (Array.isArray(x.dl) && x.dl.length) { o.dl = x.dl.filter(q => q && /^\d{4}-\d\d-\d\d$/.test(q.t)).map(q => ({t:q.t, km:+q.km || 0, vm:q.vm == null ? null : +q.vm})); o.km = +x.km || 0; o.vm = x.vm == null ? null : +x.vm; } else { if (+x.km > 0) o.km = Math.round(Math.min(99999, +x.km) * 10) / 10; if (+x.vm > 0) o.vm = Math.round(Math.min(250, +x.vm) * 10) / 10; } return o; }   /* km/vm wpisane ręcznie (bez dl) też są zachowywane */
 function sortStays(a) { return a.map((x, i) => [x, i]).sort((p, q) => { const ky = z => +z[0].y || 9999, km = z => +z[0].m || 0; return ky(p) - ky(q) || km(p) - km(q) || p[1] - q[1]; }).map(z => z[0]); }
 function migrate(o){
   const out = {};
@@ -157,6 +157,12 @@ function friendsAt(id){
   const out = [];
   Object.keys(FRD).forEach(f => { const m = MODE === "w" ? FRD[f].visits : FRD[f].hvisits, e = m && m[id]; if (e && e.s === "v") out.push({u: f, e}); });
   return out;
+}
+const frLow = () => [...new Set([...(store.friends || []), ...SOC.friends].map(x => String(x).toLowerCase()))];   /* wszyscy obserwowani (stary store.friends + SOC.friends) */
+function friendWant(id){   /* skromna linia „Chcą tu pojechać” pod przyciskami Byłem/Planuję w karcie miejsca */
+  if (RO) return ""; const fp = friendsPlan(id); if (!fp.length) return "";
+  const v = visits[id], me = !!(v && v.s === "p");
+  return `<div class="small frwant">${me ? "Planujecie razem" : "Chcą tu pojechać"}: ${fp.slice(0, 4).map(x => `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>`).join(", ")}${fp.length > 4 ? " +" + (fp.length - 4) : ""}</div>`;
 }
 function frEntry(f, id){ const m = MODE === "w" ? FRD[f].visits : FRD[f].hvisits; return m && m[id]; }
 function friendsPlan(id){ const out = []; Object.keys(FRD).forEach(f => { const e = frEntry(f, id); if (e && e.s === "p") out.push({u: f, e}); }); return out; }

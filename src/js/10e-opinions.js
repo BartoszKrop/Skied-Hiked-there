@@ -25,7 +25,7 @@ const rateOf = id => (RATE[MODE] || {})[id];
 function ratingLine(id){ const q = rateOf(id); return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${nRat(q.n)})</span>` : ""; }
 function opinionsHtml(id){
   const o = OPN[opKey(id)]; if (!o) return "";
-  const fr = (store.friends || []).map(x => String(x).toLowerCase());
+  const fr = frLow();
   const base = o.list.filter(x => x.author !== store.uid && !fr.includes(String(x.username || "").toLowerCase()));
   const hasFr = !!friendsHtml(id), sel = base.length > 1 ? `<select id="opsort" style="font:inherit;font-size:12px;padding:2px 4px;border-radius:8px;background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>` : "", head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">${hasFr ? "Pozostali" : "Wszyscy"}${base.length ? " (" + base.length + ")" : ""}</span>${sel}</div>`;
   if (!base.length) return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
@@ -35,15 +35,14 @@ function opinionsHtml(id){
 }
 function friendsHtml(id){
   const r = byId[id], W = MODE === "w", v = visits[id]; if (!r || RO) return "";
-  const fa = friendsAt(id), fp = friendsPlan(id); if (!fa.length && !fp.length) return "";
-  const meV = !!(v && v.s === "v"), meP = !!(v && v.s === "p"), n = new Set([...fa, ...fp].map(x => x.u)).size;
+  const fa = friendsAt(id); if (!fa.length) return "";
+  const meV = !!(v && v.s === "v"), n = fa.length;
   const av = (u, c) => `<span class="av" style="--c:${c}">${esc(String(u).charAt(0).toUpperCase())}</span>`;
   const nk = x => `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.pd ? ` <span class="small">${esc(fmtPd(x.e.pd))}</span>` : ""}`;
-  const ban = fp.length ? `<div class="frban${meP ? "" : " plain"}"><span class="fi">${meP ? "🤝" : "🗓"}</span><div><b>${meP ? "Planujecie razem" : "Chcą tu pojechać"}</b><div class="small">${fp.map(nk).join(", ")}</div></div></div>` : "";
   const col = meV ? "#9aa6b2" : "#38e0a0";
   const rows = fa.map(x => { const lk = ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()), ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "), hd = x.e.done ? Object.keys(x.e.done).length : 0, nt = (x.e.n || "").trim();
     return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}</div>` : ""}${W ? "" : Object.keys(x.e.done || {}).map(i => { const h = r.hikes[i]; if (!h) return ""; const st = (x.e.hr && x.e.hr[i]) || 0, hn = ((x.e.hn && x.e.hn[i]) || "").trim(); return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`; }).join("")}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`; }).join("");
-  const inner = ban + (rows ? (fp.length ? `<div class="small frh" style="margin:6px 0 2px">Byli</div>` : "") + rows : "");
+  const inner = rows;
   return meV ? `<details class="frdet"><summary>${IC.users} Znajomi w tym miejscu · ${n}</summary><div class="frcard">${inner}</div></details>` : `<div class="frcard"><div class="small frh">${IC.users} Znajomi</div>${inner}</div>`;
 }
 function bindOpinions(id){

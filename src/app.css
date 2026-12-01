@@ -963,3 +963,12 @@ body.shopen #fabw{display:none!important}
 #pc .pco{padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:6px}
 #pc .pcot{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13.5px}
 #pc .pcon{margin-top:4px;font-size:13px;line-height:1.45;color:var(--text);white-space:pre-wrap;word-break:break-word}
+#frbtn{position:relative;overflow:visible!important}
+.frwant{margin:-2px 2px 10px;color:var(--mute)}.frwant .nick{color:var(--text)}
+.stkm{display:flex;gap:6px;align-items:center;margin:-2px 0 6px 6px;font-size:12px;color:var(--faint)}.stkm .lin{width:70px;flex:none;padding:4px 8px;font-size:13px;min-height:32px;text-align:center}
+.fnew{margin-bottom:8px}
+#pc .pch .nbd{flex:1;min-width:0}#pc .pch .fnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pc .pch .btn{flex:none;white-space:nowrap;padding:7px 12px;font-size:13px}
+#pc .pcmw{padding:2px 14px 6px;flex:none}#pc .pcmw .pcm{margin:0}
+#pc .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+#pc .tile{padding:8px 10px}#pc .tile b{font-size:20px}#pc .tile span{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

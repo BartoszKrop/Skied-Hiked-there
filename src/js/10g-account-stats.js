@@ -1,6 +1,8 @@
 /* === konto, znajomi (overlay), podsumowania/statystyki, zgłoszenie błędu, analityka === */
-function openFriends(){
-  const h = friendsCard(), ov = ovBox(), fr = SOC.ov === "friends"; SOC.ov = "friends"; ov.innerHTML = h; ov.classList.toggle("full", h.includes("fcard")); bindFriends();
+function openFriends(top){   /* top === true: od góry (zmiana zakładki); inaczej zachowaj przewinięcie, gdy ekran już jest otwarty */
+  const ov = ovBox(), fr = SOC.ov === "friends", old = fr && top !== true ? ov.querySelector(".fbody") : null, st = old ? old.scrollTop : 0, h = friendsCard();
+  SOC.ov = "friends"; ov.innerHTML = h; ov.classList.toggle("full", h.includes("fcard")); bindFriends();
+  if (st) { const nb = ov.querySelector(".fbody"); if (nb) nb.scrollTop = st; }
   if (!fr) try { history.pushState({fov: 1}, ""); } catch(e){}   // systemowe „wstecz" zamyka pełnoekranowych Obserwowanych
 }
 window.addEventListener("popstate", () => { if (PC.open || PC.pop) return; if (SOC.ov === "friends") closeAccount(); });
@@ -8,7 +10,7 @@ function openAccount(){
   SOC.ov = "";
   const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
 }
-function closeAccount(){ if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in", "out"); ov.style.display = "none"; }
+function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in", "out"); ov.style.display = "none"; }
 /* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
 function openDelAcct(){
   const nick = String((store.prof && store.prof.username) || "").toLowerCase(), ov = ovBox();
