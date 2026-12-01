@@ -1176,3 +1176,11 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .view .card.csett{margin-left:12px!important;margin-right:12px!important}
 .card.cx{padding:10px 0}.cx .cxa{min-width:84px}
 .cday{margin-left:0;margin-right:0}
+/* v428: Wydatki w ramce spójnej z Rozliczeniem */
+.tcd .cexp{margin:10px 12px 8px;padding:10px 14px 4px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.tcd .cexp .cwh{margin:0 0 2px}
+.tcd .cexp .clist{margin:0}
+.tcd .cexp .cday:first-child{margin-top:4px}
+.tcd .cexp .cwh+.clist .cday:first-child{border-top:0}
+.cx .cxf{gap:2px 6px}
+.tcd .cexp{padding:10px 10px 2px;margin-left:12px;margin-right:12px}.tcd .cexp .card.cx{gap:10px}.tcd .cexp .cx .cxa{min-width:0}
