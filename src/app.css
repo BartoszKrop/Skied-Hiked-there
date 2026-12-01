@@ -1133,3 +1133,8 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .csett .cbd{border-top:1px solid var(--line);margin-top:4px;padding:10px 0 4px}.csett .cbd>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--mute);list-style:none}
 .csett .cbd>summary::-webkit-details-marker{display:none}.csett .cbd>summary::before{content:"▸ ";}.csett .cbd[open]>summary::before{content:"▾ "}
 .csett .cbal{margin-top:10px;gap:12px}
+
+/* v421: minimalistyczne koszty */
+.cwh{margin-top:6px}.cwh select.sel{margin-left:auto;width:auto;min-height:32px;padding:3px 8px;font-size:13px}
+.csett{margin-top:4px}
+.cwh>:last-child:not(i){margin-left:auto}
