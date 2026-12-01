@@ -139,3 +139,11 @@ function pcRender(){
   const fl = q("#pcfull"); if (fl) fl.onclick = () => openProfile(PC.u);
   const cv = q("#pcmap"); if (cv && d) { const pts = pcCalc(d, PC.mode === "w").places.map(x => x.r), draw = () => { if (!$("pcmap")) return; const g = cv.getContext("2d"); g.clearRect(0, 0, 720, 450); drawMapPanel(g, pts, 0, 0, 720, 450, 7, {}); }; draw(); loadGeo().then(draw).catch(() => {}); }
 }
+
+/* jednolinijkowe podsumowanie osoby w wierszach Obserwowani/Obserwujący (z wczytanych `FRD`; back = dopisz „obserwuje Cię”) */
+function pcMini(u, back){
+  const l = pLow(u), f = FRD[l], W = MODE === "w", p = [];
+  if (back && (SOC.followers || []).map(pLow).includes(l)) p.push(tr("obserwuje Cię"));
+  if (f) { const S = pcCalc(f, W); if (S.places.length) p.push(S.places.length + " " + tr(W ? "ośrodków" : "miejsc") + (S.ks.length ? " · " + S.ks.length + " " + tr("krajów") : "")); }
+  return esc(p.join(" · "));
+}

@@ -186,6 +186,7 @@ async function loadFriendsData(){
   const res = await Promise.all(names.map(f => store.sb.rpc("get_friend_profile", {uname: f}).then(r => [f, r.data]).catch(() => [f, null])));
   const nf = {}; res.forEach(([f, d]) => { if (d) nf[f] = {visits: migrate(cloneJ(d.visits)), hvisits: migrate(cloneJ(d.hvisits))}; }); FRD = nf; try { mapRefresh(); } catch (e) {}
   renderList(); const ae = document.activeElement; if (curId && !(ae && ae.tagName === "TEXTAREA")) renderSheet();
+  if (SOC.ov === "friends") try { redrawSoc(); } catch (e) {}
 }
 async function setFriends(list){
   store.friends = list; renderRoBar(); renderStats(); if (!RO) loadFriendsData();

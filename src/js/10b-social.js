@@ -185,16 +185,17 @@ function friendsCard(){
   const F = SOC.friends, tab = SOC.ftab === "ers" ? "ers" : "ing", nIn = SOC.inReq.length;
   const ing = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
     ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
+    ${store.authed && store.prof && store.prof.username ? fRow(store.prof.username, "", esc(tr("Mój profil")), true) : ""}
     <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm pri" id="fsgo">Szukaj</button></div>
     <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji właściciela.</div>
     <div id="fsres" class="nlist"></div>
     ${store.authed && store.prof && store.prof.username ? `<div class="nrow go fshr" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mojej mapy</div><div class="tm">${store.prof.is_public === false ? "Konto prywatne: mapę zobaczą tylko zaakceptowani" : (navigator.share ? "Wyślij i pokaż znajomym, gdzie byłeś" : "Skopiuj i pokaż znajomym, gdzie byłeś")}</div></div><span class="fbt" style="color:var(--mute)">${IC.share}</span></div>` : ""}
     <div class="sech">Obserwujesz</div><div class="nlist">
-    ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, "", true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
+    ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
     ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
   const ers = `${nIn ? `<div class="sech" style="margin-top:4px">Prośby o obserwowanie Ciebie</div><div class="nlist">${SOC.inReq.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`)).join("")}</div>` : ""}
     <div class="sech"${nIn ? "" : ` style="margin-top:4px"`}>Obserwujący</div><div class="nlist">
-    ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, "", true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
+    ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
   return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
     <div class="seg big" id="ftabs" style="margin:0 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}${nIn ? ` <span class="bdg" style="position:static;display:inline-block;margin-left:3px">${nIn}</span>` : ""}</button></div>
     ${tab === "ing" ? ing : ers}</div></div>`;
@@ -206,6 +207,7 @@ function bindFriends(){
   document.querySelectorAll("#acctov .frc[data-go]").forEach(b => b.onclick = () => openPerson(b.dataset.go));
   document.querySelectorAll("#acctov .frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
   const reopen = q => { openFriends(); if (q) { $("fsq").value = q; $("fsgo").click(); } }, curq = () => ($("fsq") && $("fsq").value) || "";
+  document.querySelectorAll("#acctov .fiv2").forEach(b => b.onclick = async () => { b.disabled = true; await sendFriendReq(b.dataset.u); await socLoad(); try { loadFriendsData(); } catch (e) {} openFriends(); });
   document.querySelectorAll("#acctov .ffl").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_follower", {uname: b.dataset.u}); await socLoad(); reopen(q); });
   document.querySelectorAll("#acctov .ffr").forEach(b => b.onclick = async () => { const q = curq(); b.disabled = true; await socAct("remove_friend", {uname: b.dataset.u}); await socLoad(); reopen(q); });
   document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { const q = curq(), acc = b.classList.contains("fra"); b.disabled = true; if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); reopen(q); });
