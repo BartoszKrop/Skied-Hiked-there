@@ -40,8 +40,25 @@ function mlData(){
   ML.getSource("pm").setData({type: "FeatureCollection", features: on}); ML.getSource("pu").setData({type: "FeatureCollection", features: off});
   ["pm-l", "pu-l"].forEach(l => { if (ML.getLayer(l)) ML.setLayoutProperty(l, "visibility", showNames ? "visible" : "none"); });
 }
+/* Etykiety miast zlewały się z kropkami: chowamy miasto, gdy w pobliżu (ok. 30 px) stoi widoczna kropka ośrodka/huba. */
+function mlCityHide(){
+  if (!ML || !ML.getLayer("city") || typeof dots === "undefined") return;
+  try {
+    if (!mlCityHide._f) mlCityHide._f = ML.getFilter("city");
+    const z = ML.getZoom(); if (z < 5) return;
+    const pts = []; dots.forEach(d => { if (d._show) { const q = ML.project([d.r.x, d.r.y]); pts.push(q); } });
+    const names = new Set();
+    ML.querySourceFeatures("omt", {sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", ["city", "town"]]]}).forEach(f => {
+      const n = f.properties && f.properties.name; if (!n || names.has(n) || !f.geometry || f.geometry.type !== "Point") return;
+      const q = ML.project(f.geometry.coordinates);
+      for (let i = 0; i < pts.length; i++) if (Math.abs(pts[i].x - q.x) < 30 && Math.abs(pts[i].y - q.y) < 30) { names.add(n); break; }
+    });
+    const arr = [...names].sort(), sig = arr.join("|"); if (sig === mlCityHide._s) return; mlCityHide._s = sig;
+    ML.setFilter("city", arr.length ? ["all", mlCityHide._f, ["match", ["get", "name"], arr, false, true]] : mlCityHide._f);
+  } catch (e) {}
+}
 function mlLayers(){
-  mlData._sig = ""; mlRoute._s = "";
+  mlData._sig = ""; mlCityHide._s = ""; mlRoute._s = "";
   const C = mlStyle.C || {}, halo = C.halo || "#0d1726", txt = C.txt || "#dbe6f7", F = ["Noto Sans Regular"];
   ML.addSource("pu", {type: "geojson", data: mlEmpty()});
   ML.addSource("pm", {type: "geojson", data: mlEmpty()});
@@ -62,7 +79,7 @@ async function mlStart(){
     ML = new maplibregl.Map({container: el, style, bounds: [[vb.x / COS, -(vb.y + vb.h)], [(vb.x + vb.w) / COS, -vb.y]], attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: true, maxZoom: 15, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), fadeDuration: 120, refreshExpiredTiles: false});
   } catch (e) { ML = null; document.body.classList.remove("mlon"); svg.style.display = ""; el.remove(); toast("Mapa 3D nie działa w tej przeglądarce (WebGL) – używam starej mapy"); mlRdy(); try { mapRefresh(); } catch (er) {} return; }
   ML.touchZoomRotate.disableRotation();
-  ML.once("idle", mlRdy); ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure);
+  ML.once("idle", mlRdy); ML.on("load", mlEnsure); ML.on("styledata", mlEnsure); ML.on("idle", mlEnsure); ML.on("sourcedata", mlEnsure); ML.on("moveend", mlEnsure); ML.on("moveend", mlCityHide); ML.on("idle", mlCityHide);
   ML.on("moveend", () => { const b = ML.getBounds(); try { localStorage.setItem("skibeen.vb", JSON.stringify([b.getWest() * COS, -b.getNorth(), (b.getEast() - b.getWest()) * COS, b.getNorth() - b.getSouth()].map(n => +n.toFixed(3)))); } catch (e) {} });
   ML.on("click", e => { const p = e.point, f = ML.queryRenderedFeatures([[p.x - 22, p.y - 22], [p.x + 22, p.y + 22]], {layers: ["pm-p", "pu-p"]}); if (!f.length) { emptyMapTap(); return; }
     const seen = new Map();
