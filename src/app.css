@@ -1138,3 +1138,15 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .cwh{margin-top:6px}.cwh select.sel{margin-left:auto;width:auto;min-height:32px;padding:3px 8px;font-size:13px}
 .csett{margin-top:4px}
 .cwh>:last-child:not(i){margin-left:auto}
+
+/* v423: waluta w nagłówku kosztów, mniejsze rozliczenie */
+.tcd>summary .dd,.tcd>summary select.tcsel{width:auto;flex:none;margin-left:auto}
+.tcd>summary .dd+.tcplus{margin-left:8px}
+.tcd>summary .dd .ddb,.tcd>summary select.tcsel{min-height:30px!important;padding:3px 8px!important;font-size:12.5px!important}
+.view .card.csett{padding:10px 12px 4px}
+.csett .cseth{margin-bottom:2px}.csett .cseth span:first-child{font-size:14px}.csett .cstn{font-size:11px}
+.csett .csr,.csett .csr:last-child{padding:8px 0;gap:10px}
+.csett .csav .av{width:26px;height:26px;font-size:12px}.csett .csav .av+.av{margin-left:-8px}
+.csett .csw{font-size:13px}.csett .csl2{font-size:13.5px}
+.csett .csr .tset{min-height:28px;padding:0 10px;font-size:12px}
+.csett .cbd{padding:8px 0 2px}.csett .cbd>summary{font-size:12px}
