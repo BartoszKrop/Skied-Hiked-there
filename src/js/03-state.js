@@ -132,7 +132,7 @@ function renderRoBar(){
   b.style.display = "flex";
   const st = RO.ok ? stats() : null; b.innerHTML = `<span>${IC.eye} Mapa: <b>@${esc(RO.username)}</b>${(SOC.followers || []).includes(low) ? ` <span class="small">· obserwuje Cię</span>` : ""}${RO.ok ? ` · ${st.n} ${plur(st.n, "miejsce", "miejsca", "miejsc")} · ${st.countries.size} ${plur(st.countries.size, "kraj", "kraje", "krajów")}` : " (nie wczytano)"}</span><span class="robtn">${store.authed && low !== String((store.prof && store.prof.username) || "").toLowerCase() ? (!SOC.roReady ? `<button class="btn sm" disabled>…</button>` : SOC.friends.includes(low) ? `<button class="btn sm" id="rofr" data-a="un">Obserwujesz ✓</button>` : SOC.outReq.some(r => String(r.to_name).toLowerCase() === low) ? `<button class="btn sm" id="rofr" data-a="un">Wysłano · anuluj</button>` : `<button class="btn sm pri" id="rofr" data-a="fo">${(SOC.followers || []).includes(low) ? "+ Obserwuj też" : "+ Obserwuj"}</button>`) : ""}<button class="btn sm pri" id="roback">Wróć</button></span>`;
   $("roback").onclick = () => { let nw = false; try { nw = sessionStorage.getItem("skibeen.rofresh") === "1"; sessionStorage.removeItem("skibeen.rofresh"); } catch(e){} if (nw && !store.authed) { goStart(); return; }   // nowa osoba z linku do mapy: najpierw strona startowa
-  if (!store.authed) { try { sessionStorage.setItem("skibeen.openlogin", "1"); } catch(e){} } history.replaceState(null, "", location.pathname); location.reload(); };
+  if (!store.authed) { try { sessionStorage.setItem("skibeen.openlogin", "1"); } catch(e){} } history.replaceState(null, "", location.pathname); noSplash(); location.reload(); };
   const f = $("rofr"); if (f) f.onclick = async () => { if (f.dataset.a === "un" && SOC.friends.includes(low) && !(await appConfirm("Przestać obserwować @" + RO.username + "?"))) return; f.disabled = true; if (f.dataset.a === "un") await socAct("remove_friend", {uname: low}); else await sendFriendReq(low); await roRel(); };
 }
 let FRD = {};
@@ -202,7 +202,8 @@ async function saveProf(patch, msgEl){
   if (r.error) { if (msgEl) msgEl.textContent = r.error.code === "23505" ? "Ta nazwa jest już zajęta." : "Nie udało się zapisać: " + r.error.message; return false; }
   Object.assign(store.prof, patch); if (msgEl) msgEl.textContent = "Zapisano ✓"; return true;
 }
-const openProfile = u => { location.hash = "#u/" + u; location.reload(); };
+const noSplash = () => { try { sessionStorage.setItem("skibeen.nosplash", "1"); } catch(e){} };   // jednorazowo: następne przeładowanie bez ekranu startowego (splash tylko przy wejściu do aplikacji)
+const openProfile = u => { noSplash(); location.hash = "#u/" + u; location.reload(); };
 async function initSb(){
   if (!RO) loadLocal(); renderAll();
   const sb = window.supabase.createClient(SBC.url, SBC.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});

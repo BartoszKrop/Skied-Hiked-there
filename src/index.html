@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<script>try{document.documentElement.classList.add("spl")}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("skibeen.nosplash")==="1")sessionStorage.removeItem("skibeen.nosplash");else document.documentElement.classList.add("spl")}catch(e){}</script>
 <script>/* pierwsza wizyta na tym urządzeniu: strona startowa (start/ zapisuje skibeen.seen) */
 try{var l=location,k=Object.keys(localStorage),nw=!localStorage.getItem("skibeen.seen")&&!k.some(function(x){return x.indexOf("skibeen.")===0||/^sb-.+-auth-token$/.test(x)});if(nw&&/^#u\//.test(l.hash))sessionStorage.setItem("skibeen.rofresh","1");if(nw&&!navigator.webdriver&&!/^#(u\/|trip\/)|access_token|error|type=|refresh_token/.test(l.hash)&&!/[?&](code|error|error_description|app)=/.test(l.search))l.replace("start/")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
