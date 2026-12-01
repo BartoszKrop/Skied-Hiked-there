@@ -1,10 +1,17 @@
-const C = "sht-v433", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.b3c37cf855.js", "assets/data.1adeacb7bd.js", "assets/app.cfc99d724b.css"];
+const TC = "sht-tiles", C = "sht-v434", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.d0162f463b.js", "assets/data.1adeacb7bd.js", "assets/app.cfc99d724b.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
-  const u = new URL(r.url); if (u.origin !== location.origin) return;
+  const u = new URL(r.url);
+  // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl idą zawsze z sieci.
+  if (u.origin !== location.origin) {
+    if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
+      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
+    }
+    return;
+  }
   if (u.pathname.startsWith(new URL("prawne/", location).pathname)) return; // regulamin i prywatność: zwykła strona statyczna, bez powłoki aplikacji i ekranu ładowania
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
