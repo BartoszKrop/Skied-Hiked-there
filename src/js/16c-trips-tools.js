@@ -40,16 +40,21 @@ function tripMap(t){
   if (!pts.length && t.mode === "w" && t.base && byIdW[t.base] && byIdW[t.base].y != null) pts.push({r: byIdW[t.base], day: 0});
   if (!pts.length) { alert("Dodaj szlaki do wyjazdu, żeby zobaczyć mapę."); return; }
   const la0 = pts.reduce((s, p) => s + +p.r.y, 0) / pts.length, k = Math.cos(la0 * Math.PI / 180), X = p => +p.r.x * k, Y = p => -+p.r.y;
-  const xs = pts.map(X), ys = pts.map(Y), mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys), w = Mx - mx, h = My - my, sc = Math.min(300 / Math.max(w, .05), 220 / Math.max(h, .05)), ox = 30 + (300 - w * sc) / 2, oy = 25 + (220 - h * sc) / 2;
+  const xs = pts.map(X), ys = pts.map(Y), mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys), w = Mx - mx, h = My - my, sc = Math.min(230 / Math.max(w, .05), 170 / Math.max(h, .05)), ox = 65 + (230 - w * sc) / 2, oy = 50 + (170 - h * sc) / 2;
   const P = p => [ox + (X(p) - mx) * sc, oy + (Y(p) - my) * sc];
-  const line = pts.map(p => P(p).join(",")).join(" ");
-  ovBox().innerHTML = `<div class="card" style="width:min(460px,94vw)"><h3>Mapa: ${esc(t.name || "wyjazd")}</h3><svg id="tmsvg" viewBox="0 0 360 270" style="width:100%;background:rgba(255,255,255,.04);border-radius:14px"><g id="tmland"></g>${pts.length > 1 ? `<polyline points="${line}" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-dasharray="5 4"/>` : ""}${pts.map((p, i) => { const [x, y] = P(p); return `<circle cx="${x}" cy="${y}" r="11" fill="#38e0a0"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#07101e">${i + 1}</text><text x="${x}" y="${y - 16}" text-anchor="middle" font-size="11" fill="#dbe8ff" paint-order="stroke" stroke="#07101e" stroke-width="3">${esc(p.r.n)}</text>`; }).join("")}</svg><div class="small" style="margin-top:6px">Kolejność wg dni wyjazdu. Schematyczny widok bez mapy tła.</div><button class="btn" id="lclose" style="width:100%;margin-top:8px">Zamknij</button></div>`;
+  const XY = pts.map(P);
+  const seg = XY.map((c, i) => { if (!i) return ""; const a = XY[i - 1], dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy) || 1, bend = Math.min(26, L * .18) * (i % 2 ? 1 : -1), mx2 = (a[0] + c[0]) / 2 - dy / L * bend, my2 = (a[1] + c[1]) / 2 + dx / L * bend, ex = .25 * a[0] + .5 * mx2 + .25 * c[0], ey = .25 * a[1] + .5 * my2 + .25 * c[1], ang = Math.atan2(c[1] - a[1], c[0] - a[0]) * 180 / Math.PI;
+    return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx2.toFixed(1)} ${my2.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}" class="tmr"/><path d="M-5 -4L4 0L-5 4Z" class="tma" transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${ang.toFixed(0)})"/>`; }).join("");
+  const mk = pts.map((p, i) => { const [x, y] = XY[i], up = XY.length < 2 || i % 2 === 0, nm = esc(p.r.n.length > 22 ? p.r.n.slice(0, 21) + "…" : p.r.n), tw = Math.min(150, nm.length * 5.6 + 12), ly = up ? y - 25 : y + 29, lx = Math.max(tw / 2 + 4, Math.min(356 - tw / 2, x));
+    return `<g class="tmk"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" class="tmh"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" class="tmc"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" class="tmn">${i + 1}</text><rect x="${(lx - tw / 2).toFixed(1)}" y="${(ly - 11).toFixed(1)}" width="${tw.toFixed(0)}" height="16" rx="8" class="tml"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="tmt">${nm}</text></g>`; }).join("");
+  let tot = 0; const leg = pts.map((p, i) => { const dk = i ? km2(pts[i - 1].r, p.r) : 0; tot += dk; return `<div class="tmlr"><span class="tmb">${i + 1}</span><span class="tmln"><b>${esc(p.r.n)}</b>${p.day ? `<small>Dzień ${p.day}${dayDate(t.from, p.day) ? " · " + dayDate(t.from, p.day) : ""}</small>` : ""}</span>${i ? `<span class="tmkm">${Math.round(dk)} km</span>` : ""}</div>`; }).join("");
+  ovBox().innerHTML = `<div class="card tmcard"><h3>Mapa: ${esc(t.name || "wyjazd")}</h3><svg id="tmsvg" class="tmsvg" viewBox="0 0 360 270"><defs><pattern id="tmdot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" class="tmd"/></pattern></defs><rect width="360" height="270" fill="url(#tmdot)"/><g id="tmland"></g>${seg}${mk}</svg><div class="tmleg">${leg}</div>${pts.length > 1 ? `<div class="small tmtot">Łącznie ok. ${Math.round(tot)} km w linii prostej · kolejność wg dni wyjazdu</div>` : `<div class="small tmtot">Schematyczny widok bez mapy tła.</div>`}<button class="btn" id="lclose" style="width:100%;margin-top:8px">Zamknij</button></div>`;
   $("lclose").onclick = closeAccount;
   const paintLand = () => { const G = GEO || LANDR, g = $("tmland"); if (!G || !g) return;
     const lo0 = (mx + (0 - ox) / sc) / k, lo1 = (mx + (360 - ox) / sc) / k, la1 = -(my + (0 - oy) / sc), la0 = -(my + (270 - oy) / sc); let d = "";
     G.forEach(rg => { let a = 1e9, b = -1e9, e = 1e9, f = -1e9; for (const p of rg) { if (p[0] < a) a = p[0]; if (p[0] > b) b = p[0]; if (p[1] < e) e = p[1]; if (p[1] > f) f = p[1]; }
       if (b < lo0 || a > lo1 || f < la0 || e > la1) return; d += "M" + rg.map(p => P({r: {x: p[0], y: p[1]}}).map(v => v.toFixed(1)).join(" ")).join("L") + "Z"; });
-    if (d) g.innerHTML = `<path d="${d}" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-linejoin="round"/>`; };
+    if (d) g.innerHTML = `<path d="${d}" class="tmland" stroke-width="1" stroke-linejoin="round"/>`; };
   if (GEO || LANDR) paintLand(); else loadGeo().then(paintLand);
 }
 /* zrobione szlaki do mojego profilu */
@@ -69,36 +74,6 @@ function pickTripBase(t){
     document.querySelectorAll(".bpk").forEach(el => el.onclick = () => { t.base = el.dataset.id; const r = byIdW[t.base]; if (r && (!t.name || t.name === "Nowy wyjazd")) t.name = r.n; tripSave(); closeAccount(); renderTrips(); });
     $("bclr").onclick = () => { t.base = ""; tripSave(); closeAccount(); renderTrips(); }; $("bcl").onclick = closeAccount; };
   draw();
-}
-function parseDest(txt){
-  const s = String(txt || "").trim(); if (!s) return null; let m;
-  const ok = (a, b) => { a = +a; b = +b; return Math.abs(a) <= 90 && Math.abs(b) <= 180 ? {lat: a, lon: b} : null; };
-  if ((m = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(s))) { const r = ok(m[1], m[2]); if (r) return r; }
-  if (/^https?:\/\//i.test(s)) {
-    let dec = s; try { dec = decodeURIComponent(s); } catch(e){}
-    if ((m = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(dec)) || (m = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(dec)) || (m = /[?&](?:q|ll|query|destination|daddr|sll)=(-?\d+\.\d+)[, ]\s*(-?\d+\.\d+)/.exec(dec))) { const r = ok(m[1], m[2]); if (r) return r; }
-    return {url: s};
-  }
-  return {q: s};
-}
-function navUrl(d, apple){
-  if (d.url) return d.url;
-  const dest = d.lat != null ? d.lat + "," + d.lon : d.q;
-  return apple ? "https://maps.apple.com/?dirflg=d&daddr=" + encodeURIComponent(dest) : "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest);
-}
-function dayDests(t, d) {
-  const seen = new Set(), out = [];
-  (t.items || []).forEach(it => { if (it.day !== d || it.custom) return; const r = tripHike(it).r; if (!r || r.x == null || r.y == null || seen.has(r.id)) return; seen.add(r.id); out.push({n: t.mode === "w" ? (r.l || r.n) : r.n, sub: t.mode === "w" ? r.n : "", lat: r.y, lon: r.x}); });
-  if (!out.length) { const b = t.mode === "w" && t.base ? byIdW[t.base] : null; if (b && b.x != null) out.push({n: b.l || b.n, sub: b.n, lat: b.y, lon: b.x}); }
-  if (!out.length && t.dest) { const q = parseDest(t.dest); if (q) out.push({n: "Cel wyjazdu", q}); }
-  return out;
-}
-const dnavUrl = x => navUrl(x.q || {lat: x.lat, lon: x.lon}, false);
-function openDayNav(t, d) {
-  const L = dayDests(t, d); if (!L.length) return;
-  if (L.length === 1) { window.open(dnavUrl(L[0]), "_blank", "noopener"); return; }
-  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Dokąd jedziemy?</h3><div class="sub">Dzień ${d}: wybierz miejscowość, do której ma prowadzić nawigacja.</div>${L.map((x, i) => `<a class="btn pri" href="${esc(dnavUrl(x))}" target="_blank" rel="noopener" style="display:block;text-align:left;margin-bottom:8px;text-decoration:none">${IC.map} ${esc(x.n)}${x.sub ? ` <span class="small" style="opacity:.8">· ${esc(x.sub)}</span>` : ""}</a>`).join("")}<button class="btn" id="lclose" style="width:100%;margin-top:4px">Zamknij</button></div>`;
-  $("lclose").onclick = closeAccount; document.querySelectorAll("#acctov a.btn").forEach(a => a.addEventListener("click", () => setTimeout(closeAccount, 50)));
 }
 const CGR = [["#2f9bf0", "#6c5ce7"], ["#f4a259", "#e5484d"], ["#38e0a0", "#2f9bf0"], ["#ffd27f", "#f4a259"], ["#ff7a90", "#6c5ce7"], ["#5ad1ff", "#2f6fe0"], ["#7bd88f", "#2b8a6e"], ["#9aa8c7", "#3a4a6b"]];
 const CEM = ["🏔️", "⛷️", "🏂", "🥾", "🎿", "🌲", "⛰️", "🗻", "🚠", "❄️", "☀️", "🏕️", "🌄", "🧗", "🍲", "🛷"];
