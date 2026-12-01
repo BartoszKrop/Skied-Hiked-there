@@ -1,6 +1,10 @@
 /* ---------- logika ---------- */
 const isVis = id => !!visits[id] && visits[id].s === "v";
 const isPlan = id => !!visits[id] && visits[id].s === "p";
+/* hub letni „byłem” z planowanymi szlakami: przy filtrze samych planów (legenda bez „byłem” albo status „Planuję”) liczy się i wygląda jak „planuję” */
+const hasPlanTrail = id => MODE === "s" && !!visits[id] && visits[id].s === "v" && !!visits[id].hp && Object.keys(visits[id].hp).some(i => visits[id].hp[i] && !(visits[id].done && visits[id].done[i]));
+const planView = () => fStat === "plan" || (lgOff.has("v") && !lgOff.has("p"));
+const asPlan = id => planView() && hasPlanTrail(id);
 const newEntry = st => ({s: st, stays: [], pd: "", pr: 0, r: 0, t: "", n: "", done: {}, sz: {}, hr: {}, hn: {}});
 function setStatus(id, st){
   const was = visits[id] && visits[id].s;

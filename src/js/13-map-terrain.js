@@ -127,7 +127,7 @@ function vbHeavy(full){
     const id = d.r.id;
     { const kk = Math.round((vcx - px(d.r.x)) / WW), ky = Math.round((vcy - py(d.r.y)) / WH); if (kk !== (d._k || 0) || ky !== (d._ky || 0)) { d._k = kk; d._ky = ky; const xx = px(d.r.x) + kk * WW, yy = py(d.r.y) + ky * WH; d.h.setAttribute("cx", xx); d.c.setAttribute("cx", xx); d.t.setAttribute("x", xx); d.h.setAttribute("cy", yy); d.c.setAttribute("cy", yy); d.t.setAttribute("y", yy); } }
     if (full) {
-      const v = isVis(id), pl = isPlan(id), sel = id === curId, fc = frMode ? frCat(id) : null, on = frMode ? !!fc : (v || pl);
+      const ap = asPlan(id), v = isVis(id) && !ap, pl = isPlan(id) || ap, sel = id === curId, fc = frMode ? frCat(id) : null, on = frMode ? !!fc : (v || pl);
       let show = frMode ? ((!!fc && !frOff.has(fc) && (!fn || passF(d.r))) || sel) : filmMode ? (passF(d.r) || sel) : fn ? (passF(d.r) || sel) : (showAll || on || sel);
       if (d.r.fo && !filmMode && !on && !sel) show = false;
       if (show && !sel && lgOff.size && !frMode) { const cat = v ? "v" : pl ? "p" : "u"; if (lgOff.has(cat)) show = false; }
@@ -212,4 +212,12 @@ function openMapFilters(){
     ["mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => { const sl = $(id); if (sl) chipify(sl, (t, i) => i === 0 && !["mfv", "mfwd"].includes(id) ? "Wszystkie" : (SH[id] ? SH[id](t) : t)); });
   };
   draw();
+}
+
+/* tryb znajomych: gdy mapa jest pusta, powiedz dlaczego */
+function frHint(){
+  if (!frMode || !dots.length || dots.some(d => d._show && !d._sel)) return;
+  let hid = 0, flt = 0, mine = 0;
+  dots.forEach(d => { const id = d.r.id, fc = frCat(id); if (fc) { if (frOff.has(fc)) hid++; else flt++; } else if (isVis(id) && friendsAt(id).length) mine++; });
+  toast(flt ? "Filtry ukrywają miejsca znajomych (kliknij „Usuń filtry”)" : hid ? "Brak miejsc w włączonych kategoriach: włącz inne w legendzie" : mine ? "Znajomi byli tylko tam, gdzie Ty już byłeś" : "Znajomi nie mają tu jeszcze zaznaczonych miejsc");
 }
