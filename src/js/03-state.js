@@ -145,7 +145,9 @@ let frMode = false; const frOff = new Set(), FRC = {A: "#2dd4bf", B: "#e6f46a", 
 function frCat(id){
   if (isVis(id)) return null;
   const pl = isPlan(id), fp = friendsPlan(id).length > 0, fv = friendsAt(id).length > 0;
-  if (pl && fp) return "D"; if (!pl && fp) return "C"; if (pl && fv) return "B"; if (fv) return "A"; return null;
+  /* kategorie się nakładają: miejsce pasuje do każdej, do której należy; pokazuje się w kolorze najbardziej szczegółowej WŁĄCZONEJ (D, B, C, A), a jeśli żadna nie jest włączona, zwraca pierwszą pasującą (wyłączoną) */
+  const m = []; if (pl && fp) m.push("D"); if (pl && fv) m.push("B"); if (fp) m.push("C"); if (fv) m.push("A");
+  return m.find(c => !frOff.has(c)) || m[0] || null;
 }
 function setFrMode(v){ v = !!v; if (v && !frMode) { frOff.clear(); frOff.add("C"); frOff.add("D"); } frMode = v; if (frMode) { showAll = false; } legSync(); mapRefresh(); if (frMode) setTimeout(frHint, 500); }
 function legSync(){ document.querySelectorAll(".legend span.lgf[data-f]").forEach(e => { const off = frOff.has(e.dataset.f); e.style.opacity = off ? ".4" : ""; e.style.textDecoration = off ? "line-through" : ""; e.style.cursor = "pointer"; }); { const fm = frMode; { const lg = document.querySelector(".legend"); if (lg) lg.classList.toggle("fm", !!fm); } document.querySelectorAll(".legend .lgn").forEach(e => { e.style.display = fm ? "none" : ""; }); { const fb = $("mfrm"); if (fb) { fb.style.display = RO ? "none" : ""; fb.classList.toggle("on", viewVal() !== "n"); fb.textContent = {n: "Zwykły", f: "Znajomi", m: "Film"}[viewVal()]; } } document.querySelectorAll(".legend .lgf").forEach(e => { e.style.display = fm ? "" : "none"; }); } document.querySelectorAll(".legend [data-c]").forEach(sp => { const c = sp.dataset.c, off = c === "u" ? !showAll : lgOff.has(c); sp.style.opacity = off ? ".4" : ""; sp.style.textDecoration = off ? "line-through" : ""; sp.style.cursor = "pointer"; }); }
