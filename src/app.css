@@ -910,3 +910,17 @@ body.shopen #fabw{display:none!important}
 .stgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stgs label{display:flex;flex-direction:column;gap:3px;min-width:0}
 .stgs select{width:100%;min-width:0;box-sizing:border-box;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;font-size:13px;text-overflow:ellipsis}
 .stgbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stgbt .btn{flex:1 1 auto;justify-content:center}
+
+/* v387: nowy układ karty szlaku (huby): nagłówek na całą szerokość, pod nim rząd przycisków */
+#sheet .hike.hk2.ng{display:block;padding:12px 13px}
+#sheet .hike.hk2.ng .hb{position:static;width:auto}
+#sheet .hike.hk2.ng .hkn{margin-right:0;font-size:15px}
+#sheet .hike.hk2.ng .hkd{margin:7px 0 0}
+#sheet .hike.hk2.ng .tk2{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;margin-top:10px}
+#sheet .hike.hk2.ng .tick{width:auto;height:32px;margin:0;padding:0 13px;border-radius:999px;border-width:1.5px;gap:6px;font-size:14px;font-weight:700;line-height:1;white-space:nowrap}
+#sheet .hike.hk2.ng .tick .tl{font-size:12.5px;font-weight:600}
+#sheet .hike.hk2.ng .tick.on{box-shadow:none}
+#sheet .hike.hk2.ng .hkpie{position:static;margin-left:auto;padding:4px 6px;font-size:20px;order:3}
+#sheet .hike.hk2.ng .hkx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+@media (max-width:360px){#sheet .hike.hk2.ng .tick{padding:0 10px}#sheet .hike.hk2.ng .tick .tl{font-size:12px}}
+#sheet .hike.hk2:not(.ng) .tk2{display:flex;flex-direction:row;margin-top:6px}#sheet .hike.hk2:not(.ng) .hkpie{position:static;margin-left:auto}
