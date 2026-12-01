@@ -28,6 +28,33 @@ function setHikeRating(i, n){
   if (v.hr[i] === n) delete v.hr[i]; else v.hr[i] = n;
   scheduleSave(); renderAll(); renderSheet();
 }
+/* zakres etapów trasy wielodniowej (Camino): „od etapu – do etapu” zaznacza wiele szlaków naraz */
+const STG = {};
+function stageList(r, sec){ const L = []; (r.hikes || []).forEach((h, i) => { if (h.del || h.s !== sec) return; const m = /^Etap (\d+):\s*(.+?)\s*→\s*(.+)$/.exec(h.n); if (m) L.push({i, n: +m[1], a: m[2], b: m[3]}); }); return L.length >= 3 ? L : null; }
+function stageRangeHtml(r, sec){
+  const L = stageList(r, sec); if (!L) return "";
+  const st = STG[curId + "|" + sec] = STG[curId + "|" + sec] || {a: 0, b: L.length - 1}, v = visits[curId];
+  const done = L.filter(x => v && v.done[x.i]).length, plan = L.filter(x => v && v.hp && v.hp[x.i] && !(v.done && v.done[x.i])).length;
+  const opts = (key, sel) => L.map((x, k) => `<option value="${k}"${k === sel ? " selected" : ""}>${x.n} · ${esc(key === "a" ? x.a : x.b)}</option>`).join("");
+  return `<div class="stgr" data-sec="${esc(sec)}"><div class="stgt"><b>Zakres etapów</b><span class="small">${done ? done + " z " + L.length + " zrobione" : "Zaznacz naraz wiele etapów"}${plan ? " · " + plan + " planowane" : ""}</span></div>
+    <div class="stgs"><label><span class="small">Od etapu</span><select class="stga" onchange="stageSet(this,'a')">${opts("a", st.a)}</select></label><label><span class="small">Do etapu</span><select class="stgb" onchange="stageSet(this,'b')">${opts("b", st.b)}</select></label></div>
+    <div class="stgbt"><button type="button" class="btn sm" onclick="stageApply(this,'v')">✓ Byłem</button><button type="button" class="btn sm" onclick="stageApply(this,'p')">◷ Planuję</button><button type="button" class="btn sm" onclick="stageApply(this,'x')">Odznacz</button></div></div>`;
+}
+function stageSet(el, k){ const box = el.closest(".stgr"), key = curId + "|" + box.dataset.sec, st = STG[key] = STG[key] || {a: 0, b: 0}; st[k] = +el.value; }
+function stageApply(el, mode){
+  const box = el.closest(".stgr"), sec = box.dataset.sec, r = byId[curId]; if (!r) return;
+  const L = stageList(r, sec); if (!L) return;
+  let a = +box.querySelector(".stga").value, b = +box.querySelector(".stgb").value; if (a > b) { const t = a; a = b; b = t; }
+  if (!visits[curId]) visits[curId] = newEntry(mode === "p" ? "p" : "v");
+  const v = visits[curId]; v.hr = v.hr || {}; v.hp = v.hp || {};
+  L.slice(a, b + 1).forEach(x => {
+    if (mode === "v") { v.done[x.i] = 1; delete v.hp[x.i]; }
+    else if (mode === "p") { if (!v.done[x.i]) v.hp[x.i] = 1; }
+    else { delete v.done[x.i]; delete v.hp[x.i]; delete v.hr[x.i]; }
+  });
+  if (mode === "v") v.s = "v";
+  hkAll.add(curId); scheduleSave(); renderAll(); renderSheet();
+}
 let szOpenSk = null; const hkOpen = new Set(), hkN = {}, hkAll = new Set(), HOP = {};
 const GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
 async function loadHikeOps(pid){
@@ -102,7 +129,7 @@ function renderSheet(){
     if (hkFilt && !d && !pl) return "";
     const onlyPlan = !!(v && v.s === "p");
     const dfi = DIFF.indexOf(h.d), dfh = (!secOn && dfi !== lastDf && r.hikes.length > 3) ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>` : ""; if (!secOn) lastDf = dfi;
-    const sh = dfh + ((secOn && h.s && h.s !== lastSec) ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>` : ""); if (secOn && h.s) lastSec = h.s;
+    const sh = dfh + ((secOn && h.s && h.s !== lastSec) ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>${RO ? "" : stageRangeHtml(r, h.s)}` : ""); if (secOn && h.s) lastSec = h.s;
     const note = (v && v.hn && v.hn[i]) || "";
     const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? `<textarea class="hnote" data-h="${i}" rows="2" placeholder="Notatka do tego szlaku…">${esc(note)}</textarea>` : "");
     const hk = curId + ":" + i, op = hkOpen.has(hk);
