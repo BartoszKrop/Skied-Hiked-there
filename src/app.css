@@ -973,7 +973,7 @@ body.shopen #fabw{display:none!important}
 #pc .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 6px}
 #pc .tile{padding:8px 10px}#pc .tile b{font-size:20px}#pc .tile span{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:40px;height:40px;padding:0;font-size:18px;border-radius:50%}
-#rtx{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--hh,56px) + 56px);z-index:40;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#rtx{position:absolute;left:12px;bottom:calc(var(--navh,64px) + var(--safe-b,0px) + 12px);z-index:40;white-space:nowrap;padding:0 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}body.wide #rtx{bottom:14px}
 
 .stay.ro{padding:7px 6px 7px 12px;align-items:center}.stay.ro .sti{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.stay.ro .sti b{font-size:14px;line-height:1.25}.stay.ro .sts{font-size:12px;color:var(--faint)}
 .stay.ro .btn.sgear,.nview .btn.nedit{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:transparent;border:0;box-shadow:none;color:var(--faint);display:inline-flex;align-items:center;justify-content:center}.stay.ro .btn.sgear:active,.nview .btn.nedit:active,.stay.ro .btn.sgear:hover,.nview .btn.nedit:hover{background:var(--line);color:var(--text)}.stay.ro .sgear .ic,.nview .nedit .ic{width:17px;height:17px}

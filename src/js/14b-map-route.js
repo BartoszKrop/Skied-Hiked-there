@@ -55,7 +55,7 @@ function rtBar(){
   let b = $("rtx");
   if (!rtActive()) { if (b) b.remove(); return; }
   if (b) return;
-  b = Object.assign(document.createElement("button"), {id: "rtx", className: "btn pri sm", textContent: "✕ Wyjdź z widoku sezonu"});
+  b = Object.assign(document.createElement("button"), {id: "rtx", className: "btn pri sm", textContent: "✕ Wyjdź z sezonu"});
   b.onclick = () => { OUTF = null; SEAROUTE = null; b.remove(); try { renderAll(); } catch (e) {} };
   $("v-mapa").append(b);
 }
