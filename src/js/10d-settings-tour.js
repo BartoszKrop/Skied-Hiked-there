@@ -93,20 +93,21 @@ function startTour(force){
     const place = first => {
       if (!$("tour") || STEPS[i] !== t) return;
       let el = t.el ? t.el() : t.s ? document.querySelector(t.s) : null; for (let u = 0; el && u < 4 && el.getBoundingClientRect().width < 4; u++) el = el.parentElement;
-      if (el && t.demo && first) { const sc = $("v-wyjazdy"), rr0 = el.getBoundingClientRect(); sc.scrollTop += rr0.top - H * 0.25; }
+      if (el && t.demo && first) { const sc = $("v-wyjazdy"), rr0 = el.getBoundingClientRect(); sc.scrollTo({top: sc.scrollTop + rr0.top - H * 0.25, behavior: "instant"}); }
       let r = el ? el.getBoundingClientRect() : null;
       if (r && (r.width < 4 || r.height < 4)) r = null;
       const cw = Math.min(330, W - 24), cx = r ? r.left + r.width / 2 : W / 2;
       const cl = Math.max(12, Math.min(W - cw - 12, cx - cw / 2));
       const pad = t.pad || 6, below = r ? (r.top + r.height / 2) < H / 2 : true;
       if (card._t !== t) {
-        card._t = t;
+        card._t = t; card._sig = null;
         card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${typeof t.x === "function" ? t.x() : t.x}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? (t.btn || "Zaczynamy") : "Dalej"}</button></div><div class="tarrow"></div>`;
         { const sk = $("tskip"); if (sk) sk.onclick = end; const bk = $("tourback"); if (bk) bk.onclick = () => { if (i > 0) { i--; draw(); } }; } $("tnext").onclick = () => { if (last) end(); else { i++; draw(); } };
         card.classList.remove("tfade"); void card.offsetWidth; card.classList.add("tfade");
       }
       card.style.width = cw + "px";
       const ch = card.offsetHeight; let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch; top = Math.max(8, Math.min(H - ch - 8, top));
+      const sig = r ? [r.left, r.top, r.right, r.bottom, top, cl] : [0, 0, 0, 0, top, cl]; if (!first && card._sig && sig.every((v, k2) => Math.abs(v - card._sig[k2]) < 4)) return; card._sig = sig;
       const now = !card._placed;
       hole.style.outlineColor = r ? "var(--accent)" : "transparent";
       if (now) card.style.transition = "none";
@@ -115,7 +116,11 @@ function startTour(force){
       if (now) { void card.offsetWidth; card.style.transition = ""; card._placed = true; }
       const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
     };
-    setTimeout(() => place(true), 30); setTimeout(() => place(false), 330); setTimeout(() => place(false), 800);
+    /* czekamy, aż element przestanie się przesuwać (2 stabilne klatki, max 450 ms) i ustawiamy ramkę raz, od razu na miejsce docelowe */
+    let prevK = "", stable = 0; const t00 = performance.now(), want = !!(t.el || t.s);
+    const probe = () => { if (!$("tour") || STEPS[i] !== t) return; let e = t.el ? t.el() : t.s ? document.querySelector(t.s) : null; const b = e ? e.getBoundingClientRect() : null, k = b && b.width > 4 ? [b.left, b.top, b.width, b.height].map(Math.round).join() : "none";
+      stable = k === prevK && (k !== "none" || !want) ? stable + 1 : 0; prevK = k; if (stable >= 2 || performance.now() - t00 > 450) place(true); else requestAnimationFrame(probe); };
+    requestAnimationFrame(probe); setTimeout(() => place(false), 900);
   };
   document.body.append(ov); draw();
 }
