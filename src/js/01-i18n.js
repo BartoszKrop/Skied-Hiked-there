@@ -444,3 +444,5 @@ Object.assign(I18N.de, {"Zakończony": "Beendet", "Trwa teraz": "Läuft gerade",
 
 Object.assign(I18N.en, {"Obecne": "Current", "Zbliżające się": "Upcoming"});
 Object.assign(I18N.de, {"Obecne": "Aktuell", "Zbliżające się": "Bevorstehend"});
+Object.assign(I18N.en, {"Tylko moje": "Only mine"});
+Object.assign(I18N.de, {"Tylko moje": "Nur meine"});
