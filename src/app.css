@@ -1246,10 +1246,6 @@ body.light #fabx{color:#fff}
 body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 #fabx::before{background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent);animation:fabping2 2.4s ease-out infinite}
 #fabw.open #fabx,#fabw.open #fabx.fabround{background:var(--bg2);border-color:var(--accent)}
-/* v456: obecny wyjazd i legenda podobnej wielkości */
+/* v456: mniejszy przycisk obecnego wyjazdu */
 #fabx{height:34px;padding:0 13px 0 11px;font-size:12px;gap:7px}
 #fabx::before{width:7px;height:7px}
-.legend{font-size:12px;padding:0 12px;min-height:34px;box-sizing:border-box;align-items:center;border-radius:999px}
-.legend.fm{padding:7px 12px;border-radius:14px}
-.legend i{width:8px;height:8px;margin-right:5px}
-.legend .lgx{font-size:12px;padding:3px 10px}
