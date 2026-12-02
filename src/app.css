@@ -1249,3 +1249,8 @@ body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 /* v456: mniejszy przycisk obecnego wyjazdu */
 #fabx{height:34px;padding:0 13px 0 11px;font-size:12px;gap:7px}
 #fabx::before{width:7px;height:7px}
+/* v462: ramka zaznaczenia rusza pierwsza, ściemnienie i karta z lekkim opóźnieniem (żeby się zgrało) */
+.tourdim{transition:transform .42s cubic-bezier(.4,0,.2,1) .08s}
+.tourcard{transition:transform .42s cubic-bezier(.4,0,.2,1) .05s,opacity .25s}
+.tourhole{transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1),outline-color .3s}
+@media (prefers-reduced-motion:reduce){.tourdim,.tourhole,.tourcard{transition:none!important}}
