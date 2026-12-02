@@ -77,16 +77,17 @@ function openEditPlace(r, pre){
     <div class="small" id="epm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="epsave" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div>
     <button class="btn sm" id="eprev" style="margin-top:8px;width:100%">Przywróć oryginalne dane</button></div>`;
-  $("lclose").onclick = closeAccount;
+  $("lclose").onclick = () => { try { closeAccount(); } catch (e) {} const ov = $("acctov"); if (ov) { ov.style.display = "none"; ov.classList.remove("in", "out"); } };
+  const tmo = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error("serwer nie odpowiada, spróbuj ponownie")), ms || 15000))]);
   const done = async () => { try { localStorage.removeItem("skibeen.extra"); } catch(e){} buildCountrySelect(); buildDots(); renderAll(); };
   $("epsave").onclick = async () => {
     const m = $("epm"), n = $("epn").value.trim().slice(0, 120); if (n.length < 2) { m.textContent = "Wpisz nazwę."; return; }
     const data = {n}; if (W) { const k = parseFloat($("epk").value.replace(",", ".")), e = parseInt($("epe").value), w = $("epw").value.trim(); if (k >= 0) data.k = k; if (e >= 0) data.e = e; if (/^https?:\/\//i.test(w)) data.w = w; data.pt = +($("ept") && $("ept").value) || 0; }
     $("epsave").disabled = true; m.textContent = "Zapisuję…";
-    try { const oid = "ovr:" + r.id; let prevOv = null; try { const pv = await store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle(); prevOv = pv && pv.data && pv.data.data; } catch(e){} const d = await store.sb.from("extra_places").delete().eq("id", oid); if (d && d.error) throw d.error;
-      const ins = await store.sb.from("extra_places").insert({id: oid, mode: W ? "w" : "s", data: Object.assign({}, prevOv || {}, data)}); if (ins && ins.error) throw ins.error;
+    try { const oid = "ovr:" + r.id; let prevOv = null; try { const pv = await tmo(store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle()); prevOv = pv && pv.data && pv.data.data; } catch(e){} const d = await tmo(store.sb.from("extra_places").delete().eq("id", oid)); if (d && d.error) throw d.error;
+      const ins = await tmo(store.sb.from("extra_places").insert({id: oid, mode: W ? "w" : "s", data: Object.assign({}, prevOv || {}, data)})); if (ins && ins.error) throw ins.error;
       applyExtra([{id: oid, mode: W ? "w" : "s", data}]); if (p.sid) await store.sb.from("suggestions").delete().eq("id", p.sid);
-      await done(); m.textContent = "Zapisano ✓"; setTimeout(closeAccount, 500); }
+      m.textContent = "Zapisano ✓"; try { await done(); } catch (e) {} setTimeout($("lclose").onclick, 500); }
     catch(e){ $("epsave").disabled = false; m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90); }
   };
   $("eprev").onclick = async () => { if (!(await appConfirm("Usunąć wszystkie Twoje zmiany tego miejsca? Po odświeżeniu wróci oryginał."))) return; try { await store.sb.from("extra_places").delete().eq("id", "ovr:" + r.id); try { localStorage.removeItem("skibeen.extra"); } catch(e){} $("epm").textContent = "Przywrócono. Odśwież stronę (przycisk w koncie)."; } catch(e){ $("epm").textContent = "Błąd."; } };
