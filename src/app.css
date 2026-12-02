@@ -1234,3 +1234,10 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcur .tcx{flex:1;min-width:0}.tcur .tcx b{display:block;font-size:14px}.tcur .tcx span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:1px}
 .tcur .btn{flex:none}
 .card.tourcard{background:var(--bg2)!important;margin:0!important}
+/* v454: kolor przycisku obecnego wyjazdu jak .btn.pri */
+#fabx{background:var(--accent);color:#0c0c0c;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+body.light #fabx{color:#fff}
+#fabx::before{background:currentColor;animation:fabping2 2.2s ease-out infinite}
+@keyframes fabping2{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+#fabx.fabround{background:var(--accent);color:#0c0c0c}body.light #fabx.fabround{color:#fff}
+#fabw.open #fabx,#fabw.open #fabx.fabround{background:var(--bg2);color:var(--text)}
