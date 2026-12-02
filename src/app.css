@@ -1269,3 +1269,8 @@ body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 .tcur{display:block;margin:10px 0 0;padding:0;border:0;background:none}
 .tcur .tcurb{width:100%;justify-content:center}
 .tcur .tcurb.on{border-color:var(--accent);color:var(--accent);background:var(--accentbg)}
+/* v469: w widoku wyjazdu okrągły plusik (skrót) w prawym dolnym rogu */
+#fabx.fabround{width:44px;height:44px;padding:0;gap:0;right:14px;justify-content:center;font-size:26px;font-weight:300;line-height:1;border-radius:50%;background:var(--accent);color:#0c0c0c;border:0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+body.light #fabx.fabround{color:#fff}
+#fabx.fabround::before{display:none}
+#fabw.open #fabx.fabround{background:var(--bg2);color:var(--text);border:1px solid var(--accent);font-size:20px;font-weight:600}

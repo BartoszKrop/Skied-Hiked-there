@@ -25,8 +25,8 @@ function openQuickShop(t){
   document.querySelectorAll(".qsf").forEach(b => b.onclick = () => b.classList.toggle("pri")); $("qsx").onclick = closeAccount; $("qsa").onclick = go; $("qsn").onkeydown = e => { if (e.key === "Enter") go(); }; setTimeout(() => $("qsn").focus(), 60);
 }
 const fabRound = () => { const v = $("v-wyjazdy"); return !!(v && v.classList.contains("on") && tripOpen && allTrips().some(x => x.id === tripOpen)); };
-function fabLabel(){ return "Obecny wyjazd"; }
-function fabClose(){ const w = $("fabw"); if (w) w.classList.remove("open"); const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.remove("fabround"); f.setAttribute("aria-expanded", "false"); } }
+function fabLabel(){ return fabRound() ? "＋" : "Obecny wyjazd"; }
+function fabClose(){ const w = $("fabw"); if (w) w.classList.remove("open"); const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.toggle("fabround", fabRound()); f.setAttribute("aria-expanded", "false"); } }
 async function finishTrip(t){
   const W = t.mode === "w", store_ = W ? wVisits : sVisits, y = (t.from || "").slice(0, 4) || String(new Date().getFullYear()), m = (t.from || "").slice(5, 7) || "";
   const its = (t.items || []).filter(i => i.p && byId[i.p]), places = [...new Set(its.map(i => i.p))];
@@ -56,11 +56,11 @@ function updateFab() {
         else if (k === "fs") openQuickShop(t);
         else if (k === "fc") openQuickCost({id: 1, tid: t.id});
         else { if (MODE !== (t.mode || "s")) setMode(t.mode || "s"); openTripPicker(t, "", 0); } });
-      w.classList.add("open"); $("fabx").textContent = fabLabel(); $("fabx").setAttribute("aria-expanded", "true");
+      w.classList.add("open"); $("fabx").textContent = fabRound() ? "✕" : "Obecny wyjazd"; $("fabx").setAttribute("aria-expanded", "true");
     };
   }
   const v = $("v-wyjazdy"), has = !!curTrip() || fabRound(), on = !RO && has && !(v && v.classList.contains("on") && tripsTab === "packs");
-  w.style.display = on ? "block" : "none"; if (!w.classList.contains("open")) { const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.remove("fabround"); } } if (!on) fabClose();
+  w.style.display = on ? "block" : "none"; if (!w.classList.contains("open")) { const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.toggle("fabround", fabRound()); } } if (!on) fabClose();
 }
 function openQuickVisit(pre){
   if (RO) return;
