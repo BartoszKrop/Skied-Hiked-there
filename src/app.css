@@ -1203,3 +1203,6 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .cx .cxd{display:none;margin-top:7px}.cx.open .cxd{display:block}
 .cx .cxp{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;margin-bottom:7px}
 .cx .cxb{display:flex;gap:8px}.cx .cxb .btn{min-height:30px;padding:0 14px;font-size:12.5px}.cx .cxb .btn.bad{color:#e5484d;border-color:rgba(229,72,77,.5)}
+
+.cedh{display:flex;align-items:center;justify-content:space-between}
+.cedx{width:32px;height:32px;border-radius:50%;border:0;background:var(--glass2);color:var(--mute);font-size:14px;cursor:pointer;flex:none}

@@ -58,7 +58,7 @@ function renderTrips(){
   const cdt = c => c.dt || (c.at ? new Date(c.at - new Date(c.at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : "");
   const dayLab = k => { if (!k) return "Bez daty"; const n = dtNow().slice(0, 10), yd = new Date(Date.now() - 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); if (k === n) return "Dziś"; if (k === yd) return "Wczoraj"; const d = new Date(k + "T12:00:00"); return isNaN(d) ? k : d.toLocaleDateString(LOC(), {weekday: "short", day: "numeric", month: "short"}); };
   const cfEdit = c => { const spx = (c.sp && c.sp.length ? c.sp : ppl), cc = cNorm(c.cu || cur), bs = CSYM[cur] || cur;
-    return `<div class="card cedit"><div class="cedh">✎ Edytuj wydatek</div>
+    return `<div class="card cedit"><div class="cedh"><span>✎ Edytuj wydatek</span><button type="button" class="cedx" aria-label="Zamknij" title="Zamknij">✕</button></div>
       <div class="fld"><label>Co</label><input class="lin" id="cew" value="${esc(c.w)}" placeholder="Co" maxlength="80"></div>
       <div class="cegrid"><div class="fld"><label>Kwota</label><input class="lin" id="cea" inputmode="decimal" value="${esc(String(c.a).replace(".", ","))}" placeholder="Kwota"></div><div class="fld"><label>Waluta</label><select id="cecu" class="sel">${curOpts(cc)}</select></div></div>
       <div class="cegrid"><div class="fld"><label>Data i godzina</label><input id="cedt" type="datetime-local" class="lin" value="${esc(cdt(c) || dtNow())}" max="${dtNow()}"></div><div class="fld cefrw" ${cc === cur ? 'style="display:none"' : ""}><label>Kurs</label><input id="cefr" class="lin" inputmode="decimal" data-o="${c.fr > 0 ? c.fr : ""}" value="${c.fr > 0 ? esc(String(c.fr).replace(".", ",")) : ""}" placeholder="1 ${esc(cc)} = ? ${esc(bs)}"></div></div>
@@ -66,7 +66,7 @@ function renderTrips(){
       <div class="cebt"><button class="btn" id="cecancel">Anuluj</button><button class="btn pri" id="cesave" data-c="${esc(c.id)}">Zapisz</button></div></div>`; };
   const av = n => `<span class="av" style="background:${pc(n)}">${esc(String(n || "?").slice(0, 1).toUpperCase())}</span>`;
   const costRow = c => { const mine = (c.ad || c.by) === (me || "ja"); if (costEditId === c.id && mine) return cfEdit(c);
-    const fc = cNorm(c.cu || cur) !== cur, cvv = fc ? convC(t, c) : null, tm = String(c.dt || "").length >= 16 ? String(c.dt).slice(11, 16) : "";
+    const fc = cNorm(c.cu || cur) !== cur, cvv = fc ? convC(t, c) : null, tm = cdt(c) ? new Date(cdt(c).slice(0, 10) + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "short"}) : "";
     const chip = x => `<span class="cxc">${pn(x)}</span>`, hasSh = !!c.sh, sub = !hasSh && c.sp && c.sp.length && c.sp.length < ppl.length, forTxt = hasSh ? Object.keys(c.sh).map(x => `<span class="cxc">${pn(x)}<em>${money(c.sh[x], c.cu || cur)}</em></span>`).join("") : sub ? c.sp.map(chip).join("") : "";
     const nSp = hasSh ? Object.keys(c.sh).length : sub ? c.sp.length : 0, ex = shared && (hasSh || sub) || mine;
     const rate = c.fr > 0 ? " · kurs " + String(Math.round(c.fr * 1e4) / 1e4).replace(".", ",") + (c.fd ? " z " + new Date(c.fd + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "numeric"}) : "") : "";
@@ -158,7 +158,11 @@ function renderTrips(){
   box.querySelectorAll(".cx[data-ex]").forEach(el => el.addEventListener("click", e => { if (e.target.closest("button,a,.nick,select,input")) return; el.classList.toggle("open"); }));
   box.querySelectorAll(".tced").forEach(b => b.onclick = () => { costEditId = b.dataset.c; rr(); });
   { const ec = $("cecu"); if (ec) ec.onchange = () => { const nc = cNorm(ec.value), w = box.querySelector(".cefrw"), f = $("cefr"); if (w) w.style.display = nc === cur ? "none" : ""; if (f) { f.value = ""; f.placeholder = "auto · 1 " + nc + " = ? " + (CSYM[cur] || cur); } }; }
-  { const cc = $("cecancel"); if (cc) cc.onclick = () => { costEditId = null; rr(); };
+  { const cc = $("cecancel"), cx2 = box.querySelector(".cedx"), clo = () => { costEditId = null; rr(); };
+    if (cx2) cx2.onclick = clo;
+    if (window.__cedEsc) { document.removeEventListener("keydown", window.__cedEsc); window.__cedEsc = null; }
+    if (costEditId) { window.__cedEsc = e => { if (e.key !== "Escape") return; document.removeEventListener("keydown", window.__cedEsc); window.__cedEsc = null; if (costEditId) clo(); }; document.addEventListener("keydown", window.__cedEsc); }
+    if (cc) cc.onclick = clo;
     const cs = $("cesave"); if (cs) cs.onclick = async () => { const c = t.costs.find(x => x.id === cs.dataset.c); if (!c || (c.ad || c.by) !== (me || "ja")) return;
       const w = $("cew").value.trim().slice(0, 80), a = parseFloat(String($("cea").value).replace(",", ".")); if (!w || !(a > 0)) { alert("Wpisz, co to było, i kwotę."); return; }
       c.w = w; c.a = a; if ($("cecu")) { const nc = cNorm($("cecu").value), fv = parseFloat(String($("cefr").value).replace(",", ".")), same = String($("cefr").dataset.o) === String(fv); if (nc === cur) delete c.fr; else { const ndt = ($("cedt") && $("cedt").value) || c.dt || "", chg = nc !== cNorm(c.cu || cur) || ndt.slice(0, 10) !== String(c.dt || "").slice(0, 10); if (fv > 0 && !(chg && same)) { c.fr = fv; if (!same) delete c.fd; } else { const fx = await fxAt(t, nc, ndt); if (fx.fr) { c.fr = fx.fr; if (fx.fd) c.fd = fx.fd; else delete c.fd; } else delete c.fr; if (fx.fail) toast("Nie udało się pobrać kursu z tego dnia, użyto bieżącego"); } } c.cu = nc; } if ($("cedt") && $("cedt").value) c.dt = $("cedt").value; if (shared) { c.by = ($("ceby") && $("ceby").value) || c.by; const sr = splitRead(box.querySelector('.spblk[data-k="ce"]'), a); if (sr.err) { alert(sr.err); return; } const sp = sr.sp; if (!sp.length) { alert("Zaznacz, na kogo dzielimy."); return; } c.sp = (sr.sh || sp.length < ppl.length) ? sp : null; if (sr.sh) c.sh = sr.sh; else delete c.sh; }
