@@ -1352,7 +1352,7 @@ body:not(.light) #trips .tcols .card:not(.tripc):not(.pkc):not(.csett),body:not(
 #trips .tday.t0{border:1.5px dashed var(--line)!important;border-radius:18px!important;background:transparent!important}
 /* nagłówek wyjazdu */
 #trips .thead{position:relative;overflow:hidden;padding-top:18px!important}
-#trips .thead::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--tg0),var(--tg1))}
+#trips .thead::before{display:none}
 #trips .thead .tcover{border-radius:14px;margin-bottom:14px}
 #trips .thead .fld>label,#trips .tcols .fld>label{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--faint);margin-bottom:5px}
 #trips .thead .lin,#trips .thead textarea,#trips .thead .ddb,#trips .thead .sel,#trips .thead input[type=date]{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:12px!important}
