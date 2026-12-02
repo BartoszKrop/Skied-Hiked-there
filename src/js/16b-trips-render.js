@@ -16,7 +16,6 @@ function renderTrips(){
     bindSeg(); return;
   }
   t.items = t.items || []; t.costs = t.costs || []; t.pack = t.pack || []; t.settle = t.settle || []; t.shop = t.shop || []; t.dn = t.dn || {}; t.dnb = t.dnb || {}; t.cc = t.cc || []; t.rt = t.rt || {}; t.rs = t.rs || {}; t.rsvp = t.rsvp || {};
-  { const cv = tripCover(t); box.style.setProperty("--tg0", cv.g0); box.style.setProperty("--tg1", cv.g1); box.style.setProperty("--tgt", 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + .05) < 2.3 ? "#1b2430" : "#fff"); }   /* kolor wyjazdu jako akcent kart (nagłówek, numer dnia, pozycje) */
   const base = t.mode === "w" && t.base ? byIdW[t.base] : null;
   const D = tripDays(t), total = t.items.reduce((s, i) => s + hrs(tripHike(i).h && tripHike(i).h.t), 0), ppl = tripPeople(t), shared = t.shared && ppl.length > 1; pcAssign(ppl);
   const row = (it, idx, pos) => { const {r, h} = tripHike(it), v = votes(it), cm = it.cm || [], isNew = t.shared && it.by && it.by !== me && it.at && it.at > tripPrev;
