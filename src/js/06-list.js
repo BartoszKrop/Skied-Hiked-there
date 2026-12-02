@@ -64,7 +64,7 @@ function ctryOrder(cs) {
 }
 function buildCountrySelect(){
   const cs = {}; R.forEach(r => r.c.split(",").forEach(c => cs[c] = (cs[c]||0) + ctryCnt(r)));
-  const opt = c => `<option value="${c}">${flag(c)} ${esc(cname(c))} (${cs[c]})</option>`, {main, rest} = ctryOrder(cs);
+  const opt = c => `<option value="${c}">${flag(c)} ${esc(cname(c))}</option>`, {main, rest} = ctryOrder(cs);
   $("fcountry").innerHTML = `<option value="">Wszystkie kraje</option>` + main.map(opt).join("") + (main.length && rest.length ? `<option disabled>──────────</option>` : "") + rest.map(opt).join("");
 }
 function buildGroupSelect(){ $("fgroup").innerHTML = `<option value="">Grupa</option>` + G.map((g, i) => g.m.length >= 2 ? `<option value="${i}">${esc(g.n)}</option>` : "").join(""); $("fgroup").value = fGroup; $("frow3").style.display = MODE === "w" && G.length ? "" : "none"; }
