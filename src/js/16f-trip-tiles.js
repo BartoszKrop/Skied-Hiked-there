@@ -16,7 +16,6 @@ function tripTileHtml(x, past) {
   const cv = tripCover(x), its = x.items || [], n = its.length, hh = its.reduce((s, i) => s + hrs(tripHike(i).h && tripHike(i).h.t), 0), w = tripWhen(x), ppl = x.shared ? 1 + (x.members || []).length : 0, rng = tripRange(x);
   const places = [...new Set([x.mode === "w" && x.base && byIdW[x.base] ? byIdW[x.base].n : null, ...its.map(i => tripHike(i).r && tripHike(i).r.n)].filter(Boolean))].slice(0, 3).join(", ");
   const dark = 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + .05) < 2.3;   // ciemny tekst tylko na jasnych kolorach (kontrast z bielą < 2,3:1); nasycone błękity/fiolety zostają z białym na najjaśniejszym kolorze kafelka
-  const chips = (w.t ? `<span class="tlchip ${w.s}">${esc(w.t)}</span>` : "") + (n ? `<span class="tlchip">${n} ${unitT(x, n)}${hh ? " · " + fmtH(hh) : ""}</span>` : `<span class="tlchip dim">${tr("Pusty plan")}</span>`) + (ppl ? `<span class="tlchip">👥 ${ppl}</span>` : "") + by;
   return `<div class="card tripc tcl${dark ? " tdk" : ""}${past ? " past" : ""}" role="button" tabindex="0" data-id="${esc(x.id)}" aria-label="${esc(x.name || "Wyjazd")}" style="background:${cv.bg}!important"><div class="tcv">${cv.e}</div><div class="tlbody"><h3><span class="tlname">${esc(x.name || "Wyjazd")}</span>${tripIsNew(x) ? `<span class="tlnew">${tr("nowe")}</span>` : ""}</h3><div class="tlsub">${rng ? esc(rng) : `<span class="tlnd">${tr("Bez daty")}</span>`}</div></div></div>`;
 }
 function tripListHtml() {
