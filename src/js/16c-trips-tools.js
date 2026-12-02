@@ -55,15 +55,17 @@ function pickTripBase(t){
 const CGR = [["#2f9bf0", "#6c5ce7"], ["#f4a259", "#e5484d"], ["#38e0a0", "#2f9bf0"], ["#ffd27f", "#f4a259"], ["#ff7a90", "#6c5ce7"], ["#5ad1ff", "#2f6fe0"], ["#7bd88f", "#2b8a6e"], ["#9aa8c7", "#3a4a6b"]];
 const CEM = ["🏔️", "⛷️", "🏂", "🥾", "🎿", "🌲", "⛰️", "🗻", "🚠", "❄️", "☀️", "🏕️", "🌄", "🧗", "🍲", "🛷"];
 const myCover = t => TCOV[t.id] || (TCOV[t.id] = Object.assign({}, t.cover || {}));   // każdy ustawia okładkę dla siebie (zapis w koncie), stara wspólna t.cover to tylko punkt wyjścia
-const tripCover = t => { const c = TCOV[t.id] || t.cover || {}, h = [...String(t.id || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0), g = CGR[(c.c != null ? c.c : h) % CGR.length]; return {bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e || (t.mode === "w" ? "⛷️" : "🥾")}; };
+const covDark = (hex, f) => "#" + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("");   // własny kolor okładki: ten sam odcień + ciemniejszy koniec gradientu
+const tripCover = t => { const c = TCOV[t.id] || t.cover || {}, h = [...String(t.id || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0), g = /^#[0-9a-f]{6}$/i.test(c.k || "") ? [c.k, covDark(c.k, .62)] : CGR[(c.c != null ? c.c : h) % CGR.length]; return {bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e || (t.mode === "w" ? "⛷️" : "🥾")}; };
 function openTripCover(t) {
   const c = myCover(t), cv = tripCover(t);
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Okładka wyjazdu</h3><div class="sub">Kolor i ikona są tylko Twoje, każdy uczestnik ustawia własne.</div><div class="tcover" style="background:${cv.bg};cursor:default"><span class="tce">${cv.e}</span></div>
-    <div class="tflab">Kolor</div><div class="cvg">${CGR.map((g, i) => `<button data-c="${i}" class="${(c.c != null ? c.c : -1) === i ? "on" : ""}" style="background:linear-gradient(135deg,${g[0]},${g[1]})" aria-label="Kolor ${i + 1}"></button>`).join("")}</div>
+    <div class="tflab">Kolor</div><div class="cvg">${CGR.map((g, i) => `<button data-c="${i}" class="${!c.k && (c.c != null ? c.c : -1) === i ? "on" : ""}" style="background:linear-gradient(135deg,${g[0]},${g[1]})" aria-label="Kolor ${i + 1}"></button>`).join("")}<label class="cvk ${c.k ? "on" : ""}" style="${c.k ? "background:linear-gradient(135deg," + c.k + "," + covDark(c.k, .62) + ")" : ""}" title="Własny kolor"><span>${c.k ? "" : "🎨"}</span><input type="color" id="cvk" value="${c.k || "#2f9bf0"}"></label></div>
     <div class="tflab">Ikona</div><div class="cve">${CEM.map(e => `<button data-e="${e}" class="${c.e === e ? "on" : ""}">${e}</button>`).join("")}</div>
     <button class="btn pri" id="cvok" style="width:100%">Gotowe</button></div>`;
   const redo = () => { scheduleSave(); openTripCover(t); };
-  document.querySelectorAll("#acctov .cvg button").forEach(b => b.onclick = () => { c.c = +b.dataset.c; redo(); });
+  document.querySelectorAll("#acctov .cvg button").forEach(b => b.onclick = () => { c.c = +b.dataset.c; delete c.k; redo(); });
+  $("cvk").onchange = e => { c.k = e.target.value; redo(); };
   document.querySelectorAll("#acctov .cve button").forEach(b => b.onclick = () => { c.e = b.dataset.e; redo(); });
   $("cvok").onclick = () => { closeAccount(); renderTrips(); };
 }

@@ -1274,3 +1274,22 @@ body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 body.light #fabx.fabround{color:#fff}
 #fabx.fabround::before{display:none}
 #fabw.open #fabx.fabround{background:var(--bg2);color:var(--text);border:1px solid var(--accent);font-size:20px;font-weight:600}
+
+/* v474 własny kolor okładki wyjazdu */
+.cvg .cvk{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:rgba(128,128,128,.22);font-size:18px;overflow:hidden}
+.cvg .cvk.on{border-color:var(--text)}
+.cvg .cvk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+
+/* v474 dopracowanie zakładki Wyjazdy */
+.thead .tfields>div[style*="flex"] .fld{margin:0 0 12px}
+.thead .tcover{height:116px;box-shadow:inset 0 -40px 50px -30px rgba(0,0,0,.25)}
+.thead .tcover .tce{font-size:48px}
+.thead .tcover .tcb{opacity:.85}
+body.wide .thead .tcover{height:200px}
+body:has(#fabx.fabround) #trips .tbar{padding-right:58px}
+#trips .tripc{transition:transform .15s,box-shadow .15s;position:relative;padding-right:30px!important}
+#trips .tripc::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--faint)}
+#trips .tripc:active{transform:scale(.985)}
+#trips .tripc .tcv{width:52px;height:52px;font-size:27px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.thead .tmeta{margin-top:2px;padding-top:12px;border-top:1px solid var(--softb)}
+.thead .tfields>.fld{margin:0 0 12px}
