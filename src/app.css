@@ -1374,3 +1374,10 @@ body:not(.light) #trips .tcols .card:not(.tripc):not(.pkc):not(.csett),body:not(
 /* v479: lista zakupów jak reszta kart */
 #trips .tcols details.tsd.tfold,#trips details.tsd.tfold{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:18px}
 #trips .tripc.tcl{align-items:center}#trips .tripc.tcl .tlbody{align-self:center}
+/* v484: proporcje kafelków wyjazdów: dwie linie, wyśrodkowane */
+#trips .tripc.tcl{height:84px;padding:0 34px 0 14px!important;gap:14px;border-radius:20px!important}
+#trips .tripc.tcl .tcv{width:52px;height:52px;font-size:27px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center}
+#trips .tripc.tcl .tlbody{gap:3px;justify-content:center}
+#trips .tripc.tcl h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+#trips .tripc.tcl .tlsub{font-size:13px;font-weight:600;min-height:0;display:block}
+#trips .tripc.tcl .tlby{font-weight:500;opacity:.9}
