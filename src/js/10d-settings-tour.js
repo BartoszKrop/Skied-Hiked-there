@@ -45,16 +45,7 @@ const TOUR = [
     {v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi."},
     {v: "statystyki", s: '#nav button[data-t="statystyki"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś."},
     {v: "statystyki", cond: () => SBC && store && store.sb && !RO, s: "#rkscope", t: "Ranking społeczności", x: () => "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." + (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")},
-    {v: "wyjscia", cond: () => !RO && typeof outOn === "function" && outOn(), pre: () => { try { renderOutings(); } catch(e){} }, s: "#outnew", t: "Wyjścia: szukasz ludzi na jeden szlak?", x: () => MODE === "s" ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Wybierasz szlak i dzień, a chętni dołączają od razu albo po Twojej akceptacji. Jest czat i punkt zbiórki widoczny tylko dla przyjętych. Wyjście znika dzień po terminie." : "Wyjście to jednodniowy wypad w wybrane miejsce. Wybierasz miejsce i dzień, a chętni dołączają od razu albo po Twojej akceptacji. Jest czat i punkt zbiórki widoczny tylko dla przyjętych. Wyjście znika dzień po terminie."},
-    {v: "wyjscia", cond: () => !RO && typeof outOn === "function" && outOn(), pre: () => { try { renderOutings(); } catch(e){} }, s: "#outs .sech", t: "Znajdź wyjście", x: "Poniżej są wyjścia innych osób. Możesz dołączyć albo poprosić o dołączenie i dopisać wiadomość do organizatora. „Pokaż na mapie” zostawia na niej tylko miejsca z otwartymi wyjściami. Wyjście możesz też utworzyć z dnia wspólnego wyjazdu."},
-  {v: "wyjazdy", s: '#nav button[data-t="wyjazdy"]', t: "Wyjazdy", x: "Planer wyjazdów. Nowy wyjazd dodajesz przyciskiem na dole listy, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."},
-  {v: "wyjazdy", s: "#tseg", t: "Pakowanie", x: "Zakładka Pakowanie to stała checklista rzeczy do zabrania. Przygotowujesz ją raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."},
-  {v: "wyjazdy", demo: 1, s: ".tday.t1 .hike.tit", t: "Cele w dniach", x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Cel przypisany do dnia pokazuje pogodę. Przeciągnij uchwyt, żeby przenieść go na inny dzień, a cele bez dnia czekają w sekcji Do rozplanowania."},
-  {v: "wyjazdy", demo: 1, s: ".tact", t: "Kalendarz i Uczestnicy", x: "Kalendarz dodaje dni wyjazdu do kalendarza w telefonie. W Uczestnikach zapraszasz znajomych po nicku: widzą ten sam plan i mogą go edytować."},
-    {v: "wyjazdy", demo: 1, el: () => { const rows = []; (TOURDEMO ? TOURDEMO.costs : []).forEach(c => { const card = [...document.querySelectorAll(".tcd .card")].find(x => x.textContent.includes(c.w) && !x.style.cssText.includes("--acc")); if (card) rows.push(card.closest(".swr") || card); }); if (!rows.length) return null; return {getBoundingClientRect: () => { const q = rows.map(x => x.getBoundingClientRect()), l = Math.min(...q.map(x => x.left)), tp = Math.min(...q.map(x => x.top)), rt = Math.max(...q.map(x => x.right)), bt = Math.max(...q.map(x => x.bottom)); return {left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp}; }, scrollRef: rows[0]}; }, t: "Wydatki", x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz plusem przy nagłówku."},
-  {v: "wyjazdy", demo: 1, s: ".tcd > .card", t: "Rozliczenie", x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Rozliczone i dług znika z listy."},
-  {v: "wyjazdy", demo: 1, s: ".tsd > summary", t: "Lista zakupów", x: "Dodajesz rzeczy do kupienia w sklepie. Kto je kupi, wpisuje, ile to kosztowało, a kwota sama trafia do wydatków i rozliczenia."},
-    {v: "wyjazdy", demo: 1, s: "#tact", t: "Obecny wyjazd", x: "W trakcie terminu wyjazd włącza się sam jako obecny, a tym przyciskiem ustawisz to ręcznie. Dzięki temu skróty do dodawania działają od razu na nim."},
+    {v: "wyjscia", cond: () => !RO && typeof outOn === "function" && outOn(), s: '#nav button[data-t="wyjscia"]', t: "Wyjścia", x: () => MODE === "s" ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki." : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."},
   {only: "w", pre: () => openSettings(), s: "#hibtn", t: "Import z Apple Health", x: "W Ustawieniach wczytasz dni narciarskie z eksportu Apple Health (<b>export.zip</b>, np. z aplikacji Ski Tracks). Plik czyta tylko Twoja przeglądarka. Ośrodki rozpoznają się po nazwie lub trasie GPS, kolejne dni sklejają się w jedną wizytę, a przed zapisem widzisz podgląd."}
 ];
 function startTour(force){
@@ -63,6 +54,7 @@ function startTour(force){
   if ($("tour")) return;
   let i = 0; const ov = document.createElement("div"); ov.id = "tour";
   ov.style.cssText = "position:fixed;inset:0;z-index:9998";
+  const hole = document.createElement("div"), card = document.createElement("div"); hole.className = "tourhole"; card.className = "card tourcard"; ov.append(hole, card);
   const end = () => { try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
   const draw = () => {
     const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
@@ -74,7 +66,6 @@ function startTour(force){
     if (t.v === "wyjazdy") { try { if (t.demo) { tripOpen = "tour-demo"; tripsTab = "trips"; renderTrips(); } else tripsPre(); } catch(e){} }
     else if (!t.v) { tripOpen = null; }
     if (t.pre) { try { t.pre(); } catch(e){} }
-    ov.innerHTML = '<div style="position:fixed;inset:0;background:rgba(5,10,20,.78)"></div>';
     const place = first => {
       if (!$("tour") || STEPS[i] !== t) return;
       let el = t.el ? t.el() : t.s ? document.querySelector(t.s) : null; for (let u = 0; el && u < 4 && el.getBoundingClientRect().width < 4; u++) el = el.parentElement;
@@ -84,12 +75,18 @@ function startTour(force){
       const cw = Math.min(330, W - 24), cx = r ? r.left + r.width / 2 : W / 2;
       const cl = Math.max(12, Math.min(W - cw - 12, cx - cw / 2));
       const pad = t.pad || 6, below = r ? (r.top + r.height / 2) < H / 2 : true;
-      const hole = r ? `<div style="position:fixed;left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:12px;box-shadow:0 0 0 100vmax rgba(5,10,20,.78);outline:2px solid var(--accent);pointer-events:none"></div>` : `<div style="position:fixed;inset:0;background:rgba(5,10,20,.78)"></div>`;
-      const pos = !r ? `top:50%;transform:translateY(-50%)` : below ? `top:${r.bottom + pad + 16}px` : `bottom:${H - r.top + pad + 16}px`;
-      const ax = r ? Math.max(18, Math.min(cw - 30, cx - cl - 6)) : 0;
-      const arrow = r ? `<div style="position:absolute;${below ? "top:-7px" : "bottom:-7px"};left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0"></div>` : "";
-      ov.innerHTML = hole + `<div class="card" style="position:fixed;left:${cl}px;width:${cw}px;${pos};text-align:left;padding:16px;margin:0;background:var(--bg2);backdrop-filter:none"><div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${typeof t.x === "function" ? t.x() : t.x}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? (t.btn || "Zaczynamy") : "Dalej"}</button></div>${arrow}</div>`;
-      { const sk = $("tskip"); if (sk) sk.onclick = end; const bk = $("tourback"); if (bk) bk.onclick = () => { if (i > 0) { i--; draw(); } }; } $("tnext").onclick = () => { if (last) end(); else { i++; draw(); } };
+      if (card._t !== t) {
+        card._t = t;
+        card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${typeof t.x === "function" ? t.x() : t.x}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? (t.btn || "Zaczynamy") : "Dalej"}</button></div><div class="tarrow"></div>`;
+        { const sk = $("tskip"); if (sk) sk.onclick = end; const bk = $("tourback"); if (bk) bk.onclick = () => { if (i > 0) { i--; draw(); } }; } $("tnext").onclick = () => { if (last) end(); else { i++; draw(); } };
+        card.classList.remove("tfade"); void card.offsetWidth; card.classList.add("tfade");
+      }
+      card.style.width = cw + "px";
+      const ch = card.offsetHeight; let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch; top = Math.max(8, Math.min(H - ch - 8, top));
+      if (r) { hole.style.left = (r.left - pad) + "px"; hole.style.top = (r.top - pad) + "px"; hole.style.width = (r.width + pad * 2) + "px"; hole.style.height = (r.height + pad * 2) + "px"; hole.style.outlineColor = "var(--accent)"; }
+      else { hole.style.left = W / 2 + "px"; hole.style.top = H / 2 + "px"; hole.style.width = "0px"; hole.style.height = "0px"; hole.style.outlineColor = "transparent"; }
+      card.style.left = cl + "px"; card.style.top = top + "px"; card.style.opacity = 1;
+      const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
     };
     setTimeout(() => place(true), t.v ? 420 : 0); setTimeout(() => place(false), (t.v ? 420 : 0) + 500);
   };

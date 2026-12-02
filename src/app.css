@@ -1187,3 +1187,19 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcd .cexp .cx .cxc{font-size:11.5px}
 .cx .cxl{color:var(--faint);margin-right:4px}
 .tcd .cexp .cday{margin-top:10px;font-size:11px}
+
+/* v446 */
+.tourhole{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:12px;box-shadow:0 0 0 100vmax rgba(5,10,20,.78);outline:2px solid transparent;pointer-events:none;transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1),height .4s cubic-bezier(.4,0,.2,1),outline-color .3s}
+.tourcard{position:fixed;text-align:left;padding:16px;margin:0;background:var(--bg2);backdrop-filter:none;opacity:0;transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),opacity .25s}
+.tourcard.tfade>*:not(.tarrow){animation:tfade .32s ease both}
+@keyframes tfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tourhole,.tourcard{transition:none!important}.tourcard.tfade>*{animation:none!important}}
+.csett .cseth .dd,.csett .cseth select.tcsel{font-size:11.5px}
+.csett .cseth .dd .ddb,.csett .cseth select.tcsel{min-height:24px!important;padding:2px 8px!important;font-size:11.5px!important;border-radius:999px}
+.tcd .cexp .cx .cxf{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;margin-top:2px;font-size:11.5px}
+.cx .cxl{color:var(--faint);margin:0}.cx .cxl svg{width:11px;height:11px;vertical-align:-1px}
+.cx .cxch{width:6px;height:6px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);margin:-2px 0 0 2px;transition:transform .2s}
+.cx.open .cxch{transform:rotate(-135deg);margin-top:3px}
+.cx .cxd{display:none;margin-top:7px}.cx.open .cxd{display:block}
+.cx .cxp{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;margin-bottom:7px}
+.cx .cxb{display:flex;gap:8px}.cx .cxb .btn{min-height:30px;padding:0 14px;font-size:12.5px}.cx .cxb .btn.bad{color:#e5484d;border-color:rgba(229,72,77,.5)}
