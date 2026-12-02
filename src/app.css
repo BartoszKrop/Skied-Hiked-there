@@ -1189,11 +1189,8 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcd .cexp .cday{margin-top:10px;font-size:11px}
 
 /* v446 */
-.tourhole{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:12px;box-shadow:0 0 0 100vmax rgba(5,10,20,.78);outline:2px solid transparent;pointer-events:none;transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1),height .4s cubic-bezier(.4,0,.2,1),outline-color .3s}
-.tourcard{position:fixed;text-align:left;padding:16px;margin:0;background:var(--bg2);backdrop-filter:none;opacity:0;transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),opacity .25s}
 .tourcard.tfade>*:not(.tarrow){animation:tfade .32s ease both}
 @keyframes tfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tourhole,.tourcard{transition:none!important}.tourcard.tfade>*{animation:none!important}}
 .csett .cseth .dd,.csett .cseth select.tcsel{font-size:11.5px}
 .csett .cseth .dd .ddb,.csett .cseth select.tcsel{min-height:24px!important;padding:2px 8px!important;font-size:11.5px!important;border-radius:999px}
 .tcd .cexp .cx .cxf{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;margin-top:2px;font-size:11.5px}
@@ -1216,3 +1213,24 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcd .csett .cbd>summary{font-size:11px}.tcd .csett .cbal{font-size:12px}
 .tcd .csett .csav .av{width:22px;height:22px;font-size:11px}
 .tcd .csett .cbr .cbn{font-size:12px}.tcd .csett .cbr i{font-size:10.5px}.tcd .csett .cbv b{font-size:12px}.tcd .csett .cbv i{font-size:10.5px}
+
+/* v452: płynny poradnik (transform), przycisk obecnego wyjazdu */
+.tourdim{position:fixed;left:0;top:0;width:1px;height:1px;background:rgba(5,10,20,.78);transform-origin:0 0;will-change:transform;pointer-events:none;transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.tourhole{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:12px;outline:2px solid transparent;pointer-events:none;transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1),outline-color .3s}
+.tourcard{position:fixed;left:0;top:0;text-align:left;padding:16px;margin:0;background:var(--bg2);backdrop-filter:none;opacity:0;will-change:transform;transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .25s}
+@media (prefers-reduced-motion:reduce){.tourdim,.tourhole,.tourcard{transition:none!important}.tourcard.tfade>*{animation:none!important}}
+#fabx{height:42px;padding:0 17px 0 14px;border:0;background:var(--grad,var(--accent));color:#fff;font-size:13px;font-weight:700;gap:9px;box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .15s}
+#fabx:active{transform:scale(.97)}
+#fabx::before{width:8px;height:8px;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:fabping 2.2s ease-out infinite}
+@keyframes fabping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}70%,100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+#fabw.open #fabx{background:var(--bg2);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.32);border:1px solid var(--accent)}#fabw.open #fabx::before{background:var(--accent);animation:none}
+#fabm{padding:8px;border-radius:16px;min-width:236px}#fabw.open #fabm{animation:fabin .18s ease-out}
+@keyframes fabin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.fabt{font-size:13px;font-weight:700;color:var(--text);padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.fabi{padding:7px 10px;gap:12px}.fabi i{width:32px;height:32px;border-radius:50%;background:var(--accentbg);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tcur{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.tcur.on{border-color:var(--accent)}
+.tcur .tci{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accentbg);color:var(--accent);display:flex;align-items:center;justify-content:center}.tcur .tci svg{width:18px;height:18px}
+.tcur .tcx{flex:1;min-width:0}.tcur .tcx b{display:block;font-size:14px}.tcur .tcx span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:1px}
+.tcur .btn{flex:none}
+.card.tourcard{background:var(--bg2)!important;margin:0!important}

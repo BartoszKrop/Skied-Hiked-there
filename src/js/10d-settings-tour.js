@@ -52,7 +52,8 @@ const TOUR = [
     {v: "wyjazdy", demo: 1, el: () => { const rows = []; (TOURDEMO ? TOURDEMO.costs : []).forEach(c => { const card = [...document.querySelectorAll(".tcd .card")].find(x => x.textContent.includes(c.w) && !x.style.cssText.includes("--acc")); if (card) rows.push(card.closest(".swr") || card); }); if (!rows.length) return null; return {getBoundingClientRect: () => { const q = rows.map(x => x.getBoundingClientRect()), l = Math.min(...q.map(x => x.left)), tp = Math.min(...q.map(x => x.top)), rt = Math.max(...q.map(x => x.right)), bt = Math.max(...q.map(x => x.bottom)); return {left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp}; }, scrollRef: rows[0]}; }, t: "Wydatki", x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz plusem przy nagłówku."},
   {v: "wyjazdy", demo: 1, s: ".tcd > .card", t: "Rozliczenie", x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Rozliczone i dług znika z listy."},
   {v: "wyjazdy", demo: 1, s: ".tsd > summary", t: "Lista zakupów", x: "Dodajesz rzeczy do kupienia w sklepie. Kto je kupi, wpisuje, ile to kosztowało, a kwota sama trafia do wydatków i rozliczenia."},
-    {v: "wyjazdy", demo: 1, s: "#tact", t: "Obecny wyjazd", x: "W trakcie terminu wyjazd włącza się sam jako obecny, a tym przyciskiem ustawisz to ręcznie. Dzięki temu skróty do dodawania działają od razu na nim."},
+    {v: "wyjazdy", demo: 1, s: ".tcur", t: "Obecny wyjazd", x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd ma w rogu ekranu własny przycisk ze skrótami."},
+  {v: "wyjazdy", demo: 1, s: "#fabx", t: "Skróty obecnego wyjazdu", x: "Przycisk w rogu ekranu otwiera skróty: dodaj wydatek, rzecz do sklepu albo cel. Działa z każdego miejsca w aplikacji, bez wchodzenia w wyjazd."},
   {v: "wyjscia", cond: () => !RO && typeof outOn === "function" && outOn(), s: '#nav button[data-t="wyjscia"]', t: "Wyjścia", x: () => MODE === "s" ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki." : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."},
   {only: "w", pre: () => openSettings(), s: "#hibtn", t: "Import z Apple Health", x: "W Ustawieniach wczytasz dni narciarskie z eksportu Apple Health (<b>export.zip</b>, np. z aplikacji Ski Tracks). Plik czyta tylko Twoja przeglądarka. Ośrodki rozpoznają się po nazwie lub trasie GPS, kolejne dni sklejają się w jedną wizytę, a przed zapisem widzisz podgląd."}
 ];
@@ -62,7 +63,14 @@ function startTour(force){
   if ($("tour")) return;
   let i = 0; const ov = document.createElement("div"); ov.id = "tour";
   ov.style.cssText = "position:fixed;inset:0;z-index:9998";
-  const hole = document.createElement("div"), card = document.createElement("div"); hole.className = "tourhole"; card.className = "card tourcard"; ov.append(hole, card);
+  const hole = document.createElement("div"), card = document.createElement("div"); hole.className = "tourhole"; card.className = "card tourcard";
+  const dim = [0, 1, 2, 3].map(() => { const d = document.createElement("div"); d.className = "tourdim"; return d; }); ov.append(...dim, hole, card);
+  const setHole = (l, t2, rg, b, now) => { const W = innerWidth, H = innerHeight; l = Math.max(0, Math.min(W, l)); rg = Math.max(l, Math.min(W, rg)); t2 = Math.max(0, Math.min(H, t2)); b = Math.max(t2, Math.min(H, b));
+    if (now) dim.forEach(d => d.style.transition = "none");
+    dim[0].style.transform = `scaleY(${t2 || 0.001}) scaleX(${W})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b || 0.001})`;
+    dim[2].style.transform = `translate3d(0,${t2}px,0) scale(${l || 0.001},${b - t2 || 0.001})`; dim[3].style.transform = `translate3d(${rg}px,${t2}px,0) scale(${W - rg || 0.001},${b - t2 || 0.001})`;
+    if (now) { void ov.offsetWidth; dim.forEach(d => d.style.transition = ""); } };
+  setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
   const end = () => { try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
   const draw = () => {
     const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
@@ -91,9 +99,12 @@ function startTour(force){
       }
       card.style.width = cw + "px";
       const ch = card.offsetHeight; let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch; top = Math.max(8, Math.min(H - ch - 8, top));
-      if (r) { hole.style.left = (r.left - pad) + "px"; hole.style.top = (r.top - pad) + "px"; hole.style.width = (r.width + pad * 2) + "px"; hole.style.height = (r.height + pad * 2) + "px"; hole.style.outlineColor = "var(--accent)"; }
-      else { hole.style.left = W / 2 + "px"; hole.style.top = H / 2 + "px"; hole.style.width = "0px"; hole.style.height = "0px"; hole.style.outlineColor = "transparent"; }
-      card.style.left = cl + "px"; card.style.top = top + "px"; card.style.opacity = 1;
+      const now = !card._placed;
+      if (r) { setHole(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, now); hole.style.left = (r.left - pad) + "px"; hole.style.top = (r.top - pad) + "px"; hole.style.width = (r.width + pad * 2) + "px"; hole.style.height = (r.height + pad * 2) + "px"; hole.style.outlineColor = "var(--accent)"; }
+      else { setHole(W / 2, H / 2, W / 2, H / 2, now); hole.style.left = W / 2 + "px"; hole.style.top = H / 2 + "px"; hole.style.width = "0px"; hole.style.height = "0px"; hole.style.outlineColor = "transparent"; }
+      if (now) { card.style.transition = "none"; hole.style.transition = "none"; }
+      card.style.transform = `translate3d(${cl}px,${top}px,0)`; card.style.opacity = 1;
+      if (now) { void card.offsetWidth; card.style.transition = ""; hole.style.transition = ""; card._placed = true; }
       const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
     };
     setTimeout(() => place(true), t.v ? 420 : 0); setTimeout(() => place(false), (t.v ? 420 : 0) + 500);

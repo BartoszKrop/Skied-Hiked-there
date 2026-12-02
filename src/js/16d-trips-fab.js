@@ -49,11 +49,10 @@ function updateFab() {
     $("fabx").onclick = () => {
       if (w.classList.contains("open")) { fabClose(); return; }
       const t = qaTrip(); if (!t) return; const W = t.mode === "w", can = !!(SBC && store.authed);
-      const acts = [...(tripOpen === t.id && $("v-wyjazdy").classList.contains("on") ? [] : [["fg", IC.compass, "Wejdź na wyjazd"]]), ["fc", IC.wallet, "Dodaj wydatek"], ["fs", IC.cart, "Dodaj rzecz do sklepu"], ["fu", IC.users, "Dodaj znajomego do wyjazdu"], ["fh", W ? IC.mtn : IC.foot, W ? "Dodaj ośrodek do wyjazdu" : "Dodaj szlak do wyjazdu"]];
+      const acts = [...(tripOpen === t.id && $("v-wyjazdy").classList.contains("on") ? [] : [["fg", IC.compass, "Wejdź na wyjazd"]]), ["fc", IC.wallet, "Dodaj wydatek"], ["fs", IC.cart, "Dodaj rzecz do sklepu"], ["fh", W ? IC.mtn : IC.foot, W ? "Dodaj ośrodek do wyjazdu" : "Dodaj szlak do wyjazdu"]];
       $("fabm").innerHTML = `<div class="fabt">${curTrip() && curTrip().id === t.id ? "Obecny wyjazd · " : ""}${esc(t.name || "Wyjazd")}</div>` + acts.map(a => `<button class="fabi" data-a="${a[0]}"><i>${a[1]}</i><span>${a[2]}</span></button>`).join("");
       $("fabm").querySelectorAll(".fabi").forEach(b => b.onclick = () => { const k = b.dataset.a; fabClose(); if (tripOpen !== t.id) { try { localStorage.setItem("sht_qt", t.id); } catch (e) {} }
-        if (k === "fu") { if (!can) { toast("Zaloguj się, żeby zapraszać znajomych"); return; } openTripShare(t); }
-        else if (k === "fg") goTrip(t);
+        if (k === "fg") goTrip(t);
         else if (k === "fs") openQuickShop(t);
         else if (k === "fc") openQuickCost({id: 1, tid: t.id});
         else { if (MODE !== (t.mode || "s")) setMode(t.mode || "s"); openTripPicker(t, "", 0); } });
