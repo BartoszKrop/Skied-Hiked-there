@@ -1,4 +1,5 @@
 /* Okno z trasą szlaku na małej mapie: geometria z API Waymarked Trails (relacja OSM, pole hike.rid), pobierana dopiero po kliknięciu „Pokaż trasę”. */
+const TRK_ON = false; /* wyłączone: przycisk „Pokaż trasę” jest ukryty, kod i pola rid w danych zostają; ustaw true, żeby włączyć */
 function trkLL(x, y){ if (Math.abs(x) <= 180 && Math.abs(y) <= 90) return [x, y]; const R = 6378137; return [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI]; }
 function trkLines(o, out){
   if (!o || typeof o !== "object") return out;
