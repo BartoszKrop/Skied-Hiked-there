@@ -1294,7 +1294,6 @@ body.light #fabx.fabround{color:#fff}
 .thead .tcover .tce{font-size:48px}
 .thead .tcover .tcb{opacity:.85}
 body.wide .thead .tcover{height:200px}
-body:has(#fabx.fabround) #trips .tbar{padding-right:58px}
 #trips .tripc{transition:transform .15s,box-shadow .15s;position:relative;padding-right:30px!important}
 #trips .tripc::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--faint)}
 #trips .tripc:active{transform:scale(.985)}
