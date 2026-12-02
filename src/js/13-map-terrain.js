@@ -84,8 +84,8 @@ function buildDots(){
     const h = mk("circle", {cx:px(r.x), cy:py(r.y), "pointer-events":"none"});
     const c = mk("circle", {cx:px(r.x), cy:py(r.y), "vector-effect":"non-scaling-stroke"});
     const t = mk("text", {x:px(r.x), y:py(r.y), style:"fill:var(--lblf);stroke:var(--lbls)", "text-anchor":"middle", "paint-order":"stroke", "stroke-linejoin":"round", "font-family":"Barlow, 'Segoe UI', Roboto, Arial, sans-serif", "font-weight":"600", "letter-spacing":"0.01em"});
-    { const dn = dname(r), L = filmMode ? 30 : 22; t.textContent = dn.length > L ? dn.slice(0, L - 1) + "…" : dn; }
-    gDots.append(h, c); gLbl.append(t); dots.push({r, h, c, t, rad: MODE === "w" ? 2 + Math.sqrt(r.k) / 5 : 5});
+    { const dn = mname(r), L = filmMode ? 30 : 22; t.textContent = dn.length > L ? dn.slice(0, L - 1) + "…" : dn; }
+    gDots.append(h, c); gLbl.append(t); dots.push({r, h, c, t, rad: MODE === "w" ? 2.6 + Math.sqrt(r.k) / 5 : 5.5});
   });
   const xs = R.map(r => px(r.x)), ys = R.map(r => py(r.y)), pad = 1.0;
   base = {x0: Math.min(...xs) - pad, x1: Math.max(...xs) + pad, y0: Math.min(...ys) - pad, y1: Math.max(...ys) + pad};
@@ -149,13 +149,13 @@ function vbHeavy(full){
     }
     const X = px(d.r.x) + (d._k || 0) * WW, Y = py(d.r.y) + (d._ky || 0) * WH;
     if (X < X0 || X > X1 || Y < Y0 || Y > Y1) { if (d._lab !== false) { d.t.style.display = "none"; d._lab = false; } return; }
-    const lab = showNames && ((d._on || d._sel) ? z >= 4 : (z >= 12 || (MODE === "w" && z >= 8 && d.r.k > 100) || (MODE === "s" && z >= 6)));
+    const lab = showNames && ((d._on || d._sel) ? z >= 4 : (z >= 11 || (MODE === "w" && z >= 7 && d.r.k > 80) || (MODE === "s" && z >= 5)));
     if (lab) cand.push(d); else if (d._lab !== false) { d.t.style.display = "none"; d._lab = false; }
   });
   /* etykiety: bez nakładania się, ważniejsze pierwsze */
   const boxes = [];
   cand.sort((a, b) => (b.r.id === curId) - (a.r.id === curId) || (marked(b.r.id) - marked(a.r.id)) || ((b.r.k || 0) - (a.r.k || 0)));
-  cand.forEach(d => { const cx = (px(d.r.x) + (d._k || 0) * WW - vb.x) * s, cy = (py(d.r.y) + (d._ky || 0) * WH - vb.y) * s - d.rad - 10, w = Math.min(dname(d.r).length, filmMode ? 30 : 22) * 6.2 + 6, bx = [cx - w / 2, cy - 7, cx + w / 2, cy + 7];
+  cand.forEach(d => { const cx = (px(d.r.x) + (d._k || 0) * WW - vb.x) * s, cy = (py(d.r.y) + (d._ky || 0) * WH - vb.y) * s - d.rad - 10, w = Math.min(mname(d.r).length, filmMode ? 30 : 22) * 6.2 + 6, bx = [cx - w / 2, cy - 7, cx + w / 2, cy + 7];
     if (boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) { if (d._lab !== false) { d.t.style.display = "none"; d._lab = false; } return; }
     boxes.push(bx); if (!d._lab) { d.t.style.display = ""; d._lab = true; } });
 }

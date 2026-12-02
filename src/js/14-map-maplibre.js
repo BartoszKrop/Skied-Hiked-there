@@ -35,7 +35,7 @@ function mlData(){
   try { mlRoute(); } catch (e) {} try { rtBar(); } catch (e) {}
   try { vbHeavy(true); } catch (e) {}
   const on = [], off = [], sg = [];
-  dots.forEach(d => { if (!d._show) return; sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : "")); const f = {type: "Feature", geometry: {type: "Point", coordinates: [d.r.x, d.r.y]}, properties: {id: d.r.id, n: dname(d.r), col: d._col || "#7aa8ff", sel: d._sel ? 1 : 0, k: d.r.k || 0}}; (d._on || d._sel ? on : off).push(f); });
+  dots.forEach(d => { if (!d._show) return; sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : "")); const f = {type: "Feature", geometry: {type: "Point", coordinates: [d.r.x, d.r.y]}, properties: {id: d.r.id, n: mname(d.r), col: d._col || "#7aa8ff", sel: d._sel ? 1 : 0, k: Math.min(+d.r.k || 0, 900), pr: d._sel ? 3 : (d._on ? 2 : 0)}}; (d._on || d._sel ? on : off).push(f); });
   const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : ""); if (sig === mlData._sig && ML.getLayer("pm-p")) return; mlData._sig = sig;
   ML.getSource("pm").setData({type: "FeatureCollection", features: on}); ML.getSource("pu").setData({type: "FeatureCollection", features: off});
   ["pm-l", "pu-l"].forEach(l => { if (ML.getLayer(l)) ML.setLayoutProperty(l, "visibility", showNames ? "visible" : "none"); });
@@ -62,11 +62,13 @@ function mlLayers(){
   const C = mlStyle.C || {}, halo = C.halo || "#0d1726", txt = C.txt || "#dbe6f7", F = ["Noto Sans Regular"];
   ML.addSource("pu", {type: "geojson", data: mlEmpty()});
   ML.addSource("pm", {type: "geojson", data: mlEmpty()});
-  ML.addLayer({id: "pu-p", type: "circle", source: "pu", paint: {"circle-color": "rgba(122,168,255,.6)", "circle-radius": 5, "circle-stroke-color": "rgba(255,255,255,.35)", "circle-stroke-width": 1}});
-  ML.addLayer({id: "pu-l", type: "symbol", source: "pu", minzoom: 7, layout: {"text-field": ["get", "n"], "text-font": F, "text-size": 11, "text-offset": [0, -1.2], "text-anchor": "bottom", "text-max-width": 12}, paint: {"text-color": txt, "text-halo-color": halo, "text-halo-width": 1.5, "text-opacity": .8}});
+  const zr = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 10, c];
+  const srt = ["-", 0, ["+", ["*", ["get", "pr"], 1000], ["get", "k"]]];
+  ML.addLayer({id: "pu-l", type: "symbol", source: "pu", minzoom: 6.5, layout: {"text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["zoom"], 6.5, 10, 10, 11.5], "text-variable-anchor": ["bottom", "top", "right", "left"], "text-radial-offset": .9, "text-padding": 3, "text-max-width": 9, "symbol-sort-key": srt}, paint: {"text-color": txt, "text-halo-color": halo, "text-halo-width": 1.5, "text-opacity": .85}});
+  ML.addLayer({id: "pm-l", type: "symbol", source: "pm", minzoom: 3.5, layout: {"text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 10.5, 10, 12.5], "text-variable-anchor": ["bottom", "top", "right", "left"], "text-radial-offset": 1, "text-padding": 3, "text-max-width": 9, "symbol-sort-key": srt}, paint: {"text-color": txt, "text-halo-color": halo, "text-halo-width": 1.7}});
+  ML.addLayer({id: "pu-p", type: "circle", source: "pu", paint: {"circle-color": "rgba(122,168,255,.75)", "circle-radius": zr(3.2, 4.6, 5.6), "circle-stroke-color": "rgba(255,255,255,.55)", "circle-stroke-width": 1}});
   ML.addLayer({id: "pm-h", type: "circle", source: "pm", filter: ["==", ["get", "sel"], 1], paint: {"circle-color": "#5ad1ff", "circle-opacity": .35, "circle-radius": 16}});
-  ML.addLayer({id: "pm-p", type: "circle", source: "pm", paint: {"circle-color": ["get", "col"], "circle-radius": ["case", ["==", ["get", "sel"], 1], 8, 6.5], "circle-stroke-color": "#fff", "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]}});
-  ML.addLayer({id: "pm-l", type: "symbol", source: "pm", minzoom: 4, layout: {"text-field": ["get", "n"], "text-font": F, "text-size": 12, "text-offset": [0, -1.3], "text-anchor": "bottom", "text-max-width": 12, "symbol-sort-key": ["-", 0, ["get", "k"]]}, paint: {"text-color": txt, "text-halo-color": halo, "text-halo-width": 1.6}});
+  ML.addLayer({id: "pm-p", type: "circle", source: "pm", paint: {"circle-color": ["get", "col"], "circle-radius": ["case", ["==", ["get", "sel"], 1], 8, zr(4.5, 6, 7)], "circle-stroke-color": "#fff", "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]}});
   mlData();
 }
 async function mlStart(){
