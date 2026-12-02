@@ -1,15 +1,15 @@
 /* === wyjazdy: przycisk Obecny wyjazd, szybkie akcje, wybór szlaku, udostępnianie === */
 function qaTrip(){
-  const L = allTrips().filter(x => !x.ar); if (!L.length) return null; let last = ""; try { last = localStorage.getItem("sht_qt") || ""; } catch (e) {}
+  const L = allTrips(); if (!L.length) return null; let last = ""; try { last = localStorage.getItem("sht_qt") || ""; } catch (e) {}
   const vw = $("v-wyjazdy"); if (vw && vw.classList.contains("on") && tripOpen) { const o = L.find(x => x.id === tripOpen); if (o) return o; }
   return curTrip() || L.find(x => x.id === tripOpen) || L.find(x => x.id === last) || L[0];
 }
 const actGet = () => { try { return localStorage.getItem("sht_act") || ""; } catch (e) { return ""; } };
 const actSet = id => { try { if (id) localStorage.setItem("sht_act", id); else localStorage.removeItem("sht_act"); } catch (e) {} };
 const tripToday = () => new Date().toISOString().slice(0, 10);
-function tripAuto(){ const td = tripToday(); return allTrips().filter(x => !x.ar).find(x => x.from && x.from <= td && (x.to || x.from) >= td) || null; }
+function tripAuto(){ const td = tripToday(); return allTrips().find(x => x.from && x.from <= td && (x.to || x.from) >= td) || null; }
 function curTrip(){
-  const td = tripToday(), L = allTrips().filter(x => !x.ar), a = L.find(x => x.id === actGet());
+  const td = tripToday(), L = allTrips(), a = L.find(x => x.id === actGet());
   if (a && !(a.to && a.to < td)) return a;
   return tripAuto();
 }
@@ -24,7 +24,7 @@ function openQuickShop(t){
     const qfo = qshared ? [...document.querySelectorAll(".qsf.pri")].map(b => b.dataset.p) : []; t.shop.push({id: newTripId(), n, by: meName() || "ja", ok: false, fo: qfo.length && qfo.length < qppl.length ? qfo : undefined}); tripSave(); closeAccount(); toast("Dodano do listy zakupów: " + n); renderTrips(); jumpSec(t, ".tsd"); };
   document.querySelectorAll(".qsf").forEach(b => b.onclick = () => b.classList.toggle("pri")); $("qsx").onclick = closeAccount; $("qsa").onclick = go; $("qsn").onkeydown = e => { if (e.key === "Enter") go(); }; setTimeout(() => $("qsn").focus(), 60);
 }
-const fabRound = () => { const v = $("v-wyjazdy"); return !!(v && v.classList.contains("on") && tripOpen && allTrips().some(x => x.id === tripOpen && !x.ar)); };
+const fabRound = () => { const v = $("v-wyjazdy"); return !!(v && v.classList.contains("on") && tripOpen && allTrips().some(x => x.id === tripOpen)); };
 function fabLabel(){ return fabRound() ? "＋" : "Obecny wyjazd"; }
 function fabClose(){ const w = $("fabw"); if (w) w.classList.remove("open"); const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.toggle("fabround", fabRound()); f.setAttribute("aria-expanded", "false"); } }
 async function finishTrip(t){
@@ -40,16 +40,6 @@ async function finishTrip(t){
   });
   t.fin = Date.now(); tripSave(); scheduleSave(); renderAll(); renderTrips(); toast(add ? "Dodano do odwiedzonych: " + add : "Wszystko już było zapisane");
 }
-function openQuickPack(t){
-  t.pack = t.pack || []; const me = meName(), ppl = tripPeople(t), shared = t.shared && ppl.length > 1;
-  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Dodaj rzecz do wzięcia</h3><div class="sub">${esc(t.name || "Wyjazd")}</div>
-    <div class="fld"><label>CO</label><input id="qpn" class="lin" maxlength="60" placeholder="np. kask, ładowarka, karnet"></div>
-    ${shared ? `<div class="fld"><label>KTO ZAPEWNIA</label><select id="qpw" class="sel"><option value="">Wspólne / ktokolwiek</option>${ppl.map(p => `<option value="${esc(p)}">@${esc(p)}${p === me ? " (ja)" : ""}</option>`).join("")}</select></div>` : ""}
-    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="qpx" style="flex:1">Anuluj</button><button class="btn pri" id="qpa" style="flex:2">Dodaj</button></div></div>`;
-  const go = () => { const n = $("qpn").value.trim().slice(0, 60); if (!n) { $("qpn").focus(); return; } if (t.pack.some(x => x.n === n)) { toast("Już jest na liście"); return; }
-    t.pack.push({id: newTripId(), n, by: shared ? me : undefined, who: shared ? ($("qpw").value || "") : "", ok: false}); try { localStorage.setItem("sht_qt", t.id); } catch (e) {} tripSave(); closeAccount(); toast("Dodano: " + n); renderTrips(); jumpSec(t, ".tpd"); };
-  $("qpx").onclick = closeAccount; $("qpa").onclick = go; $("qpn").onkeydown = e => { if (e.key === "Enter") go(); }; setTimeout(() => $("qpn").focus(), 60);
-}
 function updateFab() {
   let w = $("fabw");
   if (!w) {
@@ -59,14 +49,13 @@ function updateFab() {
     $("fabx").onclick = () => {
       if (w.classList.contains("open")) { fabClose(); return; }
       const t = qaTrip(); if (!t) return; const W = t.mode === "w", can = !!(SBC && store.authed);
-      const acts = [...(tripOpen === t.id && $("v-wyjazdy").classList.contains("on") ? [] : [["fg", IC.compass, "Wejdź na wyjazd"]]), ["fc", IC.wallet, "Dodaj wydatek"], ["fs", IC.cart, "Dodaj rzecz do sklepu"], ["fp", IC.pack, "Dodaj rzecz do wzięcia"], ["fu", IC.users, "Dodaj znajomego do wyjazdu"], ["fh", W ? IC.mtn : IC.foot, W ? "Dodaj ośrodek do wyjazdu" : "Dodaj szlak do wyjazdu"]];
+      const acts = [...(tripOpen === t.id && $("v-wyjazdy").classList.contains("on") ? [] : [["fg", IC.compass, "Wejdź na wyjazd"]]), ["fc", IC.wallet, "Dodaj wydatek"], ["fs", IC.cart, "Dodaj rzecz do sklepu"], ["fu", IC.users, "Dodaj znajomego do wyjazdu"], ["fh", W ? IC.mtn : IC.foot, W ? "Dodaj ośrodek do wyjazdu" : "Dodaj szlak do wyjazdu"]];
       $("fabm").innerHTML = `<div class="fabt">${curTrip() && curTrip().id === t.id ? "Obecny wyjazd · " : ""}${esc(t.name || "Wyjazd")}</div>` + acts.map(a => `<button class="fabi" data-a="${a[0]}"><i>${a[1]}</i><span>${a[2]}</span></button>`).join("");
       $("fabm").querySelectorAll(".fabi").forEach(b => b.onclick = () => { const k = b.dataset.a; fabClose(); if (tripOpen !== t.id) { try { localStorage.setItem("sht_qt", t.id); } catch (e) {} }
         if (k === "fu") { if (!can) { toast("Zaloguj się, żeby zapraszać znajomych"); return; } openTripShare(t); }
         else if (k === "fg") goTrip(t);
         else if (k === "fs") openQuickShop(t);
         else if (k === "fc") openQuickCost({id: 1, tid: t.id});
-        else if (k === "fp") openQuickPack(t);
         else { if (MODE !== (t.mode || "s")) setMode(t.mode || "s"); openTripPicker(t, "", 0); } });
       w.classList.add("open"); $("fabx").textContent = fabRound() ? "✕" : "Zamknij"; $("fabx").setAttribute("aria-expanded", "true");
     };
@@ -104,7 +93,7 @@ function openQuickVisit(pre){
   };
 }
 function openQuickCost(st) {
-  const L = allTrips().filter(x => !x.ar); if (!L.length) return; const me = meName(); st = (st && st.id) ? st : {};
+  const L = allTrips(); if (!L.length) return; const me = meName(); st = (st && st.id) ? st : {};
   let last = ""; try { last = localStorage.getItem("sht_qt") || ""; } catch (e) {}
   const today = new Date().toISOString().slice(0, 10);
   const t = L.find(x => x.id === st.tid) || L.find(x => x.id === tripOpen) || L.find(x => x.id === last) || L.find(x => x.from && x.from <= today && (x.to || x.from) >= today) || L[0];
@@ -125,7 +114,7 @@ function openQuickCost(st) {
   $("qcx").onclick = closeAccount;
   { const conv = () => { const el = $("qcconv"); if (!el) return; const a = parseFloat(String($("qca").value).replace(",", ".")), k = cNorm($("qccu").value), r = cRate(t, k); el.textContent = (a > 0 && k !== cur && r) ? "≈ " + money(a * r, cur) : ""; };
     $("qca").addEventListener("input", conv); $("qccu").addEventListener("change", conv); conv();
-    ovBox().querySelectorAll(".qcc").forEach(b => b.onclick = () => { $("qcw").value = b.textContent; $("qca").focus(); });
+    ovBox().querySelectorAll(".qcc").forEach(b => b.onclick = () => { $("qcw").value = b.textContent; });
     $("qcw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!parseFloat(String($("qca").value).replace(",", "."))) $("qca").focus(); else $("qcadd").click(); } });
     $("qca").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!$("qcw").value.trim()) $("qcw").focus(); else $("qcadd").click(); } }); }
   if ($("qct")) $("qct").onchange = () => { const v = cur_(); openQuickCost({id: 1, tid: $("qct").value, w: v.w, a: v.a}); };

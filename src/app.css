@@ -1171,3 +1171,19 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tcd .cexp{padding:10px 10px 2px;margin-left:12px;margin-right:12px}.tcd .cexp .card.cx{gap:10px}.tcd .cexp .cx .cxa{min-width:0}
 
 .tact{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tact .btn{justify-content:center;white-space:nowrap;min-height:38px}
+
+/* v445: spójne nagłówki Rozliczenie/Wydatki, mniejsze wydatki, pasek celu */
+.tbar{display:flex;gap:8px;margin:0 0 12px}.tbar #tadd{flex:1}.tbar #dcall{flex:none;font-size:13px;padding:0 14px;white-space:nowrap}
+.tcd .csett .cseth span:first-child,.tcd .cexp .cwh>span:first-child{font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+.tcd .csett .cseth,.tcd .cexp .cwh{min-height:32px;margin:0 0 2px;align-items:center}
+.view .tcd .card.csett,.tcd .cexp{padding:10px 12px 4px;margin:10px 12px 8px!important;border:1px solid var(--line)!important;border-radius:14px;background:var(--glass)}
+.tcd .cwh .tcplus{margin-left:auto;height:28px;font-size:12.5px!important}
+.tcd .cexp .card.cx{padding:7px 0;gap:8px}
+.tcd .cexp .card.cx .av{width:24px;height:24px;font-size:11px}
+.tcd .cexp .cx .cxw{font-size:13.5px;font-weight:600;line-height:1.2}
+.tcd .cexp .cx .cxv{font-size:14px}
+.tcd .cexp .cx .cxa .cxs{font-size:11px}
+.tcd .cexp .cx .cxf{margin-top:2px;font-size:11.5px;gap:2px 6px}
+.tcd .cexp .cx .cxc{font-size:11.5px}
+.cx .cxl{color:var(--faint);margin-right:4px}
+.tcd .cexp .cday{margin-top:10px;font-size:11px}
