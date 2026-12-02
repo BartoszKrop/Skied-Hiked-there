@@ -1208,3 +1208,11 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .cedx{width:32px;height:32px;border-radius:50%;border:0;background:var(--glass2);color:var(--mute);font-size:14px;cursor:pointer;flex:none}
 
 .cx .cxa .cxs{display:none}.cx.open .cxa .cxs{display:block}
+
+/* v451 */
+.tbar{position:sticky;top:0;z-index:6;margin:0 0 8px;padding:8px 0;background:var(--bg,var(--bg2));box-shadow:0 1px 0 var(--line)}
+.tcd .csett .csw{font-size:12px}.tcd .csett .csl2{font-size:12.5px}
+.tcd .csett .csr .tset{font-size:11px;min-height:26px;padding:0 9px}
+.tcd .csett .cbd>summary{font-size:11px}.tcd .csett .cbal{font-size:12px}
+.tcd .csett .csav .av{width:22px;height:22px;font-size:11px}
+.tcd .csett .cbr .cbn{font-size:12px}.tcd .csett .cbr i{font-size:10.5px}.tcd .csett .cbv b{font-size:12px}.tcd .csett .cbv i{font-size:10.5px}
