@@ -1356,3 +1356,5 @@ body.wide .thead .tcover{height:200px}
 .tcd>summary .sbadge~.dd,.tcd>summary .sbadge~select{margin-left:8px!important}
 .tcd>summary::after{margin-left:10px!important}
 .tcd>summary:not(:has(.sbadge,.dd,select))::after{margin-left:auto!important}
+/* kwota wydatku stoi w miejscu po rozwinięciu wiersza */
+.card.cx .cxa{align-self:flex-start}
