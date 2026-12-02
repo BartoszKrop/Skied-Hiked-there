@@ -67,6 +67,6 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 ## Testy (Playwright, szablon)
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony). Ręcznie:
 - Serwer: `(pgrep -f "http.server 8123" >/dev/null || (setsid nohup python3 -m http.server 8123 >/dev/null 2>&1 &))`.
-- Splash (ekran startowy 4 s) pokazuje się tylko przy wejściu do aplikacji; przeładowania własne (`openProfile`, „Wróć” z cudzej mapy) wołają przed `location.reload()` funkcję `noSplash()` (flaga `sessionStorage skibeen.nosplash`, zużywana na początku `src/index.html`), więc ich nie pokazują. Nowe celowe przeładowania strony też powinny ją wołać.
-- Strona ma splash 4 s: po `goto` czekaj ~6,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
+- Splash (ekran startowy 3 s) pokazuje się tylko przy wejściu do aplikacji; przeładowania własne (`openProfile`, „Wróć” z cudzej mapy) wołają przed `location.reload()` funkcję `noSplash()` (flaga `sessionStorage skibeen.nosplash`, zużywana na początku `src/index.html`), więc ich nie pokazują. Nowe celowe przeładowania strony też powinny ją wołać.
+- Strona ma splash 3 s: po `goto` czekaj ~5,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.
