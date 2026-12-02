@@ -1364,3 +1364,6 @@ body.wide .thead .tcover{height:200px}
 .tday .dnm{display:none}
 .tday.col .dnm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tday.col .dnm~.dcnt,.tday.col .dcnt:has(+.dnm){display:none}
+/* Koszty i inne zwijane sekcje: nagłówek (ze zwijaniem) zostaje na górze podczas przewijania sekcji */
+#trips .tfold{overflow:clip!important}
+#trips .tfold[open]>summary{position:sticky;top:0;z-index:5;background:linear-gradient(var(--glass),var(--glass)),var(--bg);border-radius:14px 14px 0 0}
