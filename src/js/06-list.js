@@ -55,10 +55,16 @@ const passF = r => passF0(r) && (!RO || showAll || fStat === "no" || marked(r.id
 const nOk = r => { const k = fMinN; if (MODE === "w") { const q = rateOf(r.id); return !!(q && q.n >= k); } const hh = RATEH[r.id] || {}; return (r.hikes || []).some((h, i) => !h.del && hh[i] && hh[i].n >= k); };
 const passF0 = r => (!OUTF || OUTF.has(r.id)) && (fStat==="all" || (frMode && (fStat==="mine" || fStat==="yes" || fStat==="plan" || fStat==="no")) || (fStat==="mine" && (marked(r.id) || !!fQ)) || (fStat==="yes" && isVis(r.id)) || (fStat==="plan" && (isPlan(r.id) || hasPlanTrail(r.id))) || (fStat==="no" && !visits[r.id]) || (fStat==="fp" && friendsPlan(r.id).length > 0) || (fStat==="tog" && isPlan(r.id) && friendsPlan(r.id).length > 0) || (fStat==="pfv" && isPlan(r.id) && !isVis(r.id) && friendsAt(r.id).length > 0) || (fStat==="fv" && !isVis(r.id) && friendsAt(r.id).length > 0)) && (!fCountry || r.c.split(",").includes(fCountry)) && (!fMinKm || r.k >= fMinKm) && (!fMinEl || (r.e || 0) >= fMinEl) && (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) && (!fMinN || nOk(r)) && (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) && (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) && (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) && (MODE === "w" || (filmMode ? ((r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm))) : !r.fo)) && wxOk(r);
 const filtN = () => !!OUTF + !!fCat + !!fWx + !!fWs + !!fWc + (fStat !== "all" && fStat !== "mine") + !!fCountry + !!fGroup + !!fMinKm + !!fMinEl + !!fMinR + !!fMinN + !!fPrice;
-const mainCountries = () => ["PL", "AT", "CH", "IT", "FR", "DE", "SI"].concat(MODE === "w" ? [] : ["NZ", "CA", "KG", "IS", "NO", "US", "GL"]);
+const ctryCnt = r => MODE === "w" ? 1 : (liveN(r) || 1);   // zima: ośrodki, lato: szlaki (nie huby)
+/* kolejność państw w listach wyboru: Polska, kraje alpejskie (wg liczby), Islandia, Norwegia, Nowa Zelandia, reszta wg liczby miejsc (lato: szlaków) */
+function ctryOrder(cs) {
+  const by = (a, b) => (cs[b] || 0) - (cs[a] || 0) || cname(a).localeCompare(cname(b), "pl"), has = c => cs[c] > 0;
+  const main = ["PL"].filter(has).concat(["AT", "CH", "DE", "FR", "IT", "SI", "LI"].filter(has).sort(by), ["IS", "NO", "NZ"].filter(has));
+  return {main, rest: Object.keys(cs).filter(c => !main.includes(c) && has(c)).sort(by)};
+}
 function buildCountrySelect(){
-  const cs = {}; R.forEach(r => r.c.split(",").forEach(c => cs[c] = (cs[c]||0) + 1));
-  const opt = c => `<option value="${c}">${flag(c)} ${esc(cname(c))} (${cs[c]})</option>`, main = mainCountries().filter(c => cs[c]), rest = Object.keys(cs).filter(c => !main.includes(c)).sort((a,b)=>cname(a).localeCompare(cname(b),"pl"));
+  const cs = {}; R.forEach(r => r.c.split(",").forEach(c => cs[c] = (cs[c]||0) + ctryCnt(r)));
+  const opt = c => `<option value="${c}">${flag(c)} ${esc(cname(c))} (${cs[c]})</option>`, {main, rest} = ctryOrder(cs);
   $("fcountry").innerHTML = `<option value="">Wszystkie kraje</option>` + main.map(opt).join("") + (main.length && rest.length ? `<option disabled>──────────</option>` : "") + rest.map(opt).join("");
 }
 function buildGroupSelect(){ $("fgroup").innerHTML = `<option value="">Grupa</option>` + G.map((g, i) => g.m.length >= 2 ? `<option value="${i}">${esc(g.n)}</option>` : "").join(""); $("fgroup").value = fGroup; $("frow3").style.display = MODE === "w" && G.length ? "" : "none"; }
