@@ -68,7 +68,7 @@ function mlLayers(){
   ML.addLayer({id: "pm-l", type: "symbol", source: "pm", minzoom: 3.5, layout: {"text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 10.5, 10, 12.5], "text-variable-anchor": ["bottom", "top", "right", "left"], "text-radial-offset": 1, "text-padding": 3, "text-max-width": 9, "symbol-sort-key": srt}, paint: {"text-color": txt, "text-halo-color": halo, "text-halo-width": 1.7}});
   ML.addLayer({id: "pu-p", type: "circle", source: "pu", paint: {"circle-color": "rgba(122,168,255,.75)", "circle-radius": zr(3.2, 4.6, 5.6), "circle-stroke-color": "rgba(255,255,255,.55)", "circle-stroke-width": 1}});
   ML.addLayer({id: "pm-h", type: "circle", source: "pm", filter: ["==", ["get", "sel"], 1], paint: {"circle-color": "#5ad1ff", "circle-opacity": .35, "circle-radius": 16}});
-  ML.addLayer({id: "pm-p", type: "circle", source: "pm", paint: {"circle-color": ["get", "col"], "circle-radius": ["case", ["==", ["get", "sel"], 1], 8, zr(4.5, 6, 7)], "circle-stroke-color": "#fff", "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]}});
+  ML.addLayer({id: "pm-p", type: "circle", source: "pm", paint: {"circle-color": ["get", "col"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, ["case", ["==", ["get", "sel"], 1], 8, 4.5], 7, ["case", ["==", ["get", "sel"], 1], 8, 6], 10, ["case", ["==", ["get", "sel"], 1], 9, 7]], "circle-stroke-color": "#fff", "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]}});
   mlData();
 }
 async function mlStart(){
