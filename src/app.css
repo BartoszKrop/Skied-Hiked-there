@@ -1308,3 +1308,30 @@ body:has(#fabx.fabround) #trips .tbar{padding-right:58px}
 #trips .tripc.tcl .sub,#trips .tripc.tcl .small{opacity:.88}
 #trips .tripc.tcl .tcv{background:rgba(255,255,255,.22);box-shadow:none}
 #trips .tripc.tcl::after{color:rgba(255,255,255,.8)}
+
+/* v476 kafelki listy wyjazdów */
+#trips .tripc.tcl{display:flex;gap:14px;align-items:center;padding:14px 32px 14px 14px!important;border-radius:18px!important;border:0!important;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.16);margin-bottom:10px!important;overflow:hidden;cursor:pointer}
+#trips .tripc.tcl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#trips .tripc.tcl::after{color:currentColor;opacity:.7}
+#trips .tripc.tcl .tcv{width:54px;height:54px;font-size:28px;border-radius:16px;background:rgba(255,255,255,.22);box-shadow:none}
+#trips .tripc.tcl .tlbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#trips .tripc.tcl h3{margin:0;font-size:16px;line-height:1.25;color:inherit!important;display:flex;align-items:center;gap:8px;min-width:0}
+#trips .tripc.tcl h3 .tlname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#trips .tripc.tcl .tlsub{font-size:13px;font-weight:600;opacity:.95}
+#trips .tripc.tcl .tlsub .tlnd{font-weight:500;opacity:.75}
+#trips .tripc.tcl .tlplaces{font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trips .tripc.tcl .tlmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#trips .tripc.tcl .tlchip{font-size:11.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.2);color:inherit;white-space:nowrap}
+#trips .tripc.tcl .tlchip.dim{opacity:.75;font-weight:500}
+#trips .tripc.tcl .tlchip.soon{background:rgba(255,255,255,.34)}
+#trips .tripc.tcl .tlchip.now{background:#fff;color:#1b2430}
+#trips .tripc.tcl .tlnew{flex:none;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:#e5484d;color:#fff;border-radius:999px;padding:3px 7px}
+#trips .tripc.tcl.tdk{color:#1b2430}
+#trips .tripc.tcl.tdk .tcv{background:rgba(255,255,255,.5)}
+#trips .tripc.tcl.tdk .tlchip{background:rgba(0,0,0,.1)}
+#trips .tripc.tcl.tdk .tlchip.soon{background:rgba(0,0,0,.18)}
+#trips .tripc.tcl.tdk .tlchip.now{background:#1b2430;color:#fff}
+#trips .tripc.tcl.past{filter:saturate(.55);opacity:.88}
+#trips .tlgh{margin:16px 2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:7px}
+#trips .tlgh span{font-size:11px;font-weight:700;background:var(--softb);border-radius:999px;padding:2px 7px;letter-spacing:0}
+#trips .tlgh:first-child{margin-top:4px}

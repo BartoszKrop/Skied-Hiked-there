@@ -9,12 +9,10 @@ function renderTrips(){
   if (!t && tripsTab === "packs") { renderPacks(box, segH); bindSeg(); return; }
   if (!t) {
     box.innerHTML = segH + `<div class="hint">${MODE === "w" ? "Planer wyjazdów narciarskich: rozłóż ośrodki na dni, dodaj notatki, koszty i pakowanie, a znajomi planują razem z Tobą." : "Planer górskich wyjazdów: zbierz szlaki, rozłóż je na dni, a znajomi mogą planować razem z Tobą."}</div>` +
-      (allTrips().filter(x => (x.mode || "s") === MODE).length ? allTrips().filter(x => (x.mode || "s") === MODE).map(x => { const its = x.items || [], hh = its.reduce((s, i) => s + hrs(tripHike(i).h && tripHike(i).h.t), 0);
-        const places = [...new Set([x.mode === "w" && x.base && byIdW[x.base] ? byIdW[x.base].n : null, ...its.map(i => tripHike(i).r && tripHike(i).r.n)].filter(Boolean))].slice(0, 3).join(", ");
-        return `<div class="card tripc tcl" data-id="${esc(x.id)}" style="cursor:pointer;display:flex;gap:12px;align-items:center;background:${tripCover(x).bg}!important"><div class="tcv">${tripCover(x).e}</div><div style="min-width:0;flex:1"><h3 style="margin:0 0 2px">${esc(x.name || "Wyjazd")}${x.shared ? ` <span class="small" style="font-weight:600">👥 ${1 + (x.members || []).length}</span>` : ""}${tripIsNew(x) ? ` <span class="small" style="color:var(--accent)">● nowe</span>` : ""}</h3><div class="sub" style="margin:0">${esc(tripRange(x))}${tripRange(x) && places ? " · " : ""}${esc(places)}</div><div class="small" style="margin-top:4px">${x.shared && x.owner !== store.uid ? "od " + pn(x.owner_name) + " · " : ""}${its.length} ${unitT(x, its.length)}${hh ? " · " + fmtH(hh) : ""}</div></div></div>`; }).join("") : `<div class="empty">Nie masz jeszcze żadnego wyjazdu.</div>`) +
+      tripListHtml() +
       `<button class="btn pri" id="tnew" style="width:100%;margin-top:6px">＋ Nowy wyjazd</button>`;
     $("tnew").onclick = () => { const x = {id: newTripId(), name: "Nowy wyjazd", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE}; TRIPS.unshift(x); tripOpen = x.id; tripSave(); renderTrips(); if (MODE === "w") pickTripBase(x); };
-    box.querySelectorAll(".tripc").forEach(c => c.onclick = () => openTrip(c.dataset.id));
+    box.querySelectorAll(".tripc").forEach(c => { c.onclick = () => openTrip(c.dataset.id); c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTrip(c.dataset.id); } }; });
     bindSeg(); return;
   }
   t.items = t.items || []; t.costs = t.costs || []; t.pack = t.pack || []; t.settle = t.settle || []; t.shop = t.shop || []; t.dn = t.dn || {}; t.dnb = t.dnb || {}; t.cc = t.cc || []; t.rt = t.rt || {}; t.rs = t.rs || {}; t.rsvp = t.rsvp || {};

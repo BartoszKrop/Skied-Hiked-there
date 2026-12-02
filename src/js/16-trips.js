@@ -64,7 +64,7 @@ async function fxAt(t, cu, dt) {
 }
 let FXBUSY = false, FXFAIL = 0;
 async function fxRefresh(t, force) { if (FXBUSY || (!force && Date.now() - FXFAIL < 3e5)) return false; const b = baseC(t); if (!CBUILT.includes(b)) return false; const ks = allC(t).filter(k => k !== b && CBUILT.includes(k) && t.rs[k] !== "m"); if (!ks.length) return false; if (!force && t.rd && Date.now() - t.rd < 432e5 && ks.every(k => t.rt[k] > 0)) return false; FXBUSY = true; try { const r = await fetch("https://api.frankfurter.dev/v1/latest?base=" + b + "&symbols=" + ks.join(",")); if (!r.ok) throw 0; const j = await r.json(); let ch = false; ks.forEach(k => { const v = j.rates && j.rates[k]; if (v > 0) { t.rt[k] = Math.round(1e6 / v) / 1e6; t.rs[k] = "a"; ch = true; } }); if (ch) { t.rd = Date.now(); return true; } FXFAIL = Date.now(); } catch (e) { FXFAIL = Date.now(); } finally { FXBUSY = false; } return false; }
-function tripRange(t){ if (!t.from) return ""; const f = x => new Date(x + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "short"}); return t.to && t.to !== t.from ? f(t.from) + " – " + f(t.to) : f(t.from); }
+function tripRange(t){ if (!t.from) return ""; const f = x => new Date(x + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "short"}); return t.to && t.to > t.from ? f(t.from) + " – " + f(t.to) : f(t.from); }
 const tripPeople = t => t.shared ? [t.owner_name, ...(t.members || [])] : [meName() || "ja"];
 const seenGet = () => { try { return JSON.parse(localStorage.getItem("skibeen.tseen") || "{}"); } catch(e){ return {}; } };
 const seenSet = (id, ms) => { try { const m = seenGet(); m[id] = ms; localStorage.setItem("skibeen.tseen", JSON.stringify(m)); } catch(e){} };
