@@ -441,3 +441,6 @@ Object.assign(I18N.de, {"Przycisk w rogu ekranu otwiera skróty: dodaj wydatek, 
 
 Object.assign(I18N.en, {"Zakończony": "Finished", "Trwa teraz": "Ongoing", "Jutro": "Tomorrow", "Za": "In", "od": "from", "Pusty plan": "Empty plan", "nowe": "new", "Bez daty": "No date", "Nadchodzące i trwające": "Upcoming & ongoing", "Minione": "Past"});
 Object.assign(I18N.de, {"Zakończony": "Beendet", "Trwa teraz": "Läuft gerade", "Jutro": "Morgen", "Za": "In", "od": "von", "Pusty plan": "Leerer Plan", "nowe": "neu", "Bez daty": "Ohne Datum", "Nadchodzące i trwające": "Bevorstehend & laufend", "Minione": "Vergangen"});
+
+Object.assign(I18N.en, {"Obecne": "Current", "Zbliżające się": "Upcoming"});
+Object.assign(I18N.de, {"Obecne": "Aktuell", "Zbliżające się": "Bevorstehend"});

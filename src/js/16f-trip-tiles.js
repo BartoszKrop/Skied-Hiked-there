@@ -18,13 +18,14 @@ function tripTileHtml(x, past) {
   const dark = 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + .05) < 2.3;   // ciemny tekst tylko na jasnych kolorach (kontrast z bielą < 2,3:1); nasycone błękity/fiolety zostają z białym na najjaśniejszym kolorze kafelka
   const by = x.shared && x.owner !== store.uid ? `<span class="tlchip">${tr("od")} ${esc(pn(x.owner_name))}</span>` : "";
   const chips = (w.t ? `<span class="tlchip ${w.s}">${esc(w.t)}</span>` : "") + (n ? `<span class="tlchip">${n} ${unitT(x, n)}${hh ? " · " + fmtH(hh) : ""}</span>` : `<span class="tlchip dim">${tr("Pusty plan")}</span>`) + (ppl ? `<span class="tlchip">👥 ${ppl}</span>` : "") + by;
-  return `<div class="card tripc tcl${dark ? " tdk" : ""}${past ? " past" : ""}" role="button" tabindex="0" data-id="${esc(x.id)}" aria-label="${esc(x.name || "Wyjazd")}" style="background:${cv.bg}!important"><div class="tcv">${cv.e}</div><div class="tlbody"><h3><span class="tlname">${esc(x.name || "Wyjazd")}</span>${tripIsNew(x) ? `<span class="tlnew">${tr("nowe")}</span>` : ""}</h3><div class="tlsub">${rng ? esc(rng) : `<span class="tlnd">${tr("Bez daty")}</span>`}</div>${places ? `<div class="tlplaces">${esc(places)}</div>` : ""}<div class="tlmeta">${chips}</div></div></div>`;
+  return `<div class="card tripc tcl${dark ? " tdk" : ""}${past ? " past" : ""}" role="button" tabindex="0" data-id="${esc(x.id)}" aria-label="${esc(x.name || "Wyjazd")}" style="background:${cv.bg}!important"><div class="tcv">${cv.e}</div><div class="tlbody"><h3><span class="tlname">${esc(x.name || "Wyjazd")}</span>${tripIsNew(x) ? `<span class="tlnew">${tr("nowe")}</span>` : ""}</h3><div class="tlsub">${rng ? esc(rng) : `<span class="tlnd">${tr("Bez daty")}</span>`}</div><div class="tlplaces">${places ? esc(places) : "&nbsp;"}</div><div class="tlmeta">${chips}</div></div></div>`;
 }
 function tripListHtml() {
   const all = allTrips().filter(x => (x.mode || "s") === MODE);
   if (!all.length) return `<div class="empty">Nie masz jeszcze żadnego wyjazdu.</div>`;
-  const g = {up: [], nd: [], past: []}; all.forEach(x => (tripWhen(x).s === "past" ? g.past : x.from ? g.up : g.nd).push(x));
+  const g = {now: [], up: [], nd: [], past: []}; all.forEach(x => { const s = tripWhen(x).s; (s === "past" ? g.past : s === "now" ? g.now : x.from ? g.up : g.nd).push(x); });
+  g.now.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
   g.up.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0); g.past.sort((a, b) => a.from < b.from ? 1 : a.from > b.from ? -1 : 0);
-  const parts = [["up", "Nadchodzące i trwające"], ["nd", "Bez daty"], ["past", "Minione"]].filter(p => g[p[0]].length);
+  const parts = [["now", "Obecne"], ["up", "Zbliżające się"], ["nd", "Bez daty"], ["past", "Minione"]].filter(p => g[p[0]].length);
   return parts.map(([k, l]) => (parts.length > 1 ? `<div class="tlgh">${tr(l)}<span>${g[k].length}</span></div>` : "") + g[k].map(x => tripTileHtml(x, k === "past")).join("")).join("");
 }
