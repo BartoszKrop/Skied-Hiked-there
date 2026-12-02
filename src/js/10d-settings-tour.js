@@ -64,14 +64,22 @@ function startTour(force){
   let i = 0; const ov = document.createElement("div"); ov.id = "tour";
   ov.style.cssText = "position:fixed;inset:0;z-index:9998";
   const hole = document.createElement("div"), card = document.createElement("div"); hole.className = "tourhole"; card.className = "card tourcard";
-  const dim = [0, 1, 2, 3].map(() => { const d = document.createElement("div"); d.className = "tourdim"; return d; }); ov.append(...dim, hole, card);
-  const setHole = (l, t2, rg, b, now) => { const W = innerWidth, H = innerHeight; l = Math.max(0, Math.min(W, l)); rg = Math.max(l, Math.min(W, rg)); t2 = Math.max(0, Math.min(H, t2)); b = Math.max(t2, Math.min(H, b));
-    if (now) dim.forEach(d => d.style.transition = "none");
-    dim[0].style.transform = `scaleY(${t2 || 0.001}) scaleX(${W})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b || 0.001})`;
+  const dim = [0, 1, 2, 3].map(() => { const d = document.createElement("div"); d.className = "tourdim"; return d; });
+  const DIMC = "rgba(5,10,20,.78)", crn = [["12px 12px"], ["0 12px"], ["12px 0"], ["0 0"]].map(g => { const d = document.createElement("div"); d.className = "tourcr"; d.style.background = `radial-gradient(circle at ${g[0]}, transparent 11.5px, ${DIMC} 12px)`; return d; });
+  ov.append(...dim, ...crn, hole, card);
+  /* jedna animacja w rAF: ściemnienie, rogi wycięcia, ramka i karta w tej samej klatce (bez rozjazdu czasowego) */
+  const cur = {l: innerWidth / 2, t: innerHeight / 2, r: innerWidth / 2, b: innerHeight / 2, cx: 0, cy: 0}; let raf = 0;
+  const apply = o => { const W = innerWidth, H = innerHeight, l = Math.max(0, Math.min(W, o.l)), t2 = Math.max(0, Math.min(H, o.t)), rg = Math.max(l, Math.min(W, o.r)), b = Math.max(t2, Math.min(H, o.b)), R = Math.max(0, Math.min(12, (rg - l) / 2, (b - t2) / 2)), q = R / 12;
+    dim[0].style.transform = `scale(${W},${t2 || 0.001})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b || 0.001})`;
     dim[2].style.transform = `translate3d(0,${t2}px,0) scale(${l || 0.001},${b - t2 || 0.001})`; dim[3].style.transform = `translate3d(${rg}px,${t2}px,0) scale(${W - rg || 0.001},${b - t2 || 0.001})`;
-    if (now) { void ov.offsetWidth; dim.forEach(d => d.style.transition = ""); } };
+    const pos = [[l, t2], [rg - R, t2], [l, b - R], [rg - R, b - R]]; crn.forEach((c, k) => { c.style.transform = `translate3d(${pos[k][0]}px,${pos[k][1]}px,0) scale(${q})`; c.style.visibility = R < 2 ? "hidden" : "visible"; });
+    const hs = hole.style; hs.left = l + "px"; hs.top = t2 + "px"; hs.width = (rg - l) + "px"; hs.height = (b - t2) + "px"; hs.borderRadius = R + "px";
+    card.style.transform = `translate3d(${o.cx}px,${o.cy}px,0)`; };
+  const setHole = (l, t2, rg, b, now, cx, cy) => { cancelAnimationFrame(raf); const from = {...cur}, to = {l, t: t2, r: rg, b, cx: cx == null ? cur.cx : cx, cy: cy == null ? cur.cy : cy};
+    const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 420, t0 = performance.now();
+    const step = ts => { const k = dur ? Math.min(1, (ts - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e; apply(cur); if (k < 1) raf = requestAnimationFrame(step); }; step(t0); };
   setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
-  const end = () => { try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
+  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
   const draw = () => {
     const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
     try { closeAccount(); } catch(e){}
@@ -100,11 +108,11 @@ function startTour(force){
       card.style.width = cw + "px";
       const ch = card.offsetHeight; let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch; top = Math.max(8, Math.min(H - ch - 8, top));
       const now = !card._placed;
-      if (r) { setHole(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, now); hole.style.left = (r.left - pad) + "px"; hole.style.top = (r.top - pad) + "px"; hole.style.width = (r.width + pad * 2) + "px"; hole.style.height = (r.height + pad * 2) + "px"; hole.style.outlineColor = "var(--accent)"; }
-      else { setHole(W / 2, H / 2, W / 2, H / 2, now); hole.style.left = W / 2 + "px"; hole.style.top = H / 2 + "px"; hole.style.width = "0px"; hole.style.height = "0px"; hole.style.outlineColor = "transparent"; }
-      if (now) { card.style.transition = "none"; hole.style.transition = "none"; }
-      card.style.transform = `translate3d(${cl}px,${top}px,0)`; card.style.opacity = 1;
-      if (now) { void card.offsetWidth; card.style.transition = ""; hole.style.transition = ""; card._placed = true; }
+      hole.style.outlineColor = r ? "var(--accent)" : "transparent";
+      if (now) card.style.transition = "none";
+      card.style.opacity = 1;
+      if (r) setHole(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, now, cl, top); else setHole(W / 2, H / 2, W / 2, H / 2, now, cl, top);
+      if (now) { void card.offsetWidth; card.style.transition = ""; card._placed = true; }
       const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
     };
     setTimeout(() => place(true), t.v ? 420 : 0); setTimeout(() => place(false), (t.v ? 420 : 0) + 500);

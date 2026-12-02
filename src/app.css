@@ -1254,3 +1254,8 @@ body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 .tourcard{transition:transform .42s cubic-bezier(.4,0,.2,1) .05s,opacity .25s}
 .tourhole{transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1),outline-color .3s}
 @media (prefers-reduced-motion:reduce){.tourdim,.tourhole,.tourcard{transition:none!important}}
+/* v463: animację prowadzi JS (rAF) – bez przejść CSS, rogi wycięcia dorysowują .tourcr */
+.tourdim,.tourhole{transition:none!important}
+.tourcard{transition:opacity .25s!important}
+.tourcr{position:fixed;left:0;top:0;width:12px;height:12px;transform-origin:0 0;pointer-events:none;will-change:transform}
+.tourhole{will-change:left,top,width,height}
