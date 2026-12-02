@@ -1351,3 +1351,8 @@ body.wide .thead .tcover{height:200px}
 #trips .tripc.tcl h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
 #trips .tripc.tcl .tlsub{font-size:13px;font-weight:600;min-height:0;display:block}
 #trips .tripc.tcl .tlby{font-weight:500;opacity:.9}
+/* Koszty: kwota i strzałka zwijania po prawej stronie nagłówka */
+.tcd>summary .sbadge{margin-left:auto}
+.tcd>summary .sbadge~.dd,.tcd>summary .sbadge~select{margin-left:8px!important}
+.tcd>summary::after{margin-left:10px!important}
+.tcd>summary:not(:has(.sbadge,.dd,select))::after{margin-left:auto!important}
