@@ -1206,3 +1206,5 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 
 .cedh{display:flex;align-items:center;justify-content:space-between}
 .cedx{width:32px;height:32px;border-radius:50%;border:0;background:var(--glass2);color:var(--mute);font-size:14px;cursor:pointer;flex:none}
+
+.cx .cxa .cxs{display:none}.cx.open .cxa .cxs{display:block}
