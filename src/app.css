@@ -1360,3 +1360,7 @@ body.wide .thead .tcover{height:200px}
 .card.cx .cxa{align-self:flex-start}
 /* „Zwiń dni” i „Rozwiń dni” tej samej szerokości */
 .tbar #dcall{min-width:116px;justify-content:center;text-align:center}
+/* zwinięty dzień z jednym miejscem: zamiast „1 szlak” nazwa tego miejsca */
+.tday .dnm{display:none}
+.tday.col .dnm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tday.col .dnm~.dcnt,.tday.col .dcnt:has(+.dnm){display:none}
