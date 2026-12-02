@@ -40,7 +40,7 @@ const TOUR = [
     {t: "Witaj", x: "Pokażę to, czego nie widać na pierwszy rzut oka, przede wszystkim planer wyjazdów. Możesz pominąć w każdej chwili."},
     {v: "mapa", s: "#mode", t: "Zima i lato", x: "Ten przełącznik zmienia tryb: <b>Skied there</b> to ośrodki narciarskie zimą, <b>Hiked there</b> to miejsca i szlaki górskie latem. Każdy tryb ma własną mapę, listę, statystyki i oceny."},
     {v: "mapa", s: ".legend", t: "Legenda to przełącznik", x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kliknij kolor w legendzie, żeby ukryć albo pokazać punkty tego rodzaju</b>, na przykład tylko Twoje plany albo same nieodwiedzone."},
-  {v: "mapa", sh: 1, pre: () => { TOURSA = showAll; showAll = true; mapRefresh(); setTimeout(() => { if (!$("tour")) return; const d = tourDot(), r = d ? d.r : R.filter(z => z.y != null).sort((x, y) => y.k - x.k)[0]; if (r) openSheet(r.id); }, 250); }, el: () => { const sh = $("sheet"); if (!sh || sh.style.display !== "block") return null; const q = sh.getBoundingClientRect(), h = Math.min(q.height, 260); return {getBoundingClientRect: () => ({left: q.left, top: q.top, right: q.right, bottom: q.top + h, width: q.width, height: h})}; }, pad: 0, t: "Karta miejsca", x: "Dotknij kropki na mapie, a otworzy się karta miejsca: tu zaznaczysz wizytę lub plan, ocenisz miejsce, odhaczysz szlaki i przeczytasz opinie innych."},
+  {v: "mapa", sh: 1, pre: () => { TOURSA = showAll; showAll = true; mapRefresh(); setTimeout(() => { if (!$("tour")) return; const d = tourDot(), r = d ? d.r : R.filter(z => z.y != null).sort((x, y) => y.k - x.k)[0]; if (r) openSheet(r.id); }, 250); }, el: () => { const sh = $("sheet"); if (!sh || sh.style.display !== "block") return null; const q = sh.getBoundingClientRect(), f = sh.firstElementChild, ti = sh.querySelector(".tiles"), top = Math.max(q.top + 8, f ? f.getBoundingClientRect().top - 6 : q.top + 14), bot = Math.min(q.bottom - 8, ti ? ti.getBoundingClientRect().bottom + 6 : top + 250), l = q.left + 10, r = q.right - 10; return {getBoundingClientRect: () => ({left: l, top, right: r, bottom: bot, width: r - l, height: bot - top})}; }, pad: 6, t: "Karta miejsca", x: "Dotknij kropki na mapie, a otworzy się karta miejsca: tu zaznaczysz wizytę lub plan, ocenisz miejsce, odhaczysz szlaki i przeczytasz opinie innych."},
   {v: "mapa", pre: () => openMapFilters(), s: ".mfg2", t: "Filtry mapy", x: "Kraj, ocena, wielkość, pogoda i inne. Pole <b>Tryb</b> przełącza widok: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."},
     {v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi."},
     {v: "statystyki", s: '#nav button[data-t="statystyki"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś."},
@@ -76,7 +76,7 @@ function startTour(force){
     const hs = hole.style; hs.left = l + "px"; hs.top = t2 + "px"; hs.width = (rg - l) + "px"; hs.height = (b - t2) + "px"; hs.borderRadius = R + "px";
     card.style.transform = `translate3d(${o.cx}px,${o.cy}px,0)`; };
   const setHole = (l, t2, rg, b, now, cx, cy) => { cancelAnimationFrame(raf); const from = {...cur}, to = {l, t: t2, r: rg, b, cx: cx == null ? cur.cx : cx, cy: cy == null ? cur.cy : cy};
-    const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 420, t0 = performance.now();
+    const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 260, t0 = performance.now();
     const step = ts => { const k = dur ? Math.min(1, (ts - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e; apply(cur); if (k < 1) raf = requestAnimationFrame(step); }; step(t0); };
   setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
   const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
@@ -115,7 +115,7 @@ function startTour(force){
       if (now) { void card.offsetWidth; card.style.transition = ""; card._placed = true; }
       const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
     };
-    setTimeout(() => place(true), t.v ? 420 : 0); setTimeout(() => place(false), (t.v ? 420 : 0) + 500);
+    setTimeout(() => place(true), 30); setTimeout(() => place(false), 330); setTimeout(() => place(false), 800);
   };
   document.body.append(ov); draw();
 }
