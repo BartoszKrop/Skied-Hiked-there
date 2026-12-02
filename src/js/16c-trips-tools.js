@@ -71,7 +71,7 @@ function fmtN(n) { return (Math.round(n * 100) / 100).toString().replace(".", ",
 function splitBlock(k, ppl, chk, label, sh) {
   const am = sh && Object.keys(sh).length > 0;
   return `<div class="spblk" data-k="${k}"><div class="tflab">${label}</div><div class="seg spm" style="margin-bottom:6px"><button type="button" data-m="eq" class="${am ? "" : "on"}">Po równo</button><button type="button" data-m="am" class="${am ? "on" : ""}">Po kwotach</button></div>
-  <div class="tspl speq" style="${am ? "display:none" : ""}">${ppl.map(p => `<label><input type="checkbox" class="spc" value="${esc(p)}" ${chk(p) ? "checked" : ""}> ${pn(p)}</label>`).join("")}</div>
+  <div class="tspl speq" style="${am ? "display:none" : ""}">${ppl.map(p => `<label style="--pc:${pc(p)}"><input type="checkbox" class="spc" value="${esc(p)}" ${chk(p) ? "checked" : ""}> ${pn(p)}</label>`).join("")}</div>
   <div class="spam" style="${am ? "" : "display:none"}">${ppl.map(p => `<div class="frow" style="gap:8px"><span style="flex:1;min-width:0">${pn(p)}</span><input class="lin spa" data-p="${esc(p)}" inputmode="decimal" placeholder="0" value="${am && sh[p] > 0 ? esc(fmtN(sh[p])) : ""}" style="width:96px;flex:none;padding:6px 10px;min-height:0;font-size:13px;text-align:right"></div>`).join("")}<div class="small spsum" style="margin-top:4px;font-weight:600"></div></div></div>`;
 }
 function splitWire(root, totalOf) {

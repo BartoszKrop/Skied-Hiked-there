@@ -1259,3 +1259,8 @@ body.light #fabx,body.light #fabx.fabround{color:var(--text)}
 .tourcard{transition:opacity .25s!important}
 .tourcr{position:fixed;left:0;top:0;width:12px;height:12px;transform-origin:0 0;pointer-events:none;will-change:transform}
 .tourhole{will-change:left,top,width,height}
+/* v466: wybór „dla kogo” w kolorach nicków z wyjazdu (zmienna --pc) */
+.tspl label{--pc:var(--accent)}
+.tspl label:has(input:checked){border-color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent)}
+.tspl input[type=checkbox]:checked{background:var(--pc,var(--accent));border-color:var(--pc,var(--accent))}
+.qsf.pri,.tsfb.pri{background:color-mix(in srgb,var(--pc,var(--accent)) 20%,transparent)!important;border:1px solid var(--pc,var(--accent))!important;color:var(--pc,var(--accent))!important;font-weight:700}

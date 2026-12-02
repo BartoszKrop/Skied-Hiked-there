@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v465", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.4d178e2ac8.js", "assets/data.1277db5483.js", "assets/app.c880684541.css"];
+const TC = "sht-tiles", C = "sht-v466", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.cd3cbe03ce.js", "assets/data.1277db5483.js", "assets/app.abd72968f9.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
