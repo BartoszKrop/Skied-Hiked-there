@@ -1343,3 +1343,33 @@ body:has(#fabx.fabround) #trips .tbar{padding-right:58px}
 #trips .tripc.tcl .tlmeta{flex-wrap:nowrap;overflow:hidden;margin-top:5px;min-height:22px}
 #trips .tripc.tcl .tlchip{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #trips .tripc.tcl .tlchip:first-child{flex:none}
+
+/* v479 otwarty wyjazd: karty jako uniesione powierzchnie z kolorem wyjazdu jako akcentem */
+#trips{--tg0:var(--accent);--tg1:var(--accent2);--tgt:#fff}
+#trips .tcols .card:not(.tripc):not(.pkc):not(.csett),#trips .tcols .tcd,#trips .tcols details.tfold,#trips .tcols .tday:not(.t0),#trips>.card:not(.tripc):not(.pkc){background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(10,30,70,.05),0 12px 28px -16px rgba(10,30,70,.3)}
+body:not(.light) #trips .tcols .card:not(.tripc):not(.pkc):not(.csett),body:not(.light) #trips .tcols .tcd,body:not(.light) #trips .tcols details.tfold,#trips .tcols details.tfold,body:not(.light) #trips .tcols .tday:not(.t0),body:not(.light) #trips>.card:not(.tripc):not(.pkc){box-shadow:0 12px 28px -16px rgba(0,0,0,.7)}
+#trips .tcols .card:not(.tripc):not(.pkc):not(.csett),#trips .tcols .tcd,#trips .tcols details.tfold,#trips .tcols .tday{margin-bottom:14px}
+#trips .tday.t0{border:1.5px dashed var(--line)!important;border-radius:18px!important;background:transparent!important}
+/* nagłówek wyjazdu */
+#trips .thead{position:relative;overflow:hidden;padding-top:18px!important}
+#trips .thead::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--tg0),var(--tg1))}
+#trips .thead .tcover{border-radius:14px;margin-bottom:14px}
+#trips .thead .fld>label,#trips .tcols .fld>label{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--faint);margin-bottom:5px}
+#trips .thead .lin,#trips .thead textarea,#trips .thead .ddb,#trips .thead .sel,#trips .thead input[type=date]{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+#trips .thead .lin:focus,#trips .thead textarea:focus{border-color:var(--tg0)!important;outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--tg0) 22%,transparent)}
+/* dni */
+#trips .tday .sh{padding:14px 14px 12px!important;margin:0 -12px 12px!important}
+#trips .tday .dnum{background:linear-gradient(135deg,var(--tg0),var(--tg1))!important;border-radius:14px!important;min-width:48px;padding:5px 8px;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--tg1) 70%,transparent)}
+#trips .tday .dnum small,#trips .tday .dnum b{color:var(--tgt)!important}
+#trips .tday .dd b{font-size:16px}
+#trips .tday .tdn{background:var(--glass)!important;border:1px solid var(--line)!important;border-left:3px solid var(--tg0)!important;border-radius:10px!important;padding:8px 10px!important;font-style:normal;opacity:1}
+#trips .tday .hike.tit{background:var(--glass)!important;border:1px solid var(--line)!important;border-left:3px solid var(--tg0)!important;border-radius:14px!important;box-shadow:none}
+#trips .tday .hike.tit .hlnk{font-weight:700}
+#trips .tday .tctl button{border-radius:999px}
+/* koszty i zakupy: zagnieżdżone ramki */
+#trips .tcols .csett,#trips .tcols .cexp{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none}
+#trips .tcols .cexp .clist>*{border-radius:10px}
+/* kafelki pakowania spójne z kafelkami wyjazdów */
+#trips .pkc{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(10,30,70,.05),0 10px 24px -16px rgba(10,30,70,.3)}
+/* v479: lista zakupów jak reszta kart */
+#trips .tcols details.tsd.tfold,#trips details.tsd.tfold{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:18px}
