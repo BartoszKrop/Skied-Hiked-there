@@ -44,13 +44,22 @@ function bindAccount(){
   const o = $("lout"); if (o) o.onclick = async () => { await store.sb.auth.signOut(); closeAccount(); };
   const pw = async up => {
     const em = ($("lemail").value || "").trim(), pa = $("lpass").value || "";
-    if (!/^\S+@\S+\.\S+$/.test(em)) { $("lmsg").textContent = "Podaj poprawny adres e-mail."; return; }
+    const byNick = !up && em.indexOf("@") < 0 && /^@?[A-Za-z0-9_-]{3,20}$/.test(em);
+    if (!byNick && !/^\S+@\S+\.\S+$/.test(em)) { $("lmsg").textContent = up ? "Podaj poprawny adres e-mail." : "Podaj e-mail lub nick."; return; }
     if (pa.length < 6) { $("lmsg").textContent = "Hasło: minimum 6 znaków."; return; }
     let nick = ""; if (up) { nick = ($("lnick").value || "").trim().toLowerCase().replace(/^@/, ""); if (!/^[a-z0-9_-]{3,20}$/.test(nick)) { $("lmsg").textContent = "Nick: 3–20 znaków, małe litery, cyfry, _ lub -."; $("lnick").focus(); return; }
       try { const fr = await store.sb.rpc("nick_free", {q: nick}); if (fr && !fr.error && fr.data === false) { $("lmsg").textContent = "Ten nick jest już zajęty."; $("lnick").focus(); return; } } catch (e) {} }
     $("lmsg").textContent = "Chwilę…";
-    const r = up ? await store.sb.auth.signUp({email: em, password: pa, options: {data: {nick}}}) : await store.sb.auth.signInWithPassword({email: em, password: pa});
-    if (r.error) { $("lmsg").textContent = (/invalid login/i.test(r.error.message) ? "Zły e-mail lub hasło (albo konto jeszcze nie istnieje)." : r.error.message); return; }
+    let r;
+    if (byNick) {
+      try {
+        const fr = await fetch(SBC.url + "/functions/v1/login-nick", {method: "POST", headers: {"Content-Type": "application/json", apikey: SBC.key}, body: JSON.stringify({nick: em.replace(/^@/, "").toLowerCase(), password: pa})});
+        const j = await fr.json().catch(() => ({}));
+        if (!fr.ok || !j.access_token) r = {error: {message: j.error_code === "email_not_confirmed" ? "Najpierw potwierdź adres e-mail." : fr.status >= 500 || fr.status === 404 ? "Logowanie nickiem jest chwilowo niedostępne. Użyj e-maila." : "Invalid login credentials"}};
+        else r = await store.sb.auth.setSession({access_token: j.access_token, refresh_token: j.refresh_token});
+      } catch (e) { r = {error: {message: "Nie udało się połączyć. Spróbuj ponownie."}}; }
+    } else r = up ? await store.sb.auth.signUp({email: em, password: pa, options: {data: {nick}}}) : await store.sb.auth.signInWithPassword({email: em, password: pa});
+    if (r.error) { $("lmsg").textContent = (/invalid login/i.test(r.error.message) ? "Zły e-mail/nick lub hasło (albo konto jeszcze nie istnieje)." : r.error.message); return; }
     if (up && !r.data.session) { $("lmsg").textContent = "Konto utworzone, ale Supabase wymaga potwierdzenia e-mailem. Wyłącz „Confirm email”."; return; }
     const u = r.data && (r.data.user || (r.data.session && r.data.session.user)); if (u && store.uid !== u.id) attachUser(u); closeAccount();
   };

@@ -7,7 +7,7 @@ function accountCard(){
     : `<div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
        <div class="sub" style="margin-bottom:14px" id="lgs">Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze.</div></div>
        <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="margin-bottom:8px;display:none">
-       <input id="lemail" class="lin" type="email" inputmode="email" autocomplete="email" placeholder="e-mail (tylko do resetu hasła)">
+       <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">
        <input id="lpass" class="lin" type="password" autocomplete="current-password" placeholder="hasło (min. 6 znaków)" style="margin-top:8px">
        <div style="display:flex;gap:8px"><button class="btn pri lbtn" id="lin" style="flex:1">Zaloguj</button><button class="btn pri lbtn" id="lup" style="flex:1;display:none">Załóż konto</button></div>
        <button class="btn lcl" id="lsend" style="margin-top:8px;font-size:13px">Nie pamiętam hasła</button>

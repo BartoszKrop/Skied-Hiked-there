@@ -1370,9 +1370,3 @@ body.wide .thead .tcover{height:200px}
 /* v503: nagłówek, dolna nawigacja i paski przeglądarki w jednym kolorze (--bg = theme-color) */
 header,body.light header,body.summer.light header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 nav,body.light nav,body.summer.light nav{background:var(--bg)!important}
-/* v508: kolory pasków jak na ekranie ładowania: góra = lato (pomarańcz), dół = zima (granat), niezależnie od trybu i motywu. Cofnięcie: usuń ten blok i stałe w syncBars. */
-header,body.light header,body.summer.light header{background:#e2693a!important;color:#fff!important}
-header,header *{--tx:#fff}
-nav,body.light nav,body.summer.light nav{background:#08111f!important;border-top-color:rgba(255,255,255,.08)!important}
-nav button{color:rgba(255,255,255,.6)!important}
-nav button.on{color:#fff!important;background:rgba(255,255,255,.12)!important}
