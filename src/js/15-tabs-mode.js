@@ -92,7 +92,7 @@ function setMode(m){
   if (m === MODE) return;
   closeSheet(); MODE = m; syncVisits();
   const T = m === "w" ? WINTER : SUMMER; R = T.R; G = T.G; byId = m === "w" ? byIdW : byIdS;
-  document.body.classList.toggle("summer", m === "s"); flipUI(); try { if (ML) setTimeout(mlTheme, 0); } catch (e) {}
+  document.body.classList.toggle("summer", m === "s"); try { syncBars(); } catch (e) {} flipUI(); try { if (ML) setTimeout(mlTheme, 0); } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
     document.querySelector('#nav button[data-t="ranking"]').style.display = m === "w" ? "" : "none";
   document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : ""; document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : ""; OUTF = null; if ($("v-wyjscia").classList.contains("on")) loadOutings(); requestAnimationFrame(() => navPill(true));
