@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get("SUPABASE_URL")!;
   const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const { data: p, error: pe } = await admin.from("profiles").select("user_id").eq("username", nick).maybeSingle();
+  const { data: p, error: pe } = await admin.from("profiles").select("user_id").ilike("username", nick.replace(/[\\%_]/g, "\\$&")).limit(1).maybeSingle(); // bez rozróżniania wielkości liter, _ i % bez znaczenia wildcard
   let email = "", why = "";
   if (pe) why = "profiles: " + pe.message;
   else if (!p) why = "brak profilu z takim nickiem";
