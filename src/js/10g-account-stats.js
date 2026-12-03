@@ -55,11 +55,11 @@ function bindAccount(){
       try {
         const fr = await fetch(SBC.url + "/functions/v1/login-nick", {method: "POST", headers: {"Content-Type": "application/json", apikey: SBC.key}, body: JSON.stringify({nick: em.replace(/^@/, "").toLowerCase(), password: pa})});
         const j = await fr.json().catch(() => ({}));
-        if (!fr.ok || !j.access_token) r = {error: {message: j.error_code === "email_not_confirmed" ? "Najpierw potwierdź adres e-mail." : fr.status >= 500 || fr.status === 404 ? "Logowanie nickiem jest chwilowo niedostępne. Użyj e-maila." : "Invalid login credentials"}};
+        if (!fr.ok || !j.access_token) r = {error: {message: j.error_code === "email_not_confirmed" ? "Najpierw potwierdź adres e-mail." : fr.status >= 500 || fr.status === 404 ? "Logowanie nickiem jest chwilowo niedostępne. Użyj e-maila." : "Invalid login credentials" + (j.debug ? " [" + j.debug + "]" : "")}};
         else r = await store.sb.auth.setSession({access_token: j.access_token, refresh_token: j.refresh_token});
       } catch (e) { r = {error: {message: "Nie udało się połączyć. Spróbuj ponownie."}}; }
     } else r = up ? await store.sb.auth.signUp({email: em, password: pa, options: {data: {nick}}}) : await store.sb.auth.signInWithPassword({email: em, password: pa});
-    if (r.error) { $("lmsg").textContent = (/invalid login/i.test(r.error.message) ? "Zły e-mail/nick lub hasło (albo konto jeszcze nie istnieje)." : r.error.message); return; }
+    if (r.error) { $("lmsg").textContent = (/invalid login/i.test(r.error.message) ? "Zły e-mail/nick lub hasło (albo konto jeszcze nie istnieje)." + ((r.error.message.match(/\[.*\]/) || [""])[0] ? " " + r.error.message.match(/\[.*\]/)[0] : "") : r.error.message); return; }
     if (up && !r.data.session) { $("lmsg").textContent = "Konto utworzone, ale Supabase wymaga potwierdzenia e-mailem. Wyłącz „Confirm email”."; return; }
     const u = r.data && (r.data.user || (r.data.session && r.data.session.user)); if (u && store.uid !== u.id) attachUser(u); closeAccount();
   };

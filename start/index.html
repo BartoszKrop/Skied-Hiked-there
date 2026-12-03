@@ -346,7 +346,7 @@ $i("lgf").onsubmit = async e => {
     const byNick = em.indexOf("@") < 0;
     const r = byNick ? await fetch(SB.url + "/functions/v1/login-nick", {method: "POST", headers: HD, body: JSON.stringify({nick: em, password: pw})}) : await fetch(SB.url + "/auth/v1/token?grant_type=password", {method: "POST", headers: HD, body: JSON.stringify({email: em, password: pw})});
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.access_token) { lerr.textContent = tt(j.error_code === "email_not_confirmed" ? "e2" : r.status >= 500 ? "e4" : "e1"); go.disabled = false; return; }
+    if (!r.ok || !j.access_token) { lerr.textContent = tt(j.error_code === "email_not_confirmed" ? "e2" : r.status >= 500 ? "e4" : "e1") + (j.debug ? " [" + j.debug + "]" : (byNick ? " [" + r.status + " " + (j.message || j.msg || "") + "]" : "")); go.disabled = false; return; }
     saveSess(j);
   } catch (x) { lerr.textContent = tt("e4"); go.disabled = false; }
 };

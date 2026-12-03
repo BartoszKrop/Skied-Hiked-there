@@ -10,7 +10,8 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-const BAD = () => out({ error_code: "invalid_credentials", msg: "Invalid login credentials" }, 400);
+const DEBUG = true; // tymczasowo: dopisuje powód błędu; ustaw false po diagnozie
+const BAD = (why = "") => out({ error_code: "invalid_credentials", msg: "Invalid login credentials", ...(DEBUG && why ? { debug: why } : {}) }, 400);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -21,9 +22,11 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get("SUPABASE_URL")!;
   const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const { data: p } = await admin.from("profiles").select("user_id").eq("username", nick).maybeSingle();
-  let email = "";
-  if (p && p.user_id) { const { data: u } = await admin.auth.admin.getUserById(p.user_id); email = (u && u.user && u.user.email) || ""; }
+  const { data: p, error: pe } = await admin.from("profiles").select("user_id").eq("username", nick).maybeSingle();
+  let email = "", why = "";
+  if (pe) why = "profiles: " + pe.message;
+  else if (!p) why = "brak profilu z takim nickiem";
+  else { const { data: u, error: ue } = await admin.auth.admin.getUserById(p.user_id); email = (u && u.user && u.user.email) || ""; if (!email) why = "brak e-maila: " + (ue ? ue.message : "?"); }
   // nieznany nick: i tak wykonaj próbę logowania, żeby czas odpowiedzi był podobny
   if (!email) email = "nobody-" + crypto.randomUUID() + "@invalid.example";
 
@@ -32,6 +35,6 @@ Deno.serve(async (req) => {
     method: "POST", headers: { apikey: anon, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) return j.error_code === "email_not_confirmed" && p ? out({ error_code: "email_not_confirmed" }, 400) : BAD();
+  if (!r.ok || !j.access_token) return j.error_code === "email_not_confirmed" && p ? out({ error_code: "email_not_confirmed" }, 400) : BAD(why || ("auth: " + (j.error_code || j.msg || r.status)));
   return out(j);
 });
