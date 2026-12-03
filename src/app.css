@@ -1376,3 +1376,5 @@ body{position:sticky;top:0;height:100vh;height:100dvh}
 /* v505: body{overflow:hidden} przechodziło na viewport i blokowało przewijanie dokumentu gestem; html dostaje własny overflow, a snap do góry sprawia, że po puszczeniu strona wraca (rozwija paski Safari). */
 html{overflow-y:auto;overscroll-behavior-y:auto;scroll-snap-type:y mandatory}
 html::before{content:"";position:absolute;top:0;left:0;width:1px;height:1px;scroll-snap-align:start}
+/* v506: więcej zapasu przewijania (300 px) i snap tylko "proximity", żeby po zwinięciu pasków strona nie wracała od razu. */
+html{min-height:calc(100vh + 300px);min-height:calc(100dvh + 300px);scroll-snap-type:y proximity}
