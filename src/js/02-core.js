@@ -86,6 +86,8 @@ const CN = {
   BA: "Bośnia i Hercegowina",
   GR: "Grecja",
   MK: "Macedonia Północna",
+  RS: "Serbia",
+  XK: "Kosowo",
   SE: "Szwecja",
   FI: "Finlandia",
   IE: "Irlandia",

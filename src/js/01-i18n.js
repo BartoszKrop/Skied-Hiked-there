@@ -2286,6 +2286,8 @@ const I18C = [
   "Portugalia",
   "Chorwacja",
   "Czarnogóra",
+  "Serbia",
+  "Kosowo",
   "Bułgaria",
   "Rumunia",
   "Gruzja",
@@ -2998,6 +3000,14 @@ Korsyka|Corsica|Korsika|Corsica
 Lika|Lika|Lika|Lika
 Dalmacja|Dalmatia|Dalmatien|Dalmazia
 Czarnogóra|Montenegro|Montenegro|Montenegro
+Rodopy|Rhodopes|Rhodopen|Rodopi
+Riła|Rila|Rila|Rila
+Szar Płanina|Šar Mountains|Šar-Gebirge|Monti Šar
+Sarajewo|Sarajevo|Sarajevo|Sarajevo
+Fokida|Phocis|Phokis|Focide
+Achaja|Achaea|Achaia|Acaia
+Dolina Soczy|Soča Valley|Soča-Tal|Valle dell'Isonzo
+Primorska|Littoral|Küstenland|Litorale
 Dubrownik|Dubrovnik|Dubrovnik|Ragusa
 Szybenik|Šibenik|Šibenik|Sebenico
 Karpaty Południowe|Southern Carpathians|Südkarpaten|Carpazi meridionali
@@ -4522,3 +4532,6 @@ Object.assign(I18N.it, {
 Object.assign(I18N.en, { "Aplikacja": "App" });
 Object.assign(I18N.de, { "Aplikacja": "App" });
 Object.assign(I18N.it, { "Aplikacja": "App" });
+Object.assign(I18N.en, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
+Object.assign(I18N.de, { "Serbia": "Serbien", "Kosowo": "Kosovo" });
+Object.assign(I18N.it, { "Serbia": "Serbia", "Kosowo": "Kosovo" });

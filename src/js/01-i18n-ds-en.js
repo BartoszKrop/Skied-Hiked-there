@@ -511,5 +511,24 @@ const DS_EN = {
   "h-ch-muotathal": "The Muotathal valley with one of the last primeval forests in the Alps.",
   "h-ch-goescheneralp": "A high valley with a dam and the Göscheneralpsee beneath the granite peaks of the Dammastock massif.",
   "h-ch-thun":
-    "The Bernese Prealps above Lake Thun: the pyramid of the Niesen, the sharp Stockhorn and the Gantrisch ridge, with views of the Bernese Alps and the lake."
+    "The Bernese Prealps above Lake Thun: the pyramid of the Niesen, the sharp Stockhorn and the Gantrisch ridge, with views of the Bernese Alps and the lake.",
+  "r-bansko": "Bulgaria's largest resort in the Pirin Mountains, with a long run down into the town and one of the longest seasons in the country.",
+  "r-borovets": "Bulgaria's oldest ski resort in the Rila Mountains, with pine-forest pistes and night skiing.",
+  "r-pamporovo": "A sunny, family-friendly resort in the Rhodopes with gentle forest runs.",
+  "r-kopaonik": "Serbia's largest resort, on the Kopaonik plateau, with many lifts and night skiing.",
+  "r-jahorina": "The largest resort in Bosnia and Herzegovina, near Sarajevo, a venue of the 1984 Winter Olympics.",
+  "r-bjelasnica": "An Olympic mountain near Sarajevo with a compact but demanding set of runs.",
+  "r-kolasin": "Montenegro's largest ski area, covering Kolašin 1450 and 1600.",
+  "r-popova-sapka": "A high resort in the Šar Mountains, known for its freeride terrain.",
+  "r-mavrovo": "A resort above Lake Mavrovo, inside the national park of the same name.",
+  "r-brezovica": "A rugged resort in the Šar Mountains, prized for deep snow and off-piste terrain.",
+  "r-parnassos": "Greece's largest ski centre, with the Kelaria and Fterolakka areas, close to Arachova and Delphi.",
+  "r-kalavryta": "A ski centre on Mount Helmos in the Peloponnese.",
+  "r-kaimaktsalan": "A high-altitude ski centre by the border with North Macedonia.",
+  "r-krvavec": "A popular resort close to Ljubljana with wide Alpine views.",
+  "r-kanin": "Slovenia's highest skiing, linked with Sella Nevea in Italy.",
+  "r-vogel": "A cable-car resort above Lake Bohinj with a panorama of the Julian Alps.",
+  "r-kranjska-gora": "Slovenia's best-known resort and a World Cup slalom host, with pistes right by the village.",
+  "r-cerkno": "A small, well-kept resort in the Cerkno Hills.",
+  "r-rogla": "A family resort on the Pohorje plateau, with cross-country trails too."
 };

@@ -984,6 +984,8 @@ const ECN = {
   BA: "Bosnia and Herz.",
   GR: "Greece",
   MK: "Macedonia",
+  RS: "Serbia",
+  XK: "Kosovo",
   SE: "Sweden",
   FI: "Finland",
   IE: "Ireland",
