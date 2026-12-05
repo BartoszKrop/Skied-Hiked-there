@@ -215,7 +215,7 @@ async function mlStyle() {
         type: "symbol",
         source: "omt",
         "source-layer": "mountain_peak",
-        minzoom: 11,
+        minzoom: 12.5,
         layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]], "text-font": F, "text-size": 10.5, "text-offset": [0, 0.6] },
         paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2 }
       },
@@ -227,8 +227,9 @@ async function mlStyle() {
         minzoom: 5,
         filter: [
           "any",
-          ["all", ["==", ["get", "class"], "city"], ["<=", ["coalesce", ["get", "rank"], 99], ["step", ["zoom"], 4, 6, 8, 7, 99]]],
-          ["all", ["==", ["get", "class"], "town"], [">=", ["zoom"], 7.5]]
+          ["all", ["==", ["get", "class"], "city"], ["==", ["get", "capital"], 2]],
+          ["all", ["==", ["get", "class"], "city"], ["<=", ["coalesce", ["get", "rank"], 99], ["step", ["zoom"], 4, 6.5, 5, 8, 7, 9.5, 99]]],
+          ["all", ["==", ["get", "class"], "town"], [">=", ["zoom"], 10.5]]
         ],
         layout: {
           "text-field": ["coalesce", ["get", "name:" + (LANG === "pl" ? "pl" : LANG)], ["get", "name:latin"], ["get", "name"]],

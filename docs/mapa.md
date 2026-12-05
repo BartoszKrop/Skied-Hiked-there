@@ -14,6 +14,7 @@
   pełna nazwa jest w karcie/liście; nowe miejsce z nawiasem oceń tak samo);
   w MapLibre kolejność warstw to etykiety pod kropkami (`pu-l`, `pm-l`, potem `pu-p`, `pm-h`, `pm-p`), priorytet etykiety = zaznaczone > byłem/planuję > reszta, potem `k`;
   kolizje załatwia `text-variable-anchor` + `text-padding`.
+- Nazwy z podkładu (MapLibre, warstwy `city`/`peak`) wchodzą później niż ośrodki: stolice i największe miasta od 5, mniejsze miasta od ok. 8–9,5, miasteczka od 10,5, szczyty od 12,5.
 - `14c-track.js` (**wyłączone** flagą `TRK_ON = false`, przycisk ukryty;
   pola `rid` w danych zostają): „Pokaż trasę” przy szlaku z polem `rid` (numer relacji OSM albo lista wariantów `[{l:"Bez kolejki",id:…},{l:"Z kolejką",id:…}]` z przełącznikiem w oknie;
   dziś 4 szlaki w Zermatt, bez wariantów; podkład domyślnie OpenFreeMap liberty, w Szwajcarii przełącznik na mapę swisstopo): `openTrack(rid, tytuł)` otwiera okno z osobną małą mapą MapLibre, geometria z API Waymarked Trails (`/api/v1/details/relation/<rid>`, współrzędne w EPSG:3857, `trkLL` zamienia na lon/lat) pobierana dopiero po kliknięciu;
