@@ -33,7 +33,7 @@ function opinionsHtml(id){
   if (!base.length) return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
   const L = base.slice().sort(OPS.sort === "new" ? (a, b) => String(b.last_visit || "").localeCompare(String(a.last_visit || "")) || b.likes - a.likes : (a, b) => b.likes - a.likes || String(b.last_visit || "").localeCompare(String(a.last_visit || "")));
   const n = o.shown || 3, V = L.slice(0, n);
-  return `<div>${head}${V.map(x => { const lv = String(x.last_visit || ""), ym = /^(\d{4})-(\d{2})$/.exec(lv); return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : (lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : "")}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`; }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
+  return `<div>${head}${V.map(x => { const lv = String(x.last_visit || ""), ym = /^(\d{4})-(\d{2})$/.exec(lv); return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : (lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : "")}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`; }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
 }
 function friendsHtml(id){
   const r = byId[id], W = MODE === "w", v = visits[id]; if (!r || RO) return "";
@@ -43,7 +43,7 @@ function friendsHtml(id){
   const nk = x => `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.pd ? ` <span class="small">${esc(fmtPd(x.e.pd))}</span>` : ""}`;
   const col = meV ? "#9aa6b2" : "#38e0a0";
   const rows = fa.map(x => { const lk = ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()), ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "), hd = x.e.done ? Object.keys(x.e.done).length : 0, nt = (x.e.n || "").trim();
-    return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}</div>` : ""}${W ? "" : Object.keys(x.e.done || {}).map(i => { const h = r.hikes[i]; if (!h) return ""; const st = (x.e.hr && x.e.hr[i]) || 0, hn = ((x.e.hn && x.e.hn[i]) || "").trim(); return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`; }).join("")}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`; }).join("");
+    return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${W ? "" : Object.keys(x.e.done || {}).map(i => { const h = r.hikes[i]; if (!h) return ""; const st = (x.e.hr && x.e.hr[i]) || 0, hn = ((x.e.hn && x.e.hn[i]) || "").trim(); return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`; }).join("")}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`; }).join("");
   const inner = rows;
   return meV ? `<details class="frdet"><summary>${IC.users} Znajomi w tym miejscu · ${n}</summary><div class="frcard">${inner}</div></details>` : `<div class="frcard"><div class="small frh">${IC.users} Znajomi</div>${inner}</div>`;
 }
@@ -71,3 +71,33 @@ async function likeOpinion(id, author){
 }
 function hideNickPop(){ const p = $("nickpop"); if (p) p.style.display = "none"; }
 document.addEventListener("click", e => { const n = e.target.closest && e.target.closest(".nick"); if (n) { e.stopPropagation(); openPerson(n.dataset.u); return; } if (!e.target.closest || !e.target.closest("#nickpop")) hideNickPop(); }, true);
+
+/* tłumaczenie opinii na żądanie (MyMemory): przycisk tylko, gdy tekst wygląda na inny język niż ustawiony; wysyłany jest sam tekst opinii i dopiero po kliknięciu */
+const TLW = {pl: "jest nie się bardzo trasy polecam ale oraz dla fajne dużo na po przy tylko widoki warto był była", en: "the and is are very great with was were but not you it good nice slopes this of for", de: "der die das und ist sehr nicht mit auch aber ein eine war schön gut pisten wir für", it: "il la le che non molto sono della delle piste una per con bella bello anche ma di"};
+const TLC = new Map();
+function tlLang(t) {
+  const w = String(t).toLowerCase().match(/\p{L}+/gu) || [], sc = {pl: 0, en: 0, de: 0, it: 0};
+  w.forEach(x => { for (const l in TLW) if ((" " + TLW[l] + " ").includes(" " + x + " ")) sc[l]++; });
+  const s = String(t).toLowerCase(); sc.pl += 2 * (s.match(/[ąęłśżźćń]/g) || []).length; sc.de += 2 * (s.match(/[ß]/g) || []).length + (s.match(/[äöü]/g) || []).length; sc.it += (s.match(/[àèìò]/g) || []).length;
+  const L = Object.keys(sc).sort((a, b) => sc[b] - sc[a]); return sc[L[0]] > 0 && sc[L[0]] > sc[L[1]] ? L[0] : null;
+}
+function tlBtn(text) { const t = String(text || "").trim(), l = t && tlLang(t); return l && l !== LANG ? `<button type="button" class="tlbtn" data-from="${l}" data-tx="${encodeURIComponent(t)}">${tr("Przetłumacz")}</button>` : ""; }
+async function tlFetch(text, from, to) {
+  const key = from + to + text; if (TLC.has(key)) return TLC.get(key);
+  const parts = []; let cur = "";
+  for (const s of text.match(/[^.!?\n]+[.!?\n]*\s*/g) || [text]) for (const p of s.match(/[\s\S]{1,400}/g)) { if ((cur + p).length > 400 && cur) { parts.push(cur); cur = ""; } cur += p; }
+  if (cur) parts.push(cur);
+  const out = [];
+  for (const p of parts) { const r = await fetch("https://api.mymemory.translated.net/get?langpair=" + from + "|" + to + "&q=" + encodeURIComponent(p.trim())), j = await r.json(); if (!r.ok || +j.responseStatus !== 200 || !j.responseData) throw new Error("tl"); out.push(hiUnent(j.responseData.translatedText)); }
+  const res = out.join(" "); TLC.set(key, res); return res;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest(".tlbtn"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const nx = b.nextElementSibling;
+  if (nx && nx.classList.contains("tlout")) { nx.remove(); b.textContent = tr("Przetłumacz"); return; }
+  if (b.disabled) return; b.disabled = true; b.textContent = tr("Tłumaczę…");
+  try { const res = await tlFetch(decodeURIComponent(b.dataset.tx), b.dataset.from, LANG), d = document.createElement("div"), i = document.createElement("i"); d.className = "tlout"; d.textContent = res; i.textContent = tr("Tłumaczenie automatyczne"); d.append(i); b.after(d); b.textContent = tr("Ukryj tłumaczenie"); }
+  catch (err) { b.textContent = tr("Nie udało się, spróbuj ponownie"); }
+  b.disabled = false;
+}, true);
