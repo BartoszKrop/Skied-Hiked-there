@@ -149,7 +149,7 @@ function vbHeavy(full){
     }
     const X = px(d.r.x) + (d._k || 0) * WW, Y = py(d.r.y) + (d._ky || 0) * WH;
     if (X < X0 || X > X1 || Y < Y0 || Y > Y1) { if (d._lab !== false) { d.t.style.display = "none"; d._lab = false; } return; }
-    const lab = showNames && ((d._on || d._sel) ? z >= 4 : (z >= 11 || (MODE === "w" && z >= 7 && d.r.k > 80) || (MODE === "s" && z >= 5)));
+    const lab = showNames && ((d._on || d._sel) ? z >= 7 : (z >= 18 || (MODE === "w" && z >= 12 && d.r.k > 80) || (MODE === "s" && z >= 9)));
     if (lab) cand.push(d); else if (d._lab !== false) { d.t.style.display = "none"; d._lab = false; }
   });
   /* etykiety: bez nakładania się, ważniejsze pierwsze */
