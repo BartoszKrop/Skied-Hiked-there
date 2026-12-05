@@ -122,7 +122,7 @@ function renderSheet0(){
   const link = `<a class="lnk" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Strona ośrodka ↗" : "Więcej informacji ↗") : "Więcej informacji ↗"}</a>`;
   const showOp = !RO && SBC && store.sb && !(v && v.s === "v");
   const fa = [];
-  const hubOp = MODE === "w" || rateOn(), opblock = !showOp ? "" : !hubOp ? (friendsHtml(r.id) ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>` : "") : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`;
+  const hubOp = MODE === "w" || rateOn(), opblock = (v && v.s === "v" ? "" : catHtml(r.id)) + (!showOp ? "" : !hubOp ? (friendsHtml(r.id) ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>` : "") : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino";
   let lastSec = null, lastDf = -2;
   const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length, hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
@@ -172,6 +172,7 @@ function renderSheet0(){
             <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>`).reverse().join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
       </div>
       ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div></div></div>` : ""}
+      ${catHtml(curId)}
       `;
     } else {
       mid = "";
@@ -254,3 +255,19 @@ function renderSheet0(){
   { const ss = $("sstars"); if (ss) ss.onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; visits[curId].r = (visits[curId].r === i) ? 0 : i; scheduleSave(); renderAll(); renderSheet(); }; }
 }
 
+/* oceny szczegółowe ośrodka (zima): visits[id].rc = {a,n,f,v,c} 1–5; średnie z RPC get_place_cat_ratings (social13.sql) */
+const RCATS = [["a", "Dojazd"], ["n", "Ilość tras"], ["f", "Fajność tras"], ["v", "Widoki"], ["c", "Ceny"]], RATEC = {}; let RCOPEN = false;
+function loadCatRatings(id) {
+  if (MODE !== "w" || !(SBC && store && store.sb) || RATEC[id] !== undefined) return; RATEC[id] = null;
+  store.sb.rpc("get_place_cat_ratings", {pid: id}).then(r => { if (r.error) return; const o = {}; (r.data || []).forEach(x => { o[x.cat] = {a: +x.avg_rating, n: +x.n}; }); RATEC[id] = o; if (curId === id && Object.keys(o).length) renderSheet(); }, () => {});
+}
+function catHtml(id) {
+  if (MODE !== "w" || !rateOn()) return "";
+  loadCatRatings(id);
+  const v = visits[id], mine = v && v.s === "v" && !RO, rc = (v && v.rc) || {}, av = RATEC[id] || {};
+  if (!mine && !Object.keys(av).length) return "";
+  const n = RCATS.filter(c => rc[c[0]]).length;
+  return `<details class="rcat"${RCOPEN ? " open" : ""}><summary>${tr("Oceny szczegółowe")}${mine && n ? " · " + n + "/" + RCATS.length : ""}</summary>${RCATS.map(([k, l]) => `<div class="rcr"><span class="rcl">${tr(l)}${av[k] ? `<i>★ ${fmtAvg(av[k].a)} (${av[k].n})</i>` : ""}</span>${mine ? `<span class="rcs" data-c="${k}">${[1,2,3,4,5].map(i => `<button type="button" data-i="${i}" class="${(rc[k] || 0) >= i ? "on" : ""}" aria-label="${i} z 5">★</button>`).join("")}</span>` : ""}</div>`).join("")}</details>`;
+}
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("rcat")) RCOPEN = e.target.open; }, true);
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#sheet .rcs button"); if (!b) return; const v = visits[curId]; if (!v) return; const k = b.parentElement.dataset.c, i = +b.dataset.i; v.rc = v.rc || {}; if (v.rc[k] === i) delete v.rc[k]; else v.rc[k] = i; RCOPEN = true; scheduleSave(); renderSheet(); });

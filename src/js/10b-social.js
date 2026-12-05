@@ -120,15 +120,15 @@ function liveSoft(){
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") liveSoft(); });
 window.addEventListener("focus", liveSoft);
 function groupNotes(L){
-  const G = [], idx = {}, LB = {trip_comment: "komentarz", trip_item: "nowy cel", trip_cost: "wydatek", trip_edit: "zmiana"};
+  const G = [], idx = {}, LB = {trip_comment: "komentarze", trip_item: "plan", trip_cost: "wydatki", trip_shop: "lista zakupów", trip_edit: "inne"};
   L.forEach(n => {
     if (!LB[n.kind]) { G.push(n); return; }
     const k = n.ref + "|" + (n.read ? 1 : 0); let g = idx[k];
     if (!g) { g = idx[k] = {id: n.id, ids: [], kind: n.kind, ref: n.ref, read: n.read, created_at: n.created_at, who: [], what: [], nm: ((n.text || "").match(/„(.*)”/) || [])[1] || "Wyjazd", cnt: 0}; G.push(g); }
-    g.ids.push(n.id); g.cnt++; const u = ((n.text || "").match(/^@(\S+)/) || [])[1]; if (u && !g.who.includes(u)) g.who.push(u); if (!g.what.includes(LB[n.kind])) g.what.push(LB[n.kind]);
+    g.ids.push(n.id); g.cnt++; (g.list = g.list || []).push(n); const u = ((n.text || "").match(/^@(\S+)/) || [])[1]; if (u && !g.who.includes(u)) g.who.push(u); { const mx = n.kind === "trip_edit" && /”: (.+)$/.exec(n.text || ""); (mx ? mx[1].split(", ") : [LB[n.kind]]).forEach(w => { if (!g.what.includes(w)) g.what.push(w); }); }
     if (n.created_at > g.created_at) g.created_at = n.created_at;
   });
-  G.forEach(g => { if (g.ids) { g.text = g.cnt === 1 && g.who.length ? "@" + g.who[0] + " wprowadził(a) zmianę w wyjeździe „" + g.nm + "”: " + g.what[0] : "Zmiany w wyjeździe „" + g.nm + "”: " + g.what.join(", ") + (g.who.length ? " · " + g.who.map(x => "@" + x).join(", ") : ""); g.kind = "trip_edit"; } });
+  G.forEach(g => { if (g.ids) { const w = g.what.filter(x => x !== "inne"); g.text = (g.who.length === 1 ? "@" + g.who[0] + " · " : "") + "zmiany w „" + g.nm + "”: " + (w.length ? w : g.what).join(", "); g.kind = "trip_edit"; if (g.list.length > 1) g.list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); } });
   return G.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
 }
 function followBack(n){
@@ -151,22 +151,25 @@ function inboxCard(){
     ...(inCat("friend_req") ? SOC.inReq : []).map(r => `<div class="nrow nact">${nIcon("follow")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`),
     ...(inCat("trip_inv") ? SOC.inInv : []).map(r => `<div class="nrow nact">${nIcon("trip_inv")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`)];
   const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))), nw = notes.filter(n => !n.read), old = notes.filter(n => n.read);
-  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Powiadomienia</h3>
-    <div class="ncats" style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<button class="btn sm${k === cat ? " pri" : ""}" data-nc="${k}">${l}</button>`).join("")}</div>
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><button type="button" class="btn sm${cat ? " pri" : ""}" id="nflt" aria-expanded="${!!SOC.fo}">${cat ? NCAT[cat][0] : "Filtr"} ▾</button></div>
+    <div class="ncats" style="display:${SOC.fo ? "flex" : "none"};gap:6px;flex-wrap:wrap;margin:8px 0 4px">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<button class="btn sm${k === cat ? " pri" : ""}" data-nc="${k}">${l}</button>`).join("")}</div>
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">
-    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}">${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}</div></div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.slice(0, 5).map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
+    ${notes.length ? (() => { const row = n => `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}"${n.list && n.list.length > 1 ? ` data-g="${esc(n.id)}"` : ""}>${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.list && n.list.length > 1 ? " · " + n.list.length + " " + tr(plur(n.list.length, "zmiana", "zmiany", "zmian")) + " ▾" : ""}</div>${n.list && n.list.length > 1 && SOC.ex === n.id ? `<div class="nsubl">${n.list.map(x => `<div>${nFmt(x.text)}<i>${esc(ago(x.created_at))}</i></div>`).join("")}<button type="button" class="btn sm pri ngo">Otwórz wyjazd</button></div>` : ""}</div>${followBack(n)}<i class="dot"></i></div>`; return (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") + (old.length ? `<div class="nsub old">Wcześniej</div>` + old.slice(0, 5).map(row).join("") : ""); })() : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
 function bindInbox(){
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
-  document.querySelectorAll("#acctov .ncats [data-nc]").forEach(b => b.onclick = () => { SOC.cat = b.dataset.nc; const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } });
+  document.querySelectorAll("#acctov .ncats [data-nc]").forEach(b => b.onclick = () => { SOC.cat = b.dataset.nc; SOC.fo = false; const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } });
+  const again = () => { const ov = $("acctov"); if (!ov) return; const c = ov.querySelector(".card"), st = c ? c.scrollTop : 0; ov.innerHTML = inboxCard(); bindInbox(); const n = ov.querySelector(".card"); if (n) n.scrollTop = st; };
+  { const fb = $("nflt"); if (fb) fb.onclick = () => { SOC.fo = !SOC.fo; again(); }; }
   document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("fra"); if (await socAct("respond_friend_request", {rid: b.dataset.id, acc})) toast(acc ? "Zaakceptowano ✓" : "Odrzucono"); await socLoad(); });
   document.querySelectorAll("#acctov .tia,#acctov .tid").forEach(b => b.onclick = async () => { b.disabled = true; const acc = b.classList.contains("tia"); if (await socAct("respond_trip_invite", {iid: b.dataset.id, acc})) { toast(acc ? "Dołączono do wyjazdu ✓" : "Odrzucono"); if (acc) await loadShared(true); } await socLoad(); });
   document.querySelectorAll("#acctov .fbk").forEach(b => b.onclick = async e => { e.stopPropagation(); b.disabled = true; b.textContent = "…"; await sendFriendReq(b.dataset.u); if (SOC.ov === "inbox") { const ov = $("acctov"); if (ov) { ov.innerHTML = inboxCard(); bindInbox(); } } });
-  document.querySelectorAll("#acctov .nrow").forEach(r => r.onclick = () => {
+  document.querySelectorAll("#acctov .nrow").forEach(r => r.onclick = e => {
     const k = r.dataset.k, id = r.dataset.r;
+    if (r.dataset.g && !e.target.closest(".ngo")) { SOC.ex = SOC.ex === r.dataset.g ? null : r.dataset.g; again(); return; }
     if (/^trip_/.test(k)) { const tj = SHT.find(x => x.id === id); closeAccount(); setTimeout(() => { if (tj) { if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s"); tripOpen = id; } show("wyjazdy"); renderTrips(); }, 0); }
     else if (k === "friend_ok" || k === "follow") { if (k === "follow" && id) SOC.newFol.add(String(id).toLowerCase()); openFriends(true); }
     else if (/^outing_/.test(k)) { closeAccount(); show("wyjscia"); }
@@ -174,7 +177,7 @@ function bindInbox(){
 }
 async function openInbox(){
   if (!socOn()) return;
-  SOC.ov = "inbox"; SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
+  SOC.ov = "inbox"; SOC.ex = null; SOC.fo = false; SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
   const ov = ovBox(); ov.innerHTML = inboxCard(); ov.scrollTop = 0; bindInbox();
   const ids = SOC.notes.filter(n => !n.read).map(n => n.id);
   if (ids.length) { SOC.notes.forEach(n => { n.read = true; }); updateBell(); try { await store.sb.from("notifications").update({read: true}).in("id", ids); } catch(e){} }

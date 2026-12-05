@@ -27,18 +27,39 @@ function openQuickShop(t){
 const fabRound = () => { const v = $("v-wyjazdy"); return !!(v && v.classList.contains("on") && tripOpen && allTrips().some(x => x.id === tripOpen)); };
 function fabLabel(){ return fabRound() ? "＋" : "Obecny wyjazd"; }
 function fabClose(){ const w = $("fabw"); if (w) w.classList.remove("open"); const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.toggle("fabround", fabRound()); f.setAttribute("aria-expanded", "false"); } }
+const tripClosed = t => !!(t.closed || (!t.shared && t.fin));
+const tripEnded = t => !!t.from && (t.to && t.to > t.from ? t.to : t.from) < isoDay(new Date());
+const tripMine = t => !!((t.finBy && t.finBy[meName() || "ja"]) || (!t.shared && t.fin));
+/* zamknięcie wyjazdu jest wspólne (t.closed): po terminie może to zrobić każdy, przed końcem potrzebna zgoda wszystkich (t.fv[nick]); odwiedziny każdy zapisuje u siebie (t.finBy) */
 async function finishTrip(t){
+  const me = meName() || "ja";
+  if (!tripClosed(t)) {
+    if (!tripEnded(t) && t.shared) {
+      const ppl = tripPeople(t).map(x => String(x).toLowerCase()); t.fv = t.fv || {};
+      if (t.fv[me]) { delete t.fv[me]; tripSave(); renderTrips(); toast("Cofnięto zgodę"); return; }
+      if (!(await appConfirm("Wyjazd jeszcze się nie skończył. Zamknie się u wszystkich dopiero, gdy zgodzą się wszyscy uczestnicy. Zgadzasz się?"))) return;
+      t.fv = t.fv || {}; t.fv[me] = 1;
+      if (!ppl.every(p => t.fv[p])) { tripSave(); renderTrips(); toast("Zgoda zapisana, czekamy na resztę"); return; }
+    } else if (!(await appConfirm(t.shared ? "Zamknąć wyjazd u wszystkich uczestników? Trafi do minionych." : "Zakończyć wyjazd? Trafi do minionych."))) return;
+    t.closed = Date.now(); tripSave(); renderTrips();
+  }
   const W = t.mode === "w", store_ = W ? wVisits : sVisits, y = (t.from || "").slice(0, 4) || String(new Date().getFullYear()), m = (t.from || "").slice(5, 7) || "";
   const its = (t.items || []).filter(i => i.p && byId[i.p]), places = [...new Set(its.map(i => i.p))];
   if (!its.length) return;
-  if (!(await appConfirm("Zakończyć wyjazd „" + (t.name || "") + "”? " + (W ? places.length + " " + plur(places.length, "ośrodek", "ośrodki", "ośrodków") + " zapisze się jako odwiedzone" : its.length + " " + plur(its.length, "szlak", "szlaki", "szlaków") + " zapisze się jako zaliczone") + " (" + y + (m ? "-" + m : "") + ")."))) return;
+  if (!(await appConfirm("Zapisać u Ciebie: " + (W ? places.length + " " + plur(places.length, "ośrodek", "ośrodki", "ośrodków") + " jako odwiedzone" : its.length + " " + plur(its.length, "szlak", "szlaki", "szlaków") + " jako zaliczone") + " (" + y + (m ? "-" + m : "") + ")?"))) return;
   let add = 0;
   places.forEach(pid => {
     const r = byId[pid], e = store_[pid] || (store_[pid] = newEntry("v")); e.s = "v"; e.done = e.done || {}; e.hp = e.hp || {}; e.stays = e.stays || [];
     if (W) { const days = new Set(its.filter(i => i.p === pid && i.day).map(i => i.day)).size; if (!e.stays.some(k => String(k.y) === y && (!k.m || k.m === m))) { e.stays.push({y, m, d: days}); e.stays = sortStays(e.stays); add++; } }
     else { its.filter(i => i.p === pid).forEach(i => { const k = (r.hikes || []).findIndex(h => h.n === i.n); if (k >= 0 && !e.done[k]) { e.done[k] = 1; delete e.hp[k]; add++; } }); if (!e.stays.some(k => String(k.y) === y)) e.stays.push({y, m: ""}); }
   });
-  t.fin = Date.now(); tripSave(); scheduleSave(); renderAll(); renderTrips(); toast(add ? "Dodano do odwiedzonych: " + add : "Wszystko już było zapisane");
+  t.finBy = t.finBy || {}; t.finBy[me] = Date.now(); tripSave(); scheduleSave(); renderAll(); renderTrips(); toast(add ? "Dodano do odwiedzonych: " + add : "Wszystko już było zapisane");
+}
+function finBtnText(t){
+  if (tripClosed(t)) return tripMine(t) ? "Wyjazd zakończony · dodaj ponownie" : "Dodaj do moich odwiedzonych";
+  if (tripEnded(t) || !t.shared) return "Zakończ wyjazd";
+  const ppl = tripPeople(t).map(x => String(x).toLowerCase()), n = ppl.filter(p => t.fv && t.fv[p]).length;
+  return (t.fv && t.fv[meName()] ? "Cofnij zgodę na zakończenie" : "Zakończ wcześniej") + " (" + n + "/" + ppl.length + ")";
 }
 function updateFab() {
   let w = $("fabw");

@@ -2,6 +2,7 @@
 const lumHex = hex => { const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 // stan terminu: s = "now" | "soon" | "past" | "" ; t = tekst chipa. Data „do” przed „od” (błąd wpisu) jest traktowana jak jednodniowy wyjazd.
 function tripWhen(x) {
+  if (typeof tripClosed === "function" && tripClosed(x)) return {t: tr("Zakończony"), s: "past"};
   if (!x.from) return {t: "", s: ""};
   const d0 = new Date(x.from + "T00:00:00"); if (isNaN(d0)) return {t: "", s: ""};
   let d1 = new Date((x.to || x.from) + "T00:00:00"); if (isNaN(d1) || d1 < d0) d1 = d0;
@@ -23,7 +24,7 @@ function tripListHtml() {
   if (!all.length) return `<div class="empty">Nie masz jeszcze żadnego wyjazdu.</div>`;
   const g = {now: [], up: [], nd: [], past: []}; all.forEach(x => { const s = tripWhen(x).s; (s === "past" ? g.past : s === "now" ? g.now : x.from ? g.up : g.nd).push(x); });
   g.now.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
-  g.up.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0); g.past.sort((a, b) => a.from < b.from ? 1 : a.from > b.from ? -1 : 0);
+  g.up.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0); g.past.sort((a, b) => String(b.from || "").localeCompare(String(a.from || "")));
   const parts = [["now", "Obecne"], ["up", "Zbliżające się"], ["nd", "Bez daty"], ["past", "Minione"]].filter(p => g[p[0]].length);
   return parts.map(([k, l]) => (parts.length > 1 ? `<div class="tlgh">${tr(l)}<span>${g[k].length}</span></div>` : "") + g[k].map(x => tripTileHtml(x, k === "past")).join("")).join("");
 }
