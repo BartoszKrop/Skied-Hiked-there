@@ -26,16 +26,16 @@ function instEnv(){
 function installInfo(){
   const e = instEnv(), label = [e.os, e.br].filter(Boolean).join(" · "); let steps = [], note = "";
   if (e.ios) {
-    if (e.br === "Safari") steps = ["Dotknij ikony Udostępnij (kwadrat ze strzałką) w dolnym lub górnym pasku.", "Przewiń listę i wybierz „Dodaj do ekranu początkowego”.", "Potwierdź przyciskiem „Dodaj”."];
-    else { steps = ["Otwórz menu przeglądarki i dotknij „Udostępnij”.", "Wybierz „Dodaj do ekranu początkowego” (przewiń listę, jeśli nie widać).", "Potwierdź przyciskiem „Dodaj”."]; note = "Jeśli nie ma takiej opcji, otwórz tę stronę w Safari."; }
+    if (e.br === "Safari") steps = ["Dotknij ikony Udostępnij (kwadrat ze strzałką) w dolnym lub górnym pasku.", "Przewiń listę i wybierz „Dodaj do ekranu początkowego”."];
+    else { steps = ["Otwórz menu przeglądarki i dotknij „Udostępnij”.", "Wybierz „Dodaj do ekranu początkowego” (przewiń listę, jeśli nie widać)."]; note = "Jeśli nie ma takiej opcji, otwórz tę stronę w Safari."; }
   } else if (e.android) {
     if (e.br === "Firefox") { steps = ["Otwórz menu przeglądarki (⋮).", "Wybierz „Zainstaluj”."]; note = "Firefox dodaje tylko skrót do strony. Pełną aplikację zainstalujesz w Chrome."; }
-    else if (e.br === "Samsung Internet") steps = ["Otwórz menu (≡).", "Wybierz „Dodaj stronę do”, a potem „Ekran główny”.", "Potwierdź przyciskiem „Dodaj”."];
-    else steps = ["Otwórz menu przeglądarki (⋮).", "Wybierz „Zainstaluj aplikację” (czasem „Dodaj do ekranu głównego”).", "Potwierdź przyciskiem „Zainstaluj”."];
+    else if (e.br === "Samsung Internet") steps = ["Otwórz menu (≡).", "Wybierz „Dodaj stronę do”, a potem „Ekran główny”."];
+    else steps = ["Otwórz menu przeglądarki (⋮).", "Wybierz „Zainstaluj aplikację” (czasem „Dodaj do ekranu głównego”)."];
   } else if (e.br === "Firefox") note = "Firefox na komputerze nie potrafi instalować aplikacji. Otwórz tę stronę w Chrome lub Edge albo dodaj zakładkę.";
-  else if (e.br === "Safari" && e.os === "macOS") { steps = ["W menu „Plik” wybierz „Dodaj do Docka”.", "Potwierdź przyciskiem „Dodaj”."]; note = "Wymaga macOS Sonoma lub nowszego."; }
-  else if (e.br === "Edge") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Albo: menu (⋯) → „Aplikacje” → „Zainstaluj tę witrynę jako aplikację”.", "Potwierdź przyciskiem „Zainstaluj”."];
-  else if (e.br === "Chrome" || e.br === "Brave" || e.br === "Opera") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Jeśli jej nie ma: menu (⋮) → „Zapisz i udostępnij” → „Zainstaluj stronę jako aplikację”.", "Potwierdź przyciskiem „Zainstaluj”."];
+  else if (e.br === "Safari" && e.os === "macOS") { steps = ["W menu „Plik” wybierz „Dodaj do Docka”."]; note = "Wymaga macOS Sonoma lub nowszego."; }
+  else if (e.br === "Edge") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Albo: menu (⋯) → „Aplikacje” → „Zainstaluj tę witrynę jako aplikację”."];
+  else if (e.br === "Chrome" || e.br === "Brave" || e.br === "Opera") steps = ["Kliknij ikonę instalacji na końcu paska adresu (monitor ze strzałką).", "Jeśli jej nie ma: menu (⋮) → „Zapisz i udostępnij” → „Zainstaluj stronę jako aplikację”."];
   else steps = ["Otwórz menu przeglądarki.", "Poszukaj opcji „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”."];
   return { label, steps, note };
 }
@@ -49,6 +49,7 @@ function hideInstBar(){ const b = $("instbar"); if (b) b.style.display = "none";
 async function doInstall(){ if (instPrompt) { instPrompt.prompt(); try { await instPrompt.userChoice; } catch(e){} instPrompt = null; hideInstBar(); return true; } return false; }
 function showInstBar(){
   if (isStandalone() || location.protocol.indexOf("http") !== 0) return;
+  { const e = instEnv(); if (!e.ios && !e.android) return; }
   try { if (localStorage.getItem("skibeen.instdismiss")) return; } catch(e){}
   if (!instPrompt && !isIOS()) return;
   let b = $("instbar"); if (!b) { b = document.createElement("div"); b.id = "instbar"; document.body.append(b); }

@@ -2,7 +2,7 @@
 let curId = null, confirmDel = false, armedStay = -1;
 const stayKey = st => st.y + "-" + (st.m || "00");
 function openSheet(id){
-  if (curId !== id) { hkOpen.clear(); hkAll.clear(); } curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
+  if (curId !== id) { hkOpen.clear(); hkMine.clear(); } curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a,b) => stayKey(b).localeCompare(stayKey(a)));
   renderSheet(); clearTimeout(closeSheet._t); const bg = $("sheetbg"); bg.classList.remove("out"); bg.style.display = "block"; const sh = $("sheet"); const was = sh.style.display === "block" && !sh.classList.contains("out"); sh.classList.remove("out"); sh.style.display = "block"; if (was) { sh.scrollTop = 0; mapRefresh(); return; } sh.classList.remove("open"); void sh.offsetWidth; sh.classList.add("open"); sh.scrollTop = 0; mapRefresh();
 }
@@ -53,9 +53,9 @@ function stageApply(el, mode){
     else { delete v.done[x.i]; delete v.hp[x.i]; delete v.hr[x.i]; }
   });
   if (mode === "v") v.s = "v";
-  hkAll.add(curId); scheduleSave(); renderAll(); renderSheet();
+  scheduleSave(); renderAll(); renderSheet();
 }
-let szOpenSk = null; const hkOpen = new Set(), hkN = {}, hkAll = new Set(), HOP = {};
+let szOpenSk = null; const hkOpen = new Set(), hkN = {}, hkMine = new Set(), HOP = {};
 const GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
 async function loadHikeOps(pid){
   if (!(SBC && store.sb)) return; const o = HOP[pid]; if (o && Date.now() - o.t < 120000) return; HOP[pid] = {t: Date.now(), list: o ? o.list : []};
@@ -125,7 +125,7 @@ function renderSheet0(){
   const secOn = r.id === "h-camino";
   let lastSec = null, lastDf = -2;
   const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length, hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
-  const hkFilt = !W && !RO && store.authed && hkMarked > 0 && hkMarked < hkTotal && !hkAll.has(r.id);
+  const hkFilt = !W && !RO && store.authed && hkMarked > 0 && hkMarked < hkTotal && hkMine.has(r.id);
   const hikeCards = W ? "" : hikeOrder(r).map(i => { const h = r.hikes[i]; if (h.del) return "";
     const d = !!(v && v.done[i]), pl = !!(v && v.hp && v.hp[i]); if (RO && !d) return "";
     if (hkFilt && !d && !pl) return "";
@@ -168,7 +168,7 @@ function renderSheet0(){
         ${v.stays.length ? v.stays.map((st,i) => W ? stayRoHtml(st, i) + hiStayDet(st, false, i) : `<div class="stay" data-i="${i}">
             <div class="dt"><select class="sel" data-k="y">${yearOpts(st.y, cy, Math.min(1980, +st.y || 1980), true)}</select></div>
             <div class="dt"><select class="sel" data-k="m">${monthOpts(st.m)}</select></div>
-            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>`).join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
+            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>`).reverse().join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
       </div>
       ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div></div></div>` : ""}
       `;
@@ -192,7 +192,7 @@ function renderSheet0(){
   document.querySelectorAll("#sheet textarea").forEach(t => { grow(t); t.addEventListener("input", () => grow(t)); });
   document.querySelectorAll("#sheet .nedit").forEach(b => b.onclick = e => { e.stopPropagation(); noteEdit(b.dataset.nk); });
   { const fx = $("sgfix"); if (fx) fx.onclick = () => { closeSheet(); openSuggest(r.n, r); };
-  { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); hkAll.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
+  { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); hkMine.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
   const hg = $("hgear"); if (hg) hg.onclick = e => { e.stopPropagation(); let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
     const canRep = !RO && SBC && store.sb; p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${(canRep && store.admin) ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button><button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`; p.style.display = "flex";
     const b = hg.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.right - w)) + "px"; p.style.top = (b.bottom + 6) + "px";
@@ -211,13 +211,13 @@ function renderSheet0(){
     const bb = b.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px"; p.style.top = (bb.bottom + 6) + "px";
     p.onclick = ev => { const bt = ev.target.closest("button"); if (!bt) return; hideNickPop(); if (bt.dataset.a === "t") pickTripFor(r.id, h.n); else if (bt.dataset.a === "e") openHikeReport(r, h); else if (bt.dataset.a === "d") hikeDel(h); }; });
   document.querySelectorAll("#sheet .hkmiss").forEach(b => b.onclick = () => { closeSheet(); openAddHike(r, null); });
-  document.querySelectorAll("#sheet .hkall").forEach(b => b.onclick = () => { if (hkAll.has(r.id)) hkAll.delete(r.id); else hkAll.add(r.id); renderSheet(); });
+  document.querySelectorAll("#sheet .hkall").forEach(b => b.onclick = () => { if (hkMine.has(r.id)) hkMine.delete(r.id); else hkMine.add(r.id); renderSheet(); });
   document.querySelectorAll("#sheet .hopmore").forEach(b => b.onclick = () => { hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4; renderSheet(); });
   document.querySelectorAll("#sheet .hopl").forEach(b => b.onclick = e => { e.stopPropagation(); likeHikeOp(b.dataset.k, b.dataset.a); });
   { const wb = $("wxn"); if (wb) wxNow(r).then(w => { if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w); }); }
-  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); hkAll.add(curId); toggleHike(i); });
+  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); toggleHike(i); });
   document.querySelectorAll("#sheet .hkhead").forEach(b => b.onclick = () => { const k = curId + ":" + b.dataset.o; if (hkOpen.has(k)) hkOpen.delete(k); else hkOpen.add(k); renderSheet(); });
-  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(b => b.onclick = () => { hkAll.add(curId); togglePlanHike(+b.dataset.p); });
+  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(b => b.onclick = () => { togglePlanHike(+b.dataset.p); });
   document.querySelectorAll("#sheet .szb").forEach(b => b.onclick = () => toggleSz(b.dataset.sk));
   document.querySelectorAll("#sheet .hkpie:not([disabled])").forEach(b => b.onclick = () => openSzPop(b.dataset.sk));
   document.querySelectorAll("#sheet .hs button").forEach(b => b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i));

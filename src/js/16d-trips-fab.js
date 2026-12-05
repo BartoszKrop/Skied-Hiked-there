@@ -59,7 +59,7 @@ function updateFab() {
       w.classList.add("open"); $("fabx").textContent = fabRound() ? "✕" : "Obecny wyjazd"; $("fabx").setAttribute("aria-expanded", "true");
     };
   }
-  const v = $("v-wyjazdy"), has = !!curTrip() || fabRound(), on = !RO && has && !(v && v.classList.contains("on") && tripsTab === "packs");
+  const v = $("v-wyjazdy"), has = !!curTrip() || fabRound(), on = !RO && has && !(v && v.classList.contains("on") && (tripsTab === "packs" || !fabRound()));
   w.style.display = on ? "block" : "none"; if (!w.classList.contains("open")) { const f = $("fabx"); if (f) { f.textContent = fabLabel(); f.classList.toggle("fabround", fabRound()); } } if (!on) fabClose();
 }
 function openQuickVisit(pre){

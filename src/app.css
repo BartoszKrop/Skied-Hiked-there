@@ -1370,3 +1370,7 @@ body.wide .thead .tcover{height:200px}
 /* v503: nagłówek, dolna nawigacja i paski przeglądarki w jednym kolorze (--bg = theme-color) */
 header,body.light header,body.summer.light header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 nav,body.light nav,body.summer.light nav{background:var(--bg)!important}
+
+/* v512 */
+.tcd .cwh .tcplus{height:25px!important;font-size:11.5px!important;padding:0 9px 0 7px!important}
+.cxp>.cxl{align-self:center;margin-right:2px}

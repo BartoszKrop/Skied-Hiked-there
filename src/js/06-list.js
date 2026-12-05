@@ -59,8 +59,10 @@ const ctryCnt = r => MODE === "w" ? 1 : (liveN(r) || 1);   // zima: ośrodki, la
 /* kolejność państw w listach wyboru: Polska, kraje alpejskie (wg liczby), Islandia, Norwegia, Nowa Zelandia, Kirgistan, Kanada, Hiszpania, Portugalia, reszta wg liczby miejsc (lato: szlaków) */
 function ctryOrder(cs) {
   const by = (a, b) => (cs[b] || 0) - (cs[a] || 0) || cname(a).localeCompare(cname(b), "pl"), has = c => cs[c] > 0;
-  const main = ["PL"].filter(has).concat(["AT", "CH", "DE", "FR", "IT", "SI", "LI"].filter(has).sort(by), ["IS", "NO", "NZ", "KG", "CA", "ES", "PT"].filter(has));
-  return {main, rest: Object.keys(cs).filter(c => !main.includes(c) && has(c)).sort(by)};
+  const main = ["PL"].filter(has).concat(["CH", "IT", "AT"].filter(has), ["IS", "NO", "NZ", "KG", "KZ", "CA", "PT", "US", "GE"].filter(has));
+  const rest = Object.keys(cs).filter(c => !main.includes(c) && c !== "LI" && has(c)).sort(by);
+  if (has("LI")) { const cl = rest.indexOf("CL"), ro = rest.indexOf("RO"); rest.splice(cl >= 0 ? cl + 1 : ro >= 0 ? ro : rest.length, 0, "LI"); }
+  return {main, rest};
 }
 function buildCountrySelect(){
   const cs = {}; R.forEach(r => r.c.split(",").forEach(c => cs[c] = (cs[c]||0) + ctryCnt(r)));

@@ -79,7 +79,7 @@ function startTour(force){
     const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 260, t0 = performance.now();
     const step = ts => { const k = dur ? Math.min(1, (ts - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e; apply(cur); if (k < 1) raf = requestAnimationFrame(step); }; step(t0); };
   setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
-  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
+  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; tripsTab = "trips"; try { renderTrips(); } catch(e){} try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
   const draw = () => {
     const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
     try { closeAccount(); } catch(e){}
@@ -126,7 +126,7 @@ function startTour(force){
 }
 function openSettings(){ SOC.ov = ""; ovBox().innerHTML = settingsCard(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount; }
 function bindSettings(){
-  { const sg = $("themeseg"); if (sg) { const cur = () => { let v = "auto"; try { v = localStorage.getItem("skibeen.theme") || "auto"; } catch(e){} return v; }, mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cur())); mark(); sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("skibeen.theme", b.dataset.v); } catch(e){} applyTheme(); mark(); }; } }
+  { const sg = $("themeseg"); if (sg) { const cur = () => { let v = "light"; try { v = localStorage.getItem("skibeen.theme") || "light"; } catch(e){} return v; }, mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cur())); mark(); sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("skibeen.theme", b.dataset.v); } catch(e){} applyTheme(); mark(); }; } }
   { const tb = $("tourbtn"); if (tb) tb.onclick = () => { closeAccount(); startTour(true); }; }
   { const bb = $("bugbtn"); if (bb) bb.onclick = openBugReport; }
   { const hb = $("hibtn"); if (hb) hb.onclick = openHealthImport; }
