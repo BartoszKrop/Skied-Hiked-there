@@ -1,0 +1,26 @@
+# Mapa
+
+- Mapa i „Pokaż wszystkie”: `showAll` włącza się samo (`autoAll` w `03-state.js`) tylko gdy dane są wczytane i nic nie odznaczono;
+  przy starcie z zapisaną sesją konta (`authPending`, klucz `sb-…-auth-token`) mapa nie pokazuje wszystkich miejsc, dopóki `attachUser` nie wczyta wizyt (`authReady` zdejmuje flagę też przy braku sesji, błędzie sync i po 10 s).
+- Kolory pasków przeglądarki: `syncBars()` (`16-trips.js`, wołana z `applyTheme` i `setMode`) ustawia `meta theme-color` i tło `html` na bieżące `--bg` (zima/lato × jasny/ciemny);
+  nagłówek i dolna nawigacja mają to samo `--bg` (ostatni blok `src/app.css`).
+  Wersja v508 (stały pomarańcz u góry, granat na dole) została cofnięta w v510: na iOS 26 dawała pomarańczową poświatę nad mapą zimą.
+- **Dwie mapy**: stara SVG (`12-map.js`, `13-map-terrain.js`, kliknięcie → `tapAt`) i nowa MapLibre (`14-map-maplibre.js`, kliknięcie → `ML.on("click")`).
+  Zmiany zachowania mapy rób w obu. Mini lista przy kilku kropkach: `tapPick(ids, x, y)`.
+  Stara mapa SVG pokazuje etykiety miejsc, w których nie byłeś, od zoomu 12 (zima, tylko `k` > 80) lub 9 (lato);
+  w MapLibre etykiety od 8 (reszta) i 6.5 (byłem/planuję/zaznaczone), a kolizje etykiet liczy ręcznie `13-map-terrain.js` (ważniejsze pierwsze).
+  Etykiety na mapie używają `mname(r)` (`15-tabs-mode.js`: pole `mn` w danych = nazwa bez nawiasu, ustawione ręcznie tam, gdzie dodatek mało mówi;
+  ważne dodatki jak „(Tatry)”, „(Zillertal)” nie mają `mn` i zostają;
+  pełna nazwa jest w karcie/liście; nowe miejsce z nawiasem oceń tak samo);
+  w MapLibre kolejność warstw to etykiety pod kropkami (`pu-l`, `pm-l`, potem `pu-p`, `pm-h`, `pm-p`), priorytet etykiety = zaznaczone > byłem/planuję > reszta, potem `k`;
+  kolizje załatwia `text-variable-anchor` + `text-padding`.
+- `14c-track.js` (**wyłączone** flagą `TRK_ON = false`, przycisk ukryty;
+  pola `rid` w danych zostają): „Pokaż trasę” przy szlaku z polem `rid` (numer relacji OSM albo lista wariantów `[{l:"Bez kolejki",id:…},{l:"Z kolejką",id:…}]` z przełącznikiem w oknie;
+  dziś 4 szlaki w Zermatt, bez wariantów; podkład domyślnie OpenFreeMap liberty, w Szwajcarii przełącznik na mapę swisstopo): `openTrack(rid, tytuł)` otwiera okno z osobną małą mapą MapLibre, geometria z API Waymarked Trails (`/api/v1/details/relation/<rid>`, współrzędne w EPSG:3857, `trkLL` zamienia na lon/lat) pobierana dopiero po kliknięciu;
+  `rid` dopasowuje się ręcznie po sprawdzeniu nazwy i itinerary (nazwy w OSM są ogólne).
+- `14b-map-route.js`: trasa sezonu na mapie (`SEAROUTE`, ważna tylko gdy `OUTF` to ten sam zbiór): numerowane ośrodki ze strzałkami w kolejności wizyt (`routeOrder`;
+  MapLibre warstwy `rt-l`/`rt-a`/`rt-n` w `mlRoute`, stara mapa SVG `rtSvg`), `rtFit` dopasowuje widok;
+  `rtBar` rysuje na mapie przycisk „✕ Wyjdź z sezonu” (`#rtx`, mały, w lewym dolnym rogu mapy;
+  czyści `OUTF`/`SEAROUTE`), okno obrazka (`openShare`) zamyka też klik w tło, Esc i „✕” (`#shx`);
+  „Pokaż na mapie” przy sezonie i przycisk „Obraz sezonu” (`openShare("period")`) są w `renderStats`;
+  obrazek sezonu zimą pokazuje tylko dostępne kafelki (dni, km przejechane, max km/h), na mapie nazwy i strzałki między ośrodkami (bez numerów), a pod mapą listę miesiąc + ośrodek w kolejności.

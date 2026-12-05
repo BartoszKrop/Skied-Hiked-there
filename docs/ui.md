@@ -1,0 +1,54 @@
+# Wygląd i decyzje UI (v514+)
+
+- Domyślny motyw to jasny (`skibeen.theme` brak = `light`; „auto” trzeba wybrać).
+  Lista szlaków w karcie huba domyślnie pokazuje wszystkie (`hkMine` = użytkownik wybrał „Tylko moje”).
+  Wizyty w karcie ośrodka są wyświetlane od najnowszej (kolejność danych bez zmian).
+  Pigułka „Obecny wyjazd” nie pokazuje się na liście wyjazdów.
+  Pasek `#instbar` tylko na iOS/Android (na komputerze instrukcja jest w Ustawieniach).
+- v514: chipy aktywnych filtrów na mapie (`#mapfc`) są ukryte;
+  przełącznik nazw (`#znames`, ukryty) jest w „Filtry mapy”;
+  status to wielokrotny wybór `.stch` (`fStat` może być listą „yes,plan”;
+  `passF0`→`passF1`; `stToggle`/`stFromLegend` w `06-list.js` łączą go z legendą).
+  `closeAccount` animuje wyjście (klasa `#acctov.out`, 220 ms).
+  Pełny ekran mapy na telefonie to klasa `body.mfull`. Link do mapy ma tryb: `#u/nick/w|s` (`ROM`).
+  `OUTF.out` = tryb wyjść na mapie, klik w miejsce otwiera `outAt` (`openSheet`→`openSheet1`).
+  Mapa wyboru celu w wyjeździe działa tylko po wybraniu kraju, bez podkładu terenu;
+  ląd rysowany raz (`.tpld`), punkty w `.tppt`. Układ listy wyjazdów używa klas `#trips.tlist/.tpk` zamiast `:has()` (Safari).
+- v516: jeden panel „Profil i ustawienia” (przycisk `#acct`;
+  osobnej zębatki `#gear` nie ma): `openAccount` rysuje `accountCard()` (konto/logowanie) + `settingsCard()` (język, motyw, kolor przycisków, mapa, narzędzia: przewodnik, import, GPX/KML, błąd, odświeżenie, admin;
+  aplikacja; Wyloguj/Usuń konto na dole), `openSettings()` = `openAccount()`.
+  Kolor przycisków: `ACC`/`applyAccent` (`10d`), `skibeen.acc.w|s`, stosowany w `syncBars`.
+  Sekcje „Udostępnij i eksportuj” i „Kopia zapasowa” usunięte ze statystyk (obrazy rankingu/mapy/roku ukryte do dopracowania;
+  został „Obraz sezonu”). Na ≥900 px śnieg/chmury na całej szerokości nagłówka i sylwetka gór (`header::after`).
+  Obraz podglądu linku `og.png` generuje `python3 tools/og.py` (po zmianie podbij `?v=` w meta `og:image`).
+- v517: lista domyślnie „Krajami” (`fSort="c"`, nagłówki `.lch`, kolejność `ctryOrder`, w kraju `geoOrder`);
+  wiersz pokazuje tylko „ostatnio RRRR”; zimą sortowania `mkm`/`mdd` (`stayTot`).
+  Rankingi: `kmavg`, `plr` (polskie) i społeczności `cpl`. Latem data szlaku `visits[id].hd[i]` (`hikeDateEdit`), kafelek „szlaków w tym roku” liczy wg `hd`, a bez daty tylko gdy wszystkie lata miejsca to bieżący rok.
+  Stary rząd `#stchips` usunięty.
+- v518: wyjście ma nowy układ (`outDetail`, klasy `.od*`), godzina i miejsce zbiórki są w `meet` jako „⏰ GG:MM · miejsce”.
+  Powiadomienia o zmianach w wyjeździe sklejają się (`groupNotes`), rozwijają do listy (`SOC.ex`), filtr w nagłówku (`#nflt`).
+  Zakończenie wyjazdu jest wspólne (`finishTrip`: `t.closed`;
+  przed końcem terminu zgody wszystkich w `t.fv`; wizyty zapisuje każdy sobie, `t.finBy`).
+  Zimą szczegółowe oceny `visits[id].rc` (`RCATS`, `catHtml` w `11-sheet.js`).
+  Wymaga `social13.sql` (`trips_notify`, `get_community_km`, `get_place_cat_ratings`).
+- Pułapka: nie nazywaj lokalnych zmiennych `tr` – zasłaniają globalne tłumaczenie `tr()` (w v515–v517 wywalało to widok wyjazdu z rozliczeniem).
+- v519: Pakowanie (`renderPacks`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
+  „＋ Nowa lista” pokazuje wybór (`PKNEW`): z szablonu, jednorazowa pusta lub z podpowiedziami.
+  Mapa MapLibre: odwiedzone kraje mają lekki kolor trybu (warstwa `vis` pod wodą, stonowany kolor, `mlCountries`, szybko zanika przy przybliżaniu, od zoomu 6.5 brak różnicy;
+  obrysy w `src/countries.json` (Natural Earth 10m, klucz = kod kraju, generuje `tools/countries.py`, build robi `assets/countries.<hash>.json`, ładowany leniwie z `CTRY_URL`;
+  po dodaniu nowego kraju do `data.js` wygeneruj plik ponownie)).
+  Po zmianie motywu `mlTheme` ponownie nakłada dane (inaczej znikały kropki).
+- v521: tłumaczenie opinii na żądanie: `tlBtn(tekst)` (koniec `10e-opinions.js`) dodaje „Przetłumacz”, gdy `tlLang` rozpozna inny język (PL/EN/DE/IT) niż ustawiony;
+  usługa MyMemory (darmowy limit dzienny na IP), opisana w `prawne/index.html`.
+  Nowe miejsca z tekstem opinii powinny wołać `tlBtn`.
+- v524: nagłówek ma tryb zima/lato po lewej i okrągłe przyciski po prawej (`#bell`, `#frbtn`, zębatka `#acct` z `GEAR`);
+  jeden wspólny pasek z v522 właściciel odrzucił, nie wracaj do niego.
+  „Profil i ustawienia” to jedna spójna pełnoekranowa strona bez osobnych kart i nagłówków „Konto”/„Ustawienia” (`.fcard.setf`: stały `.fhd`, przewija się `.fbody`;
+  po zalogowaniu na górze profil `.prow`, na dole wylogowanie;
+  `SOC.ov="account"`, systemowe „wstecz” zamyka).
+- v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato);
+  palety „Kolor przycisków” są osobne dla trybów i mają własne odcienie dla jasnego i ciemnego (`ACCM`, `accSwatches` w `10d`).
+  Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
+- v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język;
+  `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja.
+  Sekcje się zwijają (`setFold` w `10g`, na start zwinięte, `skibeen.open`).

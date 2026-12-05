@@ -1,0 +1,32 @@
+# Znajomi, konto, import, eksport (10*)
+
+- Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
+  w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
+  Obserwowani to pełny ekran: klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”;
+  na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
+  „Obserwuj też”; `socNew`), czyszczona przy zamknięciu ekranu w `closeAccount`;
+  plakietka z liczbą `#fbdg` na przycisku `#frbtn` (`updFbdg`, wołana z `updateBell`);
+  powiadomienie `follow`/`friend_ok` otwiera ten ekran od góry;
+  `frLow()` w `03-state.js` = wszyscy obserwowani, używane do rozdzielania opinii znajomych od reszty), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu).
+  `10i-person` (karta osoby `openPerson(nick)`: okno `#pcbg/#pc` z profilem, mapą (`drawMapPanel` na canvasie), statystykami (`pcCalc` liczy z cudzych wizyt bez ruszania globalnych `visits`/`R`), licznikami i listami Obserwujący/Obserwowani oraz przyciskiem obserwowania;
+  wchodzą w nią wszystkie kliknięcia w `.nick` (handler w `10e-opinions`, także nicki w powiadomieniach przez `nFmt`), wiersze listy Obserwowani/wyników szukania i chipy znajomych w karcie miejsca;
+  nagłówek karty ma w jednej linii nick i przycisk Obserwuj/Obserwujesz ✓ (odobserwowanie przez potwierdzenie `dlgBox`), przełącznik Zima/Lato `.pcmw` jest poza przewijaną treścią, kafelki statystyk to równa siatka 3 kolumn (km i max km/h pokazują się, gdy osoba je wpisała lub zaimportowała);
+  karta nie przeładowuje strony, a „Otwórz pełną mapę” woła `openProfile` (przeładowanie z `#u/nick`);
+  jeden wpis w historii `{pc:1}` zamykany systemowym „wstecz”, `PC.pop` chroni przed zamknięciem Obserwowanych w `popstate`;
+  nawigacja osoba→lista→osoba ma stos `PC.stack`; latem huby w karcie są rozwijane do odhaczonych szlaków z ocenami (`pcHub`, `PC.exp`;
+  sam hub nie ma oceny, tylko „w N szlakach”), mapa pokazuje tylko huby z odhaczonymi szlakami, „Najwyżej oceniane” to szlaki (`topT`), a sekcja „Opinie” (`pcOpns`, `PC.opn`) zbiera notatki do odhaczonych szlaków (zimą notatki ośrodków), posortowane oceną i długością;
+  `pcMini` daje podsumowanie osoby w wierszach ekranu Obserwowani, który ma też wiersz „Mój profil” i przycisk „Obserwuj” przy obserwujących, których jeszcze nie obserwujesz).
+  `10h-health-import` (import dni narciarskich z Apple Health: wybór `export.zip`/`export.xml` w Ustawieniach → `openHealthImport`;
+  parser przepływowy `hiScanXml`/`hiParseWorkout` czyta tylko bloki `<Workout>` treningów narciarskich, własny czytnik ZIP `hiZipIndex`/`hiZipStream`;
+  przed rozpoznawaniem `hiDedup` odrzuca puste i prawie identyczne kopie z tego samego czasu, a dni z różnymi dystansami zbiera w `HI.C` (domyślnie: nakładające się → wpis z nazwą, rozłączne → suma;
+  użytkownik wybiera w sekcji „Dni z kilkoma zapisami”, `hiPick`);
+  przyjmuje też pliki GPX i ZIP z GPX (`hiGpxWorkout`, liczy tylko zjazdy), na Androidzie (`hiAndroid`) to główna droga, prędkości powyżej `HI.vmMax` to błąd GPS i są pomijane;
+  kolejność rozpoznawania ośrodka: nazwa z metadanych Ski Tracks `CCMetadataKeyActivityComment` (`hiMatchName`: dokładna, zawieranie, potem po słowach) → trasa GPS (`hiNearest`, `HI.maxKm`;
+  dla nieznanej nazwy `hiByGps` głosuje większością dni) → wyszukiwanie nazwy w Nominatim (`hiSearchNames`, 1 zapytanie/s) → sąsiednie dni (`hiInferDays`, dzień bez nazwy i trasy) → ręczny wybór;
+  każde automatyczne dopasowanie jest opisane w podglądzie (`p.notes`, `g.via`, `day.via`);
+  `hiVisits` skleja dni w wizytę, gdy różnica dat ≤ `HI.gap` = 4 (do 3 dni przerwy);
+  dłuższa przerwa w tym samym miesiącu też domyślnie skleja, ale z pytaniem „Jeden wyjazd / Osobne” (`v.ask`, `HI.split`);
+  `hiApply` zapisuje do `wVisits`, jest idempotentny po `dl[].t`;
+  `hiStayDet` rysuje rozwijane podsumowanie wizyty w karcie ośrodka).
+  Test logiki bez przeglądarki: wczytaj plik do Node (`eval`) ze stubami `WINTER`, `byIdW`, `plur`, `newEntry`, `sortStays`.
+  **`APPV`** jest w `00-boot.js`.

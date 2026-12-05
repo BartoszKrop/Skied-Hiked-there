@@ -1,45 +1,139 @@
 /* === zgłoszenia: szlaki, edycja/dodawanie miejsc, sugestie, panel admina === */
-function openHikeReport(r, h){
-  if (!store.authed) { alert("Zaloguj się, żeby zgłaszać błędy."); return; }
-  const T = [["time", "Zły czas lub dystans"], ["diff", "Zła trudność"], ["close", "Szlak zamknięty / wyłączony"], ["desc", "Błędny opis"], ["name", "Zła nazwa"], ["other", "Inny problem"]], DF = ["łatwa", "średnia", "trudna"];
+function openHikeReport(r, h) {
+  if (!store.authed) {
+    alert("Zaloguj się, żeby zgłaszać błędy.");
+    return;
+  }
+  const T = [
+      ["time", "Zły czas lub dystans"],
+      ["diff", "Zła trudność"],
+      ["close", "Szlak zamknięty / wyłączony"],
+      ["desc", "Błędny opis"],
+      ["name", "Zła nazwa"],
+      ["other", "Inny problem"]
+    ],
+    DF = ["łatwa", "średnia", "trudna"];
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Zgłoś błąd w szlaku</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
     <div class="fld"><label>CO JEST NIE TAK</label><select id="hrt" class="sel">${T.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select></div>
     <div id="hrf"></div>
     <div class="fld"><label id="hrxl">DODATKOWA UWAGA (OPCJONALNIE)</label><textarea id="hrx" class="lin" rows="2" maxlength="80" placeholder="np. zimą szlak bywa zamknięty"></textarea></div><div class="small" id="hrm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="hrc" style="flex:1">Anuluj</button><button class="btn pri" id="hrs" style="flex:2">Wyślij</button></div></div>`;
-  const draw = () => { const k = $("hrt").value; $("hrm").textContent = "";
-    $("hrf").innerHTML = k === "time" ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>PRAWIDŁOWY CZAS</label><input id="hf_t" class="lin" value="${esc(h.t || "")}" placeholder="np. 4–5 h" maxlength="20"></div><div class="fld" style="flex:1"><label>DYSTANS (KM)</label><input id="hf_km" class="lin" inputmode="decimal" value="${h.km || ""}" placeholder="np. 9" maxlength="5"></div></div>`
-      : k === "diff" ? `<div class="fld"><label>PRAWIDŁOWA TRUDNOŚĆ</label><select id="hf_d" class="sel">${DF.map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>`
-      : k === "desc" ? `<div class="fld"><label>PRAWIDŁOWY OPIS</label><textarea id="hf_o" class="lin" rows="4" maxlength="200">${esc(h.o || "")}</textarea></div>`
-      : k === "name" ? `<div class="fld"><label>PRAWIDŁOWA NAZWA</label><input id="hf_n" class="lin" value="${esc(h.n)}" maxlength="70"></div>`
-      : k === "close" ? `<div class="small" style="margin:2px 0 6px">Szlak zostanie ukryty po zatwierdzeniu zgłoszenia.</div>` : "";
-    $("hrxl").textContent = k === "other" ? "OPISZ PROBLEM" : "DODATKOWA UWAGA (OPCJONALNIE)"; };
-  $("hrt").onchange = draw; draw(); $("hrc").onclick = closeAccount;
-  $("hrs").onclick = async () => { const k = $("hrt").value, m = $("hrm"), g = id => ($(id) ? $(id).value.trim() : ""), fix = {k: h.on || h.n}; let lab = T.find(x => x[0] === k)[1];
-    if (k === "time") { const t = g("hf_t"), km = parseFloat(g("hf_km").replace(",", ".")); if (t && t !== (h.t || "")) fix.t = t.slice(0, 20); if (km > 0 && km <= 200 && km !== h.km) fix.km = Math.round(km * 10) / 10; if (!fix.t && !fix.km) { m.textContent = "Wpisz inny czas albo dystans."; return; } }
-    else if (k === "diff") { const d = g("hf_d"); if (!d || d === h.d) { m.textContent = "Wybierz inną trudność niż obecna."; return; } fix.d = d; }
-    else if (k === "desc") { const o = g("hf_o"); if (o.length < 5 || o === (h.o || "")) { m.textContent = "Wpisz poprawiony opis."; return; } fix.o = o.slice(0, 200); }
-    else if (k === "name") { const n = g("hf_n"); if (n.length < 2 || n === h.n) { m.textContent = "Wpisz inną nazwę niż obecna."; return; } fix.n = n.slice(0, 70); }
-    else if (k === "close") fix.del = 1;
-    else if (g("hrx").length < 3) { m.textContent = "Opisz, co jest nie tak."; return; }
-    const hasFix = k !== "other", ex = g("hrx"), tail = hasFix ? "##fix" + JSON.stringify(fix) : "", head = "#id:" + r.id + " · szlak „" + h.n.slice(0, 50) + "”: " + lab, room = 500 - tail.length - head.length - 3;
+  const draw = () => {
+    const k = $("hrt").value;
+    $("hrm").textContent = "";
+    $("hrf").innerHTML =
+      k === "time"
+        ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>PRAWIDŁOWY CZAS</label><input id="hf_t" class="lin" value="${esc(h.t || "")}" placeholder="np. 4–5 h" maxlength="20"></div><div class="fld" style="flex:1"><label>DYSTANS (KM)</label><input id="hf_km" class="lin" inputmode="decimal" value="${h.km || ""}" placeholder="np. 9" maxlength="5"></div></div>`
+        : k === "diff"
+          ? `<div class="fld"><label>PRAWIDŁOWA TRUDNOŚĆ</label><select id="hf_d" class="sel">${DF.map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>`
+          : k === "desc"
+            ? `<div class="fld"><label>PRAWIDŁOWY OPIS</label><textarea id="hf_o" class="lin" rows="4" maxlength="200">${esc(h.o || "")}</textarea></div>`
+            : k === "name"
+              ? `<div class="fld"><label>PRAWIDŁOWA NAZWA</label><input id="hf_n" class="lin" value="${esc(h.n)}" maxlength="70"></div>`
+              : k === "close"
+                ? `<div class="small" style="margin:2px 0 6px">Szlak zostanie ukryty po zatwierdzeniu zgłoszenia.</div>`
+                : "";
+    $("hrxl").textContent = k === "other" ? "OPISZ PROBLEM" : "DODATKOWA UWAGA (OPCJONALNIE)";
+  };
+  $("hrt").onchange = draw;
+  draw();
+  $("hrc").onclick = closeAccount;
+  $("hrs").onclick = async () => {
+    const k = $("hrt").value,
+      m = $("hrm"),
+      g = id => ($(id) ? $(id).value.trim() : ""),
+      fix = { k: h.on || h.n };
+    let lab = T.find(x => x[0] === k)[1];
+    if (k === "time") {
+      const t = g("hf_t"),
+        km = parseFloat(g("hf_km").replace(",", "."));
+      if (t && t !== (h.t || "")) fix.t = t.slice(0, 20);
+      if (km > 0 && km <= 200 && km !== h.km) fix.km = Math.round(km * 10) / 10;
+      if (!fix.t && !fix.km) {
+        m.textContent = "Wpisz inny czas albo dystans.";
+        return;
+      }
+    } else if (k === "diff") {
+      const d = g("hf_d");
+      if (!d || d === h.d) {
+        m.textContent = "Wybierz inną trudność niż obecna.";
+        return;
+      }
+      fix.d = d;
+    } else if (k === "desc") {
+      const o = g("hf_o");
+      if (o.length < 5 || o === (h.o || "")) {
+        m.textContent = "Wpisz poprawiony opis.";
+        return;
+      }
+      fix.o = o.slice(0, 200);
+    } else if (k === "name") {
+      const n = g("hf_n");
+      if (n.length < 2 || n === h.n) {
+        m.textContent = "Wpisz inną nazwę niż obecna.";
+        return;
+      }
+      fix.n = n.slice(0, 70);
+    } else if (k === "close") fix.del = 1;
+    else if (g("hrx").length < 3) {
+      m.textContent = "Opisz, co jest nie tak.";
+      return;
+    }
+    const hasFix = k !== "other",
+      ex = g("hrx"),
+      tail = hasFix ? "##fix" + JSON.stringify(fix) : "",
+      head = "#id:" + r.id + " · szlak „" + h.n.slice(0, 50) + "”: " + lab,
+      room = 500 - tail.length - head.length - 3;
     const note = head + (ex && room > 8 ? " — " + ex.slice(0, room) : "") + tail;
-    $("hrs").disabled = true; m.textContent = "Wysyłam…";
-    try { const ins = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: "s", name: ("Szlak do poprawy: " + r.n).slice(0, 120), country: "", note}); if (ins && ins.error) throw ins.error; closeAccount(); toast("Dzięki! Zgłoszenie wysłane ✓"); } catch (e) { $("hrs").disabled = false; m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90); } };
+    $("hrs").disabled = true;
+    m.textContent = "Wysyłam…";
+    try {
+      const ins = await store.sb.from("suggestions").insert({
+        user_id: store.uid,
+        username: (store.prof && store.prof.username) || store.name || "",
+        mode: "s",
+        name: ("Szlak do poprawy: " + r.n).slice(0, 120),
+        country: "",
+        note
+      });
+      if (ins && ins.error) throw ins.error;
+      closeAccount();
+      toast("Dzięki! Zgłoszenie wysłane ✓");
+    } catch (e) {
+      $("hrs").disabled = false;
+      m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90);
+    }
+  };
 }
-function askTosia(what){
+function askTosia(what) {
   const t = prompt(what + "\n\nTo nieodwracalnie zmienia dane u wszystkich. Aby potwierdzić, wpisz imię psa małymi literami:");
-  if (t === null) return false; if (t.trim() !== "tosia") { alert("Niepoprawne słowo. Nic nie zmieniono."); return false; } return true;
+  if (t === null) return false;
+  if (t.trim() !== "tosia") {
+    alert("Niepoprawne słowo. Nic nie zmieniono.");
+    return false;
+  }
+  return true;
 }
-async function ovrApply(r, mode, mutate){
-  const oid = "ovr:" + r.id; let prev = null; try { const pv = await store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle(); prev = pv && pv.data && pv.data.data; } catch(e){}
+async function ovrApply(r, mode, mutate) {
+  const oid = "ovr:" + r.id;
+  let prev = null;
+  try {
+    const pv = await store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle();
+    prev = pv && pv.data && pv.data.data;
+  } catch (e) {}
   const data = mutate(Object.assign({}, prev || {}));
-  const dl = await store.sb.from("extra_places").delete().eq("id", oid); if (dl && dl.error) throw dl.error;
-  const ins = await store.sb.from("extra_places").insert({id: oid, mode, data}); if (ins && ins.error) throw ins.error;
-  applyExtra([{id: oid, mode, data}]); try { localStorage.removeItem("skibeen.extra"); } catch(e){}
+  const dl = await store.sb.from("extra_places").delete().eq("id", oid);
+  if (dl && dl.error) throw dl.error;
+  const ins = await store.sb.from("extra_places").insert({ id: oid, mode, data });
+  if (ins && ins.error) throw ins.error;
+  applyExtra([{ id: oid, mode, data }]);
+  try {
+    localStorage.removeItem("skibeen.extra");
+  } catch (e) {}
 }
-function openAddHike(r, pre){
-  const p = pre || {}, adm = !!store.admin;
+function openAddHike(r, pre) {
+  const p = pre || {},
+    adm = !!store.admin;
   ovBox().innerHTML = `<div class="card"><h3>Dodaj szlak: ${esc(r.n)}</h3><div class="sub">${adm ? "Jako admin dodajesz od razu, bez zatwierdzania." : "Zgłoszenie trafi do zatwierdzenia."}</div>
     <div class="fld"><label>NAZWA SZLAKU</label><input id="ahn" class="lin" value="${esc(p.n || "")}"></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>TRUDNOŚĆ</label><select id="ahd" class="sel"><option>łatwa</option><option ${p.d === "średnia" || !p.d ? "selected" : ""}>średnia</option><option ${p.d === "trudna" ? "selected" : ""}>trudna</option></select></div><div class="fld" style="flex:1"><label>CZAS</label><input id="aht" class="lin" placeholder="np. 3–4 h" value="${esc(p.t || "")}"></div></div>
@@ -48,119 +142,562 @@ function openAddHike(r, pre){
     <div style="display:flex;gap:8px"><button class="btn pri" id="ahsave" style="flex:1">${adm ? "Dodaj" : "Wyślij"}</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div></div>`;
   $("lclose").onclick = closeAccount;
   $("ahsave").onclick = async () => {
-    const m = $("ahm"), h = {n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: ""};
-    if (h.n.length < 2) { m.textContent = "Wpisz nazwę szlaku."; return; }
-    $("ahsave").disabled = true; m.textContent = "Zapisuję…";
+    const m = $("ahm"),
+      h = { n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: "" };
+    if (h.n.length < 2) {
+      m.textContent = "Wpisz nazwę szlaku.";
+      return;
+    }
+    $("ahsave").disabled = true;
+    m.textContent = "Zapisuję…";
     try {
-      if (adm) { const oid = "ovr:" + r.id; let prev = null; try { const pv = await store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle(); prev = pv && pv.data && pv.data.data; } catch(e){}
-        const data = Object.assign({}, prev || {}, {addHikes: [...((prev && prev.addHikes) || []), h]});
-        const dl = await store.sb.from("extra_places").delete().eq("id", oid); if (dl && dl.error) throw dl.error;
-        const ins = await store.sb.from("extra_places").insert({id: oid, mode: "s", data}); if (ins && ins.error) throw ins.error;
-        applyExtra([{id: oid, mode: "s", data: {addHikes: [h]}}]); if (p.sid) await store.sb.from("suggestions").delete().eq("id", p.sid);
-        try { localStorage.removeItem("skibeen.extra"); } catch(e){} renderAll(); m.textContent = "Dodano ✓"; }
-      else { const ins = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: "s", name: ("Szlak: " + r.n).slice(0, 120), country: "", note: ("#id:" + r.id + " · szlak: " + [h.n, h.d, h.t, h.o].join("; ")).slice(0, 500)}); if (ins && ins.error) throw ins.error; m.textContent = "Dzięki! Zgłoszenie wysłane ✓"; $("ahsave").style.display = "none"; return; }
+      if (adm) {
+        const oid = "ovr:" + r.id;
+        let prev = null;
+        try {
+          const pv = await store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle();
+          prev = pv && pv.data && pv.data.data;
+        } catch (e) {}
+        const data = Object.assign({}, prev || {}, { addHikes: [...((prev && prev.addHikes) || []), h] });
+        const dl = await store.sb.from("extra_places").delete().eq("id", oid);
+        if (dl && dl.error) throw dl.error;
+        const ins = await store.sb.from("extra_places").insert({ id: oid, mode: "s", data });
+        if (ins && ins.error) throw ins.error;
+        applyExtra([{ id: oid, mode: "s", data: { addHikes: [h] } }]);
+        if (p.sid) await store.sb.from("suggestions").delete().eq("id", p.sid);
+        try {
+          localStorage.removeItem("skibeen.extra");
+        } catch (e) {}
+        renderAll();
+        m.textContent = "Dodano ✓";
+      } else {
+        const ins = await store.sb.from("suggestions").insert({
+          user_id: store.uid,
+          username: (store.prof && store.prof.username) || store.name || "",
+          mode: "s",
+          name: ("Szlak: " + r.n).slice(0, 120),
+          country: "",
+          note: ("#id:" + r.id + " · szlak: " + [h.n, h.d, h.t, h.o].join("; ")).slice(0, 500)
+        });
+        if (ins && ins.error) throw ins.error;
+        m.textContent = "Dzięki! Zgłoszenie wysłane ✓";
+        $("ahsave").style.display = "none";
+        return;
+      }
       setTimeout(closeAccount, 500);
-    } catch(e){ $("ahsave").disabled = false; m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90); }
+    } catch (e) {
+      $("ahsave").disabled = false;
+      m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90);
+    }
   };
 }
-async function adminHidePlace(r){
+async function adminHidePlace(r) {
   if (!askTosia("Usunięcie miejsca: " + r.n)) return;
-  try { const ins = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: MODE, name: ("Usunięcie miejsca: " + r.n).slice(0, 120), country: "", note: ("#id:" + r.id + " · usuń miejsce").slice(0, 500)}); if (ins && ins.error) throw ins.error;
-    closeSheet(); alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
-  } catch(e){ alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90)); }
+  try {
+    const ins = await store.sb.from("suggestions").insert({
+      user_id: store.uid,
+      username: (store.prof && store.prof.username) || store.name || "",
+      mode: MODE,
+      name: ("Usunięcie miejsca: " + r.n).slice(0, 120),
+      country: "",
+      note: ("#id:" + r.id + " · usuń miejsce").slice(0, 500)
+    });
+    if (ins && ins.error) throw ins.error;
+    closeSheet();
+    alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
+  } catch (e) {
+    alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
+  }
 }
-function openEditPlace(r, pre){
-  const W = MODE === "w", p = pre || {};
+function openEditPlace(r, pre) {
+  const W = MODE === "w",
+    p = pre || {};
   ovBox().innerHTML = `<div class="card"><h3>Edytuj: ${esc(r.n)}</h3><div class="sub">Zmiana jest widoczna u wszystkich użytkowników.</div>
     <div class="fld"><label>NAZWA</label><input id="epn" class="lin" value="${esc(p.n || r.n)}"></div>
-    ${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="epk" class="lin" inputmode="decimal" value="${p.k !== "" && p.k != null ? p.k : Math.round(r.k * 10) / 10}"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M</label><input id="epe" class="lin" inputmode="numeric" value="${p.e !== "" && p.e != null ? p.e : (r.e || "")}"></div></div><div class="fld"><label>STRONA OŚRODKA (URL)</label><input id="epw" class="lin" value="${esc(r.w || "")}" placeholder="https://…"></div><div class="fld"><label>KATEGORIA CEN</label><select id="ept" class="sel"><option value="0">Automatyczna (szacunek)</option>${[1,2,3,4].map(i => `<option value="${i}" ${r.pt === i ? "selected" : ""}>${"$".repeat(i)} ${PT_NAMES[i]}</option>`).join("")}</select></div>` : ""}
+    ${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="epk" class="lin" inputmode="decimal" value="${p.k !== "" && p.k != null ? p.k : Math.round(r.k * 10) / 10}"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M</label><input id="epe" class="lin" inputmode="numeric" value="${p.e !== "" && p.e != null ? p.e : r.e || ""}"></div></div><div class="fld"><label>STRONA OŚRODKA (URL)</label><input id="epw" class="lin" value="${esc(r.w || "")}" placeholder="https://…"></div><div class="fld"><label>KATEGORIA CEN</label><select id="ept" class="sel"><option value="0">Automatyczna (szacunek)</option>${[1, 2, 3, 4].map(i => `<option value="${i}" ${r.pt === i ? "selected" : ""}>${"$".repeat(i)} ${PT_NAMES[i]}</option>`).join("")}</select></div>` : ""}
     <div class="small" id="epm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="epsave" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div>
     <button class="btn sm" id="eprev" style="margin-top:8px;width:100%">Przywróć oryginalne dane</button></div>`;
-  $("lclose").onclick = () => { try { closeAccount(); } catch (e) {} const ov = $("acctov"); if (ov) { ov.style.display = "none"; ov.classList.remove("in", "out"); } };
-  const tmo = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error("serwer nie odpowiada, spróbuj ponownie")), ms || 15000))]);
-  const done = async () => { try { localStorage.removeItem("skibeen.extra"); } catch(e){} buildCountrySelect(); buildDots(); renderAll(); };
-  $("epsave").onclick = async () => {
-    const m = $("epm"), n = $("epn").value.trim().slice(0, 120); if (n.length < 2) { m.textContent = "Wpisz nazwę."; return; }
-    const data = {n}; if (W) { const k = parseFloat($("epk").value.replace(",", ".")), e = parseInt($("epe").value), w = $("epw").value.trim(); if (k >= 0) data.k = k; if (e >= 0) data.e = e; if (/^https?:\/\//i.test(w)) data.w = w; data.pt = +($("ept") && $("ept").value) || 0; }
-    $("epsave").disabled = true; m.textContent = "Zapisuję…";
-    try { const oid = "ovr:" + r.id; let prevOv = null; try { const pv = await tmo(store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle()); prevOv = pv && pv.data && pv.data.data; } catch(e){} const d = await tmo(store.sb.from("extra_places").delete().eq("id", oid)); if (d && d.error) throw d.error;
-      const ins = await tmo(store.sb.from("extra_places").insert({id: oid, mode: W ? "w" : "s", data: Object.assign({}, prevOv || {}, data)})); if (ins && ins.error) throw ins.error;
-      applyExtra([{id: oid, mode: W ? "w" : "s", data}]); if (p.sid) await store.sb.from("suggestions").delete().eq("id", p.sid);
-      m.textContent = "Zapisano ✓"; try { await done(); } catch (e) {} setTimeout($("lclose").onclick, 500); }
-    catch(e){ $("epsave").disabled = false; m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90); }
+  $("lclose").onclick = () => {
+    try {
+      closeAccount();
+    } catch (e) {}
+    const ov = $("acctov");
+    if (ov) {
+      ov.style.display = "none";
+      ov.classList.remove("in", "out");
+    }
   };
-  $("eprev").onclick = async () => { if (!(await appConfirm("Usunąć wszystkie Twoje zmiany tego miejsca? Po odświeżeniu wróci oryginał."))) return; try { await store.sb.from("extra_places").delete().eq("id", "ovr:" + r.id); try { localStorage.removeItem("skibeen.extra"); } catch(e){} $("epm").textContent = "Przywrócono. Odśwież stronę (przycisk w koncie)."; } catch(e){ $("epm").textContent = "Błąd."; } };
+  const tmo = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error("serwer nie odpowiada, spróbuj ponownie")), ms || 15000))]);
+  const done = async () => {
+    try {
+      localStorage.removeItem("skibeen.extra");
+    } catch (e) {}
+    buildCountrySelect();
+    buildDots();
+    renderAll();
+  };
+  $("epsave").onclick = async () => {
+    const m = $("epm"),
+      n = $("epn").value.trim().slice(0, 120);
+    if (n.length < 2) {
+      m.textContent = "Wpisz nazwę.";
+      return;
+    }
+    const data = { n };
+    if (W) {
+      const k = parseFloat($("epk").value.replace(",", ".")),
+        e = parseInt($("epe").value),
+        w = $("epw").value.trim();
+      if (k >= 0) data.k = k;
+      if (e >= 0) data.e = e;
+      if (/^https?:\/\//i.test(w)) data.w = w;
+      data.pt = +($("ept") && $("ept").value) || 0;
+    }
+    $("epsave").disabled = true;
+    m.textContent = "Zapisuję…";
+    try {
+      const oid = "ovr:" + r.id;
+      let prevOv = null;
+      try {
+        const pv = await tmo(store.sb.from("extra_places").select("data").eq("id", oid).maybeSingle());
+        prevOv = pv && pv.data && pv.data.data;
+      } catch (e) {}
+      const d = await tmo(store.sb.from("extra_places").delete().eq("id", oid));
+      if (d && d.error) throw d.error;
+      const ins = await tmo(store.sb.from("extra_places").insert({ id: oid, mode: W ? "w" : "s", data: Object.assign({}, prevOv || {}, data) }));
+      if (ins && ins.error) throw ins.error;
+      applyExtra([{ id: oid, mode: W ? "w" : "s", data }]);
+      if (p.sid) await store.sb.from("suggestions").delete().eq("id", p.sid);
+      m.textContent = "Zapisano ✓";
+      try {
+        await done();
+      } catch (e) {}
+      setTimeout($("lclose").onclick, 500);
+    } catch (e) {
+      $("epsave").disabled = false;
+      m.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90);
+    }
+  };
+  $("eprev").onclick = async () => {
+    if (!(await appConfirm("Usunąć wszystkie Twoje zmiany tego miejsca? Po odświeżeniu wróci oryginał."))) return;
+    try {
+      await store.sb
+        .from("extra_places")
+        .delete()
+        .eq("id", "ovr:" + r.id);
+      try {
+        localStorage.removeItem("skibeen.extra");
+      } catch (e) {}
+      $("epm").textContent = "Przywrócono. Odśwież stronę (przycisk w koncie).";
+    } catch (e) {
+      $("epm").textContent = "Błąd.";
+    }
+  };
 }
-function openSuggest(q, fix){
+function openSuggest(q, fix) {
   const W = MODE === "w";
-  if (!store.authed) { ovBox().innerHTML = `<div class="card"><h3>Zgłoś brakujące miejsce</h3><div class="sub">Zaloguj się, żeby zgłosić miejsce.</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`; $("lclose").onclick = closeAccount; return; }
+  if (!store.authed) {
+    ovBox().innerHTML = `<div class="card"><h3>Zgłoś brakujące miejsce</h3><div class="sub">Zaloguj się, żeby zgłosić miejsce.</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+    $("lclose").onclick = closeAccount;
+    return;
+  }
   ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn pri" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div>${fix ? "" : `<button type="button" class="wpskip" id="sgman" style="margin:4px 0 0;text-align:left">Wpisz współrzędne ręcznie</button><div id="sgxy" style="display:none;gap:8px;margin-top:6px"><input id="sgy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1"><input id="sgx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1"></div>`}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
-  if (fix) { const f = document.createElement("div"); f.className = "fld"; f.innerHTML = `<label>NOWA NAZWA (OPCJONALNIE)</label><input id="sgnn" class="lin" placeholder="np. poprawna nazwa ośrodka">`; $("sgt").parentElement.before(f); }
+  if (fix) {
+    const f = document.createElement("div");
+    f.className = "fld";
+    f.innerHTML = `<label>NOWA NAZWA (OPCJONALNIE)</label><input id="sgnn" class="lin" placeholder="np. poprawna nazwa ośrodka">`;
+    $("sgt").parentElement.before(f);
+  }
   $("lclose").onclick = closeAccount;
   let xy = null;
-  const sgFind = async () => { const nq = $("sgn").value.trim(), res = $("sgres"); if (nq.length < 2) return; res.textContent = "Szukam…"; xy = null;
-    try { const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=pl&q=" + encodeURIComponent(nq)); const j = await r.json();
-      if (!j.length) { res.textContent = "Nic nie znaleziono. Wpisz nazwę i kraj ręcznie."; return; }
-      res.innerHTML = j.map((p, k) => `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 100))}</span><button type="button" class="btn sm pri sguse" data-k="${k}">To to</button></div>`).join("");
-      res.querySelectorAll(".sguse").forEach(b => b.onclick = () => { const p = j[+b.dataset.k], a = p.address || {}; xy = {lat: (+p.lat).toFixed(4), lon: (+p.lon).toFixed(4), cc: String(a.country_code || "").toUpperCase()};
-        if (p.name) $("sgn").value = p.name; $("sgc").value = [a.country, a.state || a.region || a.county].filter(Boolean).join(", ").slice(0, 120); res.textContent = "Wybrano: " + String(p.display_name).slice(0, 90) + " ✓"; });
-    } catch (e) { res.textContent = "Nie udało się połączyć. Wpisz nazwę i kraj ręcznie."; } };
-  if ($("sgman")) $("sgman").onclick = () => { const b = $("sgxy"); b.style.display = b.style.display === "none" ? "flex" : "none"; if (b.style.display === "flex") $("sgy").focus(); };
-  const manXY = () => { if (!$("sgy")) return null; const y = parseFloat($("sgy").value.replace(",", ".")), x = parseFloat($("sgx").value.replace(",", ".")); return (isFinite(y) && isFinite(x) && Math.abs(y) <= 90 && Math.abs(x) <= 180) ? {lat: y.toFixed(4), lon: x.toFixed(4), cc: "", man: 1} : null; };
-  if ($("sgfind")) { $("sgfind").onclick = sgFind; $("sgn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); sgFind(); } }); }
+  const sgFind = async () => {
+    const nq = $("sgn").value.trim(),
+      res = $("sgres");
+    if (nq.length < 2) return;
+    res.textContent = "Szukam…";
+    xy = null;
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=pl&q=" + encodeURIComponent(nq));
+      const j = await r.json();
+      if (!j.length) {
+        res.textContent = "Nic nie znaleziono. Wpisz nazwę i kraj ręcznie.";
+        return;
+      }
+      res.innerHTML = j
+        .map(
+          (p, k) =>
+            `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 100))}</span><button type="button" class="btn sm pri sguse" data-k="${k}">To to</button></div>`
+        )
+        .join("");
+      res.querySelectorAll(".sguse").forEach(
+        b =>
+          (b.onclick = () => {
+            const p = j[+b.dataset.k],
+              a = p.address || {};
+            xy = { lat: (+p.lat).toFixed(4), lon: (+p.lon).toFixed(4), cc: String(a.country_code || "").toUpperCase() };
+            if (p.name) $("sgn").value = p.name;
+            $("sgc").value = [a.country, a.state || a.region || a.county].filter(Boolean).join(", ").slice(0, 120);
+            res.textContent = "Wybrano: " + String(p.display_name).slice(0, 90) + " ✓";
+          })
+      );
+    } catch (e) {
+      res.textContent = "Nie udało się połączyć. Wpisz nazwę i kraj ręcznie.";
+    }
+  };
+  if ($("sgman"))
+    $("sgman").onclick = () => {
+      const b = $("sgxy");
+      b.style.display = b.style.display === "none" ? "flex" : "none";
+      if (b.style.display === "flex") $("sgy").focus();
+    };
+  const manXY = () => {
+    if (!$("sgy")) return null;
+    const y = parseFloat($("sgy").value.replace(",", ".")),
+      x = parseFloat($("sgx").value.replace(",", "."));
+    return isFinite(y) && isFinite(x) && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? { lat: y.toFixed(4), lon: x.toFixed(4), cc: "", man: 1 } : null;
+  };
+  if ($("sgfind")) {
+    $("sgfind").onclick = sgFind;
+    $("sgn").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sgFind();
+      }
+    });
+  }
   $("sgsend").onclick = async () => {
-    const n = $("sgn").value.trim(), m = $("sgm"); if (n.length < 2) { m.textContent = "Wpisz nazwę."; return; }
-    if (fix && !($("sgk") && $("sgk").value.trim()) && !($("sge") && $("sge").value.trim()) && !($("sgnn") && $("sgnn").value.trim()) && !$("sgt").value.trim()) { m.textContent = "Wpisz nową nazwę, poprawne km, wysokość albo uwagę."; return; }
-    $("sgsend").disabled = true; m.textContent = "Wysyłam…";
-    try { const r = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: MODE, name: (fix ? "Poprawka: " : "") + n.slice(0,112), country: $("sgc").value.trim().slice(0,120), note: [fix ? "#id:" + fix.id : "", ($("sgnn") && $("sgnn").value.trim()) ? "nazwa: " + $("sgnn").value.trim().slice(0,100) : "", (W && $("sgk") && $("sgk").value.trim()) ? "km: " + $("sgk").value.trim().replace(",", ".") : "", (W && $("sge") && $("sge").value.trim()) ? "wys.: " + $("sge").value.trim() + " m" : "", (() => { const c = fix ? null : (manXY() || xy); return c ? "#xy:" + c.lat + "," + c.lon + (c.cc ? " #cc:" + c.cc : "") + (c.man ? " #src:manual" : " #src:auto") : ""; })(), $("sgt").value.trim()].filter(Boolean).join(" · ").slice(0,500)});
-      if (r && r.error) throw r.error; m.textContent = "Dzięki! Zgłoszenie wysłane ✓"; $("sgsend").style.display = "none"; }
-    catch(e){ $("sgsend").disabled = false; m.textContent = "Nie udało się wysłać: " + String((e && e.message) || e).slice(0,80); }
+    const n = $("sgn").value.trim(),
+      m = $("sgm");
+    if (n.length < 2) {
+      m.textContent = "Wpisz nazwę.";
+      return;
+    }
+    if (
+      fix &&
+      !($("sgk") && $("sgk").value.trim()) &&
+      !($("sge") && $("sge").value.trim()) &&
+      !($("sgnn") && $("sgnn").value.trim()) &&
+      !$("sgt").value.trim()
+    ) {
+      m.textContent = "Wpisz nową nazwę, poprawne km, wysokość albo uwagę.";
+      return;
+    }
+    $("sgsend").disabled = true;
+    m.textContent = "Wysyłam…";
+    try {
+      const r = await store.sb.from("suggestions").insert({
+        user_id: store.uid,
+        username: (store.prof && store.prof.username) || store.name || "",
+        mode: MODE,
+        name: (fix ? "Poprawka: " : "") + n.slice(0, 112),
+        country: $("sgc").value.trim().slice(0, 120),
+        note: [
+          fix ? "#id:" + fix.id : "",
+          $("sgnn") && $("sgnn").value.trim() ? "nazwa: " + $("sgnn").value.trim().slice(0, 100) : "",
+          W && $("sgk") && $("sgk").value.trim() ? "km: " + $("sgk").value.trim().replace(",", ".") : "",
+          W && $("sge") && $("sge").value.trim() ? "wys.: " + $("sge").value.trim() + " m" : "",
+          (() => {
+            const c = fix ? null : manXY() || xy;
+            return c ? "#xy:" + c.lat + "," + c.lon + (c.cc ? " #cc:" + c.cc : "") + (c.man ? " #src:manual" : " #src:auto") : "";
+          })(),
+          $("sgt").value.trim()
+        ]
+          .filter(Boolean)
+          .join(" · ")
+          .slice(0, 500)
+      });
+      if (r && r.error) throw r.error;
+      m.textContent = "Dzięki! Zgłoszenie wysłane ✓";
+      $("sgsend").style.display = "none";
+    } catch (e) {
+      $("sgsend").disabled = false;
+      m.textContent = "Nie udało się wysłać: " + String((e && e.message) || e).slice(0, 80);
+    }
   };
 }
-async function openAdmin(){
-  ovBox().innerHTML = `<div class="card"><h3>Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`; $("lclose").onclick = closeAccount; $("anew").onclick = () => openAddPlace(null);
-  try { const ex = await store.sb.from("extra_places").select("id,mode,data,created_at").order("created_at", {ascending: false}).limit(20); if (!ex.error && (ex.data || []).length) { $("aex").innerHTML = `<details style="margin:10px 0"><summary class="small" style="font-weight:700;cursor:pointer;padding:6px 2px">Historia zmian (ostatnie ${ex.data.length}) ▾</summary>` + ex.data.map(x => { const ov = String(x.id).startsWith("ovr:"); return `<div class="frow"><span>${ov ? (x.data.hidden ? "🚫 ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`; }).join("") + "</details>"; document.querySelectorAll(".aexdel").forEach(b => b.onclick = async () => { if (!confirm(b.dataset.ov ? "Cofnąć tę zmianę? Oryginalne dane wrócą po odświeżeniu strony." : "Usunąć to miejsce z bazy? Zniknie u wszystkich.")) return; b.disabled = true; const d = await store.sb.from("extra_places").delete().eq("id", b.dataset.id); if (!(d && d.error)) { try { localStorage.removeItem("skibeen.extra"); } catch(e){} b.closest(".frow").remove(); } }); } } catch(e){}
-  try { const r = await store.sb.from("suggestions").select("*").order("created_at", {ascending: false}).limit(200); if (r.error) throw r.error;
-    const a = r.data || [], box = $("adl");
-    const fixOf = x => { const n = x.note || "", i = n.indexOf("##fix"); if (i < 0) return null; try { return JSON.parse(n.slice(i + 5)); } catch (e) { return null; } };
-    const pidOf = x => { const m = /#id:(\S+)/.exec(x.note || ""); return m ? m[1] : ""; };
-    const pfOf = x => { const n = x.note || "", mk = /km:\s*([\d.,]+)/i.exec(n), me = /wys\.?:\s*(\d+)/i.exec(n), mn = /nazwa:\s*([^·]+)/i.exec(n), id = pidOf(x), rr = id && (byIdW[id] || byIdS[id]); if (!rr) return null; const o = {rr}; if (mn && mn[1].trim()) o.n = mn[1].trim().slice(0, 100); if (mk) { const k = parseFloat(mk[1].replace(",", ".")); if (k > 0 && k < 5000) o.k = k; } if (me) { const e = parseInt(me[1]); if (e > 0 && e < 9000) o.e = e; } return (o.n || o.k != null || o.e != null) ? o : null; };
-    const DL = {t: "Czas", km: "Dystans", d: "Trudność", o: "Opis", n: "Nazwa"};
-    const dif = (lab, a, b) => `<div><span class="small">${lab}:</span> <s>${esc(String(a == null || a === "" ? "—" : a))}</s> → <b>${esc(String(b))}</b></div>`;
-    const rowAcc = x => { let kind = "", lines = "", title = "";
-      if (/^Szlak do poprawy:/.test(x.name)) { const f = fixOf(x), rr = byIdS[pidOf(x)]; if (!f) return ""; const h = rr && rr.hikes && rr.hikes.find(z => (z.on || z.n) === f.k && !z.del); title = "Szlak „" + (h ? h.n : f.k) + "” · " + (rr ? rr.n : "?");
-        if (!h) { kind = "stale"; lines = `<div class="small">Nie znaleziono tego szlaku (zmieniony lub usunięty).</div>`; } else { kind = "hf"; lines = f.del ? `<div><b>Zamknąć i ukryć ten szlak</b></div>` : ["t", "km", "d", "o", "n"].filter(k => f[k] != null).map(k => dif(DL[k], h[k], f[k])).join(""); } }
-      else if (/^Poprawka:/.test(x.name)) { const q = pfOf(x); if (!q) return ""; kind = "pf"; title = q.rr.n; lines = (q.n ? dif("Nazwa", q.rr.n, q.n) : "") + (q.k != null && byIdW[q.rr.id] ? dif("Km tras", Math.round(q.rr.k * 10) / 10, q.k) : "") + (q.e != null && byIdW[q.rr.id] ? dif("Wysokość", q.rr.e ? q.rr.e + " m" : "", q.e + " m") : ""); if (!lines) return ""; }
-      else return "";
-      const n0 = String(x.note || ""), ex = (/ — ([^#]*?)(##fix|$)/.exec(n0) || [])[1];
-      return `<div class="frow" style="align-items:flex-start" data-id="${esc(x.id)}"><div style="min-width:0"><b>${esc(title)}</b> <span class="small">${x.mode === "s" ? "lato" : "zima"}</span><div class="afd">${lines}</div>${ex && ex.trim() ? `<div class="small">Uwaga: ${esc(ex.trim())}</div>` : ""}<div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column">${kind === "stale" ? "" : `<button class="btn sm pri aacc" data-i="${esc(x.id)}">Akceptuj</button>`}<button class="btn sm bad adel" data-id="${esc(x.id)}">Odrzuć</button></span></div>`; };
-    const acceptSg = async x => { if (/^Szlak do poprawy:/.test(x.name)) { const f = fixOf(x), rr = byIdS[pidOf(x)]; if (!f || !rr) throw new Error("brak szlaku");
-        if (f.del) { if (!(await appConfirm("Zamknąć i ukryć ten szlak u wszystkich?"))) return false; await ovrApply(rr, "s", d => { d.delHikes = [...(d.delHikes || []), f.k]; return d; }); }
-        else { const e = {}; if (f.t) e.t = String(f.t).slice(0, 20); if (f.km > 0 && f.km <= 200) e.km = +f.km; if (["łatwa", "średnia", "trudna"].includes(f.d)) e.d = f.d; if (f.o) e.o = String(f.o).slice(0, 200); if (f.n) e.n = String(f.n).slice(0, 70); await ovrApply(rr, "s", d => { d.editHikes = Object.assign({}, d.editHikes); d.editHikes[f.k] = Object.assign({}, d.editHikes[f.k], e); return d; }); } }
-      else { const q = pfOf(x); if (!q) throw new Error("brak miejsca"); const mode = byIdW[q.rr.id] ? "w" : "s"; await ovrApply(q.rr, mode, d => { if (q.n) d.n = q.n; if (mode === "w") { if (q.k != null) d.k = q.k; if (q.e != null) d.e = q.e; } return d; }); }
-      await store.sb.from("suggestions").delete().eq("id", x.id); return true; };
-    box.innerHTML = a.length ? a.map(x => rowAcc(x) || `<div class="frow" style="align-items:flex-start" data-id="${esc(x.id)}"><div style="min-width:0"><b>${esc(x.name)}</b> <span class="small">${x.mode === "s" ? "lato" : "zima"}${x.country ? " · " + esc(x.country) : ""}</span>${x.note ? `<div class="small" style="white-space:pre-wrap">${esc(String(x.note).replace(/ ?#(xy|cc|src):\S+/g, "").trim())}</div>` : ""}${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : "📍 współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--accent)">Znajdź na mapie ↗</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0,10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`).join("") : "Brak zgłoszeń.";
-    box.querySelectorAll(".aacc").forEach(b => b.onclick = async () => { const x = a.find(y => String(y.id) === b.dataset.i); b.disabled = true;
-      try { const ok = await acceptSg(x); if (ok === false) { b.disabled = false; return; } try { localStorage.removeItem("skibeen.extra"); } catch (e) {} buildCountrySelect(); buildDots(); renderAll(); b.closest(".frow").remove(); toast("Zaakceptowano ✓"); }
-      catch (e) { b.disabled = false; alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90)); } });
-    box.querySelectorAll(".afix").forEach(b => b.onclick = () => { const x = a.find(y => String(y.id) === b.dataset.i), pid = /#id:(\S+)/.exec(x.note || ""), mk = /km:\s*([\d.,]+)/i.exec(x.note || ""), me = /wys\.?:\s*(\d+)/i.exec(x.note || ""), mn = /nazwa:\s*([^·]+)/i.exec(x.note || "");
-      const rr = pid && (byIdW[pid[1]] || byIdS[pid[1]]); if (!rr) { alert("Nie znaleziono tego miejsca. Popraw ręcznie lub usuń zgłoszenie."); return; }
-      openEditPlace(rr, {n: mn ? mn[1].trim() : "", k: mk ? parseFloat(mk[1].replace(",", ".")) : "", e: me ? parseInt(me[1]) : "", sid: x.id}); });
-    box.querySelectorAll(".ahk").forEach(b => b.onclick = () => { const x = a.find(y => String(y.id) === b.dataset.i), pid = /#id:(\S+)/.exec(x.note || ""), t = /szlak:\s*(.*)$/i.exec(x.note || ""), rr = pid && byIdS[pid[1]]; if (!rr || !t) { alert("Nie znaleziono miejsca lub szlaku."); return; }
-      const q = t[1].split(";").map(z => z.trim()); const prevM = MODE; openAddHike(rr, {n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), sid: x.id}); });
-    box.querySelectorAll(".adok").forEach(b => b.onclick = async () => { const x = a.find(y => String(y.id) === b.dataset.i), pid = /#id:(\S+)/.exec(x.note || ""), th = /usuń szlak:\s*(.*)$/i.exec(x.note || ""), isP = /usuń miejsce/i.test(x.note || "");
-      const isS = /^Usunięcie szlaku/.test(x.name), rr = pid && (isS ? byIdS[pid[1]] : (byIdW[pid[1]] || byIdS[pid[1]])); if (!rr || (isS && !th)) { alert("Nie znaleziono miejsca lub szlaku (może już usunięte). Usuń zgłoszenie."); return; }
-      if (!askTosia((isS ? "ZATWIERDZENIE usunięcia szlaku „" + th[1].trim() + "” z: " : "ZATWIERDZENIE usunięcia miejsca: ") + rr.n)) return;
-      b.disabled = true; const mode = byIdW[rr.id] ? "w" : "s";
-      try { await ovrApply(rr, mode, d => { if (isS) d.delHikes = [...(d.delHikes || []), th[1].trim()]; else { d.hidden = true; d.n = d.n || rr.n; } return d; });
-        await store.sb.from("suggestions").delete().eq("id", x.id); buildCountrySelect(); buildDots(); renderAll(); b.closest(".frow").remove();
-      } catch(e){ b.disabled = false; alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90)); } });
-    box.querySelectorAll(".aadd").forEach(b => b.onclick = () => { const x = a.find(y => String(y.id) === b.dataset.i); openAddPlace(x); });
-    box.querySelectorAll(".adel").forEach(b => b.onclick = async () => { b.disabled = true; const d = await store.sb.from("suggestions").delete().eq("id", b.dataset.id); if (!(d && d.error)) b.closest(".frow").remove(); });
-  } catch(e){ $("adl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0,80); }
+async function openAdmin() {
+  ovBox().innerHTML = `<div class="card"><h3>Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  $("lclose").onclick = closeAccount;
+  $("anew").onclick = () => openAddPlace(null);
+  try {
+    const ex = await store.sb.from("extra_places").select("id,mode,data,created_at").order("created_at", { ascending: false }).limit(20);
+    if (!ex.error && (ex.data || []).length) {
+      $("aex").innerHTML =
+        `<details style="margin:10px 0"><summary class="small" style="font-weight:700;cursor:pointer;padding:6px 2px">Historia zmian (ostatnie ${ex.data.length}) ▾</summary>` +
+        ex.data
+          .map(x => {
+            const ov = String(x.id).startsWith("ovr:");
+            return `<div class="frow"><span>${ov ? (x.data.hidden ? "🚫 ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`;
+          })
+          .join("") +
+        "</details>";
+      document.querySelectorAll(".aexdel").forEach(
+        b =>
+          (b.onclick = async () => {
+            if (!confirm(b.dataset.ov ? "Cofnąć tę zmianę? Oryginalne dane wrócą po odświeżeniu strony." : "Usunąć to miejsce z bazy? Zniknie u wszystkich."))
+              return;
+            b.disabled = true;
+            const d = await store.sb.from("extra_places").delete().eq("id", b.dataset.id);
+            if (!(d && d.error)) {
+              try {
+                localStorage.removeItem("skibeen.extra");
+              } catch (e) {}
+              b.closest(".frow").remove();
+            }
+          })
+      );
+    }
+  } catch (e) {}
+  try {
+    const r = await store.sb.from("suggestions").select("*").order("created_at", { ascending: false }).limit(200);
+    if (r.error) throw r.error;
+    const a = r.data || [],
+      box = $("adl");
+    const fixOf = x => {
+      const n = x.note || "",
+        i = n.indexOf("##fix");
+      if (i < 0) return null;
+      try {
+        return JSON.parse(n.slice(i + 5));
+      } catch (e) {
+        return null;
+      }
+    };
+    const pidOf = x => {
+      const m = /#id:(\S+)/.exec(x.note || "");
+      return m ? m[1] : "";
+    };
+    const pfOf = x => {
+      const n = x.note || "",
+        mk = /km:\s*([\d.,]+)/i.exec(n),
+        me = /wys\.?:\s*(\d+)/i.exec(n),
+        mn = /nazwa:\s*([^·]+)/i.exec(n),
+        id = pidOf(x),
+        rr = id && (byIdW[id] || byIdS[id]);
+      if (!rr) return null;
+      const o = { rr };
+      if (mn && mn[1].trim()) o.n = mn[1].trim().slice(0, 100);
+      if (mk) {
+        const k = parseFloat(mk[1].replace(",", "."));
+        if (k > 0 && k < 5000) o.k = k;
+      }
+      if (me) {
+        const e = parseInt(me[1]);
+        if (e > 0 && e < 9000) o.e = e;
+      }
+      return o.n || o.k != null || o.e != null ? o : null;
+    };
+    const DL = { t: "Czas", km: "Dystans", d: "Trudność", o: "Opis", n: "Nazwa" };
+    const dif = (lab, a, b) =>
+      `<div><span class="small">${lab}:</span> <s>${esc(String(a == null || a === "" ? "—" : a))}</s> → <b>${esc(String(b))}</b></div>`;
+    const rowAcc = x => {
+      let kind = "",
+        lines = "",
+        title = "";
+      if (/^Szlak do poprawy:/.test(x.name)) {
+        const f = fixOf(x),
+          rr = byIdS[pidOf(x)];
+        if (!f) return "";
+        const h = rr && rr.hikes && rr.hikes.find(z => (z.on || z.n) === f.k && !z.del);
+        title = "Szlak „" + (h ? h.n : f.k) + "” · " + (rr ? rr.n : "?");
+        if (!h) {
+          kind = "stale";
+          lines = `<div class="small">Nie znaleziono tego szlaku (zmieniony lub usunięty).</div>`;
+        } else {
+          kind = "hf";
+          lines = f.del
+            ? `<div><b>Zamknąć i ukryć ten szlak</b></div>`
+            : ["t", "km", "d", "o", "n"]
+                .filter(k => f[k] != null)
+                .map(k => dif(DL[k], h[k], f[k]))
+                .join("");
+        }
+      } else if (/^Poprawka:/.test(x.name)) {
+        const q = pfOf(x);
+        if (!q) return "";
+        kind = "pf";
+        title = q.rr.n;
+        lines =
+          (q.n ? dif("Nazwa", q.rr.n, q.n) : "") +
+          (q.k != null && byIdW[q.rr.id] ? dif("Km tras", Math.round(q.rr.k * 10) / 10, q.k) : "") +
+          (q.e != null && byIdW[q.rr.id] ? dif("Wysokość", q.rr.e ? q.rr.e + " m" : "", q.e + " m") : "");
+        if (!lines) return "";
+      } else return "";
+      const n0 = String(x.note || ""),
+        ex = (/ — ([^#]*?)(##fix|$)/.exec(n0) || [])[1];
+      return `<div class="frow" style="align-items:flex-start" data-id="${esc(x.id)}"><div style="min-width:0"><b>${esc(title)}</b> <span class="small">${x.mode === "s" ? "lato" : "zima"}</span><div class="afd">${lines}</div>${ex && ex.trim() ? `<div class="small">Uwaga: ${esc(ex.trim())}</div>` : ""}<div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column">${kind === "stale" ? "" : `<button class="btn sm pri aacc" data-i="${esc(x.id)}">Akceptuj</button>`}<button class="btn sm bad adel" data-id="${esc(x.id)}">Odrzuć</button></span></div>`;
+    };
+    const acceptSg = async x => {
+      if (/^Szlak do poprawy:/.test(x.name)) {
+        const f = fixOf(x),
+          rr = byIdS[pidOf(x)];
+        if (!f || !rr) throw new Error("brak szlaku");
+        if (f.del) {
+          if (!(await appConfirm("Zamknąć i ukryć ten szlak u wszystkich?"))) return false;
+          await ovrApply(rr, "s", d => {
+            d.delHikes = [...(d.delHikes || []), f.k];
+            return d;
+          });
+        } else {
+          const e = {};
+          if (f.t) e.t = String(f.t).slice(0, 20);
+          if (f.km > 0 && f.km <= 200) e.km = +f.km;
+          if (["łatwa", "średnia", "trudna"].includes(f.d)) e.d = f.d;
+          if (f.o) e.o = String(f.o).slice(0, 200);
+          if (f.n) e.n = String(f.n).slice(0, 70);
+          await ovrApply(rr, "s", d => {
+            d.editHikes = Object.assign({}, d.editHikes);
+            d.editHikes[f.k] = Object.assign({}, d.editHikes[f.k], e);
+            return d;
+          });
+        }
+      } else {
+        const q = pfOf(x);
+        if (!q) throw new Error("brak miejsca");
+        const mode = byIdW[q.rr.id] ? "w" : "s";
+        await ovrApply(q.rr, mode, d => {
+          if (q.n) d.n = q.n;
+          if (mode === "w") {
+            if (q.k != null) d.k = q.k;
+            if (q.e != null) d.e = q.e;
+          }
+          return d;
+        });
+      }
+      await store.sb.from("suggestions").delete().eq("id", x.id);
+      return true;
+    };
+    box.innerHTML = a.length
+      ? a
+          .map(
+            x =>
+              rowAcc(x) ||
+              `<div class="frow" style="align-items:flex-start" data-id="${esc(x.id)}"><div style="min-width:0"><b>${esc(x.name)}</b> <span class="small">${x.mode === "s" ? "lato" : "zima"}${x.country ? " · " + esc(x.country) : ""}</span>${
+                x.note
+                  ? `<div class="small" style="white-space:pre-wrap">${esc(
+                      String(x.note)
+                        .replace(/ ?#(xy|cc|src):\S+/g, "")
+                        .trim()
+                    )}</div>`
+                  : ""
+              }${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : "📍 współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--accent)">Znajdź na mapie ↗</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`
+          )
+          .join("")
+      : "Brak zgłoszeń.";
+    box.querySelectorAll(".aacc").forEach(
+      b =>
+        (b.onclick = async () => {
+          const x = a.find(y => String(y.id) === b.dataset.i);
+          b.disabled = true;
+          try {
+            const ok = await acceptSg(x);
+            if (ok === false) {
+              b.disabled = false;
+              return;
+            }
+            try {
+              localStorage.removeItem("skibeen.extra");
+            } catch (e) {}
+            buildCountrySelect();
+            buildDots();
+            renderAll();
+            b.closest(".frow").remove();
+            toast("Zaakceptowano ✓");
+          } catch (e) {
+            b.disabled = false;
+            alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
+          }
+        })
+    );
+    box.querySelectorAll(".afix").forEach(
+      b =>
+        (b.onclick = () => {
+          const x = a.find(y => String(y.id) === b.dataset.i),
+            pid = /#id:(\S+)/.exec(x.note || ""),
+            mk = /km:\s*([\d.,]+)/i.exec(x.note || ""),
+            me = /wys\.?:\s*(\d+)/i.exec(x.note || ""),
+            mn = /nazwa:\s*([^·]+)/i.exec(x.note || "");
+          const rr = pid && (byIdW[pid[1]] || byIdS[pid[1]]);
+          if (!rr) {
+            alert("Nie znaleziono tego miejsca. Popraw ręcznie lub usuń zgłoszenie.");
+            return;
+          }
+          openEditPlace(rr, { n: mn ? mn[1].trim() : "", k: mk ? parseFloat(mk[1].replace(",", ".")) : "", e: me ? parseInt(me[1]) : "", sid: x.id });
+        })
+    );
+    box.querySelectorAll(".ahk").forEach(
+      b =>
+        (b.onclick = () => {
+          const x = a.find(y => String(y.id) === b.dataset.i),
+            pid = /#id:(\S+)/.exec(x.note || ""),
+            t = /szlak:\s*(.*)$/i.exec(x.note || ""),
+            rr = pid && byIdS[pid[1]];
+          if (!rr || !t) {
+            alert("Nie znaleziono miejsca lub szlaku.");
+            return;
+          }
+          const q = t[1].split(";").map(z => z.trim());
+          const prevM = MODE;
+          openAddHike(rr, { n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), sid: x.id });
+        })
+    );
+    box.querySelectorAll(".adok").forEach(
+      b =>
+        (b.onclick = async () => {
+          const x = a.find(y => String(y.id) === b.dataset.i),
+            pid = /#id:(\S+)/.exec(x.note || ""),
+            th = /usuń szlak:\s*(.*)$/i.exec(x.note || ""),
+            isP = /usuń miejsce/i.test(x.note || "");
+          const isS = /^Usunięcie szlaku/.test(x.name),
+            rr = pid && (isS ? byIdS[pid[1]] : byIdW[pid[1]] || byIdS[pid[1]]);
+          if (!rr || (isS && !th)) {
+            alert("Nie znaleziono miejsca lub szlaku (może już usunięte). Usuń zgłoszenie.");
+            return;
+          }
+          if (!askTosia((isS ? "ZATWIERDZENIE usunięcia szlaku „" + th[1].trim() + "” z: " : "ZATWIERDZENIE usunięcia miejsca: ") + rr.n)) return;
+          b.disabled = true;
+          const mode = byIdW[rr.id] ? "w" : "s";
+          try {
+            await ovrApply(rr, mode, d => {
+              if (isS) d.delHikes = [...(d.delHikes || []), th[1].trim()];
+              else {
+                d.hidden = true;
+                d.n = d.n || rr.n;
+              }
+              return d;
+            });
+            await store.sb.from("suggestions").delete().eq("id", x.id);
+            buildCountrySelect();
+            buildDots();
+            renderAll();
+            b.closest(".frow").remove();
+          } catch (e) {
+            b.disabled = false;
+            alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
+          }
+        })
+    );
+    box.querySelectorAll(".aadd").forEach(
+      b =>
+        (b.onclick = () => {
+          const x = a.find(y => String(y.id) === b.dataset.i);
+          openAddPlace(x);
+        })
+    );
+    box.querySelectorAll(".adel").forEach(
+      b =>
+        (b.onclick = async () => {
+          b.disabled = true;
+          const d = await store.sb.from("suggestions").delete().eq("id", b.dataset.id);
+          if (!(d && d.error)) b.closest(".frow").remove();
+        })
+    );
+  } catch (e) {
+    $("adl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0, 80);
+  }
 }
-function openAddPlace(sg){
+function openAddPlace(sg) {
   const w0 = !(sg && sg.mode === "s");
   ovBox().innerHTML = `<div class="card"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>TRYB</label><select class="sel" id="apm"><option value="w">Zima (ośrodek)</option><option value="s">Lato (miejsce do chodzenia)</option></select></div>
@@ -172,42 +709,188 @@ function openAddPlace(sg){
     <div id="aps" style="display:none"><div class="fld"><label>SZLAKI (JEDEN W LINII: nazwa; łatwa/średnia/trudna; czas; opis)</label><textarea id="aph" class="lin" rows="5" placeholder="Five Lakes Walk; średnia; 3–4 h; Pięć jezior z widokiem na Matterhorn"></textarea></div></div>
     <div class="small" id="apst" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="apsave" style="flex:1">Zapisz</button><button class="btn" id="apback" style="flex:1">Wstecz</button></div></div>`;
-  const sync = () => { const s = $("apm").value === "s"; $("apw").style.display = s ? "none" : ""; $("aps").style.display = s ? "" : "none"; };
-  $("apm").value = w0 ? "w" : "s"; $("apm").onchange = sync; sync();
-  if (sg && sg.note) { const xm = /#xy:(-?[\d.]+),(-?[\d.]+)/.exec(sg.note), cm = /#cc:([A-Z]{2})/.exec(sg.note); if (xm) { $("apy").value = xm[1]; $("apx").value = xm[2]; } if (cm) $("apc").value = cm[1]; }
-  if (sg && sg.note) { const mk = /km:\s*([\d.,]+)/i.exec(sg.note), me = /wys\.?:\s*(\d+)/i.exec(sg.note); if (mk) $("apk").value = mk[1].replace(",", "."); if (me) $("ape").value = me[1]; }
+  const sync = () => {
+    const s = $("apm").value === "s";
+    $("apw").style.display = s ? "none" : "";
+    $("aps").style.display = s ? "" : "none";
+  };
+  $("apm").value = w0 ? "w" : "s";
+  $("apm").onchange = sync;
+  sync();
+  if (sg && sg.note) {
+    const xm = /#xy:(-?[\d.]+),(-?[\d.]+)/.exec(sg.note),
+      cm = /#cc:([A-Z]{2})/.exec(sg.note);
+    if (xm) {
+      $("apy").value = xm[1];
+      $("apx").value = xm[2];
+    }
+    if (cm) $("apc").value = cm[1];
+  }
+  if (sg && sg.note) {
+    const mk = /km:\s*([\d.,]+)/i.exec(sg.note),
+      me = /wys\.?:\s*(\d+)/i.exec(sg.note);
+    if (mk) $("apk").value = mk[1].replace(",", ".");
+    if (me) $("ape").value = me[1];
+  }
   $("apback").onclick = openAdmin;
-  { let tm = 0; const prev = () => { clearTimeout(tm); tm = setTimeout(() => { const y = parseFloat($("apy").value.replace(",", ".")), x = parseFloat($("apx").value.replace(",", ".")), b = $("apprev"); if (!isFinite(y) || !isFinite(x)) { b.style.display = "none"; return; } b.style.display = "block"; const u = "https://www.openstreetmap.org/export/embed.html?bbox=" + [x - .03, y - .018, x + .03, y + .018].map(n => n.toFixed(5)).join("%2C") + "&layer=mapnik&marker=" + y + "%2C" + x; if ($("apfr").dataset.u !== u) { $("apfr").dataset.u = u; $("apfr").src = u; } }, 350); };
-    $("apy").addEventListener("input", prev); $("apx").addEventListener("input", prev); window.__apPrev = prev; if ($("apy").value) prev();
-    if (sg && sg.note && /#xy:/.test(sg.note)) { $("apsrc").style.color = /#src:manual/.test(sg.note) ? "var(--warn)" : "var(--accent)"; $("apsrc").textContent = /#src:manual/.test(sg.note) ? "✎ Współrzędne wpisane ręcznie przez użytkownika: sprawdź, czy pin trafia w miejsce." : "📍 Współrzędne znalezione automatycznie w OpenStreetMap."; } }
-  { const upd = () => { const q = $("apn").value.trim(); $("apmap").href = "https://www.google.com/maps/search/" + encodeURIComponent(q + " " + ($("apc").value || "")); }; $("apn").addEventListener("input", upd); upd(); }
-  { const pc = v => { const m = /(-?\d{1,3}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)/.exec(v); if (m) { $("apy").value = m[1].replace(",", "."); $("apx").value = m[2].replace(",", "."); } };
-    $("apy").addEventListener("paste", e => { const t = (e.clipboardData || window.clipboardData).getData("text"); if (/[,;\s]/.test(t.trim()) && /\d/.test(t)) { e.preventDefault(); pc(t); } });
-    if (sg && sg.name && !$("apy").value && !(sg.note && /#xy:/.test(sg.note))) setTimeout(() => $("apg") && $("apg").click(), 150); }
+  {
+    let tm = 0;
+    const prev = () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        const y = parseFloat($("apy").value.replace(",", ".")),
+          x = parseFloat($("apx").value.replace(",", ".")),
+          b = $("apprev");
+        if (!isFinite(y) || !isFinite(x)) {
+          b.style.display = "none";
+          return;
+        }
+        b.style.display = "block";
+        const u =
+          "https://www.openstreetmap.org/export/embed.html?bbox=" +
+          [x - 0.03, y - 0.018, x + 0.03, y + 0.018].map(n => n.toFixed(5)).join("%2C") +
+          "&layer=mapnik&marker=" +
+          y +
+          "%2C" +
+          x;
+        if ($("apfr").dataset.u !== u) {
+          $("apfr").dataset.u = u;
+          $("apfr").src = u;
+        }
+      }, 350);
+    };
+    $("apy").addEventListener("input", prev);
+    $("apx").addEventListener("input", prev);
+    window.__apPrev = prev;
+    if ($("apy").value) prev();
+    if (sg && sg.note && /#xy:/.test(sg.note)) {
+      $("apsrc").style.color = /#src:manual/.test(sg.note) ? "var(--warn)" : "var(--accent)";
+      $("apsrc").textContent = /#src:manual/.test(sg.note)
+        ? "✎ Współrzędne wpisane ręcznie przez użytkownika: sprawdź, czy pin trafia w miejsce."
+        : "📍 Współrzędne znalezione automatycznie w OpenStreetMap.";
+    }
+  }
+  {
+    const upd = () => {
+      const q = $("apn").value.trim();
+      $("apmap").href = "https://www.google.com/maps/search/" + encodeURIComponent(q + " " + ($("apc").value || ""));
+    };
+    $("apn").addEventListener("input", upd);
+    upd();
+  }
+  {
+    const pc = v => {
+      const m = /(-?\d{1,3}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)/.exec(v);
+      if (m) {
+        $("apy").value = m[1].replace(",", ".");
+        $("apx").value = m[2].replace(",", ".");
+      }
+    };
+    $("apy").addEventListener("paste", e => {
+      const t = (e.clipboardData || window.clipboardData).getData("text");
+      if (/[,;\s]/.test(t.trim()) && /\d/.test(t)) {
+        e.preventDefault();
+        pc(t);
+      }
+    });
+    if (sg && sg.name && !$("apy").value && !(sg.note && /#xy:/.test(sg.note))) setTimeout(() => $("apg") && $("apg").click(), 150);
+  }
   $("apg").onclick = async () => {
-    const q = $("apn").value.trim(), m = $("apmsg"); if (q.length < 2) return; m.textContent = "Szukam…";
-    try { const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=en&q=" + encodeURIComponent(q)); const j = await r.json();
-      if (!j.length) { m.textContent = "Nic nie znaleziono. Wpisz współrzędne ręcznie."; return; }
-      m.innerHTML = j.map((p, k) => `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 110))}</span><button class="btn sm pri apuse" data-k="${k}">Użyj</button></div>`).join("");
-      m.querySelectorAll(".apuse").forEach(b => b.onclick = () => { const p = j[+b.dataset.k], a = p.address || {};
-        $("apy").value = (+p.lat).toFixed(4); $("apx").value = (+p.lon).toFixed(4);
-        if (a.country_code) $("apc").value = a.country_code.toUpperCase(); $("apr").value = a.state || a.region || a.county || "";
-        if (p.name) $("apn").value = p.name;
-        m.textContent = "Użyto: " + String(p.display_name).slice(0, 90); $("apsrc").textContent = ""; window.__apPrev(); });
-    } catch(e){ m.textContent = "Nie udało się połączyć. Wpisz dane ręcznie."; } };
+    const q = $("apn").value.trim(),
+      m = $("apmsg");
+    if (q.length < 2) return;
+    m.textContent = "Szukam…";
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=en&q=" + encodeURIComponent(q));
+      const j = await r.json();
+      if (!j.length) {
+        m.textContent = "Nic nie znaleziono. Wpisz współrzędne ręcznie.";
+        return;
+      }
+      m.innerHTML = j
+        .map(
+          (p, k) =>
+            `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 110))}</span><button class="btn sm pri apuse" data-k="${k}">Użyj</button></div>`
+        )
+        .join("");
+      m.querySelectorAll(".apuse").forEach(
+        b =>
+          (b.onclick = () => {
+            const p = j[+b.dataset.k],
+              a = p.address || {};
+            $("apy").value = (+p.lat).toFixed(4);
+            $("apx").value = (+p.lon).toFixed(4);
+            if (a.country_code) $("apc").value = a.country_code.toUpperCase();
+            $("apr").value = a.state || a.region || a.county || "";
+            if (p.name) $("apn").value = p.name;
+            m.textContent = "Użyto: " + String(p.display_name).slice(0, 90);
+            $("apsrc").textContent = "";
+            window.__apPrev();
+          })
+      );
+    } catch (e) {
+      m.textContent = "Nie udało się połączyć. Wpisz dane ręcznie.";
+    }
+  };
   $("apsave").onclick = async () => {
-    const st = $("apst"), n = $("apn").value.trim(), mode = $("apm").value, c = $("apc").value.trim().toUpperCase(), y = parseFloat($("apy").value), x = parseFloat($("apx").value);
-    if (n.length < 2 || !/^[A-Z]{2}$/.test(c) || !isFinite(x) || !isFinite(y)) { st.textContent = "Uzupełnij nazwę, kod kraju (2 litery) i współrzędne."; return; }
-    const d = {n, c, r: $("apr").value.trim(), x, y};
-    if (mode === "w") { d.k = parseFloat($("apk").value) || 0; d.e = parseInt($("ape").value) || 0; d.w = $("apu").value.trim(); }
-    else { d.hikes = $("aph").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const p = l.split(";").map(z => z.trim()); return {n: p[0], d: ["łatwa","średnia","trudna"].includes(p[1]) ? p[1] : "średnia", t: p[2] || "", o: p.slice(3).join("; ") || "", s: ""}; }); }
-    const id = "x-" + (mode === "s" ? "s-" : "w-") + n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
-    $("apsave").disabled = true; st.textContent = "Zapisuję…";
-    try { const r = await store.sb.from("extra_places").insert({id, mode, data: d}); if (r && r.error) throw r.error;
-      if (sg && sg.id !== undefined) { try { await store.sb.from("suggestions").delete().eq("id", sg.id); } catch(e){} }
-      try { localStorage.removeItem("skibeen.extra"); } catch(e){}
-      applyExtra([{id, mode, data: d}]); buildCountrySelect(); buildDots(); renderAll();
-      st.textContent = "Dodano ✓ Miejsce jest już widoczne dla wszystkich."; $("apsave").style.display = "none"; $("apback").textContent = "Wróć do zgłoszeń";
-    } catch(e){ $("apsave").disabled = false; st.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90); }
+    const st = $("apst"),
+      n = $("apn").value.trim(),
+      mode = $("apm").value,
+      c = $("apc").value.trim().toUpperCase(),
+      y = parseFloat($("apy").value),
+      x = parseFloat($("apx").value);
+    if (n.length < 2 || !/^[A-Z]{2}$/.test(c) || !isFinite(x) || !isFinite(y)) {
+      st.textContent = "Uzupełnij nazwę, kod kraju (2 litery) i współrzędne.";
+      return;
+    }
+    const d = { n, c, r: $("apr").value.trim(), x, y };
+    if (mode === "w") {
+      d.k = parseFloat($("apk").value) || 0;
+      d.e = parseInt($("ape").value) || 0;
+      d.w = $("apu").value.trim();
+    } else {
+      d.hikes = $("aph")
+        .value.split("\n")
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(l => {
+          const p = l.split(";").map(z => z.trim());
+          return { n: p[0], d: ["łatwa", "średnia", "trudna"].includes(p[1]) ? p[1] : "średnia", t: p[2] || "", o: p.slice(3).join("; ") || "", s: "" };
+        });
+    }
+    const id =
+      "x-" +
+      (mode === "s" ? "s-" : "w-") +
+      n
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") +
+      "-" +
+      Math.random().toString(36).slice(2, 6);
+    $("apsave").disabled = true;
+    st.textContent = "Zapisuję…";
+    try {
+      const r = await store.sb.from("extra_places").insert({ id, mode, data: d });
+      if (r && r.error) throw r.error;
+      if (sg && sg.id !== undefined) {
+        try {
+          await store.sb.from("suggestions").delete().eq("id", sg.id);
+        } catch (e) {}
+      }
+      try {
+        localStorage.removeItem("skibeen.extra");
+      } catch (e) {}
+      applyExtra([{ id, mode, data: d }]);
+      buildCountrySelect();
+      buildDots();
+      renderAll();
+      st.textContent = "Dodano ✓ Miejsce jest już widoczne dla wszystkich.";
+      $("apsave").style.display = "none";
+      $("apback").textContent = "Wróć do zgłoszeń";
+    } catch (e) {
+      $("apsave").disabled = false;
+      st.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90);
+    }
   };
 }

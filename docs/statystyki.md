@@ -1,0 +1,17 @@
+# Statystyki i rankingi
+
+- Rankingi: `07-ranking.js` (tier list); statystyki: `09-stats.js`, `08-groups.js`;
+  rankingi w `renderStats` (`OPTS` moje, `COPTS` społeczności: latem najpierw „Najwyżej oceniane szlaki” (`ch`), potem „Najpopularniejsze” (`cv`, gdzie było najwięcej osób) i „Najczęściej planowane” (`cp`), obie z przełącznikiem Szlaki (domyślnie) / Miejsca `#rkkind` (stan `comKind`, dane szlaków z `COMH` przez `hikePop`;
+  zimą bez przełącznika), dalej oceny, najwięcej ocen, szarlotki;
+  bez rankingu „byli+planują”; moje rankingi zimą także „najwięcej km” i „najwięcej dni” w ośrodku (z `stays[].km`/`d`) oraz „Najwięcej km jednego dnia”, „Najwięcej km w jednej wizycie” i „Najszybsze dni” (`kmday`/`kmvis`/`fast`: pojedyncze dni z `dl`, a bez `dl` wizyta z `km`/`vm`;
+  dla km dnia tylko gdy `d` = 1); bez rankingu „największe km tras”);
+  wiersze rankingów mają `.rkl[data-id]` i klik otwiera kartę miejsca (handler w `08-groups.js`);
+  `stats()` (`04-logic.js`) zwraca `km` = suma km z wizyt (`kmSki`), a bez nich suma km tras ośrodków;
+  ten sam wybór w kafelku nagłówka i na obrazkach (`periodData`);
+  zimą między kafelkami a rankingami jest stała karta „Sezony narciarskie” (widoczna też w widoku Społeczność;
+  5 ostatnich, reszta pod „Pokaż wszystkie”; kolumny dni i km, gdy są dane (km pochodzą z importu Apple Health);
+  wizyty z importu rozwijają się do dni przez `hiStayDet(x, 1)`;
+  lista miejsc pokazuje też sumę km; `seasOf`/`seBody` w `renderStats`, `10g-account-stats.js`;
+  sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1, ta sama reguła co `periodOptions`;
+  wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku), a „Pokaż na mapie” ustawia filtr `OUTF`;
+  tłumaczenia: `tr()`, `I18N`, `I18P`.

@@ -1,47 +1,172 @@
 /* Okno z trasą szlaku na małej mapie: geometria z API Waymarked Trails (relacja OSM, pole hike.rid), pobierana dopiero po kliknięciu „Pokaż trasę”. */
 const TRK_ON = false; /* wyłączone: przycisk „Pokaż trasę” jest ukryty, kod i pola rid w danych zostają; ustaw true, żeby włączyć */
-function trkLL(x, y){ if (Math.abs(x) <= 180 && Math.abs(y) <= 90) return [x, y]; const R = 6378137; return [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI]; }
-function trkLines(o, out){
+function trkLL(x, y) {
+  if (Math.abs(x) <= 180 && Math.abs(y) <= 90) return [x, y];
+  const R = 6378137;
+  return [((x / R) * 180) / Math.PI, ((2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180) / Math.PI];
+}
+function trkLines(o, out) {
   if (!o || typeof o !== "object") return out;
-  if (Array.isArray(o)) { o.forEach(x => trkLines(x, out)); return out; }
-  if (o.geometry && Array.isArray(o.geometry.coordinates)) { out.push(o.geometry.coordinates.map(c => trkLL(c[0], c[1]))); return out; }
-  ["main", "ways", "route"].forEach(k => { if (o[k]) trkLines(o[k], out); });
+  if (Array.isArray(o)) {
+    o.forEach(x => trkLines(x, out));
+    return out;
+  }
+  if (o.geometry && Array.isArray(o.geometry.coordinates)) {
+    out.push(o.geometry.coordinates.map(c => trkLL(c[0], c[1])));
+    return out;
+  }
+  ["main", "ways", "route"].forEach(k => {
+    if (o[k]) trkLines(o[k], out);
+  });
   return out;
 }
 /* rid: numer relacji OSM albo lista wariantów [{l: "Bez kolejki", id: 123}, {l: "Z kolejką", id: 456}] (przełącznik pod mapą). */
-async function openTrack(rid, title){
-  const vs = (Array.isArray(rid) ? rid : [{l: "", id: rid}]).filter(v => v && v.id), ov = ovBox();
+async function openTrack(rid, title) {
+  const vs = (Array.isArray(rid) ? rid : [{ l: "", id: rid }]).filter(v => v && v.id),
+    ov = ovBox();
   if (!vs.length) return;
   const wmt = id => "https://hiking.waymarkedtrails.org/#route?id=" + encodeURIComponent(id);
   ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(title)}</h3>${vs.length > 1 ? `<div class="fchips" id="trkv" style="margin-bottom:8px">${vs.map((v, i) => `<button type="button" class="fc2" data-i="${i}">${esc(v.l || "Wariant " + (i + 1))}</button>`).join("")}</div>` : ""}<div id="trkmap" style="height:min(62vh,520px);border-radius:12px;overflow:hidden;background:var(--bg2)"></div><button type="button" class="btn sm" id="trkst" style="margin-top:6px;display:none"></button><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję trasę…</div><div style="display:flex;gap:8px"><a class="btn sm" id="trkw" target="_blank" rel="noopener" href="${wmt(vs[0].id)}" style="flex:1;text-align:center">Waymarked Trails ↗</a><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
-  $("lclose").onclick = () => { try { closeAccount(); } catch (e) {} const o = $("acctov"); if (o) { o.style.display = "none"; o.classList.remove("in", "out"); } };
-  const m = $("trkm"), cache = {};
-  const get = async id => { if (cache[id]) return cache[id]; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
-    try { const r = await fetch("https://hiking.waymarkedtrails.org/api/v1/details/relation/" + encodeURIComponent(id), {signal: ac.signal}); if (!r.ok) throw new Error("HTTP " + r.status); const j = await r.json();
-      const lines = trkLines(j.route, []).filter(l => l.length > 1); if (!lines.length) throw new Error("brak geometrii"); return cache[id] = lines; } finally { clearTimeout(tm); } };
-  const bnd = lines => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; lines.forEach(l => l.forEach(c => { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); })); return [[x0, y0], [x1, y1]]; };
+  $("lclose").onclick = () => {
+    try {
+      closeAccount();
+    } catch (e) {}
+    const o = $("acctov");
+    if (o) {
+      o.style.display = "none";
+      o.classList.remove("in", "out");
+    }
+  };
+  const m = $("trkm"),
+    cache = {};
+  const get = async id => {
+    if (cache[id]) return cache[id];
+    const ac = new AbortController(),
+      tm = setTimeout(() => ac.abort(), 15000);
+    try {
+      const r = await fetch("https://hiking.waymarkedtrails.org/api/v1/details/relation/" + encodeURIComponent(id), { signal: ac.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const lines = trkLines(j.route, []).filter(l => l.length > 1);
+      if (!lines.length) throw new Error("brak geometrii");
+      return (cache[id] = lines);
+    } finally {
+      clearTimeout(tm);
+    }
+  };
+  const bnd = lines => {
+    let x0 = 1e9,
+      y0 = 1e9,
+      x1 = -1e9,
+      y1 = -1e9;
+    lines.forEach(l =>
+      l.forEach(c => {
+        x0 = Math.min(x0, c[0]);
+        x1 = Math.max(x1, c[0]);
+        y0 = Math.min(y0, c[1]);
+        y1 = Math.max(y1, c[1]);
+      })
+    );
+    return [
+      [x0, y0],
+      [x1, y1]
+    ];
+  };
   try {
-    await mlLoad(); let cv = 0, lines = await get(vs[0].id); if (!$("trkmap")) return;
-    let b = bnd(lines); const cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[1][1]) / 2, inCH = cx > 5.9 && cx < 10.6 && cy > 45.8 && cy < 47.9;
+    await mlLoad();
+    let cv = 0,
+      lines = await get(vs[0].id);
+    if (!$("trkmap")) return;
+    let b = bnd(lines);
+    const cx = (b[0][0] + b[1][0]) / 2,
+      cy = (b[0][1] + b[1][1]) / 2,
+      inCH = cx > 5.9 && cx < 10.6 && cy > 45.8 && cy < 47.9;
     /* Podkład: domyślnie standardowy styl ze szczegółami (OpenFreeMap liberty); w Szwajcarii można przełączyć na mapę topograficzną swisstopo. */
-    const STY = {topo: {version: 8, sources: {t: {type: "raster", tiles: ["https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"], tileSize: 256, maxzoom: 18, attribution: "© swisstopo"}}, layers: [{id: "t", type: "raster", source: "t"}]}, osm: "https://tiles.openfreemap.org/styles/liberty"};
+    const STY = {
+      topo: {
+        version: 8,
+        sources: {
+          t: {
+            type: "raster",
+            tiles: ["https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"],
+            tileSize: 256,
+            maxzoom: 18,
+            attribution: "© swisstopo"
+          }
+        },
+        layers: [{ id: "t", type: "raster", source: "t" }]
+      },
+      osm: "https://tiles.openfreemap.org/styles/liberty"
+    };
     let cur = "osm";
-    const map = new maplibregl.Map({container: "trkmap", style: STY[cur], bounds: b, fitBoundsOptions: {padding: 36}, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 17});
+    const map = new maplibregl.Map({
+      container: "trkmap",
+      style: STY[cur],
+      bounds: b,
+      fitBoundsOptions: { padding: 36 },
+      attributionControl: { compact: true },
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      maxZoom: 17
+    });
     map.touchZoomRotate.disableRotation();
-    const feat = () => ({type: "Feature", geometry: {type: "MultiLineString", coordinates: lines}});
+    const feat = () => ({ type: "Feature", geometry: { type: "MultiLineString", coordinates: lines } });
     const addTrk = () => {
       if (map.getSource("trk")) return;
-      map.addSource("trk", {type: "geojson", data: feat()});
-      map.addLayer({id: "trk-c", type: "line", source: "trk", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": "#ffffff", "line-width": 7, "line-opacity": .85}});
-      map.addLayer({id: "trk-l", type: "line", source: "trk", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": "#e8432e", "line-width": 4}});
+      map.addSource("trk", { type: "geojson", data: feat() });
+      map.addLayer({
+        id: "trk-c",
+        type: "line",
+        source: "trk",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#ffffff", "line-width": 7, "line-opacity": 0.85 }
+      });
+      map.addLayer({
+        id: "trk-l",
+        type: "line",
+        source: "trk",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#e8432e", "line-width": 4 }
+      });
     };
     map.on("style.load", addTrk);
-    const tb = $("trkst"), lab = () => { tb.textContent = cur === "topo" ? "Mapa: topograficzna → standardowa" : "Mapa: standardowa → topograficzna (swisstopo)"; };
-    if (inCH) { tb.style.display = ""; lab(); tb.onclick = () => { cur = cur === "topo" ? "osm" : "topo"; map.setStyle(STY[cur]); lab(); }; }
+    const tb = $("trkst"),
+      lab = () => {
+        tb.textContent = cur === "topo" ? "Mapa: topograficzna → standardowa" : "Mapa: standardowa → topograficzna (swisstopo)";
+      };
+    if (inCH) {
+      tb.style.display = "";
+      lab();
+      tb.onclick = () => {
+        cur = cur === "topo" ? "osm" : "topo";
+        map.setStyle(STY[cur]);
+        lab();
+      };
+    }
     const chips = () => document.querySelectorAll("#trkv .fc2").forEach(x => x.classList.toggle("on", +x.dataset.i === cv));
-    document.querySelectorAll("#trkv .fc2").forEach(x => x.onclick = async () => { const i = +x.dataset.i; if (i === cv) return; m.textContent = "Wczytuję trasę…";
-      try { lines = await get(vs[i].id); cv = i; chips(); $("trkw").href = wmt(vs[i].id); if (map.getSource("trk")) map.getSource("trk").setData(feat()); map.fitBounds(bnd(lines), {padding: 36, duration: 0}); m.textContent = "Trasa: © OpenStreetMap, Waymarked Trails (OSM może różnić się od opisu szlaku)."; }
-      catch (e) { m.textContent = "Nie udało się wczytać wariantu (" + String((e && e.message) || e).slice(0, 60) + ")."; } });
-    chips(); m.textContent = "Trasa: © OpenStreetMap, Waymarked Trails (OSM może różnić się od opisu szlaku).";
-  } catch (e) { m.textContent = "Nie udało się wczytać trasy (" + String((e && e.message) || e).slice(0, 60) + "). Otwórz ją w Waymarked Trails."; }
+    document.querySelectorAll("#trkv .fc2").forEach(
+      x =>
+        (x.onclick = async () => {
+          const i = +x.dataset.i;
+          if (i === cv) return;
+          m.textContent = "Wczytuję trasę…";
+          try {
+            lines = await get(vs[i].id);
+            cv = i;
+            chips();
+            $("trkw").href = wmt(vs[i].id);
+            if (map.getSource("trk")) map.getSource("trk").setData(feat());
+            map.fitBounds(bnd(lines), { padding: 36, duration: 0 });
+            m.textContent = "Trasa: © OpenStreetMap, Waymarked Trails (OSM może różnić się od opisu szlaku).";
+          } catch (e) {
+            m.textContent = "Nie udało się wczytać wariantu (" + String((e && e.message) || e).slice(0, 60) + ").";
+          }
+        })
+    );
+    chips();
+    m.textContent = "Trasa: © OpenStreetMap, Waymarked Trails (OSM może różnić się od opisu szlaku).";
+  } catch (e) {
+    m.textContent = "Nie udało się wczytać trasy (" + String((e && e.message) || e).slice(0, 60) + "). Otwórz ją w Waymarked Trails.";
+  }
 }

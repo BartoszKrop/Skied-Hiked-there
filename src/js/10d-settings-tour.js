@@ -1,157 +1,717 @@
 /* === Ustawienia (stopka #PRZED-PUBLIKACJĄ), wycieczka po aplikacji === */
-function instSettingsHtml(){
+function instSettingsHtml() {
   if (location.protocol.indexOf("http") !== 0) return "";
   const head = `<div class="sh">Aplikacja</div><div class="sbox">`;
   if (isStandalone()) return head + `<div class="small">Aplikacja jest zainstalowana ✓</div></div>`;
-  return head + (instPrompt ? `<button class="btn pri" id="instset" style="width:100%;margin-bottom:6px">${IC.phone} ${instEnv().desk ? "Zainstaluj jako aplikację" : "Dodaj do ekranu głównego"}</button>` : "") + `<div class="small" id="instmsg">${instStepsHtml()}</div></div>`;
+  return (
+    head +
+    (instPrompt
+      ? `<button class="btn pri" id="instset" style="width:100%;margin-bottom:6px">${IC.phone} ${instEnv().desk ? "Zainstaluj jako aplikację" : "Dodaj do ekranu głównego"}</button>`
+      : "") +
+    `<div class="small" id="instmsg">${instStepsHtml()}</div></div>`
+  );
 }
 /* kolor przycisków do wyboru: osobne palety zimy i lata, każdy kolor ma własny odcień dla trybu jasnego i ciemnego [klucz, nazwa, jasny, ciemny] (localStorage skibeen.acc.w/s) */
-const ACCM = {w: [["", "Błękit", ["#2f93ea", "#2b63c4"], ["#6fd0ff", "#4f8ef7"]], ["ice", "Lodowiec", ["#0f8fb3", "#0b6f93"], ["#7fe3ee", "#39b8d2"]], ["pine", "Świerk", ["#23806b", "#176253"], ["#7adbbd", "#42ad92"]], ["navy", "Granat", ["#3a55a8", "#283d82"], ["#9db1ff", "#6c85e4"]], ["dawn", "Zorza", ["#c2527a", "#9d3a61"], ["#ffa3c0", "#e07795"]], ["plum", "Fiolet", ["#7559b6", "#584197"], ["#bda8ff", "#9179e4"]]],
-  s: [["", "Ziemia", ["#c59a6e", "#a8774d"], ["#dcb48a", "#ab7a52"]], ["green", "Las", ["#528459", "#3b6643"], ["#a3d29c", "#71a971"]], ["moss", "Mech", ["#858541", "#676731"], ["#cccc80", "#a3a358"]], ["clay", "Terakota", ["#bd6c4d", "#9e5238"], ["#eda78a", "#c9775b"]], ["honey", "Miód", ["#bb8c31", "#9a7121"], ["#eec76f", "#c99d41"]], ["lake", "Jezioro", ["#3f838a", "#2e666d"], ["#92d0d3", "#5fa5ab"]]]};
-const accKey = () => { try { const k = localStorage.getItem("skibeen.acc." + MODE) || ""; return ACCM[MODE].some(o => o[0] === k) ? k : ""; } catch (e) { return ""; } };
-function applyAccent(){
-  const b = document.body, k = accKey(), o = ACCM[MODE].find(x => x[0] === k), P = ["--accent", "--accent2", "--grad", "--accentbg", "--ctryf", "--ctrys"];
-  if (!k) { P.forEach(p => b.style.removeProperty(p)); return; }
-  const light = b.classList.contains("light"), mix = (h, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, "0")).join(""), rgba = (h, a) => "rgba(" + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(",") + "," + a + ")";
+const ACCM = {
+  w: [
+    ["", "Błękit", ["#2f93ea", "#2b63c4"], ["#6fd0ff", "#4f8ef7"]],
+    ["ice", "Lodowiec", ["#0f8fb3", "#0b6f93"], ["#7fe3ee", "#39b8d2"]],
+    ["pine", "Świerk", ["#23806b", "#176253"], ["#7adbbd", "#42ad92"]],
+    ["navy", "Granat", ["#3a55a8", "#283d82"], ["#9db1ff", "#6c85e4"]],
+    ["dawn", "Zorza", ["#c2527a", "#9d3a61"], ["#ffa3c0", "#e07795"]],
+    ["plum", "Fiolet", ["#7559b6", "#584197"], ["#bda8ff", "#9179e4"]]
+  ],
+  s: [
+    ["", "Ziemia", ["#c59a6e", "#a8774d"], ["#dcb48a", "#ab7a52"]],
+    ["green", "Las", ["#528459", "#3b6643"], ["#a3d29c", "#71a971"]],
+    ["moss", "Mech", ["#858541", "#676731"], ["#cccc80", "#a3a358"]],
+    ["clay", "Terakota", ["#bd6c4d", "#9e5238"], ["#eda78a", "#c9775b"]],
+    ["honey", "Miód", ["#bb8c31", "#9a7121"], ["#eec76f", "#c99d41"]],
+    ["lake", "Jezioro", ["#3f838a", "#2e666d"], ["#92d0d3", "#5fa5ab"]]
+  ]
+};
+const accKey = () => {
+  try {
+    const k = localStorage.getItem("skibeen.acc." + MODE) || "";
+    return ACCM[MODE].some(o => o[0] === k) ? k : "";
+  } catch (e) {
+    return "";
+  }
+};
+function applyAccent() {
+  const b = document.body,
+    k = accKey(),
+    o = ACCM[MODE].find(x => x[0] === k),
+    P = ["--accent", "--accent2", "--grad", "--accentbg", "--ctryf", "--ctrys"];
+  if (!k) {
+    P.forEach(p => b.style.removeProperty(p));
+    return;
+  }
+  const light = b.classList.contains("light"),
+    mix = (h, k) =>
+      "#" +
+      [1, 3, 5]
+        .map(i =>
+          Math.round(parseInt(h.substr(i, 2), 16) * (1 - k) + 255 * k)
+            .toString(16)
+            .padStart(2, "0")
+        )
+        .join(""),
+    rgba = (h, a) => "rgba(" + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(",") + "," + a + ")";
   const [c, c2] = o[light ? 2 : 3];
-  [c, c2, "linear-gradient(135deg," + (light ? mix(c, .16) + "," + c2 : c + "," + c2) + ")", rgba(c, .12), rgba(c, .2), rgba(c, .55)].forEach((v, i) => b.style.setProperty(P[i], v));
+  [c, c2, "linear-gradient(135deg," + (light ? mix(c, 0.16) + "," + c2 : c + "," + c2) + ")", rgba(c, 0.12), rgba(c, 0.2), rgba(c, 0.55)].forEach((v, i) =>
+    b.style.setProperty(P[i], v)
+  );
 }
-function accSwatches(){
+function accSwatches() {
   const t = document.body.classList.contains("light") ? 2 : 3;
-  return ACCM[MODE].map(o => `<button type="button" data-a="${o[0]}" class="${accKey() === o[0] ? "on" : ""}" aria-pressed="${accKey() === o[0]}"><i style="background:linear-gradient(135deg,${o[t][0]},${o[t][1]})"></i><span>${tr(o[1])}</span></button>`).join("");
+  return ACCM[MODE].map(
+    o =>
+      `<button type="button" data-a="${o[0]}" class="${accKey() === o[0] ? "on" : ""}" aria-pressed="${accKey() === o[0]}"><i style="background:linear-gradient(135deg,${o[t][0]},${o[t][1]})"></i><span>${tr(o[1])}</span></button>`
+  ).join("");
 }
-function settingsCard(){
-  const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)), row = (id, ic, t, x) => `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
+function settingsCard() {
+  const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)),
+    row = (id, ic, t, x) =>
+      `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
   return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3><div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>JĘZYK / LANGUAGE / SPRACHE / LINGUA</label><select class="sel" id="langsel"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></div></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pokaż przewodnik")}${row("hibtn", IC.cal || "📅", hiAndroid() ? "Import dni narciarskich" : "Import z Apple Health")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Zgłoszone miejsca (admin)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
 }
-function ovBox(){
-  let ov = $("acctov"); if (!ov) { ov = document.createElement("div"); ov.id = "acctov"; document.body.append(ov); ov.addEventListener("click", e => { if (e.target === ov) closeAccount(); }); }
-  clearTimeout(closeAccount._t); ov.classList.remove("full"); const fresh = ov.style.display !== "flex" || ov.classList.contains("out"); ov.classList.remove("out"); ov.style.display = "flex"; ov.style.flexDirection = "column"; ov.style.alignItems = "center"; if (fresh) { ov.classList.remove("in"); void ov.offsetWidth; ov.classList.add("in"); } return ov;
+function ovBox() {
+  let ov = $("acctov");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "acctov";
+    document.body.append(ov);
+    ov.addEventListener("click", e => {
+      if (e.target === ov) closeAccount();
+    });
+  }
+  clearTimeout(closeAccount._t);
+  ov.classList.remove("full");
+  const fresh = ov.style.display !== "flex" || ov.classList.contains("out");
+  ov.classList.remove("out");
+  ov.style.display = "flex";
+  ov.style.flexDirection = "column";
+  ov.style.alignItems = "center";
+  if (fresh) {
+    ov.classList.remove("in");
+    void ov.offsetWidth;
+    ov.classList.add("in");
+  }
+  return ov;
 }
-const tripsPre = () => { tripOpen = null; tripsTab = "trips"; renderTrips(); };
-function tourDemo(){
-  const W = MODE === "w", iso = k => { const d = new Date(); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-  const pool = R.filter(r => r.y != null && (W || (r.hikes || []).some(h => !h.del))).sort((x, y) => y.k - x.k), b0 = pool[0];
-  const near = pool.filter(r => r !== b0 && km2(b0, r) < 60).slice(0, 3), far = pool.find(r => km2(b0, r) > 120);
-  const mkI = (r, day, v, cm) => { const h = W ? null : (r.hikes || []).find(z => !z.del); return {id: newTripId(), p: r.id, n: W ? r.n : h.n, m: W ? "w" : undefined, day, by: "test2", v, cm: cm || []}; };
+const tripsPre = () => {
+  tripOpen = null;
+  tripsTab = "trips";
+  renderTrips();
+};
+function tourDemo() {
+  const W = MODE === "w",
+    iso = k => {
+      const d = new Date();
+      d.setDate(d.getDate() + k);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    };
+  const pool = R.filter(r => r.y != null && (W || (r.hikes || []).some(h => !h.del))).sort((x, y) => y.k - x.k),
+    b0 = pool[0];
+  const near = pool.filter(r => r !== b0 && km2(b0, r) < 60).slice(0, 3),
+    far = pool.find(r => km2(b0, r) > 120);
+  const mkI = (r, day, v, cm) => {
+    const h = W ? null : (r.hikes || []).find(z => !z.del);
+    return { id: newTripId(), p: r.id, n: W ? r.n : h.n, m: W ? "w" : undefined, day, by: "test2", v, cm: cm || [] };
+  };
   const items = [];
-  if (b0) items.push(mkI(b0, 1, {test1: 1, test2: 1, test3: 1}, [{u: "test3", t: W ? "Tu jest najlepszy śnieg!" : "Ten szlak koniecznie!"}]));
-  if (near[0]) items.push(mkI(near[0], 1, {test1: 1, test3: -1}));
-  if (near[1]) items.push(mkI(near[1], 2, {test2: 1}));
+  if (b0) items.push(mkI(b0, 1, { test1: 1, test2: 1, test3: 1 }, [{ u: "test3", t: W ? "Tu jest najlepszy śnieg!" : "Ten szlak koniecznie!" }]));
+  if (near[0]) items.push(mkI(near[0], 1, { test1: 1, test3: -1 }));
+  if (near[1]) items.push(mkI(near[1], 2, { test2: 1 }));
   if (far) items.push(mkI(far, 3, {}));
-  if (near[2]) items.push(mkI(near[2], 0, {test1: 1, test2: 1}));
+  if (near[2]) items.push(mkI(near[2], 0, { test1: 1, test2: 1 }));
   const cs = [
-    {id: newTripId(), w: "Nocleg", a: 1260, cu: "PLN", by: "test1", at: Date.now()},
-    {id: newTripId(), w: W ? "Skipassy" : "Bilety i parking", a: 96, cu: "EUR", fr: 4.3, by: "test2", sp: ["test1", "test2"], at: Date.now()},
-    {id: newTripId(), w: W ? "Obiad na stoku" : "Obiad w schronisku", a: 78, cu: "CHF", fr: 4.6, by: "test3", at: Date.now()}
+    { id: newTripId(), w: "Nocleg", a: 1260, cu: "PLN", by: "test1", at: Date.now() },
+    { id: newTripId(), w: W ? "Skipassy" : "Bilety i parking", a: 96, cu: "EUR", fr: 4.3, by: "test2", sp: ["test1", "test2"], at: Date.now() },
+    { id: newTripId(), w: W ? "Obiad na stoku" : "Obiad w schronisku", a: 78, cu: "CHF", fr: 4.6, by: "test3", at: Date.now() }
   ];
-  return {id: "tour-demo", name: "Przykładowy wyjazd", from: iso(3), to: iso(5), note: "Nocleg w pensjonacie, dojazd dwoma autami.", items, dn: {1: "Wyjście o 7:00, śniadanie wcześniej."}, costs: cs, pack: [{id: newTripId(), n: "Rezerwacja noclegu", ok: true, who: "test1"}, {id: newTripId(), n: "Ubezpieczenie", ok: false, who: "test3"}], shop: [{id: newTripId(), n: "Makaron", ok: true}, {id: newTripId(), n: "Woda i batony", ok: false}], settle: [], cc: [], cur: "zł", rt: {EUR: 4.3, CHF: 4.6, USD: 4}, rs: {EUR: "m", CHF: "m", USD: "m"}, rd: Date.now(), mode: MODE, shared: true, owner_name: "test1", members: ["test2", "test3"], rsvp: {test1: "y", test2: "y", test3: "m"}, demo: true};
+  return {
+    id: "tour-demo",
+    name: "Przykładowy wyjazd",
+    from: iso(3),
+    to: iso(5),
+    note: "Nocleg w pensjonacie, dojazd dwoma autami.",
+    items,
+    dn: { 1: "Wyjście o 7:00, śniadanie wcześniej." },
+    costs: cs,
+    pack: [
+      { id: newTripId(), n: "Rezerwacja noclegu", ok: true, who: "test1" },
+      { id: newTripId(), n: "Ubezpieczenie", ok: false, who: "test3" }
+    ],
+    shop: [
+      { id: newTripId(), n: "Makaron", ok: true },
+      { id: newTripId(), n: "Woda i batony", ok: false }
+    ],
+    settle: [],
+    cc: [],
+    cur: "zł",
+    rt: { EUR: 4.3, CHF: 4.6, USD: 4 },
+    rs: { EUR: "m", CHF: "m", USD: "m" },
+    rd: Date.now(),
+    mode: MODE,
+    shared: true,
+    owner_name: "test1",
+    members: ["test2", "test3"],
+    rsvp: { test1: "y", test2: "y", test3: "m" },
+    demo: true
+  };
 }
-function tourDot(){
-  const m = $("map").getBoundingClientRect(), cx = innerWidth / 2, cy = (m.top + m.bottom) / 2; let best = null, bd = 1e9;
-  dots.forEach(d => { const q = d.c.getBoundingClientRect(); if (q.width < 1) return; const x = q.left + q.width / 2, y = q.top + q.height / 2; if (x < 40 || x > innerWidth - 40 || y < m.top + 110 || y > m.bottom - 90) return; const dd = Math.hypot(x - cx, y - cy); if (dd < bd) { bd = dd; best = d; } });
+function tourDot() {
+  const m = $("map").getBoundingClientRect(),
+    cx = innerWidth / 2,
+    cy = (m.top + m.bottom) / 2;
+  let best = null,
+    bd = 1e9;
+  dots.forEach(d => {
+    const q = d.c.getBoundingClientRect();
+    if (q.width < 1) return;
+    const x = q.left + q.width / 2,
+      y = q.top + q.height / 2;
+    if (x < 40 || x > innerWidth - 40 || y < m.top + 110 || y > m.bottom - 90) return;
+    const dd = Math.hypot(x - cx, y - cy);
+    if (dd < bd) {
+      bd = dd;
+      best = d;
+    }
+  });
   return best;
 }
 const TOUR = [
-    {t: "Witaj", x: "Pokażę to, czego nie widać na pierwszy rzut oka, przede wszystkim planer wyjazdów. Możesz pominąć w każdej chwili."},
-    {v: "mapa", s: "#mode", t: "Zima i lato", x: "Ten przełącznik zmienia tryb: <b>Skied there</b> to ośrodki narciarskie zimą, <b>Hiked there</b> to miejsca i szlaki górskie latem. Każdy tryb ma własną mapę, listę, statystyki i oceny."},
-    {v: "mapa", s: ".legend", t: "Legenda to przełącznik", x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kliknij kolor w legendzie, żeby ukryć albo pokazać punkty tego rodzaju</b>, na przykład tylko Twoje plany albo same nieodwiedzone."},
-  {v: "mapa", sh: 1, pre: () => { TOURSA = showAll; showAll = true; mapRefresh(); setTimeout(() => { if (!$("tour")) return; const d = tourDot(), r = d ? d.r : R.filter(z => z.y != null).sort((x, y) => y.k - x.k)[0]; if (r) openSheet(r.id); }, 250); }, el: () => { const sh = $("sheet"); if (!sh || sh.style.display !== "block") return null; const q = sh.getBoundingClientRect(), f = sh.firstElementChild, ti = sh.querySelector(".tiles"), top = Math.max(q.top + 8, f ? f.getBoundingClientRect().top - 6 : q.top + 14), bot = Math.min(q.bottom - 8, ti ? ti.getBoundingClientRect().bottom + 6 : top + 250), l = q.left + 10, r = q.right - 10; return {getBoundingClientRect: () => ({left: l, top, right: r, bottom: bot, width: r - l, height: bot - top})}; }, pad: 6, t: "Karta miejsca", x: "Dotknij kropki na mapie, a otworzy się karta miejsca: tu zaznaczysz wizytę lub plan, ocenisz miejsce, odhaczysz szlaki i przeczytasz opinie innych."},
-  {v: "mapa", pre: () => openMapFilters(), s: ".mfg2", t: "Filtry mapy", x: "Kraj, ocena, wielkość, pogoda i inne. Pole <b>Tryb</b> przełącza widok: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."},
-    {v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi."},
-    {v: "statystyki", s: '#nav button[data-t="statystyki"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś."},
-    {v: "statystyki", cond: () => SBC && store && store.sb && !RO, s: "#v-statystyki #rkscope", pre: () => { const e = document.querySelector("#v-statystyki #rkscope"); if (e) e.scrollIntoView({block: "center", behavior: "instant"}); }, t: "Ranking społeczności", x: () => "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." + (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")},
-  {v: "wyjazdy", s: '#nav button[data-t="wyjazdy"]', t: "Wyjazdy", x: "Planer wyjazdów. Nowy wyjazd dodajesz przyciskiem na dole listy, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."},
-  {v: "wyjazdy", pre: () => { tripOpen = null; tripsTab = "packs"; renderTrips(); $("v-wyjazdy").scrollTop = 0; }, s: '#trips #tseg button[data-s="packs"]', t: "Pakowanie", x: "Zakładka Pakowanie to stała checklista rzeczy do zabrania. Przygotowujesz ją raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."},
-  {v: "wyjazdy", demo: 1, s: ".tday.t1 .hike.tit", t: "Cele w dniach", x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Cel przypisany do dnia pokazuje pogodę. Przeciągnij uchwyt, żeby przenieść go na inny dzień, a cele bez dnia czekają w sekcji Do rozplanowania."},
-  {v: "wyjazdy", demo: 1, s: ".tact", t: "Kalendarz i Uczestnicy", x: "Kalendarz dodaje dni wyjazdu do kalendarza w telefonie. W Uczestnikach zapraszasz znajomych po nicku: widzą ten sam plan i mogą go edytować."},
-    {v: "wyjazdy", demo: 1, el: () => { const rows = []; (TOURDEMO ? TOURDEMO.costs : []).forEach(c => { const card = [...document.querySelectorAll(".tcd .card")].find(x => x.textContent.includes(c.w) && !x.style.cssText.includes("--acc")); if (card) rows.push(card.closest(".swr") || card); }); if (!rows.length) return null; return {getBoundingClientRect: () => { const q = rows.map(x => x.getBoundingClientRect()), l = Math.min(...q.map(x => x.left)), tp = Math.min(...q.map(x => x.top)), rt = Math.max(...q.map(x => x.right)), bt = Math.max(...q.map(x => x.bottom)); return {left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp}; }, scrollRef: rows[0]}; }, t: "Wydatki", x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz plusem przy nagłówku."},
-  {v: "wyjazdy", demo: 1, s: ".tcd > .card", t: "Rozliczenie", x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Rozliczone i dług znika z listy."},
-  {v: "wyjazdy", demo: 1, s: ".tsd > summary", t: "Lista zakupów", x: "Dodajesz rzeczy do kupienia w sklepie. Kto je kupi, wpisuje, ile to kosztowało, a kwota sama trafia do wydatków i rozliczenia."},
-    {v: "wyjazdy", demo: 1, s: ".tcur", t: "Obecny wyjazd", x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd ma w rogu ekranu własny przycisk ze skrótami."},
-  {v: "wyjazdy", demo: 1, s: "#fabx", t: "Skróty obecnego wyjazdu", x: "Przycisk w rogu ekranu otwiera skróty: dodaj wydatek, rzecz do sklepu albo cel. Poza wyjazdem ma napis „Obecny wyjazd”, a w samym wyjeździe jest okrągłym „＋”. Ten skrót wyświetla się w całej aplikacji."},
-  {v: "wyjscia", cond: () => !RO && typeof outOn === "function" && outOn(), s: '#nav button[data-t="wyjscia"]', t: "Wyjścia", x: () => MODE === "s" ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki." : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."},
-  {only: "w", pre: () => { openSettings(); const e = $("hibtn"); if (e) e.scrollIntoView({block: "center", behavior: "instant"}); }, s: "#hibtn", t: "Import dni narciarskich", x: () => hiAndroid() ? "W profilu, w sekcji Ustawienia, wczytasz dni narciarskie z plików GPX (np. ze Ski Tracks lub Slopes). Ośrodki rozpoznają się po trasie GPS, a przed zapisem widzisz podgląd." : "W profilu, w sekcji Ustawienia, wczytasz dni narciarskie z eksportu Apple Health (<b>export.zip</b>, np. z aplikacji Ski Tracks). Plik czyta tylko Twoja przeglądarka. Ośrodki rozpoznają się po nazwie lub trasie GPS, kolejne dni sklejają się w jedną wizytę, a przed zapisem widzisz podgląd."}
+  { t: "Witaj", x: "Pokażę to, czego nie widać na pierwszy rzut oka, przede wszystkim planer wyjazdów. Możesz pominąć w każdej chwili." },
+  {
+    v: "mapa",
+    s: "#mode",
+    t: "Zima i lato",
+    x: "Ten przełącznik zmienia tryb: <b>Skied there</b> to ośrodki narciarskie zimą, <b>Hiked there</b> to miejsca i szlaki górskie latem. Każdy tryb ma własną mapę, listę, statystyki i oceny."
+  },
+  {
+    v: "mapa",
+    s: ".legend",
+    t: "Legenda to przełącznik",
+    x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kliknij kolor w legendzie, żeby ukryć albo pokazać punkty tego rodzaju</b>, na przykład tylko Twoje plany albo same nieodwiedzone."
+  },
+  {
+    v: "mapa",
+    sh: 1,
+    pre: () => {
+      TOURSA = showAll;
+      showAll = true;
+      mapRefresh();
+      setTimeout(() => {
+        if (!$("tour")) return;
+        const d = tourDot(),
+          r = d ? d.r : R.filter(z => z.y != null).sort((x, y) => y.k - x.k)[0];
+        if (r) openSheet(r.id);
+      }, 250);
+    },
+    el: () => {
+      const sh = $("sheet");
+      if (!sh || sh.style.display !== "block") return null;
+      const q = sh.getBoundingClientRect(),
+        f = sh.firstElementChild,
+        ti = sh.querySelector(".tiles"),
+        top = Math.max(q.top + 8, f ? f.getBoundingClientRect().top - 6 : q.top + 14),
+        bot = Math.min(q.bottom - 8, ti ? ti.getBoundingClientRect().bottom + 6 : top + 250),
+        l = q.left + 10,
+        r = q.right - 10;
+      return { getBoundingClientRect: () => ({ left: l, top, right: r, bottom: bot, width: r - l, height: bot - top }) };
+    },
+    pad: 6,
+    t: "Karta miejsca",
+    x: "Dotknij kropki na mapie, a otworzy się karta miejsca: tu zaznaczysz wizytę lub plan, ocenisz miejsce, odhaczysz szlaki i przeczytasz opinie innych."
+  },
+  {
+    v: "mapa",
+    pre: () => openMapFilters(),
+    s: ".mfg2",
+    t: "Filtry mapy",
+    x: "Kraj, ocena, wielkość, pogoda i inne. Pole <b>Tryb</b> przełącza widok: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."
+  },
+  { v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi." },
+  { v: "statystyki", s: '#nav button[data-t="statystyki"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś." },
+  {
+    v: "statystyki",
+    cond: () => SBC && store && store.sb && !RO,
+    s: "#v-statystyki #rkscope",
+    pre: () => {
+      const e = document.querySelector("#v-statystyki #rkscope");
+      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
+    },
+    t: "Ranking społeczności",
+    x: () =>
+      "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." +
+      (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")
+  },
+  {
+    v: "wyjazdy",
+    s: '#nav button[data-t="wyjazdy"]',
+    t: "Wyjazdy",
+    x: "Planer wyjazdów. Nowy wyjazd dodajesz przyciskiem na dole listy, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
+  },
+  {
+    v: "wyjazdy",
+    pre: () => {
+      tripOpen = null;
+      tripsTab = "packs";
+      renderTrips();
+      $("v-wyjazdy").scrollTop = 0;
+    },
+    s: '#trips #tseg button[data-s="packs"]',
+    t: "Pakowanie",
+    x: "Zakładka Pakowanie to stała checklista rzeczy do zabrania. Przygotowujesz ją raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: ".tday.t1 .hike.tit",
+    t: "Cele w dniach",
+    x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Cel przypisany do dnia pokazuje pogodę. Przeciągnij uchwyt, żeby przenieść go na inny dzień, a cele bez dnia czekają w sekcji Do rozplanowania."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: ".tact",
+    t: "Kalendarz i Uczestnicy",
+    x: "Kalendarz dodaje dni wyjazdu do kalendarza w telefonie. W Uczestnikach zapraszasz znajomych po nicku: widzą ten sam plan i mogą go edytować."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    el: () => {
+      const rows = [];
+      (TOURDEMO ? TOURDEMO.costs : []).forEach(c => {
+        const card = [...document.querySelectorAll(".tcd .card")].find(x => x.textContent.includes(c.w) && !x.style.cssText.includes("--acc"));
+        if (card) rows.push(card.closest(".swr") || card);
+      });
+      if (!rows.length) return null;
+      return {
+        getBoundingClientRect: () => {
+          const q = rows.map(x => x.getBoundingClientRect()),
+            l = Math.min(...q.map(x => x.left)),
+            tp = Math.min(...q.map(x => x.top)),
+            rt = Math.max(...q.map(x => x.right)),
+            bt = Math.max(...q.map(x => x.bottom));
+          return { left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp };
+        },
+        scrollRef: rows[0]
+      };
+    },
+    t: "Wydatki",
+    x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz plusem przy nagłówku."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: ".tcd > .card",
+    t: "Rozliczenie",
+    x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Rozliczone i dług znika z listy."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: ".tsd > summary",
+    t: "Lista zakupów",
+    x: "Dodajesz rzeczy do kupienia w sklepie. Kto je kupi, wpisuje, ile to kosztowało, a kwota sama trafia do wydatków i rozliczenia."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: ".tcur",
+    t: "Obecny wyjazd",
+    x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd ma w rogu ekranu własny przycisk ze skrótami."
+  },
+  {
+    v: "wyjazdy",
+    demo: 1,
+    s: "#fabx",
+    t: "Skróty obecnego wyjazdu",
+    x: "Przycisk w rogu ekranu otwiera skróty: dodaj wydatek, rzecz do sklepu albo cel. Poza wyjazdem ma napis „Obecny wyjazd”, a w samym wyjeździe jest okrągłym „＋”. Ten skrót wyświetla się w całej aplikacji."
+  },
+  {
+    v: "wyjscia",
+    cond: () => !RO && typeof outOn === "function" && outOn(),
+    s: '#nav button[data-t="wyjscia"]',
+    t: "Wyjścia",
+    x: () =>
+      MODE === "s"
+        ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."
+        : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."
+  },
+  {
+    only: "w",
+    pre: () => {
+      openSettings();
+      const e = $("hibtn");
+      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
+    },
+    s: "#hibtn",
+    t: "Import dni narciarskich",
+    x: () =>
+      hiAndroid()
+        ? "W profilu, w sekcji Ustawienia, wczytasz dni narciarskie z plików GPX (np. ze Ski Tracks lub Slopes). Ośrodki rozpoznają się po trasie GPS, a przed zapisem widzisz podgląd."
+        : "W profilu, w sekcji Ustawienia, wczytasz dni narciarskie z eksportu Apple Health (<b>export.zip</b>, np. z aplikacji Ski Tracks). Plik czyta tylko Twoja przeglądarka. Ośrodki rozpoznają się po nazwie lub trasie GPS, kolejne dni sklejają się w jedną wizytę, a przed zapisem widzisz podgląd."
+  }
 ];
-function startTour(force){
+function startTour(force) {
   const STEPS = TOUR.filter(q => (!q.only || q.only === MODE) && (!q.cond || q.cond()));
-  try { if (!force && (localStorage.getItem("skibeen.tour") === "1" || RO || Object.keys(wVisits).length + Object.keys(sVisits).length)) return; } catch(e){}
+  try {
+    if (!force && (localStorage.getItem("skibeen.tour") === "1" || RO || Object.keys(wVisits).length + Object.keys(sVisits).length)) return;
+  } catch (e) {}
   if ($("tour")) return;
-  let i = 0; const ov = document.createElement("div"); ov.id = "tour";
+  let i = 0;
+  const ov = document.createElement("div");
+  ov.id = "tour";
   ov.style.cssText = "position:fixed;inset:0;z-index:9998";
-  const hole = document.createElement("div"), card = document.createElement("div"); hole.className = "tourhole"; card.className = "card tourcard";
-  const dim = [0, 1, 2, 3].map(() => { const d = document.createElement("div"); d.className = "tourdim"; return d; });
-  const DIMC = "rgba(5,10,20,.78)", crn = [["12px 12px"], ["0 12px"], ["12px 0"], ["0 0"]].map(g => { const d = document.createElement("div"); d.className = "tourcr"; d.style.background = `radial-gradient(circle at ${g[0]}, transparent 11.5px, ${DIMC} 12px)`; return d; });
+  const hole = document.createElement("div"),
+    card = document.createElement("div");
+  hole.className = "tourhole";
+  card.className = "card tourcard";
+  const dim = [0, 1, 2, 3].map(() => {
+    const d = document.createElement("div");
+    d.className = "tourdim";
+    return d;
+  });
+  const DIMC = "rgba(5,10,20,.78)",
+    crn = [["12px 12px"], ["0 12px"], ["12px 0"], ["0 0"]].map(g => {
+      const d = document.createElement("div");
+      d.className = "tourcr";
+      d.style.background = `radial-gradient(circle at ${g[0]}, transparent 11.5px, ${DIMC} 12px)`;
+      return d;
+    });
   ov.append(...dim, ...crn, hole, card);
   /* jedna animacja w rAF: ściemnienie, rogi wycięcia, ramka i karta w tej samej klatce (bez rozjazdu czasowego) */
-  const cur = {l: innerWidth / 2, t: innerHeight / 2, r: innerWidth / 2, b: innerHeight / 2, cx: 0, cy: 0}; let raf = 0;
-  const apply = o => { const W = innerWidth, H = innerHeight, l = Math.max(0, Math.min(W, o.l)), t2 = Math.max(0, Math.min(H, o.t)), rg = Math.max(l, Math.min(W, o.r)), b = Math.max(t2, Math.min(H, o.b)), R = Math.max(0, Math.min(12, (rg - l) / 2, (b - t2) / 2)), q = R / 12;
-    dim[0].style.transform = `scale(${W},${t2 || 0.001})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b + 300})`;
-    dim[2].style.transform = `translate3d(0,${t2}px,0) scale(${l || 0.001},${b - t2 || 0.001})`; dim[3].style.transform = `translate3d(${rg}px,${t2}px,0) scale(${W - rg || 0.001},${b - t2 || 0.001})`;
-    const pos = [[l, t2], [rg - R, t2], [l, b - R], [rg - R, b - R]]; crn.forEach((c, k) => { c.style.transform = `translate3d(${pos[k][0]}px,${pos[k][1]}px,0) scale(${q})`; c.style.visibility = R < 2 ? "hidden" : "visible"; });
-    const hs = hole.style; hs.left = l + "px"; hs.top = t2 + "px"; hs.width = (rg - l) + "px"; hs.height = (b - t2) + "px"; hs.borderRadius = R + "px";
-    card.style.transform = `translate3d(${o.cx}px,${o.cy}px,0)`; };
-  const setHole = (l, t2, rg, b, now, cx, cy) => { cancelAnimationFrame(raf); const from = {...cur}, to = {l, t: t2, r: rg, b, cx: cx == null ? cur.cx : cx, cy: cy == null ? cur.cy : cy};
-    const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 260, t0 = performance.now();
-    const step = ts => { const k = dur ? Math.min(1, (ts - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e; apply(cur); if (k < 1) raf = requestAnimationFrame(step); }; step(t0); };
+  const cur = { l: innerWidth / 2, t: innerHeight / 2, r: innerWidth / 2, b: innerHeight / 2, cx: 0, cy: 0 };
+  let raf = 0;
+  const apply = o => {
+    const W = innerWidth,
+      H = innerHeight,
+      l = Math.max(0, Math.min(W, o.l)),
+      t2 = Math.max(0, Math.min(H, o.t)),
+      rg = Math.max(l, Math.min(W, o.r)),
+      b = Math.max(t2, Math.min(H, o.b)),
+      R = Math.max(0, Math.min(12, (rg - l) / 2, (b - t2) / 2)),
+      q = R / 12;
+    dim[0].style.transform = `scale(${W},${t2 || 0.001})`;
+    dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b + 300})`;
+    dim[2].style.transform = `translate3d(0,${t2}px,0) scale(${l || 0.001},${b - t2 || 0.001})`;
+    dim[3].style.transform = `translate3d(${rg}px,${t2}px,0) scale(${W - rg || 0.001},${b - t2 || 0.001})`;
+    const pos = [
+      [l, t2],
+      [rg - R, t2],
+      [l, b - R],
+      [rg - R, b - R]
+    ];
+    crn.forEach((c, k) => {
+      c.style.transform = `translate3d(${pos[k][0]}px,${pos[k][1]}px,0) scale(${q})`;
+      c.style.visibility = R < 2 ? "hidden" : "visible";
+    });
+    const hs = hole.style;
+    hs.left = l + "px";
+    hs.top = t2 + "px";
+    hs.width = rg - l + "px";
+    hs.height = b - t2 + "px";
+    hs.borderRadius = R + "px";
+    card.style.transform = `translate3d(${o.cx}px,${o.cy}px,0)`;
+  };
+  const setHole = (l, t2, rg, b, now, cx, cy) => {
+    cancelAnimationFrame(raf);
+    const from = { ...cur },
+      to = { l, t: t2, r: rg, b, cx: cx == null ? cur.cx : cx, cy: cy == null ? cur.cy : cy };
+    const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 260,
+      t0 = performance.now();
+    const step = ts => {
+      const k = dur ? Math.min(1, (ts - t0) / dur) : 1,
+        e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e;
+      apply(cur);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    step(t0);
+  };
   setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
-  setTimeout(() => { try { syncBars(); } catch(e){} }, 0);
-  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); try { syncBars(); } catch(e){} if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; tripsTab = "trips"; try { renderTrips(); } catch(e){} try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
+  setTimeout(() => {
+    try {
+      syncBars();
+    } catch (e) {}
+  }, 0);
+  const end = () => {
+    cancelAnimationFrame(raf);
+    try {
+      localStorage.setItem("skibeen.tour", "1");
+    } catch (e) {}
+    ov.remove();
+    try {
+      syncBars();
+    } catch (e) {}
+    if (TOURSA !== null) {
+      showAll = TOURSA;
+      TOURSA = null;
+      try {
+        mapRefresh();
+      } catch (e) {}
+    }
+    TOURDEMO = null;
+    TOURME = "";
+    tripOpen = null;
+    tripsTab = "trips";
+    try {
+      renderTrips();
+    } catch (e) {}
+    try {
+      if (curId) closeSheet();
+    } catch (e) {}
+    try {
+      closeAccount();
+      show("mapa");
+      updateFab();
+    } catch (e) {}
+    try {
+      instAfterOnboarding();
+    } catch (e) {}
+  };
   const draw = () => {
-    const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
-    try { closeAccount(); } catch(e){}
-    if (!t.sh) { try { if (curId) closeSheet(); } catch(e){} }
-    if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} }
-    TOURDEMO = t.demo ? (TOURDEMO || tourDemo()) : null; TOURME = t.demo ? "test1" : "";
-    if (t.v) { try { show(t.v); } catch(e){} }
-    if (t.v === "wyjazdy") { try { if (t.demo) { tripOpen = "tour-demo"; tripsTab = "trips"; renderTrips(); } else tripsPre(); } catch(e){} }
-    else if (!t.v) { tripOpen = null; }
-    if (t.pre) { try { t.pre(); } catch(e){} }
+    const t = STEPS[i],
+      last = i === STEPS.length - 1,
+      W = innerWidth,
+      H = innerHeight;
+    try {
+      closeAccount();
+    } catch (e) {}
+    if (!t.sh) {
+      try {
+        if (curId) closeSheet();
+      } catch (e) {}
+    }
+    if (TOURSA !== null) {
+      showAll = TOURSA;
+      TOURSA = null;
+      try {
+        mapRefresh();
+      } catch (e) {}
+    }
+    TOURDEMO = t.demo ? TOURDEMO || tourDemo() : null;
+    TOURME = t.demo ? "test1" : "";
+    if (t.v) {
+      try {
+        show(t.v);
+      } catch (e) {}
+    }
+    if (t.v === "wyjazdy") {
+      try {
+        if (t.demo) {
+          tripOpen = "tour-demo";
+          tripsTab = "trips";
+          renderTrips();
+        } else tripsPre();
+      } catch (e) {}
+    } else if (!t.v) {
+      tripOpen = null;
+    }
+    if (t.pre) {
+      try {
+        t.pre();
+      } catch (e) {}
+    }
     const place = first => {
       if (!$("tour") || STEPS[i] !== t) return;
-      let el = t.el ? t.el() : t.s ? document.querySelector(t.s) : null; for (let u = 0; el && u < 4 && el.getBoundingClientRect().width < 4; u++) el = el.parentElement;
-      if (el && t.demo && first) { const sc = $("v-wyjazdy"), rr0 = el.getBoundingClientRect(); sc.scrollTo({top: sc.scrollTop + rr0.top - H * 0.25, behavior: "instant"}); }
+      let el = t.el ? t.el() : t.s ? document.querySelector(t.s) : null;
+      for (let u = 0; el && u < 4 && el.getBoundingClientRect().width < 4; u++) el = el.parentElement;
+      if (el && t.demo && first) {
+        const sc = $("v-wyjazdy"),
+          rr0 = el.getBoundingClientRect();
+        sc.scrollTo({ top: sc.scrollTop + rr0.top - H * 0.25, behavior: "instant" });
+      }
       let r = el ? el.getBoundingClientRect() : null;
       if (r && (r.width < 4 || r.height < 4)) r = null;
-      const cw = Math.min(330, W - 24), cx = r ? r.left + r.width / 2 : W / 2;
+      const cw = Math.min(330, W - 24),
+        cx = r ? r.left + r.width / 2 : W / 2;
       const cl = Math.max(12, Math.min(W - cw - 12, cx - cw / 2));
-      const pad = t.pad || 6, below = r ? (r.top + r.height / 2) < H / 2 : true;
+      const pad = t.pad || 6,
+        below = r ? r.top + r.height / 2 < H / 2 : true;
       if (card._t !== t) {
-        card._t = t; card._sig = null;
-        card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${typeof t.t === "function" ? t.t() : t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${tr(typeof t.x === "function" ? t.x() : t.x)}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? (t.btn || "Zaczynamy") : "Dalej"}</button></div><div class="tarrow"></div>`;
-        { const sk = $("tskip"); if (sk) sk.onclick = end; const bk = $("tourback"); if (bk) bk.onclick = () => { if (i > 0) { i--; draw(); } }; } $("tnext").onclick = () => { if (last) end(); else { i++; draw(); } };
-        card.classList.remove("tfade"); void card.offsetWidth; card.classList.add("tfade");
+        card._t = t;
+        card._sig = null;
+        card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${typeof t.t === "function" ? t.t() : t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${tr(typeof t.x === "function" ? t.x() : t.x)}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? t.btn || "Zaczynamy" : "Dalej"}</button></div><div class="tarrow"></div>`;
+        {
+          const sk = $("tskip");
+          if (sk) sk.onclick = end;
+          const bk = $("tourback");
+          if (bk)
+            bk.onclick = () => {
+              if (i > 0) {
+                i--;
+                draw();
+              }
+            };
+        }
+        $("tnext").onclick = () => {
+          if (last) end();
+          else {
+            i++;
+            draw();
+          }
+        };
+        card.classList.remove("tfade");
+        void card.offsetWidth;
+        card.classList.add("tfade");
       }
       card.style.width = cw + "px";
-      const ch = card.offsetHeight; let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch; top = Math.max(8, Math.min(H - ch - 8, top));
-      const sig = r ? [r.left, r.top, r.right, r.bottom, top, cl] : [0, 0, 0, 0, top, cl]; if (!first && card._sig && sig.every((v, k2) => Math.abs(v - card._sig[k2]) < 4)) return; card._sig = sig;
+      const ch = card.offsetHeight;
+      let top = !r ? (H - ch) / 2 : below ? r.bottom + pad + 16 : r.top - pad - 16 - ch;
+      top = Math.max(8, Math.min(H - ch - 8, top));
+      const sig = r ? [r.left, r.top, r.right, r.bottom, top, cl] : [0, 0, 0, 0, top, cl];
+      if (!first && card._sig && sig.every((v, k2) => Math.abs(v - card._sig[k2]) < 4)) return;
+      card._sig = sig;
       const now = !card._placed;
       hole.style.outlineColor = r ? "var(--accent)" : "transparent";
       if (now) card.style.transition = "none";
       card.style.opacity = 1;
-      if (r) setHole(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, now, cl, top); else setHole(W / 2, H / 2, W / 2, H / 2, now, cl, top);
-      if (now) { void card.offsetWidth; card.style.transition = ""; card._placed = true; }
-      const ar = card.querySelector(".tarrow"); if (ar) { if (!r) ar.style.display = "none"; else { const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6)); ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`; } }
+      if (r) setHole(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, now, cl, top);
+      else setHole(W / 2, H / 2, W / 2, H / 2, now, cl, top);
+      if (now) {
+        void card.offsetWidth;
+        card.style.transition = "";
+        card._placed = true;
+      }
+      const ar = card.querySelector(".tarrow");
+      if (ar) {
+        if (!r) ar.style.display = "none";
+        else {
+          const ax = Math.max(18, Math.min(cw - 30, cx - cl - 6));
+          ar.style.cssText = `position:absolute;${below ? "top" : "bottom"}:-7px;left:${ax}px;width:14px;height:14px;background:var(--bg2);transform:rotate(45deg);border:1px solid var(--line);border-${below ? "right" : "left"}:0;border-${below ? "bottom" : "top"}:0`;
+        }
+      }
     };
     /* czekamy, aż element przestanie się przesuwać (2 stabilne klatki, max 450 ms) i ustawiamy ramkę raz, od razu na miejsce docelowe */
-    let prevK = "", stable = 0; const t00 = performance.now(), want = !!(t.el || t.s);
-    const probe = () => { if (!$("tour") || STEPS[i] !== t) return; let e = t.el ? t.el() : t.s ? document.querySelector(t.s) : null; const b = e ? e.getBoundingClientRect() : null, k = b && b.width > 4 ? [b.left, b.top, b.width, b.height].map(Math.round).join() : "none";
-      stable = k === prevK && (k !== "none" || !want) ? stable + 1 : 0; prevK = k; if (stable >= 2 || performance.now() - t00 > 450) place(true); else requestAnimationFrame(probe); };
-    requestAnimationFrame(probe); setTimeout(() => place(false), 900);
+    let prevK = "",
+      stable = 0;
+    const t00 = performance.now(),
+      want = !!(t.el || t.s);
+    const probe = () => {
+      if (!$("tour") || STEPS[i] !== t) return;
+      let e = t.el ? t.el() : t.s ? document.querySelector(t.s) : null;
+      const b = e ? e.getBoundingClientRect() : null,
+        k = b && b.width > 4 ? [b.left, b.top, b.width, b.height].map(Math.round).join() : "none";
+      stable = k === prevK && (k !== "none" || !want) ? stable + 1 : 0;
+      prevK = k;
+      if (stable >= 2 || performance.now() - t00 > 450) place(true);
+      else requestAnimationFrame(probe);
+    };
+    requestAnimationFrame(probe);
+    setTimeout(() => place(false), 900);
   };
-  document.body.append(ov); draw();
+  document.body.append(ov);
+  draw();
 }
-function openSettings(){ openAccount(); }
-function bindSettings(){
-  { const sg = $("themeseg"); if (sg) { const cur = () => { let v = "light"; try { v = localStorage.getItem("skibeen.theme") || "light"; } catch(e){} return v; }, mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cur())); mark(); sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("skibeen.theme", b.dataset.v); } catch(e){} applyTheme(); mark(); const sw = $("accsw"); if (sw) sw.innerHTML = accSwatches(); }; } }
-  { const tb = $("tourbtn"); if (tb) tb.onclick = () => { closeAccount(); startTour(true); }; }
-  { const bb = $("bugbtn"); if (bb) bb.onclick = openBugReport; }
-  { const hb = $("hibtn"); if (hb) hb.onclick = openHealthImport; }
-  { const x = $("exgpx"); if (x) x.onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".gpx", new Blob([exportGPX()], {type:"application/gpx+xml"}), $("exmsg")); }
-  { const x = $("exkml"); if (x) x.onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".kml", new Blob([exportKML()], {type:"application/vnd.google-earth.kml+xml"}), $("exmsg")); }
-  { const a = $("accsw"); if (a) a.onclick = e => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("skibeen.acc." + MODE, b.dataset.a); } catch (x) {} applyAccent(); syncBars(); a.innerHTML = accSwatches(); }; }
-  document.querySelectorAll("#acctov .ovx").forEach(b => b.onclick = closeAccount);
-  { const sg = $("mlseg"); if (sg) { const mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === (mlOn ? "1" : "0"))); mark(); sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; mlSet(b.dataset.v === "1"); mark(); }; } }
-  const ib = $("instset"); if (ib) ib.onclick = async () => { await doInstall(); const m = $("instmsg"); if (!instPrompt && ib) ib.style.display = "none"; };
-  const ls = $("langsel"); if (ls) { ls.value = LANG; ls.onchange = () => { try { localStorage.setItem("skibeen.lang", ls.value); } catch(e){} location.reload(); }; }
+function openSettings() {
+  openAccount();
+}
+function bindSettings() {
+  {
+    const sg = $("themeseg");
+    if (sg) {
+      const cur = () => {
+          let v = "light";
+          try {
+            v = localStorage.getItem("skibeen.theme") || "light";
+          } catch (e) {}
+          return v;
+        },
+        mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cur()));
+      mark();
+      sg.onclick = e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        try {
+          localStorage.setItem("skibeen.theme", b.dataset.v);
+        } catch (e) {}
+        applyTheme();
+        mark();
+        const sw = $("accsw");
+        if (sw) sw.innerHTML = accSwatches();
+      };
+    }
+  }
+  {
+    const tb = $("tourbtn");
+    if (tb)
+      tb.onclick = () => {
+        closeAccount();
+        startTour(true);
+      };
+  }
+  {
+    const bb = $("bugbtn");
+    if (bb) bb.onclick = openBugReport;
+  }
+  {
+    const hb = $("hibtn");
+    if (hb) hb.onclick = openHealthImport;
+  }
+  {
+    const x = $("exgpx");
+    if (x)
+      x.onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".gpx", new Blob([exportGPX()], { type: "application/gpx+xml" }), $("exmsg"));
+  }
+  {
+    const x = $("exkml");
+    if (x)
+      x.onclick = () =>
+        saveBlob(
+          "ski-been-" + (MODE === "w" ? "zima" : "lato") + ".kml",
+          new Blob([exportKML()], { type: "application/vnd.google-earth.kml+xml" }),
+          $("exmsg")
+        );
+  }
+  {
+    const a = $("accsw");
+    if (a)
+      a.onclick = e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        try {
+          localStorage.setItem("skibeen.acc." + MODE, b.dataset.a);
+        } catch (x) {}
+        applyAccent();
+        syncBars();
+        a.innerHTML = accSwatches();
+      };
+  }
+  document.querySelectorAll("#acctov .ovx").forEach(b => (b.onclick = closeAccount));
+  {
+    const sg = $("mlseg");
+    if (sg) {
+      const mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === (mlOn ? "1" : "0")));
+      mark();
+      sg.onclick = e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        mlSet(b.dataset.v === "1");
+        mark();
+      };
+    }
+  }
+  const ib = $("instset");
+  if (ib)
+    ib.onclick = async () => {
+      await doInstall();
+      const m = $("instmsg");
+      if (!instPrompt && ib) ib.style.display = "none";
+    };
+  const ls = $("langsel");
+  if (ls) {
+    ls.value = LANG;
+    ls.onchange = () => {
+      try {
+        localStorage.setItem("skibeen.lang", ls.value);
+      } catch (e) {}
+      location.reload();
+    };
+  }
 }

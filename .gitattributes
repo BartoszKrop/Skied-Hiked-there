@@ -1,0 +1,5 @@
+# pliki generowane: git diff/show nie wypisuje ich treści (oszczędność tokenów)
+assets/** -diff linguist-generated
+/index.html -diff linguist-generated
+/sw.js -diff linguist-generated
+package-lock.json -diff

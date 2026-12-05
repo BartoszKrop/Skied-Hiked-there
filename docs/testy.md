@@ -1,0 +1,15 @@
+# Testy (Playwright)
+
+- `tools/smoke.py` sam uruchamia serwer wewnątrz procesu (wolny port); kod wyjścia 1 przy błędach strony.
+- Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony).
+- Przeglądarka testowa ma język angielski: przed `goto` ustaw `localStorage skibeen.lang = "pl"` (`add_init_script`), a `skibeen.tour = "1"` wyłącza poradnik przy starcie.
+  Poradnik uruchom przez `startTour()`; karta kroku pojawia się po ok.
+  2–3 klatkach (do 450 ms), więc przed odczytem poczekaj ~1 s.
+  Przykładowy wyjazd: `TOURDEMO=tourDemo(); TOURME="test1"; tripOpen="tour-demo";
+  show("wyjazdy"); renderTrips()`.
+- Splash (ekran startowy 3 s) pokazuje się tylko przy wejściu do aplikacji;
+  przeładowania własne (`openProfile`, „Wróć” z cudzej mapy) wołają przed `location.reload()` funkcję `noSplash()` (flaga `sessionStorage skibeen.nosplash`, zużywana na początku `src/index.html`), więc ich nie pokazują.
+  Nowe celowe przeładowania strony też powinny ją wołać.
+- Strona ma splash 3 s: po `goto` czekaj ~5,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`).
+  Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
+- Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.

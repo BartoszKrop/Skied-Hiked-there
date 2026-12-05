@@ -1,0 +1,23 @@
+# Supabase
+
+- Tabele używane z kodu: `outings`, `outing_members`, `outing_meet`, `outing_messages`, `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`.
+  RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_follow_counts`, `get_follow_list` (`social9.sql`: liczniki i listy obserwujących dla karty osoby;
+  bez nich karta działa, ale bez liczników i list cudzych kont), `get_community_stats`, `get_hike_stats` (`social10.sql`: ile osób było/planuje na danym szlaku, ranking „Najwięcej osób było: szlaki” i „Najczęściej planowane: szlaki” latem, dane w `COMH`, ładowane w `loadCommunity`), `delete_my_account` (`social10.sql`: „Usuń konto” w koncie, `openDelAcct` w `10g-account-stats.js`;
+  wymaga wpisania własnego nicka małymi literami i drugiego przycisku;
+  kasuje wyjścia, wyjazdy, obserwowanie, powiadomienia, polubienia, profil i `auth.users`), `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `list_outings`, `create_outing`, `join_outing`, `respond_outing`, `leave_outing`, `delete_outing`, `send_outing_msg`, `nick_free`.
+- `tools/schema-snapshot.sql` – zrzut struktury tabel z Supabase (30.11.2026), tylko do wglądu, nie do uruchamiania;
+  bez funkcji, RLS i uprawnień. Po większych zmianach bazy poproś właściciela o nowy zrzut (Supabase → Table Editor/Schema).
+- Zmiany bazy: pliki `social*.sql` w katalogu głównym (nowe numerujemy dalej).
+  Właściciel uruchamia je ręcznie w Supabase → SQL Editor; po dodaniu nowego pliku przypomnij mu o tym.
+  Wersje SQL są idempotentne (`create or replace`, `if not exists`).
+- Flaga `profiles.show_notes` jest martwa (od `social6.sql` domyślnie true i ignorowana w `get_hike_opinions`): komentarze są zawsze publiczne, ale tylko do odhaczonych szlaków (`done`).
+- Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
+- Odświeżanie na żywo (`social8.sql` dodaje tabele do publikacji `supabase_realtime`): jeden kanał `live-<uid>` w `socRealtime()` (`10b-social.js`) nasłuchuje `notifications`, `friend_requests`, `trip_invites` (→ `socLoad`), `shared_trips` (→ `loadShared`), `outings`/`outing_members` (→ `loadOutings`, tylko gdy lista widoczna, inaczej `OUT.stale`) i `outing_messages` (→ `outRefresh` otwartego wyjścia).
+  `SOC.live` = kanał połączony; wtedy stare odpytywanie (powiadomienia 15 s, wyjazdy 20 s, czat 7 s) działa 3–4× rzadziej jako zapas.
+  Oceny i dane znajomych (`profiles` – za duże do realtime) odświeża `liveSoft()` po powrocie do karty/fokusie, max raz na minutę.
+- Wyjścia (`social7.sql`): latem dotyczą konkretnego szlaku (`outings.hike` = nazwa szlaku w hubie, wymagana w `create_outing`), zimą miejsca (ośrodki nie mają szlaków);
+  wygasają dzień po terminie (czyszczenie w `list_outings`, bez crona);
+  punkt zbiórki w osobnej tabeli `outing_meet` widocznej tylko dla przyjętych.
+  „Zaproś innych na ten dzień”: mała ikonka osób w nagłówku dnia wyjazdu, obok „＋” (`.tdout` w `.dact`, `outDayBtn` i `outFromTrip` w `16e-outings`;
+  po utworzeniu ikonka jest podświetlona i ma licznik osób; dopasowanie po `trip_id` + dacie dnia) → `create_outing` z `ptrip`/`ptday`;
+  osoby z wyjazdu (`shared_trips.members`) trafiają do wyjścia automatycznie, tylko właściciel wyjazdu.

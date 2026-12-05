@@ -1,103 +1,357 @@
 /* === oceny i opinie społeczności (RATE, RATEH, opinie, polubienia) === */
 /* opinie społeczności (Supabase: get_place_opinions + opinion_likes) */
-const OPN = {}, OPS = {sort: "likes"};
-let RATE = {w: {}, s: {}}, RATEH = {}, rateT = 0;
+const OPN = {},
+  OPS = { sort: "likes" };
+let RATE = { w: {}, s: {} },
+  RATEH = {},
+  rateT = 0;
 const opKey = id => MODE + "|" + id;
-const nRat = n => n + " " + (LANG === "en" ? (n === 1 ? "rating" : "ratings") : LANG === "de" ? (n === 1 ? "Bewertung" : "Bewertungen") : LANG === "it" ? (n === 1 ? "voto" : "voti") : plur(n, "ocena", "oceny", "ocen"));
+const nRat = n =>
+  n +
+  " " +
+  (LANG === "en"
+    ? n === 1
+      ? "rating"
+      : "ratings"
+    : LANG === "de"
+      ? n === 1
+        ? "Bewertung"
+        : "Bewertungen"
+      : LANG === "it"
+        ? n === 1
+          ? "voto"
+          : "voti"
+        : plur(n, "ocena", "oceny", "ocen"));
 const fmtAvg = a => (Math.round(a * 10) / 10).toFixed(1).replace(".", ",");
-async function loadRatings(force){
-  if (!(SBC && store && store.sb)) return; if (!force && Date.now() - rateT < 300000) return; rateT = Date.now();
-  try { const out = {w: {}, s: {}};
-    await Promise.all(["w", "s"].map(async md => { const r = await store.sb.rpc("get_place_ratings", {md}); if (r.error || !r.data) return; r.data.forEach(x => { out[md][x.place_id] = {a: +x.avg_rating, n: +x.n}; }); }));
-    const rh = await store.sb.rpc("get_hike_ratings"); const oh = {}; if (!rh.error && rh.data) rh.data.forEach(x => { (oh[x.place_id] = oh[x.place_id] || {})[x.hike] = {a: +x.avg_rating, n: +x.n}; });
-    RATE = out; RATEH = oh; renderList(); if (curId) renderSheet();
-  } catch(e){}
+async function loadRatings(force) {
+  if (!(SBC && store && store.sb)) return;
+  if (!force && Date.now() - rateT < 300000) return;
+  rateT = Date.now();
+  try {
+    const out = { w: {}, s: {} };
+    await Promise.all(
+      ["w", "s"].map(async md => {
+        const r = await store.sb.rpc("get_place_ratings", { md });
+        if (r.error || !r.data) return;
+        r.data.forEach(x => {
+          out[md][x.place_id] = { a: +x.avg_rating, n: +x.n };
+        });
+      })
+    );
+    const rh = await store.sb.rpc("get_hike_ratings");
+    const oh = {};
+    if (!rh.error && rh.data)
+      rh.data.forEach(x => {
+        (oh[x.place_id] = oh[x.place_id] || {})[x.hike] = { a: +x.avg_rating, n: +x.n };
+      });
+    RATE = out;
+    RATEH = oh;
+    renderList();
+    if (curId) renderSheet();
+  } catch (e) {}
 }
-const RKOPEN = {}; let COMP = null, COMH = null, compT = 0; let COM = {w: null, s: null}, comT = {w: 0, s: 0}, statScope = (() => { try { return localStorage.getItem("sht_rks") === "c" ? "c" : "m"; } catch (e) { return "m"; } })();
+const RKOPEN = {};
+let COMP = null,
+  COMH = null,
+  compT = 0;
+let COM = { w: null, s: null },
+  comT = { w: 0, s: 0 },
+  statScope = (() => {
+    try {
+      return localStorage.getItem("sht_rks") === "c" ? "c" : "m";
+    } catch (e) {
+      return "m";
+    }
+  })();
 let COMK = null;
-async function loadCommunity(force){
-  const md = MODE; if (!(SBC && store && store.sb)) return; if (!force && COM[md] && Date.now() - comT[md] < 300000) return; comT[md] = Date.now();
-  try { const r = await store.sb.rpc("get_community_stats", {md}); if (r.error) throw r.error; const o = {}; (r.data || []).forEach(x => { o[x.place_id] = {v: +x.visited, p: +x.planned}; }); COM[md] = o; }
-  catch (e) { COM[md] = {err: 1}; }
-  if (md === "s" && (force || !COMP || Date.now() - compT > 300000)) { compT = Date.now(); try { const r = await store.sb.rpc("get_community_pies"); if (r.error) throw r.error; COMP = (r.data || []).map(x => ({n: x.pie, pid: x.place_id, a: x.avg_rating == null ? null : +x.avg_rating, nr: +x.n_rated, ate: +x.n_ate})); } catch (e) { COMP = {err: 1}; } try { const r = await store.sb.rpc("get_hike_stats"); if (r.error) throw r.error; const o = {}; (r.data || []).forEach(x => { (o[x.place_id] = o[x.place_id] || {})[x.hike] = {v: +x.visited, p: +x.planned}; }); COMH = o; } catch (e) { COMH = {err: 1}; } }
-  if (md === "w") { try { const r = await store.sb.rpc("get_community_km"); if (r.error) throw r.error; COMK = (r.data || []).map(x => ({pid: x.place_id, km: +x.km, n: +x.n})); } catch (e) { COMK = {err: 1}; } }
+async function loadCommunity(force) {
+  const md = MODE;
+  if (!(SBC && store && store.sb)) return;
+  if (!force && COM[md] && Date.now() - comT[md] < 300000) return;
+  comT[md] = Date.now();
+  try {
+    const r = await store.sb.rpc("get_community_stats", { md });
+    if (r.error) throw r.error;
+    const o = {};
+    (r.data || []).forEach(x => {
+      o[x.place_id] = { v: +x.visited, p: +x.planned };
+    });
+    COM[md] = o;
+  } catch (e) {
+    COM[md] = { err: 1 };
+  }
+  if (md === "s" && (force || !COMP || Date.now() - compT > 300000)) {
+    compT = Date.now();
+    try {
+      const r = await store.sb.rpc("get_community_pies");
+      if (r.error) throw r.error;
+      COMP = (r.data || []).map(x => ({ n: x.pie, pid: x.place_id, a: x.avg_rating == null ? null : +x.avg_rating, nr: +x.n_rated, ate: +x.n_ate }));
+    } catch (e) {
+      COMP = { err: 1 };
+    }
+    try {
+      const r = await store.sb.rpc("get_hike_stats");
+      if (r.error) throw r.error;
+      const o = {};
+      (r.data || []).forEach(x => {
+        (o[x.place_id] = o[x.place_id] || {})[x.hike] = { v: +x.visited, p: +x.planned };
+      });
+      COMH = o;
+    } catch (e) {
+      COMH = { err: 1 };
+    }
+  }
+  if (md === "w") {
+    try {
+      const r = await store.sb.rpc("get_community_km");
+      if (r.error) throw r.error;
+      COMK = (r.data || []).map(x => ({ pid: x.place_id, km: +x.km, n: +x.n }));
+    } catch (e) {
+      COMK = { err: 1 };
+    }
+  }
   if (statScope === "c" && $("v-statystyki").classList.contains("on") && MODE === md) renderStats();
 }
 const rateOf = id => (RATE[MODE] || {})[id];
-function ratingLine(id){ const q = rateOf(id); return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${nRat(q.n)})</span>` : ""; }
-function opinionsHtml(id){
-  const o = OPN[opKey(id)]; if (!o) return "";
+function ratingLine(id) {
+  const q = rateOf(id);
+  return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${nRat(q.n)})</span>` : "";
+}
+function opinionsHtml(id) {
+  const o = OPN[opKey(id)];
+  if (!o) return "";
   const fr = frLow();
   const base = o.list.filter(x => x.author !== store.uid && !fr.includes(String(x.username || "").toLowerCase()));
-  const hasFr = !!friendsHtml(id), sel = base.length > 1 ? `<select id="opsort" style="font:inherit;font-size:12px;padding:2px 4px;border-radius:8px;background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>` : "", head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">${hasFr ? "Pozostali" : "Wszyscy"}${base.length ? " (" + base.length + ")" : ""}</span>${sel}</div>`;
-  if (!base.length) return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
-  const L = base.slice().sort(OPS.sort === "new" ? (a, b) => String(b.last_visit || "").localeCompare(String(a.last_visit || "")) || b.likes - a.likes : (a, b) => b.likes - a.likes || String(b.last_visit || "").localeCompare(String(a.last_visit || "")));
-  const n = o.shown || 3, V = L.slice(0, n);
-  return `<div>${head}${V.map(x => { const lv = String(x.last_visit || ""), ym = /^(\d{4})-(\d{2})$/.exec(lv); return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : (lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : "")}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`; }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
+  const hasFr = !!friendsHtml(id),
+    sel =
+      base.length > 1
+        ? `<select id="opsort" style="font:inherit;font-size:12px;padding:2px 4px;border-radius:8px;background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>`
+        : "",
+    head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">${hasFr ? "Pozostali" : "Wszyscy"}${base.length ? " (" + base.length + ")" : ""}</span>${sel}</div>`;
+  if (!base.length)
+    return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
+  const L = base
+    .slice()
+    .sort(
+      OPS.sort === "new"
+        ? (a, b) => String(b.last_visit || "").localeCompare(String(a.last_visit || "")) || b.likes - a.likes
+        : (a, b) => b.likes - a.likes || String(b.last_visit || "").localeCompare(String(a.last_visit || ""))
+    );
+  const n = o.shown || 3,
+    V = L.slice(0, n);
+  return `<div>${head}${V.map(x => {
+    const lv = String(x.last_visit || ""),
+      ym = /^(\d{4})-(\d{2})$/.exec(lv);
+    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : ""}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`;
+  }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
 }
-function friendsHtml(id){
-  const r = byId[id], W = MODE === "w", v = visits[id]; if (!r || RO) return "";
-  const fa = friendsAt(id); if (!fa.length) return "";
-  const meV = !!(v && v.s === "v"), n = fa.length;
+function friendsHtml(id) {
+  const r = byId[id],
+    W = MODE === "w",
+    v = visits[id];
+  if (!r || RO) return "";
+  const fa = friendsAt(id);
+  if (!fa.length) return "";
+  const meV = !!(v && v.s === "v"),
+    n = fa.length;
   const av = (u, c) => `<span class="av" style="--c:${c}">${esc(String(u).charAt(0).toUpperCase())}</span>`;
   const nk = x => `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.pd ? ` <span class="small">${esc(fmtPd(x.e.pd))}</span>` : ""}`;
   const col = meV ? "#9aa6b2" : "#38e0a0";
-  const rows = fa.map(x => { const lk = ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()), ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "), hd = x.e.done ? Object.keys(x.e.done).length : 0, nt = (x.e.n || "").trim();
-    return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${W ? "" : Object.keys(x.e.done || {}).map(i => { const h = r.hikes[i]; if (!h) return ""; const st = (x.e.hr && x.e.hr[i]) || 0, hn = ((x.e.hn && x.e.hn[i]) || "").trim(); return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`; }).join("")}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`; }).join("");
+  const rows = fa
+    .map(x => {
+      const lk = ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()),
+        ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
+        hd = x.e.done ? Object.keys(x.e.done).length : 0,
+        nt = (x.e.n || "").trim();
+      return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
+        W
+          ? ""
+          : Object.keys(x.e.done || {})
+              .map(i => {
+                const h = r.hikes[i];
+                if (!h) return "";
+                const st = (x.e.hr && x.e.hr[i]) || 0,
+                  hn = ((x.e.hn && x.e.hn[i]) || "").trim();
+                return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`;
+              })
+              .join("")
+      }</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`;
+    })
+    .join("");
   const inner = rows;
-  return meV ? `<details class="frdet"><summary>${IC.users} Znajomi w tym miejscu · ${n}</summary><div class="frcard">${inner}</div></details>` : `<div class="frcard"><div class="small frh">${IC.users} Znajomi</div>${inner}</div>`;
+  return meV
+    ? `<details class="frdet"><summary>${IC.users} Znajomi w tym miejscu · ${n}</summary><div class="frcard">${inner}</div></details>`
+    : `<div class="frcard"><div class="small frh">${IC.users} Znajomi</div>${inner}</div>`;
 }
-function bindOpinions(id){
-  document.querySelectorAll("#opfr .opl, #opsec .opl").forEach(b => b.onclick = () => likeOpinion(id, b.dataset.a));
-  const m = document.querySelector("#opsec .opmore"); if (m) m.onclick = () => { const o = OPN[opKey(id)]; o.shown = (o.shown || 3) + 5; paintOpinions(id); };
-  const so = $("opsort"); if (so) so.onchange = () => { OPS.sort = so.value; const o = OPN[opKey(id)]; if (o) o.shown = 3; paintOpinions(id); };
+function bindOpinions(id) {
+  document.querySelectorAll("#opfr .opl, #opsec .opl").forEach(b => (b.onclick = () => likeOpinion(id, b.dataset.a)));
+  const m = document.querySelector("#opsec .opmore");
+  if (m)
+    m.onclick = () => {
+      const o = OPN[opKey(id)];
+      o.shown = (o.shown || 3) + 5;
+      paintOpinions(id);
+    };
+  const so = $("opsort");
+  if (so)
+    so.onchange = () => {
+      OPS.sort = so.value;
+      const o = OPN[opKey(id)];
+      if (o) o.shown = 3;
+      paintOpinions(id);
+    };
 }
-function paintOpinions(id){ if (curId !== id) return; const b = $("opsec"); if (!b) return; const f = $("opfr"); if (f) f.innerHTML = friendsHtml(id); b.innerHTML = opinionsHtml(id); bindOpinions(id); }
-async function loadOpinions(id){
-  const k = opKey(id), o = OPN[k]; if (o && Date.now() - o.t < 60000) { bindOpinions(id); return; }
-  try { const r = await store.sb.rpc("get_place_opinions", {pid: id, md: MODE}); if (r.error) throw r.error;
-    OPN[k] = {t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, {likes: +x.likes || 0})), shown: o ? o.shown : 3};
-  } catch(e){ return; }
+function paintOpinions(id) {
+  if (curId !== id) return;
+  const b = $("opsec");
+  if (!b) return;
+  const f = $("opfr");
+  if (f) f.innerHTML = friendsHtml(id);
+  b.innerHTML = opinionsHtml(id);
+  bindOpinions(id);
+}
+async function loadOpinions(id) {
+  const k = opKey(id),
+    o = OPN[k];
+  if (o && Date.now() - o.t < 60000) {
+    bindOpinions(id);
+    return;
+  }
+  try {
+    const r = await store.sb.rpc("get_place_opinions", { pid: id, md: MODE });
+    if (r.error) throw r.error;
+    OPN[k] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { likes: +x.likes || 0 })), shown: o ? o.shown : 3 };
+  } catch (e) {
+    return;
+  }
   paintOpinions(id);
 }
-async function likeOpinion(id, author){
-  if (!store.authed) { openAccount(); return; }
+async function likeOpinion(id, author) {
+  if (!store.authed) {
+    openAccount();
+    return;
+  }
   if (author === store.uid) return;
-  const o = OPN[opKey(id)], x = o && o.list.find(y => y.author === author); if (!x) return;
-  const was = x.liked; x.liked = !was; x.likes += x.liked ? 1 : -1; paintOpinions(id);
-  try { const r = x.liked ? await store.sb.from("opinion_likes").insert({author, place_id: id, mode: MODE, liker: store.uid}) : await store.sb.from("opinion_likes").delete().eq("author", author).eq("place_id", id).eq("mode", MODE).eq("liker", store.uid);
-    if (r && r.error) throw r.error; }
-  catch(e){ x.liked = was; x.likes += was ? 1 : -1; paintOpinions(id); }
+  const o = OPN[opKey(id)],
+    x = o && o.list.find(y => y.author === author);
+  if (!x) return;
+  const was = x.liked;
+  x.liked = !was;
+  x.likes += x.liked ? 1 : -1;
+  paintOpinions(id);
+  try {
+    const r = x.liked
+      ? await store.sb.from("opinion_likes").insert({ author, place_id: id, mode: MODE, liker: store.uid })
+      : await store.sb.from("opinion_likes").delete().eq("author", author).eq("place_id", id).eq("mode", MODE).eq("liker", store.uid);
+    if (r && r.error) throw r.error;
+  } catch (e) {
+    x.liked = was;
+    x.likes += was ? 1 : -1;
+    paintOpinions(id);
+  }
 }
-function hideNickPop(){ const p = $("nickpop"); if (p) p.style.display = "none"; }
-document.addEventListener("click", e => { const n = e.target.closest && e.target.closest(".nick"); if (n) { e.stopPropagation(); openPerson(n.dataset.u); return; } if (!e.target.closest || !e.target.closest("#nickpop")) hideNickPop(); }, true);
+function hideNickPop() {
+  const p = $("nickpop");
+  if (p) p.style.display = "none";
+}
+document.addEventListener(
+  "click",
+  e => {
+    const n = e.target.closest && e.target.closest(".nick");
+    if (n) {
+      e.stopPropagation();
+      openPerson(n.dataset.u);
+      return;
+    }
+    if (!e.target.closest || !e.target.closest("#nickpop")) hideNickPop();
+  },
+  true
+);
 
 /* tłumaczenie opinii na żądanie (MyMemory): przycisk tylko, gdy tekst wygląda na inny język niż ustawiony; wysyłany jest sam tekst opinii i dopiero po kliknięciu */
-const TLW = {pl: "jest nie się bardzo trasy polecam ale oraz dla fajne dużo na po przy tylko widoki warto był była", en: "the and is are very great with was were but not you it good nice slopes this of for", de: "der die das und ist sehr nicht mit auch aber ein eine war schön gut pisten wir für", it: "il la le che non molto sono della delle piste una per con bella bello anche ma di"};
+const TLW = {
+  pl: "jest nie się bardzo trasy polecam ale oraz dla fajne dużo na po przy tylko widoki warto był była",
+  en: "the and is are very great with was were but not you it good nice slopes this of for",
+  de: "der die das und ist sehr nicht mit auch aber ein eine war schön gut pisten wir für",
+  it: "il la le che non molto sono della delle piste una per con bella bello anche ma di"
+};
 const TLC = new Map();
 function tlLang(t) {
-  const w = String(t).toLowerCase().match(/\p{L}+/gu) || [], sc = {pl: 0, en: 0, de: 0, it: 0};
-  w.forEach(x => { for (const l in TLW) if ((" " + TLW[l] + " ").includes(" " + x + " ")) sc[l]++; });
-  const s = String(t).toLowerCase(); sc.pl += 2 * (s.match(/[ąęłśżźćń]/g) || []).length; sc.de += 2 * (s.match(/[ß]/g) || []).length + (s.match(/[äöü]/g) || []).length; sc.it += (s.match(/[àèìò]/g) || []).length;
-  const L = Object.keys(sc).sort((a, b) => sc[b] - sc[a]); return sc[L[0]] > 0 && sc[L[0]] > sc[L[1]] ? L[0] : null;
+  const w =
+      String(t)
+        .toLowerCase()
+        .match(/\p{L}+/gu) || [],
+    sc = { pl: 0, en: 0, de: 0, it: 0 };
+  w.forEach(x => {
+    for (const l in TLW) if ((" " + TLW[l] + " ").includes(" " + x + " ")) sc[l]++;
+  });
+  const s = String(t).toLowerCase();
+  sc.pl += 2 * (s.match(/[ąęłśżźćń]/g) || []).length;
+  sc.de += 2 * (s.match(/[ß]/g) || []).length + (s.match(/[äöü]/g) || []).length;
+  sc.it += (s.match(/[àèìò]/g) || []).length;
+  const L = Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
+  return sc[L[0]] > 0 && sc[L[0]] > sc[L[1]] ? L[0] : null;
 }
-function tlBtn(text) { const t = String(text || "").trim(), l = t && tlLang(t); return l && l !== LANG ? `<button type="button" class="tlbtn" data-from="${l}" data-tx="${encodeURIComponent(t)}">${tr("Przetłumacz")}</button>` : ""; }
+function tlBtn(text) {
+  const t = String(text || "").trim(),
+    l = t && tlLang(t);
+  return l && l !== LANG ? `<button type="button" class="tlbtn" data-from="${l}" data-tx="${encodeURIComponent(t)}">${tr("Przetłumacz")}</button>` : "";
+}
 async function tlFetch(text, from, to) {
-  const key = from + to + text; if (TLC.has(key)) return TLC.get(key);
-  const parts = []; let cur = "";
-  for (const s of text.match(/[^.!?\n]+[.!?\n]*\s*/g) || [text]) for (const p of s.match(/[\s\S]{1,400}/g)) { if ((cur + p).length > 400 && cur) { parts.push(cur); cur = ""; } cur += p; }
+  const key = from + to + text;
+  if (TLC.has(key)) return TLC.get(key);
+  const parts = [];
+  let cur = "";
+  for (const s of text.match(/[^.!?\n]+[.!?\n]*\s*/g) || [text])
+    for (const p of s.match(/[\s\S]{1,400}/g)) {
+      if ((cur + p).length > 400 && cur) {
+        parts.push(cur);
+        cur = "";
+      }
+      cur += p;
+    }
   if (cur) parts.push(cur);
   const out = [];
-  for (const p of parts) { const r = await fetch("https://api.mymemory.translated.net/get?langpair=" + from + "|" + to + "&q=" + encodeURIComponent(p.trim())), j = await r.json(); if (!r.ok || +j.responseStatus !== 200 || !j.responseData) throw new Error("tl"); out.push(hiUnent(j.responseData.translatedText)); }
-  const res = out.join(" "); TLC.set(key, res); return res;
+  for (const p of parts) {
+    const r = await fetch("https://api.mymemory.translated.net/get?langpair=" + from + "|" + to + "&q=" + encodeURIComponent(p.trim())),
+      j = await r.json();
+    if (!r.ok || +j.responseStatus !== 200 || !j.responseData) throw new Error("tl");
+    out.push(hiUnent(j.responseData.translatedText));
+  }
+  const res = out.join(" ");
+  TLC.set(key, res);
+  return res;
 }
-document.addEventListener("click", async e => {
-  const b = e.target.closest && e.target.closest(".tlbtn"); if (!b) return;
-  e.preventDefault(); e.stopPropagation();
-  const nx = b.nextElementSibling;
-  if (nx && nx.classList.contains("tlout")) { nx.remove(); b.textContent = tr("Przetłumacz"); return; }
-  if (b.disabled) return; b.disabled = true; b.textContent = tr("Tłumaczę…");
-  try { const res = await tlFetch(decodeURIComponent(b.dataset.tx), b.dataset.from, LANG), d = document.createElement("div"), i = document.createElement("i"); d.className = "tlout"; d.textContent = res; i.textContent = tr("Tłumaczenie automatyczne"); d.append(i); b.after(d); b.textContent = tr("Ukryj tłumaczenie"); }
-  catch (err) { b.textContent = tr("Nie udało się, spróbuj ponownie"); }
-  b.disabled = false;
-}, true);
+document.addEventListener(
+  "click",
+  async e => {
+    const b = e.target.closest && e.target.closest(".tlbtn");
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const nx = b.nextElementSibling;
+    if (nx && nx.classList.contains("tlout")) {
+      nx.remove();
+      b.textContent = tr("Przetłumacz");
+      return;
+    }
+    if (b.disabled) return;
+    b.disabled = true;
+    b.textContent = tr("Tłumaczę…");
+    try {
+      const res = await tlFetch(decodeURIComponent(b.dataset.tx), b.dataset.from, LANG),
+        d = document.createElement("div"),
+        i = document.createElement("i");
+      d.className = "tlout";
+      d.textContent = res;
+      i.textContent = tr("Tłumaczenie automatyczne");
+      d.append(i);
+      b.after(d);
+      b.textContent = tr("Ukryj tłumaczenie");
+    } catch (err) {
+      b.textContent = tr("Nie udało się, spróbuj ponownie");
+    }
+    b.disabled = false;
+  },
+  true
+);

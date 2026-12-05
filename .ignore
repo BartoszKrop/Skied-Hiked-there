@@ -1,0 +1,7 @@
+# ripgrep: pomijaj pliki generowane i wielkie
+/assets/
+/index.html
+/sw.js
+package-lock.json
+src/countries.json
+tools/translation/

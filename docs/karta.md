@@ -1,0 +1,30 @@
+# Stan użytkownika, karta miejsca, lista, filtry
+
+- Dwa tryby: `MODE === "w"` zima (ośrodki `DATA.resorts` → `R`), `MODE === "s"` lato (huby `DATA.hubs` → `SUMMER.R`, szlaki w hubie, kategorie `ct` g/j/w/k).
+  `setMode()` w `15-tabs-mode.js`.
+- Stan użytkownika: `03-state.js` (`visits[id]` = `newEntry('v'|'p')`: s, stays, r, n, done{}, sz{}, hr{}, hp{}, hn{};
+  `stays[]` = `{y, m, d}` (rok, miesiąc, dni narciarskie), po imporcie z Apple Health także `km`, `vm` (max km/h) i `dl:[{t:"RRRR-MM-DD", km, vm}]`, zachowywane przez `stayKeep` w `migrate`;
+  ustawienia, localStorage, synchronizacja z Supabase). Okładki wyjazdów (kolor/ikona;
+  8 gotowych kolorów to odcienie koloru domyślnego: `CGRW` zima, `CGRS` lato, `cgrFor(t)`) są per konto: `TCOV[idWyjazdu] = {c, e, k}` (kolor obejmuje cały kafelek wyjazdu na liście i tło karty nagłówka (`tripCover` zwraca `g0`,`g1`,`bg`);
+  `k` = własny kolor `#rrggbb` z kafelka 🎨 w oknie okładki: jeden wiersz 9 kafelków, po kliknięciu suwaki odcień/nasycenie/jasność (`covHex`/`covHsl`), bez natywnego input color, ma pierwszeństwo przed `c`;
+  gradient do ciemniejszego odcienia liczy `covDark`) w `profiles.data.tcov` (localStorage `skibeen.tcov`);
+  wspólne `t.cover` to tylko stara wartość startowa (`myCover`/`tripCover` w `16c-trips-tools.js`).
+  Powiadomienia o wyjazdach pokazują tę okładkę w ikonie (`nIcon(kind, ref)`).
+- Wizyty zimowe w karcie ośrodka: wiersz `.stay` (rok, miesiąc, dni) + wiersz `.stkm` (km przejechane, max km/h) – wszystkie sumy są edytowalne także dla wizyt z importu;
+  `stayKeep` zachowuje `km`/`vm` również bez `dl`; podsumowanie pod wizytą (`hiStayDet`, `hiOwn` w `10h-health-import.js`) pokazuje edytowane `d/km/vm`, a lista dni z `dl` zostaje surowym szczegółem.
+  Ponowny import nie rusza istniejących wizyt z `dl` (dodaje tylko nowe dni).
+- Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`.
+  Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
+- Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`; opinie znajomych tylko w sekcji znajomych (`friendsHtml`), reszta bez nich (`opinionsHtml` używa `frLow()`;
+  latem `hikeOps`), a „Chcą tu pojechać/Planujecie razem” to jedna skromna linia pod przyciskami Byłem/Planuję (`friendWant` w `03-state.js`), `noteUi`, szlaki `hikeOps`);
+  przycisk szarlotki 🥧 (`hkpie`, pole `sk` szlaku) pojawia się dopiero po „Byłem” przy szlaku, a stan jest wspólny dla wszystkich szlaków z tą samą chatą (`v.sz[sk]`).
+  Wizyty zimą i notatki (ośrodek, hub, szlak) są tylko do odczytu: wiersz wizyty (`stayRoHtml`) i widok notatki (`noteView`) mają zębatkę (szlak: ołówek), która otwiera mini okno `editDlg` (`stayEdit` – rok, miesiąc, dni, km, max km/h, Usuń;
+  `noteEdit`; plik `11b-edit-dlg.js`); zmiany zapisują się na bieżąco przy każdym wpisaniu/zmianie pola (przycisk „Zapisz” tylko zamyka okno), a każde zamknięcie (przycisk, Esc, tło) odświeża widok i wymusza zapis;
+  nie ma „Anuluj”; nowa wizyta powstaje przy pierwszej zmianie w oknie (zasada: nic nie może zginąć, gdy ktoś wyjdzie bez klikania).
+  Latem „Kiedy byłem” (rok/miesiąc) zostaje edytowane w wierszu.
+  Etapy tras wielodniowych: sekcja szlaków z wpisami „Etap N: A → B” (min.
+  3; dziś Camino Francés) dostaje pod nagłówkiem narzędzie „Zakres etapów” (`stageList`/`stageRangeHtml`/`stageApply` w `11-sheet.js`: od etapu – do etapu → Byłem/Planuję/Odznacz, zapis do `done`/`hp` jak przy pojedynczych szlakach;
+  wybór zakresu w pamięci `STG`). Kolejność państw we wszystkich listach wyboru (filtr, powitanie, wybór celu wyjazdu) daje `ctryOrder(liczby)` w `06-list.js`: Polska, Szwajcaria, Włochy, Austria, Islandia, Norwegia, Nowa Zelandia, Kirgistan, Kazachstan, Kanada, Portugalia, USA, Gruzja, potem reszta wg liczby (Liechtenstein wymuszony po Chile, przed Rumunią);
+  bez linii oddzielającej w filtrze miejsc (`ctryCnt`: zimą ośrodki, latem szlaki, nie huby).
+  Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`);
+  chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.

@@ -1,273 +1,951 @@
 /* ---------- arkusz szczegółów ---------- */
-let curId = null, confirmDel = false, armedStay = -1;
+let curId = null,
+  confirmDel = false,
+  armedStay = -1;
 const stayKey = st => st.y + "-" + (st.m || "00");
-function openSheet(id){ if (OUTF && OUTF.out && $("v-mapa").classList.contains("on") && outAt(id)) return; return openSheet1.apply(null, arguments); }
-function openSheet1(id){
-  if (curId !== id) { hkOpen.clear(); hkMine.clear(); } curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
-  if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a,b) => stayKey(b).localeCompare(stayKey(a)));
-  renderSheet(); clearTimeout(closeSheet._t); const bg = $("sheetbg"); bg.classList.remove("out"); bg.style.display = "block"; const sh = $("sheet"); const was = sh.style.display === "block" && !sh.classList.contains("out"); sh.classList.remove("out"); sh.style.display = "block"; if (was) { sh.scrollTop = 0; mapRefresh(); return; } sh.classList.remove("open"); void sh.offsetWidth; sh.classList.add("open"); sh.scrollTop = 0; mapRefresh();
+function openSheet(id) {
+  if (OUTF && OUTF.out && $("v-mapa").classList.contains("on") && outAt(id)) return;
+  return openSheet1.apply(null, arguments);
 }
-function closeSheet(){ const sh = $("sheet"), bg = $("sheetbg"), vis = sh.style.display === "block" && !sh.classList.contains("out"); curId = null; document.body.classList.remove("shopen"); mapRefresh(); if (_vPulse && Date.now() - _vPulse.t < 8000 && !document.body.classList.contains("wide")) { const pid = _vPulse.id; _vPulse = null; setTimeout(() => mapPulse(pid), 180); } clearTimeout(closeSheet._t);
-  if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.style.display = "none"; sh.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); return; }
-  sh.classList.remove("open"); sh.classList.add("out"); bg.classList.add("out"); closeSheet._t = setTimeout(() => { sh.style.display = "none"; bg.style.display = "none"; sh.classList.remove("out"); bg.classList.remove("out"); }, 200); }
+function openSheet1(id) {
+  if (curId !== id) {
+    hkOpen.clear();
+    hkMine.clear();
+  }
+  curId = id;
+  confirmDel = false;
+  armedStay = -1;
+  document.body.classList.add("shopen");
+  if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a, b) => stayKey(b).localeCompare(stayKey(a)));
+  renderSheet();
+  clearTimeout(closeSheet._t);
+  const bg = $("sheetbg");
+  bg.classList.remove("out");
+  bg.style.display = "block";
+  const sh = $("sheet");
+  const was = sh.style.display === "block" && !sh.classList.contains("out");
+  sh.classList.remove("out");
+  sh.style.display = "block";
+  if (was) {
+    sh.scrollTop = 0;
+    mapRefresh();
+    return;
+  }
+  sh.classList.remove("open");
+  void sh.offsetWidth;
+  sh.classList.add("open");
+  sh.scrollTop = 0;
+  mapRefresh();
+}
+function closeSheet() {
+  const sh = $("sheet"),
+    bg = $("sheetbg"),
+    vis = sh.style.display === "block" && !sh.classList.contains("out");
+  curId = null;
+  document.body.classList.remove("shopen");
+  mapRefresh();
+  if (_vPulse && Date.now() - _vPulse.t < 8000 && !document.body.classList.contains("wide")) {
+    const pid = _vPulse.id;
+    _vPulse = null;
+    setTimeout(() => mapPulse(pid), 180);
+  }
+  clearTimeout(closeSheet._t);
+  if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    bg.style.display = "none";
+    sh.style.display = "none";
+    sh.classList.remove("out");
+    bg.classList.remove("out");
+    return;
+  }
+  sh.classList.remove("open");
+  sh.classList.add("out");
+  bg.classList.add("out");
+  closeSheet._t = setTimeout(() => {
+    sh.style.display = "none";
+    bg.style.display = "none";
+    sh.classList.remove("out");
+    bg.classList.remove("out");
+  }, 200);
+}
 $("sheetbg").addEventListener("click", closeSheet);
-function emptyMapTap(){ if (document.body.classList.contains("wide") && curId) closeSheet(); } // tryb szeroki: klik w puste miejsce mapy zamyka kartę miejsca
-function toggleHike(i){
+function emptyMapTap() {
+  if (document.body.classList.contains("wide") && curId) closeSheet();
+} // tryb szeroki: klik w puste miejsce mapy zamyka kartę miejsca
+function toggleHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("v");
-  const v = visits[curId]; v.s = "v"; v.hr = v.hr || {}; v.hp = v.hp || {}; if (v.done[i]) { delete v.done[i]; delete v.hr[i]; if (v.hd) delete v.hd[i]; } else { v.done[i] = 1; delete v.hp[i]; }
-  scheduleSave(); renderAll(); renderSheet();
+  const v = visits[curId];
+  v.s = "v";
+  v.hr = v.hr || {};
+  v.hp = v.hp || {};
+  if (v.done[i]) {
+    delete v.done[i];
+    delete v.hr[i];
+    if (v.hd) delete v.hd[i];
+  } else {
+    v.done[i] = 1;
+    delete v.hp[i];
+  }
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
-function togglePlanHike(i){
+function togglePlanHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("p");
-  const v = visits[curId]; v.hp = v.hp || {};
-  if (v.hp[i]) delete v.hp[i]; else { v.hp[i] = 1; if (v.done[i]) { delete v.done[i]; if (v.hr) delete v.hr[i]; if (v.hn) delete v.hn[i]; } }
-  scheduleSave(); renderAll(); renderSheet();
+  const v = visits[curId];
+  v.hp = v.hp || {};
+  if (v.hp[i]) delete v.hp[i];
+  else {
+    v.hp[i] = 1;
+    if (v.done[i]) {
+      delete v.done[i];
+      if (v.hr) delete v.hr[i];
+      if (v.hn) delete v.hn[i];
+    }
+  }
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
-function setHikeRating(i, n){
+function setHikeRating(i, n) {
   if (!visits[curId]) visits[curId] = newEntry("v");
-  const v = visits[curId]; v.s = "v"; v.hr = v.hr || {}; v.done[i] = 1;
-  if (v.hr[i] === n) delete v.hr[i]; else v.hr[i] = n;
-  scheduleSave(); renderAll(); renderSheet();
+  const v = visits[curId];
+  v.s = "v";
+  v.hr = v.hr || {};
+  v.done[i] = 1;
+  if (v.hr[i] === n) delete v.hr[i];
+  else v.hr[i] = n;
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
 /* zakres etapów trasy wielodniowej (Camino): „od etapu – do etapu” zaznacza wiele szlaków naraz */
 const STG = {};
-function stageList(r, sec){ const L = []; (r.hikes || []).forEach((h, i) => { if (h.del || h.s !== sec) return; const m = /^Etap (\d+):\s*(.+?)\s*→\s*(.+)$/.exec(h.n); if (m) L.push({i, n: +m[1], a: m[2], b: m[3]}); }); return L.length >= 3 ? L : null; }
-function stageRangeHtml(r, sec){
-  const L = stageList(r, sec); if (!L) return "";
-  const st = STG[curId + "|" + sec] = STG[curId + "|" + sec] || {a: 0, b: L.length - 1}, v = visits[curId];
-  const done = L.filter(x => v && v.done[x.i]).length, plan = L.filter(x => v && v.hp && v.hp[x.i] && !(v.done && v.done[x.i])).length;
+function stageList(r, sec) {
+  const L = [];
+  (r.hikes || []).forEach((h, i) => {
+    if (h.del || h.s !== sec) return;
+    const m = /^Etap (\d+):\s*(.+?)\s*→\s*(.+)$/.exec(h.n);
+    if (m) L.push({ i, n: +m[1], a: m[2], b: m[3] });
+  });
+  return L.length >= 3 ? L : null;
+}
+function stageRangeHtml(r, sec) {
+  const L = stageList(r, sec);
+  if (!L) return "";
+  const st = (STG[curId + "|" + sec] = STG[curId + "|" + sec] || { a: 0, b: L.length - 1 }),
+    v = visits[curId];
+  const done = L.filter(x => v && v.done[x.i]).length,
+    plan = L.filter(x => v && v.hp && v.hp[x.i] && !(v.done && v.done[x.i])).length;
   const opts = (key, sel) => L.map((x, k) => `<option value="${k}"${k === sel ? " selected" : ""}>${x.n} · ${esc(key === "a" ? x.a : x.b)}</option>`).join("");
   return `<div class="stgr" data-sec="${esc(sec)}"><div class="stgt"><b>Zakres etapów</b><span class="small">${done ? done + " z " + L.length + " zrobione" : "Zaznacz naraz wiele etapów"}${plan ? " · " + plan + " planowane" : ""}</span></div>
     <div class="stgs"><label><span class="small">Od etapu</span><select class="stga" onchange="stageSet(this,'a')">${opts("a", st.a)}</select></label><label><span class="small">Do etapu</span><select class="stgb" onchange="stageSet(this,'b')">${opts("b", st.b)}</select></label></div>
     <div class="stgbt"><button type="button" class="btn sm" onclick="stageApply(this,'v')">✓ Byłem</button><button type="button" class="btn sm" onclick="stageApply(this,'p')">◷ Planuję</button><button type="button" class="btn sm" onclick="stageApply(this,'x')">Odznacz</button></div></div>`;
 }
-function stageSet(el, k){ const box = el.closest(".stgr"), key = curId + "|" + box.dataset.sec, st = STG[key] = STG[key] || {a: 0, b: 0}; st[k] = +el.value; }
-function stageApply(el, mode){
-  const box = el.closest(".stgr"), sec = box.dataset.sec, r = byId[curId]; if (!r) return;
-  const L = stageList(r, sec); if (!L) return;
-  let a = +box.querySelector(".stga").value, b = +box.querySelector(".stgb").value; if (a > b) { const t = a; a = b; b = t; }
+function stageSet(el, k) {
+  const box = el.closest(".stgr"),
+    key = curId + "|" + box.dataset.sec,
+    st = (STG[key] = STG[key] || { a: 0, b: 0 });
+  st[k] = +el.value;
+}
+function stageApply(el, mode) {
+  const box = el.closest(".stgr"),
+    sec = box.dataset.sec,
+    r = byId[curId];
+  if (!r) return;
+  const L = stageList(r, sec);
+  if (!L) return;
+  let a = +box.querySelector(".stga").value,
+    b = +box.querySelector(".stgb").value;
+  if (a > b) {
+    const t = a;
+    a = b;
+    b = t;
+  }
   if (!visits[curId]) visits[curId] = newEntry(mode === "p" ? "p" : "v");
-  const v = visits[curId]; v.hr = v.hr || {}; v.hp = v.hp || {};
+  const v = visits[curId];
+  v.hr = v.hr || {};
+  v.hp = v.hp || {};
   L.slice(a, b + 1).forEach(x => {
-    if (mode === "v") { v.done[x.i] = 1; delete v.hp[x.i]; }
-    else if (mode === "p") { if (!v.done[x.i]) v.hp[x.i] = 1; }
-    else { delete v.done[x.i]; delete v.hp[x.i]; delete v.hr[x.i]; }
+    if (mode === "v") {
+      v.done[x.i] = 1;
+      delete v.hp[x.i];
+    } else if (mode === "p") {
+      if (!v.done[x.i]) v.hp[x.i] = 1;
+    } else {
+      delete v.done[x.i];
+      delete v.hp[x.i];
+      delete v.hr[x.i];
+    }
   });
   if (mode === "v") v.s = "v";
-  scheduleSave(); renderAll(); renderSheet();
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
-let szOpenSk = null; const hkOpen = new Set(), hkN = {}, hkMine = new Set(), HOP = {};
-const GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
-async function loadHikeOps(pid){
-  if (!(SBC && store.sb)) return; const o = HOP[pid]; if (o && Date.now() - o.t < 120000) return; HOP[pid] = {t: Date.now(), list: o ? o.list : []};
-  try { const r = await store.sb.rpc("get_hike_opinions", {pid}); if (r.error) throw r.error; HOP[pid] = {t: Date.now(), list: r.data || []}; if (curId === pid) renderSheet(); } catch (e) {}
+let szOpenSk = null;
+const hkOpen = new Set(),
+  hkN = {},
+  hkMine = new Set(),
+  HOP = {};
+const GEAR =
+  '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
+async function loadHikeOps(pid) {
+  if (!(SBC && store.sb)) return;
+  const o = HOP[pid];
+  if (o && Date.now() - o.t < 120000) return;
+  HOP[pid] = { t: Date.now(), list: o ? o.list : [] };
+  try {
+    const r = await store.sb.rpc("get_hike_opinions", { pid });
+    if (r.error) throw r.error;
+    HOP[pid] = { t: Date.now(), list: r.data || [] };
+    if (curId === pid) renderSheet();
+  } catch (e) {}
 }
-function hikeOps(r, i){
-  const me = String((store.prof && store.prof.username) || "").toLowerCase(), fl = new Set(frLow()), seen = new Set(), fr = [], ot = [], lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i), by = {};
-  lst.forEach(x => { by[String(x.username || "").toLowerCase()] = x; });
-  const lk = u => { const x = by[String(u).toLowerCase()]; return x ? {a: x.author, lk: +x.likes || 0, ld: !!x.liked} : {a: "", lk: 0, ld: false}; };
-  Object.keys(FRD).forEach(f => { const e = frEntry(f, r.id); if (!e || !(e.done && e.done[i])) return; const st = (e.hr && e.hr[i]) || 0, hn = ((e.hn && e.hn[i]) || "").trim(); if (hn) { fr.push(Object.assign({u: f, st, hn}, lk(f))); seen.add(f.toLowerCase()); } });
-  lst.forEach(x => { const u = String(x.username || "").toLowerCase(), key = u || ("a:" + x.author); if ((u && u === me) || (u && fl.has(u)) || seen.has(key) || (store.uid && x.author === store.uid) || (u && RO && RO.username && u === String(RO.username).toLowerCase())) return; const hn = String(x.note || "").trim(), st = +x.rating || 0; if (!hn) return; seen.add(key); ot.push({u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked}); });
-  fr.sort((a, b) => b.lk - a.lk); ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
-  return {fr, ot};
+function hikeOps(r, i) {
+  const me = String((store.prof && store.prof.username) || "").toLowerCase(),
+    fl = new Set(frLow()),
+    seen = new Set(),
+    fr = [],
+    ot = [],
+    lst = ((HOP[r.id] || {}).list || []).filter(x => +x.hike === i),
+    by = {};
+  lst.forEach(x => {
+    by[String(x.username || "").toLowerCase()] = x;
+  });
+  const lk = u => {
+    const x = by[String(u).toLowerCase()];
+    return x ? { a: x.author, lk: +x.likes || 0, ld: !!x.liked } : { a: "", lk: 0, ld: false };
+  };
+  Object.keys(FRD).forEach(f => {
+    const e = frEntry(f, r.id);
+    if (!e || !(e.done && e.done[i])) return;
+    const st = (e.hr && e.hr[i]) || 0,
+      hn = ((e.hn && e.hn[i]) || "").trim();
+    if (hn) {
+      fr.push(Object.assign({ u: f, st, hn }, lk(f)));
+      seen.add(f.toLowerCase());
+    }
+  });
+  lst.forEach(x => {
+    const u = String(x.username || "").toLowerCase(),
+      key = u || "a:" + x.author;
+    if (
+      (u && u === me) ||
+      (u && fl.has(u)) ||
+      seen.has(key) ||
+      (store.uid && x.author === store.uid) ||
+      (u && RO && RO.username && u === String(RO.username).toLowerCase())
+    )
+      return;
+    const hn = String(x.note || "").trim(),
+      st = +x.rating || 0;
+    if (!hn) return;
+    seen.add(key);
+    ot.push({ u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked });
+  });
+  fr.sort((a, b) => b.lk - a.lk);
+  ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
+  return { fr, ot };
 }
-function hikeOpsHtml(r, i, k){
-  const o = hikeOps(r, i), all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])]; if (!all.length) return "";
-  const n = hkN[k] || 4, mine = a => a[0].a && store.uid && a[0].a === store.uid;
-  const row = a => `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : (a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : "")}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}${tlBtn(a[0].hn)}</div>` : ""}</div>`;
+function hikeOpsHtml(r, i, k) {
+  const o = hikeOps(r, i),
+    all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])];
+  if (!all.length) return "";
+  const n = hkN[k] || 4,
+    mine = a => a[0].a && store.uid && a[0].a === store.uid;
+  const row = a =>
+    `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : ""}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}${tlBtn(a[0].hn)}</div>` : ""}</div>`;
   const left = all.length - n;
   return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
 }
-async function likeHikeOp(k, author){
-  if (!store.authed) { openAccount(); return; }
-  const [pid, hs] = [k.slice(0, k.lastIndexOf(":")), +k.slice(k.lastIndexOf(":") + 1)], o = HOP[pid], x = o && o.list.find(y => y.author === author && +y.hike === hs); if (!x) return;
-  const was = !!x.liked; x.liked = !was; x.likes = (+x.likes || 0) + (x.liked ? 1 : -1); renderSheet();
+async function likeHikeOp(k, author) {
+  if (!store.authed) {
+    openAccount();
+    return;
+  }
+  const [pid, hs] = [k.slice(0, k.lastIndexOf(":")), +k.slice(k.lastIndexOf(":") + 1)],
+    o = HOP[pid],
+    x = o && o.list.find(y => y.author === author && +y.hike === hs);
+  if (!x) return;
+  const was = !!x.liked;
+  x.liked = !was;
+  x.likes = (+x.likes || 0) + (x.liked ? 1 : -1);
+  renderSheet();
   try {
-    const r = x.liked ? await store.sb.from("hike_opinion_likes").insert({author, place_id: pid, hike: hs, liker: store.uid}) : await store.sb.from("hike_opinion_likes").delete().eq("author", author).eq("place_id", pid).eq("hike", hs).eq("liker", store.uid);
+    const r = x.liked
+      ? await store.sb.from("hike_opinion_likes").insert({ author, place_id: pid, hike: hs, liker: store.uid })
+      : await store.sb.from("hike_opinion_likes").delete().eq("author", author).eq("place_id", pid).eq("hike", hs).eq("liker", store.uid);
     if (r && r.error) throw r.error;
-  } catch (e) { x.liked = was; x.likes = (+x.likes || 0) + (was ? 1 : -1); renderSheet(); }
+  } catch (e) {
+    x.liked = was;
+    x.likes = (+x.likes || 0) + (was ? 1 : -1);
+    renderSheet();
+  }
 }
-function toggleSz(sk){
+function toggleSz(sk) {
   if (!visits[curId]) visits[curId] = newEntry("v");
-  const v = visits[curId]; v.s = "v"; v.sz = v.sz || {};
-  if (v.sz[sk]) delete v.sz[sk]; else v.sz[sk] = {r: 0};
-  scheduleSave(); renderAll(); renderSheet();
+  const v = visits[curId];
+  v.s = "v";
+  v.sz = v.sz || {};
+  if (v.sz[sk]) delete v.sz[sk];
+  else v.sz[sk] = { r: 0 };
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
-function openSzPop(sk){
-  const v = visits[curId], z = v && v.sz && v.sz[sk];
+function openSzPop(sk) {
+  const v = visits[curId],
+    z = v && v.sz && v.sz[sk];
   ovBox().innerHTML = `<div class="card szpop"><div class="szpe">🥧</div><h3>Szarlotka</h3><div class="sub">${esc(sk)}</div>
     <button type="button" class="szb big ${z ? "on" : ""}" id="szt">${z ? "Jadłem ✓" : "Jadłem?"}</button>
     ${z ? `<div class="szr"><span class="small">Twoja ocena</span><span class="szs">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-i="${k}" aria-label="${k} z 5" class="${(z.r || 0) >= k ? "on" : ""}">★</button>`).join("")}</span></div>` : ""}
     <button class="btn" id="szx" style="width:100%;margin-top:12px">Gotowe</button></div>`;
-  $("szx").onclick = closeAccount; $("szt").onclick = () => { toggleSz(sk); openSzPop(sk); };
-  document.querySelectorAll(".szpop .szs button").forEach(b => b.onclick = () => { setSzRating(sk, +b.dataset.i); openSzPop(sk); });
+  $("szx").onclick = closeAccount;
+  $("szt").onclick = () => {
+    toggleSz(sk);
+    openSzPop(sk);
+  };
+  document.querySelectorAll(".szpop .szs button").forEach(
+    b =>
+      (b.onclick = () => {
+        setSzRating(sk, +b.dataset.i);
+        openSzPop(sk);
+      })
+  );
 }
-function setSzRating(sk, n){
-  const v = visits[curId]; if (!v || !v.sz || !v.sz[sk]) return;
-  v.sz[sk].r = (v.sz[sk].r === n) ? 0 : n; scheduleSave(); renderAll(); renderSheet();
+function setSzRating(sk, n) {
+  const v = visits[curId];
+  if (!v || !v.sz || !v.sz[sk]) return;
+  v.sz[sk].r = v.sz[sk].r === n ? 0 : n;
+  scheduleSave();
+  renderAll();
+  renderSheet();
 }
-function hsh(str){ let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function sheetNav(){
-  const L = LISTIDS, i = L.indexOf(curId); if (i < 0 || L.length < 2) return "";
-  const cc = (byId[curId].c || "").split(",")[0], C = L.filter(id => byId[id] && (byId[id].c || "").split(",")[0] === cc), k = C.indexOf(curId);
+function hsh(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function sheetNav() {
+  const L = LISTIDS,
+    i = L.indexOf(curId);
+  if (i < 0 || L.length < 2) return "";
+  const cc = (byId[curId].c || "").split(",")[0],
+    C = L.filter(id => byId[id] && (byId[id].c || "").split(",")[0] === cc),
+    k = C.indexOf(curId);
   return `<div class="snav"><button type="button" id="sprev" ${i ? "" : "disabled"} aria-label="Poprzednie">‹</button><span>${C.length > 1 ? `${esc(cname(cc))} · ${k + 1} / ${C.length}` : `${i + 1} / ${L.length}`}</span><button type="button" id="snext" ${i < L.length - 1 ? "" : "disabled"} aria-label="Następne">›</button></div>`;
 }
-let SHK = "";   /* klucz ostatnio narysowanej karty: ta sama karta = zachowaj przewinięcie (kliknięcie nic nie przerzuca) */
-function renderSheet(){ const sh = $("sheet"), k = curId + "|" + MODE, st = sh ? sh.scrollTop : 0, same = SHK === k; renderSheet0(); SHK = k; if (same && sh && st) sh.scrollTop = st; }
-function renderSheet0(){
-  const r = byId[curId]; if (!r) return; const v = visits[curId], W = MODE === "w";
+let SHK = ""; /* klucz ostatnio narysowanej karty: ta sama karta = zachowaj przewinięcie (kliknięcie nic nie przerzuca) */
+function renderSheet() {
+  const sh = $("sheet"),
+    k = curId + "|" + MODE,
+    st = sh ? sh.scrollTop : 0,
+    same = SHK === k;
+  renderSheet0();
+  SHK = k;
+  if (same && sh && st) sh.scrollTop = st;
+}
+function renderSheet0() {
+  const r = byId[curId];
+  if (!r) return;
+  const v = visits[curId],
+    W = MODE === "w";
   const tags = W ? r.g.map(g => `<span>${esc(g)}</span>`).join("") : "";
-  const href = (W && r.w) ? esc(r.w) : "https://www.google.com/search?q=" + encodeURIComponent(W ? r.n + " skipass cennik" : r.n + " szlaki piesze");
+  const href = W && r.w ? esc(r.w) : "https://www.google.com/search?q=" + encodeURIComponent(W ? r.n + " skipass cennik" : r.n + " szlaki piesze");
   const mapHref = W ? `https://openskimap.org/#13/${r.y}/${r.x}` : `https://hiking.waymarkedtrails.org/#?map=13!${r.y}!${r.x}`;
   const link = `<a class="lnk" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Strona ośrodka ↗" : "Więcej informacji ↗") : "Więcej informacji ↗"}</a>`;
   const showOp = !RO && SBC && store.sb && !(v && v.s === "v");
   const fa = [];
-  const hubOp = MODE === "w" || rateOn(), opblock = (v && v.s === "v" ? "" : catHtml(r.id)) + (!showOp ? "" : !hubOp ? (friendsHtml(r.id) ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>` : "") : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
+  const hubOp = MODE === "w" || rateOn(),
+    opblock =
+      (v && v.s === "v" ? "" : catHtml(r.id)) +
+      (!showOp
+        ? ""
+        : !hubOp
+          ? friendsHtml(r.id)
+            ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>`
+            : ""
+          : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino";
-  let lastSec = null, lastDf = -2;
-  const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length, hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
+  let lastSec = null,
+    lastDf = -2;
+  const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length,
+    hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
   const hkFilt = !W && !RO && store.authed && hkMarked > 0 && hkMarked < hkTotal && hkMine.has(r.id);
-  const hikeCards = W ? "" : hikeOrder(r).map(i => { const h = r.hikes[i]; if (h.del) return "";
-    const d = !!(v && v.done[i]), pl = !!(v && v.hp && v.hp[i]); if (RO && !d) return "";
-    if (hkFilt && !d && !pl) return "";
-    const onlyPlan = !!(v && v.s === "p");
-    const dfi = DIFF.indexOf(h.d), dfh = (!secOn && dfi !== lastDf && r.hikes.length > 3) ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>` : ""; if (!secOn) lastDf = dfi;
-    const sh = dfh + ((secOn && h.s && h.s !== lastSec) ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>${RO ? "" : stageRangeHtml(r, h.s)}` : ""); if (secOn && h.s) lastSec = h.s;
-    const note = (v && v.hn && v.hn[i]) || "";
-    const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : ((d || v) ? noteView(note, "h" + i, IC.edit) : "");
-    const hk = curId + ":" + i, op = hkOpen.has(hk);
-    const q = RATEH[r.id] && RATEH[r.id][i], avg = (q && q.n) ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
-    const myR = (d && v.hr && v.hr[i]) ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
-    const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
-    const frH = hikeFriends(r, i, v), ho = hikeOps(r, i), nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
-    const pieBtn = (h.sk && (RO ? ate : d)) ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>🥧</button>` : "";
-    const stars = (d && !RO) ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1,2,3,4,5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${(v.hr && v.hr[i] >= k) ? "on" : ""}">★</button>`).join("")}</div></div><button type="button" class="btn sm hkdate" data-h="${i}">📅 ${(v.hd && v.hd[i]) ? fmtDay(v.hd[i]) : esc(tr("Kiedy?"))}</button>` : "";
-    const hasMenu = !RO && (true || SBC);
-    const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${(h.rid && TRK_ON) ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
-    const tkBtns = RO ? "" : `${onlyPlan ? "" : `<button class="tick ${d?"on":""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl?"pon":""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
-    const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${(h.t || h.km) ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
-    const descH = (h.o && LANG === "pl") ? `<p class="hkd">${esc(h.o)}</p>` : "", exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${noteUi}${acts}</div>` : "";
-    return sh + (RO ? `<div class="hike hk2 ${d?"done":""} ${pl?"planned":""} ${op?"op":""}">
-      <button class="tick ${d?"on":""}" data-h="${i}" aria-label="Zrobiłem">✓</button>
+  const hikeCards = W
+    ? ""
+    : hikeOrder(r)
+        .map(i => {
+          const h = r.hikes[i];
+          if (h.del) return "";
+          const d = !!(v && v.done[i]),
+            pl = !!(v && v.hp && v.hp[i]);
+          if (RO && !d) return "";
+          if (hkFilt && !d && !pl) return "";
+          const onlyPlan = !!(v && v.s === "p");
+          const dfi = DIFF.indexOf(h.d),
+            dfh =
+              !secOn && dfi !== lastDf && r.hikes.length > 3
+                ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>`
+                : "";
+          if (!secOn) lastDf = dfi;
+          const sh =
+            dfh +
+            (secOn && h.s && h.s !== lastSec
+              ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>${RO ? "" : stageRangeHtml(r, h.s)}`
+              : "");
+          if (secOn && h.s) lastSec = h.s;
+          const note = (v && v.hn && v.hn[i]) || "";
+          const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : d || v ? noteView(note, "h" + i, IC.edit) : "";
+          const hk = curId + ":" + i,
+            op = hkOpen.has(hk);
+          const q = RATEH[r.id] && RATEH[r.id][i],
+            avg = q && q.n ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
+          const myR = d && v.hr && v.hr[i] ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
+          const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
+          const frH = hikeFriends(r, i, v),
+            ho = hikeOps(r, i),
+            nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
+          const pieBtn =
+            h.sk && (RO ? ate : d)
+              ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>🥧</button>`
+              : "";
+          const stars =
+            d && !RO
+              ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1, 2, 3, 4, 5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${v.hr && v.hr[i] >= k ? "on" : ""}">★</button>`).join("")}</div></div><button type="button" class="btn sm hkdate" data-h="${i}">📅 ${v.hd && v.hd[i] ? fmtDay(v.hd[i]) : esc(tr("Kiedy?"))}</button>`
+              : "";
+          const hasMenu = !RO && (true || SBC);
+          const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
+          const tkBtns = RO
+            ? ""
+            : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
+          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+          const descH = h.o && LANG === "pl" ? `<p class="hkd">${esc(h.o)}</p>` : "",
+            exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${noteUi}${acts}</div>` : "";
+          return (
+            sh +
+            (RO
+              ? `<div class="hike hk2 ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
+      <button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Zrobiłem">✓</button>
       <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}${pieBtn ? `<div class="tk2">${pieBtn}</div>` : ""}${exH}</div></div>`
-    : `<div class="hike hk2 ng ${d?"done":""} ${pl?"planned":""} ${op?"op":""}">
-      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}<div class="tk2">${tkBtns}</div>${exH}</div></div>`); }).join("");
-  const frsec = (!showOp && !RO && friendsHtml(r.id)) ? `<div id="opfr">${friendsHtml(r.id)}</div>` : "";
-  const hikes = W ? "" : (RO && !hikeCards ? "" : `<div class="sect"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${(!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal) ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${(secOn || r.hikes.length < 4) ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${(!RO && SBC && store.sb) ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`);
+              : `<div class="hike hk2 ng ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
+      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}<div class="tk2">${tkBtns}</div>${exH}</div></div>`)
+          );
+        })
+        .join("");
+  const frsec = !showOp && !RO && friendsHtml(r.id) ? `<div id="opfr">${friendsHtml(r.id)}</div>` : "";
+  const hikes = W
+    ? ""
+    : RO && !hikeCards
+      ? ""
+      : `<div class="sect"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
-  const szList = () => sks.map(sk => { const z = v.sz && v.sz[sk]; return `<div class="szrow"><span style="flex:1;min-width:140px">${esc(sk)}</span><button class="szb ${z?"on":""}" data-sk="${esc(sk)}">${z ? "Jadłem ✓" : "Jadłem?"}</button>${z ? `<span class="szs">${[1,2,3,4,5].map(i => `<button data-sk="${esc(sk)}" data-i="${i}" class="${(z.r||0)>=i?"on":""}">★</button>`).join("")}</span>` : ""}</div>`; }).join("");
-  const szsec = (RO && sks.length && v && v.s === "v") ? `<div class="sect"><div class="sh"><b>Szarlotki w schroniskach</b></div>${szList()}</div>` : "";
-  let body = "", top = "";
+  const szList = () =>
+    sks
+      .map(sk => {
+        const z = v.sz && v.sz[sk];
+        return `<div class="szrow"><span style="flex:1;min-width:140px">${esc(sk)}</span><button class="szb ${z ? "on" : ""}" data-sk="${esc(sk)}">${z ? "Jadłem ✓" : "Jadłem?"}</button>${z ? `<span class="szs">${[1, 2, 3, 4, 5].map(i => `<button data-sk="${esc(sk)}" data-i="${i}" class="${(z.r || 0) >= i ? "on" : ""}">★</button>`).join("")}</span>` : ""}</div>`;
+      })
+      .join("");
+  const szsec = RO && sks.length && v && v.s === "v" ? `<div class="sect"><div class="sh"><b>Szarlotki w schroniskach</b></div>${szList()}</div>` : "";
+  let body = "",
+    top = "";
   if (!v) {
     top = `<div class="two" style="margin:4px 0 12px"><button class="btn ok" id="sadd">✓ Byłem</button><button class="btn warn" id="splan">${IC.cal} Planuję</button></div>`;
   } else {
-    const seg = `<div class="seg" id="sstat" style="margin:4px 0 2px"><button data-s="v" class="${v.s==="v"?"on":""}">✓ Byłem</button><button data-s="p" class="${v.s==="p"?"on":""}">${IC.cal} Planuję</button></div>`;
+    const seg = `<div class="seg" id="sstat" style="margin:4px 0 2px"><button data-s="v" class="${v.s === "v" ? "on" : ""}">✓ Byłem</button><button data-s="p" class="${v.s === "p" ? "on" : ""}">${IC.cal} Planuję</button></div>`;
     let mid = "";
     if (v.s === "v") {
       mid = `<div class="sect"><div class="sh"><b>${W ? "Wizyty" : "Kiedy byłem"}</b><button class="btn sm pri" id="saddstay">${W ? "+ Dodaj wizytę" : "+ Dodaj rok"}</button></div>
-        ${v.stays.length ? v.stays.map((st,i) => W ? stayRoHtml(st, i) + hiStayDet(st, false, i) : `<div class="stay" data-i="${i}">
+        ${
+          v.stays.length
+            ? v.stays
+                .map((st, i) =>
+                  W
+                    ? stayRoHtml(st, i) + hiStayDet(st, false, i)
+                    : `<div class="stay" data-i="${i}">
             <div class="dt"><select class="sel" data-k="y">${yearOpts(st.y, cy, Math.min(1980, +st.y || 1980), true)}</select></div>
             <div class="dt"><select class="sel" data-k="m">${monthOpts(st.m)}</select></div>
-            <button class="x ${armedStay===i?"arm":""}" data-del="${i}">${armedStay===i?"Usunąć?":"✕"}</button></div>`).reverse().join("") : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`}
+            <button class="x ${armedStay === i ? "arm" : ""}" data-del="${i}">${armedStay === i ? "Usunąć?" : "✕"}</button></div>`
+                )
+                .reverse()
+                .join("")
+            : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`
+        }
       </div>
-      ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1,2,3,4,5].map(i => `<button data-i="${i}" class="${(v.r||0)>=i?"on":""}">★</button>`).join("")}</div></div></div>` : ""}
+      ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1, 2, 3, 4, 5].map(i => `<button data-i="${i}" class="${(v.r || 0) >= i ? "on" : ""}">★</button>`).join("")}</div></div></div>` : ""}
       ${catHtml(curId)}
       `;
     } else {
       mid = "";
     }
-    top = seg; body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label>${noteView(v.n, "res")}</div>` : "") + ``;
+    top = seg;
+    body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label>${noteView(v.n, "res")}</div>` : "") + ``;
   }
-  const t1 = W ? `<div class="tile"><b>${Math.round(r.k*10)/10}</b><span>km tras zjazdowych</span></div>` : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
-  const gpill = (W && r.g.length) ? `<span class="gpill">${esc(r.g[r.g.length-1])}</span>` : "", t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
+  const t1 = W
+    ? `<div class="tile"><b>${Math.round(r.k * 10) / 10}</b><span>km tras zjazdowych</span></div>`
+    : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
+  const gpill = W && r.g.length ? `<span class="gpill">${esc(r.g[r.g.length - 1])}</span>` : "",
+    t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
   $("sheet").innerHTML = `<div class="grab"></div>
-    ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c.split(",").map(c => esc(cname(c))).join(", ")}${W ? " " + pbadge(r) : ""}${(SBC && rateOn() && ratingLine(r.id)) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
-    ${(() => { const t = LANG === "pl" ? r.ds : (LANG === "en" && DS_EN[r.id]); return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : ""; })()}
-    <div class="tiles">${t1}${t2}${W && r.e ? `<div class="tile"><b>${r.e} m</b><span>najwyższy punkt</span></div>` : W ? "" : (() => { const L = r.hikes.filter(x => !x.del), c = [0,1,2].map(i => L.filter(x => x.d === DIFF[i]).length); const T = c[0] + c[1] + c[2] || 1; return `<div class="tile dbt"><div class="dbar">${c.map((n, k) => n ? `<i class="db${k}" style="flex:${n}"></i>` : "").join("")}</div><span>${["łatwe", "średnie", "trudne"].map((w, k) => c[k] ? `${c[k]}&nbsp;<em class="dbl">${w}</em>` : "").filter(Boolean).join(" · ")}</span></div>`; })()}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
+    ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c
+      .split(",")
+      .map(c => esc(cname(c)))
+      .join(
+        ", "
+      )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+    ${(() => {
+      const t = LANG === "pl" ? r.ds : LANG === "en" && DS_EN[r.id];
+      return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
+    })()}
+    <div class="tiles">${t1}${t2}${
+      W && r.e
+        ? `<div class="tile"><b>${r.e} m</b><span>najwyższy punkt</span></div>`
+        : W
+          ? ""
+          : (() => {
+              const L = r.hikes.filter(x => !x.del),
+                c = [0, 1, 2].map(i => L.filter(x => x.d === DIFF[i]).length);
+              const T = c[0] + c[1] + c[2] || 1;
+              return `<div class="tile dbt"><div class="dbar">${c.map((n, k) => (n ? `<i class="db${k}" style="flex:${n}"></i>` : "")).join("")}</div><span>${[
+                "łatwe",
+                "średnie",
+                "trudne"
+              ]
+                .map((w, k) => (c[k] ? `${c[k]}&nbsp;<em class="dbl">${w}</em>` : ""))
+                .filter(Boolean)
+                .join(" · ")}</span></div>`;
+            })()
+    }</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
     <a class="offl" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Oficjalna strona ośrodka" : "Więcej informacji") : "Więcej informacji"} <span>↗</span></a>
-    ${(W && r.auto && !RO && SBC) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : (W && r.auto) ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
+    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
-  $("sclose").onclick = closeSheet; { const hc = $("hclose"); if (hc) hc.onclick = closeSheet; }
-  document.querySelectorAll("#sheet .fgo3").forEach(b => b.onclick = () => openPerson(b.dataset.u));
-  const grow = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * .4)) + "px"; };
-  document.querySelectorAll("#sheet textarea").forEach(t => { grow(t); t.addEventListener("input", () => grow(t)); });
-  document.querySelectorAll("#sheet .nedit").forEach(b => b.onclick = e => { e.stopPropagation(); noteEdit(b.dataset.nk); });
-  { const fx = $("sgfix"); if (fx) fx.onclick = () => { closeSheet(); openSuggest(r.n, r); };
-  { const go = d => { const L = LISTIDS, i = L.indexOf(curId) + d; if (i >= 0 && i < L.length) { hkOpen.clear(); hkMine.clear(); curId = L[i]; confirmDel = false; armedStay = -1; renderSheet(); $("sheet").scrollTop = 0; mapRefresh(); } }; const a = $("sprev"), b = $("snext"); if (a) a.onclick = () => go(-1); if (b) b.onclick = () => go(1); }
-  const hg = $("hgear"); if (hg) hg.onclick = e => { e.stopPropagation(); let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
-    const canRep = !RO && SBC && store.sb; p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${(canRep && store.admin) ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button><button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`; p.style.display = "flex";
-    const b = hg.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.right - w)) + "px"; p.style.top = (b.bottom + 6) + "px";
-    p.onclick = ev => { const bt = ev.target.closest("button"); if (!bt) return; hideNickPop(); if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener"); else if (bt.dataset.a === "m") { closeSheet(); show("mapa"); try { mapGoTo(r); } catch (e) {} } else if (bt.dataset.a === "a") { closeSheet(); openEditPlace(r, null); } else if (bt.dataset.a === "d") { adminHidePlace(r); } else if (bt.dataset.a === "h") { closeSheet(); openAddHike(r, null); } else { closeSheet(); openSuggest(r.n, r); } }; }; }
+  $("sclose").onclick = closeSheet;
+  {
+    const hc = $("hclose");
+    if (hc) hc.onclick = closeSheet;
+  }
+  document.querySelectorAll("#sheet .fgo3").forEach(b => (b.onclick = () => openPerson(b.dataset.u)));
+  const grow = t => {
+    t.style.height = "auto";
+    t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * 0.4)) + "px";
+  };
+  document.querySelectorAll("#sheet textarea").forEach(t => {
+    grow(t);
+    t.addEventListener("input", () => grow(t));
+  });
+  document.querySelectorAll("#sheet .nedit").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        noteEdit(b.dataset.nk);
+      })
+  );
+  {
+    const fx = $("sgfix");
+    if (fx)
+      fx.onclick = () => {
+        closeSheet();
+        openSuggest(r.n, r);
+      };
+    {
+      const go = d => {
+        const L = LISTIDS,
+          i = L.indexOf(curId) + d;
+        if (i >= 0 && i < L.length) {
+          hkOpen.clear();
+          hkMine.clear();
+          curId = L[i];
+          confirmDel = false;
+          armedStay = -1;
+          renderSheet();
+          $("sheet").scrollTop = 0;
+          mapRefresh();
+        }
+      };
+      const a = $("sprev"),
+        b = $("snext");
+      if (a) a.onclick = () => go(-1);
+      if (b) b.onclick = () => go(1);
+    }
+    const hg = $("hgear");
+    if (hg)
+      hg.onclick = e => {
+        e.stopPropagation();
+        let p = $("nickpop");
+        if (!p) {
+          p = document.createElement("div");
+          p.id = "nickpop";
+          document.body.append(p);
+        }
+        const canRep = !RO && SBC && store.sb;
+        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button><button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
+        p.style.display = "flex";
+        const b = hg.getBoundingClientRect(),
+          w = p.offsetWidth;
+        p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.right - w)) + "px";
+        p.style.top = b.bottom + 6 + "px";
+        p.onclick = ev => {
+          const bt = ev.target.closest("button");
+          if (!bt) return;
+          hideNickPop();
+          if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
+          else if (bt.dataset.a === "m") {
+            closeSheet();
+            show("mapa");
+            try {
+              mapGoTo(r);
+            } catch (e) {}
+          } else if (bt.dataset.a === "a") {
+            closeSheet();
+            openEditPlace(r, null);
+          } else if (bt.dataset.a === "d") {
+            adminHidePlace(r);
+          } else if (bt.dataset.a === "h") {
+            closeSheet();
+            openAddHike(r, null);
+          } else {
+            closeSheet();
+            openSuggest(r.n, r);
+          }
+        };
+      };
+  }
   if (!RO && SBC && store.sb && $("opsec")) loadOpinions(r.id);
   if (!W) loadHikeOps(r.id);
   const hikeDel = async h => {
     if (!askTosia("Usunięcie szlaku „" + h.n + "” (" + r.n + ")")) return;
-    try { const ins = await store.sb.from("suggestions").insert({user_id: store.uid, username: (store.prof && store.prof.username) || store.name || "", mode: "s", name: ("Usunięcie szlaku: " + r.n).slice(0, 120), country: "", note: ("#id:" + r.id + " · usuń szlak: " + h.n).slice(0, 500)}); if (ins && ins.error) throw ins.error;
+    try {
+      const ins = await store.sb.from("suggestions").insert({
+        user_id: store.uid,
+        username: (store.prof && store.prof.username) || store.name || "",
+        mode: "s",
+        name: ("Usunięcie szlaku: " + r.n).slice(0, 120),
+        country: "",
+        note: ("#id:" + r.id + " · usuń szlak: " + h.n).slice(0, 500)
+      });
+      if (ins && ins.error) throw ins.error;
       alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
-    } catch(e){ alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90)); } };
-  document.querySelectorAll("#sheet .hktrk").forEach(b => b.onclick = e => { e.stopPropagation(); const h = r.hikes[+b.dataset.h]; if (h && h.rid) openTrack(h.rid, h.n); });
-  document.querySelectorAll("#sheet .hkdate").forEach(b => b.onclick = e => { e.stopPropagation(); hikeDateEdit(+b.dataset.h); });
-  document.querySelectorAll("#sheet .hkgear").forEach(b => b.onclick = e => { e.stopPropagation(); const h = r.hikes[+b.dataset.h]; if (!h) return; let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
-    const canRep = SBC && store.sb;
-    p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${(canRep && store.admin) ? `<button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`; p.style.display = "block";
-    const bb = b.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px"; p.style.top = (bb.bottom + 6) + "px";
-    p.onclick = ev => { const bt = ev.target.closest("button"); if (!bt) return; hideNickPop(); if (bt.dataset.a === "t") pickTripFor(r.id, h.n); else if (bt.dataset.a === "e") openHikeReport(r, h); else if (bt.dataset.a === "d") hikeDel(h); }; });
-  document.querySelectorAll("#sheet .hkmiss").forEach(b => b.onclick = () => { closeSheet(); openAddHike(r, null); });
-  document.querySelectorAll("#sheet .hkall").forEach(b => b.onclick = () => { if (hkMine.has(r.id)) hkMine.delete(r.id); else hkMine.add(r.id); renderSheet(); });
-  document.querySelectorAll("#sheet .hopmore").forEach(b => b.onclick = () => { hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4; renderSheet(); });
-  document.querySelectorAll("#sheet .hopl").forEach(b => b.onclick = e => { e.stopPropagation(); likeHikeOp(b.dataset.k, b.dataset.a); });
-  { const wb = $("wxn"); if (wb) wxNow(r).then(w => { if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w); }); }
-  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(b => b.onclick = () => { const i = +b.dataset.h, k = curId + ":" + i; if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k); toggleHike(i); });
-  document.querySelectorAll("#sheet .hkhead").forEach(b => b.onclick = () => { const k = curId + ":" + b.dataset.o; if (hkOpen.has(k)) hkOpen.delete(k); else hkOpen.add(k); renderSheet(); });
-  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(b => b.onclick = () => { togglePlanHike(+b.dataset.p); });
-  document.querySelectorAll("#sheet .szb").forEach(b => b.onclick = () => toggleSz(b.dataset.sk));
-  document.querySelectorAll("#sheet .hkpie:not([disabled])").forEach(b => b.onclick = () => openSzPop(b.dataset.sk));
-  document.querySelectorAll("#sheet .hs button").forEach(b => b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i));
-  document.querySelectorAll("#sheet .szs:not(.hs) button").forEach(b => b.onclick = () => setSzRating(b.dataset.sk, +b.dataset.i));
-  if (!v) { $("sadd").onclick = () => { setStatus(curId, "v"); renderSheet(); }; $("splan").onclick = () => { setStatus(curId, "p"); renderSheet(); }; return; }
-  $("sstat").onclick = async e => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.s === v.s) {
-      const has = (v.stays && v.stays.length) || v.r || (v.n || "").trim() || v.t || Object.keys(v.done || {}).length || Object.keys(v.hr || {}).length || Object.keys(v.hp || {}).length || Object.keys(v.hn || {}).length || Object.keys(v.sz || {}).length;
-      if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
-      const bk = JSON.parse(JSON.stringify(v)), bid = curId; delete visits[curId]; scheduleSave(); renderAll(); renderSheet(); toastUndo("Usunięto z mapy", () => { visits[bid] = bk; scheduleSave(); renderAll(); if (curId === bid) renderSheet(); }); return;
+    } catch (e) {
+      alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
     }
-    setStatus(curId, b.dataset.s); renderSheet(); };
+  };
+  document.querySelectorAll("#sheet .hktrk").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        const h = r.hikes[+b.dataset.h];
+        if (h && h.rid) openTrack(h.rid, h.n);
+      })
+  );
+  document.querySelectorAll("#sheet .hkdate").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        hikeDateEdit(+b.dataset.h);
+      })
+  );
+  document.querySelectorAll("#sheet .hkgear").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        const h = r.hikes[+b.dataset.h];
+        if (!h) return;
+        let p = $("nickpop");
+        if (!p) {
+          p = document.createElement("div");
+          p.id = "nickpop";
+          document.body.append(p);
+        }
+        const canRep = SBC && store.sb;
+        p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${canRep && store.admin ? `<button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`;
+        p.style.display = "block";
+        const bb = b.getBoundingClientRect(),
+          w = p.offsetWidth;
+        p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px";
+        p.style.top = bb.bottom + 6 + "px";
+        p.onclick = ev => {
+          const bt = ev.target.closest("button");
+          if (!bt) return;
+          hideNickPop();
+          if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
+          else if (bt.dataset.a === "e") openHikeReport(r, h);
+          else if (bt.dataset.a === "d") hikeDel(h);
+        };
+      })
+  );
+  document.querySelectorAll("#sheet .hkmiss").forEach(
+    b =>
+      (b.onclick = () => {
+        closeSheet();
+        openAddHike(r, null);
+      })
+  );
+  document.querySelectorAll("#sheet .hkall").forEach(
+    b =>
+      (b.onclick = () => {
+        if (hkMine.has(r.id)) hkMine.delete(r.id);
+        else hkMine.add(r.id);
+        renderSheet();
+      })
+  );
+  document.querySelectorAll("#sheet .hopmore").forEach(
+    b =>
+      (b.onclick = () => {
+        hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4;
+        renderSheet();
+      })
+  );
+  document.querySelectorAll("#sheet .hopl").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        likeHikeOp(b.dataset.k, b.dataset.a);
+      })
+  );
+  {
+    const wb = $("wxn");
+    if (wb)
+      wxNow(r).then(w => {
+        if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w);
+      });
+  }
+  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(
+    b =>
+      (b.onclick = () => {
+        const i = +b.dataset.h,
+          k = curId + ":" + i;
+        if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k);
+        toggleHike(i);
+      })
+  );
+  document.querySelectorAll("#sheet .hkhead").forEach(
+    b =>
+      (b.onclick = () => {
+        const k = curId + ":" + b.dataset.o;
+        if (hkOpen.has(k)) hkOpen.delete(k);
+        else hkOpen.add(k);
+        renderSheet();
+      })
+  );
+  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(
+    b =>
+      (b.onclick = () => {
+        togglePlanHike(+b.dataset.p);
+      })
+  );
+  document.querySelectorAll("#sheet .szb").forEach(b => (b.onclick = () => toggleSz(b.dataset.sk)));
+  document.querySelectorAll("#sheet .hkpie:not([disabled])").forEach(b => (b.onclick = () => openSzPop(b.dataset.sk)));
+  document.querySelectorAll("#sheet .hs button").forEach(b => (b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i)));
+  document.querySelectorAll("#sheet .szs:not(.hs) button").forEach(b => (b.onclick = () => setSzRating(b.dataset.sk, +b.dataset.i)));
+  if (!v) {
+    $("sadd").onclick = () => {
+      setStatus(curId, "v");
+      renderSheet();
+    };
+    $("splan").onclick = () => {
+      setStatus(curId, "p");
+      renderSheet();
+    };
+    return;
+  }
+  $("sstat").onclick = async e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.s === v.s) {
+      const has =
+        (v.stays && v.stays.length) ||
+        v.r ||
+        (v.n || "").trim() ||
+        v.t ||
+        Object.keys(v.done || {}).length ||
+        Object.keys(v.hr || {}).length ||
+        Object.keys(v.hp || {}).length ||
+        Object.keys(v.hn || {}).length ||
+        Object.keys(v.sz || {}).length;
+      if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
+      const bk = JSON.parse(JSON.stringify(v)),
+        bid = curId;
+      delete visits[curId];
+      scheduleSave();
+      renderAll();
+      renderSheet();
+      toastUndo("Usunięto z mapy", () => {
+        visits[bid] = bk;
+        scheduleSave();
+        renderAll();
+        if (curId === bid) renderSheet();
+      });
+      return;
+    }
+    setStatus(curId, b.dataset.s);
+    renderSheet();
+  };
   if (v.s === "p") {
     return;
   }
-  $("saddstay").onclick = () => { if (W) { stayEdit(-1); return; } visits[curId].stays.push({y: "", m: "", d: 0}); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); };
-  document.querySelectorAll("#sheet .stay.ro .sgear").forEach(b => b.onclick = () => stayEdit(+b.dataset.i));
+  $("saddstay").onclick = () => {
+    if (W) {
+      stayEdit(-1);
+      return;
+    }
+    visits[curId].stays.push({ y: "", m: "", d: 0 });
+    armedStay = -1;
+    scheduleSave();
+    renderAll();
+    renderSheet();
+  };
+  document.querySelectorAll("#sheet .stay.ro .sgear").forEach(b => (b.onclick = () => stayEdit(+b.dataset.i)));
   document.querySelectorAll("#sheet .stay:not(.ro)").forEach(row => {
     const i = +row.dataset.i;
-    row.querySelectorAll("select").forEach(inp => inp.onchange = e => { visits[curId].stays[i][inp.dataset.k] = e.target.value; visits[curId].stays = sortStays(visits[curId].stays); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); });
-    const kb = row.nextElementSibling, det = kb && kb.nextElementSibling, num = (el, max) => { const n = parseFloat(String(el.value).replace(",", ".")); return isFinite(n) && n > 0 ? Math.min(max, Math.round(n * 10) / 10) : 0; };
-    const upd = () => { if (det && det.classList.contains("hidet")) { const q = det.querySelector(".hist"); if (q) q.textContent = hiSumTxt(hiOwn(visits[curId].stays[i])); } };   // edycja sum wizyty (także z importu): podsumowanie odświeża się bez przebudowy karty
-    const dy = row.querySelector(".sdy"); if (dy) dy.oninput = () => { const n = Math.min(99, Math.max(0, parseInt(dy.value, 10) || 0)); visits[curId].stays[i].d = n; scheduleSave(); renderAll(); upd(); };
-    if (kb && kb.classList.contains("stkm")) { const km = kb.querySelector(".skm"), vm = kb.querySelector(".svm");
-      km.oninput = () => { const st = visits[curId].stays[i], n = num(km, 99999); if (n > 0 || st.dl) st.km = n; else delete st.km; scheduleSave(); renderAll(); upd(); };
-      vm.oninput = () => { const st = visits[curId].stays[i], n = num(vm, 250); if (n > 0) st.vm = n; else if (st.dl) st.vm = null; else delete st.vm; scheduleSave(); renderAll(); upd(); }; }
+    row.querySelectorAll("select").forEach(
+      inp =>
+        (inp.onchange = e => {
+          visits[curId].stays[i][inp.dataset.k] = e.target.value;
+          visits[curId].stays = sortStays(visits[curId].stays);
+          armedStay = -1;
+          scheduleSave();
+          renderAll();
+          renderSheet();
+        })
+    );
+    const kb = row.nextElementSibling,
+      det = kb && kb.nextElementSibling,
+      num = (el, max) => {
+        const n = parseFloat(String(el.value).replace(",", "."));
+        return isFinite(n) && n > 0 ? Math.min(max, Math.round(n * 10) / 10) : 0;
+      };
+    const upd = () => {
+      if (det && det.classList.contains("hidet")) {
+        const q = det.querySelector(".hist");
+        if (q) q.textContent = hiSumTxt(hiOwn(visits[curId].stays[i]));
+      }
+    }; // edycja sum wizyty (także z importu): podsumowanie odświeża się bez przebudowy karty
+    const dy = row.querySelector(".sdy");
+    if (dy)
+      dy.oninput = () => {
+        const n = Math.min(99, Math.max(0, parseInt(dy.value, 10) || 0));
+        visits[curId].stays[i].d = n;
+        scheduleSave();
+        renderAll();
+        upd();
+      };
+    if (kb && kb.classList.contains("stkm")) {
+      const km = kb.querySelector(".skm"),
+        vm = kb.querySelector(".svm");
+      km.oninput = () => {
+        const st = visits[curId].stays[i],
+          n = num(km, 99999);
+        if (n > 0 || st.dl) st.km = n;
+        else delete st.km;
+        scheduleSave();
+        renderAll();
+        upd();
+      };
+      vm.oninput = () => {
+        const st = visits[curId].stays[i],
+          n = num(vm, 250);
+        if (n > 0) st.vm = n;
+        else if (st.dl) st.vm = null;
+        else delete st.vm;
+        scheduleSave();
+        renderAll();
+        upd();
+      };
+    }
     row.querySelector(".x").onclick = () => {
-      if (armedStay !== i) { armedStay = i; renderSheet(); setTimeout(() => { if (armedStay === i) { armedStay = -1; if (curId) renderSheet(); } }, 3000); }
-      else { visits[curId].stays.splice(i, 1); armedStay = -1; scheduleSave(); renderAll(); renderSheet(); }
+      if (armedStay !== i) {
+        armedStay = i;
+        renderSheet();
+        setTimeout(() => {
+          if (armedStay === i) {
+            armedStay = -1;
+            if (curId) renderSheet();
+          }
+        }, 3000);
+      } else {
+        visits[curId].stays.splice(i, 1);
+        armedStay = -1;
+        scheduleSave();
+        renderAll();
+        renderSheet();
+      }
     };
   });
-  { const ss = $("sstars"); if (ss) ss.onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; visits[curId].r = (visits[curId].r === i) ? 0 : i; scheduleSave(); renderAll(); renderSheet(); }; }
+  {
+    const ss = $("sstars");
+    if (ss)
+      ss.onclick = e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const i = +b.dataset.i;
+        visits[curId].r = visits[curId].r === i ? 0 : i;
+        scheduleSave();
+        renderAll();
+        renderSheet();
+      };
+  }
 }
 
 /* oceny szczegółowe ośrodka (zima): visits[id].rc = {a,n,f,v,c} 1–5; średnie z RPC get_place_cat_ratings (social13.sql) */
-const RCATS = [["a", "Dojazd"], ["n", "Ilość tras"], ["f", "Fajność tras"], ["v", "Widoki"], ["c", "Ceny"]], RATEC = {}; let RCOPEN = false;
+const RCATS = [
+    ["a", "Dojazd"],
+    ["n", "Ilość tras"],
+    ["f", "Fajność tras"],
+    ["v", "Widoki"],
+    ["c", "Ceny"]
+  ],
+  RATEC = {};
+let RCOPEN = false;
 function loadCatRatings(id) {
-  if (MODE !== "w" || !(SBC && store && store.sb) || RATEC[id] !== undefined) return; RATEC[id] = null;
-  store.sb.rpc("get_place_cat_ratings", {pid: id}).then(r => { if (r.error) return; const o = {}; (r.data || []).forEach(x => { o[x.cat] = {a: +x.avg_rating, n: +x.n}; }); RATEC[id] = o; if (curId === id && Object.keys(o).length) renderSheet(); }, () => {});
+  if (MODE !== "w" || !(SBC && store && store.sb) || RATEC[id] !== undefined) return;
+  RATEC[id] = null;
+  store.sb.rpc("get_place_cat_ratings", { pid: id }).then(
+    r => {
+      if (r.error) return;
+      const o = {};
+      (r.data || []).forEach(x => {
+        o[x.cat] = { a: +x.avg_rating, n: +x.n };
+      });
+      RATEC[id] = o;
+      if (curId === id && Object.keys(o).length) renderSheet();
+    },
+    () => {}
+  );
 }
 function catHtml(id) {
   if (MODE !== "w" || !rateOn()) return "";
   loadCatRatings(id);
-  const v = visits[id], mine = v && v.s === "v" && !RO, rc = (v && v.rc) || {}, av = RATEC[id] || {};
+  const v = visits[id],
+    mine = v && v.s === "v" && !RO,
+    rc = (v && v.rc) || {},
+    av = RATEC[id] || {};
   if (!mine && !Object.keys(av).length) return "";
   const n = RCATS.filter(c => rc[c[0]]).length;
-  return `<details class="rcat"${RCOPEN ? " open" : ""}><summary>${tr("Oceny szczegółowe")}${mine && n ? " · " + n + "/" + RCATS.length : ""}</summary>${RCATS.map(([k, l]) => `<div class="rcr"><span class="rcl">${tr(l)}${av[k] ? `<i>★ ${fmtAvg(av[k].a)} (${av[k].n})</i>` : ""}</span>${mine ? `<span class="rcs" data-c="${k}">${[1,2,3,4,5].map(i => `<button type="button" data-i="${i}" class="${(rc[k] || 0) >= i ? "on" : ""}" aria-label="${i} z 5">★</button>`).join("")}</span>` : ""}</div>`).join("")}</details>`;
+  return `<details class="rcat"${RCOPEN ? " open" : ""}><summary>${tr("Oceny szczegółowe")}${mine && n ? " · " + n + "/" + RCATS.length : ""}</summary>${RCATS.map(([k, l]) => `<div class="rcr"><span class="rcl">${tr(l)}${av[k] ? `<i>★ ${fmtAvg(av[k].a)} (${av[k].n})</i>` : ""}</span>${mine ? `<span class="rcs" data-c="${k}">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-i="${i}" class="${(rc[k] || 0) >= i ? "on" : ""}" aria-label="${i} z 5">★</button>`).join("")}</span>` : ""}</div>`).join("")}</details>`;
 }
-document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("rcat")) RCOPEN = e.target.open; }, true);
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#sheet .rcs button"); if (!b) return; const v = visits[curId]; if (!v) return; const k = b.parentElement.dataset.c, i = +b.dataset.i; v.rc = v.rc || {}; if (v.rc[k] === i) delete v.rc[k]; else v.rc[k] = i; RCOPEN = true; scheduleSave(); renderSheet(); });
+document.addEventListener(
+  "toggle",
+  e => {
+    if (e.target.classList && e.target.classList.contains("rcat")) RCOPEN = e.target.open;
+  },
+  true
+);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#sheet .rcs button");
+  if (!b) return;
+  const v = visits[curId];
+  if (!v) return;
+  const k = b.parentElement.dataset.c,
+    i = +b.dataset.i;
+  v.rc = v.rc || {};
+  if (v.rc[k] === i) delete v.rc[k];
+  else v.rc[k] = i;
+  RCOPEN = true;
+  scheduleSave();
+  renderSheet();
+});

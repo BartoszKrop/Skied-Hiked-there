@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "fmt": "prettier --log-level warn --write 'src/js/*.js'",
     "build": "node build.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "prettier": "^3.10.2"
   }
 }

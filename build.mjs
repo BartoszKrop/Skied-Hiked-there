@@ -15,7 +15,7 @@ if (!appVer) throw new Error("Brak const APPV w src/js");
 // Kod to zwykły (nie-modułowy) skrypt: funkcje są globalne i wołane z atrybutów onclick,
 // więc esbuild nie zmienia nazw na najwyższym poziomie, tylko skraca resztę.
 const app = (await transform(appSrc, { minify: true, target: "es2020", legalComments: "none", charset: "utf8" })).code;
-const data = rd("src/js/data.js");
+const data = rd("src/js/data.js").replace(/\n/g, ""); // w źródle jedno miejsce w linii; JSON nie ma nowych linii w tekstach
 const css = (await transform(rd("src/app.css"), { loader: "css", minify: true, target: ["safari14", "chrome90", "firefox90"], charset: "utf8" })).code;
 
 if (existsSync("assets")) rmSync("assets", { recursive: true });
