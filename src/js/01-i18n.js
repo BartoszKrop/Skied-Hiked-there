@@ -495,3 +495,9 @@ Object.assign(I18N.it, {"Dane zapisują się na koncie, więc masz to samo na te
 Object.assign(I18N.en, {"Lodowiec": "Glacier", "Granat": "Navy", "Grafit": "Graphite", "Las": "Forest", "Oliwka": "Olive", "Terakota": "Terracotta", "Piasek": "Sand", "Skała": "Rock"});
 Object.assign(I18N.de, {"Lodowiec": "Gletscher", "Granat": "Marine", "Grafit": "Graphit", "Las": "Wald", "Oliwka": "Oliv", "Terakota": "Terrakotta", "Piasek": "Sand", "Skała": "Fels"});
 Object.assign(I18N.it, {"Lodowiec": "Ghiacciaio", "Granat": "Blu notte", "Grafit": "Grafite", "Las": "Bosco", "Oliwka": "Oliva", "Terakota": "Terracotta", "Piasek": "Sabbia", "Skała": "Roccia"});
+Object.assign(I18N.en, {"Wygląd": "Appearance", "Konto i prywatność": "Account and privacy", "Konto prywatne": "Private account", "Narzędzia i dane": "Tools and data", "Świerk": "Spruce", "Zorza": "Alpenglow", "Fiolet": "Violet", "Mech": "Moss", "Miód": "Honey", "Jezioro": "Lake"});
+Object.assign(I18N.de, {"Wygląd": "Darstellung", "Konto i prywatność": "Konto und Privatsphäre", "Konto prywatne": "Privates Konto", "Narzędzia i dane": "Werkzeuge und Daten", "Świerk": "Fichte", "Zorza": "Alpenglühen", "Fiolet": "Violett", "Mech": "Moos", "Miód": "Honig", "Jezioro": "See"});
+Object.assign(I18N.it, {"Wygląd": "Aspetto", "Konto i prywatność": "Account e privacy", "Konto prywatne": "Account privato", "Narzędzia i dane": "Strumenti e dati", "Świerk": "Abete", "Zorza": "Enrosadira", "Fiolet": "Viola", "Mech": "Muschio", "Miód": "Miele", "Jezioro": "Lago"});
+Object.assign(I18N.en, {"Aplikacja": "App"});
+Object.assign(I18N.de, {"Aplikacja": "App"});
+Object.assign(I18N.it, {"Aplikacja": "App"});

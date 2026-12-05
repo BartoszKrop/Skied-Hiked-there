@@ -11,6 +11,7 @@ function openAccount(){
   const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null, st = was ? was.scrollTop : 0;
   const ov = ovBox(); SOC.ov = "account";
   ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij">${IC.back || "←"}</button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
+  { const pr = ov.querySelector(".fbody .prow"), lk = ov.querySelector("#lookbox"); if (pr && lk) pr.after(lk); }   // wygląd zaraz pod profilem, konto i prywatność niżej
   ov.classList.add("full"); bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   if (st) ov.querySelector(".fbody").scrollTop = st;
   if (!(history.state && history.state.fov) && !document.querySelector(".tourcard")) try { history.pushState({fov: 1}, ""); } catch(e){}
@@ -40,7 +41,7 @@ function bindAccount(){
     if (!/^[a-z0-9_-]{3,20}$/.test(u)) { m.textContent = "Nazwa: 3–20 znaków, małe litery, cyfry, _ lub -."; return; }
     if (await saveProf({username: u}, m)) { openAccount(); }
   };
-  const up = $("upriv"); if (up) up.onclick = async e => { const b = e.target.closest("button"); if (!b) return; const pub = b.dataset.v === "1"; if (await saveProf({is_public: pub}, $("umsg"))) { up.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("uprivd").textContent = pub ? "Każdy może Cię obserwować i zobaczyć Twoją mapę." : "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący."; } };
+  const up = $("upriv"); if (up) up.onclick = async () => { const pub = up.getAttribute("aria-checked") === "true"; up.disabled = true; if (await saveProf({is_public: pub}, $("umsg"))) { up.setAttribute("aria-checked", String(!pub)); $("uprivd").textContent = tr(pub ? "Każdy może Cię obserwować i zobaczyć Twoją mapę." : "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący."); } up.disabled = false; };
   const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
   const ad = $("ladm"); if (ad) ad.onclick = openAdmin;
   const ld = $("ldel"); if (ld) ld.onclick = openDelAcct;

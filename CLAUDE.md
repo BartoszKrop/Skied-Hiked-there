@@ -89,4 +89,5 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Strona ma splash 3 s: po `goto` czekaj ~5,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`). Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.
 
-- v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato); palety „Kolor przycisków” są osobne dla trybów (`ACCM` w `10d`). Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
+- v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato); palety „Kolor przycisków” są osobne dla trybów i mają własne odcienie dla jasnego i ciemnego (`ACCM`, `accSwatches` w `10d`). Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
+- v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język; `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja.
