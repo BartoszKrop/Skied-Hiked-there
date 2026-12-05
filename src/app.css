@@ -1479,3 +1479,17 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 .tlbtn{display:block;border:0;background:none;padding:3px 0 0;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:normal}
 .tlout{margin-top:4px;padding:7px 10px;border-left:2px solid var(--accent);background:var(--glass);border-radius:0 10px 10px 0;white-space:pre-wrap}
 .tlout i{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+
+/* v522: jeden pasek u góry (obserwowani i zębatka na skrajach, między nimi tryb), ustawienia na pełnym ekranie */
+.brand{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px;gap:4px;flex-wrap:nowrap;position:relative;z-index:1}
+.brand .rt{display:contents}
+.brand #frbtn{order:0}.brand .mode{order:1;flex:1 1 0;min-width:0;margin:0 auto;border:0;background:transparent;padding:0}.brand #bell{order:2}.brand #acct{order:3}
+.brand .rt .acct,.brand .rt .acct.on{border:0;background:transparent;color:var(--text)}
+.brand .rt .acct:hover{background:var(--glass2)}
+.brand .mode button{border-radius:999px}
+.brand #acct .ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.brand{padding:4px}.brand .mode{flex:0 1 440px}.brand .mode button{flex:1 1 0}}
+#acctov .setf .fhd .fback{position:static;border:0;background:transparent;font-size:20px}
+#acctov .setf .fbody{display:flex;flex-direction:column;gap:12px}
+#acctov .setf .fbody>.card{max-width:none;width:100%;flex:none;margin:0}
+#acctov .setf .fbody .ovx{display:none}

@@ -5,12 +5,17 @@ function openFriends(top){   /* top === true: od góry (zmiana zakładki); inacz
   if (st) { const nb = ov.querySelector(".fbody"); if (nb) nb.scrollTop = st; }
   if (!fr) try { history.pushState({fov: 1}, ""); } catch(e){}   // systemowe „wstecz" zamyka pełnoekranowych Obserwowanych
 }
-window.addEventListener("popstate", () => { if (PC.open || PC.pop) return; if (SOC.ov === "friends") closeAccount(); });
+window.addEventListener("popstate", () => { if (closeAccount.pop) { closeAccount.pop = 0; return; } if (PC.open || PC.pop) return; if (SOC.ov === "friends" || SOC.ov === "account") closeAccount(); });
+/* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
 function openAccount(){
-  SOC.ov = "";
-  const ov = ovBox(); ov.innerHTML = accountCard() + settingsCard(); ov.scrollTop = 0; bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null, st = was ? was.scrollTop : 0;
+  const ov = ovBox(); SOC.ov = "account";
+  ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij">${IC.back || "←"}</button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
+  ov.classList.add("full"); bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  if (st) ov.querySelector(".fbody").scrollTop = st;
+  if (!(history.state && history.state.fov) && !document.querySelector(".tourcard")) try { history.pushState({fov: 1}, ""); } catch(e){}
 }
-function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in"); if (ov.classList.contains("full") || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) { ov.classList.remove("out"); ov.style.display = "none"; return; } ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.classList.remove("out"); ov.style.display = "none"; }, 220); }
+function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if ((SOC.ov === "friends" || SOC.ov === "account") && history.state && history.state.fov) { SOC.ov = ""; closeAccount.pop = 1; try { history.back(); } catch(e){ closeAccount.pop = 0; } } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in"); if (ov.classList.contains("full") || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) { ov.classList.remove("out"); ov.style.display = "none"; return; } ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.classList.remove("out"); ov.style.display = "none"; }, 220); }
 /* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
 function openDelAcct(){
   const nick = String((store.prof && store.prof.username) || "").toLowerCase(), ov = ovBox();

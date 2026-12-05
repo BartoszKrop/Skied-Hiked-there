@@ -17,9 +17,9 @@ function accountCard(){
 }
 function updateAcct(){
   const b = $("acct"); if (!b) return;
-  if (!SBC || !window.supabase) { b.style.display = ""; b.innerHTML = IC.user; return; }
+  if (!SBC || !window.supabase) { b.style.display = ""; b.innerHTML = GEAR; return; }
   b.style.display = ""; const on = store.mode === "sb" || !!store.authed;
-  b.innerHTML = IC.user; b.title = on ? "Profil i ustawienia: " + ((store.prof && store.prof.username) ? "@" + store.prof.username : (store.name || "konto")) : "Zaloguj się i ustawienia"; b.setAttribute("aria-label", b.title); b.classList.toggle("on", on); updateBell(); { const rb = $("rfsh"); if (rb) rb.style.display = store.mode === "sb" ? "" : "none"; }
+  b.innerHTML = GEAR; b.title = on ? "Profil i ustawienia: " + ((store.prof && store.prof.username) ? "@" + store.prof.username : (store.name || "konto")) : "Zaloguj się i ustawienia"; b.setAttribute("aria-label", b.title); b.classList.toggle("on", on); updateBell(); { const rb = $("rfsh"); if (rb) rb.style.display = store.mode === "sb" ? "" : "none"; }
 }
 /* znajomi, zaproszenia, powiadomienia */
 const SOC = {followers: [], friends: [], inReq: [], outReq: [], inInv: [], outInv: [], notes: [], seen: false, ov: "", sig: "", fsig: "", tk: 0, tick: 0, live: false, softT: 0, err: "", newIds: new Set(), newFol: new Set(), rt: null};   /* newFol = nicki, które Cię niedawno zaczęły obserwować (do sekcji „Nowe” w Obserwowanych, czyszczone po zamknięciu ekranu) */
