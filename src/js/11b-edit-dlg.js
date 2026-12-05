@@ -169,14 +169,15 @@ const fmtDay = t =>
     .reverse()
     .join(".");
 function hikeDateEdit(i) {
-  /* lato: data przejścia szlaku (visits[id].hd[i] = "RRRR-MM-DD"), zapis przy każdej zmianie */
+  /* lato: data przejścia szlaku (visits[id].hd[i] = "RRRR-MM-DD" albo sam miesiąc "RRRR-MM"), zapis przy każdej zmianie */
   const v = visits[curId];
   if (!v) return;
   editDlg({
     title: tr("Kiedy byłem"),
-    html: `<input type="date" id="edhd" class="lin" value="${esc((v.hd && v.hd[i]) || "")}">`,
+    html: `<input type="text" id="edhd" class="lin" data-mon="1" value="${esc((v.hd && v.hd[i]) || "")}">`,
     mount: b => {
       const t = b.querySelector("#edhd");
+      dpEnh(t); /* pole tekstowe, bo type=date nie przyjmie samego miesiąca */
       t.oninput = t.onchange = () => {
         v.hd = v.hd || {};
         if (t.value) v.hd[i] = t.value;
