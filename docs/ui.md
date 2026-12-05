@@ -52,3 +52,5 @@
 - v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język;
   `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja.
   Sekcje się zwijają (`setFold` w `10g`, na start zwinięte, `skibeen.open`).
+- Profil i ustawienia: język to przełącznik PL/EN/DE/IT (`langBar` w `10d`, jak na `start/`) w karcie profilu `.prow` (bez konta nad logowaniem), nie w „Wyglądzie”;
+  po przeładowaniu `reopenSettings` wraca do ustawień. Nagłówki sekcji to wiersze-karty; opisu o zapisie danych na koncie nie dodawaj.

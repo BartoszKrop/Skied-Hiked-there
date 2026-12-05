@@ -70,11 +70,28 @@ function accSwatches() {
       `<button type="button" data-a="${o[0]}" class="${accKey() === o[0] ? "on" : ""}" aria-pressed="${accKey() === o[0]}"><i style="background:linear-gradient(135deg,${o[t][0]},${o[t][1]})"></i><span>${tr(o[1])}</span></button>`
   ).join("");
 }
+function langBar() {
+  return `<div class="slang" role="group" aria-label="Język / Language">${["pl", "en", "de", "it"]
+    .map(l => `<button type="button" data-l="${l}" aria-pressed="${l === LANG}">${l.toUpperCase()}</button>`)
+    .join("")}</div>`;
+}
+/* po zmianie języka (przeładowanie) wróć do ustawień */
+function reopenSettings() {
+  let v = "";
+  try {
+    v = sessionStorage.getItem("skibeen.reopen") || "";
+    sessionStorage.removeItem("skibeen.reopen");
+  } catch (e) {}
+  if (!v) return;
+  let n = 0;
+  const go = () => (v === "out" || store.authed || store.mode === "sb" || ++n > 40 ? openAccount() : setTimeout(go, 150));
+  setTimeout(go, 150);
+}
 function settingsCard() {
   const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)),
     row = (id, ic, t, x) =>
       `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
-  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3><div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>JĘZYK / LANGUAGE / SPRACHE / LINGUA</label><select class="sel" id="langsel"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></div></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pokaż przewodnik")}${row("hibtn", IC.cal || "📅", hiAndroid() ? "Import dni narciarskich" : "Import z Apple Health")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Zgłoszone miejsca (admin)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
+  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pokaż przewodnik")}${row("hibtn", IC.cal || "📅", hiAndroid() ? "Import dni narciarskich" : "Import z Apple Health")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Zgłoszone miejsca (admin)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
 }
 function ovBox() {
   let ov = $("acctov");
@@ -704,14 +721,16 @@ function bindSettings() {
       const m = $("instmsg");
       if (!instPrompt && ib) ib.style.display = "none";
     };
-  const ls = $("langsel");
-  if (ls) {
-    ls.value = LANG;
-    ls.onchange = () => {
-      try {
-        localStorage.setItem("skibeen.lang", ls.value);
-      } catch (e) {}
-      location.reload();
-    };
-  }
+  document.querySelectorAll("#acctov .slang button").forEach(
+    x =>
+      (x.onclick = () => {
+        if (x.dataset.l === LANG) return;
+        try {
+          localStorage.setItem("skibeen.lang", x.dataset.l);
+          sessionStorage.setItem("skibeen.reopen", store.authed || store.mode === "sb" ? "in" : "out");
+        } catch (e) {}
+        noSplash();
+        location.reload();
+      })
+  );
 }

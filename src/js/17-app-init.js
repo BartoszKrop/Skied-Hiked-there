@@ -583,3 +583,4 @@ function mapSearch() {
   requestAnimationFrame(() => inp.focus());
 }
 $("msbtn").onclick = mapSearch;
+reopenSettings();

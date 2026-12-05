@@ -7,13 +7,13 @@ function accountCard() {
     (on
       ? `${(() => {
           const nm = (store.prof && store.prof.username) || store.name || "konto";
-          return `<div class="prow"><span class="pav">${esc(String(nm).charAt(0))}</span><div><b>${esc(store.prof && store.prof.username ? "@" + nm : nm)}</b><span class="small">Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.</span></div></div>`;
+          return `<div class="prow"><span class="pav">${esc(String(nm).charAt(0))}</span><div><b>${esc(store.prof && store.prof.username ? "@" + nm : nm)}</b></div>${langBar()}</div>`;
         })()}${(() => {
           const p = store.prof || {};
           const link = p.username && p.is_public !== false ? location.origin + location.pathname + "#u/" + p.username + "/" + MODE : "";
           return `<div id="accbox"><div class="sh">Konto i prywatność</div><div class="sbox"><div class="fld"><label>NAZWA UŻYTKOWNIKA (żeby inni Cię znaleźli)</label><div style="display:flex;gap:8px"><input id="uname" class="lin" value="${esc(p.username || "")}" placeholder="np. bartek_ski" autocapitalize="none" style="flex:1;min-width:0"><button class="btn pri" id="usave">Zapisz</button></div></div><button type="button" class="swrow" id="upriv" role="switch" aria-checked="${p.is_public === false}"><span><b>Konto prywatne</b><span class="small" id="uprivd">${p.is_public === false ? "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący." : "Każdy może Cię obserwować i zobaczyć Twoją mapę."}</span></span><i></i></button><div class="small" style="margin:6px 0">Twoje notatki i gwiazdki pokazują się jako opinie na kartach miejsc i pomagają innym.</div><div class="small" id="umsg" style="min-height:16px"></div>${link ? `<div class="ulink"><span class="small">Twój link: ${esc(link)}</span><button class="btn sm" id="ucopy">${navigator.share ? "Udostępnij" : "Kopiuj"}</button></div>` : ""}</div></div>`;
         })()}`
-      : `<div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
+      : `${langBar()}<div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
        <div class="sub" style="margin-bottom:14px" id="lgs">Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze.</div></div>
        <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="margin-bottom:8px;display:none">
        <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">

@@ -4455,15 +4455,6 @@ Object.assign(I18N.it, {
   "Nie udało się, spróbuj ponownie": "Non riuscito, riprova"
 });
 Object.assign(I18N.en, {
-  "Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Your data is saved to your account, so it is the same on phone and computer."
-});
-Object.assign(I18N.de, {
-  "Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Deine Daten liegen im Konto, also gleich auf Handy und Computer."
-});
-Object.assign(I18N.it, {
-  "Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "I dati sono salvati nell'account, quindi uguali su telefono e computer."
-});
-Object.assign(I18N.en, {
   "Lodowiec": "Glacier",
   "Granat": "Navy",
   "Grafit": "Graphite",
