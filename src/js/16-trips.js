@@ -146,7 +146,7 @@ const tripSave = () => {
 let shTick = 0;
 setInterval(() => {
   const v = $("v-wyjazdy");
-  if (v && v.classList.contains("on") && !document.hidden && (!SOC.live || ++shTick % 3 === 0)) loadShared(false);
+  if (v && v.classList.contains("on") && !document.hidden && (!SOC.live || ++shTick % 30 === 0)) loadShared(false);
 }, 20000);
 /* zaproszenia linkiem */
 (function () {

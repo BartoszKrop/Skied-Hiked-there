@@ -248,12 +248,33 @@ function socStart() {
   socLoad();
   if (SOC.iv) return;
   SOC.iv = setInterval(() => {
-    if (!document.hidden && (!SOC.live || ++SOC.tick % 4 === 0)) socLoad();
+    if (!document.hidden && (!SOC.live || ++SOC.tick % 40 === 0)) socLoad();
   }, 15000);
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") socLoad();
+    if (document.visibilityState === "visible") catchUp();
   });
-  window.addEventListener("focus", () => socLoad());
+  window.addEventListener("focus", () => catchUp());
+  window.addEventListener("online", () => catchUp(true));
+}
+/* nadrobienie po powrocie do aplikacji, odzyskaniu internetu lub połączenia na żywo; max raz na 5 s */
+let cuT = 0,
+  cuQ = 0;
+function catchUp(late) {
+  if (document.hidden || !socOn()) return;
+  const wait = cuT + 5000 - Date.now();
+  if (wait > 0) {
+    /* powrót odpala dwa zdarzenia naraz – drugie pomijamy; po zerwaniu połączenia dociągamy po chwili */
+    if (late) {
+      clearTimeout(cuQ);
+      cuQ = setTimeout(() => catchUp(true), wait);
+    }
+    return;
+  }
+  cuT = Date.now();
+  socLoad();
+  const v = $("v-wyjazdy");
+  if (v && v.classList.contains("on")) loadShared(false);
+  if (OUT.cur && OUT.open === OUT.cur.id && SOC.ov === "outing") outRefresh(OUT.cur, false);
 }
 function socRealtime() {
   try {
@@ -292,7 +313,12 @@ function socRealtime() {
       .on("postgres_changes", tb("outing_members"), onOut)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "outing_messages" }, onMsg)
       .subscribe(st => {
+        const was = SOC.live;
         SOC.live = st === "SUBSCRIBED";
+        if (SOC.live !== was && (was || SOC.dropped)) {
+          SOC.dropped = true;
+          catchUp(true);
+        }
       });
   } catch (e) {}
 }

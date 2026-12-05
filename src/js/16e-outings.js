@@ -231,7 +231,7 @@ async function outOpen(o) {
       }
       return;
     }
-    if (!SOC.live || ++OUT.tk2 % 4 === 0) outRefresh(o, false);
+    if (!SOC.live || ++OUT.tk2 % 17 === 0) outRefresh(o, false);
   }, 7000);
 }
 async function outRefresh(o, first) {

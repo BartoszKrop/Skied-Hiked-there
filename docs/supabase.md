@@ -13,7 +13,7 @@
 - Flaga `profiles.show_notes` jest martwa (od `social6.sql` domyślnie true i ignorowana w `get_hike_opinions`): komentarze są zawsze publiczne, ale tylko do odhaczonych szlaków (`done`).
 - Serwer zwraca profile znajomych w całości; ukrywanie (np. notatek do nieodhaczonych szlaków) robi UI, a przy opiniach publicznych – SQL.
 - Odświeżanie na żywo (`social8.sql` dodaje tabele do publikacji `supabase_realtime`): jeden kanał `live-<uid>` w `socRealtime()` (`10b-social.js`) nasłuchuje `notifications`, `friend_requests`, `trip_invites` (→ `socLoad`), `shared_trips` (→ `loadShared`), `outings`/`outing_members` (→ `loadOutings`, tylko gdy lista widoczna, inaczej `OUT.stale`) i `outing_messages` (→ `outRefresh` otwartego wyjścia).
-  `SOC.live` = kanał połączony; wtedy stare odpytywanie (powiadomienia 15 s, wyjazdy 20 s, czat 7 s) działa 3–4× rzadziej jako zapas.
+  `SOC.live` = kanał połączony; wtedy odpytywanie zapasowe idzie rzadko (powiadomienia i wyjazdy co 10 min, otwarty czat co 2 min), bez kanału jak dawniej (15 s, 20 s, 7 s). Po powrocie do aplikacji, odzyskaniu sieci oraz zerwaniu i odzyskaniu kanału `catchUp()` dociąga od razu (max raz na 5 s).
   Oceny i dane znajomych (`profiles` – za duże do realtime) odświeża `liveSoft()` po powrocie do karty/fokusie, max raz na minutę.
 - Wyjścia (`social7.sql`): latem dotyczą konkretnego szlaku (`outings.hike` = nazwa szlaku w hubie, wymagana w `create_outing`), zimą miejsca (ośrodki nie mają szlaków);
   wygasają dzień po terminie (czyszczenie w `list_outings`, bez crona);
