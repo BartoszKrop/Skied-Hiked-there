@@ -20,7 +20,7 @@ async function mlStyle(){
   const F = ["Noto Sans Regular"];
   return {version: 8, glyphs, sources: {vis: {type: "geojson", data: mlEmpty(), tolerance: .2}, omt: src, dem: {type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12, attribution: "Teren: Mapzen / AWS"}}, layers: [
     {id: "bg", type: "background", paint: {"background-color": C.bg}},
-    {id: "vis", type: "fill", source: "vis", maxzoom: 8.6, paint: {"fill-color": sum ? (light ? "#8b603d" : "#d2a679") : (light ? "#1f6fd0" : "#4aa8ff"), "fill-antialias": false, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, light ? .27 : .23, 5, light ? .19 : .16, 6.5, light ? .1 : .085, 8.5, 0]}},
+    {id: "vis", type: "fill", source: "vis", maxzoom: 6.5, paint: {"fill-color": sum ? (light ? "#a58a66" : "#cfb591") : (light ? "#5b7394" : "#93b4e0"), "fill-antialias": false, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, light ? .17 : .1, 4.5, light ? .11 : .065, 5.5, light ? .045 : .027, 6.5, 0]}},
     {id: "water", type: "fill", source: "omt", "source-layer": "water", paint: {"fill-color": C.water}},
     {id: "hs", type: "hillshade", source: "dem", minzoom: 7, paint: {"hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 7, 0, 8.5, light && !sum ? .5 : .3, 12, light && !sum ? .75 : .5], "hillshade-shadow-color": C.sh, "hillshade-highlight-color": C.hi, "hillshade-accent-color": "rgba(0,0,0,0)"}},
     {id: "bnd", type: "line", source: "omt", "source-layer": "boundary", filter: ["all", ["<=", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: {"line-color": C.bnd, "line-width": ["interpolate", ["linear"], ["zoom"], 3, .6, 8, 1.4]}},
@@ -188,7 +188,7 @@ function decodePoly(str, off, scl){
 }
 function drawLand(geo){
   const scl = geo.UTF8Scale || 1024, enc = geo.UTF8Encoding; let d = "";
-  CGEO = {};
+  
   const ring = pts => { if (!LANDR) LANDR = []; LANDR.push(pts); return true ? "M" + pts.map(p => px(p[0]).toFixed(3) + " " + py(p[1]).toFixed(3)).join("L") + "Z" : ""; };
   CPATH = {};
   geo.features.forEach(f => {
@@ -196,21 +196,23 @@ function drawLand(geo){
     const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates, offs = g.type === "Polygon" ? [g.encodeOffsets] : g.encodeOffsets;
     const dec = polys.map((poly, pi) => poly.map((rg, ri) => (enc && typeof rg === "string") ? decodePoly(rg, offs[pi][ri], scl) : rg));
     dec.forEach(poly => poly.forEach(rg => { fd += ring(rg); }));
-    { const nm = f.properties && f.properties.name; if (nm) CGEO[nm] = dec.map(p => p.filter(r => r.length > 3)).filter(p => p.length); }
     if (!fd) return; d += fd;
     const p = mk("path", {d: fd, class: "ctry", style:"fill:var(--land);stroke:var(--landline)", "stroke-width":1, "vector-effect":"non-scaling-stroke", "stroke-linejoin":"round", "fill-rule":"evenodd"});
     gLand.append(p); const nm = f.properties && f.properties.name; if (nm) CPATH[nm] = p;
   });
   if (!d) { $("mapnote").textContent = "Mapa bez obrysów państw"; return; }
-  paintCountries(); if (ML) mlCountries();
+  paintCountries();
 }
-let CPATH = {}, CGEO = {};
+let CPATH = {};
 function visCountries(){ const on = new Set(); (typeof R !== "undefined" ? R : []).forEach(r => { if (isVis(r.id)) String(r.c || "").split(",").forEach(c => on.add(ECN[c] || c)); }); return on; }
-/* mapa interaktywna: odwiedzone kraje dostają lekki kolor trybu (zanika przy przybliżeniu, bo obrysy są zgrubne) */
+/* mapa interaktywna: odwiedzone kraje są lekko wyróżnione z daleka; dokładne obrysy (src/countries.json, kod kraju → wielokąty) */
+let CTRY = null;
 function mlCountries(){
   if (!ML || !ML.getSource("vis")) return;
-  const on = visCountries(), sig = [...on].sort().join() + "|" + Object.keys(CGEO).length; if (mlCountries._s === sig) return; mlCountries._s = sig;
-  ML.getSource("vis").setData({type: "FeatureCollection", features: Object.keys(CGEO).filter(n => on.has(n)).map(n => ({type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: CGEO[n]}}))});
+  if (!CTRY) { if (!mlCountries._l && window.CTRY_URL) { mlCountries._l = 1; fetch(window.CTRY_URL).then(r => r.json()).then(j => { CTRY = j; mlCountries(); }).catch(() => { mlCountries._l = 0; }); } return; }
+  const on = new Set(); R.forEach(r => { if (isVis(r.id)) String(r.c || "").split(",").forEach(c => on.add(c)); });
+  const sig = [...on].sort().join(); if (mlCountries._s === sig) return; mlCountries._s = sig;
+  ML.getSource("vis").setData({type: "FeatureCollection", features: [...on].filter(c => CTRY[c]).map(c => ({type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: CTRY[c]}}))});
 }
 const ECN = {AE:"United Arab Emirates",TN:"Tunisia",DM:"Dominica",VC:"Saint Vincent and the Grenadines",AT:"Austria",CH:"Switzerland",DE:"Germany",FR:"France",IT:"Italy",ES:"Spain",PL:"Poland",SK:"Slovakia",CZ:"Czech Rep.",SI:"Slovenia",LI:"Liechtenstein",AD:"Andorra",IS:"Iceland",NO:"Norway",GB:"United Kingdom",PT:"Portugal",HR:"Croatia",ME:"Montenegro",BG:"Bulgaria",RO:"Romania",GE:"Georgia",KZ:"Kazakhstan",KG:"Kyrgyzstan",AM:"Armenia",AZ:"Azerbaijan",TJ:"Tajikistan",UZ:"Uzbekistan",MN:"Mongolia",NP:"Nepal",PK:"Pakistan",IN:"India",PE:"Peru",BO:"Bolivia",AR:"Argentina",CL:"Chile",EC:"Ecuador",NZ:"New Zealand",CA:"Canada",US:"United States",MA:"Morocco",TR:"Turkey",JP:"Japan",TZ:"Tanzania",ID:"Indonesia",VN:"Vietnam",ZA:"South Africa",AL:"Albania",BA:"Bosnia and Herz.",GR:"Greece",MK:"Macedonia",SE:"Sweden",FI:"Finland",IE:"Ireland",CO:"Colombia",BR:"Brazil",AU:"Australia",CN:"China",ZW:"Zimbabwe",VE:"Venezuela",JO:"Jordan",KR:"South Korea",NA:"Namibia",MY:"Malaysia",KE:"Kenya"};
 function paintCountries(){
