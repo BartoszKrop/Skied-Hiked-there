@@ -10,7 +10,7 @@ function geoOrder(a){
   return out;
 }
 /* ---------- lista ---------- */
-let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "k", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fMinN = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
+let statRank = {w:"visits", s:"hikerate"}, fStat = "all", fCountry = "", fSort = "c", fQ = "", fMinKm = 0, fMinEl = 0, fGroup = "", fMinR = 0, fMinN = 0, fPrice = 0, fView = "p", fWx = "", fCat = "", fFilm = "", filmMode = false, fWd = 0, fWs = 0, fWc = 0, WXFAIL = 0;
 const PT_NAMES = ["", "budżetowy", "średni", "drogi", "burżujski"];
 const PT_TOP = /zermatt|st\.? moritz|courchevel|tignes|val d.is[eè]re|4 vall[eé]es|verbier|lech|z[uü]rs|cortina|kitz|gstaad|meg[eè]ve|m[eé]ribel|val thorens|davos|klosters|parsenn|crans-montana|st\. anton/i;
 function priceTier(r){
@@ -96,7 +96,7 @@ function initListControls(){
   $("fview").addEventListener("change", e => setView(e.target.value));
   $("fcountry").addEventListener("change", e => { fCountry = e.target.value; renderList(); mapRefresh(); });
   $("fsort").addEventListener("change", e => { fSort = e.target.value; $("fwsort").value = ""; renderList(); });
-  $("fwsort").addEventListener("change", e => { const v = e.target.value; fSort = v || "k"; $("fsort").value = v ? "_w" : "k"; renderList(); });
+  $("fwsort").addEventListener("change", e => { const v = e.target.value; fSort = v || "c"; $("fsort").value = v ? "_w" : "c"; renderList(); });
   $("fwc").addEventListener("change", e => { fWc = +e.target.value; renderList(); mapRefresh(); });
   $("fws").addEventListener("change", e => { fWs = +e.target.value; renderList(); mapRefresh(); });
   $("lview").style.display = MODE === "s" ? "" : "none";
@@ -112,7 +112,7 @@ function initListControls(){
   $("fminel").addEventListener("change", e => { fMinEl = +e.target.value; renderList(); mapRefresh(); });
   $("fstat").addEventListener("change", e => {
     setFStat(e.target.value);
-    if (e.target.value === "plan") { fSort = "p"; $("fsort").value = "p"; } else if (fSort === "p") { fSort = "k"; $("fsort").value = "k"; }
+    if (e.target.value === "plan") { fSort = "p"; $("fsort").value = "p"; } else if (fSort === "p") { fSort = "c"; $("fsort").value = "c"; }
     renderList(); mapRefresh();
   });
   $("list").addEventListener("click", e => { const ef = e.target.closest("#efix"); if (ef) { if (ef.dataset.q) { fQ = ""; $("q").value = ""; renderList(); mapRefresh(); } else { const el = $(ef.dataset.id); el.value = ef.dataset.d; el.dispatchEvent(new Event("change")); } return; }
@@ -130,6 +130,7 @@ function emptyFix(){
   if (!best) return "";
   return `<br><button type="button" class="btn sm" id="efix" data-id="${best.id || ""}" data-d="${best.d == null ? "" : best.d}" data-q="${best.q ? 1 : ""}" style="margin-top:10px">Zdejmij: ${esc(best.t)} → ${best.n}</button>`;
 }
+const stayTot = (id, k) => { const v = visits[id]; return v && v.s === "v" ? v.stays.reduce((q, x) => q + (+x[k] || 0), 0) : 0; };
 function renderList(){ setTimeout(syncDD, 0);
   { const on = rateOn(); const r4 = $("fminr"); if (r4) r4.style.display = on ? "" : "none"; const fs = $("fsort"); if (fs) { [...fs.options].forEach(o => { if (o.value === "mr" || o.value === "r") { o.hidden = !on; o.disabled = !on; } }); if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") { fSort = "k"; fs.value = "k"; } } }
   { const n = filtN() - (fStat !== "all" && fStat !== "mine") - !!fCountry; const m = $("fmoren"); if (m) m.textContent = n > 0 ? " · " + n : ""; const b = $("fmore"); if (b) b.classList.toggle("act", n > 0); }
@@ -145,20 +146,23 @@ function renderList(){ setTimeout(syncDD, 0);
   else if (fSort==="r") { const sc = r => { const q = rateOf(r.id); return q && q.n ? q.a : -1; }; a.sort((x,y)=>sc(y)-sc(x) || ((rateOf(y.id)||{}).n||0)-((rateOf(x.id)||{}).n||0) || y.k-x.k); }
   else if (fSort==="fr") { const fc = r => friendsAt(r.id).length * 2 + friendsPlan(r.id).length; a.sort((x,y)=>fc(y)-fc(x) || y.k-x.k); }
   else if (fSort==="p") a.sort((x,y)=>pr(y.id)-pr(x.id) || y.k-x.k);
-  else a = geoOrder(a);
+  else if (fSort==="mkm" || fSort==="mdd") { const q = r => stayTot(r.id, fSort === "mkm" ? "km" : "d"); a.sort((x,y)=>q(y)-q(x) || y.k-x.k); }
+  else { const cc = {}; a.forEach(r => { const c = r.c.split(",")[0]; cc[c] = (cc[c] || 0) + 1; }); const co = ctryOrder(cc), o = new Map(co.main.concat(co.rest).map((c, i) => [c, i])); a = geoOrder(a).sort((x, y) => o.get(x.c.split(",")[0]) - o.get(y.c.split(",")[0])); }
   LISTIDS = a.map(r => r.id);
   const W = MODE === "w";
   if (!W && fView === "h") { renderHikeList(); return; }
+  const hdr = {}; if (fSort === "c") a.forEach(r => { const c = r.c.split(",")[0]; hdr[c] = (hdr[c] || 0) + 1; }); let prevC = null;
   $("list").innerHTML = a.length ? a.map(r => {
-    const v = visits[r.id]; let extra = "";
+    const v = visits[r.id]; let extra = ""; const rc = r.c.split(",")[0], head = fSort === "c" && rc !== prevC ? `<div class="lch">${flag(rc)} <span>${esc(cname(rc))}</span><i>${hdr[rc]}</i></div>` : ""; prevC = rc;
     if (v && v.s === "v") {
       const n = v.stays.length;
-      extra = " · " + (W ? (n ? n + " " + plur(n,"wizyta","wizyty","wizyt") + (() => { const dd = v.stays.reduce((q, x) => q + (+x.d || 0), 0); return dd ? ", " + dd + " " + plur(dd,"dzień","dni","dni") : ""; })() + (() => { const km = v.stays.reduce((q, x) => q + (+x.km || 0), 0); return km ? ", " + Math.round(km) + " km" : ""; })() + (lastYear(r.id) ? ", ostatnio " + lastYear(r.id) : "") : "byłem") : (() => { const ys = [...new Set(v.stays.map(x => x.y).filter(Boolean))].sort(); return ys.length ? "byłem: " + ys.join(", ") : "byłem"; })()) + (v.t ? " · tier " + v.t : "");
+      const ly = lastYear(r.id), km = fSort === "mkm" ? Math.round(stayTot(r.id, "km")) : 0, dd = fSort === "mdd" ? stayTot(r.id, "d") : 0;
+      extra = " · " + (ly ? "ostatnio " + ly : "byłem") + (km ? " · " + km + " km" : "") + (dd ? " · " + dd + " " + plur(dd,"dzień","dni","dni") : "") + (v.t ? " · tier " + v.t : "");
       if (!W) { const dn = Object.keys(v.done).length; if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków"; }
     } else if (v && v.s === "p") extra = " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
     if (rateOn()) { const q = rateOf(r.id); if (q && q.n) extra += " · ★ " + fmtAvg(q.a); }
     if (wxOn()) extra += wxChip(r);
-    return `<div class="item ${v ? ((v.s==="v" && !asPlan(r.id))?"v":"p") : ""}" data-id="${esc(r.id)}">
+    return head + `<div class="item ${v ? ((v.s==="v" && !asPlan(r.id))?"v":"p") : ""}" data-id="${esc(r.id)}">
       <div class="flg">${flag(r.c.split(",")[0])}</div>
       <div class="t"><b>${esc(dname(r))}</b><small>${(() => { const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || ""); const ex = extra || ""; return hd + (hd ? ex : ex.replace(/^ · /, "")); })()}</small>${friendChips(r.id)}</div>
       <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r),"szlak","szlaki","szlaków")}</div>

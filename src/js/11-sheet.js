@@ -14,7 +14,7 @@ $("sheetbg").addEventListener("click", closeSheet);
 function emptyMapTap(){ if (document.body.classList.contains("wide") && curId) closeSheet(); } // tryb szeroki: klik w puste miejsce mapy zamyka kartę miejsca
 function toggleHike(i){
   if (!visits[curId]) visits[curId] = newEntry("v");
-  const v = visits[curId]; v.s = "v"; v.hr = v.hr || {}; v.hp = v.hp || {}; if (v.done[i]) { delete v.done[i]; delete v.hr[i]; } else { v.done[i] = 1; delete v.hp[i]; }
+  const v = visits[curId]; v.s = "v"; v.hr = v.hr || {}; v.hp = v.hp || {}; if (v.done[i]) { delete v.done[i]; delete v.hr[i]; if (v.hd) delete v.hd[i]; } else { v.done[i] = 1; delete v.hp[i]; }
   scheduleSave(); renderAll(); renderSheet();
 }
 function togglePlanHike(i){
@@ -141,7 +141,7 @@ function renderSheet0(){
     const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
     const frH = hikeFriends(r, i, v), ho = hikeOps(r, i), nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
     const pieBtn = (h.sk && (RO ? ate : d)) ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>🥧</button>` : "";
-    const stars = (d && !RO) ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1,2,3,4,5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${(v.hr && v.hr[i] >= k) ? "on" : ""}">★</button>`).join("")}</div></div>` : "";
+    const stars = (d && !RO) ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1,2,3,4,5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${(v.hr && v.hr[i] >= k) ? "on" : ""}">★</button>`).join("")}</div></div><button type="button" class="btn sm hkdate" data-h="${i}">📅 ${(v.hd && v.hd[i]) ? fmtDay(v.hd[i]) : esc(tr("Kiedy?"))}</button>` : "";
     const hasMenu = !RO && (true || SBC);
     const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${(h.rid && TRK_ON) ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
     const tkBtns = RO ? "" : `${onlyPlan ? "" : `<button class="tick ${d?"on":""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl?"pon":""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
@@ -206,6 +206,7 @@ function renderSheet0(){
       alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
     } catch(e){ alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90)); } };
   document.querySelectorAll("#sheet .hktrk").forEach(b => b.onclick = e => { e.stopPropagation(); const h = r.hikes[+b.dataset.h]; if (h && h.rid) openTrack(h.rid, h.n); });
+  document.querySelectorAll("#sheet .hkdate").forEach(b => b.onclick = e => { e.stopPropagation(); hikeDateEdit(+b.dataset.h); });
   document.querySelectorAll("#sheet .hkgear").forEach(b => b.onclick = e => { e.stopPropagation(); const h = r.hikes[+b.dataset.h]; if (!h) return; let p = $("nickpop"); if (!p) { p = document.createElement("div"); p.id = "nickpop"; document.body.append(p); }
     const canRep = SBC && store.sb;
     p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${(canRep && store.admin) ? `<button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`; p.style.display = "block";

@@ -47,3 +47,10 @@ function noteEdit(key) {
       t.oninput = () => { if (hk) { v.hn = v.hn || {}; if (t.value.trim()) v.hn[hi] = t.value; else delete v.hn[hi]; } else v.n = t.value; scheduleSave(); }; },
     close: () => { renderSheet(); toast(tr("Zapisano ✓")); } });
 }
+const fmtDay = t => String(t || "").split("-").reverse().join(".");
+function hikeDateEdit(i) {   /* lato: data przejścia szlaku (visits[id].hd[i] = "RRRR-MM-DD"), zapis przy każdej zmianie */
+  const v = visits[curId]; if (!v) return;
+  editDlg({title: tr("Kiedy byłem"), html: `<input type="date" id="edhd" class="lin" value="${esc((v.hd && v.hd[i]) || "")}">`,
+    mount: b => { const t = b.querySelector("#edhd"); t.oninput = t.onchange = () => { v.hd = v.hd || {}; if (t.value) v.hd[i] = t.value; else delete v.hd[i]; scheduleSave(); }; },
+    close: () => { renderSheet(); } });
+}

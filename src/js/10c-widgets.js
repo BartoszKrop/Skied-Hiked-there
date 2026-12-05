@@ -1,15 +1,7 @@
 /* === własne dropdowny, okna dialogowe, wybór daty === */
 const DDC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function ddClose() { document.querySelectorAll("body > .ddm").forEach(m => { m.style.display = ""; if (m._w) m._w.append(m); }); document.querySelectorAll(".dd.open").forEach(w => { w.classList.remove("open"); const m = w.querySelector(".ddm"); if (m) m.style.display = ""; }); }
-function stChips() {
-  const sel = $("fstat"); if (!sel) return; let w = $("stchips");
-  if (!w) { w = document.createElement("div"); w.id = "stchips"; w.className = "stchips"; w.setAttribute("role", "tablist"); sel.closest(".frowm").before(w); sel.style.display = "none"; sel.dataset.dd = "1";
-    w.onclick = e => { const b = e.target.closest("button"); if (!b || sel.value === b.dataset.v) return; sel.value = b.dataset.v; sel.dispatchEvent(new Event("change", {bubbles: true})); syncDD(); };
-    sel.addEventListener("change", () => syncDD()); }
-  const sig = [...sel.options].map(o => o.value + ":" + o.text).join("|") + "#" + sel.value;
-  if (w._sig === sig) return; w._sig = sig;
-  w.innerHTML = [...sel.options].map(o => `<button type="button" role="tab" data-v="${esc(o.value)}" class="${o.value === sel.value ? "on" : ""}" aria-selected="${o.value === sel.value}">${esc(o.text)}</button>`).join("");
-}
+function stChips() { const sel = $("fstat"); if (sel) { sel.style.display = "none"; sel.dataset.dd = "1"; } }   /* status wybiera się chipami .stch (06-list.js) */
 function syncDD() { document.querySelectorAll("select[data-dd]").forEach(s => { if (s._lab) s._lab(); }); stChips(); }
 function ddEnh(sel) {
   if (sel.dataset.dd) return; sel.dataset.dd = "1";

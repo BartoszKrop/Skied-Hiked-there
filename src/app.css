@@ -1433,3 +1433,6 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 .setdel{margin-top:10px;background:none;border:0;color:var(--bad);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
 #acctov:not(.full){justify-content:flex-start!important}
 #acctov:not(.full)>.card:last-child{margin-bottom:24px}
+
+.lch{display:flex;align-items:center;gap:8px;padding:14px 4px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.lch i{margin-left:auto;font-style:normal;color:var(--faint)}
+.hkdate{display:block;margin:8px 0 0}
