@@ -1459,3 +1459,12 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 .rcat{border:1px solid var(--line);border-radius:14px;padding:0 12px;margin:10px 0}.rcat summary{padding:11px 0;cursor:pointer;font-weight:700;font-size:13px}
 .rcr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.rcl{font-size:13px}.rcl i{display:block;font-style:normal;font-size:11px;color:var(--mute)}
 .rcs{display:flex}.rcs button{background:none;border:0;padding:3px 4px;font-size:20px;color:var(--faint);opacity:.45;cursor:pointer}.rcs button.on{color:var(--warn);opacity:1}
+
+.pkc{cursor:pointer}.pkc h3{margin:0 0 4px}
+.pksec{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}
+.pkhint{margin:0 2px 6px}
+.pkpick{display:flex;flex-direction:column;gap:8px}
+.pkph{display:flex;justify-content:space-between;align-items:center}
+.pkpx{border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;padding:4px 8px}
+.pkopt{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit;cursor:pointer}
+.pkopt span{font-size:12px;color:var(--mute)}
