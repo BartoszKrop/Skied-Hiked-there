@@ -7,15 +7,15 @@ function openFriends(top){   /* top === true: od góry (zmiana zakładki); inacz
 }
 window.addEventListener("popstate", () => { if (closeAccount.pop) { closeAccount.pop = 0; return; } if (PC.open || PC.pop) return; if (SOC.ov === "friends" || SOC.ov === "account") closeAccount(); });
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
-/* zwijanie sekcji ustawień (.sh + następny element); zwinięte pamiętane w localStorage skibeen.fold, w poradniku wszystko rozwinięte */
+/* zwijanie sekcji ustawień (.sh + następny element); na start zwinięte, otwarte pamiętane w localStorage skibeen.open, w poradniku wszystko rozwinięte */
 function setFold(ov){
-  let closed = []; try { closed = JSON.parse(localStorage.getItem("skibeen.fold") || "[]"); } catch (e) {}
+  let open = []; try { open = JSON.parse(localStorage.getItem("skibeen.open") || "[]"); } catch (e) {}
   ov.querySelectorAll(".fbody .sh").forEach(h => {
     const box = h.nextElementSibling; if (!box) return;
     const k = box.querySelector("#accsw") ? "look" : box.querySelector("#uname") ? "acc" : box.querySelector("#mlseg") ? "map" : box.querySelector("#tourbtn") ? "tools" : "app";
     const set = off => { box.hidden = off; h.setAttribute("aria-expanded", String(!off)); };
-    h.setAttribute("role", "button"); h.tabIndex = 0; set(closed.includes(k) && !document.querySelector(".tourcard"));
-    h.onclick = () => { const off = !box.hidden; set(off); closed = closed.filter(x => x !== k); if (off) closed.push(k); try { localStorage.setItem("skibeen.fold", JSON.stringify(closed)); } catch (e) {} };
+    h.setAttribute("role", "button"); h.tabIndex = 0; set(!open.includes(k) && !document.querySelector(".tourcard"));
+    h.onclick = () => { const off = !box.hidden; set(off); open = open.filter(x => x !== k); if (!off) open.push(k); try { localStorage.setItem("skibeen.open", JSON.stringify(open)); } catch (e) {} };
     h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); } };
   });
 }
