@@ -8,7 +8,7 @@ function openFriends(top){   /* top === true: od góry (zmiana zakładki); inacz
 window.addEventListener("popstate", () => { if (PC.open || PC.pop) return; if (SOC.ov === "friends") closeAccount(); });
 function openAccount(){
   SOC.ov = "";
-  const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
+  const ov = ovBox(); ov.innerHTML = accountCard() + settingsCard(); ov.scrollTop = 0; bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
 }
 function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in"); if (ov.classList.contains("full") || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) { ov.classList.remove("out"); ov.style.display = "none"; return; } ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.classList.remove("out"); ov.style.display = "none"; }, 220); }
 /* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
@@ -37,7 +37,6 @@ function bindAccount(){
   };
   const up = $("upriv"); if (up) up.onclick = async e => { const b = e.target.closest("button"); if (!b) return; const pub = b.dataset.v === "1"; if (await saveProf({is_public: pub}, $("umsg"))) { up.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("uprivd").textContent = pub ? "Każdy może Cię obserwować i zobaczyć Twoją mapę." : "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący."; } };
   const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
-  const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   const ad = $("ladm"); if (ad) ad.onclick = openAdmin;
   const ld = $("ldel"); if (ld) ld.onclick = openDelAcct;
   const rf = $("lrfsh"); if (rf) rf.onclick = async () => { rf.disabled = true; rf.textContent = "Odświeżam…"; await refreshSb(); closeAccount(); };
@@ -175,19 +174,6 @@ function renderStats(){
     ${W ? `<div class="card"><h3>Sezony narciarskie</h3>${seBody()}</div>` : ""}
     <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}${com && !W && (pick === "cv" || pick === "cp") ? `<div class="seg" id="rkkind" style="margin-bottom:8px"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
     ${rankCard}</div>
-    <div class="card"><h3>Udostępnij i eksportuj</h3>
-      <div class="sub">Obraz do wrzucenia na TikToka/Instagram oraz pliki z Twoimi miejscami do map.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${W ? `<button class="btn pri" id="shrank">${IC.img} Obraz: ranking</button>` : ""}<button class="btn pri" id="shmap">${IC.img} Obraz: mapa</button></div>
-      <div class="fld" style="margin-top:12px"><label>PODSUMOWANIE SEZONU / ROKU</label><div style="display:flex;gap:8px"><select class="sel" id="shper">${periodOptions().map(o => `<option value="${o.v}">${o.label}</option>`).join("") || `<option value="">${W ? "brak wizyt" : "brak lat"}</option>`}</select><button class="btn pri" id="shyear" style="white-space:nowrap">${IC.img} Obraz</button></div><div class="small" style="margin-top:6px">${W ? "Na podstawie dodanych wizyt (rok i miesiąc). Km to suma długości tras w ośrodkach, w których byłeś." : "Na podstawie dodanych lat (i miesięcy) przy odwiedzonych miejscach."}</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="exgpx">Eksport GPX</button><button class="btn" id="exkml">Eksport KML (Google My Maps)</button></div>
-      <div class="small" id="exmsg" style="margin-top:6px"></div>
-    </div>
-    ${RO ? "" : `<div class="card"><h3>Kopia zapasowa</h3>
-      <div class="sub">Zapis: ${store.mode==="db" ? "na Twoim koncie Claude (przetrwa zmianę telefonu)" : "tylko w tej przeglądarce. Zrób kopię poniżej, żeby nie stracić danych"}. Kopia obejmuje zimę i lato.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bcopy">Kopiuj dane</button><button class="btn" id="bdl">Pobierz plik</button></div>
-      <div class="fld"><label>Wklej dane, żeby je wczytać (zastąpią obecne)</label><textarea id="bimp" placeholder='{"visits":{…},"hvisits":{…}}'></textarea></div>
-      <button class="btn" id="bload">Wczytaj</button> <span class="small" id="bmsg"></span>
-    </div>`}
     <!-- #PRZED-PUBLIKACJĄ: zweryfikować prawnie to miejsce i treść licencji (OSM/ODbL, OpenFreeMap, OpenMapTiles, Mapzen/AWS Terrain). Pełna lista w CLAUDE.md. Komentarz niewidoczny dla użytkowników. -->
     <div class="small" style="margin:6px 4px 24px">Ośrodki: © współtwórcy OpenStreetMap / OpenSkiMap (licencja ODbL); długości tras bywają zaniżone tam, gdzie mapowanie jest niepełne. Szlaki letnie to ręcznie wybrana lista orientacyjna, czasy i trudność sprawdź w mapach turystycznych przed wyjściem.</div>
     <div class="small" style="margin:-14px 4px 24px">Mapy: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--accent)">współtwórcy OpenStreetMap</a> (ODbL), kafelki <a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenFreeMap</a>, dane <a href="https://openmaptiles.org" target="_blank" rel="noopener" style="color:var(--accent)">OpenMapTiles</a>, ukształtowanie terenu: Mapzen / AWS Terrain Tiles.</div>`;
@@ -201,16 +187,6 @@ function renderStats(){
   { const pm = $("pgmore"); if (pm) pm.onclick = () => { RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE]; renderStats(); }; }
   { const mb = $("rkmore"); if (mb) mb.onclick = () => { RKOPEN[mb.dataset.k] = !RKOPEN[mb.dataset.k]; renderStats(); }; }
   { const sc = $("rkscope"); if (sc) sc.onclick = e => { const b = e.target.closest("button"); if (!b) return; statScope = b.dataset.s; try { localStorage.setItem("sht_rks", statScope); } catch (x) {} renderStats(); }; }
-  $("shyear").onclick = () => { const o = periodOptions().find(x => x.v === $("shper").value); if (o) openShare("period", o); };
-  if ($("shrank")) $("shrank").onclick = () => openShare("ranking"); $("shmap").onclick = () => openShare("map");
-  $("exgpx").onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".gpx", new Blob([exportGPX()], {type:"application/gpx+xml"}), $("exmsg"));
-  $("exkml").onclick = () => saveBlob("ski-been-" + (MODE === "w" ? "zima" : "lato") + ".kml", new Blob([exportKML()], {type:"application/vnd.google-earth.kml+xml"}), $("exmsg"));
-  if ($("bcopy")) $("bcopy").onclick = async () => { try { await navigator.clipboard.writeText(exportJSON()); $("bmsg").textContent = "Skopiowano ✓"; } catch(e){ $("bmsg").textContent = "Nie udało się skopiować, skopiuj ręcznie z pola poniżej."; $("bimp").value = exportJSON(); } };
-  if ($("bload")) $("bload").onclick = () => {
-    try { const o = JSON.parse($("bimp").value); if (!o || typeof o.visits !== "object") throw 0;
-      wVisits = migrate(o.visits); if (o.hvisits) sVisits = migrate(o.hvisits); syncVisits(); scheduleSave(); renderAll(); $("bmsg").textContent = "Wczytano ✓"; }
-    catch(e){ $("bmsg").textContent = "To nie wygląda na poprawne dane."; } };
-  if ($("bdl")) $("bdl").onclick = () => saveBlob("ski-been-backup.json", new Blob([exportJSON(true)], {type:"application/json"}), $("bmsg"));
 }
 
 

@@ -52,8 +52,8 @@ function pickTripBase(t){
     $("bclr").onclick = () => { t.base = ""; tripSave(); closeAccount(); renderTrips(); }; $("bcl").onclick = closeAccount; };
   draw();
 }
-const CGRW = ["#7cc9ff", "#58b0f7", "#3b97ee", "#1e7fe0", "#1a6bc4", "#3a63c0", "#4d56b8", "#5f4aa8"], CGRS = ["#ffc886", "#f8b062", "#f2a65a", "#e8893a", "#d2601a", "#c4501a", "#b23b2a", "#963024"];   // 8 odcieni domyślnego koloru: zima (niebieski) i lato (pomarańcz); własny kolor zostaje osobno
-const cgrFor = t => (t && (t.mode || MODE) === "s" ? CGRS : CGRW).map(c => [c, covDark(c, .74)]), cgrDef = t => t && (t.mode || MODE) === "s" ? 4 : 3;
+const CGRW = ["#cdeaff", "#b2deff", "#98d1ff", "#80c2fb", "#74b4f4", "#93abf0", "#a9a6f0", "#c0a8ea"], CGRS = ["#ffe6bd", "#ffd9a3", "#fccb91", "#f8bd86", "#f4ad80", "#efa392", "#eaa4a8", "#dbaac2"];   // 8 odcieni domyślnego koloru: zima (niebieski) i lato (pomarańcz); własny kolor zostaje osobno
+const cgrFor = t => (t && (t.mode || MODE) === "s" ? CGRS : CGRW).map(c => [c, covDark(c, .88)]), cgrDef = t => t && (t.mode || MODE) === "s" ? 4 : 3;
 const CEM = ["🏔️", "⛷️", "🏂", "🥾", "🎿", "🌲", "⛰️", "🗻", "🚠", "❄️", "☀️", "🏕️", "🌄", "🧗", "🍲", "🛷"];
 const myCover = t => TCOV[t.id] || (TCOV[t.id] = Object.assign({}, t.cover || {}));   // każdy ustawia okładkę dla siebie (zapis w koncie), stara wspólna t.cover to tylko punkt wyjścia
 const covDark = (hex, f) => "#" + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("");   // własny kolor okładki: ten sam odcień + ciemniejszy koniec gradientu
