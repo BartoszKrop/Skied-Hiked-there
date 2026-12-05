@@ -336,6 +336,9 @@ function dpEnh(inp) {
     vm = d0.getMonth();
     draw();
     w.classList.add("open");
+    window.__ddAt = Date.now();
+    m._w = w;
+    document.body.append(m);
     m.style.display = "block";
     const r = b.getBoundingClientRect(),
       h = m.offsetHeight,
