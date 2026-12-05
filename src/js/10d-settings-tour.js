@@ -86,7 +86,7 @@ function startTour(force){
   /* jedna animacja w rAF: ściemnienie, rogi wycięcia, ramka i karta w tej samej klatce (bez rozjazdu czasowego) */
   const cur = {l: innerWidth / 2, t: innerHeight / 2, r: innerWidth / 2, b: innerHeight / 2, cx: 0, cy: 0}; let raf = 0;
   const apply = o => { const W = innerWidth, H = innerHeight, l = Math.max(0, Math.min(W, o.l)), t2 = Math.max(0, Math.min(H, o.t)), rg = Math.max(l, Math.min(W, o.r)), b = Math.max(t2, Math.min(H, o.b)), R = Math.max(0, Math.min(12, (rg - l) / 2, (b - t2) / 2)), q = R / 12;
-    dim[0].style.transform = `scale(${W},${t2 || 0.001})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b || 0.001})`;
+    dim[0].style.transform = `scale(${W},${t2 || 0.001})`; dim[1].style.transform = `translate3d(0,${b}px,0) scale(${W},${H - b + 300})`;
     dim[2].style.transform = `translate3d(0,${t2}px,0) scale(${l || 0.001},${b - t2 || 0.001})`; dim[3].style.transform = `translate3d(${rg}px,${t2}px,0) scale(${W - rg || 0.001},${b - t2 || 0.001})`;
     const pos = [[l, t2], [rg - R, t2], [l, b - R], [rg - R, b - R]]; crn.forEach((c, k) => { c.style.transform = `translate3d(${pos[k][0]}px,${pos[k][1]}px,0) scale(${q})`; c.style.visibility = R < 2 ? "hidden" : "visible"; });
     const hs = hole.style; hs.left = l + "px"; hs.top = t2 + "px"; hs.width = (rg - l) + "px"; hs.height = (b - t2) + "px"; hs.borderRadius = R + "px";
@@ -95,7 +95,8 @@ function startTour(force){
     const dur = now || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) ? 0 : 260, t0 = performance.now();
     const step = ts => { const k = dur ? Math.min(1, (ts - t0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; for (const key in to) cur[key] = from[key] + (to[key] - from[key]) * e; apply(cur); if (k < 1) raf = requestAnimationFrame(step); }; step(t0); };
   setHole(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, true);
-  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; tripsTab = "trips"; try { renderTrips(); } catch(e){} try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
+  setTimeout(() => { try { syncBars(); } catch(e){} }, 0);
+  const end = () => { cancelAnimationFrame(raf); try { localStorage.setItem("skibeen.tour", "1"); } catch(e){} ov.remove(); try { syncBars(); } catch(e){} if (TOURSA !== null) { showAll = TOURSA; TOURSA = null; try { mapRefresh(); } catch(e){} } TOURDEMO = null; TOURME = ""; tripOpen = null; tripsTab = "trips"; try { renderTrips(); } catch(e){} try { if (curId) closeSheet(); } catch(e){} try { closeAccount(); show("mapa"); updateFab(); } catch(e){} try { instAfterOnboarding(); } catch(e){} };
   const draw = () => {
     const t = STEPS[i], last = i === STEPS.length - 1, W = innerWidth, H = innerHeight;
     try { closeAccount(); } catch(e){}
