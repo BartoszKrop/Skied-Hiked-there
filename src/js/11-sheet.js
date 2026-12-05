@@ -443,6 +443,7 @@ function renderSheet0() {
           const dtLbl = d && v.hd && v.hd[i] ? `${tr("Kiedy byłem")}: ${fmtDay(v.hd[i])}` : tr("Kiedy byłem");
           const dateBtn =
             d && !RO ? `<button type="button" class="btn sm hkdate" data-h="${i}" title="${esc(dtLbl)}" aria-label="${esc(dtLbl)}">📅</button>` : "";
+          const dateTxt = d && !RO && v.hd && v.hd[i] ? `<div class="small hkwhen">${esc(tr("Kiedy byłem"))}: ${fmtDay(v.hd[i])}</div>` : "";
           const hasMenu = !RO && (true || SBC);
           const acts = `<div class="hka"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
           const tkBtns = RO
@@ -451,7 +452,7 @@ function renderSheet0() {
           const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
           const hd = descTr(h.o),
             descH = hd ? `<p class="hkd">${esc(hd)}</p>` : "",
-            exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${noteUi}${acts}</div>` : "";
+            exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${dateTxt}${noteUi}${acts}</div>` : "";
           return (
             sh +
             (RO
