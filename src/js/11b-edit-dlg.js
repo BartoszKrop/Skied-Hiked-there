@@ -168,56 +168,85 @@ const fmtDay = t =>
     .split("-")
     .reverse()
     .join(".");
+const hikeDates = t =>
+  String(t || "")
+    .split(",")
+    .filter(Boolean);
+const fmtDays = t => hikeDates(t).sort().map(fmtDay).join(", ");
 function hikeDateEdit(i) {
-  /* lato: data przejścia szlaku visits[id].hd[i] = "RRRR", "RRRR-MM" lub "RRRR-MM-DD" (miesiąc i dzień opcjonalne); zapis przy każdej zmianie */
+  /* lato: daty przejść szlaku visits[id].hd[i], pobyty po przecinku, każdy "RRRR", "RRRR-MM" lub "RRRR-MM-DD"; zapis przy każdej zmianie */
   const v = visits[curId];
   if (!v) return;
-  const cur = (v.hd && v.hd[i]) || "",
-    [y0 = "", m0 = "", d0 = ""] = cur.split("-"),
+  const cur = hikeDates(v.hd && v.hd[i]),
     now = new Date().getFullYear(),
     opt = (val, txt, sel) => `<option value="${val}"${val === sel ? " selected" : ""}>${esc(txt)}</option>`,
     two = n => String(n).padStart(2, "0");
-  let ys = opt("", "—", y0);
-  for (let y = now; y >= 1950; y--) ys += opt(String(y), String(y), y0);
-  let ms = opt("", "—", m0);
-  for (let m = 1; m <= 12; m++) ms += opt(two(m), new Date(2000, m - 1, 15).toLocaleDateString(LOC(), { month: "long" }), m0);
-  const fld = (label, id, flex, opts) =>
-    `<div class="fld" style="flex:${flex};min-width:0"><label>${esc(tr(label))}</label><select id="${id}" class="sel" style="flex:1">${opts}</select></div>`;
   editDlg({
     title: tr("Kiedy byłem"),
-    html: `<div style="display:flex;gap:6px">${fld("Rok", "edhy", 1, ys)}${fld("Miesiąc", "edhm", 1.4, ms)}${fld("Dzień", "edhday", 0.8, opt("", "—", d0))}</div>`,
-    del: cur
+    html: `<div id="edhrows" style="max-height:50vh;overflow:auto"></div><button type="button" class="btn sm" id="edhadd" style="margin-top:8px">${esc(tr("＋ Kolejny pobyt"))}</button>`,
+    del: cur.length
       ? () => {
           delete v.hd[i];
         }
       : null,
     mount: b => {
-      const [y, m, day] = ["#edhy", "#edhm", "#edhday"].map(q => b.querySelector(q));
-      const days = sel => {
-        const n = y.value && m.value ? new Date(+y.value, +m.value, 0).getDate() : 0;
-        let h = opt("", "—", sel);
-        for (let k = 1; k <= n; k++) h += opt(two(k), String(k), sel);
-        day.innerHTML = h;
-        if (day._lab) day._lab();
-      };
-      days(d0);
-      [y, m, day].forEach(ddEnh);
+      const box = b.querySelector("#edhrows");
       const save = () => {
-        /* sam miesiąc lub dzień bez roku: przyjmujemy bieżący rok */
-        if (!y.value && m.value) {
-          y.value = String(now);
-          if (y._lab) y._lab();
-        }
+        const all = [...box.children]
+          .map(row => {
+            const [y, m, day] = [".edhy", ".edhm", ".edhday"].map(q => row.querySelector(q));
+            /* miesiąc bez roku: przyjmujemy bieżący rok */
+            if (!y.value && m.value) {
+              y.value = String(now);
+              if (y._lab) y._lab();
+            }
+            return y.value ? [y.value, m.value, m.value && day.value].filter(Boolean).join("-") : "";
+          })
+          .filter(Boolean);
         v.hd = v.hd || {};
-        if (y.value) v.hd[i] = [y.value, m.value, m.value && day.value].filter(Boolean).join("-");
+        if (all.length) v.hd[i] = all.join(",");
         else delete v.hd[i];
         scheduleSave();
       };
-      y.onchange = m.onchange = () => {
-        days(day.value);
-        save();
+      const marks = () => box.querySelectorAll(".edhx").forEach(x => (x.style.display = box.children.length > 1 ? "" : "none"));
+      const add = val => {
+        const [y0 = "", m0 = "", d0 = ""] = val.split("-");
+        let ys = opt("", "—", y0);
+        for (let y = now; y >= 1950; y--) ys += opt(String(y), String(y), y0);
+        let ms = opt("", "—", m0);
+        for (let m = 1; m <= 12; m++) ms += opt(two(m), new Date(2000, m - 1, 15).toLocaleDateString(LOC(), { month: "long" }), m0);
+        const fld = (label, cls, flex, opts) =>
+          `<div class="fld" style="flex:${flex};min-width:0"><label>${esc(tr(label))}</label><select class="sel ${cls}" style="flex:1">${opts}</select></div>`;
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:6px;align-items:flex-end";
+        row.innerHTML = `${fld("Rok", "edhy", 1, ys)}${fld("Miesiąc", "edhm", 1.4, ms)}${fld("Dzień", "edhday", 0.8, opt("", "—", d0))}<button type="button" class="btn sm edhx" aria-label="${esc(tr("Usuń"))}" style="flex:none;height:36px;margin-bottom:10px;padding:0 9px">✕</button>`;
+        box.append(row);
+        const [y, m, day] = [".edhy", ".edhm", ".edhday"].map(q => row.querySelector(q));
+        const days = sel => {
+          const n = y.value && m.value ? new Date(+y.value, +m.value, 0).getDate() : 0;
+          let h = opt("", "—", sel);
+          for (let k = 1; k <= n; k++) h += opt(two(k), String(k), sel);
+          day.innerHTML = h;
+          if (day._lab) day._lab();
+        };
+        days(d0);
+        [y, m, day].forEach(ddEnh);
+        y.onchange = m.onchange = () => {
+          days(day.value);
+          save();
+        };
+        day.onchange = save;
+        row.querySelector(".edhx").onclick = e => {
+          e.stopPropagation();
+          row.remove();
+          marks();
+          save();
+        };
+        marks();
+        return row;
       };
-      day.onchange = save;
+      (cur.length ? cur : [""]).forEach(add);
+      b.querySelector("#edhadd").onclick = () => add("").scrollIntoView({ block: "nearest" });
     },
     close: () => {
       renderSheet();

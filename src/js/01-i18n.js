@@ -4535,3 +4535,6 @@ Object.assign(I18N.it, { "Aplikacja": "App" });
 Object.assign(I18N.en, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
 Object.assign(I18N.de, { "Serbia": "Serbien", "Kosowo": "Kosovo" });
 Object.assign(I18N.it, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
+Object.assign(I18N.en, { "＋ Kolejny pobyt": "＋ Another visit" });
+Object.assign(I18N.de, { "＋ Kolejny pobyt": "＋ Weiterer Besuch" });
+Object.assign(I18N.it, { "＋ Kolejny pobyt": "＋ Un'altra visita" });

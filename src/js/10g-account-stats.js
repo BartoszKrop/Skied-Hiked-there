@@ -897,7 +897,11 @@ function renderStats() {
             const v = visits[r.id];
             if (!v) return q;
             const only = v.stays.length && v.stays.every(x => x.y === yr);
-            return q + Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del && (v.hd && v.hd[i] ? v.hd[i].startsWith(yr) : only)).length;
+            return (
+              q +
+              Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del && (v.hd && v.hd[i] ? hikeDates(v.hd[i]).some(x => x.startsWith(yr)) : only))
+                .length
+            );
           }, 0),
           "szlaków w tym roku"
         ],
