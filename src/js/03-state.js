@@ -630,28 +630,48 @@ function friendChips(id) {
   if (fp.length) h += `<span class="fc pl${me ? " both" : ""}" title="Chcą tu pojechać">${me ? "🤝 razem: " : "chcą: "}${nickList(fp)}</span>`;
   return h ? `<div class="frl">${h}</div>` : "";
 }
+/* znajomi, którzy przeszli szlak (przycisk z ludzikiem w karcie szlaku) */
+function hikeWho(r, i) {
+  if (RO) return [];
+  return Object.keys(FRD)
+    .map(u => ({ u, e: frEntry(u, r.id) }))
+    .filter(x => x.e && x.e.done && x.e.done[i])
+    .map(({ u, e }) => ({ u, st: (e.hr && e.hr[i]) || 0, hn: ((e.hn && e.hn[i]) || "").trim(), hd: (e.hd && e.hd[i]) || "" }));
+}
+function openHikeWho(r, i) {
+  const h = r.hikes[i],
+    list = hikeWho(r, i);
+  if (!h || !list.length) return;
+  const old = $("appdlg");
+  if (old) old.remove();
+  const bg = document.createElement("div");
+  bg.id = "appdlg";
+  bg.innerHTML = `<div class="dlgc" role="dialog"><div class="edt">${esc(h.n)}</div><div style="max-height:55vh;overflow:auto">${list
+    .map(
+      x =>
+        `<div class="hop"><div class="hopt"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.st ? ` <span class="hkmy">${"★".repeat(x.st)}</span>` : ""}</div>${x.hd ? `<div class="small">${fmtDays(x.hd)}</div>` : ""}${x.hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(x.hn)}</div>` : ""}</div>`
+    )
+    .join("")}</div><div class="dlgb"><button type="button" class="btn pri">${esc(tr("Zamknij"))}</button></div></div>`;
+  bg.onclick = e => {
+    const n = e.target.closest(".nick");
+    if (n) {
+      e.stopPropagation();
+      bg.remove();
+      openPerson(n.dataset.u);
+    } else if (e.target === bg || e.target.closest(".btn")) bg.remove();
+  };
+  document.body.append(bg);
+}
 function hikeFriends(r, i, v) {
   if (RO || !Object.keys(FRD).length) return "";
-  const meD = !!(v && v.done && v.done[i]),
-    me = !!(v && v.hp && v.hp[i]),
-    done = [],
+  const me = !!(v && v.hp && v.hp[i]),
     plan = [];
   Object.keys(FRD).forEach(f => {
     const e = frEntry(f, r.id);
-    if (!e) return;
-    if (e.done && e.done[i]) done.push({ u: f, st: (e.hr && e.hr[i]) || 0, hn: ((e.hn && e.hn[i]) || "").trim() });
-    else if (e.hp && e.hp[i]) plan.push({ u: f });
+    if (e && !(e.done && e.done[i]) && e.hp && e.hp[i]) plan.push({ u: f });
   });
-  if (!done.length && !plan.length) return "";
-  let h = `<div class="frl" style="margin:4px 0 2px">`;
-  if (done.length)
-    h += `<span class="fc ${meD ? "nv" : me ? "pv" : "fr"}">byli: ${done
-      .slice(0, 4)
-      .map(x => "@" + esc(x.u) + (x.st ? " ★" + x.st : ""))
-      .join(", ")}${done.length > 4 ? " +" + (done.length - 4) : ""}</span>`;
-  if (plan.length) h += `<span class="fc pl${me ? " both" : ""}">${me ? "🤝 razem: " : "chcą: "}${nickList(plan)}</span>`;
-  h += `</div>`;
-  return h;
+  if (!plan.length) return "";
+  return `<div class="frl" style="margin:4px 0 2px"><span class="fc pl${me ? " both" : ""}">${me ? "🤝 razem: " : "chcą: "}${nickList(plan)}</span></div>`;
 }
 async function loadFriendsData() {
   const names = [...new Set([...(store.friends || []), ...SOC.friends].map(x => String(x).toLowerCase()))];

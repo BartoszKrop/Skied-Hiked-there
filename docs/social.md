@@ -30,3 +30,5 @@
   `hiStayDet` rysuje rozwijane podsumowanie wizyty w karcie ośrodka).
   Test logiki bez przeglądarki: wczytaj plik do Node (`eval`) ze stubami `WINTER`, `byIdW`, `plur`, `newEntry`, `sortStays`.
   **`APPV`** jest w `00-boot.js`.
+
+- Karta szlaku: znajomi, którzy go przeszli, to przycisk z ludzikiem i liczbą w `.hka` (`hikeWho`/`openHikeWho` w `03-state.js`: nick, ocena, daty, notatka); `hikeFriends` pokazuje już tylko „chcą/razem”.
