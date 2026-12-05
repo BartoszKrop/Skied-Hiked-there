@@ -24,7 +24,7 @@
       "source": "Wielki ośrodek na granicy Szwajcarii i Włoch z nartami pod Matterhornem. Jeden z najwyżej położonych obszarów narciarskich w Alpach, z sezonem także latem na lodowcu.",
       "translations": {
         "en": "A vast ski area straddling the Swiss-Italian border beneath the Matterhorn. It is one of the highest ski areas in the Alps and also offers summer skiing on the glacier.",
-        "it": "È un vasto comprensorio sciistico al confine tra Svizzera e Italia, ai piedi del Matterhorn. È una delle aree sciistiche più alte delle Alpi e offre la possibilità di sciare sul ghiacciaio anche in estate.",
+        "it": "È un vasto comprensorio sciistico al confine tra Svizzera e Italia, ai piedi del Cervino. È una delle aree sciistiche più alte delle Alpi e offre la possibilità di sciare sul ghiacciaio anche in estate.",
         "de": "Großes Skigebiet an der schweizerisch-italienischen Grenze mit Pisten am Matterhorn. Es zählt zu den höchstgelegenen Skigebieten der Alpen; auf dem Gletscher kann auch im Sommer Ski gefahren werden."
       }
     },
@@ -1836,7 +1836,7 @@
       "source": "Wysokogórska trasa pod lodowcem Theodul, przy górnej stacji kolejki Matterhorn Glacier Paradise. Wysokość powyżej 3000 m, więc łatwo o zadyszkę i śnieg latem.",
       "translations": {
         "en": "An alpine route beneath the Theodul Glacier, by the upper station of the Matterhorn Glacier Paradise cable car. At over 3,000 m, breathlessness and summer snow are possible.",
-        "it": "Un itinerario d'alta montagna ai piedi del ghiacciaio del Theodul, presso la stazione a monte della funivia Matterhorn Glacier Paradise. Si superano i 3.000 m: è facile avere il fiato corto e in estate può esserci neve.",
+        "it": "Un itinerario d'alta montagna ai piedi del ghiacciaio del Theodul, presso la stazione a monte della funivia Cervino Glacier Paradise. Si superano i 3.000 m: è facile avere il fiato corto e in estate può esserci neve.",
         "de": "Eine hochalpine Wanderung unterhalb des Theodulgletschers bei der Bergstation Matterhorn Glacier Paradise. Auf über 3.000 m kann einem schnell die Luft ausgehen; auch im Sommer kann Schnee liegen."
       }
     },
@@ -2683,7 +2683,7 @@
       "language": "pl",
       "source": "Jezioro z widokiem na Mont Blanc, jedna z najpopularniejszych wędrówek w dolinie.",
       "translations": {
-        "en": "A popular hike to a lake with views of Mont Blanc.",
+        "en": "A lake with views of Mont Blanc, one of the most popular hikes in the valley.",
         "it": "Un lago con vista sul Monte Bianco, meta di una delle escursioni più amate della valle.",
         "de": "Ein See mit Blick auf den Mont Blanc und eine der beliebtesten Wanderungen im Tal."
       }
@@ -16223,7 +16223,7 @@
       "language": "pl",
       "source": "Stromy szlak do łuku skalnego nad kanionem. Wolno wejść na łuk.",
       "translations": {
-        "en": "A steep trail to a rock arch above the canyon. Walking onto the arch is prohibited.",
+        "en": "A steep trail to a rock arch above the canyon. Walking onto the arch is allowed.",
         "it": "Un ripido sentiero fino a un arco di roccia sopra il canyon; è consentito camminare sull'arco.",
         "de": "Ein steiler Weg zu einem Felsbogen oberhalb des Canyons. Man darf auf den Bogen steigen."
       }

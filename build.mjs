@@ -26,9 +26,16 @@ for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app
   const fn = `assets/${name}.${hash(body)}.${ext}`; writeFileSync(fn, body); out[name + "." + ext] = fn;
 }
 
+// Opisy miejsc i szlaków w innych językach: poza SHELL, aplikacja pobiera tylko plik swojego języka.
+const desc = {};
+for (const L of ["en", "it", "de"]) {
+  const body = JSON.stringify(JSON.parse(rd(`src/desc/${L}.json`)));
+  desc[L] = `assets/desc-${L}.${hash(body)}.json`; writeFileSync(desc[L], body);
+}
+
 let html = rd("src/index.html");
 html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"]}">`);
-html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}"</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
+html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
 const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));

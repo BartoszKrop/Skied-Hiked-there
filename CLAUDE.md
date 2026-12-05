@@ -31,7 +31,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 
 ## Dane i teksty
 - `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`).
-- Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json`. Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj.
+- Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json`. Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
 - Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`.
 
 ## Dokumentacja (czytaj tylko potrzebny plik)

@@ -13,6 +13,7 @@
 - Wizyty zimowe w karcie ośrodka: wiersz `.stay` (rok, miesiąc, dni) + wiersz `.stkm` (km przejechane, max km/h) – wszystkie sumy są edytowalne także dla wizyt z importu;
   `stayKeep` zachowuje `km`/`vm` również bez `dl`; podsumowanie pod wizytą (`hiStayDet`, `hiOwn` w `10h-health-import.js`) pokazuje edytowane `d/km/vm`, a lista dni z `dl` zostaje surowym szczegółem.
   Ponowny import nie rusza istniejących wizyt z `dl` (dodaje tylko nowe dni).
+- Opisy: PL z danych (`ds`, `o` szlaku); IT/DE i EN poza `DS_EN` z `src/desc/*.json` (`descTr`/`loadDesc` w `11-sheet.js`, klucz = skrót tekstu PL).
 - Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`.
   Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
 - Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`; opinie znajomych tylko w sekcji znajomych (`friendsHtml`), reszta bez nich (`opinionsHtml` używa `frLow()`;

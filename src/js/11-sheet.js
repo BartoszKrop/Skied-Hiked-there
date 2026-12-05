@@ -339,6 +339,29 @@ function sheetNav() {
   return `<div class="snav"><button type="button" id="sprev" ${i ? "" : "disabled"} aria-label="Poprzednie">‹</button><span>${C.length > 1 ? `${esc(cname(cc))} · ${k + 1} / ${C.length}` : `${i + 1} / ${L.length}`}</span><button type="button" id="snext" ${i < L.length - 1 ? "" : "disabled"} aria-label="Następne">›</button></div>`;
 }
 let SHK = ""; /* klucz ostatnio narysowanej karty: ta sama karta = zachowaj przewinięcie (kliknięcie nic nie przerzuca) */
+// Opisy w innych językach (src/desc, klucz = skrót polskiego tekstu, patrz tools/import_descriptions.py)
+let DESC = null;
+function descKey(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+function descTr(s) {
+  if (!s || LANG === "pl") return s || "";
+  return (DESC && DESC[descKey(s)]) || "";
+}
+function loadDesc() {
+  const u = window.DESC_URL && window.DESC_URL[LANG];
+  if (!u) return;
+  fetch(u)
+    .then(r => (r.ok ? r.json() : null))
+    .then(j => {
+      if (!j) return;
+      DESC = j;
+      if (curId) renderSheet();
+    })
+    .catch(() => {});
+}
 function renderSheet() {
   const sh = $("sheet"),
     k = curId + "|" + MODE,
@@ -423,7 +446,8 @@ function renderSheet0() {
             ? ""
             : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
           const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
-          const descH = h.o && LANG === "pl" ? `<p class="hkd">${esc(h.o)}</p>` : "",
+          const hd = descTr(h.o),
+            descH = hd ? `<p class="hkd">${esc(hd)}</p>` : "",
             exH = op ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk)}${stars}${noteUi}${acts}</div>` : "";
           return (
             sh +
@@ -499,7 +523,7 @@ function renderSheet0() {
         ", "
       )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
     ${(() => {
-      const t = LANG === "pl" ? r.ds : LANG === "en" && DS_EN[r.id];
+      const t = (LANG === "en" && DS_EN[r.id]) || descTr(r.ds);
       return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
     })()}
     <div class="tiles">${t1}${t2}${

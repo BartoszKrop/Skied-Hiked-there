@@ -273,6 +273,7 @@ document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "no
 document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : "";
 initStore();
 startI18n();
+loadDesc();
 try {
   if (autoAll()) {
     showAll = true;
