@@ -1493,3 +1493,13 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 #acctov .setf .fbody{display:flex;flex-direction:column;gap:12px}
 #acctov .setf .fbody>.card{max-width:none;width:100%;flex:none;margin:0}
 #acctov .setf .fbody .ovx{display:none}
+
+/* v523: pasek akcji celu w wyjeździe: wybór dnia tej samej wysokości co kciuki, komentarz i ✕ */
+#trips .tctl{align-items:center}
+#trips .tctl .tdaysel,#trips .tctl .tdaysel+.dd,#trips .tctl .dd{height:34px;min-height:34px!important;margin:0}
+#trips .tctl .dd .ddb{height:34px;min-height:34px!important;box-sizing:border-box;padding:0 10px;margin:0;border-radius:999px;font-size:12.5px;line-height:1;background:var(--glass)}
+#trips .tctl .tvg{height:34px;box-sizing:border-box;align-items:stretch}
+#trips .tctl .tvg .tvote{min-height:0;height:100%}
+#trips .tctl button.tcmb{height:34px;min-height:34px;min-width:36px;justify-content:center;box-sizing:border-box}
+#trips .tctl button.tdx{height:34px;min-height:34px;width:34px;box-sizing:border-box}
+#trips .tctl .tdaysel+.dd{flex:0 0 auto;width:auto;min-width:136px;max-width:170px}
