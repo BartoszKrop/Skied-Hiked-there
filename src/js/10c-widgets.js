@@ -269,20 +269,12 @@ function dpEnh(inp) {
       return iso(t.getFullYear(), t.getMonth(), t.getDate());
     };
   const lab = () => {
-    const v = inp.value,
-      mo = v.length === 7; /* "RRRR-MM": sam miesiąc (tylko pola z data-mon) */
+    const v = inp.value;
     b.innerHTML =
       '<span style="' +
       (v ? "" : "opacity:.6") +
       '">' +
-      esc(
-        v
-          ? new Date(v + (mo ? "-15" : "") + "T12:00:00").toLocaleDateString(
-              LOC(),
-              mo ? { month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", year: "numeric" }
-            )
-          : "Wybierz datę"
-      ) +
+      esc(v ? new Date(v + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Wybierz datę") +
       "</span>" +
       CALI;
   };
@@ -304,11 +296,7 @@ function dpEnh(inp) {
       const s2 = iso(vy, vm, d);
       h += '<button type="button" class="dpd' + (s2 === inp.value ? " on" : "") + (s2 === ts ? " td" : "") + '" data-d="' + s2 + '">' + d + "</button>";
     }
-    m.innerHTML =
-      h +
-      "</div>" +
-      (inp.dataset.mon ? '<div class="dpf" style="justify-content:center"><button type="button" class="dpm1">Tylko miesiąc (bez dnia)</button></div>' : "") +
-      '<div class="dpf"><button type="button" class="dpt">Dziś</button><button type="button" class="dpc">Wyczyść</button></div>';
+    m.innerHTML = h + '</div><div class="dpf"><button type="button" class="dpt">Dziś</button><button type="button" class="dpc">Wyczyść</button></div>';
   };
   const set = v => {
     inp.value = v;
@@ -333,7 +321,6 @@ function dpEnh(inp) {
       }
       draw();
     } else if (t.dataset.d) set(t.dataset.d);
-    else if (t.classList.contains("dpm1")) set(iso(vy, vm, 1).slice(0, 7));
     else if (t.classList.contains("dpt")) set(todayS());
     else if (t.classList.contains("dpc")) set("");
   };
@@ -344,7 +331,7 @@ function dpEnh(inp) {
       return;
     }
     ddClose();
-    const d0 = inp.value ? new Date(inp.value + (inp.value.length === 7 ? "-15" : "") + "T12:00:00") : new Date();
+    const d0 = inp.value ? new Date(inp.value + "T12:00:00") : new Date();
     vy = d0.getFullYear();
     vm = d0.getMonth();
     draw();

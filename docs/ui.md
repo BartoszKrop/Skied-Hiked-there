@@ -23,7 +23,7 @@
   Obraz podglądu linku `og.png` generuje `python3 tools/og.py` (po zmianie podbij `?v=` w meta `og:image`).
 - v517: lista domyślnie „Krajami” (`fSort="c"`, nagłówki `.lch`, kolejność `ctryOrder`, w kraju `geoOrder`);
   wiersz pokazuje tylko „ostatnio RRRR”; zimą sortowania `mkm`/`mdd` (`stayTot`).
-  Rankingi: `kmavg`, `plr` (polskie) i społeczności `cpl`. Latem data szlaku `visits[id].hd[i]` (`hikeDateEdit`, przycisk 📅 obok zębatki w `.hka`; można zapisać sam miesiąc `RRRR-MM`), kafelek „szlaków w tym roku” liczy wg `hd`, a bez daty tylko gdy wszystkie lata miejsca to bieżący rok.
+  Rankingi: `kmavg`, `plr` (polskie) i społeczności `cpl`. Latem data szlaku `visits[id].hd[i]` (`hikeDateEdit`, przycisk 📅 obok zębatki w `.hka`; listy Rok/Miesiąc/Dzień, miesiąc i dzień opcjonalne), kafelek „szlaków w tym roku” liczy wg `hd`, a bez daty tylko gdy wszystkie lata miejsca to bieżący rok.
   Stary rząd `#stchips` usunięty.
 - v518: wyjście ma nowy układ (`outDetail`, klasy `.od*`), godzina i miejsce zbiórki są w `meet` jako „⏰ GG:MM · miejsce”.
   Powiadomienia o zmianach w wyjeździe sklejają się (`groupNotes`), rozwijają do listy (`SOC.ex`), filtr w nagłówku (`#nflt`).

@@ -169,21 +169,55 @@ const fmtDay = t =>
     .reverse()
     .join(".");
 function hikeDateEdit(i) {
-  /* lato: data przejścia szlaku (visits[id].hd[i] = "RRRR-MM-DD" albo sam miesiąc "RRRR-MM"), zapis przy każdej zmianie */
+  /* lato: data przejścia szlaku visits[id].hd[i] = "RRRR", "RRRR-MM" lub "RRRR-MM-DD" (miesiąc i dzień opcjonalne); zapis przy każdej zmianie */
   const v = visits[curId];
   if (!v) return;
+  const cur = (v.hd && v.hd[i]) || "",
+    [y0 = "", m0 = "", d0 = ""] = cur.split("-"),
+    now = new Date().getFullYear(),
+    opt = (val, txt, sel) => `<option value="${val}"${val === sel ? " selected" : ""}>${esc(txt)}</option>`,
+    two = n => String(n).padStart(2, "0");
+  let ys = opt("", "—", y0);
+  for (let y = now; y >= 1950; y--) ys += opt(String(y), String(y), y0);
+  let ms = opt("", "—", m0);
+  for (let m = 1; m <= 12; m++) ms += opt(two(m), new Date(2000, m - 1, 15).toLocaleDateString(LOC(), { month: "long" }), m0);
+  const fld = (label, id, flex, opts) =>
+    `<div class="fld" style="flex:${flex};min-width:0"><label>${esc(tr(label))}</label><select id="${id}" class="sel" style="flex:1">${opts}</select></div>`;
   editDlg({
     title: tr("Kiedy byłem"),
-    html: `<input type="text" id="edhd" class="lin" data-mon="1" value="${esc((v.hd && v.hd[i]) || "")}">`,
+    html: `<div style="display:flex;gap:6px">${fld("Rok", "edhy", 1, ys)}${fld("Miesiąc", "edhm", 1.4, ms)}${fld("Dzień", "edhday", 0.8, opt("", "—", d0))}</div>`,
+    del: cur
+      ? () => {
+          delete v.hd[i];
+        }
+      : null,
     mount: b => {
-      const t = b.querySelector("#edhd");
-      dpEnh(t); /* pole tekstowe, bo type=date nie przyjmie samego miesiąca */
-      t.oninput = t.onchange = () => {
+      const [y, m, day] = ["#edhy", "#edhm", "#edhday"].map(q => b.querySelector(q));
+      const days = sel => {
+        const n = y.value && m.value ? new Date(+y.value, +m.value, 0).getDate() : 0;
+        let h = opt("", "—", sel);
+        for (let k = 1; k <= n; k++) h += opt(two(k), String(k), sel);
+        day.innerHTML = h;
+        if (day._lab) day._lab();
+      };
+      days(d0);
+      [y, m, day].forEach(ddEnh);
+      const save = () => {
+        /* sam miesiąc lub dzień bez roku: przyjmujemy bieżący rok */
+        if (!y.value && m.value) {
+          y.value = String(now);
+          if (y._lab) y._lab();
+        }
         v.hd = v.hd || {};
-        if (t.value) v.hd[i] = t.value;
+        if (y.value) v.hd[i] = [y.value, m.value, m.value && day.value].filter(Boolean).join("-");
         else delete v.hd[i];
         scheduleSave();
       };
+      y.onchange = m.onchange = () => {
+        days(day.value);
+        save();
+      };
+      day.onchange = save;
     },
     close: () => {
       renderSheet();

@@ -4535,6 +4535,3 @@ Object.assign(I18N.it, { "Aplikacja": "App" });
 Object.assign(I18N.en, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
 Object.assign(I18N.de, { "Serbia": "Serbien", "Kosowo": "Kosovo" });
 Object.assign(I18N.it, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
-Object.assign(I18N.en, { "Tylko miesiąc (bez dnia)": "Month only (no day)" });
-Object.assign(I18N.de, { "Tylko miesiąc (bez dnia)": "Nur Monat (ohne Tag)" });
-Object.assign(I18N.it, { "Tylko miesiąc (bez dnia)": "Solo il mese (senza giorno)" });
