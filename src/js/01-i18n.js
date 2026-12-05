@@ -489,3 +489,6 @@ Object.assign(I18N.it, {"Przerwa": "Pausa", "Wybierz pliki GPX z dni na nartach 
 Object.assign(I18N.en, {"Przetłumacz": "Translate", "Tłumaczę…": "Translating…", "Tłumaczenie automatyczne": "Machine translation", "Ukryj tłumaczenie": "Hide translation", "Nie udało się, spróbuj ponownie": "Failed, try again"});
 Object.assign(I18N.de, {"Przetłumacz": "Übersetzen", "Tłumaczę…": "Übersetze…", "Tłumaczenie automatyczne": "Automatische Übersetzung", "Ukryj tłumaczenie": "Übersetzung ausblenden", "Nie udało się, spróbuj ponownie": "Fehlgeschlagen, erneut versuchen"});
 Object.assign(I18N.it, {"Przetłumacz": "Traduci", "Tłumaczę…": "Traduco…", "Tłumaczenie automatyczne": "Traduzione automatica", "Ukryj tłumaczenie": "Nascondi traduzione", "Nie udało się, spróbuj ponownie": "Non riuscito, riprova"});
+Object.assign(I18N.en, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Your data is saved to your account, so it is the same on phone and computer."});
+Object.assign(I18N.de, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Deine Daten liegen im Konto, also gleich auf Handy und Computer."});
+Object.assign(I18N.it, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "I dati sono salvati nell'account, quindi uguali su telefono e computer."});
