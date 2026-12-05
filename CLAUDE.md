@@ -90,4 +90,4 @@ Gdy zmieniasz strukturę (nowy lub przeniesiony plik, funkcja, tabela/RPC w Supa
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.
 
 - v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato); palety „Kolor przycisków” są osobne dla trybów i mają własne odcienie dla jasnego i ciemnego (`ACCM`, `accSwatches` w `10d`). Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
-- v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język; `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja.
+- v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język; `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja. Sekcje się zwijają (`setFold` w `10g`, `skibeen.fold`).

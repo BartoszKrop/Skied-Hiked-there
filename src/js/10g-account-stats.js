@@ -7,12 +7,24 @@ function openFriends(top){   /* top === true: od góry (zmiana zakładki); inacz
 }
 window.addEventListener("popstate", () => { if (closeAccount.pop) { closeAccount.pop = 0; return; } if (PC.open || PC.pop) return; if (SOC.ov === "friends" || SOC.ov === "account") closeAccount(); });
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
+/* zwijanie sekcji ustawień (.sh + następny element); zwinięte pamiętane w localStorage skibeen.fold, w poradniku wszystko rozwinięte */
+function setFold(ov){
+  let closed = []; try { closed = JSON.parse(localStorage.getItem("skibeen.fold") || "[]"); } catch (e) {}
+  ov.querySelectorAll(".fbody .sh").forEach(h => {
+    const box = h.nextElementSibling; if (!box) return;
+    const k = box.querySelector("#accsw") ? "look" : box.querySelector("#uname") ? "acc" : box.querySelector("#mlseg") ? "map" : box.querySelector("#tourbtn") ? "tools" : "app";
+    const set = off => { box.hidden = off; h.setAttribute("aria-expanded", String(!off)); };
+    h.setAttribute("role", "button"); h.tabIndex = 0; set(closed.includes(k) && !document.querySelector(".tourcard"));
+    h.onclick = () => { const off = !box.hidden; set(off); closed = closed.filter(x => x !== k); if (off) closed.push(k); try { localStorage.setItem("skibeen.fold", JSON.stringify(closed)); } catch (e) {} };
+    h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); } };
+  });
+}
 function openAccount(){
   const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null, st = was ? was.scrollTop : 0;
   const ov = ovBox(); SOC.ov = "account";
   ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij">${IC.back || "←"}</button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
   { const pr = ov.querySelector(".fbody .prow"), lk = ov.querySelector("#lookbox"); if (pr && lk) pr.after(lk); }   // wygląd zaraz pod profilem, konto i prywatność niżej
-  ov.classList.add("full"); bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
+  ov.classList.add("full"); setFold(ov); bindAccount(); bindSettings(); const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   if (st) ov.querySelector(".fbody").scrollTop = st;
   if (!(history.state && history.state.fov) && !document.querySelector(".tourcard")) try { history.pushState({fov: 1}, ""); } catch(e){}
 }

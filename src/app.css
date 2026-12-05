@@ -1521,3 +1521,4 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 #acctov .setf .fbody>.acard+.setc{border-top:0;margin-top:0;padding-top:0}
 #acctov .setf .setlist{background:var(--bg2)}
 .accsw button{padding:8px 6px;gap:6px;font-size:11.5px}#accbox #umsg:empty{min-height:0}.ulink{display:flex;align-items:center;gap:10px;margin-top:10px}.ulink>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ulink>button{flex:none}
+#acctov .fbody .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-top:12px;margin-bottom:5px;cursor:pointer;user-select:none;-webkit-user-select:none}#acctov .fbody .sh::after{content:"";width:7px;height:7px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}#acctov .fbody .sh[aria-expanded="false"]::after{transform:rotate(-45deg)}#acctov .fbody [hidden]{display:none!important}
