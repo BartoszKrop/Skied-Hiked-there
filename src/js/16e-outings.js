@@ -36,7 +36,7 @@ function renderOutings(){
     <div class="sech" style="margin-top:0">Znajdź wyjście</div>
     ${!OUT.loaded ? `<div class="small">Ładowanie…</div>` : l.length ? l.map(outCard).join("") : `<div class="small">Nie ma jeszcze żadnych wyjść. Stwórz pierwsze.</div>`}`;
   $("outnew").onclick = () => outForm();
-  $("outmap").onclick = () => { OUTF = new Set(OUT.list.map(o => o.place_id)); show("mapa"); try { renderAll(); } catch(e){} toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)"); };
+  $("outmap").onclick = () => { OUTF = new Set(OUT.list.map(o => o.place_id)); OUTF.out = true; show("mapa"); try { renderAll(); } catch(e){} toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)"); };
   el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const o = OUT.list.find(x => x.id === b.dataset.o); if (!o) return; if (b.dataset.a === "join") outJoin(o); else outOpen(o); });
 }
 async function outJoin(o){
@@ -146,3 +146,13 @@ function outDayBtn(t, d){
   return `<button class="tdout${o ? " on" : ""}" data-d="${d}" title="${esc(tip)}" aria-label="${esc(tip)}">${ic}${o ? `<i>${o.cnt}/${o.lim}</i>` : ""}</button>`;
 }
 
+
+/* tryb „wyjścia na mapie”: klik w miejsce pokazuje okienko z wyjściami w tym miejscu */
+function outAt(id){
+  const L = OUT.list.filter(o => o.place_id === id); if (!L.length) return false;
+  const p = outPlace(id);
+  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw);max-height:80vh;overflow:auto"><h3>${esc(p ? p.n : outTitle(L[0]))}</h3><div class="sub">Wyjścia w tym miejscu</div>${L.map((o, i) => `<button type="button" class="btn outat" data-i="${i}" style="width:100%;margin-bottom:8px;text-align:left;display:block"><b>${esc(outTitle(o))}</b><div class="small">${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim}</div></button>`).join("")}<div style="display:flex;gap:8px"><button class="btn" id="outatp" style="flex:1">Karta miejsca</button><button class="btn" id="outatx" style="flex:1">Zamknij</button></div></div>`;
+  document.querySelectorAll(".outat").forEach(b => b.onclick = () => { closeAccount(); outOpen(L[+b.dataset.i]); });
+  $("outatx").onclick = closeAccount; $("outatp").onclick = () => { closeAccount(); const f = OUTF; if (f) f.out = false; openSheet(id); if (f) f.out = true; };
+  return true;
+}

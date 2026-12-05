@@ -155,7 +155,7 @@ function openTripPicker(t, pid0, day0){
   const mapInner = () => {
     const {P, W, sel, full} = MC, vb = mvb, u = vb.w / RW, z = full.w / vb.w, inV = r => px(r.x) > vb.x - 8 * u && px(r.x) < vb.x + vb.w + 8 * u && py(r.y) > vb.y - 8 * u && py(r.y) < vb.y + vb.h + 8 * u;
     const V = P.filter(inV);
-    let h = bm ? mapTiles(vb) : `<g>${gLand ? gLand.innerHTML : ""}</g>`;
+    let h = "";
     V.forEach(r => { const on = W && sel.has(r.id + "|" + r.n), s2 = r.id === ms; h += `<circle class="tpdot" data-id="${esc(r.id)}" cx="${px(r.x)}" cy="${py(r.y)}" r="${(s2 ? 9 : 5.5) * u}" fill="${on ? "#38e0a0" : "#7aa8ff"}" stroke="#fff" stroke-width="${(s2 ? 2.5 : 1) * u}" opacity="${s2 ? 1 : .9}"/><circle class="tpdot" data-id="${esc(r.id)}" cx="${px(r.x)}" cy="${py(r.y)}" r="${14 * u}" fill="transparent"/>`; });
     const placed = [], lab = [], imp = r => W ? (r.k || 0) : (r.hikes || []).length;
     const order = V.slice().sort((x, y) => (y.id === ms) - (x.id === ms) || imp(y) - imp(x));
@@ -167,9 +167,11 @@ function openTripPicker(t, pid0, day0){
     }
     return h + lab.join("");
   };
-  const mapPaint = () => { const sv = $("tpsvg"); if (!sv) return; sv.setAttribute("viewBox", `${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}`); sv.innerHTML = mapInner(); };
+  const landIn = f => { if (!gLand) return ""; return [...gLand.children].filter(p => { try { const b = p.getBBox(); return !b.width || (b.x < f.x + f.w * 1.3 && b.x + b.width > f.x - f.w * .3 && b.y < f.y + f.h * 1.3 && b.y + b.height > f.y - f.h * .3); } catch (e) { return true; } }).map(p => p.outerHTML).join(""); };
+  const mapPaint = () => { const sv = $("tpsvg"); if (!sv) return; sv.setAttribute("viewBox", `${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}`); let ld = sv.querySelector(".tpld"), pt = sv.querySelector(".tppt"); if (!ld) { sv.innerHTML = `<g class="tpld">${landIn(MC.full)}</g><g class="tppt"></g>`; ld = sv.querySelector(".tpld"); pt = sv.querySelector(".tppt"); } pt.innerHTML = mapInner(); };
   const mapZoom = (f, cx, cy) => { const full = MC.full, nw = Math.max(full.w / 80, Math.min(full.w * 1.6, mvb.w / f)), k = nw / mvb.w, fx = cx == null ? .5 : cx, fy = cy == null ? .5 : cy; mvb = {x: mvb.x + (mvb.w - nw) * fx, y: mvb.y + (mvb.h - nw * RH / RW) * fy, w: nw, h: nw * RH / RW}; mapPaint(); };
   const mapHtml = (W, sel) => {
+    if (!cf) { MC = null; return `<div class="tpsel tpnoc">Wybierz kraj, aby zobaczyć mapę.</div>`; }
     const P = mapPts(W).filter(r => isFinite(r.x) && isFinite(r.y));
     if (!P.length) { MC = null; return `<div class="small tpsel frow" style="padding:10px 0">Brak miejsc do pokazania.</div>`; }
     const xs = P.map(r => px(r.x)), ys = P.map(r => py(r.y)), pad = 1.2, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad * .55, y1 = Math.max(...ys) + pad * .55;
@@ -178,11 +180,11 @@ function openTripPicker(t, pid0, day0){
     const r0 = P.find(r => r.id === ms); let info = `<div class="small tpsel frow" style="padding:8px 0">Dotknij punktu, żeby zobaczyć szczegóły i dodać. Punkty: ${P.length}. Przybliżaj palcami, kółkiem lub przyciskami.</div>`;
     if (r0) { const on = W && sel.has(r0.id + "|" + r0.n); info = W ? `<div class="frow tpsel"><span style="min-width:0">${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${r0.k} km</span></span><button class="btn sm tpa ${on ? "" : "pri"}" data-p="${esc(r0.id)}" data-n="${esc(r0.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>` : `<div class="frow tpp tpsel" data-id="${esc(r0.id)}" style="cursor:pointer"><span>${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${(r0.hikes || []).filter(h => !h.del).length} szlaków</span></span><span>Szlaki ›</span></div>`; }
     const bs = "position:absolute;right:8px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:20px;line-height:1;cursor:pointer;padding:0";
-    return `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:12px;border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:15px">⤢</button><button type="button" id="tpbm" aria-label="Mapa terenu" style="${bs};top:128px;font-size:15px;${bm ? "" : "opacity:.55"}">🏔️</button>${bm ? `<div style="position:absolute;left:8px;bottom:6px;font-size:9px;color:#222;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:6px;pointer-events:none">© OpenStreetMap · OpenTopoMap</div>` : ""}</div>` + info;
+    return `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:12px;border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:15px">⤢</button>${bm ? `<div style="position:absolute;left:8px;bottom:6px;font-size:9px;color:#222;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:6px;pointer-events:none">© OpenStreetMap · OpenTopoMap</div>` : ""}</div>` + info;
   };
   const mapBind = () => {
     const sv = $("tpsvg"); if (!sv || !MC) return;
-    $("tpzi").onclick = () => mapZoom(1.6); $("tpzo").onclick = () => mapZoom(1 / 1.6); $("tpzr").onclick = () => { mvb = Object.assign({}, MC.full); mapPaint(); }; $("tpbm").onclick = () => { bm = !bm; draw(); };
+    $("tpzi").onclick = () => mapZoom(1.6); $("tpzo").onclick = () => mapZoom(1 / 1.6); $("tpzr").onclick = () => { mvb = Object.assign({}, MC.full); mapPaint(); }; if ($("tpbm")) $("tpbm").onclick = () => { bm = !bm; draw(); };
     const ptr = new Map(); let moved = 0, tapId = "", pd = 0;
     const rel = e => { const rc = sv.getBoundingClientRect(); return [(e.clientX - rc.left) / rc.width, (e.clientY - rc.top) / rc.height]; };
     sv.addEventListener("wheel", e => { e.preventDefault(); const [fx, fy] = rel(e); mapZoom(e.deltaY < 0 ? 1.3 : 1 / 1.3, fx, fy); }, {passive: false});

@@ -150,7 +150,7 @@ function pcRender(keep){   /* keep: zachowaj przewinięcie listy (rozwijanie, �
   const q = s => el.querySelector(s), qa = s => el.querySelectorAll(s);
   q("#pcx").onclick = () => { if (PC.stack.length) { const s = PC.stack.pop(); PC.u = s.u; PC.tab = s.tab; PC.mode = s.mode; PC.lst = null; PC.d = undefined; PC.cnt = undefined; PC.exp = {}; PC.opn = 0; pcRender(); pcLoad(s.u); } else closePerson(); };
   const f = q("#pcfol"); if (f) f.onclick = pcFollow;
-  const sh = q("#pcshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username);
+  const sh = q("#pcshare"); if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
   qa(".pcn").forEach(b => b.onclick = () => pcOpenList(b.dataset.l));
   const lb = q("#pclb"); if (lb) lb.onclick = () => { PC.lst = null; pcRender(); };
   qa(".pcr").forEach(b => b.onclick = () => openPerson(b.dataset.u, true));

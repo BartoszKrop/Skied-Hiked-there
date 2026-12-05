@@ -63,11 +63,11 @@ function mapInit(){
     OUTF = null; fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; fMinR = 0; fMinN = 0; fPrice = 0; fCat = ""; fFilm = ""; fWx = ""; fWd = 0; fWs = 0; fWc = 0; fStat = "all";
     [["fcountry", ""], ["fgroup", ""], ["fminkm", "0"], ["fminel", "0"], ["fminr", "0"], ["fminn", "0"], ["fcat", ""], ["fwx", ""], ["fwd", "0"], ["fws", "0"], ["fwc", "0"], ["fstat", "all"]].forEach(([i, v]) => { const e = $(i); if (e) { e.value = v; e.dispatchEvent(new Event("change")); } });
     lgOff.clear(); try { localStorage.setItem("sht-lgoff", ""); } catch (e) {} showAll = true;
-    legSync(); renderList(); mapRefresh();
+    legSync(); renderList(); mapRefresh(); stPaint();
   };
   $("mall").onclick = toggleAll;
   const goAdd = () => { show("lista"); setTimeout(() => $("q").focus(), 60); };
-  $("mfs").onclick = () => { const w = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen(); } catch (e) {} };
+  $("mfs").onclick = () => { if (!document.body.classList.contains("wide")) { document.body.classList.toggle("mfull"); setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch (e) {} }, 60); return; } const w = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen(); } catch (e) {} };
   document.addEventListener("fullscreenchange", () => { document.body.classList.toggle("mfs", !!document.fullscreenElement); setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch (e) {} }, 60); });
   $("zin").onclick = () => zoomAt(0.6, null); $("zout").onclick = () => zoomAt(1 / 0.6, null);
   { const nb = $("znames"); const sync = () => { nb.classList.remove("on"); nb.style.textDecoration = showNames ? "" : "line-through"; nb.style.opacity = showNames ? "" : ".6"; }; sync(); nb.onclick = () => { showNames = !showNames; try { localStorage.setItem("skibeen.names", showNames ? "1" : "0"); } catch(e){} sync(); applyVB(); }; }
@@ -187,7 +187,8 @@ function openMapFilters(){
     const F = (id, lab, inner) => `<div class="fld"><label>${lab}</label><select id="${id}" class="sel">${inner}</select></div>`, hasF = Object.keys(FRD).length > 0;
     ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><h3>Filtry mapy</h3>
       <div class="mfg2">
-      ${F("mfc", "KRAJ", $("fcountry").innerHTML)}
+      ${F("mfc", "KRAJ", $("fcountry").innerHTML)}<div class="fld"><label>NAZWY NA MAPIE</label><button type="button" class="fc2 on mfnm" id="mfnm">Pokazuj nazwy</button></div>
+      <div class="fld mfst"><label>STATUS</label><div class="stch"></div></div>
       ${false ? F("mfs", "ZNAJOMI", [["all", "Wszyscy"], ["fp", "Znajomi planują"], ["tog", "Planujemy razem"], ["pfv", "Chcę, byli znajomi"], ["fv", "Znajomi byli"]].map(([v, l]) => `<option value="${v}">${l}</option>`).join("")) : ""}
       ${W ? F("mfg", "GRUPA", $("fgroup").innerHTML) : ""}
       ${F("mfr", "OCENA", $("fminr").innerHTML)}
@@ -208,6 +209,8 @@ function openMapFilters(){
     if (W) { $("mfg").onchange = e => { fGroup = e.target.value; $("fgroup").value = fGroup; upd(); }; $("mfk").onchange = e => { fMinKm = +e.target.value; $("fminkm").value = String(fMinKm); upd(); }; $("mfe").onchange = e => { fMinEl = +e.target.value; $("fminel").value = String(fMinEl); upd(); }; }
     $("mfclr").onclick = () => { OUTF = null; setView("n"); fCountry = ""; fGroup = ""; fMinKm = 0; fMinEl = 0; $("fcountry").value = ""; $("fgroup").value = ""; $("fminkm").value = "0"; $("fminel").value = "0"; fMinR = 0; fMinN = 0; $("fminn").value = "0"; $("fminr").value = "0"; fCat = ""; $("fcat").value = ""; fWx = ""; $("fwx").value = ""; fWd = 0; $("fwd").value = "0"; fWc = 0; $("fwc").value = "0"; setFStat("all"); upd(); draw(); };
     $("mfok").onclick = closeAccount;
+    { const b = $("mfnm"), p = () => { b.classList.toggle("on", showNames); b.classList.toggle("off", !showNames); }; p(); b.onclick = () => { $("znames").click(); p(); }; }
+    stPaint();
     const SH = {mfr: t => t.replace(/\s*i więcej/, "+"), mfk: t => t.replace(/^od (\d+) km.*/, "$1+ km"), mfe: t => t.replace(/^powyżej (\d+) m/, "$1+ m"), mfwc: t => t.replace(/^Chmury\s*/, "")};
     ["mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => { const sl = $(id); if (sl) chipify(sl, (t, i) => i === 0 && !["mfv", "mfwd"].includes(id) ? "Wszystkie" : (SH[id] ? SH[id](t) : t)); });
   };

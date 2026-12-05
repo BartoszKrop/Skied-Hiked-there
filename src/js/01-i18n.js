@@ -453,3 +453,6 @@ Object.assign(I18N.it, {"Podaj e-mail lub nick.": "Inserisci email o nickname.",
 Object.assign(I18N.en, {"Najczęściej odwiedziłem": "I visited most", "zapłacono za": "paid for"});
 Object.assign(I18N.de, {"Najczęściej odwiedziłem": "Am häufigsten besucht", "zapłacono za": "bezahlt für"});
 Object.assign(I18N.it, {"Najczęściej odwiedziłem": "Ho visitato di più", "zapłacono za": "pagato per"});
+Object.assign(I18N.en, {"Status": "Status", "STATUS": "STATUS", "NAZWY NA MAPIE": "MAP LABELS", "Pokazuj nazwy": "Show names", "Wybierz kraj, aby zobaczyć mapę.": "Choose a country to see the map.", "Wyjścia w tym miejscu": "Outings at this place", "Karta miejsca": "Place card"});
+Object.assign(I18N.de, {"NAZWY NA MAPIE": "NAMEN AUF DER KARTE", "Pokazuj nazwy": "Namen anzeigen", "Wybierz kraj, aby zobaczyć mapę.": "Wähle ein Land, um die Karte zu sehen.", "Wyjścia w tym miejscu": "Ausflüge an diesem Ort", "Karta miejsca": "Ortskarte"});
+Object.assign(I18N.it, {"NAZWY NA MAPIE": "NOMI SULLA MAPPA", "Pokazuj nazwy": "Mostra nomi", "Wybierz kraj, aby zobaczyć mapę.": "Scegli un paese per vedere la mappa.", "Wyjścia w tym miejscu": "Uscite in questo luogo", "Karta miejsca": "Scheda del luogo"});

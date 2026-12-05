@@ -8,7 +8,8 @@ try { PACKS = JSON.parse(localStorage.getItem("skibeen.packs") || "[]") || []; }
 try { TRIPS = JSON.parse(localStorage.getItem(LST) || "[]") || []; } catch(e){ TRIPS = []; }
 let TCOV = {}; try { TCOV = JSON.parse(localStorage.getItem("skibeen.tcov") || "{}") || {}; } catch(e){ TCOV = {}; }   // okładki wyjazdów per konto: id → {c, e}
 let store = {mode:"local", ref:null};
-const ROU = ((location.hash.match(/^#u\/([A-Za-z0-9_-]{3,24})$/) || [])[1] || "");
+const ROU = ((location.hash.match(/^#u\/([A-Za-z0-9_-]{3,24})(?:\/[ws])?$/) || [])[1] || "");
+const ROM = ((location.hash.match(/^#u\/[A-Za-z0-9_-]{3,24}\/([ws])$/) || [])[1] || "");
 let RO = ROU ? {username: ROU.toLowerCase()} : null;
 if (RO) document.body.classList.add("ro");
 const goStart = () => { try { sessionStorage.removeItem("skibeen.rofresh"); } catch(e){} location.href = location.pathname.replace(/[^/]*$/, "") + "start/"; };
@@ -157,7 +158,7 @@ function frCat(id){
 let frPrevAll = null;
 function setFrMode(v){ v = !!v; if (v && !frMode) { frOff.clear(); frOff.add("C"); frOff.add("D"); frPrevAll = showAll; } if (!v && frMode && frPrevAll !== null) { showAll = frPrevAll; frPrevAll = null; } frMode = v; if (frMode) { showAll = false; } legSync(); mapRefresh(); if (frMode) setTimeout(frHint, 500); }
 function legSync(){ document.querySelectorAll(".legend span.lgf[data-f]").forEach(e => { const off = frOff.has(e.dataset.f); e.style.opacity = off ? ".4" : ""; e.style.textDecoration = off ? "line-through" : ""; e.style.cursor = "pointer"; }); { const fm = frMode; { const lg = document.querySelector(".legend"); if (lg) lg.classList.toggle("fm", !!fm); } document.querySelectorAll(".legend .lgn").forEach(e => { e.style.display = fm ? "none" : ""; }); { const fb = $("mfrm"); if (fb) { fb.style.display = RO ? "none" : ""; fb.classList.toggle("on", viewVal() !== "n"); fb.textContent = {n: "Zwykły", f: "Znajomi", m: "Film"}[viewVal()]; } } document.querySelectorAll(".legend .lgf").forEach(e => { e.style.display = fm ? "" : "none"; }); } document.querySelectorAll(".legend [data-c]").forEach(sp => { const c = sp.dataset.c, off = c === "u" ? !showAll : lgOff.has(c); sp.style.opacity = off ? ".4" : ""; sp.style.textDecoration = off ? "line-through" : ""; sp.style.cursor = "pointer"; }); }
-function legToggle(c){ if (c === "u") { showAll = !showAll; mapRefresh(); return; } if (lgOff.has(c)) lgOff.delete(c); else lgOff.add(c); try { localStorage.setItem("sht-lgoff", [...lgOff].join(",")); } catch (e) {} legSync(); applyVB(); }
+function legToggle(c){ if (c === "u") { showAll = !showAll; mapRefresh(); stFromLegend(); return; } if (lgOff.has(c)) lgOff.delete(c); else lgOff.add(c); try { localStorage.setItem("sht-lgoff", [...lgOff].join(",")); } catch (e) {} legSync(); applyVB(); stFromLegend(); }
 function setShowFr(v){ showFr = !!v; try { localStorage.setItem("sht-showfr", v ? "1" : "0"); } catch (e) {} legSync(); applyVB(); }
 function friendsAt(id){
   const out = [];

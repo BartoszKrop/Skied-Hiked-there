@@ -21,7 +21,7 @@ function show(t){
   if (!["mapa","lista","ranking","grupy","statystyki","wyjazdy","wyjscia"].includes(t) || (t === "ranking" && MODE !== "w") || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
   { const ord = ["mapa", "lista", "ranking", "statystyki", "wyjscia", "wyjazdy"], np = ord.indexOf(t), pp = ord.indexOf(show._t);
     if (show._t && show._t !== t && np >= 0 && pp >= 0) show._dir = np > pp ? "sl-r" : "sl-l"; else show._dir = ""; show._t = t; }
-  document.body.classList.toggle("wtr", t === "wyjazdy" || t === "wyjscia"); document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t)); if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on"); updateFab(); if (window.__hc) window.__hc();
+  if (t !== "mapa") document.body.classList.remove("mfull"); document.body.classList.toggle("wtr", t === "wyjazdy" || t === "wyjscia"); document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t)); if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on"); updateFab(); if (window.__hc) window.__hc();
   if (show._dir) { const vw = $("v-" + t); if (vw) { vw.classList.remove("sl-l", "sl-r"); void vw.offsetWidth; vw.classList.add(show._dir); setTimeout(() => vw.classList.remove("sl-l", "sl-r"), 420); } }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === (t === "lista" ? "mapa" : t))); navPill(true);
   try { if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash)) history.replaceState(null, "", "#" + t); } catch(e){}

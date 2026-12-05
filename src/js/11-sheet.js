@@ -1,7 +1,8 @@
 /* ---------- arkusz szczegółów ---------- */
 let curId = null, confirmDel = false, armedStay = -1;
 const stayKey = st => st.y + "-" + (st.m || "00");
-function openSheet(id){
+function openSheet(id){ if (OUTF && OUTF.out && $("v-mapa").classList.contains("on") && outAt(id)) return; return openSheet1.apply(null, arguments); }
+function openSheet1(id){
   if (curId !== id) { hkOpen.clear(); hkMine.clear(); } curId = id; confirmDel = false; armedStay = -1; document.body.classList.add("shopen");
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a,b) => stayKey(b).localeCompare(stayKey(a)));
   renderSheet(); clearTimeout(closeSheet._t); const bg = $("sheetbg"); bg.classList.remove("out"); bg.style.display = "block"; const sh = $("sheet"); const was = sh.style.display === "block" && !sh.classList.contains("out"); sh.classList.remove("out"); sh.style.display = "block"; if (was) { sh.scrollTop = 0; mapRefresh(); return; } sh.classList.remove("open"); void sh.offsetWidth; sh.classList.add("open"); sh.scrollTop = 0; mapRefresh();

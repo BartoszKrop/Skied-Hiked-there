@@ -10,7 +10,7 @@ function openAccount(){
   SOC.ov = "";
   const ov = ovBox(); ov.innerHTML = accountCard(); ov.scrollTop = 0; bindAccount();
 }
-function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in", "out"); ov.style.display = "none"; }
+function closeAccount(){ if (SOC.ov === "friends") { SOC.newFol.clear(); try { updFbdg(); } catch (e) {} } if (SOC.ov === "friends" && history.state && history.state.fov) { SOC.ov = ""; try { history.back(); } catch(e){} } SOC.ov = ""; const ov = $("acctov"); if (!ov || ov.style.display === "none") return; clearTimeout(closeAccount._t); ov.classList.remove("in"); if (ov.classList.contains("full") || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) { ov.classList.remove("out"); ov.style.display = "none"; return; } ov.classList.add("out"); closeAccount._t = setTimeout(() => { ov.classList.remove("out"); ov.style.display = "none"; }, 220); }
 /* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
 function openDelAcct(){
   const nick = String((store.prof && store.prof.username) || "").toLowerCase(), ov = ovBox();
@@ -36,7 +36,7 @@ function bindAccount(){
     if (await saveProf({username: u}, m)) { openAccount(); }
   };
   const up = $("upriv"); if (up) up.onclick = async e => { const b = e.target.closest("button"); if (!b) return; const pub = b.dataset.v === "1"; if (await saveProf({is_public: pub}, $("umsg"))) { up.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("uprivd").textContent = pub ? "Każdy może Cię obserwować i zobaczyć Twoją mapę." : "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący."; } };
-  const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username);
+  const uc = $("ucopy"); if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
   const cl = $("lclose"); if (cl) cl.onclick = closeAccount;
   const ad = $("ladm"); if (ad) ad.onclick = openAdmin;
   const ld = $("ldel"); if (ld) ld.onclick = openDelAcct;
