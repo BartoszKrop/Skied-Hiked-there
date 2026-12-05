@@ -126,7 +126,7 @@ function shareCanvasBase(kind, per){
   const g = c.createLinearGradient(0, 0, 0, 1350);
   if (W) { g.addColorStop(0, "#14305a"); g.addColorStop(1, "#070d19"); } else { g.addColorStop(0, "#3b2a1c"); g.addColorStop(1, "#15110c"); }
   c.fillStyle = g; c.fillRect(0, 0, 1080, 1350);
-  const acc = W ? "#5ad1ff" : "#f2a65a", FD = "Barlow Condensed, Arial Narrow, sans-serif";
+  const acc = W ? "#5ac4ff" : "#d2a679", FD = "Barlow Condensed, Arial Narrow, sans-serif";
   c.textAlign = "left"; c.fillStyle = "#fff"; { const ttl = (per ? tr(per.label) : tr(W ? "Moje ośrodki narciarskie" : "Moje górskie szlaki")).toUpperCase(); let fs = 72; do { c.font = `800 ${fs}px ${FD}`; fs -= 2; } while (c.measureText(ttl).width > 960 && fs > 30); c.fillText(ttl, 60, 108); }
   c.fillStyle = acc; c.font = `700 32px ${FD}`; c.fillText((W ? "SKIED THERE  ·  ❄️" : "HIKED THERE  ·  ☀️"), 60, 152);
   const PD = per ? periodData(per) : null;
@@ -188,7 +188,7 @@ function shareCanvas(kind, per, tall){
   c.drawImage(base, 0, 285);
   const url = (location.protocol.indexOf("http") === 0 ? location.host + location.pathname.replace(/\/$/, "") : "bartoszkrop.github.io/Skied-Hiked-there"), un = store && store.prof && store.prof.username;
   c.textAlign = "center"; c.fillStyle = "#fff"; c.font = `800 56px ${FD}`; c.fillText(tr("Zrób swoją mapę").toUpperCase(), 540, 1700);
-  c.fillStyle = W ? "#5ad1ff" : "#f2a65a"; c.font = `700 38px ${F}`; c.fillText(url, 540, 1760);
+  c.fillStyle = W ? "#5ac4ff" : "#d2a679"; c.font = `700 38px ${F}`; c.fillText(url, 540, 1760);
   if (un) { c.fillStyle = "#9db3d8"; c.font = `600 30px ${F}`; c.fillText("@" + un, 540, 1810); }
   c.textAlign = "left"; return cv;
 }

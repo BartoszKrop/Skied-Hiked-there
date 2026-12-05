@@ -52,7 +52,7 @@ function pickTripBase(t){
     $("bclr").onclick = () => { t.base = ""; tripSave(); closeAccount(); renderTrips(); }; $("bcl").onclick = closeAccount; };
   draw();
 }
-const CGRW = ["#cdeaff", "#b2deff", "#98d1ff", "#80c2fb", "#74b4f4", "#93abf0", "#a9a6f0", "#c0a8ea"], CGRS = ["#ffe6bd", "#ffd9a3", "#fccb91", "#f8bd86", "#f4ad80", "#efa392", "#eaa4a8", "#dbaac2"];   // 8 odcieni domyślnego koloru: zima (niebieski) i lato (pomarańcz); własny kolor zostaje osobno
+const CGRW = ["#d6efff", "#bde3ff", "#a2d5fd", "#88c6f8", "#74b4f2", "#86aaea", "#9fb6dd", "#a6d4dc"], CGRS = ["#f1e3d0", "#e8d2b6", "#dec19e", "#d2ae8a", "#c99d7d", "#c7ac80", "#b5b58c", "#9fb398"];   // 8 odcieni domyślnego koloru: zima (niebieski) i lato (ziemia); własny kolor zostaje osobno
 const cgrFor = t => (t && (t.mode || MODE) === "s" ? CGRS : CGRW).map(c => [c, covDark(c, .88)]), cgrDef = t => t && (t.mode || MODE) === "s" ? 4 : 3;
 const CEM = ["🏔️", "⛷️", "🏂", "🥾", "🎿", "🌲", "⛰️", "🗻", "🚠", "❄️", "☀️", "🏕️", "🌄", "🧗", "🍲", "🛷"];
 const myCover = t => TCOV[t.id] || (TCOV[t.id] = Object.assign({}, t.cover || {}));   // każdy ustawia okładkę dla siebie (zapis w koncie), stara wspólna t.cover to tylko punkt wyjścia

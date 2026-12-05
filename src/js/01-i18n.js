@@ -492,3 +492,6 @@ Object.assign(I18N.it, {"Przetłumacz": "Traduci", "Tłumaczę…": "Traduco…"
 Object.assign(I18N.en, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Your data is saved to your account, so it is the same on phone and computer."});
 Object.assign(I18N.de, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "Deine Daten liegen im Konto, also gleich auf Handy und Computer."});
 Object.assign(I18N.it, {"Dane zapisują się na koncie, więc masz to samo na telefonie i komputerze.": "I dati sono salvati nell'account, quindi uguali su telefono e computer."});
+Object.assign(I18N.en, {"Lodowiec": "Glacier", "Granat": "Navy", "Grafit": "Graphite", "Las": "Forest", "Oliwka": "Olive", "Terakota": "Terracotta", "Piasek": "Sand", "Skała": "Rock"});
+Object.assign(I18N.de, {"Lodowiec": "Gletscher", "Granat": "Marine", "Grafit": "Graphit", "Las": "Wald", "Oliwka": "Oliv", "Terakota": "Terrakotta", "Piasek": "Sand", "Skała": "Fels"});
+Object.assign(I18N.it, {"Lodowiec": "Ghiacciaio", "Granat": "Blu notte", "Grafit": "Grafite", "Las": "Bosco", "Oliwka": "Oliva", "Terakota": "Terracotta", "Piasek": "Sabbia", "Skała": "Roccia"});

@@ -15,12 +15,12 @@ async function mlStyle(){
     ? (light ? {bg: "#f1e7d2", wlab: "#2f6f8e", water: "#a9cbd6", ice: "#ffffff", wood: "rgba(128,138,86,.26)", grass: "rgba(200,168,108,.18)", bnd: "rgba(120,80,40,.78)", lab: "#7a6446", halo: "#f1e7d2", sh: "rgba(92,58,24,.5)", hi: "rgba(255,244,214,.55)", txt: "#3b2a1c"}
       : {bg: "#18130d", wlab: "#7fb9cf", water: "#1a3c48", ice: "rgba(255,238,210,.26)", wood: "rgba(120,112,64,.22)", grass: "rgba(170,130,72,.1)", bnd: "rgba(240,190,130,.52)", lab: "#b39b78", halo: "#18130d", sh: "rgba(0,0,0,.62)", hi: "rgba(255,196,120,.17)", txt: "#f6efe4"})
     : light ? {bg: "#e8eef5", wlab: "#2d5f93", water: "#9fc3e4", ice: "#ffffff", icel: "rgba(70,110,160,.55)", wood: "rgba(112,140,152,.24)", grass: "rgba(0,0,0,0)", bnd: "rgba(50,70,105,.78)", lab: "#44556f", halo: "#eef3f9", sh: "rgba(36,58,92,.6)", hi: "rgba(255,255,255,.75)", txt: "#1f2c42"}
-    : {bg: "#0d1726", wlab: "#7fb0dc", water: "#103a57", ice: "rgba(220,235,255,.22)", wood: "rgba(72,104,128,.22)", grass: "rgba(0,0,0,0)", bnd: "rgba(190,208,235,.52)", lab: "#8193b0", halo: "#0d1726", sh: "rgba(0,0,0,.6)", hi: "rgba(140,170,210,.16)", txt: "#dbe6f7"};
+    : {bg: "#152238", wlab: "#8cc0ea", water: "#164a6e", ice: "rgba(220,235,255,.22)", wood: "rgba(72,104,128,.22)", grass: "rgba(0,0,0,0)", bnd: "rgba(190,208,235,.52)", lab: "#8193b0", halo: "#152238", sh: "rgba(0,0,0,.42)", hi: "rgba(160,195,240,.26)", txt: "#dbe6f7"};
   mlStyle.C = C;
   const F = ["Noto Sans Regular"];
-  return {version: 8, glyphs, sources: {unv: {type: "geojson", data: mlEmpty(), tolerance: .2}, omt: src, dem: {type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12, attribution: "Teren: Mapzen / AWS"}}, layers: [
+  return {version: 8, glyphs, sources: {vis: {type: "geojson", data: mlEmpty(), tolerance: .2}, omt: src, dem: {type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12, attribution: "Teren: Mapzen / AWS"}}, layers: [
     {id: "bg", type: "background", paint: {"background-color": C.bg}},
-    {id: "unv", type: "fill", source: "unv", maxzoom: 9, paint: {"fill-color": "#ffffff", "fill-antialias": false, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, light ? .28 : .025, 9, 0]}},
+    {id: "vis", type: "fill", source: "vis", maxzoom: 8.6, paint: {"fill-color": sum ? (light ? "#8b603d" : "#d2a679") : (light ? "#1f6fd0" : "#4aa8ff"), "fill-antialias": false, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, light ? .27 : .23, 5, light ? .19 : .16, 6.5, light ? .1 : .085, 8.5, 0]}},
     {id: "water", type: "fill", source: "omt", "source-layer": "water", paint: {"fill-color": C.water}},
     {id: "hs", type: "hillshade", source: "dem", minzoom: 7, paint: {"hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 7, 0, 8.5, light && !sum ? .5 : .3, 12, light && !sum ? .75 : .5], "hillshade-shadow-color": C.sh, "hillshade-highlight-color": C.hi, "hillshade-accent-color": "rgba(0,0,0,0)"}},
     {id: "bnd", type: "line", source: "omt", "source-layer": "boundary", filter: ["all", ["<=", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: {"line-color": C.bnd, "line-width": ["interpolate", ["linear"], ["zoom"], 3, .6, 8, 1.4]}},
@@ -206,11 +206,11 @@ function drawLand(geo){
 }
 let CPATH = {}, CGEO = {};
 function visCountries(){ const on = new Set(); (typeof R !== "undefined" ? R : []).forEach(r => { if (isVis(r.id)) String(r.c || "").split(",").forEach(c => on.add(ECN[c] || c)); }); return on; }
-/* mapa interaktywna: kraje bez wizyt są trochę jaśniejsze, odwiedzone zostają w kolorze podkładu */
+/* mapa interaktywna: odwiedzone kraje dostają lekki kolor trybu (zanika przy przybliżeniu, bo obrysy są zgrubne) */
 function mlCountries(){
-  if (!ML || !ML.getSource("unv")) return;
+  if (!ML || !ML.getSource("vis")) return;
   const on = visCountries(), sig = [...on].sort().join() + "|" + Object.keys(CGEO).length; if (mlCountries._s === sig) return; mlCountries._s = sig;
-  ML.getSource("unv").setData({type: "FeatureCollection", features: on.size ? Object.keys(CGEO).filter(n => !on.has(n)).map(n => ({type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: CGEO[n]}})) : []});
+  ML.getSource("vis").setData({type: "FeatureCollection", features: Object.keys(CGEO).filter(n => on.has(n)).map(n => ({type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: CGEO[n]}}))});
 }
 const ECN = {AE:"United Arab Emirates",TN:"Tunisia",DM:"Dominica",VC:"Saint Vincent and the Grenadines",AT:"Austria",CH:"Switzerland",DE:"Germany",FR:"France",IT:"Italy",ES:"Spain",PL:"Poland",SK:"Slovakia",CZ:"Czech Rep.",SI:"Slovenia",LI:"Liechtenstein",AD:"Andorra",IS:"Iceland",NO:"Norway",GB:"United Kingdom",PT:"Portugal",HR:"Croatia",ME:"Montenegro",BG:"Bulgaria",RO:"Romania",GE:"Georgia",KZ:"Kazakhstan",KG:"Kyrgyzstan",AM:"Armenia",AZ:"Azerbaijan",TJ:"Tajikistan",UZ:"Uzbekistan",MN:"Mongolia",NP:"Nepal",PK:"Pakistan",IN:"India",PE:"Peru",BO:"Bolivia",AR:"Argentina",CL:"Chile",EC:"Ecuador",NZ:"New Zealand",CA:"Canada",US:"United States",MA:"Morocco",TR:"Turkey",JP:"Japan",TZ:"Tanzania",ID:"Indonesia",VN:"Vietnam",ZA:"South Africa",AL:"Albania",BA:"Bosnia and Herz.",GR:"Greece",MK:"Macedonia",SE:"Sweden",FI:"Finland",IE:"Ireland",CO:"Colombia",BR:"Brazil",AU:"Australia",CN:"China",ZW:"Zimbabwe",VE:"Venezuela",JO:"Jordan",KR:"South Korea",NA:"Namibia",MY:"Malaysia",KE:"Kenya"};
 function paintCountries(){
