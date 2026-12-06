@@ -287,27 +287,19 @@ function pcBody() {
   if (!S.places.length && !S.plans)
     return `<div class="fempty">${IC.eye || ""}<div>${pT(W ? "Brak zaznaczonych ośrodków." : "Brak zaznaczonych miejsc.")}</div></div>`;
   const MP = W ? S.places : S.places.filter(x => x.tl.length), // latem na mapie tylko huby, w których odhaczono szlaki
-    mx = Math.max(1, ...S.ks.map(c => S.cs[c])),
     sec = (t, h) => (h ? `<div class="sech">${pT(t)}</div>${h}` : "");
   const map = MP.length
-    ? `<div class="pcmapw"><canvas id="pcmap" width="720" height="520"></canvas><button class="pcfull" id="pcfull">${pT("Pełna mapa")} ↗</button></div>`
-    : "";
-  const flags = S.ks.length
-    ? `<div class="pcfl">${S.ks
-        .slice(0, 14)
-        .map(c => `<span title="${esc(cname(c))}">${flag(c)}</span>`)
-        .join("")}${S.ks.length > 14 ? `<small>+${S.ks.length - 14}</small>` : ""}</div>`
+    ? `<div class="pcmapw"><canvas id="pcmap" width="720" height="520"></canvas><button class="pcfull" id="pcfull">${pT("Pełny profil")} ↗</button></div>`
     : "";
   const lst = W
-    ? S.recent.length
-      ? sec("Ostatnio", S.recent.map(x => pcRow(x.r, pcWhen(x), x.e)).join(""))
-      : sec(
-          "Ośrodki",
-          S.places
-            .slice(0, 6)
-            .map(x => pcRow(x.r, "", x.e))
-            .join("")
-        )
+    ? sec(
+        "Ośrodki",
+        S.places
+          .slice()
+          .sort((a, b) => (+b.e.r || 0) - (+a.e.r || 0) || b.last - a.last)
+          .map(x => pcRow(x.r, pcWhen(x), x.e))
+          .join("")
+      )
     : sec(
         "Miejsca",
         S.places
@@ -317,7 +309,7 @@ function pcBody() {
           .join("")
       );
   const top = W
-    ? sec("Najwyżej oceniane", S.top.map(x => pcRow(x.r, "", x.e)).join(""))
+    ? ""
     : sec(
         "Najwyżej oceniane szlaki",
         S.topT
@@ -327,18 +319,7 @@ function pcBody() {
           )
           .join("")
       );
-  const cs = sec(
-    "Kraje",
-    S.ks
-      .slice(0, 8)
-      .map(
-        c =>
-          `<div class="pcb2"><span class="pcf">${flag(c)}</span><span class="pcc">${esc(cname(c))}</span><span class="pcbar"><i style="width:${Math.round((S.cs[c] / mx) * 100)}%"></i></span><b>${S.cs[c]}</b></div>`
-      )
-      .join("") + (S.ks.length > 8 ? `<div class="small" style="margin:4px 2px">+${S.ks.length - 8} ${pT("krajów")}</div>` : "")
-  );
-  const most = sec(W ? "Najwięcej dni" : "Najwięcej szlaków", S.most.map(x => pcRow(x.r, x.cnt + " " + tr(W ? (x.dd ? "dni" : "wizyt") : "szlaków"))).join(""));
-  return map + pcTiles(S, W) + flags + lst + top + cs + most + pcOpns(S);
+  return map + pcTiles(S, W) + lst + top + pcOpns(S);
 }
 function pcList() {
   const L = PC.lst,

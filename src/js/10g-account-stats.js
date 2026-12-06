@@ -312,6 +312,8 @@ function bindAccount() {
       );
       sw.textContent = tr(up ? "Masz już konto? Zaloguj się" : "Nie masz konta? Załóż konto");
       $("lpass").autocomplete = up ? "new-password" : "current-password";
+      $("lemail").placeholder = tr(up ? "e-mail" : "e-mail lub nick");
+      $("lemail").autocomplete = up ? "email" : "username";
       $("lmsg").textContent = "";
       (up ? $("lnick") : $("lemail")).focus();
     };

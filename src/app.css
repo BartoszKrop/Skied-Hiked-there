@@ -964,7 +964,7 @@ body.shopen #fabw{display:none!important}
 #pc .pclb{background:none;border:0;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer;padding:6px 0}
 #pc .sech{margin-top:12px}
 #pc .pcxt{cursor:pointer}#pc .pcxt:active{opacity:.6}
-#pc .pct2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 6px 28px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);font-size:13px}
+#pc .pct2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 0 30px;padding:6px 2px;font-size:13px;color:var(--mute)}
 #pc .pcoh{cursor:pointer;display:flex;align-items:center;justify-content:space-between}
 #pc .pcot{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13.5px}
 #pc .pcon{margin-top:4px;font-size:13px;line-height:1.45;color:var(--text);white-space:pre-wrap;word-break:break-word}
@@ -1506,7 +1506,7 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 
 /* v528: ustawienia w sekcjach */
 .setc .sh,.acard .sh,#lookbox .sh{margin:18px 2px 7px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.sbox{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:12px}
+.sbox{border:0;border-radius:0;background:none;padding:10px 2px 14px}
 .sbox>.fld{margin:0}.sbox>.fld+.fld{margin-top:14px}
 .accsw button{flex-direction:row;justify-content:flex-start;gap:7px;padding:8px;min-width:0;font-size:12px}
 .accsw button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1522,15 +1522,15 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 #acctov .fbody .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-top:12px;margin-bottom:5px;cursor:pointer;user-select:none;-webkit-user-select:none}#acctov .fbody .sh::after{content:"";width:7px;height:7px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}#acctov .fbody .sh[aria-expanded="false"]::after{transform:rotate(-45deg)}#acctov .fbody [hidden]{display:none!important}
 
 /* profil i ustawienia: karta profilu z językiem, sekcje jako wiersze */
-#acctov .setf .prow{flex-wrap:wrap;margin-top:6px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+#acctov .setf .prow{flex-wrap:wrap;margin-top:6px;padding:10px 2px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 #acctov .setf .prow>div:not(.slang){flex:1}
 #acctov .setf .prow .pav{width:52px;height:52px;font-size:22px}
-.slang{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:none;width:100%;padding:4px;border:1px solid var(--line);border-radius:14px}
-.slang button{min-height:34px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 13px var(--fb);letter-spacing:.05em;cursor:pointer}
-.slang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.slang{display:flex;gap:18px;flex:none;width:100%;padding:2px 0}
+.slang button{min-height:30px;padding:0 0 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute);font:700 13px var(--fb);letter-spacing:.07em;cursor:pointer}
+.slang button[aria-pressed="true"]{background:none;color:var(--text);border-bottom-color:var(--accent)}
 #acctov .setf .lg~*,#acctov .setf .acard>.slang{flex:none}
 #acctov .setf .acard>.slang,#acctov .setf .setc>.slang{margin:6px 0 10px}
-#acctov .fbody .sh{min-height:50px;margin:10px 0 0;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--text);font-size:15px;letter-spacing:0;text-transform:none}
+#acctov .fbody .sh{min-height:50px;margin:0;padding:0 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--text);font-size:15px;letter-spacing:0;text-transform:none}
 #acctov .fbody .sh::after{color:var(--mute)}
 #acctov .fbody .sh[aria-expanded="true"]{border-radius:16px 16px 0 0;border-bottom:0}
 #acctov .fbody .sh[aria-expanded="true"]+*{border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:var(--bg2);padding:4px 12px 12px}

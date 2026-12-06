@@ -4529,3 +4529,6 @@ Object.assign(I18N.it, { "Serbia": "Serbia", "Kosowo": "Kosovo" });
 Object.assign(I18N.en, { "＋ Kolejny pobyt": "＋ Another visit" });
 Object.assign(I18N.de, { "＋ Kolejny pobyt": "＋ Weiterer Besuch" });
 Object.assign(I18N.it, { "＋ Kolejny pobyt": "＋ Un'altra visita" });
+Object.assign(I18N.en, { "e-mail": "email", "Pełny profil": "Full profile" });
+Object.assign(I18N.de, { "e-mail": "E-Mail", "Pełny profil": "Vollständiges Profil" });
+Object.assign(I18N.it, { "e-mail": "email", "Pełny profil": "Profilo completo" });
