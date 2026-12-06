@@ -231,7 +231,7 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
     lx1 = (PX + PW - ox) / sc / COS + x0 / COS,
     la0 = -((PY + PH - oy) / sc + y0),
     la1 = -((PY - oy) / sc + y0);
-  const GG = GEO || LANDR;
+  const GG = GEO || opt.land || LANDR;
   if (GG) {
     c.lineWidth = 1.6;
     c.lineJoin = "round";
@@ -251,7 +251,7 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
       }
       bb.set(rg, [a, b, d, e]);
     });
-    if (GEO)
+    if (GEO || opt.land)
       pts.forEach(r => {
         for (const rg of GG) {
           const q = bb.get(rg);

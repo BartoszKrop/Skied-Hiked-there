@@ -1,5 +1,5 @@
 /* === karta osoby (@nick): profil, mapa, staty, liczniki Obserwujący/Obserwowani i obserwowanie, bez przeładowania strony; wspólne wejście ze wszystkich kliknięć w nick (`openPerson`). Pełna interaktywna mapa to nadal `openProfile` (przeładowanie z #u/nick) === */
-const PC = { open: false, pop: 0, u: "", d: undefined, cnt: undefined, tab: "p", mode: "w", lst: null, stack: [], exp: {}, opn: 0 };
+const PC = { open: false, pop: 0, u: "", d: undefined, cnt: undefined, mode: "w", lst: null, stack: [], exp: {}, opn: 0 };
 const pLow = x => String(x || "").toLowerCase(),
   pMe = () => pLow(store && store.prof && store.prof.username);
 const pT = s => esc(tr(s));
@@ -148,10 +148,9 @@ function openPerson(u, push) {
     openProfile(u);
     return;
   }
-  if (PC.open && push) PC.stack.push({ u: PC.u, tab: PC.tab, mode: PC.mode });
+  if (PC.open && push) PC.stack.push({ u: PC.u, mode: PC.mode });
   else if (!PC.open) PC.stack = [];
   PC.u = u;
-  PC.tab = "p";
   PC.mode = MODE;
   PC.lst = null;
   PC.d = undefined;
@@ -246,8 +245,8 @@ async function pcOpenList(kind) {
 }
 
 function pcTiles(S, W) {
-  const t = (n, l) => `<div class="tile"><b>${n}</b><span>${pT(l)}</span></div>`;
-  return `<div class="tiles">${t(S.places.length, W ? "ośrodków" : "miejsc")}${t(S.ks.length, "krajów")}${W ? (S.days > 0 ? t(S.days, "dni na nartach") : t(S.stays, "wizyt")) + (S.km > 0 ? t(Math.round(S.km), "km przejechane") : "") + (S.vm > 0 ? t(Math.round(S.vm), "km/h max") : "") : t(S.hikes, "szlaków")}${S.plans ? t(S.plans, "w planach") : ""}</div>`;
+  const t = (n, l) => `<div><b>${n}</b><span>${pT(l)}</span></div>`;
+  return `<div class="pcst">${t(S.places.length, W ? "ośrodków" : "miejsc")}${t(S.ks.length, "krajów")}${W ? (S.days > 0 ? t(S.days, "dni na nartach") : t(S.stays, "wizyt")) + (S.km > 0 ? t(Math.round(S.km), "km przejechane") : "") + (S.vm > 0 ? t(Math.round(S.vm), "km/h max") : "") : t(S.hikes, "szlaków")}${S.plans ? t(S.plans, "w planach") : ""}</div>`;
 }
 const pcRow = (r, sub, e) =>
   `<div class="pcl"><span class="pcf">${flag(r.c.split(",")[0])}</span><div class="nbd"><div class="fnm">${pcNm(r)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div>${e && e.r ? `<span class="pcs">${pStars(e.r)}</span>` : ""}</div>`;
@@ -287,63 +286,59 @@ function pcBody() {
     S = pcCalc(d, W);
   if (!S.places.length && !S.plans)
     return `<div class="fempty">${IC.eye || ""}<div>${pT(W ? "Brak zaznaczonych ośrodków." : "Brak zaznaczonych miejsc.")}</div></div>`;
-  if (PC.tab === "m") {
-    const MP = W ? S.places : S.places.filter(x => x.tl.length); // latem na mapie tylko huby, w których odhaczono szlaki
-    return (
-      (MP.length
-        ? `<canvas id="pcmap" width="720" height="450"></canvas><div class="small" style="margin:8px 2px">${MP.length} ${pT(W ? "zaznaczonych" : "miejsc ze szlakami")} · ${S.tlN} ${pcPl(S.tlN)}</div>`
-        : `<div class="fempty"><div>${pT("Brak odwiedzonych miejsc na mapie.")}</div></div>`) +
-      `<button class="btn" id="pcfull" style="width:100%;margin-top:6px">${pT("Otwórz pełną mapę")} @${esc(PC.u)} ↗</button>`
-    );
-  }
-  if (PC.tab === "s") {
-    const mx = Math.max(1, ...S.ks.map(c => S.cs[c]));
-    return (
-      pcTiles(S, W) +
-      (S.ks.length
-        ? `<div class="sech">${pT("Kraje")}</div>${S.ks
-            .slice(0, 8)
-            .map(
-              c =>
-                `<div class="pcb2"><span class="pcf">${flag(c)}</span><span class="pcc">${esc(cname(c))}</span><span class="pcbar"><i style="width:${Math.round((S.cs[c] / mx) * 100)}%"></i></span><b>${S.cs[c]}</b></div>`
-            )
-            .join("")}${S.ks.length > 8 ? `<div class="small" style="margin:4px 2px">+${S.ks.length - 8} ${pT("krajów")}</div>` : ""}`
-        : "") +
-      (W && S.top.length ? `<div class="sech">${pT("Najwyżej oceniane")}</div>${S.top.map(x => pcRow(x.r, "", x.e)).join("")}` : "") +
-      (!W && S.topT.length
-        ? `<div class="sech">${pT("Najwyżej oceniane szlaki")}</div>${S.topT.map(t => `<div class="pcl"><div class="nbd"><div class="fnm">${esc(t.nm)}</div><div class="tm">${esc(t.hub)}</div></div><span class="pcs">${pStars(t.r)}</span></div>`).join("")}`
-        : "") +
-      (S.most.length
-        ? `<div class="sech">${pT(W ? "Najwięcej dni" : "Najwięcej szlaków")}</div>${S.most.map(x => pcRow(x.r, x.cnt + " " + tr(W ? (x.dd ? "dni" : "wizyt") : "szlaków"))).join("")}`
-        : "")
-    );
-  }
-  return (
-    pcTiles(S, W) +
-    (S.ks.length
-      ? `<div class="pcfl">${S.ks
-          .slice(0, 14)
-          .map(c => `<span title="${esc(cname(c))}">${flag(c)}</span>`)
-          .join("")}${S.ks.length > 14 ? `<small>+${S.ks.length - 14}</small>` : ""}</div>`
-      : "") +
-    (W
-      ? S.recent.length
-        ? `<div class="sech">${pT("Ostatnio")}</div>${S.recent.map(x => pcRow(x.r, pcWhen(x), x.e)).join("")}`
-        : S.places.length
-          ? `<div class="sech">${pT("Ośrodki")}</div>${S.places
-              .slice(0, 6)
-              .map(x => pcRow(x.r, "", x.e))
-              .join("")}`
-          : ""
-      : S.places.length
-        ? `<div class="sech">${pT("Miejsca")}</div>${S.places
-            .slice()
-            .sort((a, b) => b.tl.length - a.tl.length || b.last - a.last)
-            .map(pcHub)
-            .join("")}`
-        : "") +
-    pcOpns(S)
+  const MP = W ? S.places : S.places.filter(x => x.tl.length), // latem na mapie tylko huby, w których odhaczono szlaki
+    mx = Math.max(1, ...S.ks.map(c => S.cs[c])),
+    sec = (t, h) => (h ? `<div class="sech">${pT(t)}</div>${h}` : "");
+  const map = MP.length
+    ? `<div class="pcmapw"><canvas id="pcmap" width="720" height="520"></canvas><button class="pcfull" id="pcfull">${pT("Pełna mapa")} ↗</button></div>`
+    : "";
+  const flags = S.ks.length
+    ? `<div class="pcfl">${S.ks
+        .slice(0, 14)
+        .map(c => `<span title="${esc(cname(c))}">${flag(c)}</span>`)
+        .join("")}${S.ks.length > 14 ? `<small>+${S.ks.length - 14}</small>` : ""}</div>`
+    : "";
+  const lst = W
+    ? S.recent.length
+      ? sec("Ostatnio", S.recent.map(x => pcRow(x.r, pcWhen(x), x.e)).join(""))
+      : sec(
+          "Ośrodki",
+          S.places
+            .slice(0, 6)
+            .map(x => pcRow(x.r, "", x.e))
+            .join("")
+        )
+    : sec(
+        "Miejsca",
+        S.places
+          .slice()
+          .sort((a, b) => b.tl.length - a.tl.length || b.last - a.last)
+          .map(pcHub)
+          .join("")
+      );
+  const top = W
+    ? sec("Najwyżej oceniane", S.top.map(x => pcRow(x.r, "", x.e)).join(""))
+    : sec(
+        "Najwyżej oceniane szlaki",
+        S.topT
+          .map(
+            t =>
+              `<div class="pcl"><div class="nbd"><div class="fnm">${esc(t.nm)}</div><div class="tm">${esc(t.hub)}</div></div><span class="pcs">${pStars(t.r)}</span></div>`
+          )
+          .join("")
+      );
+  const cs = sec(
+    "Kraje",
+    S.ks
+      .slice(0, 8)
+      .map(
+        c =>
+          `<div class="pcb2"><span class="pcf">${flag(c)}</span><span class="pcc">${esc(cname(c))}</span><span class="pcbar"><i style="width:${Math.round((S.cs[c] / mx) * 100)}%"></i></span><b>${S.cs[c]}</b></div>`
+      )
+      .join("") + (S.ks.length > 8 ? `<div class="small" style="margin:4px 2px">+${S.ks.length - 8} ${pT("krajów")}</div>` : "")
   );
+  const most = sec(W ? "Najwięcej dni" : "Najwięcej szlaków", S.most.map(x => pcRow(x.r, x.cnt + " " + tr(W ? (x.dd ? "dni" : "wizyt") : "szlaków"))).join(""));
+  return map + pcTiles(S, W) + flags + lst + top + cs + most + pcOpns(S);
 }
 function pcList() {
   const L = PC.lst,
@@ -406,20 +401,10 @@ function pcRender(keep) {
       d && !L
         ? `<div class="pcmw"><div class="seg pcm"><button data-m="w" class="${Wm ? "on" : ""}">${pT("Zima")}</button><button data-m="s" class="${Wm ? "" : "on"}">${pT("Lato")}</button></div></div>`
         : ""; // Zima/Lato zawsze widoczne, poza przewijaną treścią
-  const tabs =
-    d && !L
-      ? `<div class="pct">${[
-          ["p", "Profil"],
-          ["m", "Mapa"],
-          ["s", "Staty"]
-        ]
-          .map(([k, l]) => `<button data-t="${k}" class="${PC.tab === k ? "on" : ""}">${pT(l)}</button>`)
-          .join("")}</div>`
-      : "";
   const cn = (k, n, l) => `<button class="pcn" data-l="${k}"><b>${n == null ? "–" : n}</b><span>${pT(l)}</span></button>`;
   el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:17px">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div>${act}</div>
     ${c || mine ? `<div class="pcnt">${cn("followers", nf, "Obserwujący")}${cn("following", ng, "Obserwowani")}</div>` : ""}
-    ${seg}<div class="pcb">${body}</div>${tabs}`;
+    ${seg}<div class="pcb">${body}</div>`;
   if (st0) {
     const nb = el.querySelector(".pcb");
     if (nb) nb.scrollTop = st0;
@@ -430,7 +415,6 @@ function pcRender(keep) {
     if (PC.stack.length) {
       const s = PC.stack.pop();
       PC.u = s.u;
-      PC.tab = s.tab;
       PC.mode = s.mode;
       PC.lst = null;
       PC.d = undefined;
@@ -453,13 +437,6 @@ function pcRender(keep) {
       pcRender();
     };
   qa(".pcr").forEach(b => (b.onclick = () => openPerson(b.dataset.u, true)));
-  qa(".pct button").forEach(
-    b =>
-      (b.onclick = () => {
-        PC.tab = b.dataset.t;
-        pcRender();
-      })
-  );
   qa(".pcm button").forEach(
     b =>
       (b.onclick = () => {
@@ -494,16 +471,49 @@ function pcRender(keep) {
       S2 = pcCalc(d, W2),
       pts = (W2 ? S2.places : S2.places.filter(x => x.tl.length)).map(x => x.r),
       draw = () => {
-        if (!$("pcmap")) return;
-        const g = cv.getContext("2d");
-        g.clearRect(0, 0, 720, 450);
-        drawMapPanel(g, pts, 0, 0, 720, 450, 7, {});
+        const cx = $("pcmap");
+        if (!cx) return;
+        const g = cx.getContext("2d");
+        g.fillStyle = W2 ? "#0d2236" : "#1b2a1c"; // ciemny podkład w obu motywach, kontury lądu są jasne
+        g.fillRect(0, 0, 720, 520);
+        drawMapPanel(g, pts, 0, 0, 720, 520, 7, { land: PCL });
       };
+    cv.onclick = () => openProfile(PC.u);
     draw();
+    pcLandLoad().then(draw);
     loadGeo()
       .then(draw)
       .catch(() => {});
   }
+}
+
+/* kontury krajów z własnego pliku (src/countries.json, ta sama domena): mapa w karcie ma ląd nawet bez CDN i offline */
+let PCL = null,
+  PCLP = null;
+function pcLandLoad() {
+  if (PCL || !window.CTRY_URL) return Promise.resolve(PCL);
+  if (!PCLP)
+    PCLP = fetch(window.CTRY_URL)
+      .then(r => r.json())
+      .then(j => {
+        const L = [];
+        Object.keys(j).forEach((c, f) =>
+          j[c].forEach(pg => {
+            const rg = pg[0];
+            if (rg && rg.length > 2) {
+              rg.f = f;
+              L.push(rg);
+            }
+          })
+        );
+        PCL = L;
+        return L;
+      })
+      .catch(() => {
+        PCLP = null;
+        return null;
+      });
+  return PCLP;
 }
 
 /* jednolinijkowe podsumowanie osoby w wierszach Obserwowani/Obserwujący (z wczytanych `FRD`; back = dopisz „obserwuje Cię”) */
