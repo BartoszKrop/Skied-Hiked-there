@@ -874,7 +874,7 @@ body.shopen #fabw{display:none!important}
 .nic.ntc{font-size:17px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 
 /* Obserwowani na pełnym ekranie (telefon), stały panel (komputer) */
-#acctov.full{padding:0;align-items:stretch!important;overflow:hidden}
+#acctov.full{padding:0;align-items:stretch!important;overflow:hidden;bottom:var(--navh,64px)}
 #acctov.full .card.fcard{max-width:none;width:100%;height:100%;border-radius:0;border:0;padding:0;display:flex;flex-direction:column}
 .fhd{display:flex;align-items:center;gap:6px;padding:calc(10px + var(--safe-t)) 12px 10px 6px;border-bottom:1px solid var(--line);flex:none}
 .fhd h3{margin:0;font-size:18px}

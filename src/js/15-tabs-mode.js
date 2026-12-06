@@ -141,6 +141,7 @@ function show(t) {
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (SOC.ov === "friends" || SOC.ov === "account") closeAccount(); // Obserwowani i ustawienia zostawiają dolne menu, klik w nie zamyka ekran
   const t = b.dataset.t,
     same = show._t === t || (t === "mapa" && show._t === "lista");
   if (t === "mapa" && (filmMode || frMode)) setView("n");
