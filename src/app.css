@@ -1525,11 +1525,11 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 #acctov .setf .prow{flex-wrap:wrap;margin-top:6px;padding:10px 2px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 #acctov .setf .prow>div:not(.slang){flex:1}
 #acctov .setf .prow .pav{width:52px;height:52px;font-size:22px}
-.slang{display:flex;gap:18px;flex:none;width:100%;padding:2px 0}
+.slang{display:flex;gap:16px;flex:none;width:auto;margin-left:auto;padding:2px 0}
 .slang button{min-height:30px;padding:0 0 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute);font:700 13px var(--fb);letter-spacing:.07em;cursor:pointer}
 .slang button[aria-pressed="true"]{background:none;color:var(--text);border-bottom-color:var(--accent)}
 #acctov .setf .lg~*,#acctov .setf .acard>.slang{flex:none}
-#acctov .setf .acard>.slang,#acctov .setf .setc>.slang{margin:6px 0 10px}
+#acctov .setf .acard>.slang,#acctov .setf .setc>.slang{margin:6px 0 10px auto}
 #acctov .fbody .sh{min-height:50px;margin:0;padding:0 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--text);font-size:15px;letter-spacing:0;text-transform:none}
 #acctov .fbody .sh::after{color:var(--mute)}
 #acctov .fbody .sh[aria-expanded="true"]{border-radius:16px 16px 0 0;border-bottom:0}
