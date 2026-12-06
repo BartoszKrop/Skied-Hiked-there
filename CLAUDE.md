@@ -37,6 +37,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 ## Dokumentacja (czytaj tylko potrzebny plik)
 | Plik | Temat |
 |---|---|
+| `docs/gdzie.md` | **gdzie czego szukać**: funkcje i sekcje CSS według tematu, podgląd w testach |
 | `docs/mapa.md` | mapy, trasa sezonu, trasy szlaków |
 | `docs/karta.md` | stan, wizyty, karta miejsca, oceny, lista, filtry |
 | `docs/social.md` | znajomi, konto, karta osoby, import Apple Health/GPX |
