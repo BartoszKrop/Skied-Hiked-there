@@ -3,6 +3,8 @@
   python3 tools/osrodki_sync.py geocode   # współrzędne, region, wysokość, strona z OSM -> tools/osrodki_nowe.json (do przejrzenia)
   python3 tools/osrodki_sync.py import    # dopisuje poprawne wpisy z tego pliku do src/js/data.js (potem tools/ship.sh "...")
   python3 tools/osrodki_sync.py links     # sprawdza linki `w` wszystkich miejsc -> tools/linki_raport.md
+  python3 tools/osrodki_sync.py fill      # szuka brakujących linków `w` (OSM w okolicy ośrodka, potem Wikidata) -> tools/linki_nowe.json (ok. 20 min)
+  python3 tools/osrodki_sync.py importlinks  # wpisuje znalezione linki do src/js/data.js (wpisy z "skip": true pomija)
 Lista: PL > 3 km, CZ i SK > 5 km, bez „czasowo zamknięty”; źródło km: arkusz „Ośrodki narciarskie PL, CZ, SK”.
 W pliku osrodki_nowe.json przy wpisie ze złym trafieniem ustaw "skip": true albo popraw lat/lon/w ręcznie przed `import`."""
 import sys, os, json, time, hashlib, urllib.request, urllib.parse
@@ -95,4 +97,49 @@ def links():
         f.write("# Linki ośrodków: %d sprawdzonych, %d do poprawy\n\n" % (len(R), len(bad)))
         for n, u, w in bad: f.write("- %s: %s (%s)\n" % (n, u, w))
     print(len(R), "sprawdzonych,", len(bad), "do poprawy -> tools/linki_raport.md")
-{"geocode": geocode, "import": imp, "links": links}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
+
+import math, difflib
+def km(a, b, c, d):
+    p = math.pi / 180
+    return 12742 * math.asin(math.sqrt(math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2))
+def sim(a, b):
+    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+def find_link(r):
+    y, x = r["y"], r["x"]
+    try:
+        j = get("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&extratags=1&bounded=1&viewbox=%s,%s,%s,%s&q=%s" % (x - .06, y + .05, x + .06, y - .05, urllib.parse.quote(r["n"])))
+        for p in j:
+            w = (p.get("extratags") or {}).get("website") or (p.get("extratags") or {}).get("contact:website")
+            if w and sim(p.get("name", ""), r["n"]) >= .5 and km(y, x, float(p["lat"]), float(p["lon"])) < 8:
+                return w, "OSM: " + p.get("name", "")
+    except Exception: pass
+    time.sleep(1.1)
+    try:
+        s = get("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&limit=3&language=en&search=" + urllib.parse.quote(r["n"]))["search"]
+        for it in s:
+            e = get("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + it["id"])["entities"][it["id"]]["claims"]
+            if "P856" in e and "P625" in e:
+                v = e["P625"][0]["mainsnak"]["datavalue"]["value"]
+                if km(y, x, v["latitude"], v["longitude"]) < 10:
+                    return e["P856"][0]["mainsnak"]["datavalue"]["value"], "Wikidata: " + it["id"]
+    except Exception: pass
+    return "", ""
+LN = os.path.join(os.path.dirname(__file__), "linki_nowe.json")
+def fill():
+    from data import load
+    res = []
+    for r in load()["resorts"]:
+        if r.get("w") or r.get("y") is None: continue
+        w, src = find_link(r)
+        res.append({"id": r["id"], "n": r["n"], "w": w, "zrodlo": src}); print("OK  " if w else "brak", r["n"], w)
+        if len(res) % 40 == 0: json.dump(res, open(LN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        time.sleep(1.1)
+    json.dump(res, open(LN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("zapisano", LN, "– znalezione:", sum(1 for e in res if e["w"]), "z", len(res))
+def importlinks():
+    from data import load, save
+    D = load(); m = {e["id"]: e["w"] for e in json.load(open(LN, encoding="utf-8")) if e["w"].startswith("http") and not e.get("skip")}; n = 0
+    for r in D["resorts"]:
+        if not r.get("w") and r["id"] in m: r["w"] = m[r["id"]]; n += 1
+    save(D); print("dodano linków:", n)
+{"geocode": geocode, "import": imp, "links": links, "fill": fill, "importlinks": importlinks}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
