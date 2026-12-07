@@ -7,7 +7,7 @@
   python3 tools/osrodki_sync.py importlinks  # wpisuje znalezione linki do src/js/data.js (wpisy z "skip": true pomija)
 Lista: PL > 3 km, CZ i SK > 5 km, bez „czasowo zamknięty”; źródło km: arkusz „Ośrodki narciarskie PL, CZ, SK”.
 W pliku osrodki_nowe.json przy wpisie ze złym trafieniem ustaw "skip": true albo popraw lat/lon/w ręcznie przed `import`."""
-import sys, os, json, time, hashlib, urllib.request, urllib.parse
+import sys, os, re, unicodedata, json, time, hashlib, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 OUT = os.path.join(os.path.dirname(__file__), "osrodki_nowe.json")
@@ -78,6 +78,15 @@ def imp():
         if e.get("w"): r["w"] = e["w"]
         D["resorts"].append(r); add += 1
     save(D); print("dodano", add)
+def plain(t):
+    t = unicodedata.normalize("NFKD", t.lower().replace("ł", "l").replace("ß", "ss"))
+    return "".join(c for c in t if not unicodedata.combining(c))
+def foreign(n, body):
+    """Czy strona wygląda na stronę tego ośrodka: nazwa i słowo narciarskie w treści (heurystyka do ręcznego przejrzenia)."""
+    t = plain(body.decode("utf-8", "ignore"))
+    words = [w for w in re.findall(r"\w{4,}", plain(n)) if w not in ("ski", "arena", "resort", "osrodek", "narciarski", "kompleks")]
+    if words and not any(w in t for w in words): return "sprawdź ręcznie: brak nazwy ośrodka na stronie"
+    if not re.search(r"ski|narci|lyz|lyzo|snow|piste|sjezd|zjazd|schi|neige|esqui|スキー", t): return "sprawdź ręcznie: nic o nartach na stronie"
 def chk(item):
     n, u = item
     try:
@@ -85,7 +94,7 @@ def chk(item):
         r = urllib.request.urlopen(rq, timeout=15); f = r.geturl(); a, b = urllib.parse.urlparse(u), urllib.parse.urlparse(f)
         if a.netloc.replace("www.", "") != b.netloc.replace("www.", ""): return n, u, "inna domena: " + f
         if a.path.strip("/") and not b.path.strip("/"): return n, u, "przekierowanie na stronę główną: " + f
-        return n, u, None
+        return n, u, foreign(n, r.read(300000))
     except Exception as ex:
         return n, u, str(ex)[:80]
 def links():
