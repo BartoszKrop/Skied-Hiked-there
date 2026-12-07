@@ -1033,7 +1033,7 @@ body.wide .thead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 20
 body.wide .thead .tcover{grid-column:1;grid-row:1;height:200px;align-self:start;margin:0}
 body.wide .thead .tfields{grid-column:2;grid-row:1;min-width:0}
 body.wide .thead .tmeta{grid-column:1/-1;margin-top:6px;padding-top:12px;border-top:1px solid var(--softb)}
-body.wide .tc2a>.tfold:first-child,body.wide .tc2b>.tfold:first-child{margin-top:0}
+body.wide .tc2a>.tfold:first-child{margin-top:0}
 body.wide #tseg{max-width:420px}
 body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-height:42px}
 @media(min-width:1560px){body.wide .tcols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr);gap:0 24px}body.wide .tcol2{display:contents}body.wide .tc2b>.tfold:first-child{margin-top:0}}
