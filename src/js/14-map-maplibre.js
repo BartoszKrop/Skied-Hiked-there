@@ -467,6 +467,36 @@ async function mlStart() {
   }
   ML.touchZoomRotate.disableRotation();
   ML.once("idle", mlRdy);
+  /* znikająca mapa: gdy kafelki podkładu przestają się wczytywać (nowa wersja planety OpenFreeMap, chwilowy brak sieci), odśwież źródło zamiast zostawiać samo cieniowanie */
+  {
+    let tm = 0,
+      lastFix = 0;
+    const fix = () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        if (!ML || Date.now() - lastFix < 12000) return;
+        lastFix = Date.now();
+        try {
+          const so = ML.getSource("omt");
+          if (so && so.url) so.setUrl(so.url);
+          ML.resize();
+          ML.triggerRepaint();
+        } catch (e) {}
+      }, 1500);
+    };
+    ML.on("error", e => {
+      if (e && e.sourceId === "omt") fix();
+    });
+    window.addEventListener("online", fix);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && ML) {
+        try {
+          ML.resize();
+          ML.triggerRepaint();
+        } catch (er) {}
+      }
+    });
+  }
   ML.on("load", mlEnsure);
   ML.on("styledata", mlEnsure);
   ML.on("idle", mlEnsure);

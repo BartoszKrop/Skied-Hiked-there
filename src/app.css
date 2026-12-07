@@ -1544,3 +1544,9 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 body.wide #trips.tlist:not(:has(.tripc)):not(:has(.pkc)){max-width:820px;margin-left:auto;margin-right:auto}
 body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:auto}
 }
+.tbar #dcall:only-child{flex:1}
+/* duże monitory: cała aplikacja skaluje się proporcjonalnie do ekranu */
+@media (hover:hover) and (pointer:fine) and (min-width:2200px) and (min-height:1150px){html{zoom:1.25}}
+@media (hover:hover) and (pointer:fine) and (min-width:2560px) and (min-height:1300px){html{zoom:1.4}}
+@media (hover:hover) and (pointer:fine) and (min-width:3000px) and (min-height:1600px){html{zoom:1.7}}
+@media (hover:hover) and (pointer:fine) and (min-width:3600px) and (min-height:1900px){html{zoom:2}}

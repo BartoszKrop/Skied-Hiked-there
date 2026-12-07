@@ -39,3 +39,5 @@
   filtr mapy/listy `OUTF` w `passF0`), `17-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).
   Instalacja PWA: `instEnv`/`installInfo`/`instStepsHtml` rozpoznają system i przeglądarkę (UA) i dają kroki instalacji (osobne teksty = klucze tłumaczeń);
   pokazują je pasek `#instbar` (40 s po zakończeniu/odrzuceniu poradnika) i sekcja APLIKACJA w Ustawieniach (`instSettingsHtml` w `10d-settings-tour.js`, bez zależności od Supabase).
+
+- Wyjazd narciarski: bez dużego „Dodaj cel” (są ＋ przy dniach; zostaje, gdy brak dni), „Zwiń dni” od 2 dni, pogoda dnia z pierwszego miejsca dnia (potem ośrodek wyjazdu), bez napisu „Przeciągnij tu ośrodek”.

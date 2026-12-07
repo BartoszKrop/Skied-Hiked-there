@@ -55,3 +55,5 @@
 - Profil i ustawienia: język to przełącznik PL/EN/DE/IT (`langBar` w `10d`, jak na `start/`) w karcie profilu `.prow` (bez konta nad logowaniem), nie w „Wyglądzie”;
   po przeładowaniu `reopenSettings` wraca do ustawień. Nagłówki sekcji to wiersze-karty; opisu o zapisie danych na koncie nie dodawaj.
 - v548: pełnoekranowe Obserwowani i „Profil i ustawienia” (`#acctov.full`) kończą się nad dolnym menu (`bottom:var(--navh)`); klik w menu zamyka ekran (`closeAccount` w handlerze `#nav`) i przełącza zakładkę.
+
+- Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.

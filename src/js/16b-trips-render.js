@@ -101,7 +101,7 @@ function renderTrips() {
         (far > 40 ? `<div class="small" style="color:var(--warn);margin:0 0 6px">⚠ Miejsca oddalone o ok. ${Math.round(far)} km</div>` : "");
       const c0 = pl[0] && pl[0].y != null ? pl[0] : null;
       const dd = d ? dayDate(t.from, d) : "";
-      return `<div class="sect tday t${d ? 1 : 0}${dayCol.has(t.id + "|" + d) ? " col" : ""}" data-d="${d}"><div class="sh">${d ? `<span class="dttl"><span class="dnum"><small>DZIEŃ</small><b>${d}</b></span><span class="dd"><b>${esc(dd || "Dzień " + d)}</b><small class="dcnt">${its.length ? its.length + " " + unitT(t, its.length) + (hh ? " · " + fmtH(hh) : "") : "pusty dzień"}</small>${its.length === 1 ? `<small class="dnm">${esc(its[0].it.n || "")}</small>` : ""}</span></span>` : `<b>${esc(lab)}</b>`}<span class="dact">${d ? outDayBtn(t, d) : ""}${d ? `<button class="dadd tdaddb" data-d="${d}" title="Dodaj do dnia" aria-label="Dodaj do dnia">＋</button>` : `<small class="small">${its.length ? its.length + " " + unitT(t, its.length) : ""}</small>`}<i class="dchev"></i></span></div>${warn}${d && base ? `<div class="small" style="margin:0 0 4px">⛷ ${esc(base.n)}</div><div class="twx small" data-d="${d}" style="margin:0 0 6px"></div>` : ""}${d ? `<textarea class="lin tdn" data-d="${d}" rows="1" placeholder="Notatka">${esc(t.dn[d] || "")}</textarea>` : ""}${its.length ? (d ? `<div class="dsep">${t.mode === "w" ? "OŚRODKI" : "SZLAKI"}</div>` : "") + its.map((z, k) => row(z.it, z.idx, d ? k + 1 : 0)).join("") : d ? `<div class="small tempty" style="margin:0 0 8px;opacity:.6">Przeciągnij tu ${t.mode === "w" ? "ośrodek" : "szlak"}</div>` : ""}</div>`;
+      return `<div class="sect tday t${d ? 1 : 0}${dayCol.has(t.id + "|" + d) ? " col" : ""}" data-d="${d}"><div class="sh">${d ? `<span class="dttl"><span class="dnum"><small>DZIEŃ</small><b>${d}</b></span><span class="dd"><b>${esc(dd || "Dzień " + d)}</b><small class="dcnt">${its.length ? its.length + " " + unitT(t, its.length) + (hh ? " · " + fmtH(hh) : "") : "pusty dzień"}</small>${its.length === 1 ? `<small class="dnm">${esc(its[0].it.n || "")}</small>` : ""}</span></span>` : `<b>${esc(lab)}</b>`}<span class="dact">${d ? outDayBtn(t, d) : ""}${d ? `<button class="dadd tdaddb" data-d="${d}" title="Dodaj do dnia" aria-label="Dodaj do dnia">＋</button>` : `<small class="small">${its.length ? its.length + " " + unitT(t, its.length) : ""}</small>`}<i class="dchev"></i></span></div>${warn}${d && (c0 || base) ? (!c0 && base ? `<div class="small" style="margin:0 0 4px">⛷ ${esc(base.n)}</div>` : "") + `<div class="twx small" data-d="${d}" data-y="${(c0 || base).y}" data-x="${(c0 || base).x}" style="margin:0 0 6px"></div>` : ""}${d ? `<textarea class="lin tdn" data-d="${d}" rows="1" placeholder="Notatka">${esc(t.dn[d] || "")}</textarea>` : ""}${its.length ? (d ? `<div class="dsep">${t.mode === "w" ? "OŚRODKI" : "SZLAKI"}</div>` : "") + its.map((z, k) => row(z.it, z.idx, d ? k + 1 : 0)).join("") : d && t.mode !== "w" ? `<div class="small tempty" style="margin:0 0 8px;opacity:.6">Przeciągnij tu ${t.mode === "w" ? "ośrodek" : "szlak"}</div>` : ""}</div>`;
     })
     .join("");
   /* koszty */
@@ -349,7 +349,12 @@ function renderTrips() {
     ${t.from ? "" : `<div class="small" style="margin:-4px 0 8px;opacity:.7">Ustaw datę „OD", żeby zobaczyć pogodę przy ${t.mode === "w" ? "ośrodkach" : "szlakach"}.</div>`}
     </div><div class="tmeta"><div class="tsum"><span>${t.items.length} ${unitT(t, t.items.length)}${total ? " · " + fmtH(total) : ""}</span>${t.shared ? `<span class="tppl">${ppl.map(p => pn(p)).join(" ")}</span>` : ""}</div>
     <div class="tact"><button class="btn sm" id="tics">${IC.cal} Kalendarz</button>${SBC && store.authed ? `<button class="btn sm" id="tshare">${IC.users} Uczestnicy${t.shared ? " (" + ppl.length + ")" : ""}</button>` : ""}</div></div></div>
-    <div class="tbar"><button class="btn pri" id="tadd">＋ Dodaj cel</button>${D >= 3 && body ? `<button type="button" class="btn" id="dcall"></button>` : ""}</div>
+    ${(() => {
+      const tb =
+        (t.mode === "w" && D >= 1 ? "" : `<button class="btn pri" id="tadd">＋ Dodaj cel</button>`) +
+        (D >= (t.mode === "w" ? 2 : 3) && body ? `<button type="button" class="btn" id="dcall"></button>` : "");
+      return tb ? `<div class="tbar">${tb}</div>` : "";
+    })()}
     ${body || `<div class="empty">Dodaj pierwsze szlaki do wyjazdu.</div>`}
     </div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}
     ${(() => {
@@ -1057,7 +1062,7 @@ function renderTrips() {
   );
   /* pakowanie */
   /* akcje */
-  $("tadd").onclick = () => openTripAdd(t);
+  if ($("tadd")) $("tadd").onclick = () => openTripAdd(t);
   box.querySelectorAll(".tdaddb").forEach(b => (b.onclick = () => openTripAdd(t, +b.dataset.d)));
   box.querySelectorAll(".tdout").forEach(
     b =>
@@ -1116,8 +1121,8 @@ function renderTrips() {
   box.querySelectorAll(".twx").forEach(async el => {
     const d = +el.dataset.d,
       iso = dayISO(t.from, d);
-    if (!base || base.y == null || !iso) return;
-    const w = await wxFor(+base.y, +base.x, iso);
+    if (!el.dataset.y || el.dataset.y === "undefined" || el.dataset.y === "null" || !iso) return;
+    const w = await wxFor(+el.dataset.y, +el.dataset.x, iso);
     if (!w || !el.isConnected) return;
     const bad = !w.est && (w.c >= 95 || w.p >= 60 || w.w >= 50);
     el.innerHTML = `${WXI(w.c)} ${Math.round(w.lo)}–${Math.round(w.hi)}°C${w.est ? (w.mm != null ? " · opady " + w.mm + " mm" : "") : " · opady " + (w.p == null ? "?" : w.p) + "%"} · wiatr ${Math.round(w.w)} km/h${w.est ? ` <span style="opacity:.65">(rok temu)</span>` : ""}${bad ? ` <span style="color:var(--warn)">⚠ ${w.c >= 95 ? "ryzyko burzy" : w.p >= 60 ? "duże ryzyko opadów" : "silny wiatr"}</span>` : ""}`;
