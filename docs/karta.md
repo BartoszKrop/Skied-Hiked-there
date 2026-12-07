@@ -29,3 +29,5 @@
   bez linii oddzielającej w filtrze miejsc (`ctryCnt`: zimą ośrodki, latem szlaki, nie huby).
   Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`);
   chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
+
+- Małe ośrodki PL/CZ/SK i kontrola linków: `tools/osrodki_sync.py` (`geocode` → przejrzeć `tools/osrodki_nowe.json` → `import`; `links` → `tools/linki_raport.md`). Wymaga internetu, uruchamiane lokalnie.
