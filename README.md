@@ -1,4 +1,4 @@
-# Skied & Hiked There
+# mountained.pl
 
 Osobista mapa miejsc, w których byłeś na nartach i na szlakach. Strona statyczna: źródła w `src/`, build (`npm run build`) generuje `index.html` i `assets/`. Szczegóły w `CLAUDE.md` i `docs/`.
 
