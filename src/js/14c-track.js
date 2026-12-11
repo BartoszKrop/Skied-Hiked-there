@@ -318,3 +318,28 @@ async function openHubMap(r) {
     m.textContent = "Nie udało się wczytać mapy (" + String((e && e.message) || e).slice(0, 60) + ").";
   }
 }
+
+/* „Więcej informacji” huba (lato): wybór — wyszukiwarka oraz popularne aplikacje z trasami i nawigacją (wyszukiwanie po nazwie huba). */
+function openHubLinks(r) {
+  const ov = ovBox(),
+    q = encodeURIComponent(r.n),
+    L = [
+      ["Więcej informacji", "https://www.google.com/search?q=" + encodeURIComponent(r.n + " szlaki piesze")],
+      ["Komoot", "https://www.komoot.com/search?q=" + q],
+      ["AllTrails", "https://www.alltrails.com/search?q=" + q],
+      ["Outdooractive", "https://www.outdooractive.com/en/search/?q=" + q],
+      ["Mapy.cz", "https://mapy.cz/turisticka?q=" + q],
+      ["Wikiloc", "https://www.wikiloc.com/wikiloc/find.do?q=" + q]
+    ];
+  ov.innerHTML = `<div class="card" style="max-width:420px"><h3>${esc(r.n)}</h3><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">${L.map(l => `<a class="offl" style="margin:0" target="_blank" rel="noopener" href="${l[1]}">${l[0]} <span>↗</span></a>`).join("")}</div><div class="small" style="margin-bottom:10px">Szlaki i nawigacja w aplikacjach: wyszukiwanie po nazwie miejsca.</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+  $("lclose").onclick = () => {
+    try {
+      closeAccount();
+    } catch (e) {}
+    const o = $("acctov");
+    if (o) {
+      o.style.display = "none";
+      o.classList.remove("in", "out");
+    }
+  };
+}
