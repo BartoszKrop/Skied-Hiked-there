@@ -173,7 +173,8 @@ async function openTrack(rid, title) {
 
 /* Mapka huba: cele szlaków z polem `ll` ([lon, lat]) jako numerowane punkty z nazwami; podkład do wyboru, zoom kółkiem/gładzikiem/przyciskami, klik w punkt lub wiersz listy otwiera opis. */
 async function openHubMap(r) {
-  const hs = (r.hikes || []).filter(h => h && !h.del && h.ll && h.ll.length === 2),
+  const ix = [],
+    hs = (r.hikes || []).filter((h, k) => (h && !h.del && h.ll && h.ll.length === 2 ? ix.push(k) : 0)),
     ov = ovBox();
   if (!hs.length) return;
   const inCH = r.x > 5.9 && r.x < 10.6 && r.y > 45.8 && r.y < 47.9,
@@ -269,9 +270,26 @@ async function openHubMap(r) {
       pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "270px" })
         .setLngLat(h.ll)
         .setHTML(
-          `<div style="color:#1b2430;font-size:13px;line-height:1.4"><b>${i + 1}. ${esc(h.n)}</b><div style="opacity:.75;margin:2px 0">${esc([h.d, h.t].filter(Boolean).join(" · "))}</div>${h.o ? `<div>${esc(h.o)}</div>` : ""}</div>`
+          `<div style="color:#1b2430;font-size:13px;line-height:1.4"><a href="#" class="hmgo" style="color:#1b64c8;font-weight:700;text-decoration:underline">${i + 1}. ${esc(h.n)}</a><div style="opacity:.75;margin:2px 0">${esc([h.d, h.t].filter(Boolean).join(" · "))}</div>${h.o ? `<div>${esc(h.o)}</div>` : ""}</div>`
         )
         .addTo(map);
+      const go = pop.getElement().querySelector(".hmgo");
+      if (go)
+        go.onclick = ev => {
+          ev.preventDefault();
+          hkOpen.add(r.id + ":" + ix[i]);
+          try {
+            closeAccount();
+          } catch (e) {}
+          const o = $("acctov");
+          if (o) {
+            o.style.display = "none";
+            o.classList.remove("in", "out");
+          }
+          renderSheet();
+          const hd = document.querySelector('#sheet .hkhead[data-o="' + ix[i] + '"]');
+          if (hd) hd.scrollIntoView({ block: "center" });
+        };
       map.easeTo({ center: h.ll, duration: 350 });
     };
     const labs = hs.map((h, i) => {
