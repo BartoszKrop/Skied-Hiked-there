@@ -300,7 +300,6 @@ function mlCityHide() {
 function mlCityHideNow() {
   if (!ML || !ML.getLayer("city") || typeof dots === "undefined") return;
   try {
-    if (!mlCityHide._f) mlCityHide._f = ML.getFilter("city");
     const z = ML.getZoom();
     if (z < 5) return;
     const cv = ML.getCanvas(),
@@ -339,7 +338,8 @@ function mlCityHideNow() {
       sig = arr.join("|");
     if (sig === mlCityHide._s) return;
     mlCityHide._s = sig;
-    ML.setFilter("city", arr.length ? ["all", mlCityHide._f, ["match", ["get", "name"], arr, false, true]] : mlCityHide._f);
+    /* paint zamiast filtra: setFilter przeładowuje układ etykiet wszystkich kafelków (zacięcie po zoomie), a zmiana przezroczystości nie */
+    ML.setPaintProperty("city", "text-opacity", arr.length ? ["case", ["in", ["get", "name"], ["literal", arr]], 0, 0.8] : 0.8);
   } catch (e) {}
 }
 function mlLayers() {
