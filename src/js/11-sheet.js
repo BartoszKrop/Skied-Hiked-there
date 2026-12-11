@@ -494,7 +494,7 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
+      : `<div class="sect"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!W && r.hikes.some(h => h.ll) ? `<button type="button" class="btn sm hkmap" style="padding:4px 10px;font-size:12px">🗺 Zobacz mapkę</button>` : ""}${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -687,6 +687,13 @@ function renderSheet0() {
       alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
     }
   };
+  document.querySelectorAll("#sheet .hkmap").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        openHubMap(r);
+      })
+  );
   document.querySelectorAll("#sheet .hktrk").forEach(
     b =>
       (b.onclick = e => {

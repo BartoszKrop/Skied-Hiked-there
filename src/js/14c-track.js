@@ -170,3 +170,71 @@ async function openTrack(rid, title) {
     m.textContent = "Nie udało się wczytać trasy (" + String((e && e.message) || e).slice(0, 60) + "). Otwórz ją w Waymarked Trails.";
   }
 }
+
+/* Mapka huba: cele szlaków z polem `ll` ([lon, lat]) jako numerowane punkty; widok z lekkim marginesem wokół okolicy. */
+async function openHubMap(r) {
+  const hs = (r.hikes || []).filter(h => h && !h.del && h.ll && h.ll.length === 2),
+    ov = ovBox();
+  if (!hs.length) return;
+  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(r.n)}</h3><div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2)"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div class="small" style="margin:0 0 8px;line-height:1.5">${hs.map((h, i) => `<div><b>${i + 1}</b> · ${esc(h.n)}</div>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+  $("lclose").onclick = () => {
+    try {
+      closeAccount();
+    } catch (e) {}
+    const o = $("acctov");
+    if (o) {
+      o.style.display = "none";
+      o.classList.remove("in", "out");
+    }
+  };
+  const m = $("trkm");
+  try {
+    await mlLoad();
+    if (!$("trkmap")) return;
+    const pts = hs.map(h => h.ll).concat(r.x != null && r.y != null ? [[r.x, r.y]] : []);
+    let x0 = 1e9,
+      y0 = 1e9,
+      x1 = -1e9,
+      y1 = -1e9;
+    pts.forEach(c => {
+      x0 = Math.min(x0, c[0]);
+      x1 = Math.max(x1, c[0]);
+      y0 = Math.min(y0, c[1]);
+      y1 = Math.max(y1, c[1]);
+    });
+    const map = new maplibregl.Map({
+      container: "trkmap",
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      bounds: [
+        [x0, y0],
+        [x1, y1]
+      ],
+      fitBoundsOptions: { padding: 60, maxZoom: 13 },
+      attributionControl: { compact: true },
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      maxZoom: 17
+    });
+    map.touchZoomRotate.disableRotation();
+    if (r.x != null && r.y != null) {
+      const c = document.createElement("div");
+      c.style.cssText = "width:12px;height:12px;border-radius:50%;background:#5f6b7a;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)";
+      c.title = r.n;
+      new maplibregl.Marker({ element: c }).setLngLat([r.x, r.y]).addTo(map);
+    }
+    hs.forEach((h, i) => {
+      const el = document.createElement("div");
+      el.textContent = String(i + 1);
+      el.style.cssText =
+        "width:26px;height:26px;border-radius:50%;background:#e8432e;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 13px/22px system-ui,sans-serif;text-align:center;cursor:pointer";
+      new maplibregl.Marker({ element: el })
+        .setLngLat(h.ll)
+        .setPopup(new maplibregl.Popup({ offset: 16, closeButton: false }).setText(h.n))
+        .addTo(map);
+    });
+    m.textContent = "Cele szlaków (położenie przybliżone). Mapa: © OpenStreetMap, OpenFreeMap.";
+  } catch (e) {
+    m.textContent = "Nie udało się wczytać mapy (" + String((e && e.message) || e).slice(0, 60) + ").";
+  }
+}
