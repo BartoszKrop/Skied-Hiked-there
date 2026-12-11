@@ -470,7 +470,7 @@ function applyVB(light) {
     vbHeavy(f);
     if (f && typeof ML !== "undefined" && ML) {
       try {
-        mlData();
+        mlData(true);
       } catch (e) {}
     }
   });
@@ -486,7 +486,11 @@ function vbHeavy(full) {
     rtBar();
   } catch (e) {}
   if (!base) return;
-  const rc = svg.getBoundingClientRect(),
+  const MLON =
+    typeof ML !== "undefined" &&
+    !!ML; /* mapa MapLibre: SVG jest ukryte, liczymy tylko stan kropek (_show/_on/_sel/_col), bez zapisów do DOM i układania etykiet */
+  if (MLON && !full) return;
+  const rc = MLON ? { width: 360 } : svg.getBoundingClientRect(),
     s = (rc.width || 360) / vb.w,
     z = s / ((rc.width || 360) / (base.x1 - base.x0));
   const fn = full ? filtN() : 0,
@@ -501,7 +505,7 @@ function vbHeavy(full) {
     vcy = vb.y + vb.h / 2;
   dots.forEach(d => {
     const id = d.r.id;
-    {
+    if (!MLON) {
       const kk = Math.round((vcx - px(d.r.x)) / WW),
         ky = Math.round((vcy - py(d.r.y)) / WH);
       if (kk !== (d._k || 0) || ky !== (d._ky || 0)) {
@@ -536,6 +540,7 @@ function vbHeavy(full) {
       d._pulse = fc === "D";
       d._col = frMode ? (fc ? FRC[fc] : "#7aa8ff") : v ? "#38e0a0" : pl ? "#ffc65c" : "#7aa8ff";
       d._s = 0;
+      if (MLON) return;
       d.c.style.display = show ? "" : "none";
       d.h.style.display = show ? "" : "none";
       d._cl = false;

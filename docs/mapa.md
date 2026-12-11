@@ -26,3 +26,4 @@
   czyści `OUTF`/`SEAROUTE`), okno obrazka (`openShare`) zamyka też klik w tło, Esc i „✕” (`#shx`);
   „Pokaż na mapie” przy sezonie i przycisk „Obraz sezonu” (`openShare("period")`) są w `renderStats`;
   obrazek sezonu zimą pokazuje tylko dostępne kafelki (dni, km przejechane, max km/h), na mapie nazwy i strzałki między ośrodkami (bez numerów), a pod mapą listę miesiąc + ośrodek w kolejności.
+- Wydajność, zasady: `vbHeavy` przy MapLibre liczy tylko stan kropek (bez zapisów do ukrytego SVG); `applyVB` woła `mlData(true)` po własnym `vbHeavy` (bez drugiego przebiegu); `mlTheme` pomija `setStyle`, gdy motyw/sezon/język się nie zmieniły (`mlSig`); teren (`dem`) ma kafelki 512 px, `maxzoom` 11 (4× mniej kafelków, cieniowanie nieco miększe); `sw.js` przycina cache kafelków co 100. zapis, nie przy każdym.

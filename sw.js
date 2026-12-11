@@ -1,4 +1,5 @@
-const TC = "sht-tiles", C = "sht-v559", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.622fa6f78e.js", "assets/data.db5fd68ef0.js", "assets/app.b28233dbcc.css", "assets/countries.b033030f21.json"];
+const TC = "sht-tiles", C = "sht-v560", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.8d96e0b0bd.js", "assets/data.db5fd68ef0.js", "assets/app.b28233dbcc.css", "assets/countries.b033030f21.json"];
+let tn = 0;
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
@@ -13,7 +14,7 @@ self.addEventListener("fetch", e => {
       return;
     }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
-      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
+      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 0) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
     }
     return;
   }

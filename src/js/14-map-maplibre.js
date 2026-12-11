@@ -134,8 +134,8 @@ async function mlStyle() {
         type: "raster-dem",
         tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
         encoding: "terrarium",
-        tileSize: 256,
-        maxzoom: 12,
+        tileSize: 512,
+        maxzoom: 11,
         attribution: "Teren: Mapzen / AWS"
       }
     },
@@ -259,7 +259,7 @@ async function mlStyle() {
   };
 }
 const mlEmpty = () => ({ type: "FeatureCollection", features: [] });
-function mlData() {
+function mlData(noHeavy) {
   if (!ML || !ML.getSource("pm")) return;
   try {
     mlRoute();
@@ -267,9 +267,10 @@ function mlData() {
   try {
     rtBar();
   } catch (e) {}
-  try {
-    vbHeavy(true);
-  } catch (e) {}
+  if (!noHeavy)
+    try {
+      vbHeavy(true);
+    } catch (e) {}
   const on = [],
     off = [],
     sg = [];
@@ -416,6 +417,7 @@ async function mlStart() {
   }
   const style = await stP;
   if (!mlOn) return;
+  mlTheme._ap = mlSig();
   svg.style.display = "none";
   document.body.classList.add("mlon");
   try {
@@ -595,8 +597,15 @@ function mlEnsure() {
     mlEnsure._b = 0;
   }
 }
+const mlSig = () =>
+  (document.body.classList.contains("light") ? "l" : "d") +
+  (document.body.classList.contains("summer") ? "s" : "w") +
+  (typeof LANG !== "undefined" ? LANG : "");
 function mlTheme() {
   if (!ML) return;
+  /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
+  if (mlSig() === mlTheme._ap) return;
+  mlTheme._ap = mlSig();
   const t = (mlTheme._t = (mlTheme._t || 0) + 1);
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
@@ -616,7 +625,7 @@ function mlTheme() {
 function mapRefresh() {
   if (ML)
     setTimeout(() => {
-      mlData();
+      if (!dots.length) mlData();
       mlCountries();
     }, 0);
   legSync();
