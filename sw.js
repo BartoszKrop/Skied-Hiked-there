@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v572", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.a179b80c1c.js", "assets/data.49d6fa18b6.js", "assets/app.2de8f36f0e.css", "assets/countries.b033030f21.json"];
+const TC = "sht-tiles", C = "sht-v573", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.70d6cd4822.js", "assets/data.fbdd361fd5.js", "assets/app.2de8f36f0e.css", "assets/countries.b033030f21.json"];
 let tn = 0;
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
