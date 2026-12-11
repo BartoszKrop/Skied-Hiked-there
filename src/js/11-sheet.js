@@ -1023,3 +1023,22 @@ document.addEventListener("click", e => {
   scheduleSave();
   renderSheet();
 });
+
+/* opisy szlaków (pole o) są w osobnym pliku (build.mjs → HDESC_URL), pobierane w tle od razu przy starcie; otwarta karta odświeża się po wczytaniu */
+const HDESC = window.HDESC_URL
+  ? fetch(window.HDESC_URL)
+      .then(r => r.json())
+      .then(M => {
+        (DATA.hubs || []).forEach(h => {
+          const a = M[h.id];
+          if (a)
+            h.hikes.forEach((k, i) => {
+              if (a[i] != null && k.o === undefined) k.o = a[i];
+            });
+        });
+        try {
+          if (curId && MODE === "s") renderSheet();
+        } catch (e) {}
+      })
+      .catch(() => {})
+  : Promise.resolve();

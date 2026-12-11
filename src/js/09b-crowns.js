@@ -72,6 +72,148 @@ const KGP = [
   ["Łysica", 614, "Góry Świętokrzyskie", [["h-slezanie", "Łysica (614 m)"]]]
 ];
 
+/* Korona Beskidów Polskich (PTT): najwyższe szczyty 9 pasm Beskidów, wszystkie są też w KGP */
+const KBP = ["Babia Góra", "Tarnica", "Turbacz", "Radziejowa", "Skrzyczne", "Mogielica", "Lackowa", "Czupel", "Lubomir"].map(n => KGP.find(x => x[0] === n));
+/* Turystyczna Korona Tatr (PTT): 54 szczyty i 6 przełęczy, Polska i Słowacja; bez szlaku w bazie = [] (nie da się odhaczyć) */
+const KTT = [
+  ["Rysy (szczyt słowacki)", 2503, "Słowacja", [["h-strbske", "Rysy ze strony słowackiej"]]],
+  ["Rysy", 2499, "Polska", [["h-zakopane", "Rysy"]]],
+  ["Krywań", 2494, "Słowacja", [["h-strbske", "Krywań (2494 m)"]]],
+  ["Sławkowski Szczyt", 2452, "Słowacja", []],
+  ["Mała Wysoka", 2429, "Słowacja", []],
+  ["Lodowa Przełęcz", 2372, "Słowacja", []],
+  ["Koprowy Wierch", 2367, "Słowacja", []],
+  ["Czerwona Ławka", 2352, "Słowacja", []],
+  ["Bystry Przechód", 2314, "Słowacja", []],
+  ["Przełęcz pod Chłopkiem", 2307, "Polska", [["h-zakopane", "Przełęcz pod Chłopkiem (2307 m)"]]],
+  ["Świnica", 2301, "Polska", [["h-zakopane", "Świnica (2301 m)"]]],
+  [
+    "Kozi Wierch",
+    2291,
+    "Polska",
+    [
+      ["h-zakopane", "Kozi Wierch (2291 m)"],
+      ["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]
+    ]
+  ],
+  ["Rohatka", 2288, "Słowacja", []],
+  ["Kozie Czuby", 2266, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
+  ["Bystra", 2248, "Słowacja", []],
+  ["Zadni Granat", 2240, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
+  ["Pośredni Granat", 2234, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
+  ["Jagnięcy Szczyt", 2229, "Słowacja", []],
+  ["Mały Kozi Wierch", 2228, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
+  [
+    "Skrajny Granat",
+    2225,
+    "Polska",
+    [
+      ["h-zakopane", "Granaty (Skrajny, 2225 m)"],
+      ["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]
+    ]
+  ],
+  ["Raczkowa Czuba", 2194, "Słowacja", []],
+  ["Baraniec", 2184, "Słowacja", []],
+  ["Banówka", 2178, "Słowacja", []],
+  ["Starorobociański Wierch", 2176, "Polska", []],
+  ["Szpiglasowy Wierch", 2172, "Polska", [["h-zakopane", "Szpiglasowy Wierch (2172 m)"]]],
+  ["Pachola", 2166, "Słowacja", []],
+  ["Hruba Kopa", 2163, "Słowacja", []],
+  ["Błyszcz", 2159, "Polska", []],
+  ["Kościelec", 2155, "Polska", [["h-zakopane", "Kościelec (2155 m)"]]],
+  ["Trzy Kopy", 2150, "Słowacja", []],
+  ["Wyżni Przysłop", 2145, "Słowacja", []],
+  ["Jarząbczy Wierch", 2137, "Polska", [["h-zakopane", "Jarząbczy Wierch (2137 m)"]]],
+  ["Rohacz Płaczliwy", 2126, "Słowacja", [["h-zuberec", "Rohacz Płaczliwy (2125 m)"]]],
+  [
+    "Krzesanica",
+    2122,
+    "Polska",
+    [
+      ["h-zakopane", "Krzesanica (2122 m)"],
+      ["h-zakopane", "Czerwone Wierchy – pętla"],
+      ["h-zakopane", "Czerwone Wierchy z Doliny Kościeliskiej"]
+    ]
+  ],
+  ["Skrajne Solisko", 2117, "Słowacja", []],
+  [
+    "Małołączniak",
+    2096,
+    "Polska",
+    [
+      ["h-zakopane", "Małołączniak (2096 m)"],
+      ["h-zakopane", "Czerwone Wierchy – pętla"],
+      ["h-zakopane", "Czerwone Wierchy z Doliny Kościeliskiej"]
+    ]
+  ],
+  [
+    "Ciemniak",
+    2096,
+    "Polska",
+    [
+      ["h-zakopane", "Ciemniak (2096 m)"],
+      ["h-zakopane", "Czerwone Wierchy – pętla"],
+      ["h-zakopane", "Czerwone Wierchy z Doliny Kościeliskiej"]
+    ]
+  ],
+  ["Smrek", 2089, "Słowacja", []],
+  ["Rohacz Ostry", 2088, "Słowacja", [["h-zuberec", "Rohacz Ostry (2088 m)"]]],
+  ["Spalona", 2083, "Słowacja", []],
+  [
+    "Wołowiec",
+    2064,
+    "Polska",
+    [
+      ["h-zakopane", "Wołowiec (2064 m)"],
+      ["h-zuberec", "Wołowiec z Zubercu"]
+    ]
+  ],
+  ["Salatyn", 2050, "Słowacja", []],
+  ["Rakuska Czuba", 2037, "Słowacja", []],
+  ["Wrota Chałubińskiego", 2022, "Polska", []],
+  ["Beskid", 2012, "Polska", []],
+  [
+    "Kopa Kondracka",
+    2005,
+    "Polska",
+    [
+      ["h-zakopane", "Kopa Kondracka (2005 m)"],
+      ["h-zakopane", "Czerwone Wierchy – pętla"],
+      ["h-zakopane", "Czerwone Wierchy z Doliny Kościeliskiej"]
+    ]
+  ],
+  ["Kończysty Wierch", 2002, "Polska", []],
+  ["Kasprowy Wierch", 1987, "Polska", [["h-zakopane", "Kasprowy Wierch (1987 m)"]]],
+  ["Osterwa", 1984, "Słowacja", []],
+  ["Brestowa", 1934, "Słowacja", []],
+  [
+    "Giewont",
+    1895,
+    "Polska",
+    [
+      ["h-zakopane", "Giewont – Wielki (1895 m)"],
+      ["h-zakopane", "Hala Kondratowa i Giewont"]
+    ]
+  ],
+  [
+    "Rakoń",
+    1879,
+    "Polska",
+    [
+      ["h-zakopane", "Rakoń (1879 m)"],
+      ["h-zakopane", "Dolina Chochołowska i Rakoń"]
+    ]
+  ],
+  ["Ornak", 1854, "Polska", [["h-zakopane", "Ornak (1854 m)"]]],
+  ["Siwy Wierch", 1805, "Słowacja", []],
+  ["Świstowa Czuba", 1763, "Polska", []],
+  ["Trzydniowiański Wierch", 1758, "Polska", []],
+  ["Grześ", 1653, "Polska", [["h-zakopane", "Grześ (1653 m)"]]],
+  ["Gęsia Szyja", 1489, "Polska", [["h-zakopane", "Rusinowa Polana i Gęsia Szyja"]]],
+  ["Wielki Kopieniec", 1328, "Polska", [["h-zakopane", "Kopieniec Wielki (1328 m)"]]],
+  ["Nosal", 1206, "Polska", [["h-zakopane", "Nosal (1206 m)"]]]
+];
+
 /* odhaczony szlak o danej nazwie w hubie (wizyty lata, niezależnie od trybu) */
 function crHikeDone(hub, name) {
   const r = byIdS[hub],
@@ -85,14 +227,29 @@ function crPg(a, b, lab) {
   return `<div class="pg${a >= b && b ? " full" : ""}"><div class="pgt"><span>${lab}</span><b>${a}<small> / ${b}</small></b></div><div class="pgb"><i style="width:${pc}%"></i></div></div>`;
 }
 
-function kgpCard() {
-  const L = KGP.map(([n, m, pas, ln]) => ({ n, m, pas, hub: (ln.find(x => byIdS[x[0]]) || ln[0])[0], ok: ln.some(x => crHikeDone(x[0], x[1])) }));
+/* lista: [nazwa, wysokość, pasmo/kraj, [[hub, szlak], ...]] */
+function crownCard(title, sub, L0) {
+  const L = L0.map(([n, m, pas, ln]) => ({
+    n,
+    m,
+    pas,
+    hub: ln.length ? (ln.find(x => byIdS[x[0]]) || ln[0])[0] : "",
+    ok: ln.some(x => crHikeDone(x[0], x[1]))
+  }));
   const got = L.filter(x => x.ok).length;
-  return `<div class="card"><h3>Korona Gór Polski</h3><div class="sub">Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.</div>${crPg(got, L.length, "Zdobyte")}<table>${L.map(
+  return `<div class="card"><h3>${title}</h3><div class="sub">${sub}</div>${crPg(got, L.length, "Zdobyte")}<table>${L.map(
     (x, k) =>
-      `<tr><td class="rkl" data-id="${esc(x.hub)}">${k + 1}. ${esc(x.n)} <span class="small">${x.m} m</span><div class="small">${esc(x.pas)}</div></td><td class="r">${x.ok ? `<span class="crok">✓</span>` : `<span class="small">–</span>`}</td></tr>`
+      `<tr><td${x.hub ? ` class="rkl" data-id="${esc(x.hub)}"` : ""}>${k + 1}. ${esc(x.n)} <span class="small">${x.m} m</span><div class="small">${esc(x.pas)}${x.hub ? "" : " · brak szlaku w bazie"}</div></td><td class="r">${x.ok ? `<span class="crok">✓</span>` : `<span class="small">–</span>`}</td></tr>`
   ).join("")}</table></div>`;
 }
+const kgpCard = () => crownCard("Korona Gór Polski", "Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.", KGP);
+const kbpCard = () => crownCard("Korona Beskidów Polskich", "Najwyższe szczyty 9 pasm Beskidów (odznaka PTT). Liczy się odhaczony szlak na szczyt.", KBP);
+const kttCard = () =>
+  crownCard(
+    "Turystyczna Korona Tatr",
+    "54 szczyty i 6 przełęczy dostępnych szlakami, po polskiej i słowackiej stronie (odznaka PTT). Przejście Orlej Perci zalicza jej szczyty.",
+    KTT
+  );
 
 /* pieczątki: schroniska z pola `sk` szlaków; zebrana = odhaczony szlak do tej chaty albo zaznaczona szarlotka */
 function stampCard() {

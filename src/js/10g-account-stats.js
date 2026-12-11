@@ -417,6 +417,8 @@ function renderStats() {
         ["year", "Odwiedzone miejsca według roku"],
         ["sz", "Szarlotki"],
         ["kgp", "Korona Gór Polski"],
+        ["kbp", "Korona Beskidów Polskich"],
+        ["ktt", "Turystyczna Korona Tatr"],
         ["stamps", "Pieczątki schronisk (test)"],
         ["cprog", "Postęp w krajach"],
         ["plr", "Polskie szlaki"]
@@ -869,11 +871,15 @@ function renderStats() {
       ? szCard()
       : pick === "kgp"
         ? kgpCard()
-        : pick === "stamps"
-          ? stampCard()
-          : pick === "groups"
-            ? groupsHtml()
-            : `<div class="card">${rankBody}</div>`;
+        : pick === "kbp"
+          ? kbpCard()
+          : pick === "ktt"
+            ? kttCard()
+            : pick === "stamps"
+              ? stampCard()
+              : pick === "groups"
+                ? groupsHtml()
+                : `<div class="card">${rankBody}</div>`;
   const planned = R.filter(r => isPlan(r.id)).length;
   const mx = (L, f) => L.reduce((m, r) => (!m || f(r) > f(m) ? r : m), null),
     shortN = r => esc(r.n.length > 22 ? r.n.slice(0, 21) + "…" : r.n);

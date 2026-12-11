@@ -359,7 +359,7 @@ const DS_EN = {
   "h-at-brandnertal-ratikon":
     "The Brandnertal valley beneath the Rätikon in Vorarlberg. Lünersee is a reservoir at about 1,970 m, reached by cable car from Brand. The Rätikon's highest peak, Schesaplana (2,965 m), is a demanding full-day goal.",
   "h-at-vorarlberg-bodensee":
-    "The Rhine valley and the area around Lake Constance, with the Pfänder above Bregenz and the Rappenloch Gorge near Dornbirn. Good for short, easy trips from the cities. Feldkirch has the medieval Schattenburg castle.",
+    "The Rhine valley and Lake Constance: the Pfänder above Bregenz, the Rappenloch gorge and the Karren and Hohe Kugel (1645 m) above Dornbirn. From short cable-car walks to full-day loops with views over the Rhine valley and the lake.",
   "h-ch-bad-ragaz":
     "A spa town at the foot of the Pizol. The main attraction is the Tamina Gorge with a hot spring at Bad Pfäfers. Good for an easy day, including in poorer weather.",
   "h-de-tegernsee":
@@ -496,7 +496,6 @@ const DS_EN = {
   "h-de-nagelfluhkette": "Nagelfluh conglomerate ridge in the Allgäu; the Hochgrat–Stuiben ridge walk is the regional classic.",
   "h-ch-braunwald": "Glarnerland: Braunwald with views of the Tödi, Oberblegisee and Klöntalersee.",
   "h-ch-toggenburg": "Thur valley and the seven Churfirsten peaks: Chäserrugg ridge, Thur waterfalls and Gräppelensee.",
-  "h-at-dornbirn-hohe-kugel": "Mountains above the Rhine valley and Lake Constance near Dornbirn: Karren viewpoint and Hohe Kugel (1,645 m).",
   "h-de-hegau": "Hegau volcanic cones west of Lake Constance: Hohentwiel fortress ruins and Hohenkrähen with lake and Alps views.",
   "r-klewenalp-stockhuette":
     "A sunny resort above Lake Lucerne, reached by a cable car from Beckenried, with views of the lake and the Alps. Sources disagree on slope length (about 20 to 40 km), so the kilometres are approximate.",

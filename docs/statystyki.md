@@ -15,4 +15,4 @@
   sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1, ta sama reguła co `periodOptions`;
   wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku), a „Pokaż na mapie” ustawia filtr `OUTF`;
   tłumaczenia: `tr()`, `I18N`, `I18P`.
-- Kolekcje lato (`09b-crowns.js`, w rankingach „Moje”): `kgpCard` – Korona Gór Polski (lista `KGP`: szczyt → szlaki `[hub, nazwa]`, zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw `KGP`); `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.
+- Kolekcje lato (`09b-crowns.js`, w rankingach „Moje”, wspólne `crownCard`): `kbpCard` – Korona Beskidów Polskich PTT (`KBP`, 9 szczytów z `KGP`), `kttCard` – Turystyczna Korona Tatr PTT (`KTT`, 60 pozycji PL+SK, pusta lista szlaków = „brak szlaku w bazie”, Orla Perć i pętle Czerwonych Wierchów zaliczają swoje szczyty), `kgpCard` – Korona Gór Polski (lista `KGP`: szczyt → szlaki `[hub, nazwa]`, zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw `KGP`); `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.

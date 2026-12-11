@@ -17,14 +17,21 @@ if (!appVer) throw new Error("Brak const APPV w src/js");
 // Kod to zwykły (nie-modułowy) skrypt: funkcje są globalne i wołane z atrybutów onclick,
 // więc esbuild nie zmienia nazw na najwyższym poziomie, tylko skraca resztę.
 const app = (await transform(appSrc, { minify: true, target: "es2020", legalComments: "none", charset: "utf8" })).code;
-const data = rd("src/js/data.js").replace(/\n/g, ""); // w źródle jedno miejsce w linii; JSON nie ma nowych linii w tekstach
+// Opisy szlaków (pole o, ok. 1/3 bazy) idą do osobnego pliku, doczytywanego w tle zaraz po starcie (11-sheet.js: HDESC).
+const DSRC = rd("src/js/data.js"), DOBJ = JSON.parse(DSRC.slice(DSRC.indexOf("{"), DSRC.lastIndexOf("}") + 1)), HD = {};
+DOBJ.hubs.forEach(h => {
+  if (h.hikes.some(k => k.o)) HD[h.id] = h.hikes.map(k => (k.o === undefined ? null : k.o));
+  h.hikes.forEach(k => delete k.o);
+});
+const data = "const DATA = " + JSON.stringify(DOBJ) + ";";
+const hdesc = JSON.stringify(HD);
 const css = (await transform(rd("src/app.css"), { loader: "css", minify: true, target: ["safari14", "chrome90", "firefox90"], charset: "utf8" })).code;
 
 if (existsSync("assets")) rmSync("assets", { recursive: true });
 mkdirSync("assets");
 const ctry = simplifyCountries(rd("src/countries.json")); // uproszczone przy buildzie (tools/ctry_simplify.mjs)
 const out = {};
-for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry]]) {
+for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry], ["hdesc", "json", hdesc]]) {
   const fn = `assets/${name}.${hash(body)}.${ext}`; writeFileSync(fn, body); out[name + "." + ext] = fn;
 }
 
@@ -45,7 +52,7 @@ const LANGLOAD = `(function(){var L="";try{L=localStorage.getItem("skibeen.lang"
 
 let html = rd("src/index.html");
 html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"]}">`);
-html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
+html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.HDESC_URL="${out["hdesc.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
 const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__I18N__"', JSON.stringify(i18n)).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));
