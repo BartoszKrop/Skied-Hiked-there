@@ -171,12 +171,35 @@ async function openTrack(rid, title) {
   }
 }
 
-/* Mapka huba: cele szlaków z polem `ll` ([lon, lat]) jako numerowane punkty; widok z lekkim marginesem wokół okolicy. */
+/* Mapka huba: cele szlaków z polem `ll` ([lon, lat]) jako numerowane punkty z nazwami; podkład do wyboru, zoom kółkiem/gładzikiem/przyciskami, klik w punkt lub wiersz listy otwiera opis. */
 async function openHubMap(r) {
   const hs = (r.hikes || []).filter(h => h && !h.del && h.ll && h.ll.length === 2),
     ov = ovBox();
   if (!hs.length) return;
-  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(r.n)}</h3><div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2)"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div class="small" style="margin:0 0 8px;line-height:1.5">${hs.map((h, i) => `<div><b>${i + 1}</b> · ${esc(h.n)}</div>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+  const inCH = r.x > 5.9 && r.x < 10.6 && r.y > 45.8 && r.y < 47.9,
+    SW = l => ({
+      version: 8,
+      sources: {
+        t: {
+          type: "raster",
+          tiles: ["https://wmts.geo.admin.ch/1.0.0/" + l[0] + "/default/current/3857/{z}/{x}/{y}.jpeg"],
+          tileSize: 256,
+          maxzoom: 18,
+          attribution: "© swisstopo"
+        }
+      },
+      layers: [{ id: "t", type: "raster", source: "t" }]
+    }),
+    STY = { osm: "https://tiles.openfreemap.org/styles/liberty", topo: SW(["ch.swisstopo.pixelkarte-farbe"]), air: SW(["ch.swisstopo.swissimage"]) },
+    OPT = [["osm", "Standardowa"]].concat(
+      inCH
+        ? [
+            ["topo", "Topograficzna"],
+            ["air", "Zdjęcia"]
+          ]
+        : []
+    );
+  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(r.n)}</h3>${OPT.length > 1 ? `<div class="fchips" id="hmv" style="margin-bottom:8px">${OPT.map(o => `<button type="button" class="fc2${o[0] === "osm" ? " on" : ""}" data-s="${o[0]}">${o[1]}</button>`).join("")}</div>` : ""}<div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2);touch-action:none;overscroll-behavior:contain"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div id="hml" style="display:flex;flex-direction:column;gap:4px;margin:0 0 10px">${hs.map((h, i) => `<button type="button" class="btn sm" data-i="${i}" style="text-align:left;display:flex;gap:8px;align-items:center;padding:6px 10px"><b style="flex:none;width:20px;height:20px;border-radius:50%;background:#e8432e;color:#fff;font-size:12px;line-height:20px;text-align:center">${i + 1}</b><span style="flex:1">${esc(h.n)}</span></button>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
   $("lclose").onclick = () => {
     try {
       closeAccount();
@@ -190,7 +213,8 @@ async function openHubMap(r) {
   const m = $("trkm");
   try {
     await mlLoad();
-    if (!$("trkmap")) return;
+    const box = $("trkmap");
+    if (!box) return;
     const pts = hs.map(h => h.ll).concat(r.x != null && r.y != null ? [[r.x, r.y]] : []);
     let x0 = 1e9,
       y0 = 1e9,
@@ -204,36 +228,92 @@ async function openHubMap(r) {
     });
     const map = new maplibregl.Map({
       container: "trkmap",
-      style: "https://tiles.openfreemap.org/styles/liberty",
+      style: STY.osm,
       bounds: [
         [x0, y0],
         [x1, y1]
       ],
       fitBoundsOptions: { padding: 60, maxZoom: 13 },
       attributionControl: { compact: true },
+      scrollZoom: false,
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
       maxZoom: 17
     });
     map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    /* Własny zoom kółkiem i gładzikiem (też szczypanie na gładziku = wheel z ctrlKey); okno pod mapą nie przewija się. */
+    box.addEventListener(
+      "wheel",
+      e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 80 : 1,
+          d = -e.deltaY * k * (e.ctrlKey ? 0.01 : 0.004),
+          rc = box.getBoundingClientRect();
+        map.easeTo({ zoom: Math.max(1, Math.min(17, map.getZoom() + d)), around: map.unproject([e.clientX - rc.left, e.clientY - rc.top]), duration: 0 });
+      },
+      { passive: false, capture: true }
+    );
     if (r.x != null && r.y != null) {
       const c = document.createElement("div");
       c.style.cssText = "width:12px;height:12px;border-radius:50%;background:#5f6b7a;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)";
       c.title = r.n;
       new maplibregl.Marker({ element: c }).setLngLat([r.x, r.y]).addTo(map);
     }
-    hs.forEach((h, i) => {
-      const el = document.createElement("div");
-      el.textContent = String(i + 1);
-      el.style.cssText =
-        "width:26px;height:26px;border-radius:50%;background:#e8432e;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 13px/22px system-ui,sans-serif;text-align:center;cursor:pointer";
-      new maplibregl.Marker({ element: el })
+    let pop = null;
+    const show = i => {
+      const h = hs[i];
+      if (pop) pop.remove();
+      pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "270px" })
         .setLngLat(h.ll)
-        .setPopup(new maplibregl.Popup({ offset: 16, closeButton: false }).setText(h.n))
+        .setHTML(
+          `<div style="color:#1b2430;font-size:13px;line-height:1.4"><b>${i + 1}. ${esc(h.n)}</b><div style="opacity:.75;margin:2px 0">${esc([h.d, h.t].filter(Boolean).join(" · "))}</div>${h.o ? `<div>${esc(h.o)}</div>` : ""}</div>`
+        )
         .addTo(map);
+      map.easeTo({ center: h.ll, duration: 350 });
+    };
+    const labs = hs.map((h, i) => {
+      const el = document.createElement("div");
+      el.style.cssText = "display:flex;align-items:center;gap:4px;cursor:pointer";
+      el.innerHTML = `<div style="flex:none;width:26px;height:26px;border-radius:50%;background:#e8432e;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 13px/22px system-ui,sans-serif;text-align:center">${i + 1}</div><span style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.9);color:#1b2430;border-radius:8px;padding:1px 6px;font:600 12px/18px system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)">${esc(h.n)}</span>`;
+      el.onclick = ev => {
+        ev.stopPropagation();
+        show(i);
+      };
+      new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(map);
+      return { sp: el.lastChild, ll: h.ll };
     });
-    m.textContent = "Cele szlaków (położenie przybliżone). Mapa: © OpenStreetMap, OpenFreeMap.";
+    /* Nazwy: pokazuj, dopóki nie nachodzą na siebie ani na inne punkty; po przybliżeniu pojawiają się kolejne. */
+    const lay = () => {
+      const used = labs.map(l => {
+          const p = map.project(l.ll);
+          return { x: p.x - 13, y: p.y - 13, w: 26, h: 26 };
+        }),
+        hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      labs.forEach((l, i) => {
+        l.sp.style.display = "";
+        const p = map.project(l.ll),
+          rc = { x: p.x + 15, y: p.y - 10, w: l.sp.offsetWidth + 4, h: 20 },
+          bad = used.some((u, j) => (j !== i && hit(rc, u)) || (j < i && u.lab && hit(rc, u.lab)));
+        if (bad) l.sp.style.display = "none";
+        else used[i].lab = rc;
+      });
+    };
+    map.on("load", lay);
+    map.on("zoomend", lay);
+    map.on("moveend", lay);
+    document.querySelectorAll("#hml [data-i]").forEach(b => (b.onclick = () => show(+b.dataset.i)));
+    document.querySelectorAll("#hmv .fc2").forEach(
+      b =>
+        (b.onclick = () => {
+          document.querySelectorAll("#hmv .fc2").forEach(x => x.classList.toggle("on", x === b));
+          map.setStyle(STY[b.dataset.s]);
+        })
+    );
+    m.textContent =
+      "Cele szlaków (położenie przybliżone). Kliknij punkt albo pozycję z listy. Mapa: © OpenStreetMap, OpenFreeMap" + (inCH ? ", swisstopo." : ".");
   } catch (e) {
     m.textContent = "Nie udało się wczytać mapy (" + String((e && e.message) || e).slice(0, 60) + ").";
   }
