@@ -91,6 +91,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 export function buildSeo() {
   const S = readFileSync("src/js/data.js", "utf8");
   const D = JSON.parse(S.slice(S.indexOf("{"), S.lastIndexOf("}") + 1));
+  const TR = existsSync("src/trasy.json") ? JSON.parse(readFileSync("src/trasy.json", "utf8")) : {};
   const HOST = "https://" + (existsSync("CNAME") ? readFileSync("CNAME", "utf8").trim() : "mountained.pl");
   const CN = new Intl.DisplayNames(["pl"], { type: "region" });
   const cname = c => { try { return CN.of(c); } catch (e) { return c; } };
@@ -243,10 +244,11 @@ export function buildSeo() {
         k0 = T.indexOf(h),
         prev = T[k0 - 1],
         next = T[k0 + 1];
+      const TRh = TR[p.id + "|" + h.n];
       const facts = [
         ["Trudność", h.d ? `<span class="tag ${dk(h.d)}">${esc(h.d)}</span>` : "brak danych"],
         ["Czas", h.t ? esc(h.t) : "wkrótce"],
-        ...(hgt ? [["Wysokość", hgt + " m n.p.m."]] : []),
+        ...(TRh ? [["Długość", String(TRh.km).replace(".", ",") + " km"], ["Podejście", "↑ " + TRh.up + " m"], ["Najwyższy punkt", TRh.mx + " m n.p.m."]] : hgt ? [["Wysokość", hgt + " m n.p.m."]] : []),
         ...(h.sk ? [["Schronisko", esc(h.sk.replace(/^Schronisko\s*/i, ""))]] : []),
         ...(CATN[h.ct] ? [["Rodzaj", CATN[h.ct]]] : []),
         ["Region", `${flag(p.c0)} ${esc(where)}`]

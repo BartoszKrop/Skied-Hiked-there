@@ -25,13 +25,14 @@ DOBJ.hubs.forEach(h => {
 });
 const data = "const DATA = " + JSON.stringify(DOBJ) + ";";
 const hdesc = JSON.stringify(HD);
+const trasy = existsSync("src/trasy.json") ? rd("src/trasy.json") : "{}"; // trasy szlaków (tools/trasy_import.py), doczytywane dopiero przy otwarciu strony szlaku
 const css = (await transform(rd("src/app.css"), { loader: "css", minify: true, target: ["safari14", "chrome90", "firefox90"], charset: "utf8" })).code;
 
 if (existsSync("assets")) rmSync("assets", { recursive: true });
 mkdirSync("assets");
 const ctry = simplifyCountries(rd("src/countries.json")); // uproszczone przy buildzie (tools/ctry_simplify.mjs)
 const out = {};
-for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry], ["hdesc", "json", hdesc]]) {
+for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry], ["hdesc", "json", hdesc], ["trasy", "json", trasy]]) {
   const fn = `assets/${name}.${hash(body)}.${ext}`; writeFileSync(fn, body); out[name + "." + ext] = fn;
 }
 
@@ -52,7 +53,7 @@ const LANGLOAD = `(function(){var L="";try{L=localStorage.getItem("skibeen.lang"
 
 let html = rd("src/index.html");
 html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"]}">`);
-html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.HDESC_URL="${out["hdesc.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
+html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.HDESC_URL="${out["hdesc.json"]}",window.TRASY_URL="${out["trasy.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
 const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__I18N__"', JSON.stringify(i18n)).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));

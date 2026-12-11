@@ -1053,6 +1053,73 @@ document.addEventListener("click", e => {
   renderSheet();
 });
 
+/* trasy szlaków (src/trasy.json → TRASY_URL): linia, długość, podejście, profil, parkingi, woda; ładowane dopiero przy pierwszej stronie szlaku */
+let TRASY = null;
+function trasyLoad() {
+  if (TRASY || !window.TRASY_URL) return;
+  TRASY = {};
+  fetch(window.TRASY_URL)
+    .then(r => r.json())
+    .then(M => {
+      TRASY = M;
+      if (TRV && $("sheet")) renderSheet();
+    })
+    .catch(() => {});
+}
+const trasa = (r, h) => (TRASY && TRASY[r.id + "|" + h.n]) || null;
+/* rysuje trasę szlaku (linia w kolorze trudności, parkingi P, źródła) na mapie MapLibre; zwraca punkty do dopasowania widoku */
+function trvRoute(map, r, h, marks) {
+  const t = trasa(r, h);
+  if (!t || !t.line || t.line.length < 2) return null;
+  const col = ["#2fbf87", "#e8a93a", "#e0566a"][Math.max(0, DIFF.indexOf(h.d))],
+    draw = () => {
+      ["rt1", "rt0"].forEach(i => map.getLayer(i) && map.removeLayer(i));
+      if (map.getSource("rt")) map.removeSource("rt");
+      map.addSource("rt", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: t.line } } });
+      map.addLayer({
+        id: "rt0",
+        type: "line",
+        source: "rt",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#fff", "line-width": 7, "line-opacity": 0.9 }
+      });
+      map.addLayer({
+        id: "rt1",
+        type: "line",
+        source: "rt",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": col, "line-width": 4 }
+      });
+    };
+  map.loaded() || map.isStyleLoaded() ? draw() : map.once("load", draw);
+  (map._rtm || []).forEach(m => m.remove());
+  map._rtm = [];
+  if (marks)
+    (t.pk || [])
+      .map(c => ["P", c, "Parking"])
+      .concat((t.wt || []).map(c => ["💧", c, "Woda"]))
+      .forEach(([x, c, tt]) => {
+        const e = document.createElement("div");
+        e.className = "rtm" + (x === "P" ? " p" : "");
+        e.title = tt;
+        e.textContent = x;
+        map._rtm.push(new maplibregl.Marker({ element: e }).setLngLat(c).addTo(map));
+      });
+  return t.line;
+}
+/* profil wysokości (SVG) */
+function trvProf(t) {
+  const a = t.prof;
+  if (!a || a.length < 3) return "";
+  const lo = Math.min(...a),
+    hi = Math.max(...a),
+    sp = Math.max(1, hi - lo),
+    W = 300,
+    H = 70,
+    pt = a.map((v, k) => [((k / (a.length - 1)) * W).toFixed(1), (H - 6 - ((v - lo) / sp) * (H - 16)).toFixed(1)]),
+    d = pt.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join(" ");
+  return `<div class="trvk trvprof"><div class="sh"><b>Profil wysokości</b><span class="small">${hi} m ↗ · ${lo} m</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil wysokości szlaku"><path d="${d} L${W} ${H} L0 ${H} Z" class="pf"/><path d="${d}" class="pl"/></svg><div class="small"><span>start</span><span>${t.km.toString().replace(".", ",")} km</span></div><div class="small trvsrc">Trasa © OpenStreetMap · wysokości Open-Meteo · dane przybliżone</div></div>`;
+}
 /* opisy szlaków (pole o) są w osobnym pliku (build.mjs → HDESC_URL), pobierane w tle od razu przy starcie; otwarta karta odświeża się po wczytaniu */
 const HDESC = window.HDESC_URL
   ? fetch(window.HDESC_URL)
@@ -1132,21 +1199,27 @@ function trvHead(r, v, i) {
     CT = { j: "Jezioro", w: "Wodospad", k: "Kanion / skały", p: "Park narodowy" },
     q = RATEH[r.id] && RATEH[r.id][i],
     tile = (b, l) => `<div class="tile"><b>${b}</b><span>${l}</span></div>`;
-  const tiles = [
-    tile(`<span class="d${dfi} hdf">${esc(h.d || "–")}</span>`, "trudność"),
-    tile(esc(h.t || "–"), "czas"),
-    ...(hgt ? [tile(hgt + " m", "wysokość")] : []),
-    ...(q && q.n ? [tile(`★ ${fmtAvg(q.a)}`, plur(q.n, "ocena", "oceny", "ocen"))] : []),
-    ...(h.sk ? [tile(esc(h.sk.replace(/^Schronisko\s*/i, "")), "schronisko")] : []),
-    ...(CT[h.ct] ? [tile(esc(CT[h.ct]), "rodzaj")] : [])
-  ].join("");
+  trasyLoad();
+  const T = trasa(r, h),
+    tiles = [
+      tile(`<span class="d${dfi} hdf">${esc(h.d || "–")}</span>`, "trudność"),
+      tile(esc(h.t || "–"), "czas"),
+      ...(T
+        ? [tile(String(T.km).replace(".", ",") + " km", "długość"), tile("↑ " + T.up + " m", "podejście"), tile(T.mx + " m", "najwyższy punkt")]
+        : hgt
+          ? [tile(hgt + " m", "wysokość")]
+          : []),
+      ...(q && q.n ? [tile(`★ ${fmtAvg(q.a)}`, plur(q.n, "ocena", "oceny", "ocen"))] : []),
+      ...(h.sk ? [tile(esc(h.sk.replace(/^Schronisko\s*/i, "")), "schronisko")] : []),
+      ...(CT[h.ct] ? [tile(esc(CT[h.ct]), "rodzaj")] : [])
+    ].join("");
   const url = trvUrl(r, i),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
   return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="small">${pos + 1} / ${L.length}</span></div>
 <div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${h.n.length > 26 ? "hl2" : h.n.length > 16 ? "hl1" : ""}">${esc(h.n)}</h2><div class="meta">Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div></div></div><div class="trvline d${dfi}"></div>
 <div class="tiles trvt">${tiles}</div>
 <div class="trva">${h.ll && h.ll.length === 2 ? `<button type="button" class="btn" onclick="openHubMap(byId[curId], ${i})">${IC.pin} Mapa</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">Dojazd ↗</a>${url ? `<button type="button" class="btn" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}</div></div>
-${h.ll && h.ll.length === 2 ? `<div class="trvk trvmapw"><div id="trvmap" data-i="${i}"></div><button type="button" class="trvmapgo" onclick="openHubMap(byId[curId], ${i})">Pełna mapa ›</button></div>` : ""}<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : "<i></i>"}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : "<i></i>"}</div>`;
+${h.ll && h.ll.length === 2 ? `<div class="trvk trvmapw"><div id="trvmap" data-i="${i}"></div><button type="button" class="trvmapgo" onclick="openHubMap(byId[curId], ${i})">Pełna mapa ›</button></div>` : ""}${T ? trvProf(T) : ""}<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : "<i></i>"}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : "<i></i>"}</div>`;
 }
 /* „Inne szlaki tutaj”: najpierw ta sama trudność, potem reszta; klik = ich strona (karta szlaku jest wyżej, ta lista na samym dole arkusza) */
 function trvOthers(r, v, i, L) {
@@ -1185,10 +1258,26 @@ async function trvMap() {
       interactive: false,
       attributionControl: false
     });
-    const el = document.createElement("div");
-    el.className = "hmk on";
-    el.innerHTML = `<i class="hmp d${Math.max(0, DIFF.indexOf(h.d))}"></i><span>${esc(h.n)}</span>`;
-    new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(m);
+    const ln = trvRoute(m, r, h, true);
+    if (ln) {
+      let x0 = 1e9,
+        y0 = 1e9,
+        x1 = -1e9,
+        y1 = -1e9;
+      ln.forEach(c => ((x0 = Math.min(x0, c[0])), (x1 = Math.max(x1, c[0])), (y0 = Math.min(y0, c[1])), (y1 = Math.max(y1, c[1]))));
+      m.fitBounds(
+        [
+          [x0, y0],
+          [x1, y1]
+        ],
+        { padding: 28, maxZoom: 14, duration: 0 }
+      );
+    } else {
+      const el = document.createElement("div");
+      el.className = "hmk on";
+      el.innerHTML = `<i class="hmp d${Math.max(0, DIFF.indexOf(h.d))}"></i><span>${esc(h.n)}</span>`;
+      new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(m);
+    }
     box.onclick = () => openHubMap(r, i);
   } catch (e) {
     box.parentNode && box.parentNode.remove();
