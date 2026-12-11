@@ -530,5 +530,18 @@ const DS_EN = {
   "r-vogel": "A cable-car resort above Lake Bohinj with a panorama of the Julian Alps.",
   "r-kranjska-gora": "Slovenia's best-known resort and a World Cup slalom host, with pistes right by the village.",
   "r-cerkno": "A small, well-kept resort in the Cerkno Hills.",
-  "r-rogla": "A family resort on the Pohorje plateau, with cross-country trails too."
+  "r-rogla": "A family resort on the Pohorje plateau, with cross-country trails too.",
+  "h-kranjska-gora":
+    "Slovenia's best-known resort on the way to the Vršič pass, with Lake Jasna, the Zelenci reserve and valleys beneath the walls of the Julian Alps. A good base for short walks and higher peaks.",
+  "h-mojstrana":
+    "A village at the mouth of the Vrata valley, the shortest approach to the north face of Triglav. The Peričnik waterfall and the valley-floor walk fill half a day, and the classic Triglav routes start from here.",
+  "h-trenta":
+    "A high valley at the source of the Soča in the heart of Triglav National Park, with the Mlinarica gorge and the Alpinum Juliana garden. Quieter than Bled, good for easy riverside walks and longer mountain days.",
+  "h-kobarid":
+    "A town on the Soča with a museum of the Isonzo front, Napoleon's bridge and the Kozjak waterfall. A good base for walks along the turquoise river and for trips to Krn.",
+  "h-kamnik":
+    "The Velika Planina pastoral plateau with wooden herders' huts, reached by cable car from the Kamniška Bistrica valley. Gentle walks with views of the Kamnik-Savinja Alps, with crocus fields in spring.",
+  "h-logarska":
+    "The glacial Logar valley (a landscape park) in the Kamnik-Savinja Alps, ringed by rock walls. Flat walks along the valley floor, the Rinka waterfall and the Okrešelj cirque above it. Entry to the valley is paid.",
+  "h-golica": "A Karawanks peak famous for its May daffodil fields, with an easy approach to the hut and views of the Julian Alps. Best in late May."
 };
