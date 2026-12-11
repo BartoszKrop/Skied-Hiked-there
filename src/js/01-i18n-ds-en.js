@@ -543,5 +543,7 @@ const DS_EN = {
     "The Velika Planina pastoral plateau with wooden herders' huts, reached by cable car from the Kamniška Bistrica valley. Gentle walks with views of the Kamnik-Savinja Alps, with crocus fields in spring.",
   "h-logarska":
     "The glacial Logar valley (a landscape park) in the Kamnik-Savinja Alps, ringed by rock walls. Flat walks along the valley floor, the Rinka waterfall and the Okrešelj cirque above it. Entry to the valley is paid.",
-  "h-golica": "A Karawanks peak famous for its May daffodil fields, with an easy approach to the hut and views of the Julian Alps. Best in late May."
+  "h-golica": "A Karawanks peak famous for its May daffodil fields, with an easy approach to the hut and views of the Julian Alps. Best in late May.",
+  "h-jezersko":
+    "A high valley by the Austrian border beneath the northern walls of the Kamnik-Savinja Alps. A quiet walk around Lake Planšarsko or a steep climb to the Češka koča hut."
 };
