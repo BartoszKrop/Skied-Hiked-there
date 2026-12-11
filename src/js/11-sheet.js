@@ -574,7 +574,7 @@ function renderSheet0() {
                 .join(" · ")}</span></div>`;
             })()
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
-    ${!W && r.hikes.some(h => h.ll) ? `<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="offl hkinfo" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></button><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? `<a class="offl" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : `<button type="button" class="offl hkinfo" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></button>`}
+    ${!W && r.hikes.some(h => h.ll) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? `<a class="offl" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
     ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
   $("sclose").onclick = closeSheet;
@@ -687,13 +687,6 @@ function renderSheet0() {
       alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
     }
   };
-  document.querySelectorAll("#sheet .hkinfo").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        openHubLinks(r);
-      })
-  );
   document.querySelectorAll("#sheet .hkmap").forEach(
     b =>
       (b.onclick = e => {
