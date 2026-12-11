@@ -25,7 +25,6 @@ try{var l=location,k=Object.keys(localStorage),nw=!localStorage.getItem("skibeen
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mountained">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
@@ -64,7 +63,7 @@ window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function
 setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
 if(!("serviceWorker" in navigator))sw=1;})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!--@CSS-->
 <header>
   <div class="brand">
