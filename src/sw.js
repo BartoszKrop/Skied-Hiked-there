@@ -1,6 +1,8 @@
-const TC = "sht-tiles", C = "sht-__VER__", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
+const TC = "sht-tiles", C = "sht-__VER__", LC = "sht-lib", I18 = "__I18N__", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
 let tn = 0;
-self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
+// Teksty w innych językach nie są w SHELL (Polacy ich nie pobierają): przy instalacji dociągamy nowy plik tylko dla języka, który był już w starym cache (offline po aktualizacji nie wraca do polskiego).
+const oldLangs = () => caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("sht-v")).map(k => caches.open(k).then(c => c.keys())))).then(L => [...new Set(L.flat().map(q => (q.url.match(/assets\/i18n-(en|de|it)\./) || [])[1]).filter(Boolean))]).catch(() => []);
+self.addEventListener("install", e => { e.waitUntil(Promise.all([caches.open(C), oldLangs()]).then(([c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
@@ -8,9 +10,9 @@ self.addEventListener("fetch", e => {
   const u = new URL(r.url);
   // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl idą zawsze z sieci.
   if (u.origin !== location.origin) {
-    // Biblioteka mapy (MapLibre z jsDelivr, ok. 0,8 MB): z cache od razu, odświeża się z każdą wersją aplikacji.
+    // Biblioteka mapy (MapLibre z jsDelivr, ok. 0,8 MB): z cache od razu, w tle odświeżenie (cache bez wersji aplikacji, więc aktualizacja nie pobiera jej od nowa).
     if (u.hostname === "cdn.jsdelivr.net" && u.pathname.startsWith("/npm/maplibre-gl@")) {
-      e.respondWith(caches.open(LC).then(c => c.match(u.href).then(m => m || fetch(u.href).then(res => { if (res.ok) c.put(u.href, res.clone()); return res; }))));
+      e.respondWith(caches.open(LC).then(c => c.match(u.href).then(m => { const net = fetch(u.href).then(res => { if (res.ok) c.put(u.href, res.clone()); return res; }); if (m) { e.waitUntil(net.catch(() => {})); return m; } return net; })));
       return;
     }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {

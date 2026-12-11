@@ -31,3 +31,4 @@
 
 - „Więcej informacji” na karcie huba (lato) otwiera `openHubLinks(r)` (`14c-track.js`): Google, Komoot, AllTrails, Outdooractive, Mapy.cz, Wikiloc jako linki wyszukiwania po nazwie huba.
 - W okienku punktu mapki huba nazwa jest linkiem: zamyka mapkę, rozwija ten szlak na karcie (`hkOpen`) i przewija do niego (`ix` = indeks szlaku w `r.hikes`).
+- Service worker: MapLibre z jsDelivr w cache `sht-lib` (bez wersji aplikacji, odświeżany w tle); plik tłumaczeń (`assets/i18n-xx`) nie jest w SHELL, ale przy instalacji nowej wersji SW dociąga go dla języka znalezionego w starym cache (`oldLangs` w `src/sw.js`).

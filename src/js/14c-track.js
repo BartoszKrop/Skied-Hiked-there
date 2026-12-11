@@ -340,9 +340,10 @@ async function openHubMap(r) {
 /* „Więcej informacji” huba (lato): wybór — wyszukiwarka oraz popularne aplikacje z trasami i nawigacją (wyszukiwanie po nazwie huba). */
 function openHubLinks(r) {
   const ov = ovBox(),
-    q = encodeURIComponent(r.n),
+    nm = r.n.replace(/\s*\([^)]*\)/g, "").trim() || r.n /* bez dopisków w nawiasach, np. „Zakopane (Tatry)” → „Zakopane” */,
+    q = encodeURIComponent(nm),
     L = [
-      ["Więcej informacji", "https://www.google.com/search?q=" + encodeURIComponent(r.n + " szlaki piesze")],
+      ["Więcej informacji", "https://www.google.com/search?q=" + encodeURIComponent(nm + " szlaki piesze")],
       ["Komoot", "https://www.komoot.com/search?q=" + q],
       ["AllTrails", "https://www.alltrails.com/search?q=" + q],
       ["Outdooractive", "https://www.outdooractive.com/en/search/?q=" + q],

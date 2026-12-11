@@ -48,7 +48,7 @@ html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"
 html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
-const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));
+const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__I18N__"', JSON.stringify(i18n)).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));
 writeFileSync("sw.js", sw);
 
 const kb = f => (readFileSync(f).length / 1024).toFixed(0) + " KB";
