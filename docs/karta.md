@@ -32,3 +32,4 @@
 
 - Małe ośrodki PL/CZ/SK i kontrola linków: `tools/osrodki_sync.py` (`geocode` → przejrzeć `tools/osrodki_nowe.json` → `import`; `links` → `tools/linki_raport.md`). Wymaga internetu, uruchamiane lokalnie.
 - Podział tras wg trudności (zimą, karta ośrodka): pole `d` w danych = km `[zielone, niebieskie, czerwone, czarne]` (OpenSkiMap, dla PL/CH/IT/AT); `pisteTile(r)` w `11-sheet.js` rysuje pasek i procenty, bez `d` kafelka nie ma. Dane liczy `tools/trasy_trudnosc.ipynb` (Colab → `trasy_wynik.json`).
+- Strona szlaku w aplikacji: rozwinięty szlak → klik w nazwę (`.hkn`) → `trvOpen(id, i)` (koniec `11-sheet.js`): ten sam `#sheet` z klasą `.trv`, widoczne tylko elementy `.trvk` (nagłówek `trvHead`: ←hub, kafelki, Mapa/Dojazd/Udostępnij, poprzedni/następny) i jedna rozwinięta karta szlaku; `trvClose` wraca na to samo przewinięcie. `trvUrl` liczy adres publicznej strony tą samą regułą co `tools/seo.mjs` (zmieniasz jedno – zmień drugie).

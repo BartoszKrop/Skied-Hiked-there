@@ -11,6 +11,7 @@ function openSheet1(id) {
   if (curId !== id) {
     hkOpen.clear();
     hkMine.clear();
+    TRV = null;
   }
   curId = id;
   confirmDel = false;
@@ -419,20 +420,22 @@ function renderSheet0() {
   const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length,
     hkTotal = W ? 0 : r.hikes.filter(h => !h.del).length;
   const hkFilt = !W && !RO && store.authed && hkMarked > 0 && hkMarked < hkTotal && hkMine.has(r.id);
+  const trvOn = !W && !!TRV && TRV.id === curId && !!r.hikes[TRV.i] && !r.hikes[TRV.i].del;
   const hikeCards = W
     ? ""
     : hikeOrder(r)
         .map(i => {
           const h = r.hikes[i];
           if (h.del) return "";
+          if (trvOn && TRV.i !== i) return "";
           const d = !!(v && v.done[i]),
             pl = !!(v && v.hp && v.hp[i]);
           if (RO && !d) return "";
-          if (hkFilt && !d && !pl) return "";
+          if (hkFilt && !d && !pl && !trvOn) return "";
           const onlyPlan = !!(v && v.s === "p");
           const dfi = DIFF.indexOf(h.d),
             dfh =
-              !secOn && dfi !== lastDf && r.hikes.length > 3
+              !trvOn && !secOn && dfi !== lastDf && r.hikes.length > 3
                 ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>`
                 : "";
           if (!secOn) lastDf = dfi;
@@ -445,7 +448,7 @@ function renderSheet0() {
           const note = (v && v.hn && v.hn[i]) || "";
           const noteUi = RO ? (note ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>` : "") : d || v ? noteView(note, "h" + i, IC.edit) : "";
           const hk = curId + ":" + i,
-            op = hkOpen.has(hk);
+            op = hkOpen.has(hk) || trvOn;
           const q = RATEH[r.id] && RATEH[r.id][i],
             avg = q && q.n ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
           const myR = d && v.hr && v.hr[i] ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
@@ -494,7 +497,7 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
+      : `<div class="sect${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -544,7 +547,8 @@ function renderSheet0() {
     : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
   const gpill = W && r.g.length ? `<span class="gpill">${esc(r.g[r.g.length - 1])}</span>` : "",
     t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
-  $("sheet").innerHTML = `<div class="grab"></div>
+  $("sheet").classList.toggle("trv", trvOn);
+  $("sheet").innerHTML = `<div class="grab"></div>${trvOn ? trvHead(r, v, TRV.i) : ""}
     ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c
       .split(",")
       .map(c => esc(cname(c)))
@@ -799,8 +803,13 @@ function renderSheet0() {
   );
   document.querySelectorAll("#sheet .hkhead").forEach(
     b =>
-      (b.onclick = () => {
+      (b.onclick = e => {
         const k = curId + ":" + b.dataset.o;
+        if (TRV && TRV.id === curId) return;
+        if (hkOpen.has(k) && e.target.closest(".hkn")) {
+          trvOpen(curId, +b.dataset.o);
+          return;
+        }
         if (hkOpen.has(k)) hkOpen.delete(k);
         else hkOpen.add(k);
         renderSheet();
@@ -1042,3 +1051,99 @@ const HDESC = window.HDESC_URL
       })
       .catch(() => {})
   : Promise.resolve();
+
+/* ===== Strona szlaku w aplikacji: rozwinięty szlak → klik w nazwę. Widok w tym samym arkuszu (#sheet.trv): reszta karty huba ukryta CSS-em,
+   widoczny nagłówek trvHead i jedna, rozwinięta karta szlaku (te same przyciski i zapis co na liście). Wyjście: „←” wraca do huba na to samo miejsce. ===== */
+let TRV = null;
+function trvOpen(id, i) {
+  const sh = $("sheet");
+  TRV = { id, i, back: TRV ? TRV.back : sh ? sh.scrollTop : 0 };
+  renderSheet();
+  if (sh) sh.scrollTop = 0;
+}
+function trvClose() {
+  const b = TRV ? TRV.back : 0;
+  TRV = null;
+  renderSheet();
+  const sh = $("sheet");
+  if (sh) sh.scrollTop = b;
+}
+const trvSlug = s =>
+  String(s)
+    .toLowerCase()
+    .replace(/ł/g, "l")
+    .replace(/ø/g, "o")
+    .replace(/æ/g, "ae")
+    .replace(/ß/g, "ss")
+    .replace(/ð/g, "d")
+    .replace(/þ/g, "th")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 70) || "miejsce";
+/* adres publicznej strony szlaku – ta sama reguła co tools/seo.mjs (kolejność: trudność, potem indeks; powtórki z -2, -3) */
+function trvUrl(r, i) {
+  if (!(DATA.hubs || []).some(h => h.id === r.id) || r.fo) return "";
+  const T = r.hikes
+    .map((h, k) => ({ h, k }))
+    .filter(x => !x.h.del)
+    .sort((a, b) => ((DIFF.indexOf(a.h.d) + 9) % 9) - ((DIFF.indexOf(b.h.d) + 9) % 9) || a.k - b.k);
+  const u = new Set();
+  let out = "";
+  T.forEach(x => {
+    let t = trvSlug(x.h.n.replace(/\(\d+\s*m\)/g, "")),
+      q = 2;
+    const b0 = t;
+    while (u.has(t)) t = b0 + "-" + q++;
+    u.add(t);
+    if (x.k === i) out = t;
+  });
+  return out ? location.origin + "/miejsca/szlaki/" + trvSlug(r.id.replace(/^h-/, "")) + "/" + out + "/" : "";
+}
+function trvHead(r, v, i) {
+  const h = r.hikes[i],
+    L = hikeOrder(r).filter(k => !r.hikes[k].del),
+    pos = L.indexOf(i),
+    prev = L[pos - 1],
+    next = L[pos + 1],
+    dfi = Math.max(0, DIFF.indexOf(h.d)),
+    hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
+    CT = { j: "Jezioro", w: "Wodospad", k: "Kanion / skały", p: "Park narodowy" },
+    q = RATEH[r.id] && RATEH[r.id][i],
+    tile = (b, l) => `<div class="tile"><b>${b}</b><span>${l}</span></div>`;
+  const tiles = [
+    tile(`<span class="d${dfi} hdf">${esc(h.d || "–")}</span>`, "trudność"),
+    tile(esc(h.t || "–"), "czas"),
+    ...(hgt ? [tile(hgt + " m", "wysokość")] : []),
+    ...(q && q.n ? [tile(`★ ${fmtAvg(q.a)}`, plur(q.n, "ocena", "oceny", "ocen"))] : []),
+    ...(h.sk ? [tile(esc(h.sk.replace(/^Schronisko\s*/i, "")), "schronisko")] : []),
+    ...(CT[h.ct] ? [tile(esc(CT[h.ct]), "rodzaj")] : [])
+  ].join("");
+  const url = trvUrl(r, i),
+    nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
+  return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="small">${pos + 1} / ${L.length}</span></div>
+<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${h.n.length > 26 ? "hl2" : h.n.length > 16 ? "hl1" : ""}">${esc(h.n)}</h2><div class="meta">Szlak · ${esc(nm)}</div></div></div>
+<div class="tiles trvt">${tiles}</div>
+<div class="trva">${h.ll && h.ll.length === 2 ? `<button type="button" class="btn" onclick="openHubMap(byId[curId], ${i})">${IC.pin} Mapa</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">Dojazd ↗</a>${url ? `<button type="button" class="btn" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}</div></div>
+<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : "<i></i>"}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : "<i></i>"}</div>`;
+}
+async function trvShare(i) {
+  const r = byId[curId],
+    url = r && trvUrl(r, i);
+  if (!url) return;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: r.hikes[i].n, url });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Skopiowano link do szlaku");
+  } catch (e) {
+    prompt("Link do szlaku:", url);
+  }
+}
