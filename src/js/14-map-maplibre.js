@@ -294,29 +294,47 @@ function mlData() {
 }
 /* Etykiety miast zlewały się z kropkami: chowamy miasto, gdy w pobliżu (ok. 30 px) stoi widoczna kropka ośrodka/huba. */
 function mlCityHide() {
+  clearTimeout(mlCityHide._t);
+  mlCityHide._t = setTimeout(mlCityHideNow, 250);
+}
+function mlCityHideNow() {
   if (!ML || !ML.getLayer("city") || typeof dots === "undefined") return;
   try {
     if (!mlCityHide._f) mlCityHide._f = ML.getFilter("city");
     const z = ML.getZoom();
     if (z < 5) return;
-    const pts = [];
+    const cv = ML.getCanvas(),
+      M = 400,
+      W = (cv.clientWidth || 400) + M,
+      H = (cv.clientHeight || 800) + M,
+      grid = new Map();
     dots.forEach(d => {
-      if (d._show) {
-        const q = ML.project([d.r.x, d.r.y]);
-        pts.push(q);
-      }
+      if (!d._show) return;
+      const q = ML.project([d.r.x, d.r.y]);
+      if (q.x < -M || q.y < -M || q.x > W || q.y > H) return;
+      const k = Math.floor(q.x / 30) + "," + Math.floor(q.y / 30),
+        a = grid.get(k);
+      if (a) a.push(q);
+      else grid.set(k, [q]);
     });
     const names = new Set();
-    ML.querySourceFeatures("omt", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", ["city", "town"]]] }).forEach(f => {
-      const n = f.properties && f.properties.name;
-      if (!n || names.has(n) || !f.geometry || f.geometry.type !== "Point") return;
-      const q = ML.project(f.geometry.coordinates);
-      for (let i = 0; i < pts.length; i++)
-        if (Math.abs(pts[i].x - q.x) < 30 && Math.abs(pts[i].y - q.y) < 30) {
-          names.add(n);
-          break;
-        }
-    });
+    if (grid.size)
+      ML.querySourceFeatures("omt", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", ["city", "town"]]] }).forEach(f => {
+        const n = f.properties && f.properties.name;
+        if (!n || names.has(n) || !f.geometry || f.geometry.type !== "Point") return;
+        const q = ML.project(f.geometry.coordinates);
+        if (q.x < -M || q.y < -M || q.x > W || q.y > H) return;
+        const cx = Math.floor(q.x / 30),
+          cy = Math.floor(q.y / 30);
+        for (let i = -1; i <= 1; i++)
+          for (let j = -1; j <= 1; j++) {
+            const a = grid.get(cx + i + "," + (cy + j));
+            if (a && a.some(p => Math.abs(p.x - q.x) < 30 && Math.abs(p.y - q.y) < 30)) {
+              names.add(n);
+              return;
+            }
+          }
+      });
     const arr = [...names].sort(),
       sig = arr.join("|");
     if (sig === mlCityHide._s) return;
@@ -933,15 +951,22 @@ function mlCountries() {
   if (!CTRY) {
     if (!mlCountries._l && window.CTRY_URL) {
       mlCountries._l = 1;
-      fetch(window.CTRY_URL)
-        .then(r => r.json())
-        .then(j => {
-          CTRY = j;
-          mlCountries();
-        })
-        .catch(() => {
-          mlCountries._l = 0;
-        });
+      let st = 0;
+      const go = () => {
+        if (st++) return;
+        fetch(window.CTRY_URL)
+          .then(r => r.json())
+          .then(j => {
+            CTRY = j;
+            mlCountries();
+          })
+          .catch(() => {
+            mlCountries._l = 0;
+          });
+      };
+      /* 1,1 MB JSON + budowa kafelków obrysów nie może konkurować z pierwszym wczytaniem mapy: czekamy na jej bezczynność (maks. 5 s) */
+      ML.once("idle", () => setTimeout(go, 400));
+      setTimeout(go, 5000);
     }
     return;
   }

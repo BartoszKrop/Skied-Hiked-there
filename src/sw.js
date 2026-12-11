@@ -1,12 +1,17 @@
-const TC = "sht-tiles", C = "sht-__VER__", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
+const TC = "sht-tiles", C = "sht-__VER__", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url);
   // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl idą zawsze z sieci.
   if (u.origin !== location.origin) {
+    // Biblioteka mapy (MapLibre z jsDelivr, ok. 0,8 MB): z cache od razu, odświeża się z każdą wersją aplikacji.
+    if (u.hostname === "cdn.jsdelivr.net" && u.pathname.startsWith("/npm/maplibre-gl@")) {
+      e.respondWith(caches.open(LC).then(c => c.match(u.href).then(m => m || fetch(u.href).then(res => { if (res.ok) c.put(u.href, res.clone()); return res; }))));
+      return;
+    }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
       e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
     }
