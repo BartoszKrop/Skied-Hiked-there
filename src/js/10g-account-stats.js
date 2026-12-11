@@ -416,6 +416,8 @@ function renderStats() {
         ["country", "Według kraju"],
         ["year", "Odwiedzone miejsca według roku"],
         ["sz", "Szarlotki"],
+        ["kgp", "Korona Gór Polski"],
+        ["stamps", "Pieczątki schronisk (test)"],
         ["cprog", "Postęp w krajach"],
         ["plr", "Polskie szlaki"]
       ];
@@ -865,9 +867,13 @@ function renderStats() {
     ? `<div class="card">${rankBody}</div><div class="small" style="margin:-4px 4px 8px">Liczone tylko z publicznych kont, bez nazwisk.</div>`
     : pick === "sz"
       ? szCard()
-      : pick === "groups"
-        ? groupsHtml()
-        : `<div class="card">${rankBody}</div>`;
+      : pick === "kgp"
+        ? kgpCard()
+        : pick === "stamps"
+          ? stampCard()
+          : pick === "groups"
+            ? groupsHtml()
+            : `<div class="card">${rankBody}</div>`;
   const planned = R.filter(r => isPlan(r.id)).length;
   const mx = (L, f) => L.reduce((m, r) => (!m || f(r) > f(m) ? r : m), null),
     shortN = r => esc(r.n.length > 22 ? r.n.slice(0, 21) + "…" : r.n);

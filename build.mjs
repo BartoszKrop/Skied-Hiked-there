@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { transform } from "esbuild";
+import { buildSeo } from "./tools/seo.mjs";
 
 const rd = p => readFileSync(p, "utf8");
 const hash = s => createHash("sha256").update(s).digest("hex").slice(0, 10);
@@ -43,3 +44,4 @@ writeFileSync("sw.js", sw);
 
 const kb = f => (readFileSync(f).length / 1024).toFixed(0) + " KB";
 console.log(appVer, Object.values(out).map(f => f + " " + kb(f)).join(" · "), "· index.html " + kb("index.html"));
+console.log("strony miejsc: " + buildSeo());

@@ -32,6 +32,18 @@ try {
   TCOV = {};
 } // okładki wyjazdów per konto: id → {c, e}
 let store = { mode: "local", ref: null };
+/* źródło pierwszego wejścia (utm_source / ?src= / domena odsyłająca), do statystyk admina; ten sam kod w start/ i miejsca/ */
+try {
+  if (!localStorage.getItem("skibeen.src")) {
+    var q = new URLSearchParams(location.search),
+      s = q.get("utm_source") || q.get("src") || "";
+    if (!s && document.referrer) {
+      var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (h !== location.hostname) s = h;
+    }
+    localStorage.setItem("skibeen.src", (s || "bezposrednio").toLowerCase().slice(0, 40));
+  }
+} catch (e) {}
 const ROU = (location.hash.match(/^#u\/([A-Za-z0-9_-]{3,24})(?:\/[ws])?$/) || [])[1] || "";
 const ROM = (location.hash.match(/^#u\/[A-Za-z0-9_-]{3,24}\/([ws])$/) || [])[1] || "";
 let RO = ROU ? { username: ROU.toLowerCase() } : null;
@@ -228,6 +240,15 @@ async function attachUser(user) {
       is_public: !(r.data && r.data.is_public === false),
       show_notes: !(r.data && r.data.show_notes === false)
     };
+    try {
+      const src = localStorage.getItem("skibeen.src");
+      if (src && localStorage.getItem("skibeen.srcok") !== user.id)
+        sb.from("signup_src")
+          .insert({ user_id: user.id, src })
+          .then(x => {
+            if (!x.error || x.error.code === "23505") localStorage.setItem("skibeen.srcok", user.id);
+          });
+    } catch (e) {}
     store.admin = false;
     try {
       sb.from("admins")

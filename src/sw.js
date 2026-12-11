@@ -19,6 +19,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (u.pathname.startsWith(new URL("prawne/", location).pathname)) return; // regulamin i prywatność: zwykła strona statyczna, bez powłoki aplikacji i ekranu ładowania
+  if (u.pathname.startsWith(new URL("miejsca/", location).pathname)) return; // publiczne strony miejsc (SEO): zwykłe strony statyczne
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {

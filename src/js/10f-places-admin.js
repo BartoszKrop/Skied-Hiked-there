@@ -417,9 +417,10 @@ function openSuggest(q, fix) {
   };
 }
 async function openAdmin() {
-  ovBox().innerHTML = `<div class="card"><h3>Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
   $("lclose").onclick = closeAccount;
   $("anew").onclick = () => openAddPlace(null);
+  adminStats();
   try {
     const ex = await store.sb.from("extra_places").select("id,mode,data,created_at").order("created_at", { ascending: false }).limit(20);
     if (!ex.error && (ex.data || []).length) {
@@ -893,4 +894,36 @@ function openAddPlace(sg) {
       st.textContent = "Nie udało się: " + String((e && e.message) || e).slice(0, 90);
     }
   };
+}
+
+/* panel admina: liczby kont, aktywność, źródła wejść (RPC admin_stats z social14.sql) */
+async function adminStats() {
+  const el = $("astat");
+  if (!el) return;
+  let r;
+  try {
+    r = await store.sb.rpc("admin_stats");
+  } catch (e) {
+    r = { error: e };
+  }
+  if (!$("astat")) return;
+  if (r.error || !r.data) {
+    el.textContent = "Statystyki wymagają uruchomienia social14.sql w Supabase.";
+    return;
+  }
+  const j = r.data,
+    tile = (n, l) => `<div class="ast"><b>${n}</b><span>${l}</span></div>`;
+  const days = [];
+  for (let k = 13; k >= 0; k--) {
+    const d = new Date(Date.now() - k * 864e5),
+      key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"),
+      x = (j.days || []).find(q => q.d === key);
+    days.push({ l: d.getDate(), n: x ? x.n : 0 });
+  }
+  const mx = Math.max(1, ...days.map(d => d.n));
+  el.innerHTML =
+    `<div class="astg">${tile(j.users, "kont")}${tile(j.new7, "nowe, 7 dni")}${tile(j.new30, "nowe, 30 dni")}${tile(j.act1, "aktywni dziś")}${tile(j.act7, "aktywni, 7 dni")}${tile(j.act30, "aktywni, 30 dni")}</div>` +
+    `<div class="small" style="margin:8px 0 4px">Nowe konta, ostatnie 14 dni</div><div class="asbar">${days.map(d => `<i title="${d.n}" style="height:${Math.max(2, Math.round((d.n / mx) * 100))}%"><b>${d.n || ""}</b></i>`).join("")}</div><div class="asbx">${days.map(d => `<span>${d.l}</span>`).join("")}</div>` +
+    `<div class="small" style="margin:10px 0 4px">Skąd przyszli (pierwsze wejście)</div><table>${(j.src || []).map(x => `<tr><td>${esc(x.s)}</td><td class="r">${x.n}</td></tr>`).join("")}<tr><td class="small">nieznane (konta sprzed zbierania)</td><td class="r">${j.srcnone}</td></tr></table>` +
+    `<div class="small" style="margin-top:6px">Publiczne ${j.pub} · prywatne ${j.priv}. „Aktywni” = zapis danych w tym okresie.</div>`;
 }

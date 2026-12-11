@@ -21,3 +21,4 @@
   „Zaproś innych na ten dzień”: mała ikonka osób w nagłówku dnia wyjazdu, obok „＋” (`.tdout` w `.dact`, `outDayBtn` i `outFromTrip` w `16e-outings`;
   po utworzeniu ikonka jest podświetlona i ma licznik osób; dopasowanie po `trip_id` + dacie dnia) → `create_outing` z `ptrip`/`ptday`;
   osoby z wyjazdu (`shared_trips.members`) trafiają do wyjścia automatycznie, tylko właściciel wyjazdu.
+- `social14.sql`: tabela `signup_src` (tylko insert własnego wiersza) i RPC `admin_stats()` (tylko dla `admins`) – kafelki, wykres nowych kont 14 dni i źródła w panelu admina (`adminStats` w `10f-places-admin.js`).

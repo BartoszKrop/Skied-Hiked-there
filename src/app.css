@@ -1550,3 +1550,23 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 @media (hover:hover) and (pointer:fine) and (min-width:2560px) and (min-height:1300px){html{zoom:1.4}}
 @media (hover:hover) and (pointer:fine) and (min-width:3000px) and (min-height:1600px){html{zoom:1.7}}
 @media (hover:hover) and (pointer:fine) and (min-width:3600px) and (min-height:1900px){html{zoom:2}}
+
+/* kolekcje lato: Korona Gór Polski, pieczątki schronisk (09b-crowns.js) */
+.crok{color:var(--ok);font-weight:700}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
+.stp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;cursor:pointer;font-size:12px;line-height:1.2;color:var(--mute)}
+.stp i{width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center}
+.stp i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;opacity:.35}
+.stp.on{color:var(--text)}
+.stp.on i{border:3px double var(--accent);color:var(--accent);transform:rotate(-8deg)}
+.stp.on i svg{opacity:1}
+.stp small{font-size:10px;color:var(--warn)}
+
+/* panel admina: statystyki (adminStats w 10f) */
+.astg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ast{background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column}
+.ast b{font-size:20px;color:var(--text)}.ast span{font-size:11px}
+.asbar{display:flex;align-items:flex-end;gap:3px;height:64px}
+.asbar i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.asbar i b{position:absolute;top:-14px;left:0;right:0;text-align:center;font-size:9px;font-weight:600;color:var(--mute)}
+.asbx{display:flex;gap:3px}.asbx span{flex:1;text-align:center;font-size:9px}

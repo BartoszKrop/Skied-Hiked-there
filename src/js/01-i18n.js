@@ -4532,3 +4532,45 @@ Object.assign(I18N.it, { "＋ Kolejny pobyt": "＋ Un'altra visita" });
 Object.assign(I18N.en, { "e-mail": "email", "Pełny profil": "Full profile" });
 Object.assign(I18N.de, { "e-mail": "E-Mail", "Pełny profil": "Vollständiges Profil" });
 Object.assign(I18N.it, { "e-mail": "email", "Pełny profil": "Profilo completo" });
+Object.assign(I18N.en, {
+  "Korona Gór Polski": "Crown of Polish Mountains",
+  "Pieczątki schronisk (test)": "Mountain hut stamps (test)",
+  "Pieczątki schronisk": "Mountain hut stamps",
+  "(test)": "(test)",
+  "Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.":
+    "The highest peaks of 28 Polish ranges. A peak counts once you tick “Been there” on a trail to it.",
+  "Zdobyte": "Summited",
+  "Pieczątkę dostajesz za odhaczony szlak do schroniska albo zjedzoną tam szarlotkę.":
+    "You get a stamp for a ticked trail to the hut or an apple pie eaten there.",
+  "szarlotka": "apple pie",
+  "Panel admina (statystyki, zgłoszenia)": "Admin panel (stats, reports)"
+});
+Object.assign(I18N.de, {
+  "Korona Gór Polski": "Krone der polnischen Berge",
+  "Pieczątki schronisk (test)": "Hüttenstempel (Test)",
+  "Pieczątki schronisk": "Hüttenstempel",
+  "(test)": "(Test)",
+  "Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.":
+    "Die höchsten Gipfel von 28 polnischen Gebirgen. Ein Gipfel zählt, sobald du bei einem Weg dorthin „War da“ abhakst.",
+  "Zdobyte": "Bestiegen",
+  "Pieczątkę dostajesz za odhaczony szlak do schroniska albo zjedzoną tam szarlotkę.":
+    "Einen Stempel gibt es für einen abgehakten Weg zur Hütte oder einen dort gegessenen Apfelkuchen.",
+  "szarlotka": "Apfelkuchen",
+  "Panel admina (statystyki, zgłoszenia)": "Admin-Bereich (Statistik, Meldungen)"
+});
+Object.assign(I18N.it, {
+  "Korona Gór Polski": "Corona dei monti polacchi",
+  "Pieczątki schronisk (test)": "Timbri dei rifugi (test)",
+  "Pieczątki schronisk": "Timbri dei rifugi",
+  "(test)": "(test)",
+  "Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.":
+    "Le vette più alte di 28 catene polacche. Una vetta conta quando segni “Ci sono stato” su un sentiero che la raggiunge.",
+  "Zdobyte": "Conquistate",
+  "Pieczątkę dostajesz za odhaczony szlak do schroniska albo zjedzoną tam szarlotkę.":
+    "Ricevi un timbro per un sentiero segnato verso il rifugio o una torta di mele mangiata lì.",
+  "szarlotka": "torta di mele",
+  "Panel admina (statystyki, zgłoszenia)": "Pannello admin (statistiche, segnalazioni)"
+});
+Object.assign(I18N.en, { "Zebrane": "Collected" });
+Object.assign(I18N.de, { "Zebrane": "Gesammelt" });
+Object.assign(I18N.it, { "Zebrane": "Raccolti" });

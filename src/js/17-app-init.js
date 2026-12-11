@@ -266,6 +266,23 @@ if (RO && ROM && ROM !== MODE) setTimeout(() => setMode(ROM), 0);
   const ws = () => (document.getElementById("splash") ? setTimeout(ws, 250) : setTimeout(welcomePick, 500));
   setTimeout(ws, 1200);
 }
+/* link z publicznej strony miejsca (miejsca/<slug>/): ?p=<id> → właściwy tryb i karta miejsca, bez ekranu „Od czego zaczynasz?” */
+const PLINK = (() => {
+  try {
+    const p = new URLSearchParams(location.search).get("p");
+    if (!p || RO || !(byIdW[p] || byIdS[p])) return "";
+    localStorage.setItem(LSM, byIdS[p] ? "s" : "w");
+    localStorage.setItem("skibeen.picked", "1");
+    history.replaceState(null, "", location.pathname + location.hash);
+    return p;
+  } catch (e) {
+    return "";
+  }
+})();
+if (PLINK) {
+  const go = () => (document.getElementById("splash") ? setTimeout(go, 250) : (show("mapa"), openSheet(PLINK)));
+  setTimeout(go, 400);
+}
 try {
   if (localStorage.getItem(LSM) !== "w") setMode("s");
 } catch (e) {}

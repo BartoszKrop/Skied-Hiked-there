@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v571", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.b5c7ec41eb.js", "assets/data.22099f52e3.js", "assets/app.b28233dbcc.css", "assets/countries.b033030f21.json"];
+const TC = "sht-tiles", C = "sht-v572", LC = "lib-" + C, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.a179b80c1c.js", "assets/data.49d6fa18b6.js", "assets/app.2de8f36f0e.css", "assets/countries.b033030f21.json"];
 let tn = 0;
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -19,6 +19,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (u.pathname.startsWith(new URL("prawne/", location).pathname)) return; // regulamin i prywatność: zwykła strona statyczna, bez powłoki aplikacji i ekranu ładowania
+  if (u.pathname.startsWith(new URL("miejsca/", location).pathname)) return; // publiczne strony miejsc (SEO): zwykłe strony statyczne
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
