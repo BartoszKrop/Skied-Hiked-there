@@ -914,7 +914,14 @@ function renderStats() {
           "szlaków w tym roku"
         ],
         [favC ? flag(favC) + " " + cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
-        [R.reduce((a, r) => a + (r.hikes || []).filter(h => !h.del).length, 0), "szlaków do zrobienia"],
+        [
+          /* tylko w miejscach, w których byłeś albo które planujesz (wcześniej: cała baza) */
+          R.reduce((a, r) => {
+            const v = visits[r.id];
+            return v ? a + (r.hikes || []).filter((h, i) => !h.del && !(v.done && v.done[i])).length : a;
+          }, 0),
+          "szlaków do zrobienia"
+        ],
         [planned, "w planach"]
       ];
   /* postęp w krajach */

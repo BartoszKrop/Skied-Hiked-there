@@ -35,7 +35,7 @@
 - v519: Pakowanie (`renderPacks`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
   „＋ Nowa lista” pokazuje wybór (`PKNEW`): z szablonu, jednorazowa pusta lub z podpowiedziami.
   Mapa MapLibre: odwiedzone kraje mają lekki kolor trybu (warstwa `vis` pod wodą, stonowany kolor, `mlCountries`, szybko zanika przy przybliżaniu, od zoomu 6.5 brak różnicy;
-  obrysy w `src/countries.json` (Natural Earth 10m, klucz = kod kraju, generuje `tools/countries.py`, build robi `assets/countries.<hash>.json`, ładowany leniwie z `CTRY_URL`;
+  obrysy w `src/countries.json` (Natural Earth 10m, klucz = kod kraju, generuje `tools/countries.py`, build upraszcza je (`tools/ctry_simplify.mjs`, tolerancja 0,05°) i robi `assets/countries.<hash>.json`, ładowany leniwie z `CTRY_URL`;
   po dodaniu nowego kraju do `data.js` wygeneruj plik ponownie)).
   Po zmianie motywu `mlTheme` ponownie nakłada dane (inaczej znikały kropki).
 - v521: tłumaczenie opinii na żądanie: `tlBtn(tekst)` (koniec `10e-opinions.js`) dodaje „Przetłumacz”, gdy `tlLang` rozpozna inny język (PL/EN/DE/IT) niż ustawiony;

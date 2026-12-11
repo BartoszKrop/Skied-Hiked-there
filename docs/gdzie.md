@@ -21,7 +21,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
 | Zakładki, tryb zima/lato | `15-tabs-mode`: `show`, `setMode` |
 | Start aplikacji, instalacja, powitanie | `17-app-init`, `00-boot` (`APPV`) |
-| Tłumaczenia UI | `01-i18n.js` (dopisuj przez `tools/add_translations.py`) |
+| Tłumaczenia UI | teksty `src/i18n/*.json` (dopisuj przez `tools/add_translations.py`), logika `01-i18n.js` (`tr`, `I18P`, `I18C`) |
 | Import Apple Health/GPX | `10h-health-import` |
 
 ## CSS (`src/app.css`, szukaj po komentarzu sekcji)

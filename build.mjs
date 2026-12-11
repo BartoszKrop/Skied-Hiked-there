@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync
 import { createHash } from "node:crypto";
 import { transform } from "esbuild";
 import { buildSeo } from "./tools/seo.mjs";
+import { simplifyCountries } from "./tools/ctry_simplify.mjs";
 
 const rd = p => readFileSync(p, "utf8");
 const hash = s => createHash("sha256").update(s).digest("hex").slice(0, 10);
@@ -21,7 +22,7 @@ const css = (await transform(rd("src/app.css"), { loader: "css", minify: true, t
 
 if (existsSync("assets")) rmSync("assets", { recursive: true });
 mkdirSync("assets");
-const ctry = rd("src/countries.json");
+const ctry = simplifyCountries(rd("src/countries.json")); // uproszczone przy buildzie (tools/ctry_simplify.mjs)
 const out = {};
 for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry]]) {
   const fn = `assets/${name}.${hash(body)}.${ext}`; writeFileSync(fn, body); out[name + "." + ext] = fn;
@@ -34,9 +35,17 @@ for (const L of ["en", "it", "de"]) {
   desc[L] = `assets/desc-${L}.${hash(body)}.json`; writeFileSync(desc[L], body);
 }
 
+// Teksty UI w innych językach: osobny plik na język, wczytywany przed aplikacją tylko dla wybranego (Polacy nie pobierają nic).
+const i18n = {};
+for (const L of ["en", "de", "it"]) {
+  const body = "window.I18X=" + JSON.stringify(JSON.parse(rd(`src/i18n/${L}.json`))) + ";";
+  i18n[L] = `assets/i18n-${L}.${hash(body)}.js`; writeFileSync(i18n[L], body);
+}
+const LANGLOAD = `(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U=${JSON.stringify(i18n)};if(L!=="pl")document.write('<script src="'+U[L]+'"><\\/script>')})()`;
+
 let html = rd("src/index.html");
 html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"]}">`);
-html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
+html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
 const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));
