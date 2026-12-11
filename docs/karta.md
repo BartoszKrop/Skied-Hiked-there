@@ -31,3 +31,4 @@
   chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
 
 - Małe ośrodki PL/CZ/SK i kontrola linków: `tools/osrodki_sync.py` (`geocode` → przejrzeć `tools/osrodki_nowe.json` → `import`; `links` → `tools/linki_raport.md`). Wymaga internetu, uruchamiane lokalnie.
+- Podział tras wg trudności (zimą, karta ośrodka): pole `d` w danych = km `[zielone, niebieskie, czerwone, czarne]` (OpenSkiMap, dla PL/CH/IT/AT); `pisteTile(r)` w `11-sheet.js` rysuje pasek i procenty, bez `d` kafelka nie ma. Dane liczy `tools/trasy_trudnosc.ipynb` (Colab → `trasy_wynik.json`).

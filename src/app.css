@@ -582,7 +582,7 @@ table tr{transition:background .12s}
 .hka{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hka .btn{text-decoration:none;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;padding:5px 10px}.hka .btn .ic{width:14px;height:14px;margin:0}
 #sheet .hike.hk2 .hkdel{position:static}
 .tile.dbt{flex:1 1 180px;min-width:160px}.dbar{display:flex;gap:3px;height:10px;margin:6px 0 7px;border-radius:5px;overflow:hidden}.dbar i{display:block;border-radius:2px}
-.dbl{font-style:normal}.db0{background:#2fbf87}.db1{background:#e8a93a}.db2{background:#e0566a}
+.dbl{font-style:normal}.db0{background:#2fbf87}.db1{background:#e8a93a}.db2{background:#e0566a}.sb0{background:#3bb273}.sb1{background:#2f7be5}.sb2{background:#e0443e}.sb3{background:#1b1f27;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.hkx{animation:none}.hkch{transition:none}}
 
 /* v206: ikony zamiast emoji */

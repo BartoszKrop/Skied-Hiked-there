@@ -362,6 +362,27 @@ function loadDesc() {
     })
     .catch(() => {});
 }
+/* Podział tras wg trudności (r.d = km [zielone, niebieskie, czerwone, czarne], z OpenSkiMap): pasek i procenty */
+function pisteTile(r) {
+  const d = r.d;
+  if (!Array.isArray(d)) return "";
+  const T = d.reduce((a, b) => a + (+b || 0), 0);
+  if (T <= 0) return "";
+  const raw = d.map(v => ((+v || 0) / T) * 100),
+    p = raw.map(Math.floor);
+  let left = 100 - p.reduce((a, b) => a + b, 0);
+  raw
+    .map((v, i) => [v - Math.floor(v), i])
+    .sort((a, b) => b[0] - a[0])
+    .forEach(([, i]) => {
+      if (left-- > 0) p[i]++;
+    });
+  const ic = ["🟢", "🔵", "🔴", "⚫"];
+  return `<div class="tile dbt"><div class="dbar">${p.map((n, k) => (n ? `<i class="sb${k}" style="flex:${d[k]}"></i>` : "")).join("")}</div><span>${p
+    .map((n, k) => (n ? `${ic[k]}&nbsp;${n}%` : ""))
+    .filter(Boolean)
+    .join(" · ")} <em class="dbl">tras wg trudności</em></span></div>`;
+}
 function renderSheet() {
   const sh = $("sheet"),
     k = curId + "|" + MODE,
@@ -552,7 +573,7 @@ function renderSheet0() {
                 .filter(Boolean)
                 .join(" · ")}</span></div>`;
             })()
-    }</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
+    }${W ? pisteTile(r) : ""}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
     <a class="offl" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Oficjalna strona ośrodka" : "Więcej informacji") : "Więcej informacji"} <span>↗</span></a>
     ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;

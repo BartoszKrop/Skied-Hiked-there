@@ -16,3 +16,4 @@
   nowa osobna podstrona potrzebuje takiego samego wyjątku w `src/sw.js`.
   Zmieniając dane, które aplikacja zbiera, lub usługi zewnętrzne, zaktualizuj tę stronę.
 - `tools/sprawdz_wspolrzedne.ipynb` – notatnik Colab do porównania współrzędnych z OSM.
+- `tools/trasy_trudnosc.ipynb` – notatnik Colab: km tras wg trudności z OpenSkiMap (PL/CH/IT/AT).
