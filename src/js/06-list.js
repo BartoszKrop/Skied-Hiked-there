@@ -529,6 +529,7 @@ function initListControls() {
     const id = it.dataset.id;
     if (t && !visits[id]) setStatus(id, "v");
     openSheet(id);
+    if (MODE === "s" && it.dataset.hi != null) trvOpen(id, +it.dataset.hi); /* lista szlaków → strona klikniętego szlaku */
   });
 }
 function emptyFix() {
@@ -849,7 +850,7 @@ function renderHikeList() {
   } else E.sort((x, y) => (y.r.hikes || []).length - (x.r.hikes || []).length || x.r.n.localeCompare(y.r.n, "pl"));
   $("list").innerHTML = E.length
     ? E.map(
-        e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}">
+        e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}" data-hi="${e.i}">
       <div class="flg">${flag(e.r.c.split(",")[0])}</div>
       <div class="t"><b>${esc(e.h.n)}</b><small>${esc(e.r.n)}${wxOn() ? wxChip(e.r) : ""} · <span class="d${DIFF.indexOf(e.h.d)}">${esc(e.h.d)}</span>${e.h.t ? " · " + esc(e.h.t) : ""}${e.done ? " · <span>zrobiony</span> ✓" : ""}${e.my ? ` · <span>moja</span> <span style="color:var(--warn)">★ ${e.my}</span>` : ""}${e.g ? ` · <span>wszyscy</span> <span style="color:var(--warn)">★ ${fmtAvg(e.g.a)}</span> <span>(${e.g.n})</span>` : ""}</small>${hikeFriendsRow(e.r, e.i)}</div>
       <div class="kmb"><b>${e.my ? "★ " + e.my : "–"}</b>moja</div>
