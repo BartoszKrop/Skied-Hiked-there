@@ -200,7 +200,7 @@ async function openHubMap(r) {
           ]
         : []
     );
-  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(r.n)}</h3>${OPT.length > 1 ? `<div class="fchips" id="hmv" style="margin-bottom:8px">${OPT.map(o => `<button type="button" class="fc2${o[0] === "osm" ? " on" : ""}" data-s="${o[0]}">${o[1]}</button>`).join("")}</div>` : ""}<div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2);touch-action:none;overscroll-behavior:contain"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div id="hml" style="display:flex;flex-direction:column;gap:4px;margin:0 0 10px">${hs.map((h, i) => `<button type="button" class="btn sm" data-i="${i}" style="text-align:left;display:flex;gap:8px;align-items:center;padding:6px 10px"><b style="flex:none;width:20px;height:20px;border-radius:50%;background:#e8432e;color:#fff;font-size:12px;line-height:20px;text-align:center">${i + 1}</b><span style="flex:1">${esc(h.n)}</span></button>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(h ? h.n : r.n)}</h3>${OPT.length > 1 ? `<div class="fchips" id="hmv" style="margin-bottom:8px">${OPT.map(o => `<button type="button" class="fc2${o[0] === "osm" ? " on" : ""}" data-s="${o[0]}">${o[1]}</button>`).join("")}</div>` : ""}<div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2);touch-action:none;overscroll-behavior:contain"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div id="hml" style="display:flex;flex-direction:column;gap:4px;margin:0 0 10px">${hs.map((h, i) => `<button type="button" class="btn sm" data-i="${i}" style="text-align:left;display:flex;gap:8px;align-items:center;padding:6px 10px"><b style="flex:none;width:20px;height:20px;border-radius:50%;background:#e8432e;color:#fff;font-size:12px;line-height:20px;text-align:center">${i + 1}</b><span style="flex:1">${esc(h.n)}</span></button>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
   $("lclose").onclick = () => {
     try {
       closeAccount();
@@ -338,12 +338,13 @@ async function openHubMap(r) {
 }
 
 /* „Więcej informacji” huba (lato): wybór — wyszukiwarka oraz popularne aplikacje z trasami i nawigacją (wyszukiwanie po nazwie huba). */
-function openHubLinks(r) {
+function openHubLinks(r, h) {
   const ov = ovBox(),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim() || r.n /* bez dopisków w nawiasach, np. „Zakopane (Tatry)” → „Zakopane” */,
-    q = encodeURIComponent(nm),
+    qs = h ? h.n + " " + nm : nm,
+    q = encodeURIComponent(qs),
     L = [
-      ["Więcej informacji", "https://www.google.com/search?q=" + encodeURIComponent(nm + " szlaki piesze")],
+      ["Więcej informacji", "https://www.google.com/search?q=" + encodeURIComponent(qs + (h ? " szlak" : " szlaki piesze"))],
       ["Komoot", "https://www.komoot.com/search?q=" + q],
       ["AllTrails", "https://www.alltrails.com/search?q=" + q],
       ["Outdooractive", "https://www.outdooractive.com/en/search/?q=" + q],
