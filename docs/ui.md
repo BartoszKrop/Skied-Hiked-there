@@ -33,7 +33,7 @@
   Wymaga `social13.sql` (`trips_notify`, `get_community_km`, `get_place_cat_ratings`).
 - Pułapka: nie nazywaj lokalnych zmiennych `tr` – zasłaniają globalne tłumaczenie `tr()` (w v515–v517 wywalało to widok wyjazdu z rozliczeniem).
 - v519: Pakowanie (`renderPacks`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
-  „＋ Nowa lista” pokazuje wybór (`PKNEW`): z szablonu, jednorazowa pusta lub z podpowiedziami.
+  „＋ Nowa lista” pokazuje wybór (`PKNEW`): z szablonu, jednorazowa pusta lub gotowa lista z `PACK_PRESETS` (`ski`, `lato`, `zima`; `16-trips.js`; lista ma `kind`, podpowiedzi „+” dobierane wg niego).
   Mapa MapLibre: odwiedzone kraje mają lekki kolor trybu (warstwa `vis` pod wodą, stonowany kolor, `mlCountries`, szybko zanika przy przybliżaniu, od zoomu 6.5 brak różnicy;
   obrysy w `src/countries.json` (Natural Earth 10m, klucz = kod kraju, generuje `tools/countries.py`, build upraszcza je (`tools/ctry_simplify.mjs`, tolerancja 0,05°) i robi `assets/countries.<hash>.json`, ładowany leniwie z `CTRY_URL`;
   po dodaniu nowego kraju do `data.js` wygeneruj plik ponownie)).

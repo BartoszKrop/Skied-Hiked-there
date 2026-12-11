@@ -1052,7 +1052,7 @@ function openTripShare(t) {
       try {
         if (!t.shared) {
           const dd = shData(t),
-            defs = new Set([...PACK_DEF_W, ...PACK_DEF]);
+            defs = new Set(Object.values(PACK_PRESETS).flatMap(k => k.items));
           dd.pack = (dd.pack || []).filter(x => !defs.has(x.n));
           const ins = await store.sb.from("shared_trips").insert({ owner: store.uid, owner_name: meName(), members: [], data: dd }).select("*").single();
           if (ins.error) throw ins.error;

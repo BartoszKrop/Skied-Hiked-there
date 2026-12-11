@@ -237,7 +237,6 @@ const tripHike = it => {
   return { r, h };
 };
 const unitT = (t, n) => (t && t.mode === "w" ? plur(n, "ośrodek", "ośrodki", "ośrodków") : plur(n, "szlak", "szlaki", "szlaków"));
-const packDef = m => (m === "w" ? PACK_DEF_W : PACK_DEF);
 const CSYM = { PLN: "zł", EUR: "€", USD: "$", CHF: "CHF", GBP: "£", NOK: "NOK", NZD: "NZ$", ISK: "ISK", KGS: "KGS" },
   CBUILT = ["PLN", "EUR", "USD", "CHF", "GBP", "NOK", "NZD", "ISK"],
   CMAN = ["KGS"];
@@ -440,47 +439,111 @@ async function wxNow(r) {
 function wxNowHtml(r, w) {
   return `${WXI(w.c)} ${Math.round(w.t)}°C${w.d != null && w.d >= 1 ? " · śnieg " + w.d + " cm" : ""}${w.s3 >= 1 ? " · +" + w.s3 + " cm w 3 dni" : ""}${r.e > 0 && MODE === "w" ? ` <span style="opacity:.6">(na ${r.e} m)</span>` : ""}`;
 }
-const PACK_DEF_W = [
-  "Buty narciarskie",
-  "Kask",
-  "Gogle",
-  "Rękawice",
-  "Kurtka narciarska",
-  "Spodnie narciarskie",
-  "Bielizna termoaktywna",
-  "Skarpety narciarskie",
-  "Komin / kominiarka",
-  "Karnet / ski pass",
-  "Krem z filtrem",
-  "Okulary przeciwsłoneczne",
-  "Ciepłe buty na po nartach",
-  "Powerbank",
-  "Ładowarka",
-  "Apteczka",
-  "Dowód / EKUZ",
-  "Gotówka / karta",
-  "Strój na basen / saunę"
-];
-const PACK_DEF = [
-  "Buty trekkingowe",
-  "Kurtka przeciwdeszczowa",
-  "Polar / warstwa ocieplająca",
-  "Czapka i rękawiczki",
-  "Czapka z daszkiem + okulary",
-  "Krem z filtrem",
-  "Bidon / woda",
-  "Powerbank",
-  "Apteczka + plastry",
-  "Czołówka",
-  "Kijki trekkingowe",
-  "Przekąski / batony",
-  "Mapa offline",
-  "Dowód / EKUZ",
-  "Gotówka / karta",
-  "Zapasowe skarpety",
-  "Pokrowiec na plecak",
-  "Ładowarka"
-];
+const PACK_PRESETS = {
+  ski: {
+    name: "Narty",
+    items: [
+      "Ubezpieczenie z NNW i ratownictwem",
+      "Dowód / paszport / EKUZ",
+      "Karnet / ski pass",
+      "Rezerwacja noclegu i wypożyczalni",
+      "Gotówka / karta",
+      "Winiety / łańcuchy na koła (jeśli autem)",
+      "Buty narciarskie",
+      "Narty / deska + kijki (jeśli własne)",
+      "Kask",
+      "Gogle (+ zapasowa szyba)",
+      "Okulary przeciwsłoneczne",
+      "Rękawice (+ zapasowe)",
+      "Kurtka narciarska",
+      "Spodnie narciarskie",
+      "Bielizna termoaktywna",
+      "Warstwa środkowa (polar)",
+      "Skarpety narciarskie",
+      "Komin / kominiarka",
+      "Czapka",
+      "Krem z filtrem",
+      "Pomadka ochronna",
+      "Ogrzewacze do rąk i stóp",
+      "Ciepłe buty na po nartach",
+      "Ubrania na wieczór",
+      "Plecak narciarski",
+      "Ochraniacz na plecy (opcjonalnie)",
+      "Powerbank",
+      "Ładowarka + kabel",
+      "Apteczka + leki osobiste",
+      "Kosmetyki + ręcznik",
+      "Strój na basen / saunę"
+    ]
+  },
+  lato: {
+    name: "Góry latem",
+    items: [
+      "Ubezpieczenie (z ratownictwem górskim)",
+      "Dowód / paszport / EKUZ",
+      "Gotówka / karta",
+      "Rezerwacja schroniska / noclegu",
+      "Prognoza pogody i plan trasy",
+      "Mapa offline + aplikacja Ratunek",
+      "Buty trekkingowe",
+      "Plecak (20–30 l) + pokrowiec przeciwdeszczowy",
+      "Kurtka przeciwdeszczowa",
+      "Polar / warstwa ocieplająca",
+      "Spodnie trekkingowe",
+      "Koszulki szybkoschnące",
+      "Zapasowe skarpety + bielizna",
+      "Czapka i rękawiczki",
+      "Czapka z daszkiem + okulary",
+      "Chusta / komin",
+      "Krem z filtrem",
+      "Środek na komary i kleszcze",
+      "Bidon / woda",
+      "Przekąski / batony / lunch",
+      "Kijki trekkingowe",
+      "Czołówka",
+      "Powerbank + ładowarka",
+      "Apteczka + plastry na odciski",
+      "Folia NRC",
+      "Strój kąpielowy + szybkoschnący ręcznik",
+      "Wkładka do schroniska (jeśli nocleg)"
+    ]
+  },
+  zima: {
+    name: "Góry zimą",
+    items: [
+      "Ubezpieczenie (z ratownictwem górskim)",
+      "Dowód / paszport / EKUZ",
+      "Gotówka / karta",
+      "Prognoza pogody i komunikat lawinowy",
+      "Mapa offline + aplikacja Ratunek",
+      "Buty zimowe z wysoką cholewką",
+      "Raki / raczki",
+      "Czekan (jeśli trasa tego wymaga)",
+      "Kijki z talerzykami",
+      "Stuptuty",
+      "Bielizna termoaktywna",
+      "Warstwa ocieplająca (polar / puch)",
+      "Kurtka hardshell",
+      "Spodnie zimowe / softshell",
+      "Skarpety wełniane + zapasowe",
+      "Czapka + komin",
+      "Rękawice cienkie, grube i zapasowe",
+      "Gogle / okulary (kat. 3–4)",
+      "Krem z filtrem + pomadka",
+      "Plecak + pokrowiec",
+      "Termos z ciepłą herbatą",
+      "Przekąski / batony / lunch",
+      "Czołówka + zapasowe baterie",
+      "Powerbank + ładowarka",
+      "Apteczka + folia NRC",
+      "Ogrzewacze do rąk i stóp",
+      "Zestaw lawinowy: detektor, sonda, łopata (poza szlakiem)",
+      "Ubrania na zmianę do auta"
+    ]
+  }
+};
+const PACK_KIND = m => (m === "w" ? "ski" : PACK_PRESETS[m] ? m : "lato");
+const packDef = m => PACK_PRESETS[PACK_KIND(m)].items;
 function applyTheme() {
   let v = "light";
   try {

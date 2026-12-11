@@ -1161,6 +1161,7 @@ function renderTrips() {
   });
 }
 let PKNEW = false;
+const PACK_ORDER = () => (MODE === "w" ? ["ski", "zima", "lato"] : ["lato", "zima", "ski"]);
 function renderPacks(box, segH) {
   const save = () => scheduleSave(),
     p = PACKS.find(x => x.id === packOpen),
@@ -1169,8 +1170,9 @@ function renderPacks(box, segH) {
       renderTrips();
       $("v-wyjazdy").scrollTop = st;
     };
-  const fresh = (name, items) => {
+  const fresh = (name, items, kind) => {
     const x = { id: newTripId(), mode: MODE, name, items };
+    if (kind) x.kind = kind;
     PACKS.unshift(x);
     packOpen = x.id;
     PKNEW = false;
@@ -1199,7 +1201,12 @@ function renderPacks(box, segH) {
         ? `<div class="card pkpick"><div class="pkph"><b>Nowa lista</b><button type="button" class="pkpx" id="pkpx" aria-label="Zamknij">✕</button></div>
         ${tpls.map(x => `<button type="button" class="pkopt" data-tpl="${esc(x.id)}"><b>${esc(x.name || "Szablon")}</b><span>z szablonu · ${(x.items || []).length} ${tr(plur((x.items || []).length, "rzecz", "rzeczy", "rzeczy"))}</span></button>`).join("")}
         <button type="button" class="pkopt" id="pkone"><b>Jednorazowa, pusta</b><span>nie zapisuje się jako szablon</span></button>
-        <button type="button" class="pkopt" id="pksug"><b>Jednorazowa z podpowiedzianymi rzeczami</b><span>typowy zestaw na start</span></button></div>`
+        ${PACK_ORDER()
+          .map(
+            k =>
+              `<button type="button" class="pkopt" data-pre="${k}"><b>${tr(PACK_PRESETS[k].name)}</b><span>gotowa lista · ${PACK_PRESETS[k].items.length} ${tr(plur(PACK_PRESETS[k].items.length, "rzecz", "rzeczy", "rzeczy"))}</span></button>`
+          )
+          .join("")}</div>`
         : `<button class="btn pri" id="pknew0" style="width:100%;margin-top:6px">＋ Nowa lista</button>`) +
       `<div class="pksec">Moje szablony</div>` +
       (tpls.length ? tpls.map(card).join("") : `<div class="small pkhint">Szablon to gotowy zestaw rzeczy, który wybierzesz przy każdej nowej liście.</div>`) +
@@ -1215,12 +1222,17 @@ function renderPacks(box, segH) {
         rr();
       };
     if ($("pkone")) $("pkone").onclick = () => fresh(defName(), []);
-    if ($("pksug"))
-      $("pksug").onclick = () =>
-        fresh(
-          defName(),
-          packDef(MODE).map(n => ({ id: newTripId(), n, ok: false }))
-        );
+    box.querySelectorAll(".pkopt[data-pre]").forEach(
+      b =>
+        (b.onclick = () => {
+          const k = b.dataset.pre;
+          fresh(
+            tr(PACK_PRESETS[k].name),
+            PACK_PRESETS[k].items.map(n => ({ id: newTripId(), n, ok: false })),
+            k
+          );
+        })
+    );
     box.querySelectorAll(".pkopt[data-tpl]").forEach(
       b =>
         (b.onclick = () => {
@@ -1256,8 +1268,8 @@ function renderPacks(box, segH) {
     ${p.items.map(x => (p.tpl ? `<div class="frow"><span style="flex:1;min-width:0;padding:6px 0">${esc(x.n)}</span><button class="tdel pkdl" data-id="${esc(x.id)}" title="Usuń">${IC.trash}</button></div>` : `<div class="frow"><label style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;padding:4px 0"><input type="checkbox" class="pki" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""} style="width:20px;height:20px"> <span style="${x.ok ? "text-decoration:line-through;opacity:.55" : ""}">${esc(x.n)}</span></label><button class="tdel pkdl" data-id="${esc(x.id)}" title="Usuń">${IC.trash}</button></div>`)).join("") || `<div class="small" style="margin:8px 0">Lista jest pusta. Dodaj rzeczy poniżej.</div>`}
     <div style="display:flex;gap:6px;margin:12px 0"><input id="pkn" class="lin" placeholder="Dodaj własną rzecz…" style="flex:1"><button class="btn pri" id="pkadd">Dodaj</button></div>
     ${
-      packDef(p.mode).some(d => !p.items.some(x => x.n === d))
-        ? `<div class="small" style="margin:4px 0">Podpowiedzi:</div><div style="display:flex;gap:6px;flex-wrap:wrap">${packDef(p.mode)
+      packDef(p.kind || p.mode).some(d => !p.items.some(x => x.n === d))
+        ? `<div class="small" style="margin:4px 0">Podpowiedzi:</div><div style="display:flex;gap:6px;flex-wrap:wrap">${packDef(p.kind || p.mode)
             .filter(d => !p.items.some(x => x.n === d))
             .map(d => `<button class="btn sm pkq" data-n="${esc(d)}">+ ${esc(d)}</button>`)
             .join("")}</div>`
