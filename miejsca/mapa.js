@@ -12,7 +12,9 @@ m.touchZoomRotate.disableRotation();m.addControl(new maplibregl.NavigationContro
 if(!one&&!D.f)m.fitBounds([[x0,y0],[x1,y1]],{padding:{top:50,bottom:40,left:60,right:70},maxZoom:13,duration:0});
 if(D.f)m.jumpTo({center:D.f,zoom:13});
 new maplibregl.Marker({element:pin("hub","",D.hn)}).setLngLat(D.h).addTo(m);
-pts.forEach(function(p){var e=pin((p.c||"")+(p.on?" on":""),p.i,p.on||D.f?p.n:"");if(p.u){e.style.cursor="pointer";e.title=p.n;e.onclick=function(){location.href=p.u}}new maplibregl.Marker({element:e,anchor:"left",offset:[-12,0]}).setLngLat(p.l).addTo(m)});
+var card=document.getElementById("mapcard"),pins=[];
+function sel(p,e){pins.forEach(function(x){x.classList.toggle("sel",x===e)});if(!card||!p.u)return;card.innerHTML='<button type="button" class="mcx" aria-label="Zamknij">✕</button><b>'+p.i+". "+p.n+'</b><span class="mcm"><span class="tag '+p.c+'">'+(p.d||"")+'</span>'+(p.t?" · "+p.t:"")+'</span><a class="mcgo" href="'+p.u+'">Zobacz szlak →</a>';card.classList.add("on");card.querySelector(".mcx").onclick=function(){card.classList.remove("on");sel({},null)};m.easeTo({center:p.l,duration:350})}
+pts.forEach(function(p){var e=pin((p.c||"")+(p.on?" on":""),p.i,p.on||D.f?p.n:"");if(p.u){e.style.cursor="pointer";e.title=p.n;e.onclick=function(ev){ev.stopPropagation();sel(p,e)}}pins.push(e);new maplibregl.Marker({element:e,anchor:"left",offset:[-12,0]}).setLngLat(p.l).addTo(m)});
 }).catch(function(){box.querySelector(".mph").textContent="Nie udało się wczytać mapy."})}
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:"200px"});io.observe(box)}else go();
 })();

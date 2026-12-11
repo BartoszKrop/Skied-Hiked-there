@@ -172,11 +172,18 @@ async function openTrack(rid, title) {
 }
 
 /* Mapka huba: cele szlaków z polem `ll` ([lon, lat]) jako numerowane punkty z nazwami; podkład do wyboru, zoom kółkiem/gładzikiem/przyciskami, klik w punkt lub wiersz listy otwiera opis. */
-async function openHubMap(r) {
+/* Mapa szlaków huba (lato): punkty celów (pole ll) w kolorach trudności jak na karcie, ✓ = byłem, przerywana obwódka = planuję.
+   Filtr trudności, lista pod mapą (klik = pokaż na mapie), okienko z opisem i „Otwórz na karcie” / „Dojazd”. focus = indeks szlaku do pokazania od razu. */
+async function openHubMap(r, focus) {
   const ix = [],
     hs = (r.hikes || []).filter((h, k) => (h && !h.del && h.ll && h.ll.length === 2 ? ix.push(k) : 0)),
-    ov = ovBox();
+    ov = ovBox(),
+    v = visits[r.id] || {},
+    total = (r.hikes || []).filter(h => h && !h.del).length;
   if (!hs.length) return;
+  const dk = h => Math.max(0, DIFF.indexOf(h.d)),
+    st = i => (v.done && v.done[ix[i]] ? "v" : v.hp && v.hp[ix[i]] ? "p" : ""),
+    HM = { f: -1, sel: -1 };
   const inCH = r.x > 5.9 && r.x < 10.6 && r.y > 45.8 && r.y < 47.9,
     SW = l => ({
       version: 8,
@@ -200,8 +207,25 @@ async function openHubMap(r) {
           ]
         : []
     );
-  ov.innerHTML = `<div class="card" style="max-width:640px"><h3>${esc(r.n)}</h3>${OPT.length > 1 ? `<div class="fchips" id="hmv" style="margin-bottom:8px">${OPT.map(o => `<button type="button" class="fc2${o[0] === "osm" ? " on" : ""}" data-s="${o[0]}">${o[1]}</button>`).join("")}</div>` : ""}<div id="trkmap" style="height:min(60vh,500px);border-radius:12px;overflow:hidden;background:var(--bg2);touch-action:none;overscroll-behavior:contain"></div><div class="small" id="trkm" style="min-height:16px;margin:6px 0">Wczytuję mapę…</div><div id="hml" style="display:flex;flex-direction:column;gap:4px;margin:0 0 10px">${hs.map((h, i) => `<button type="button" class="btn sm" data-i="${i}" style="text-align:left;display:flex;gap:8px;align-items:center;padding:6px 10px"><b style="flex:none;width:20px;height:20px;border-radius:50%;background:#e8432e;color:#fff;font-size:12px;line-height:20px;text-align:center">${i + 1}</b><span style="flex:1">${esc(h.n)}</span></button>`).join("")}</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
-  $("lclose").onclick = () => {
+  const cnt = [0, 1, 2].map(k => hs.filter(h => dk(h) === k).length);
+  const pinHtml = (h, i) => `<i class="hmp d${dk(h)}${st(i) === "v" ? " ok" : st(i) === "p" ? " pl" : ""}">${i + 1}</i>`;
+  ov.innerHTML = `<div class="card hmc"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)}</h3><div class="sub">Mapa szlaków · ${hs.length === total ? total + " " + plur(total, "szlak", "szlaki", "szlaków") : hs.length + " z " + total + " szlaków ma punkt na mapie"}</div>
+<div class="hmbar"><div class="fchips" id="hmf">${[
+    `<button type="button" class="fc2 on" data-f="-1">Wszystkie</button>`,
+    ...[0, 1, 2]
+      .filter(k => cnt[k])
+      .map(k => `<button type="button" class="fc2" data-f="${k}"><i class="hmdot d${k}"></i>${["Łatwe", "Średnie", "Trudne"][k]} ${cnt[k]}</button>`)
+  ].join(
+    ""
+  )}</div>${OPT.length > 1 ? `<div class="fchips" id="hmv">${OPT.map(o => `<button type="button" class="fc2${o[0] === "osm" ? " on" : ""}" data-s="${o[0]}">${o[1]}</button>`).join("")}</div>` : ""}</div>
+<div id="trkmap" class="hmmap"></div><div class="small hmlg" id="trkm">Wczytuję mapę…</div>
+<div id="hml" class="hml">${hs
+    .map(
+      (h, i) =>
+        `<button type="button" class="hmr" data-i="${i}">${pinHtml(h, i)}<span class="hmn"><b>${esc(h.n)}</b><span class="hkm"><span class="d${dk(h)} hdf">${esc(h.d || "")}</span>${h.t ? `<span class="hkti">${IC.clock}${esc(h.t)}</span>` : ""}</span></span>${st(i) === "v" ? `<span class="hms ok">✓ Byłem</span>` : st(i) === "p" ? `<span class="hms pl">Planuję</span>` : ""}</button>`
+    )
+    .join("")}</div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  const shut = () => {
     try {
       closeAccount();
     } catch (e) {}
@@ -211,30 +235,39 @@ async function openHubMap(r) {
       o.classList.remove("in", "out");
     }
   };
+  $("lclose").onclick = shut;
+  $("hmx").onclick = shut;
   const m = $("trkm");
   try {
     await mlLoad();
     const box = $("trkmap");
     if (!box) return;
-    const pts = hs.map(h => h.ll).concat(r.x != null && r.y != null ? [[r.x, r.y]] : []);
-    let x0 = 1e9,
-      y0 = 1e9,
-      x1 = -1e9,
-      y1 = -1e9;
-    pts.forEach(c => {
-      x0 = Math.min(x0, c[0]);
-      x1 = Math.max(x1, c[0]);
-      y0 = Math.min(y0, c[1]);
-      y1 = Math.max(y1, c[1]);
-    });
+    const bb = L => {
+      let x0 = 1e9,
+        y0 = 1e9,
+        x1 = -1e9,
+        y1 = -1e9;
+      L.forEach(c => {
+        x0 = Math.min(x0, c[0]);
+        x1 = Math.max(x1, c[0]);
+        y0 = Math.min(y0, c[1]);
+        y1 = Math.max(y1, c[1]);
+      });
+      return x1 - x0 < 0.004 && y1 - y0 < 0.004
+        ? [
+            [x0 - 0.02, y0 - 0.015],
+            [x1 + 0.02, y1 + 0.015]
+          ]
+        : [
+            [x0, y0],
+            [x1, y1]
+          ];
+    };
     const map = new maplibregl.Map({
       container: "trkmap",
       style: STY.osm,
-      bounds: [
-        [x0, y0],
-        [x1, y1]
-      ],
-      fitBoundsOptions: { padding: 60, maxZoom: 13 },
+      bounds: bb(hs.map(h => h.ll).concat(r.x != null && r.y != null ? [[r.x, r.y]] : [])),
+      fitBoundsOptions: { padding: { top: 40, bottom: 30, left: 30, right: 90 }, maxZoom: 13 },
       attributionControl: { compact: true },
       scrollZoom: false,
       dragRotate: false,
@@ -259,70 +292,97 @@ async function openHubMap(r) {
     );
     if (r.x != null && r.y != null) {
       const c = document.createElement("div");
-      c.style.cssText = "width:12px;height:12px;border-radius:50%;background:#5f6b7a;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)";
+      c.className = "hmhub";
       c.title = r.n;
       new maplibregl.Marker({ element: c }).setLngLat([r.x, r.y]).addTo(map);
     }
     let pop = null;
-    const show = i => {
+    const openOnCard = i => {
+      hkOpen.add(r.id + ":" + ix[i]);
+      shut();
+      renderSheet();
+      const hd = document.querySelector('#sheet .hkhead[data-o="' + ix[i] + '"]');
+      if (hd) hd.scrollIntoView({ block: "center" });
+    };
+    const mark = i => {
+      HM.sel = i;
+      labs.forEach((l, k) => l.el.classList.toggle("on", k === i));
+      document.querySelectorAll("#hml .hmr").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    };
+    const show = (i, fly) => {
       const h = hs[i];
       if (pop) pop.remove();
-      pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "270px" })
+      mark(i);
+      const nav = "https://www.google.com/maps/dir/?api=1&destination=" + h.ll[1] + "," + h.ll[0];
+      pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "280px", className: "hmpop" })
         .setLngLat(h.ll)
         .setHTML(
-          `<div style="color:#1b2430;font-size:13px;line-height:1.4"><a href="#" class="hmgo" style="color:#1b64c8;font-weight:700;text-decoration:underline">${i + 1}. ${esc(h.n)}</a><div style="opacity:.75;margin:2px 0">${esc([h.d, h.t].filter(Boolean).join(" · "))}</div>${h.o ? `<div>${esc(h.o)}</div>` : ""}</div>`
+          `<div class="hmpc"><b>${i + 1}. ${esc(h.n)}</b><span class="hkm"><span class="d${dk(h)} hdf">${esc(h.d || "")}</span>${h.t ? `<span class="hkti">${IC.clock}${esc(h.t)}</span>` : ""}${st(i) === "v" ? `<span class="hms ok">✓ Byłem</span>` : st(i) === "p" ? `<span class="hms pl">Planuję</span>` : ""}</span>${h.o ? `<p>${esc(descTr(h.o) || h.o)}</p>` : ""}${h.sk ? `<p class="hmsk">${esc(h.sk)}</p>` : ""}<div class="hmpa"><button type="button" class="btn sm pri hmgo">Szczegóły</button><a class="btn sm" href="${nav}" target="_blank" rel="noopener">Dojazd ↗</a></div></div>`
         )
         .addTo(map);
+      pop.on("close", () => {
+        if (HM.sel === i) mark(-1);
+      });
       const go = pop.getElement().querySelector(".hmgo");
-      if (go)
-        go.onclick = ev => {
-          ev.preventDefault();
-          hkOpen.add(r.id + ":" + ix[i]);
-          try {
-            closeAccount();
-          } catch (e) {}
-          const o = $("acctov");
-          if (o) {
-            o.style.display = "none";
-            o.classList.remove("in", "out");
-          }
-          renderSheet();
-          const hd = document.querySelector('#sheet .hkhead[data-o="' + ix[i] + '"]');
-          if (hd) hd.scrollIntoView({ block: "center" });
-        };
-      map.easeTo({ center: h.ll, duration: 350 });
+      if (go) go.onclick = () => openOnCard(i);
+      if (fly) map.easeTo({ center: h.ll, zoom: Math.max(map.getZoom(), 12), offset: [0, -70], duration: 400 });
+      else map.easeTo({ center: h.ll, offset: [0, -70], duration: 350 });
     };
     const labs = hs.map((h, i) => {
       const el = document.createElement("div");
-      el.style.cssText = "display:flex;align-items:center;gap:4px;cursor:pointer";
-      el.innerHTML = `<div style="flex:none;width:26px;height:26px;border-radius:50%;background:#e8432e;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 13px/22px system-ui,sans-serif;text-align:center">${i + 1}</div><span style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.9);color:#1b2430;border-radius:8px;padding:1px 6px;font:600 12px/18px system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)">${esc(h.n)}</span>`;
+      el.className = "hmk";
+      el.innerHTML = pinHtml(h, i) + `<span>${esc(h.n)}</span>`;
       el.onclick = ev => {
         ev.stopPropagation();
         show(i);
       };
-      new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(map);
-      return { sp: el.lastChild, ll: h.ll };
+      const mk = new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(map);
+      return { el, sp: el.lastChild, ll: h.ll, mk, k: dk(h) };
     });
     /* Nazwy: pokazuj, dopóki nie nachodzą na siebie ani na inne punkty; po przybliżeniu pojawiają się kolejne. */
     const lay = () => {
-      const used = labs.map(l => {
+      const vis = labs.map(l => HM.f < 0 || l.k === HM.f),
+        used = labs.map((l, i) => {
+          if (!vis[i]) return null;
           const p = map.project(l.ll);
           return { x: p.x - 13, y: p.y - 13, w: 26, h: 26 };
         }),
-        hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+        hit = (a, b) => a && b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
       labs.forEach((l, i) => {
+        l.el.style.display = vis[i] ? "" : "none";
+        if (!vis[i]) return;
         l.sp.style.display = "";
         const p = map.project(l.ll),
           rc = { x: p.x + 15, y: p.y - 10, w: l.sp.offsetWidth + 4, h: 20 },
-          bad = used.some((u, j) => (j !== i && hit(rc, u)) || (j < i && u.lab && hit(rc, u.lab)));
-        if (bad) l.sp.style.display = "none";
+          bad = used.some((u, j) => (j !== i && hit(rc, u)) || (j < i && u && u.lab && hit(rc, u.lab)));
+        if (bad && i !== HM.sel) l.sp.style.display = "none";
         else used[i].lab = rc;
       });
     };
-    map.on("load", lay);
+    map.on("load", () => {
+      lay();
+      if (focus != null && ix.indexOf(focus) >= 0) show(ix.indexOf(focus), true);
+    });
     map.on("zoomend", lay);
     map.on("moveend", lay);
-    document.querySelectorAll("#hml [data-i]").forEach(b => (b.onclick = () => show(+b.dataset.i)));
+    document.querySelectorAll("#hml .hmr").forEach(
+      b =>
+        (b.onclick = () => {
+          const i = +b.dataset.i;
+          if (HM.sel === i) openOnCard(i);
+          else show(i, true);
+        })
+    );
+    document.querySelectorAll("#hmf .fc2").forEach(
+      b =>
+        (b.onclick = () => {
+          HM.f = +b.dataset.f;
+          document.querySelectorAll("#hmf .fc2").forEach(x => x.classList.toggle("on", x === b));
+          document.querySelectorAll("#hml .hmr").forEach(x => (x.style.display = HM.f < 0 || dk(hs[+x.dataset.i]) === HM.f ? "" : "none"));
+          if (pop && HM.sel >= 0 && HM.f >= 0 && dk(hs[HM.sel]) !== HM.f) pop.remove();
+          lay();
+        })
+    );
     document.querySelectorAll("#hmv .fc2").forEach(
       b =>
         (b.onclick = () => {
@@ -330,8 +390,9 @@ async function openHubMap(r) {
           map.setStyle(STY[b.dataset.s]);
         })
     );
-    m.textContent =
-      "Cele szlaków (położenie przybliżone). Kliknij punkt albo pozycję z listy. Mapa: © OpenStreetMap, OpenFreeMap" + (inCH ? ", swisstopo." : ".");
+    m.innerHTML =
+      `<span class="hmlk"><i class="hmp d0 ok">✓</i>byłem</span><span class="hmlk"><i class="hmp d0 pl"></i>planuję</span><span class="hmlk"><i class="hmhub"></i>${esc(r.n)}</span>` +
+      `<span class="hmat">Punkty przybliżone · © OpenStreetMap, OpenFreeMap${inCH ? ", swisstopo" : ""}</span>`;
   } catch (e) {
     m.textContent = "Nie udało się wczytać mapy (" + String((e && e.message) || e).slice(0, 60) + ").";
   }

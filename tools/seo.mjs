@@ -6,6 +6,7 @@
 // Treść tylko z danych (ds, o, t, d, sk, ll). Przycisk → /?p=<id> (karta w aplikacji).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 
+const FILTER_JS = `<script>(function(){var b=document.querySelectorAll(".flt button");b.forEach(function(x){x.onclick=function(){var f=x.getAttribute("data-f");b.forEach(function(y){y.classList.toggle("on",y===x)});document.querySelectorAll("[data-grp]").forEach(function(g){g.style.display=!f||g.getAttribute("data-grp")===f?"":"none"})}})})()</script>`;
 const SRC_SNIP = `<script>try{if(!localStorage.getItem("skibeen.src")){var q=new URLSearchParams(location.search),s=q.get("utm_source")||q.get("src")||"";if(!s&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\\./,"");if(h!==location.hostname)s=h}localStorage.setItem("skibeen.src",(s||"bezposrednio").toLowerCase().slice(0,40))}}catch(e){}</script>
 `;
 
@@ -24,14 +25,16 @@ m.touchZoomRotate.disableRotation();m.addControl(new maplibregl.NavigationContro
 if(!one&&!D.f)m.fitBounds([[x0,y0],[x1,y1]],{padding:{top:50,bottom:40,left:60,right:70},maxZoom:13,duration:0});
 if(D.f)m.jumpTo({center:D.f,zoom:13});
 new maplibregl.Marker({element:pin("hub","",D.hn)}).setLngLat(D.h).addTo(m);
-pts.forEach(function(p){var e=pin((p.c||"")+(p.on?" on":""),p.i,p.on||D.f?p.n:"");if(p.u){e.style.cursor="pointer";e.title=p.n;e.onclick=function(){location.href=p.u}}new maplibregl.Marker({element:e,anchor:"left",offset:[-12,0]}).setLngLat(p.l).addTo(m)});
+var card=document.getElementById("mapcard"),pins=[];
+function sel(p,e){pins.forEach(function(x){x.classList.toggle("sel",x===e)});if(!card||!p.u)return;card.innerHTML='<button type="button" class="mcx" aria-label="Zamknij">✕</button><b>'+p.i+". "+p.n+'</b><span class="mcm"><span class="tag '+p.c+'">'+(p.d||"")+'</span>'+(p.t?" · "+p.t:"")+'</span><a class="mcgo" href="'+p.u+'">Zobacz szlak →</a>';card.classList.add("on");card.querySelector(".mcx").onclick=function(){card.classList.remove("on");sel({},null)};m.easeTo({center:p.l,duration:350})}
+pts.forEach(function(p){var e=pin((p.c||"")+(p.on?" on":""),p.i,p.on||D.f?p.n:"");if(p.u){e.style.cursor="pointer";e.title=p.n;e.onclick=function(ev){ev.stopPropagation();sel(p,e)}}pins.push(e);new maplibregl.Marker({element:e,anchor:"left",offset:[-12,0]}).setLngLat(p.l).addTo(m)});
 }).catch(function(){box.querySelector(".mph").textContent="Nie udało się wczytać mapy."})}
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:"200px"});io.observe(box)}else go();
 })();`;
 
 const CSS = `@font-face{font-family:"BS";font-weight:900;font-display:swap;src:url(/start/fonts/big-shoulders-display-latin-ext-900-normal.woff2) format("woff2")}
-:root{--bg:#eef4fb;--ink:#0f2a4a;--mute:#5b7393;--line:rgba(15,42,74,.12);--paper:#fff;--acc:#1e78e6;--e:#2e9d5b;--m:#d98a12;--h:#d6452f;--sh:0 1px 2px rgba(15,42,74,.06),0 4px 14px rgba(15,42,74,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1724;--ink:#e6eef8;--mute:#8ea3bd;--line:rgba(230,238,248,.1);--paper:#152234;--acc:#5aa2ff;--sh:none}}
+:root{--bg:#eef4fb;--ink:#0f2a4a;--mute:#5b7393;--line:rgba(15,42,74,.12);--paper:#fff;--acc:#1e78e6;--e:#2fbf87;--m:#e8a93a;--h:#e0566a;--et:#0a7a56;--mt:#8a5600;--ht:#b02a3b;--eb:rgba(15,158,114,.13);--mb:rgba(184,116,0,.13);--hb:rgba(209,56,74,.11);--sh:0 1px 2px rgba(15,42,74,.06),0 4px 14px rgba(15,42,74,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1724;--ink:#e6eef8;--mute:#8ea3bd;--line:rgba(230,238,248,.1);--paper:#152234;--acc:#5aa2ff;--sh:none;--et:#6ff0bb;--mt:#ffd27f;--ht:#ff97a2;--eb:rgba(56,224,160,.15);--mb:rgba(255,198,92,.15);--hb:rgba(255,111,125,.16)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:780px;margin:0 auto;padding:14px 16px 56px}a{color:var(--acc)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:14px}.top a{text-decoration:none;font-weight:700;color:var(--ink)}.top a+a{color:var(--acc);font-weight:600}
@@ -43,7 +46,13 @@ h2{font-size:17px;margin:30px 0 10px;display:flex;align-items:center;gap:8px}h2 
 .lede{font-size:17px;margin:14px 0}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:13px 20px;border-radius:10px;margin:6px 0}
 .d{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.d.e{background:var(--e)}.d.m{background:var(--m)}.d.h{background:var(--h)}.d.x{background:var(--mute)}
-.lv{font-weight:700}.lv.e{color:var(--e)}.lv.m{color:var(--m)}.lv.h{color:var(--h)}
+.tag{display:inline-block;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:4px;line-height:1.5}.tag.e{background:var(--eb);color:var(--et)}.tag.m{background:var(--mb);color:var(--mt)}.tag.h{background:var(--hb);color:var(--ht)}.tag.x{background:var(--line);color:var(--mute)}
+#mapcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 40px 11px 13px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none;flex-direction:column;gap:4px}#mapcard.on{display:flex}#mapcard b{font-size:15px;line-height:1.3}.mcm{font-size:13px;color:var(--mute)}.mcgo{font-weight:700;text-decoration:none;font-size:14px}.mcx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}.fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}.fact small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.fact b{font-size:15.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.btn2{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{font-size:13.5px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0 0}.pn a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}.pn a small{display:block;color:var(--mute);font-size:12px}.pn a.nx{text-align:right;grid-column:2}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}.flt button{font:600 13.5px system-ui,sans-serif;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.flt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list{display:grid;gap:8px}
 .tr{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .12s}
 .tr:hover{transform:translateY(-1px)}.tr b{font-size:15.5px;line-height:1.3}.tr em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap;padding-top:2px}
@@ -57,7 +66,7 @@ h2{font-size:17px;margin:30px 0 10px;display:flex;align-items:center;gap:8px}h2 
 .maplegend{font-size:12.5px;color:var(--mute);margin:0 0 4px}
 .pin{display:flex;align-items:center;gap:4px}.pin i{width:24px;height:24px;border-radius:50%;background:#e8432e;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 12px/20px system-ui,sans-serif;text-align:center;font-style:normal}
 .pin span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.93);color:#14263d;border-radius:7px;padding:1px 7px;font:600 12px/19px system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.pin.e i{background:#2e9d5b}.pin.m i{background:#d98a12}.pin.h i{background:#d6452f}.pin.hub i{background:#0f2a4a;width:16px;height:16px;border-width:3px}.pin.on i{transform:scale(1.25);box-shadow:0 0 0 3px rgba(30,120,230,.45),0 1px 4px rgba(0,0,0,.4)}
+.pin.e i{background:#2fbf87}.pin.m i{background:#e8a93a}.pin.h i{background:#e0566a}.pin.sel i{transform:scale(1.25);box-shadow:0 0 0 3px rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.45)}.pin.hub i{background:#0f2a4a;width:16px;height:16px;border-width:3px}.pin.on i{transform:scale(1.25);box-shadow:0 0 0 3px rgba(30,120,230,.45),0 1px 4px rgba(0,0,0,.4)}
 .near{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:0}.near a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-size:14px;color:var(--ink)}.near small{color:var(--mute)}
 .cols{columns:2;column-gap:24px;padding-left:18px;margin:0}@media(max-width:540px){.cols{columns:1}}.cols li{break-inside:avoid;margin:2px 0}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.jump a{font-size:13px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink)}
@@ -123,9 +132,9 @@ export function buildSeo() {
   const bcHtml = L => `<nav class="bc">${L.map((x, i) => (i ? "<span>" : "") + (x[1] ? `<a href="${x[1]}">${esc(x[0])}</a>` : esc(x[0])) + (i ? "</span>" : "")).join(" ")}</nav>`;
   const bcLd = L => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: L.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: HOST + (x[1] || "") })) });
   const mapBox = (m, legend) =>
-    `<div id="map" data-m="${esc(JSON.stringify(m))}"><div id="mapc"></div><div class="mph">Mapa się wczytuje…</div></div>${legend ? `<div class="maplegend">${legend}</div>` : ""}<script src="/miejsca/mapa.js" defer></script>`;
+    `<div id="map" data-m="${esc(JSON.stringify(m))}"><div id="mapc"></div><div class="mph">Mapa się wczytuje…</div><div id="mapcard"></div></div>${legend ? `<div class="maplegend">${legend}</div>` : ""}<script src="/miejsca/mapa.js" defer></script>`;
   const trRow = h =>
-    `<a class="tr" href="${U(h.slug)}"><span class="no ${dk(h.d)}${h.ll ? " ll" : ""}">${h.no}</span><b>${esc(h.n)}</b><em>${esc(h.t || "")}</em>${h.sk ? `<span class="sk">${esc(h.sk)}</span>` : ""}${h.o ? `<p>${esc(h.o)}</p>` : ""}</a>`;
+    `<a class="tr" href="${U(h.slug)}"><span class="no ${dk(h.d)}${h.ll ? " ll" : ""}">${h.no}</span><b>${esc(h.n)}</b><em>${esc(h.t || "")}</em><span class="sk"><span class="tag ${dk(h.d)}">${esc(h.d || "")}</span></span>${h.sk ? `<span class="sk">Schronisko: ${esc(h.sk.replace(/^Schronisko\s*/i, ""))}</span>` : ""}${h.o ? `<p>${esc(h.o)}</p>` : ""}</a>`;
 
   if (existsSync("miejsca")) rmSync("miejsca", { recursive: true });
   mkdirSync("miejsca/narty", { recursive: true });
@@ -179,7 +188,7 @@ export function buildSeo() {
     /* hub */
     const cnt = DIFF.map(d => [d, T.filter(h => h.d === d).length]).filter(x => x[1]);
     const huts = [...new Set(T.filter(h => h.sk).map(h => h.sk))];
-    const mp = T.map(h => ({ i: h.no, n: h.n, l: h.ll || null, u: U(h.slug), c: dk(h.d) }));
+    const mp = T.map(h => ({ i: h.no, n: h.n, l: h.ll || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
     const withLL = T.filter(h => h.ll).length;
     const chips = [
       `${flag(p.c0)} ${esc(where)}`,
@@ -195,9 +204,10 @@ export function buildSeo() {
         bcHtml(BC) +
         `<h1>${esc(p.n)}</h1><p class="sub">Szlaki i góry</p><div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div><p class="lede">${esc(desc)}</p>` +
         `<a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, gdzie już byłeś</a>` +
-        mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 }, withLL ? `Na mapie ${withLL} z ${T.length} szlaków (numery jak na liście). Kliknij punkt, żeby otworzyć szlak.` : "") +
+        mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 }, withLL ? `Na mapie ${withLL} z ${T.length} szlaków, numery i kolory jak na liście. Kliknij punkt, żeby zobaczyć szlak.` : "") +
+        (groups.length > 1 ? `<div class="flt"><button type="button" class="on" data-f="">Wszystkie ${T.length}</button>${groups.map(([d, L]) => `<button type="button" data-f="${dk(d)}"><span class="d ${dk(d)}"></span>${d ? d.replace(/a$/, "e").replace(/^./, c => c.toUpperCase()) : "Pozostałe"} ${L.length}</button>`).join("")}</div>${FILTER_JS}` : "") +
         groups
-          .map(([d, L]) => `<h2><span class="d ${dk(d)}"></span>${d ? "Szlaki " + d.replace(/a$/, "e") : "Pozostałe szlaki"} <small>${L.length}</small></h2><div class="list">${L.map(trRow).join("")}</div>`)
+          .map(([d, L]) => `<section data-grp="${dk(d)}"><h2><span class="d ${dk(d)}"></span>${d ? "Szlaki " + d.replace(/a$/, "e") : "Pozostałe szlaki"} <small>${L.length}</small></h2><div class="list">${L.map(trRow).join("")}</div></section>`)
           .join("") +
         nearHtml +
         foot
@@ -209,11 +219,21 @@ export function buildSeo() {
       const td = h.o || `${h.n}: szlak w miejscu ${p.n} (${where}).`;
       const tit = `${h.n} – szlak${h.d ? ", " + h.d : ""}${h.t ? ", " + h.t : ""} | ${p.n} | Mountained`;
       const oth = T.filter(x => x !== h).sort((a, b) => (a.d === h.d ? 0 : 1) - (b.d === h.d ? 0 : 1) || a.no - b.no).slice(0, 8);
-      const chips2 = [
-        ...(h.d ? [`<span class="lv ${dk(h.d)}">● ${h.d}</span>`] : []),
-        ...(h.t ? [`czas ${esc(h.t)}`] : []),
-        ...(h.sk ? [`${esc(h.sk)}`] : []),
-        `${flag(p.c0)} ${esc(where)}`
+      const hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
+        CATN = { j: "Jezioro", w: "Wodospad", k: "Kanion / formacja skalna", p: "Park narodowy" },
+        nm = p.n.replace(/\s*\([^)]*\)/g, "").trim(),
+        q = encodeURIComponent(h.n.replace(/\s*\([^)]*\)/g, "") + " " + nm),
+        dest = h.ll || [p.x, p.y],
+        k0 = T.indexOf(h),
+        prev = T[k0 - 1],
+        next = T[k0 + 1];
+      const facts = [
+        ["Trudność", h.d ? `<span class="tag ${dk(h.d)}">${esc(h.d)}</span>` : "brak danych"],
+        ["Czas", h.t ? esc(h.t) : "wkrótce"],
+        ...(hgt ? [["Wysokość", hgt + " m n.p.m."]] : []),
+        ...(h.sk ? [["Schronisko", esc(h.sk.replace(/^Schronisko\s*/i, ""))]] : []),
+        ...(CATN[h.ct] ? [["Rodzaj", CATN[h.ct]]] : []),
+        ["Region", `${flag(p.c0)} ${esc(where)}`]
       ];
       const ld2 = {
         "@context": "https://schema.org",
@@ -228,12 +248,15 @@ export function buildSeo() {
         h.slug,
         head(tit, td, tu, [ld2, bcLd(BC2)]) +
           bcHtml(BC2) +
-          `<h1>${esc(h.n)}</h1><p class="sub">Szlak · <a href="${U(p.slug)}">${esc(p.n)}</a></p><div class="chips">${chips2.map(c => `<span>${c}</span>`).join("")}</div>${h.o ? `<p class="lede">${esc(h.o)}</p>` : ""}` +
-          `<a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, że tu byłeś</a>` +
+          `<h1>${esc(h.n)}</h1><p class="sub">Szlak nr ${h.no} z ${T.length} · <a href="${U(p.slug)}">${esc(p.n)}</a></p><div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>${h.o ? `<p class="lede">${esc(h.o)}</p>` : ""}` +
+          `<div class="acts"><a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, że tu byłeś</a><a class="btn2" href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest[1]},${dest[0]}" target="_blank" rel="noopener nofollow">Dojazd ↗</a><a class="btn2" href="https://www.google.com/search?q=${q}%20szlak" target="_blank" rel="noopener nofollow">Więcej w Google ↗</a></div>` +
           mapBox(
-            h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d) }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
+            h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
             h.ll ? "" : `Na mapie: ${esc(p.n)}. Dokładny punkt szlaku dodamy wkrótce.`
           ) +
+          (prev || next
+            ? `<nav class="pn">${prev ? `<a href="${U(prev.slug)}"><small>← poprzedni</small>${esc(prev.n)}</a>` : ""}${next ? `<a class="nx" href="${U(next.slug)}"><small>następny →</small>${esc(next.n)}</a>` : ""}</nav>`
+            : "") +
           `<h2>Inne szlaki: ${esc(p.n)} <small>${T.length - 1}</small></h2><div class="list">${oth.map(trRow).join("")}</div>${T.length - 1 > oth.length ? `<p><a href="${U(p.slug)}">Wszystkie szlaki (${T.length}) →</a></p>` : ""}` +
           foot
       );
