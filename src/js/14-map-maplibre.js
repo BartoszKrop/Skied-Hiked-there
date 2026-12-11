@@ -174,6 +174,26 @@ async function mlStyle() {
         paint: { "line-color": C.bnd, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 8, 1.4] }
       },
       {
+        id: "city",
+        type: "symbol",
+        source: "omt",
+        "source-layer": "place",
+        minzoom: 5,
+        filter: [
+          "any",
+          ["all", ["==", ["get", "class"], "city"], ["==", ["get", "capital"], 2]],
+          ["all", ["==", ["get", "class"], "city"], ["<=", ["coalesce", ["get", "rank"], 99], ["step", ["zoom"], 4, 6.5, 5, 8, 7, 9.5, 99]]],
+          ["all", ["==", ["get", "class"], "town"], [">=", ["zoom"], 10.5]]
+        ],
+        layout: {
+          "text-field": ["coalesce", ["get", "name:" + (LANG === "pl" ? "pl" : LANG)], ["get", "name:latin"], ["get", "name"]],
+          "text-font": F,
+          "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 10, 12],
+          "text-max-width": 8
+        },
+        paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2, "text-opacity": 0.8 }
+      },
+      {
         id: "wname",
         type: "symbol",
         source: "omt",
@@ -218,26 +238,6 @@ async function mlStyle() {
         minzoom: 12.5,
         layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]], "text-font": F, "text-size": 10.5, "text-offset": [0, 0.6] },
         paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2 }
-      },
-      {
-        id: "city",
-        type: "symbol",
-        source: "omt",
-        "source-layer": "place",
-        minzoom: 5,
-        filter: [
-          "any",
-          ["all", ["==", ["get", "class"], "city"], ["==", ["get", "capital"], 2]],
-          ["all", ["==", ["get", "class"], "city"], ["<=", ["coalesce", ["get", "rank"], 99], ["step", ["zoom"], 4, 6.5, 5, 8, 7, 9.5, 99]]],
-          ["all", ["==", ["get", "class"], "town"], [">=", ["zoom"], 10.5]]
-        ],
-        layout: {
-          "text-field": ["coalesce", ["get", "name:" + (LANG === "pl" ? "pl" : LANG)], ["get", "name:latin"], ["get", "name"]],
-          "text-font": F,
-          "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 10, 12],
-          "text-max-width": 8
-        },
-        paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2, "text-opacity": 0.8 }
       },
       {
         id: "country",
@@ -292,59 +292,8 @@ function mlData() {
     if (ML.getLayer(l)) ML.setLayoutProperty(l, "visibility", showNames ? "visible" : "none");
   });
 }
-/* Etykiety miast zlewały się z kropkami: chowamy miasto, gdy w pobliżu (ok. 30 px) stoi widoczna kropka ośrodka/huba. */
-function mlCityHide() {
-  clearTimeout(mlCityHide._t);
-  mlCityHide._t = setTimeout(mlCityHideNow, 250);
-}
-function mlCityHideNow() {
-  if (!ML || !ML.getLayer("city") || typeof dots === "undefined") return;
-  try {
-    const z = ML.getZoom();
-    if (z < 5) return;
-    const cv = ML.getCanvas(),
-      M = 400,
-      W = (cv.clientWidth || 400) + M,
-      H = (cv.clientHeight || 800) + M,
-      grid = new Map();
-    dots.forEach(d => {
-      if (!d._show) return;
-      const q = ML.project([d.r.x, d.r.y]);
-      if (q.x < -M || q.y < -M || q.x > W || q.y > H) return;
-      const k = Math.floor(q.x / 30) + "," + Math.floor(q.y / 30),
-        a = grid.get(k);
-      if (a) a.push(q);
-      else grid.set(k, [q]);
-    });
-    const names = new Set();
-    if (grid.size)
-      ML.querySourceFeatures("omt", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", ["city", "town"]]] }).forEach(f => {
-        const n = f.properties && f.properties.name;
-        if (!n || names.has(n) || !f.geometry || f.geometry.type !== "Point") return;
-        const q = ML.project(f.geometry.coordinates);
-        if (q.x < -M || q.y < -M || q.x > W || q.y > H) return;
-        const cx = Math.floor(q.x / 30),
-          cy = Math.floor(q.y / 30);
-        for (let i = -1; i <= 1; i++)
-          for (let j = -1; j <= 1; j++) {
-            const a = grid.get(cx + i + "," + (cy + j));
-            if (a && a.some(p => Math.abs(p.x - q.x) < 30 && Math.abs(p.y - q.y) < 30)) {
-              names.add(n);
-              return;
-            }
-          }
-      });
-    const arr = [...names].sort(),
-      sig = arr.join("|");
-    if (sig === mlCityHide._s) return;
-    mlCityHide._s = sig;
-    /* paint zamiast filtra: setFilter przeładowuje układ etykiet wszystkich kafelków (zacięcie po zoomie), a zmiana przezroczystości nie */
-    ML.setPaintProperty("city", "text-opacity", arr.length ? ["case", ["in", ["get", "name"], ["literal", arr]], 0, 0.8] : 0.8);
-  } catch (e) {}
-}
 function mlLayers() {
   mlData._sig = "";
-  mlCityHide._s = "";
   mlRoute._s = "";
   mlCountries._s = "";
   setTimeout(mlCountries, 0);
@@ -356,6 +305,22 @@ function mlLayers() {
   ML.addSource("pm", { type: "geojson", data: mlEmpty() });
   const zr = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 10, c];
   const srt = ["-", 0, ["+", ["*", ["get", "pr"], 1000], ["get", "k"]]];
+  /* Etykiety miast zlewały się z kropkami: przezroczysta ikona 60×60 px przy każdej kropce zajmuje miejsce w kolizjach, więc miasto (i miasteczko) bliżej niż ok. 30 px od kropki samo znika.
+     Warstwy kolizji leżą tuż nad "wname" (czyli układają się po górach i wodach, a przed miastami), nic nie trzeba przeładowywać przy ruchu mapy. */
+  if (!ML.hasImage("blk")) ML.addImage("blk", { width: 2, height: 2, data: new Uint8Array(16) });
+  ["pu", "pm"].forEach(x =>
+    ML.addLayer(
+      {
+        id: x + "-b",
+        type: "symbol",
+        source: x,
+        minzoom: 5,
+        layout: { "icon-image": "blk", "icon-size": 30, "icon-allow-overlap": true, "icon-padding": 0 },
+        paint: { "icon-opacity": 0 }
+      },
+      "wname"
+    )
+  );
   ML.addLayer({
     id: "pu-l",
     type: "symbol",
@@ -520,8 +485,6 @@ async function mlStart() {
   ML.on("idle", mlEnsure);
   ML.on("sourcedata", mlEnsure);
   ML.on("moveend", mlEnsure);
-  ML.on("moveend", mlCityHide);
-  ML.on("idle", mlCityHide);
   ML.on("moveend", () => {
     const b = ML.getBounds();
     try {
@@ -612,7 +575,7 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu"].forEach(x => {
@@ -621,7 +584,7 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
       ["pm", "pu"].forEach(x => {
@@ -951,22 +914,15 @@ function mlCountries() {
   if (!CTRY) {
     if (!mlCountries._l && window.CTRY_URL) {
       mlCountries._l = 1;
-      let st = 0;
-      const go = () => {
-        if (st++) return;
-        fetch(window.CTRY_URL)
-          .then(r => r.json())
-          .then(j => {
-            CTRY = j;
-            mlCountries();
-          })
-          .catch(() => {
-            mlCountries._l = 0;
-          });
-      };
-      /* 1,1 MB JSON + budowa kafelków obrysów nie może konkurować z pierwszym wczytaniem mapy: czekamy na jej bezczynność (maks. 5 s) */
-      ML.once("idle", () => setTimeout(go, 400));
-      setTimeout(go, 5000);
+      fetch(window.CTRY_URL)
+        .then(r => r.json())
+        .then(j => {
+          CTRY = j;
+          mlCountries();
+        })
+        .catch(() => {
+          mlCountries._l = 0;
+        });
     }
     return;
   }
