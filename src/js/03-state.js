@@ -242,7 +242,8 @@ async function attachUser(user) {
     };
     try {
       const src = localStorage.getItem("skibeen.src");
-      if (src && localStorage.getItem("skibeen.srcok") !== user.id)
+      if (src && localStorage.getItem("skibeen.srcok") !== user.id && Date.now() - Date.parse(user.created_at || 0) < 3 * 864e5)
+        /* tylko nowe konta: stare zostają „nieznane” */
         sb.from("signup_src")
           .insert({ user_id: user.id, src })
           .then(x => {

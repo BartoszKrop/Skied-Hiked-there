@@ -17,14 +17,16 @@ export function buildSeo() {
   const P = [];
   D.resorts.forEach(r => P.push({ ...r, w: r.w, kind: "w", c0: r.c.split(",")[0] }));
   D.hubs.filter(h => !h.fo && h.id !== "h-scranton").forEach(h => P.push({ ...h, kind: "s", c0: h.c.split(",")[0] }));
+  /* stałe adresy: szlaki z id huba (h-zakopane → szlaki/zakopane), ośrodki z nazwy; osobne katalogi, więc bez kolizji narty/szlaki */
   const used = new Set();
   P.forEach(p => {
-    let s = slugify(p.n);
-    if (used.has(s)) s += "-" + slugify(p.c0 + (p.kind === "s" ? "-szlaki" : ""));
+    const dir = p.kind === "w" ? "narty" : "szlaki";
+    let s = p.kind === "s" ? slugify(p.id.replace(/^h-/, "")) : /^r-/.test(p.id) ? slugify(p.id.slice(2)) : slugify(p.n);
+    if (used.has(dir + s)) s += "-" + slugify(p.c0);
     let k = 2, b = s;
-    while (used.has(s)) s = b + "-" + k++;
-    used.add(s);
-    p.slug = s;
+    while (used.has(dir + s)) s = b + "-" + k++;
+    used.add(dir + s);
+    p.slug = dir + "/" + s;
   });
 
   const dist = (a, b) => Math.hypot((a.y - b.y) * 111, (a.x - b.x) * 111 * Math.cos((a.y * Math.PI) / 180));
@@ -52,7 +54,8 @@ footer{margin-top:36px;color:var(--mute);font-size:13px}
   const foot = `<footer>Dane: opisy Mountained, OpenStreetMap i strony ośrodków. <a href="/prawne/#zrodla">Źródła danych</a> · <a href="/prawne/#regulamin">Regulamin</a></footer></main></body></html>`;
 
   if (existsSync("miejsca")) rmSync("miejsca", { recursive: true });
-  mkdirSync("miejsca");
+  mkdirSync("miejsca/narty", { recursive: true });
+  mkdirSync("miejsca/szlaki");
   const urls = [`${HOST}/start/`, `${HOST}/miejsca/`];
 
   P.forEach(p => {

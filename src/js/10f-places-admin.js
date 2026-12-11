@@ -924,6 +924,6 @@ async function adminStats() {
   el.innerHTML =
     `<div class="astg">${tile(j.users, "kont")}${tile(j.new7, "nowe, 7 dni")}${tile(j.new30, "nowe, 30 dni")}${tile(j.act1, "aktywni dziś")}${tile(j.act7, "aktywni, 7 dni")}${tile(j.act30, "aktywni, 30 dni")}</div>` +
     `<div class="small" style="margin:8px 0 4px">Nowe konta, ostatnie 14 dni</div><div class="asbar">${days.map(d => `<i title="${d.n}" style="height:${Math.max(2, Math.round((d.n / mx) * 100))}%"><b>${d.n || ""}</b></i>`).join("")}</div><div class="asbx">${days.map(d => `<span>${d.l}</span>`).join("")}</div>` +
-    `<div class="small" style="margin:10px 0 4px">Skąd przyszli (pierwsze wejście)</div><table>${(j.src || []).map(x => `<tr><td>${esc(x.s)}</td><td class="r">${x.n}</td></tr>`).join("")}<tr><td class="small">nieznane (konta sprzed zbierania)</td><td class="r">${j.srcnone}</td></tr></table>` +
+    `<div class="small" style="margin:10px 0 4px">Skąd przyszli (pierwsze wejście)</div><table>${(j.src || []).map(x => `<tr><td>${esc(x.s === "bezposrednio" ? "bezpośrednio (wpisany adres, aplikacja bez odsyłacza)" : x.s)}</td><td class="r">${x.n}</td></tr>`).join("")}<tr><td class="small">nieznane (konta sprzed zbierania)</td><td class="r">${j.srcnone}</td></tr></table>` +
     `<div class="small" style="margin-top:6px">Publiczne ${j.pub} · prywatne ${j.priv}. „Aktywni” = zapis danych w tym okresie.</div>`;
 }
