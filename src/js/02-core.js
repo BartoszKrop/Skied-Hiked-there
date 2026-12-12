@@ -144,6 +144,7 @@ const norm = s =>
 });
 /* miejsca dodane z panelu admina (Supabase: extra_places) */
 const liveN = r => (r.hikes || []).filter(h => !h.del).length;
+const MERGED = {}; /* połączone ośrodki (nakładka ovr z `merge`): stare id → {to, n}; dane kont przenosi 10l-merge */
 function applyExtra(rows) {
   let n = 0;
   const arr = (rows || []).slice().sort((p, q) => (String(p.id).startsWith("ovr:") ? 1 : 0) - (String(q.id).startsWith("ovr:") ? 1 : 0));
@@ -153,6 +154,7 @@ function applyExtra(rows) {
         w = x.mode !== "s",
         map = w ? byIdW : byIdS;
       if (String(x.id).startsWith("ovr:")) {
+        if (d.hidden && d.merge) MERGED[String(x.id).slice(4)] = { to: d.merge, n: d.n };
         const r = map[String(x.id).slice(4)];
         if (!r) return;
         if (d.hidden) {

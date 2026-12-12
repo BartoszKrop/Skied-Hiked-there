@@ -305,7 +305,7 @@ async function attachUser(user) {
     closeAccount();
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
-    loadExtra().then(loadMine);
+    loadExtra().then(loadMine).then(hiRedirects);
     socStart();
     socRealtime();
     oauthNick(user);
@@ -779,7 +779,9 @@ async function initSb() {
   updateAcct();
   $("acct").onclick = openAccount;
   renderStats();
-  loadExtra();
+  loadExtra().then(async () => {
+    if (!(await sb.auth.getSession()).data.session) hiRedirects();
+  });
   loadMine();
   loadRatings();
   try {

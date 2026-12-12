@@ -430,7 +430,7 @@ async function openAdmin() {
         ex.data
           .map(x => {
             const ov = String(x.id).startsWith("ovr:");
-            return `<div class="frow"><span>${ov ? (x.data.hidden ? "🚫 ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`;
+            return `<div class="frow"><span>${ov ? (x.data.merge ? "⇄ połączony: " : x.data.hidden ? "🚫 ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`;
           })
           .join("") +
         "</details>";
@@ -583,7 +583,7 @@ async function openAdmin() {
                         .trim()
                     )}</div>`
                   : ""
-              }${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : "📍 współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--accent)">Znajdź na mapie ↗</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`
+              }${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : "📍 współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--accent)">Znajdź na mapie ↗</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie przez/.test(x.name) ? "Połącz" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`
           )
           .join("")
       : "Brak zgłoszeń.";
@@ -657,7 +657,21 @@ async function openAdmin() {
             alert("Nie znaleziono miejsca lub szlaku (może już usunięte). Usuń zgłoszenie.");
             return;
           }
-          if (!askTosia((isS ? "ZATWIERDZENIE usunięcia szlaku „" + th[1].trim() + "” z: " : "ZATWIERDZENIE usunięcia miejsca: ") + rr.n)) return;
+          const into = (/#into:(\S+)/.exec(x.note || "") || [])[1];
+          if (into && !byIdW[into]) {
+            alert("Nie znaleziono ośrodka docelowego. Usuń zgłoszenie.");
+            return;
+          }
+          if (
+            !askTosia(
+              (into
+                ? "ZATWIERDZENIE połączenia z " + byIdW[into].n + ": "
+                : isS
+                  ? "ZATWIERDZENIE usunięcia szlaku „" + th[1].trim() + "” z: "
+                  : "ZATWIERDZENIE usunięcia miejsca: ") + rr.n
+            )
+          )
+            return;
           b.disabled = true;
           const mode = byIdW[rr.id] ? "w" : "s";
           try {
@@ -666,10 +680,12 @@ async function openAdmin() {
               else {
                 d.hidden = true;
                 d.n = d.n || rr.n;
+                if (into) d.merge = into;
               }
               return d;
             });
             await store.sb.from("suggestions").delete().eq("id", x.id);
+            if (into) hiRedirects();
             buildCountrySelect();
             buildDots();
             renderAll();

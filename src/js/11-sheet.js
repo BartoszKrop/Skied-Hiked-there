@@ -659,7 +659,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button><button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
+        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect(),
           w = p.offsetWidth;
@@ -679,6 +679,9 @@ function renderSheet0() {
           } else if (bt.dataset.a === "a") {
             closeSheet();
             openEditPlace(r, null);
+          } else if (bt.dataset.a === "g") {
+            closeSheet();
+            openMergePlace(r);
           } else if (bt.dataset.a === "d") {
             adminHidePlace(r);
           } else if (bt.dataset.a === "h") {

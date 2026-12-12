@@ -11,7 +11,7 @@ async function hiMergeEntry(src, dst) {
     return true;
   }
   const has = v => !!v && !(typeof v === "object" && !Object.keys(v).length),
-    name = id => (byIdW[id] || {}).n || id,
+    name = id => (byIdW[id] || MERGED[id] || {}).n || id,
     take = {};
   for (const [keys, label, show] of [
     [["r", "rc"], "Ocena", e => (e.r ? e.r + "★" : "✓")],
@@ -65,13 +65,56 @@ async function hiMerge(rows) {
   merging = false;
 }
 /* panel admina: lista ośrodków od najbliższego miejsca z importu */
-function hiMergeOpts(d) {
+function hiMergeOpts(d, not) {
   const far = r => Math.hypot((r.x - d.x) * Math.cos((d.y * Math.PI) / 180), r.y - d.y);
   return (
     `<option value="">Scal z…</option>` +
-    WINTER.R.filter(r => !String(r.id).startsWith("x-w-imp-"))
+    WINTER.R.filter(r => r.id !== not && !String(r.id).startsWith("x-w-imp-"))
       .sort((a, b) => far(a) - far(b))
       .map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`)
       .join("")
   );
+}
+/* po „Połącz z” każde konto przenosi swoje wizyty i oceny ze starego id na nowe (też przez łańcuch połączeń) */
+async function hiRedirects() {
+  if (merging || RO) return;
+  merging = true;
+  let moved = false;
+  try {
+    for (const src of Object.keys(MERGED)) {
+      if (!wVisits[src]) continue;
+      let to = MERGED[src].to;
+      for (let i = 0; i < 9 && MERGED[to]; i++) to = MERGED[to].to;
+      if (to !== src && byIdW[to] && (await hiMergeEntry(src, to))) moved = true;
+    }
+    if (moved) {
+      scheduleSave();
+      renderAll();
+    }
+  } catch (e) {}
+  merging = false;
+}
+/* admin, z karty ośrodka: jak usuwanie — potwierdzenie i wpis do zatwierdzenia w panelu */
+function openMergePlace(r) {
+  ovBox().innerHTML = `<div class="card"><h3>Połącz: ${esc(r.n)}</h3><div class="sub">Ten ośrodek zniknie, a wizyty i oceny przejdą do wybranego.</div><select class="sel" id="mgto">${hiMergeOpts({ x: r.x, y: r.y }, r.id)}</select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" id="mggo" style="flex:1">Połącz</button><button class="btn" id="mgx" style="flex:1">Anuluj</button></div></div>`;
+  $("mgx").onclick = closeAccount;
+  $("mggo").onclick = async () => {
+    const to = byIdW[$("mgto").value];
+    if (!to || !askTosia("Połączenie miejsca: " + r.n + " → " + to.n)) return;
+    try {
+      const ins = await store.sb.from("suggestions").insert({
+        user_id: store.uid,
+        username: (store.prof && store.prof.username) || store.name || "",
+        mode: "w",
+        name: ("Usunięcie przez połączenie: " + r.n + " → " + to.n).slice(0, 120),
+        country: "",
+        note: ("#id:" + r.id + " #into:" + to.id + " · połącz").slice(0, 500)
+      });
+      if (ins && ins.error) throw ins.error;
+      closeAccount();
+      alert("Dodano do propozycji zmian. Połączenie zatwierdzisz w panelu admina.");
+    } catch (e) {
+      alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
+    }
+  };
 }
