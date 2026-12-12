@@ -1259,4 +1259,9 @@
 "GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"GPS e nome della registrazione non si confermano. Scegli una località; con la casella sotto spuntata i giorni vengono aggiunti come nuovo luogo, visibile solo a te fino all'approvazione.",
 "Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"Questi luoghi non sono nel database. Scegli una località o lascia la casella spuntata: vengono aggiunti come nuovo luogo, visibile solo a te fino all'approvazione.",
 "Nazwa nowego miejsca":"Nome del nuovo luogo",
-"dni w nowych miejscach":"giorni in nuovi luoghi"}
+"dni w nowych miejscach":"giorni in nuovi luoghi",
+"Kontynuuj z Google":"Continua con Google",
+"Logując się przez Google akceptujesz":"Accedendo con Google accetti",
+"Konto Google połączone ✓":"Account Google collegato ✓",
+"Połącz z Google":"Collega Google",
+"Wybierz nick":"Scegli un nick"}

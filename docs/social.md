@@ -33,3 +33,4 @@
   **`APPV`** jest w `00-boot.js`.
 
 - Karta szlaku: znajomi, którzy go przeszli, to przycisk z ludzikiem i liczbą w `.hka` (`hikeWho`/`openHikeWho` w `03-state.js`: nick, ocena, daty, notatka); `hikeFriends` pokazuje już tylko „chcą/razem”.
+- Logowanie Google (`10l-google.js`): przyciski tylko, gdy provider włączony w Supabase (`/auth/v1/settings`); „Połącz z Google” w koncie (`linkIdentity`, wymaga „Allow manual linking”); nowe konto z Google wybiera nick.

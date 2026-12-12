@@ -169,6 +169,7 @@ function openDelAcct() {
   };
 }
 function bindAccount() {
+  googleUI();
   const us = $("usave");
   if (us)
     us.onclick = async () => {

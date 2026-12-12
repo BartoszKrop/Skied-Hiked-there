@@ -1426,4 +1426,9 @@
 "GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"GPS and the recording name don't confirm each other. Pick a resort; with the box below ticked, the days are added as a new place, visible only to you until approved.",
 "Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"These places aren't in the database. Pick a resort or leave the box ticked: they're added as a new place, visible only to you until approved.",
 "Nazwa nowego miejsca":"New place name",
-"dni w nowych miejscach":"days in new places"}
+"dni w nowych miejscach":"days in new places",
+"Kontynuuj z Google":"Continue with Google",
+"Logując się przez Google akceptujesz":"By signing in with Google you accept the",
+"Konto Google połączone ✓":"Google account connected ✓",
+"Połącz z Google":"Connect Google",
+"Wybierz nick":"Choose a nickname"}
