@@ -932,16 +932,33 @@ async function adminStats() {
 async function adminImports() {
   const box = $("aimp");
   if (!box) return;
-  const r = await store.sb.from("import_places").select("id,data").eq("rejected", false).order("created_at");
-  if (r.error || !r.data.length) return;
+  const r = await store.sb.from("import_places").select("*").eq("rejected", false).order("created_at");
+  const L = r.error ? [] : r.data.filter(x => !x.merge_into);
+  if (!L.length) return;
   box.innerHTML =
-    `<div class="small" style="font-weight:700">Z importu, do zatwierdzenia (${r.data.length})</div>` +
-    r.data
-      .map(
-        x =>
-          `<div class="frow" data-id="${esc(x.id)}"><input class="lin" value="${esc(x.data.n)}" style="flex:1;min-width:0"><a class="small" href="https://www.google.com/maps?q=${+x.data.y},${+x.data.x}" target="_blank" rel="noopener">${esc(x.data.c)} mapa</a><button class="btn sm pri" data-ok="1">✓</button><button class="btn sm bad" data-ok="">✕</button></div>`
-      )
-      .join("");
+    `<div class="small" style="font-weight:700">Z importu, do zatwierdzenia (${L.length})</div>` +
+    L.map(
+      x =>
+        `<div class="frow" style="flex-wrap:wrap" data-id="${esc(x.id)}"><input class="lin" value="${esc(x.data.n)}" style="flex:1;min-width:0"><a class="small" href="https://www.google.com/maps?q=${+x.data.y},${+x.data.x}" target="_blank" rel="noopener">${esc(x.data.c)} mapa</a><button class="btn sm pri" data-ok="1">✓</button><button class="btn sm bad" data-ok="">✕</button><select class="sel aimm" style="flex-basis:100%">${hiMergeOpts(x.data)}</select></div>`
+    ).join("");
+  box.querySelectorAll(".aimm").forEach(
+    sel =>
+      (sel.onchange = async () => {
+        const row = sel.parentNode,
+          to = sel.value;
+        if (!to) return;
+        const ok = await dlgBox(`Scalić z: ${sel.options[sel.selectedIndex].text}?`, [
+          { t: tr("Anuluj"), v: false },
+          { t: "Scal", v: true, pri: true }
+        ]);
+        if (!ok) return (sel.value = "");
+        const res = await store.sb.rpc("merge_import_place", { pid: row.dataset.id, target: to });
+        if (res.error) return toast("Nie udało się: " + res.error.message.slice(0, 80));
+        row.remove();
+        toast("Scalone ✓ Dni przeniosą się u autora przy następnym otwarciu.");
+        loadMine();
+      })
+  );
   box.querySelectorAll("button[data-ok]").forEach(
     b =>
       (b.onclick = async () => {

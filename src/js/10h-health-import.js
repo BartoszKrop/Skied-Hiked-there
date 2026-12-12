@@ -662,9 +662,10 @@ function hiLog() {
   box.innerHTML = L.length
     ? `<div class="sect"><div class="sh"><b>Twoje importy</b></div>${L.map(
         x =>
-          `<div class="hilg"><span><b>${when(x.b)}</b><span class="small"> ${x.days} ${plur(x.days, "dzień", "dni", "dni")} · ${x.places.size} ${plur(x.places.size, "ośrodek", "ośrodki", "ośrodków")}</span></span><button type="button" class="btn sm" data-b="${x.b}">Usuń</button></div>`
+          `<div class="hilg"><span><b>${when(x.b)}</b><span class="small"> ${x.days} ${plur(x.days, "dzień", "dni", "dni")} · ${x.places.size} ${plur(x.places.size, "ośrodek", "ośrodki", "ośrodków")}</span></span><span class="hiopts"><button type="button" class="btn sm" data-e="${x.b}">Edytuj</button><button type="button" class="btn sm" data-b="${x.b}">Usuń</button></span></div>`
       ).join("")}</div>`
     : "";
+  box.querySelectorAll("button[data-e]").forEach(btn => (btn.onclick = () => hiEdit(+btn.dataset.e)));
   box.querySelectorAll("button[data-b]").forEach(
     btn =>
       (btn.onclick = async () => {

@@ -1298,4 +1298,12 @@
 "Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają.":"Eliminare questa importazione? I giorni aggiunti spariranno. Le voci manuali restano.",
 "Import usunięty ✓":"Importazione eliminata ✓",
 "pominięto powtórzone dni:":"giorni doppi saltati:",
-"Te dni są już dodane, nic się nie zmieniło":"Questi giorni ci sono già, nulla è cambiato"}
+"Te dni są już dodane, nic się nie zmieniło":"Questi giorni ci sono già, nulla è cambiato",
+"Edycja dni":"Modifica giorni",
+"Od tego dnia osobny wyjazd":"Viaggio separato da questo giorno",
+"Połącz z poprzednim wyjazdem":"Unisci al viaggio precedente",
+"Usuń dzień":"Elimina giorno",
+"Usunąć ten dzień?":"Eliminare questo giorno?",
+"Ten dzień już jest w tym ośrodku.":"Questo giorno è già in questa località.",
+"Data":"Data",
+"Którą zachować?":"Quale tenere?"}

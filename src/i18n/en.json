@@ -1464,4 +1464,12 @@
 "Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają.":"Delete this import? The days it added will disappear. Manual entries stay.",
 "Import usunięty ✓":"Import deleted ✓",
 "pominięto powtórzone dni:":"duplicate days skipped:",
-"Te dni są już dodane, nic się nie zmieniło":"These days are already added, nothing changed"}
+"Te dni są już dodane, nic się nie zmieniło":"These days are already added, nothing changed",
+"Edycja dni":"Edit days",
+"Od tego dnia osobny wyjazd":"Separate trip from this day",
+"Połącz z poprzednim wyjazdem":"Merge with previous trip",
+"Usuń dzień":"Delete day",
+"Usunąć ten dzień?":"Delete this day?",
+"Ten dzień już jest w tym ośrodku.":"This day is already at this resort.",
+"Data":"Date",
+"Którą zachować?":"Which one to keep?"}

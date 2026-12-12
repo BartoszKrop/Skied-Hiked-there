@@ -305,6 +305,7 @@ async function attachUser(user) {
     closeAccount();
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
+    loadExtra().then(loadMine);
     socStart();
     socRealtime();
     oauthNick(user);

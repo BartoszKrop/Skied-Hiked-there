@@ -195,7 +195,7 @@ async function loadMine() {
   try {
     const u = (await store.sb.auth.getSession()).data.session;
     if (!u) return localStorage.removeItem("skibeen.mine");
-    const r = await store.sb.from("import_places").select("id,data").eq("user_id", u.user.id);
+    const r = await store.sb.from("import_places").select("*").eq("user_id", u.user.id);
     if (r.error || !r.data) return;
     const rows = r.data.map(x => ({ id: x.id, mode: "w", data: x.data }));
     localStorage.setItem("skibeen.mine", JSON.stringify(rows));
@@ -204,6 +204,8 @@ async function loadMine() {
       buildDots();
       renderAll();
     }
+    const m = r.data.filter(x => x.merge_into);
+    if (m.length) await hiMerge(m);
   } catch (e) {}
 }
 /* jeden wiersz na niezidentyfikowaną grupę dni: nazwa do poprawienia i ptaszek „dodaj” */
