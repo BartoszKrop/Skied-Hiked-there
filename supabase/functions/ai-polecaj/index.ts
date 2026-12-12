@@ -9,7 +9,7 @@ const CORS = {
 };
 // błędy też idą ze statusem 200, żeby aplikacja mogła pokazać ich treść
 const out = (b: unknown) => new Response(JSON.stringify(b), { headers: { ...CORS, "Content-Type": "application/json" } });
-const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]; // drugi, gdy pierwszy ma limit albo jest niedostępny
+const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite"]; // kolejne, gdy poprzedni jest przeciążony albo ma limit
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -39,7 +39,9 @@ BAZA (nazwa|kraj|${b.mode === "w" ? "km tras" : "liczba szlaków"}):
 ${cut(b.places, 60000)}`;
 
   let status = 0;
-  for (const model of MODELS) {
+  // dwie rundy po wszystkich modelach: 503 (przeciążenie) zwykle mija po chwili
+  for (const [i, model] of [...MODELS, ...MODELS].entries()) {
+    if (i === MODELS.length) await new Promise((ok) => setTimeout(ok, 2000));
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -51,5 +53,5 @@ ${cut(b.places, 60000)}`;
     if (r.ok && text) return out({ text });
     console.error(model, r.status, JSON.stringify(j).slice(0, 400));
   }
-  return out({ error: status === 429 ? "Darmowy limit wyczerpany, spróbuj później." : `Model nie odpowiedział (kod ${status}).` });
+  return out({ error: status === 429 ? "Darmowy limit wyczerpany, spróbuj później." : status === 503 ? "Modele Google są chwilowo przeciążone, spróbuj za minutę." : `Model nie odpowiedział (kod ${status}).` });
 });
