@@ -1,4 +1,4 @@
-// Testowy czatbot „Co polecasz?” – tylko dla kont z tabeli admins.
+// Czat „Co polecasz?” – odpowiada każdemu zalogowanemu; wejście w aplikacji widzi tylko admin.
 // Wdrożenie: supabase functions deploy ai-polecaj   (sekret: GEMINI_API_KEY)
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -18,9 +18,6 @@ Deno.serve(async (req) => {
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: u } = await db.auth.getUser(token);
   if (!u?.user) return out({ error: "Zaloguj się." });
-  const { data: adm } = await db.from("admins").select("user_id").eq("user_id", u.user.id).maybeSingle();
-  if (!adm) return out({ error: "Tylko dla admina." });
-
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) return out({ error: "Brak sekretu GEMINI_API_KEY w Supabase." });
 
@@ -32,9 +29,9 @@ Deno.serve(async (req) => {
   }));
   if (!chat.length) return out({ error: "Puste pytanie." });
 
-  const system = `Jesteś pomocnym czatbotem w aplikacji Mountained. Rozmawiaj normalnie i swobodnie, jak zwykły asystent: odpowiadaj na każde pytanie, także niezwiązane z górami, i dopytuj, gdy trzeba.
-Tryb aplikacji: ${b.mode === "w" ? "zima (ośrodki narciarskie)" : "lato (miejscowości z górskimi szlakami)"}. Gdy polecasz miejsca, korzystaj przede wszystkim z listy BAZA i pisz ich nazwy tak jak tam; jeśli proponujesz coś spoza niej, zaznacz to. Uwzględnij, gdzie użytkownik był, jak to ocenił i co planuje.
-Nie zmyślaj cen, warunków ani pogody; nie masz do nich dostępu na żywo. Odpowiadaj w języku pytania, zwięźle, zwykłym tekstem bez markdownu.
+  const system = `Jesteś doradcą wyjazdowym w aplikacji Mountained. Odpowiadasz tylko na pytania o to, gdzie pojechać: polecanie i porównywanie miejsc, ośrodków i szlaków oraz planowanie takiego wyjazdu. Na inne tematy odpowiedz jednym miłym zdaniem, że pomagasz tylko w wyborze miejsc.
+Tryb aplikacji: ${b.mode === "w" ? "zima (ośrodki narciarskie)" : "lato (miejscowości z górskimi szlakami)"}. Polecaj miejsca z listy BAZA i pisz ich nazwy tak jak tam. Uwzględnij, gdzie użytkownik był, jak to ocenił i co planuje; nie polecaj odwiedzonych, chyba że o to prosi.
+Rozmawiaj naturalnie i dopytuj, gdy trzeba. Nie zmyślaj cen, warunków ani pogody. Odpowiadaj w języku pytania, zwięźle, zwykłym tekstem bez markdownu.
 
 BYŁEM: ${cut(b.visited, 8000) || "nic"}
 PLANUJĘ: ${cut(b.planned, 4000) || "nic"}
