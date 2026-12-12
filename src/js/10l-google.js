@@ -17,13 +17,21 @@ async function oauthUI() {
   if (!(SBC && store.sb)) return;
   const on = await oauthOn();
   if (!on.length || document.querySelector(".oabtn,#oalink")) return;
+  const badge = k => `<span class="oab">${OAUTH[k][0]}</span>`;
   const lin = $("lin");
   if (lin) {
     lin.parentNode.insertAdjacentHTML(
       "afterend",
-      on.map(k => `<button class="btn lbtn oabtn" type="button" data-p="${k}" style="width:100%;margin-top:8px">Kontynuuj z ${OAUTH[k]}</button>`).join("") +
-        `<div class="small" style="margin-top:4px;text-align:center">Kontynuując, akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div>`
+      `<div class="oaor"><span>lub</span></div>` +
+        on.map(k => `<button class="btn oabtn" type="button" data-p="${k}">${badge(k)}<span></span></button>`).join("") +
+        `<div class="small" style="margin-top:6px;text-align:center">Kontynuując, akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div>`
     );
+    const label = () => {
+      const up = $("lup").style.display !== "none";
+      document.querySelectorAll(".oabtn").forEach(b => (b.lastChild.textContent = tr((up ? "Utwórz konto z " : "Zaloguj z ") + OAUTH[b.dataset.p])));
+    };
+    label();
+    $("lsw") && $("lsw").addEventListener("click", label);
     document.querySelectorAll(".oabtn").forEach(
       b =>
         (b.onclick = async () => {
@@ -41,15 +49,14 @@ async function oauthUI() {
   const has = k => r.data.identities.some(i => i.provider === k);
   box.insertAdjacentHTML(
     "beforeend",
-    `<div class="fld" id="oalink">${on
-      .map(k =>
-        has(k)
-          ? `<div class="small" style="margin-top:6px">Konto ${OAUTH[k]} połączone ✓</div>`
-          : `<button class="btn" type="button" data-p="${k}" style="width:100%;margin-top:6px">Połącz z ${OAUTH[k]}</button>`
+    `<div class="fld" id="oalink"><label>POŁĄCZONE KONTA</label><div class="oalist">${on
+      .map(
+        k =>
+          `<button type="button" class="setrow" data-p="${k}" ${has(k) ? "disabled" : ""}>${badge(k)}<span class="srt">${OAUTH[k]}</span><span class="${has(k) ? "oaok" : "oago"}">${has(k) ? "Połączone ✓" : "Połącz"}</span></button>`
       )
-      .join("")}<div class="small" id="oamsg"></div></div>`
+      .join("")}</div><div class="small" id="oamsg"></div></div>`
   );
-  box.querySelectorAll("#oalink button").forEach(
+  box.querySelectorAll("#oalink button:not([disabled])").forEach(
     b =>
       (b.onclick = async () => {
         noSplash();

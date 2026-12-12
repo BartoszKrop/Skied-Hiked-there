@@ -33,4 +33,4 @@
   **`APPV`** jest w `00-boot.js`.
 
 - Karta szlaku: znajomi, którzy go przeszli, to przycisk z ludzikiem i liczbą w `.hka` (`hikeWho`/`openHikeWho` w `03-state.js`: nick, ocena, daty, notatka); `hikeFriends` pokazuje już tylko „chcą/razem”.
-- Logowanie Google i Discord (`10l-google.js`, lista `OAUTH`): przyciski tylko, gdy provider włączony w Supabase; „Połącz z …” w koncie (`linkIdentity`, wymaga „Allow manual linking”); nowe konto wybiera nick.
+- Logowanie Google i Discord (`10l-google.js`, lista `OAUTH`): przyciski tylko, gdy provider włączony w Supabase; „Zaloguj z …” lub w trybie rejestracji „Utwórz konto z …”; w koncie lista „Połączone konta” (`linkIdentity`, wymaga „Allow manual linking”); nowe konto wybiera nick.
