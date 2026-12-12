@@ -229,17 +229,16 @@ function crPg(a, b, lab) {
 
 /* lista: [nazwa, wysokość, pasmo/kraj, [[hub, szlak], ...]] */
 function crownCard(title, sub, L0) {
-  const L = L0.map(([n, m, pas, ln]) => ({
-    n,
-    m,
-    pas,
-    hub: ln.length ? (ln.find(x => byIdS[x[0]]) || ln[0])[0] : "",
-    ok: ln.some(x => crHikeDone(x[0], x[1]))
-  }));
+  const L = L0.map(([n, m, pas, ln]) => {
+    /* klik w szczyt: strona odhaczonego szlaku, a gdy żadnego – pierwszego z listy */
+    const [hub, name] = ln.find(x => crHikeDone(x[0], x[1])) || ln.find(x => byIdS[x[0]]) || ln[0] || ["", ""];
+    const hi = byIdS[hub] ? byIdS[hub].hikes.findIndex(h => h.n === name && !h.del) : -1;
+    return { n, m, pas, hub, hi, ok: ln.some(x => crHikeDone(x[0], x[1])) };
+  });
   const got = L.filter(x => x.ok).length;
   return `<div class="card"><h3>${title}</h3><div class="sub">${sub}</div>${crPg(got, L.length, "Zdobyte")}<table>${L.map(
     (x, k) =>
-      `<tr><td${x.hub ? ` class="rkl" data-id="${esc(x.hub)}"` : ""}>${k + 1}. ${esc(x.n)} <span class="small">${x.m} m</span><div class="small">${esc(x.pas)}${x.hub ? "" : " · brak szlaku w bazie"}</div></td><td class="r">${x.ok ? `<span class="crok">✓</span>` : `<span class="small">–</span>`}</td></tr>`
+      `<tr><td${x.hub ? ` class="rkl" data-id="${esc(x.hub)}"${x.hi < 0 ? "" : ` data-hi="${x.hi}"`}` : ""}>${k + 1}. ${esc(x.n)} <span class="small">${x.m} m</span><div class="small">${esc(x.pas)}${x.hub ? "" : " · brak szlaku w bazie"}</div></td><td class="r">${x.ok ? `<span class="crok">✓</span>` : `<span class="small">–</span>`}</td></tr>`
   ).join("")}</table></div>`;
 }
 const kgpCard = () => crownCard("Korona Gór Polski", "Najwyższe szczyty 28 pasm. Szczyt liczy się, gdy odhaczysz „Byłem” przy szlaku na niego.", KGP);

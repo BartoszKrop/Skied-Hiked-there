@@ -559,7 +559,7 @@ function renderStats() {
     vis.forEach(r => {
       const m = visits[r.id].hr || {};
       Object.keys(m).forEach(i => {
-        if (m[i] && r.hikes[i] && !r.hikes[i].del) hr.push({ h: r.hikes[i], r, v: m[i] });
+        if (m[i] && r.hikes[i] && !r.hikes[i].del) hr.push({ h: r.hikes[i], i, r, v: m[i] });
       });
     });
     rankBody = tb(
@@ -568,7 +568,7 @@ function renderStats() {
         .sort((a, b) => b.v - a.v || a.h.n.localeCompare(b.h.n, "pl"))
         .map(
           (x, k) =>
-            `<tr><td class="rkl" data-id="${esc(x.r.id)}">${k + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${stars(x.v)}</td></tr>`
+            `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${k + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${stars(x.v)}</td></tr>`
         )
     );
   } else if (pick === "rating")
@@ -659,7 +659,7 @@ function renderStats() {
         const v = visits[r.id];
         if (!v) return;
         Object.keys(v.done || {}).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del) L.push({ r, h: r.hikes[i], s: (v.hr && v.hr[i]) || 0 });
+          if (r.hikes[i] && !r.hikes[i].del) L.push({ r, i, h: r.hikes[i], s: (v.hr && v.hr[i]) || 0 });
         });
       });
       rankBody = L.length
@@ -667,7 +667,7 @@ function renderStats() {
             ["#  Szlak / miejsce", "Ocena"],
             L.sort((a, b) => b.s - a.s || a.h.n.localeCompare(b.h.n, "pl")).map(
               (x, k) =>
-                `<tr><td class="rkl" data-id="${esc(x.r.id)}">${k + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r">${stars(x.s)}</td></tr>`
+                `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${k + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r">${stars(x.s)}</td></tr>`
             )
           )
         : `<div class="sub">Nie masz jeszcze odhaczonych polskich szlaków.</div>`;
@@ -713,7 +713,7 @@ function renderStats() {
       R.forEach(r => {
         const m = ch[r.id] || {};
         Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({ h: r.hikes[i], r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"] });
+          if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({ h: r.hikes[i], i, r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"] });
         });
       });
       return ctb(
@@ -723,7 +723,7 @@ function renderStats() {
           .slice(0, 50)
           .map(
             (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`
+              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`
           ),
         k === "v" ? "Jeszcze nikt z publicznych kont nie odhaczył tu szlaków." : "Jeszcze nikt z publicznych kont nie zaplanował tu szlaków."
       );
@@ -762,14 +762,14 @@ function renderStats() {
         PL.forEach(r => {
           const m = RATEH[r.id] || {};
           Object.keys(m).forEach(i => {
-            if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) L.push({ r, h: r.hikes[i], a: m[i].a, n: m[i].n });
+            if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) L.push({ r, i, h: r.hikes[i], a: m[i].a, n: m[i].n });
           });
         });
         rankBody = ctb(
           ["#  Szlak / miejsce", "Średnia"],
           L.sort((a, b) => b.a - a.a || b.n - a.n).map(
             (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
+              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
           ),
           "Jeszcze nikt z publicznych kont nie ocenił polskich szlaków."
         );
@@ -801,7 +801,7 @@ function renderStats() {
       R.forEach(r => {
         const m = RATEH[r.id] || {};
         Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], r, a: m[i].a, n: m[i].n });
+          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], i, r, a: m[i].a, n: m[i].n });
         });
       });
       rankBody = ctb(
@@ -811,7 +811,7 @@ function renderStats() {
           .slice(0, 50)
           .map(
             (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} <span class="small">(★ ${fmtAvg(x.a)})</span></td></tr>`
+              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} <span class="small">(★ ${fmtAvg(x.a)})</span></td></tr>`
           ),
         "Jeszcze nikt z publicznych kont nie ocenił szlaków."
       );
@@ -849,7 +849,7 @@ function renderStats() {
       R.forEach(r => {
         const m = RATEH[r.id] || {};
         Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], r, a: m[i].a, n: m[i].n });
+          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], i, r, a: m[i].a, n: m[i].n });
         });
       });
       rankBody = ctb(
@@ -859,7 +859,7 @@ function renderStats() {
           .slice(0, 50)
           .map(
             (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
+              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
           ),
         "Jeszcze nikt z publicznych kont nie ocenił szlaków."
       );

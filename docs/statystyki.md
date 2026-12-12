@@ -5,7 +5,7 @@
   zimą bez przełącznika), dalej oceny, najwięcej ocen, szarlotki;
   bez rankingu „byli+planują”; moje rankingi zimą także „najwięcej km” i „najwięcej dni” w ośrodku (z `stays[].km`/`d`) oraz „Najwięcej km jednego dnia”, „Najwięcej km w jednej wizycie” i „Najszybsze dni” (`kmday`/`kmvis`/`fast`: pojedyncze dni z `dl`, a bez `dl` wizyta z `km`/`vm`;
   dla km dnia tylko gdy `d` = 1); bez rankingu „największe km tras”);
-  wiersze rankingów mają `.rkl[data-id]` i klik otwiera kartę miejsca (handler w `08-groups.js`);
+  wiersze rankingów mają `.rkl[data-id]` i klik otwiera kartę miejsca, a z `data-hi` (wiersze szlaków i koron) od razu stronę szlaku (handler w `08-groups.js`);
   `stats()` (`04-logic.js`) zwraca `km` = suma km z wizyt (`kmSki`), a bez nich suma km tras ośrodków;
   ten sam wybór w kafelku nagłówka i na obrazkach (`periodData`);
   zimą między kafelkami a rankingami jest stała karta „Sezony narciarskie” (widoczna też w widoku Społeczność;

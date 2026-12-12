@@ -27,5 +27,8 @@ $("stats").addEventListener("click", e => {
     return;
   }
   const k = e.target.closest(".rkl");
-  if (k && k.dataset.id && byId[k.dataset.id]) openSheet(k.dataset.id);
+  if (k && k.dataset.id && byId[k.dataset.id]) {
+    openSheet(k.dataset.id);
+    if (MODE === "s" && k.dataset.hi != null) trvOpen(k.dataset.id, +k.dataset.hi); /* szlak w rankingu → strona szlaku */
+  }
 });
