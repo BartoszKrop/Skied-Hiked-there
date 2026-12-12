@@ -23,3 +23,4 @@
   osoby z wyjazdu (`shared_trips.members`) trafiają do wyjścia automatycznie, tylko właściciel wyjazdu.
 - `social14.sql`: tabela `signup_src` (tylko insert własnego wiersza) i RPC `admin_stats()` (tylko dla `admins`) – kafelki, wykres nowych kont 14 dni i źródła w panelu admina (`adminStats` w `10f-places-admin.js`).
 - Czat testowy „Co polecasz?” (`10k-ai.js`, Ustawienia → tylko admin) → funkcja `supabase/functions/ai-polecaj` (wejście widzi tylko admin, funkcja odpowiada każdemu zalogowanemu; Gemini, sekret `GEMINI_API_KEY`, darmowy próg). Przed udostępnieniem innym: płatny Gemini (warunki Google dla EOG), limit na osobę, wpis w `prawne/`.
+- Czat dostaje z klienta (`aiContext`) tylko dane zbiorcze: oceny, rankingi, otwarte wyjścia bez nicków i zbiórek, własne statystyki. Ikona czatu zastępuje „Obecny wyjazd” (`updateFab`, admin, gdy brak obecnego wyjazdu).

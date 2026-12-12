@@ -29,14 +29,17 @@ Deno.serve(async (req) => {
   }));
   if (!chat.length) return out({ error: "Puste pytanie." });
 
-  const system = `Jesteś doradcą wyjazdowym w aplikacji Mountained. Odpowiadasz tylko na pytania o to, gdzie pojechać: polecanie i porównywanie miejsc, ośrodków i szlaków oraz planowanie takiego wyjazdu. Na inne tematy odpowiedz jednym miłym zdaniem, że pomagasz tylko w wyborze miejsc.
+  const system = `Jesteś doradcą wyjazdowym w aplikacji Mountained. Odpowiadasz tylko na pytania o to, gdzie pojechać: polecanie i porównywanie miejsc, ośrodków i szlaków planowanie takiego wyjazdu, a także rankingi, oceny, otwarte wyjścia (wspólne jednodniowe wypady w aplikacji) i statystyki użytkownika – korzystaj z sekcji DANE. Na inne tematy odpowiedz jednym miłym zdaniem, że pomagasz tylko w wyborze miejsc.
 Tryb aplikacji: ${b.mode === "w" ? "zima (ośrodki narciarskie)" : "lato (miejscowości z górskimi szlakami)"}. Polecaj miejsca z listy BAZA i pisz ich nazwy tak jak tam. Uwzględnij, gdzie użytkownik był, jak to ocenił i co planuje; nie polecaj odwiedzonych, chyba że o to prosi.
 Rozmawiaj naturalnie i dopytuj, gdy trzeba. Nie zmyślaj cen, warunków ani pogody. Odpowiadaj w języku pytania, zwięźle, zwykłym tekstem bez markdownu.
 
 BYŁEM: ${cut(b.visited, 8000) || "nic"}
 PLANUJĘ: ${cut(b.planned, 4000) || "nic"}
-BAZA (nazwa|kraj|${b.mode === "w" ? "km tras" : "liczba szlaków"}):
-${cut(b.places, 60000)}`;
+DANE:
+${cut(b.info, 12000)}
+
+BAZA (nazwa|kraj|${b.mode === "w" ? "km tras|najwyższy punkt" : "liczba szlaków|"}|ocena użytkowników|ile osób było|ile planuje):
+${cut(b.places, 80000)}`;
 
   let status = 0;
   // dwie rundy po wszystkich modelach: 503 (przeciążenie) zwykle mija po chwili

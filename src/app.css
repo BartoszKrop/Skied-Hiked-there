@@ -1676,3 +1676,8 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 #sheet .hka>*{flex:0 0 auto;white-space:nowrap}
 #sheet .hka>.hkinfo,#sheet .hka>.hkmap1,#sheet .hka>.hktrk{flex:0 1 auto;min-width:0;overflow:hidden;justify-content:center}
 #sheet.trv .trvoth .sh b{font:700 16px var(--fb);text-transform:none;letter-spacing:0;color:var(--text)}
+
+/* ikona czatu w miejscu „Obecny wyjazd” (admin) */
+#fabx.fabchat{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}
+#fabx.fabchat::before{display:none}
+#fabx.fabchat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

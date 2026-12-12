@@ -208,6 +208,10 @@ function updateFab() {
     document.body.append(w);
     $("fabbg").onclick = fabClose;
     $("fabx").onclick = () => {
+      if ($("fabx").classList.contains("fabchat")) {
+        openAi();
+        return;
+      }
       if (w.classList.contains("open")) {
         fabClose();
         return;
@@ -253,13 +257,17 @@ function updateFab() {
   }
   const v = $("v-wyjazdy"),
     has = !!curTrip() || fabRound(),
-    on = !RO && has && !(v && v.classList.contains("on") && (tripsTab === "packs" || !fabRound()));
+    chat = !RO && !has && !!store.admin, // bez obecnego wyjazdu w tym miejscu jest ikona czatu (admin)
+    on = chat || (!RO && has && !(v && v.classList.contains("on") && (tripsTab === "packs" || !fabRound())));
   w.style.display = on ? "block" : "none";
   if (!w.classList.contains("open")) {
     const f = $("fabx");
     if (f) {
-      f.textContent = fabLabel();
+      if (chat) f.innerHTML = IC.chat;
+      else f.textContent = fabLabel();
       f.classList.toggle("fabround", fabRound());
+      f.classList.toggle("fabchat", chat);
+      f.setAttribute("aria-label", chat ? "Co polecasz? (czat)" : "Szybkie akcje wyjazdu");
     }
   }
   if (!on) fabClose();

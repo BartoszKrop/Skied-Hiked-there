@@ -258,6 +258,7 @@ async function attachUser(user) {
         .maybeSingle()
         .then(x => {
           store.admin = !!(x && x.data);
+          updateFab();
         })
         .catch(() => {});
     } catch (e) {}
