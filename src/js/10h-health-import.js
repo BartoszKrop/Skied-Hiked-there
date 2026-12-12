@@ -630,7 +630,7 @@ function hiConflicts() {
   const L = [...HI.C.values()].sort((a, b) => a.date.localeCompare(b.date));
   if (!L.length) return "";
   const btn = (c, v, txt) => `<button type="button" class="hiopt${c.pick === v ? " on" : ""}" data-c="${esc(c.cid)}" data-v="${v}">${txt}</button>`;
-  return `<div class="sect"><div class="sh"><b>Dni z kilkoma zapisami (${L.length})</b></div><div class="small">Różne dystanse tego samego dnia: np. nagranie włączone drugi raz albo telefon i zegarek. Sprawdź, czy zsumować, czy wziąć jeden.</div>${L.length > 1 ? `<div class="hiall"><button type="button" class="btn sm" data-all="m">Wszystkie: zsumuj</button><button type="button" class="btn sm" data-all="1">Wszystkie: tylko największy</button></div>` : ""}${L.map(
+  return `<div class="sect"><div class="sh"><b>Dni z kilkoma zapisami (${L.length})</b></div><div class="small">Tego dnia jest kilka nagrań. Już wybraliśmy; zmień tylko, gdy coś się nie zgadza.</div>${L.length > 1 ? `<div class="hiall"><button type="button" class="btn sm" data-all="m">Wszystkie: zsumuj</button><button type="button" class="btn sm" data-all="1">Wszystkie: tylko największy</button></div>` : ""}${L.map(
     c => {
       const sum = c.alts.reduce((a, x) => a + x.km, 0);
       return `<div class="hiun"><div><b>${hiDm(c.date)}.${c.date.slice(0, 4)}</b>${c.name ? ` <span class="small">${esc(c.name)}</span>` : ""}</div><div class="hiopts">${btn(c, "m", `<b>Zsumuj</b> ${hiF(sum)} km`)}${c.alts.map((x, i) => btn(c, i, `<b>${hiF(x.km)} km</b> ${esc([x.hm, x.src].filter(Boolean).join(" · "))}`)).join("")}</div></div>`;
@@ -754,6 +754,14 @@ async function hiRun(files) {
         on: !!near || ![...g.days.keys()].every(d => HI.runs.has(d))
       };
     });
+    /* dni bez pewnego ośrodka: pytamy „Gdzie to było?”, z góry zaznaczona podpowiedź */
+    HI.G.forEach(g => {
+      if (g.id) return;
+      g.q = true;
+      if (!g.sug) return;
+      g.id = g.sug;
+      if (g.nu) g.nu.on = false;
+    });
     say(
       `Znaleziono ${used} ${plur(used, "trening", "treningi", "treningów")} narciarskich` +
         (raw > used ? ` (pominięto ${raw - used} zdublowanych lub pustych wpisów).` : ".")
@@ -768,47 +776,31 @@ function hiRender() {
   const box = $("hires");
   if (!box) return;
   const places = hiPlaces(),
-    free = HI.G.filter(g => !g.id).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])),
-    chk = free.filter(g => g.sug),
-    un = free.filter(g => !g.sug),
-    opts =
-      `<option value="">— wybierz ośrodek —</option>` +
-      WINTER.R.slice()
-        .sort((a, b) => a.n.localeCompare(b.n))
-        .map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`)
-        .join("");
+    free = HI.G.filter(g => !g.id),
+    ask = HI.G.filter(g => g.q).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])),
+    all = WINTER.R.slice()
+      .sort((a, b) => a.n.localeCompare(b.n))
+      .map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`)
+      .join(""),
+    askRow = g => {
+      const ds = [...g.days.keys()].sort(),
+        km = ds.reduce((a, t) => a + g.days.get(t).km, 0),
+        sug = g.sug && byIdW[g.sug];
+      return `<div class="hiun"><div><b>${ds.map(t => hiDm(t) + "." + t.slice(0, 4)).join(", ")}</b> <span class="small">${hiF(km)} km${g.label === "Bez nazwy miejsca" ? "" : " · " + esc(g.label)}</span></div>${!sug && g.hint ? `<div class="small">${tr("Najbliższy ośrodek w bazie:")} ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${
+        sug ? `<option value="${esc(g.sug)}">✓ ${esc(sug.n)} (${tr("podpowiedź")})</option>` : ""
+      }${g.nu ? `<option value="+">${tr("Dodaj jako nowe miejsce")}</option>` : ""}<option value="">${tr("Nie dodawaj tych dni")}</option><optgroup label="${tr("Inny ośrodek")}">${all}</optgroup></select>${
+        !g.id && g.nu && g.nu.on
+          ? `<input class="lin hinuname" data-k="${esc(g.key)}" value="${esc(g.nu.name)}" placeholder="Nazwa nowego miejsca" maxlength="60">`
+          : ""
+      }</div>`;
+    };
   const on = places.filter(p => p.on),
     tv = on.reduce((a, p) => a + p.visits.length, 0),
     td = on.reduce((a, p) => a + p.days.size, 0);
   box.innerHTML =
     hiConflicts() +
-    (chk.length
-      ? `<div class="sect"><div class="sh"><b>Do sprawdzenia</b></div><div class="small">GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.</div>${chk
-          .map(
-            g =>
-              `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${[...g.days.keys()]
-                .sort()
-                .map(t => hiDm(t) + "." + t.slice(0, 4))
-                .join(
-                  ", "
-                )}</span></div><div class="hiopts"><button type="button" class="hiopt" data-ok="${esc(g.key)}">✓ ${esc(byIdW[g.sug].n)}</button></div><select class="sel hisel" data-k="${esc(g.key)}">${opts}</select>${g.nu ? hiNewRow(g) : ""}</div>`
-          )
-          .join("")}</div>`
-      : "") +
-    (un.length
-      ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.</div>${un
-          .map(
-            (g, i) =>
-              `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${g.days.size} ${plur(g.days.size, "dzień", "dni", "dni")}</span></div><div class="small">${[
-                ...g.days.keys()
-              ]
-                .sort()
-                .map(t => hiDm(t) + "." + t.slice(0, 4) + " (" + hiF(g.days.get(t).km) + " km)")
-                .join(
-                  ", "
-                )}</div>${g.hint ? `<div class="small">Najbliższy ośrodek w bazie: ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${opts}</select>${g.nu ? hiNewRow(g) : ""}</div>`
-          )
-          .join("")}</div>`
+    (ask.length
+      ? `<div class="sect"><div class="sh"><b>Gdzie to było?</b></div><div class="small">Wybraliśmy już to, co najbardziej pasuje. Jeśli nie wiesz, zostaw bez zmian i naciśnij „Dodaj do mapy” na dole.</div>${ask.map(askRow).join("")}</div>`
       : "") +
     `<div class="sect"><div class="sh"><b>Ośrodki (${places.length})</b></div>${
       places
@@ -828,34 +820,16 @@ function hiRender() {
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
     `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
-  box.querySelectorAll(".hisel").forEach(
-    s =>
-      (s.onchange = () => {
-        const g = HI.G.find(x => x.key === s.dataset.k);
-        if (g) {
-          g.id = s.value || null;
-          hiRender();
-        }
-      })
-  );
+  box.querySelectorAll(".hisel").forEach(s => {
+    const g = HI.G.find(x => x.key === s.dataset.k);
+    s.value = g.id || (g.nu && g.nu.on ? "+" : "");
+    s.onchange = () => {
+      g.id = s.value && s.value !== "+" ? s.value : null;
+      if (g.nu) g.nu.on = s.value === "+";
+      hiRender();
+    };
+  });
   box.querySelectorAll(".hinuname").forEach(i => (i.oninput = () => (HI.G.find(x => x.key === i.dataset.k).nu.name = i.value)));
-  box.querySelectorAll(".hinuon").forEach(
-    c =>
-      (c.onchange = () => {
-        HI.G.find(x => x.key === c.dataset.k).nu.on = c.checked;
-        hiRender();
-      })
-  );
-  box.querySelectorAll(".hiopt[data-ok]").forEach(
-    b =>
-      (b.onclick = () => {
-        const g = HI.G.find(x => x.key === b.dataset.ok);
-        if (g) {
-          g.id = g.sug;
-          hiRender();
-        }
-      })
-  );
   box.querySelectorAll(".hion").forEach(
     c =>
       (c.onchange = () => {

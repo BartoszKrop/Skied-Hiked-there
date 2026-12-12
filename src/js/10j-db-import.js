@@ -207,6 +207,3 @@ async function loadMine() {
   } catch (e) {}
 }
 /* jeden wiersz na niezidentyfikowaną grupę dni: nazwa do poprawienia i ptaszek „dodaj” */
-function hiNewRow(g) {
-  return `<div class="hiopts"><input type="checkbox" class="hinuon" data-k="${esc(g.key)}" ${g.nu.on ? "checked" : ""} aria-label="Dodaj jako nowe miejsce"><input class="lin hinuname" data-k="${esc(g.key)}" value="${esc(g.nu.name)}" placeholder="Nazwa nowego miejsca" maxlength="60" style="flex:1"></div>`;
-}
