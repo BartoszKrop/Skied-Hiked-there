@@ -474,7 +474,7 @@ function renderSheet0() {
             ? `<button type="button" class="btn sm hkwho" data-h="${i}" title="${esc(tr("Znajomi"))}" aria-label="${esc(tr("Znajomi"))}: ${who}">${IC.users} ${who}</button>`
             : "";
           const hasMenu = !RO && (true || SBC);
-          const acts = `<div class="hka">${RO ? "" : `<button type="button" class="btn sm pri hkpage" data-h="${i}">Strona szlaku ›</button>`}<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${h.ll && h.ll.length === 2 ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Na mapie</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
+          const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej informacji</a>${h.ll && h.ll.length === 2 ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Na mapie</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
           const tkBtns = RO
             ? ""
             : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
@@ -484,6 +484,13 @@ function renderSheet0() {
             exH = op
               ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small frh">Opinie</div><div class="small">Nikt jeszcze nie napisał opinii o tym szlaku. Zaznacz „Byłem”, oceń go i dodaj notatkę, a pojawi się tutaj.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
               : "";
+          if (trvOn && !RO) {
+            const box = (t, x) => `<section class="trvcard">${t ? `<h4>${t}</h4>` : ""}${x}</section>`;
+            const ops =
+              hikeOpsHtml(r, i, hk) ||
+              `<div class="hops trvnone"><div class="small frh">Opinie</div><div class="small">Nikt jeszcze nie napisał opinii o tym szlaku. Zaznacz „Byłem”, oceń go i dodaj notatkę, a pojawi się tutaj.</div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${hd ? box("Opis", descH) : ""}${box("Twoja wizyta", `<div class="tk2">${tkBtns}</div>${stars}${dateTxt}${noteUi}${d ? "" : `<div class="small trvhint">Zaznacz „Byłem”, żeby dodać ocenę i notatkę.</div>`}`)}${box("", frH + ops)}${acts}</div></div>`;
+          }
           return (
             sh +
             (RO
@@ -583,7 +590,7 @@ function renderSheet0() {
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
     ${!W && r.hikes.some(h => h.ll) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? `<a class="offl" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
     ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
-    ${
+    ${trvOn ? trvFoot(r, TRV.i) : ""}${
       trvOn
         ? trvOthers(
             r,
@@ -709,13 +716,6 @@ function renderSheet0() {
       (b.onclick = e => {
         e.stopPropagation();
         openHubMap(r);
-      })
-  );
-  document.querySelectorAll("#sheet .hkpage").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        trvOpen(curId, +b.dataset.h);
       })
   );
   document.querySelectorAll("#sheet .hkmap1").forEach(
@@ -1192,8 +1192,6 @@ function trvHead(r, v, i) {
   const h = r.hikes[i],
     L = hikeOrder(r).filter(k => !r.hikes[k].del),
     pos = L.indexOf(i),
-    prev = L[pos - 1],
-    next = L[pos + 1],
     dfi = Math.max(0, DIFF.indexOf(h.d)),
     hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
     CT = { j: "Jezioro", w: "Wodospad", k: "Kanion / skały", p: "Park narodowy" },
@@ -1218,8 +1216,17 @@ function trvHead(r, v, i) {
   return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="small">${pos + 1} / ${L.length}</span></div>
 <div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${h.n.length > 26 ? "hl2" : h.n.length > 16 ? "hl1" : ""}">${esc(h.n)}</h2><div class="meta">Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div></div></div><div class="trvline d${dfi}"></div>
 <div class="tiles trvt">${tiles}</div>
-<div class="trva">${h.ll && h.ll.length === 2 ? `<button type="button" class="btn" onclick="openHubMap(byId[curId], ${i})">${IC.pin} Mapa</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">Dojazd ↗</a>${url ? `<button type="button" class="btn" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}</div></div>
-${h.ll && h.ll.length === 2 ? `<div class="trvk trvmapw"><div id="trvmap" data-i="${i}"></div><button type="button" class="trvmapgo" onclick="openHubMap(byId[curId], ${i})">Pełna mapa ›</button></div>` : ""}${T ? trvProf(T) : ""}<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : "<i></i>"}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : "<i></i>"}</div>`;
+<div class="trva">${h.ll && h.ll.length === 2 ? `<button type="button" class="btn" onclick="openHubMap(byId[curId], ${i})">${IC.pin} Mapa</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">Dojazd ↗</a>${url ? `<button type="button" class="btn" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}</div></div>`;
+}
+/* pod treścią strony szlaku: mapka, profil, poprzedni / następny (pojedynczy przycisk zajmuje cały rząd) */
+function trvFoot(r, i) {
+  const h = r.hikes[i],
+    L = hikeOrder(r).filter(k => !r.hikes[k].del),
+    pos = L.indexOf(i),
+    prev = L[pos - 1],
+    next = L[pos + 1],
+    T = trasa(r, h);
+  return `${h.ll && h.ll.length === 2 ? `<div class="trvk trvmapw"><div id="trvmap" data-i="${i}"></div><button type="button" class="trvmapgo" onclick="openHubMap(byId[curId], ${i})">Pełna mapa ›</button></div>` : ""}${T ? trvProf(T) : ""}<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : ""}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : ""}</div>`;
 }
 /* „Inne szlaki tutaj”: najpierw ta sama trudność, potem reszta; klik = ich strona (karta szlaku jest wyżej, ta lista na samym dole arkusza) */
 function trvOthers(r, v, i, L) {
