@@ -103,6 +103,10 @@ dialog#lg::backdrop{background:rgba(5,25,28,.72)}
 #lg input:focus-visible{outline:3px solid #f6c928;outline-offset:2px}
 #lg .err{min-height:22px;margin:10px 0 0;color:#b3261e;font-size:14px}
 #lg .row{display:flex;gap:10px;margin-top:8px}
+#lg .oaor{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:#4a666c;font-size:13px}#lg .oaor::before,#lg .oaor::after{content:"";flex:1;height:1px;background:rgba(11,42,46,.2)}
+#lg .oabtn{width:100%;min-height:48px;margin-top:8px;gap:10px;font-size:16px;background:#fff}
+#lg .oab{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(11,42,46,.3);font-size:12px;font-weight:700}
+#lg #loa p{margin:8px 0 0;font-size:12px;text-align:center}#lg #loa a{color:#0b2a2e}
 #lg .btn{flex:1;--ink:#0b2a2e;color:#0b2a2e;border-color:#0b2a2e}
 #lg .btn.pri{border-color:var(--sign);background:var(--sign);color:var(--onsign);box-shadow:0 4px 0 rgba(0,0,0,.3)}
 #lg small{display:block;margin-top:14px;color:#4a666c;font-size:13px;line-height:1.8}
@@ -203,6 +207,7 @@ h1{white-space:nowrap;font-size:clamp(40px,12.6vw,128px)}
     <p class="err" id="lerr" role="alert"></p>
     <p id="ltos" hidden data-t="tos" style="font-size:12px;color:var(--mute);margin:6px 0 0">Zakładając konto akceptujesz <a href="../prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="../prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</p>
     <div class="row"><button type="button" class="btn sec" id="lcl" data-t="lcl">Anuluj</button><button type="submit" class="btn pri" id="lgo" data-t="lgo">Zaloguj się</button></div>
+    <div id="loa"></div>
     <small><a href="#" id="lsw" data-t="lsw1">Nie masz konta? Załóż konto</a><br><a href="../" data-t="lno2">Zacznij bez logowania</a></small>
   </form>
 </dialog>
@@ -229,6 +234,11 @@ Object.assign(T.en, {legal: "<a href=\"../prawne/\">Terms and privacy</a>", tos:
 Object.assign(T.de, {legal: "<a href=\"../prawne/\">Nutzungsbedingungen und Datenschutz</a>", tos: "Mit der Kontoerstellung akzeptierst du die <a href=\"../prawne/#regulamin\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> und die <a href=\"../prawne/#prywatnosc\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> (auf Polnisch)."});
 Object.assign(T.it, {lem: "Email o nickname", lem2: "Email", legal: "<a href=\"../prawne/\">Termini e privacy</a>", tos: "Creando un account accetti i <a href=\"../prawne/#regulamin\" target=\"_blank\" rel=\"noopener\">Termini</a> e l'<a href=\"../prawne/#prywatnosc\" target=\"_blank\" rel=\"noopener\">Informativa sulla privacy</a> (in polacco)."});
 const PLX = {lem2:"E-mail",e1:"Nieprawidłowy e-mail lub hasło.",e2:"Najpierw potwierdź adres e-mail (sprawdź skrzynkę).",e3:"Wpisz e-mail i hasło.",e4:"Nie udało się połączyć. Spróbuj ponownie.",busy:"Loguję…",reg:"Załóż konto",rt:"Załóż konto",rs:"Wybierz nick, żeby znajomi Cię znaleźli, i podaj e-mail oraz hasło.",lnk:"Nick",rgo:"Załóż konto",lsw1:"Nie masz konta? Załóż konto",lsw2:"Masz już konto? Zaloguj się",busy2:"Zakładam konto…",e5:"Nick: 3–20 znaków, małe litery, cyfry, _ lub -.",e6:"Ten nick jest już zajęty.",e7:"Hasło: minimum 6 znaków.",e8:"Podaj poprawny adres e-mail.",e9:"Konto z tym e-mailem już istnieje. Zaloguj się.",e10:"Konto utworzone. Potwierdź adres e-mail (sprawdź skrzynkę) i zaloguj się."};
+const legal = (a, b) => ['<a href="../prawne/#regulamin" target="_blank" rel="noopener">' + a + "</a>", '<a href="../prawne/#prywatnosc" target="_blank" rel="noopener">' + b + "</a>"];
+Object.assign(PLX, {oal: "Zaloguj z", oar: "Utwórz konto z", oor: "lub", oat: "Kontynuując, akceptujesz " + legal("Regulamin", "Politykę prywatności").join(" i ") + "."});
+Object.assign(T.en, {oal: "Log in with", oar: "Sign up with", oor: "or", oat: "By continuing you accept the " + legal("Terms", "Privacy policy").join(" and the ") + "."});
+Object.assign(T.de, {oal: "Anmelden mit", oar: "Registrieren mit", oor: "oder", oat: "Wenn du fortfährst, akzeptierst du die " + legal("Nutzungsbedingungen", "Datenschutzerklärung").join(" und die ") + "."});
+Object.assign(T.it, {oal: "Accedi con", oar: "Registrati con", oor: "oppure", oat: "Continuando accetti i " + legal("Termini", "Informativa sulla privacy").join(" e l'") + "."});
 const PL = {}; document.querySelectorAll("[data-t]").forEach(e => PL[e.dataset.t] = e.innerHTML);
 Object.assign(PL, PLX); PL.c2w = "Karta ośrodka: kilometry tras, oceny i notatki z każdej wizyty."; Object.assign(PL, {a1: "Mapa z zaznaczonymi ośrodkami", a2: "Karta ośrodka ze szlakami i ocenami", a3: "Wyjazd z kosztami podzielonymi między znajomych"}); PL.hint0 = "Dotknij kropek, w których byłeś."; PL.hint1 = "Tak dalej, ślad idzie za Tobą.";
 let LG = "pl"; const tt = k => (LG === "pl" ? PL : T[LG])[k] || PL[k];
@@ -249,6 +259,14 @@ function fitH1() {
   if (w0 > box) { fs = Math.floor(fs * box / w0 * 0.98); h.style.fontSize = Math.max(22, fs) + "px"; }
 }
 addEventListener("resize", () => fitH1());
+/* Google i Discord: przyciski tylko dla włączonych w Supabase (jak w 10l-google.js) */
+function oaText() {
+  const up = !document.getElementById("lnw").hidden;
+  document.querySelectorAll("#loa .oabtn").forEach(b => (b.lastChild.textContent = tt(up ? "oar" : "oal") + " " + b.dataset.n));
+  const o = document.querySelector("#loa .oaor span"), t = document.querySelector("#loa p");
+  if (o) o.textContent = tt("oor");
+  if (t) { t.innerHTML = tt("oat"); t.hidden = up; } /* przy rejestracji jest już #ltos */
+}
 function setLang(l) {
   LG = l; document.documentElement.lang = l;
   document.querySelectorAll("[data-t]").forEach(e => { const v = tt(e.dataset.t); if (v) e.innerHTML = v; });
@@ -257,6 +275,7 @@ function setLang(l) {
   fitH1();
   hintUpdate(); if (typeof countryLabels === "function" && typeof cl !== "undefined") countryLabels();
   shots();
+  oaText();
 }
 const NS = "http://www.w3.org/2000/svg", mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 const K = 100, X0 = 4.5, Y1 = 49.8, CX = .682, W = 1057, H = 660, proj = (lo, la) => [(lo - X0) * CX * K, (Y1 - la) * K];
@@ -318,6 +337,7 @@ function setReg(on) {
   regMode = on; lerr.textContent = "";
   [["lgt", on ? "rt" : "lt"], ["lgs", on ? "rs" : "ls"], ["lgo", on ? "rgo" : "lgo"], ["lsw", on ? "lsw2" : "lsw1"], ["lemt", on ? "lem2" : "lem"]].forEach(([id, k]) => { $i(id).dataset.t = k; applyT(id); });
   $i("lnw").hidden = !on; $i("ltos").hidden = !on; $i("lpw").autocomplete = on ? "new-password" : "current-password"; $i("lem").type = on ? "email" : "text"; $i("lem").autocomplete = on ? "email" : "username";
+  oaText();
 }
 function openDlg(on) { setReg(on); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); $i(on ? "lnk" : "lem").focus(); }
 $i("login").onclick = () => openDlg(false);
@@ -326,6 +346,17 @@ $i("lsw").onclick = e => { e.preventDefault(); setReg(!regMode); $i(regMode ? "l
 $i("lcl").onclick = () => dlg.close();
 const saveSess = j => { j.expires_at = Math.floor(Date.now() / 1000) + (j.expires_in || 3600); localStorage.setItem("sb-" + new URL(SB.url).hostname.split(".")[0] + "-auth-token", JSON.stringify(j)); try { sessionStorage.setItem("skibeen.haveacct", "1"); } catch (x) {} location.href = "../"; };
 const HD = {apikey: SB.key, "Content-Type": "application/json"};
+/* po powrocie od dostawcy aplikacja (katalog główny) sama odbiera sesję z adresu; nick wybiera się tam */
+fetch(SB.url + "/auth/v1/settings", {headers: {apikey: SB.key}}).then(r => r.json()).then(j => {
+  const on = [["google", "Google"], ["discord", "Discord"]].filter(p => j.external && j.external[p[0]]);
+  if (!on.length) return;
+  $i("loa").innerHTML = '<div class="oaor"><span></span></div>' + on.map(([k, n]) => '<button type="button" class="btn oabtn" data-p="' + k + '" data-n="' + n + '"><span class="oab">' + n[0] + "</span><span></span></button>").join("") + "<p></p>";
+  $i("loa").querySelectorAll(".oabtn").forEach(b => (b.onclick = () => {
+    try { sessionStorage.setItem("skibeen.haveacct", "1"); } catch (e) {}
+    location.href = SB.url + "/auth/v1/authorize?provider=" + b.dataset.p + "&redirect_to=" + encodeURIComponent(new URL("../", location.href).href);
+  }));
+  oaText();
+}).catch(() => {});
 $i("lgf").onsubmit = async e => {
   e.preventDefault(); const em = $i("lem").value.trim(), pw = $i("lpw").value, go = $i("lgo");
   if (regMode) {

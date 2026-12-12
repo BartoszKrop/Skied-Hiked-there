@@ -5,6 +5,7 @@
   teksty PL/EN/DE/IT w `T`/`PLX`). Logowanie przyjmuje e-mail albo nick (bez „@” → funkcja Edge `login-nick`, kod w `supabase/functions/login-nick/index.ts`, wdrażana ręcznie przez właściciela: `supabase functions deploy login-nick --no-verify-jwt`;
   to samo w `pw` w `10g-account-stats.js`, sesja przez `setSession`;
   unikalny indeks nicków: `social11.sql`, uzupełnienie nicków starych kont: `social12.sql`;
+  w tym samym dialogu przyciski Google i Discord (tylko włączone w `/auth/v1/settings`; przejście na `/auth/v1/authorize` z `redirect_to` = katalog główny, aplikacja odbiera sesję i prosi nowe konto o nick – `oauthNick` w `10l-google.js`);
   bez wdrożonej funkcji logowanie nickiem pokazuje komunikat „niedostępne”, e-mail działa).
   Nowa osoba (bez `skibeen.seen`) z linku `#u/nick` widzi najpierw mapę;
   flaga `sessionStorage skibeen.rofresh` (ustawiana w `src/index.html`) sprawia, że „Wróć” i systemowe „wstecz” prowadzą na `start/` (`goStart` w `03-state.js`).
