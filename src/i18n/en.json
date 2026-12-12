@@ -1453,4 +1453,9 @@
 "Nie dodawaj tych dni":"Don't add these days",
 "Inny ośrodek":"Other resort",
 "Najbliższy ośrodek w bazie:":"Nearest resort in the database:",
-"Tego dnia jest kilka nagrań. Już wybraliśmy; zmień tylko, gdy coś się nie zgadza.":"There are several recordings that day. We've already chosen; change it only if something is off."}
+"Tego dnia jest kilka nagrań. Już wybraliśmy; zmień tylko, gdy coś się nie zgadza.":"There are several recordings that day. We've already chosen; change it only if something is off.",
+"Import danych":"Data import",
+"Nowe miejsce":"New place",
+"Dodaj nowe miejsce:":"Add new place:",
+"Nie ma takiego ośrodka w bazie":"No such resort in the database",
+"Zacznij pisać, żeby znaleźć inny ośrodek":"Start typing to find another resort"}

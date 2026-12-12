@@ -651,7 +651,7 @@ function openHealthImport() {
   HI.C = new Map();
   HI.split = new Set();
   const an = hiAndroid();
-  ovBox().innerHTML = `<div class="card"><h3>${an ? "Import dni narciarskich" : "Import z Apple Health"}</h3>
+  ovBox().innerHTML = `<div class="card"><h3>Import danych</h3>
     <div class="small">${an ? "Wybierz pliki GPX z dni na nartach (Ski Tracks, Slopes, zegarek lub Strava: opcja eksportu GPX), możesz zaznaczyć wiele naraz albo wskazać ZIP z nimi. Działa też plik bazy .db z trackera. Pliki są czytane tylko na tym urządzeniu. Aplikacja liczy ośrodek, dni, kilometry zjazdów i maksymalną prędkość." : "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość."}</div>
     <div class="fld" style="margin-top:10px"><input type="file" id="hifile" multiple></div>
     <div class="small" id="histat"></div><div id="hires"></div>
@@ -772,23 +772,81 @@ async function hiRun(files) {
   }
   HI.busy = false;
 }
+/* „Gdzie to było?”: pole z podpowiedziami zamiast listy wszystkich ośrodków */
+const hiKey = s =>
+  hiNorm(
+    String(s || "")
+      .replace(/ł/g, "l")
+      .replace(/Ł/g, "L")
+  );
+const hiPickTxt = g => (g.id && byIdW[g.id] ? (g.id === g.sug ? "✓ " : "") + byIdW[g.id].n : g.nu && g.nu.on ? tr("Nowe miejsce") : tr("Nie dodawaj tych dni"));
+function hiFind(q) {
+  return WINTER.R.map(r => {
+    const ks = [r.n, r.full, r.l].map(hiKey).filter(Boolean),
+      s = ks.some(k => k.startsWith(q)) ? 3 : ks.some(k => (" " + k).includes(" " + q)) ? 2 : ks.some(k => k.includes(q)) ? 1 : 0;
+    return { r, s };
+  })
+    .filter(x => x.s)
+    .sort((a, b) => b.s - a.s || a.r.n.localeCompare(b.r.n))
+    .slice(0, 8)
+    .map(x => x.r);
+}
+function hiPicker(inp) {
+  const g = HI.G.find(x => x.key === inp.dataset.k),
+    list = inp.nextElementSibling;
+  const show = () => {
+    const txt = inp.value.trim(),
+      q = hiKey(txt),
+      o = (v, label, cls) => `<button type="button" class="hiit${cls || ""}" data-v="${esc(v)}">${label}</button>`,
+      res = (r, mark) => o(r.id, `${mark || ""}${esc(r.n)} <span class="small">${esc(r.c)}</span>`);
+    let h = "";
+    if (q) {
+      const f = hiFind(q);
+      h = f.map(r => res(r)).join("");
+      if (g.nu && !f.some(r => hiKey(r.n) === q)) h += o("+", `＋ ${tr("Dodaj nowe miejsce:")} <b>${esc(txt)}</b>`, " new");
+      else if (!f.length) h = `<div class="small hiit">${tr("Nie ma takiego ośrodka w bazie")}</div>`;
+    } else {
+      if (g.sug && byIdW[g.sug]) h += res(byIdW[g.sug], "✓ ");
+      if (g.nu) h += o("+", "＋ " + tr("Dodaj jako nowe miejsce"), " new");
+      h += o("", tr("Nie dodawaj tych dni")) + `<div class="small hiit">${tr("Zacznij pisać, żeby znaleźć inny ośrodek")}</div>`;
+    }
+    list.innerHTML = h;
+  };
+  inp.onfocus = () => {
+    inp.placeholder = inp.value;
+    inp.value = "";
+    show();
+  };
+  inp.oninput = show;
+  inp.onblur = () => {
+    list.innerHTML = "";
+    inp.value = hiPickTxt(g);
+  };
+  list.onmousedown = e => e.preventDefault(); // wybór nie zabiera fokusu przed kliknięciem
+  list.onclick = e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    const v = b.dataset.v,
+      txt = inp.value.trim();
+    g.id = v && v !== "+" ? v : null;
+    if (g.nu) {
+      g.nu.on = v === "+";
+      if (v === "+" && txt) g.nu.name = txt;
+    }
+    inp.blur();
+    hiRender();
+  };
+}
 function hiRender() {
   const box = $("hires");
   if (!box) return;
   const places = hiPlaces(),
     free = HI.G.filter(g => !g.id),
     ask = HI.G.filter(g => g.q).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])),
-    all = WINTER.R.slice()
-      .sort((a, b) => a.n.localeCompare(b.n))
-      .map(r => `<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.c)})</option>`)
-      .join(""),
     askRow = g => {
       const ds = [...g.days.keys()].sort(),
-        km = ds.reduce((a, t) => a + g.days.get(t).km, 0),
-        sug = g.sug && byIdW[g.sug];
-      return `<div class="hiun"><div><b>${ds.map(t => hiDm(t) + "." + t.slice(0, 4)).join(", ")}</b> <span class="small">${hiF(km)} km${g.label === "Bez nazwy miejsca" ? "" : " · " + esc(g.label)}</span></div>${!sug && g.hint ? `<div class="small">${tr("Najbliższy ośrodek w bazie:")} ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${
-        sug ? `<option value="${esc(g.sug)}">✓ ${esc(sug.n)} (${tr("podpowiedź")})</option>` : ""
-      }${g.nu ? `<option value="+">${tr("Dodaj jako nowe miejsce")}</option>` : ""}<option value="">${tr("Nie dodawaj tych dni")}</option><optgroup label="${tr("Inny ośrodek")}">${all}</optgroup></select>${
+        km = ds.reduce((a, t) => a + g.days.get(t).km, 0);
+      return `<div class="hiun"><div><b>${ds.map(t => hiDm(t) + "." + t.slice(0, 4)).join(", ")}</b> <span class="small">${hiF(km)} km${g.label === "Bez nazwy miejsca" ? "" : " · " + esc(g.label)}</span></div>${!g.sug && g.hint ? `<div class="small">${tr("Najbliższy ośrodek w bazie:")} ${esc(g.hint)}</div>` : ""}<div class="hipick"><input type="text" class="lin hiq2" data-k="${esc(g.key)}" value="${esc(hiPickTxt(g))}" autocomplete="off" autocorrect="off" spellcheck="false"><div class="hilist"></div></div>${
         !g.id && g.nu && g.nu.on
           ? `<input class="lin hinuname" data-k="${esc(g.key)}" value="${esc(g.nu.name)}" placeholder="Nazwa nowego miejsca" maxlength="60">`
           : ""
@@ -820,15 +878,7 @@ function hiRender() {
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
     `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
-  box.querySelectorAll(".hisel").forEach(s => {
-    const g = HI.G.find(x => x.key === s.dataset.k);
-    s.value = g.id || (g.nu && g.nu.on ? "+" : "");
-    s.onchange = () => {
-      g.id = s.value && s.value !== "+" ? s.value : null;
-      if (g.nu) g.nu.on = s.value === "+";
-      hiRender();
-    };
-  });
+  box.querySelectorAll(".hiq2").forEach(hiPicker);
   box.querySelectorAll(".hinuname").forEach(i => (i.oninput = () => (HI.G.find(x => x.key === i.dataset.k).nu.name = i.value)));
   box.querySelectorAll(".hion").forEach(
     c =>

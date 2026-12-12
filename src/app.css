@@ -1691,3 +1691,7 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 
 /* import: przycisk zawsze pod ręką */
 #hiadd{position:sticky;bottom:8px;z-index:2}#hiadd[disabled]{position:static}.hiun .hinuname{width:100%;margin-top:6px}
+.hipick{margin-top:6px}.hipick .hiq2{width:100%}
+.hilist{display:flex;flex-direction:column}.hilist:not(:empty){border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-top:4px;padding:4px}
+.hiit{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 11px;font:inherit;font-size:14px;color:var(--text)}button.hiit{cursor:pointer}button.hiit:hover{background:var(--accentbg)}.hiit.new{color:var(--accent);font-weight:600}
+#hires:has(.hiq2:focus) #hiadd{position:static}
