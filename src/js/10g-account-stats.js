@@ -169,7 +169,7 @@ function openDelAcct() {
   };
 }
 function bindAccount() {
-  googleUI();
+  oauthUI();
   const us = $("usave");
   if (us)
     us.onclick = async () => {

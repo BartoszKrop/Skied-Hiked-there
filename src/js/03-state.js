@@ -304,7 +304,7 @@ async function attachUser(user) {
     loadShared(true).then(() => tryJoin());
     socStart();
     socRealtime();
-    googleNick(user);
+    oauthNick(user);
   } catch (e) {
     authReady();
     store.mode = "local";
