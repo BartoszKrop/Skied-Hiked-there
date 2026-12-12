@@ -1,94 +1,131 @@
 /* === testowy czatbot „Co polecasz?” (tylko admin; funkcja supabase/functions/ai-polecaj) === */
 const AI = { chat: [], busy: false };
-// tylko dane zbiorcze i publiczne (to, co aplikacja i tak pokazuje) – bez nicków, wiadomości i miejsc zbiórki
+// tylko dane zbiorcze, publiczne i własne – bez nicków, wiadomości i miejsc zbiórki; zawsze oba tryby
 async function aiContext() {
-  const md = MODE;
-  await Promise.all([loadRatings(), loadCommunity()].map(p => p.catch(() => {})));
-  const outs = await Promise.all(
-    ["w", "s"].map(async m => {
-      try {
-        const r = await store.sb.rpc("list_outings", { pmode: m });
-        const ids = m === "w" ? byIdW : byIdS;
-        return (r.data || [])
-          .filter(o => ids[o.place_id])
-          .slice(0, 40)
-          .map(o => `${o.day} ${m === "w" ? "narty" : "szlak"}: ${ids[o.place_id].n}${o.hike ? " – " + o.hike : ""}, osób ${o.cnt}/${o.lim}`);
-      } catch (e) {
-        return [];
-      }
-    })
-  );
-  const rate = RATE[md] || {},
-    com = (COM[md] && !COM[md].err && COM[md]) || {};
-  const vis = [],
-    plan = [],
-    cc = new Set();
-  let days = 0,
-    km = 0;
-  Object.entries(visits).forEach(([id, v]) => {
-    const r = byId[id];
-    if (!r || !v) return;
-    if (v.s === "v") {
-      vis.push(r.n + (v.r ? ` (${v.r}/5)` : ""));
-      cc.add(r.c);
-      (v.stays || []).forEach(s => {
-        days += +s.d || 0;
-        km += +s.km || 0;
-      });
-    } else if (v.s === "p") plan.push(r.n);
-  });
-  const places = R.map(r => {
-    const q = rate[r.id],
-      c = com[r.id];
-    return [
-      r.n,
-      r.c,
-      r.k || "",
-      md === "w" && r.e ? r.e + " m" : "",
-      q && q.n ? `ocena ${(+q.a).toFixed(1)} z ${q.n}` : "",
-      c && c.v ? `byli ${c.v}` : "",
-      c && c.p ? `planują ${c.p}` : ""
-    ].join("|");
-  }).join("\n");
+  await loadRatings().catch(() => {});
+  const rpc = async (fn, args) => {
+    try {
+      return (await store.sb.rpc(fn, args)).data || [];
+    } catch (e) {
+      return [];
+    }
+  };
   const top = (L, n) => L.sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, n);
   const rank = (title, L) => (L.length ? `${title}: ` + L.map(x => x[2]).join("; ") : "");
-  const info = [
-    `MOJE STATYSTYKI: odwiedzone ${vis.length}, planowane ${plan.length}, krajów ${cc.size}` +
-      (md === "w" ? `, dni na nartach ${days}, przejechane km ${Math.round(km)}` : ""),
-    rank(
-      "RANKING NAJWYŻEJ OCENIANE",
-      top(
-        Object.entries(rate)
-          .filter(([id, q]) => byId[id] && q.n)
-          .map(([id, q]) => [+q.a, q.n, `${byId[id].n} ${(+q.a).toFixed(1)} (${q.n})`]),
-        15
-      )
-    ),
-    rank(
-      "RANKING NAJPOPULARNIEJSZE (ile osób było)",
-      top(
-        Object.entries(com)
-          .filter(([id, c]) => byId[id] && c.v)
-          .map(([id, c]) => [c.v, c.p, `${byId[id].n} ${c.v}`]),
-        15
-      )
-    ),
-    md === "s"
-      ? rank(
-          "NAJWYŻEJ OCENIANE SZLAKI",
+  const parts = await Promise.all(
+    ["w", "s"].map(async m => {
+      const W = m === "w",
+        ids = W ? byIdW : byIdS,
+        rate = RATE[m] || {},
+        com = {};
+      const [stats, outs] = await Promise.all([rpc("get_community_stats", { md: m }), rpc("list_outings", { pmode: m })]);
+      stats.forEach(x => (com[x.place_id] = { v: +x.visited, p: +x.planned }));
+      const vis = [],
+        plan = [],
+        cc = new Set(),
+        seasons = {};
+      let days = 0,
+        km = 0,
+        vmax = 0;
+      Object.entries(W ? wVisits : sVisits).forEach(([id, v]) => {
+        const r = ids[id];
+        if (!r || !v) return;
+        if (v.s === "p") plan.push(r.n);
+        if (v.s !== "v") return;
+        cc.add(r.c);
+        const when = (v.stays || []).map(s => {
+          const d = +s.d || 0,
+            k = +s.km || 0;
+          days += d;
+          km += k;
+          vmax = Math.max(vmax, +s.vm || 0);
+          if (W && s.y) {
+            const y = s.m && +s.m < 9 ? +s.y - 1 : +s.y,
+              key = s.m ? `${y}/${String(y + 1).slice(2)}` : `${s.y} (bez miesiąca)`,
+              z = (seasons[key] = seasons[key] || { d: 0, km: 0 });
+            z.d += d;
+            z.km += k;
+          }
+          return [s.m ? s.m + "." : "", s.y || "", d ? ` ${d} dni` : "", k ? ` ${Math.round(k)} km` : "", s.vm ? ` max ${s.vm} km/h` : ""].join("");
+        });
+        vis.push(r.n + (v.r ? ` (${v.r}/5)` : "") + (when.length ? ` [${when.join(", ")}]` : ""));
+      });
+      const info = [
+        `== ${W ? "NARTY" : "SZLAKI"} ==`,
+        `MOJE STATYSTYKI: odwiedzone ${vis.length}, planowane ${plan.length}, krajów ${cc.size}` +
+          (W ? `, dni na nartach ${days}, km ${Math.round(km)}, max ${vmax} km/h` : ""),
+        W
+          ? "MOJE SEZONY: " +
+            Object.entries(seasons)
+              .map(([s, z]) => `${s}: ${z.d} dni, ${Math.round(z.km)} km`)
+              .join("; ")
+          : "",
+        rank(
+          "RANKING NAJWYŻEJ OCENIANE",
           top(
-            Object.entries(RATEH || {}).flatMap(([id, H]) =>
-              byId[id] ? Object.entries(H).map(([h, q]) => [+q.a, q.n, `${h} – ${byId[id].n} ${(+q.a).toFixed(1)} (${q.n})`]) : []
-            ),
-            20
+            Object.entries(rate)
+              .filter(([id, q]) => ids[id] && q.n)
+              .map(([id, q]) => [+q.a, q.n, `${ids[id].n} ${(+q.a).toFixed(1)} (${q.n})`]),
+            15
           )
-        )
-      : "",
-    "OTWARTE WYJŚCIA (data, miejsce, liczba osób):\n" + (outs.flat().join("\n") || "brak")
-  ]
-    .filter(Boolean)
-    .join("\n");
-  return { mode: md, visited: vis.join("; "), planned: plan.join("; "), places, info };
+        ),
+        rank(
+          "RANKING NAJPOPULARNIEJSZE (ile osób było)",
+          top(
+            Object.entries(com)
+              .filter(([id, c]) => ids[id] && c.v)
+              .map(([id, c]) => [c.v, c.p, `${ids[id].n} ${c.v}`]),
+            15
+          )
+        ),
+        W
+          ? ""
+          : rank(
+              "NAJWYŻEJ OCENIANE SZLAKI",
+              top(
+                Object.entries(RATEH || {}).flatMap(([id, H]) =>
+                  ids[id] ? Object.entries(H).map(([h, q]) => [+q.a, q.n, `${h} – ${ids[id].n} ${(+q.a).toFixed(1)} (${q.n})`]) : []
+                ),
+                20
+              )
+            ),
+        "OTWARTE WYJŚCIA: " +
+          (outs
+            .filter(o => ids[o.place_id])
+            .slice(0, 40)
+            .map(o => `${o.day} ${ids[o.place_id].n}${o.hike ? " – " + o.hike : ""}, osób ${o.cnt}/${o.lim}`)
+            .join("; ") || "brak")
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const places =
+        (W
+          ? "== OŚRODKI: nazwa|kraj|km tras|najwyższy punkt|ocena|ile było|ile planuje ==\n"
+          : "== MIEJSCA ZE SZLAKAMI: nazwa|kraj|liczba szlaków||ocena|ile było|ile planuje ==\n") +
+        (W ? WINTER.R : SUMMER.R)
+          .map(r => {
+            const q = rate[r.id],
+              c = com[r.id];
+            return [
+              r.n,
+              r.c,
+              r.k || "",
+              W && r.e ? r.e + " m" : "",
+              q && q.n ? `ocena ${(+q.a).toFixed(1)} z ${q.n}` : "",
+              c && c.v ? `byli ${c.v}` : "",
+              c && c.p ? `planują ${c.p}` : ""
+            ].join("|");
+          })
+          .join("\n");
+      return { info, places, vis: vis.join("; "), plan: plan.join("; "), tag: W ? "narty" : "szlaki" };
+    })
+  );
+  const join = k =>
+    parts
+      .map(p => (p[k] ? `${p.tag}: ${p[k]}` : ""))
+      .filter(Boolean)
+      .join("\n");
+  return { mode: MODE, visited: join("vis"), planned: join("plan"), places: parts.map(p => p.places).join("\n"), info: parts.map(p => p.info).join("\n") };
 }
 function openAi() {
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Co polecasz?</h3><div class="sub">Czat testowy, widoczny tylko dla admina · ${MODE === "w" ? "narty" : "szlaki"}</div>
