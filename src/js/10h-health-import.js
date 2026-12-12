@@ -623,8 +623,8 @@ function openHealthImport() {
   HI.split = new Set();
   const an = hiAndroid();
   ovBox().innerHTML = `<div class="card"><h3>${an ? "Import dni narciarskich" : "Import z Apple Health"}</h3>
-    <div class="small">${an ? "Wybierz pliki GPX z dni na nartach (Ski Tracks, Slopes, zegarek lub Strava: opcja eksportu GPX), możesz zaznaczyć wiele naraz albo wskazać ZIP z nimi. Pliki są czytane tylko na tym urządzeniu. Aplikacja liczy ośrodek, dni, kilometry zjazdów i maksymalną prędkość." : "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość."}</div>
-    <div class="fld" style="margin-top:10px"><input type="file" id="hifile" multiple${an ? "" : ` accept=".zip,.xml,.gpx,application/zip,text/xml"`}></div>
+    <div class="small">${an ? "Wybierz pliki GPX z dni na nartach (Ski Tracks, Slopes, zegarek lub Strava: opcja eksportu GPX), możesz zaznaczyć wiele naraz albo wskazać ZIP z nimi. Działa też plik bazy .db z trackera. Pliki są czytane tylko na tym urządzeniu. Aplikacja liczy ośrodek, dni, kilometry zjazdów i maksymalną prędkość." : "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość."}</div>
+    <div class="fld" style="margin-top:10px"><input type="file" id="hifile" multiple></div>
     <div class="small" id="histat"></div><div id="hires"></div>
     <div style="margin-top:10px"><button class="btn" id="hiclose" style="width:100%">Zamknij</button></div></div>`;
   $("hiclose").onclick = closeAccount;
@@ -642,11 +642,16 @@ async function hiRun(files) {
     };
   try {
     const work = [],
-      gpx = new Map();
+      gpx = new Map(),
+      pts = new Map();
     let health = null;
     say("Czytam plik…");
     for (const file of files) {
       const isZip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+      if (/\.db$/i.test(file.name)) {
+        work.push(...hiDbRead(await file.arrayBuffer(), pts));
+        continue;
+      }
       if (/\.gpx$/i.test(file.name)) {
         gpx.set(file.name, () => file.text());
         continue;
@@ -689,7 +694,11 @@ async function hiRun(files) {
       const w = hiGpxWorkout(await read(), name);
       if (w) work.push(w);
     }
-    const gpxOf = health || gpx.size ? async path => (gpx.has(path) ? gpx.get(path)() : health ? health(path) : "") : null;
+    const dbPt = ([la, lo]) => `<trkpt lat="${la}" lon="${lo}">`,
+      gpxOf =
+        health || gpx.size || pts.size
+          ? async path => (pts.has(path) ? dbPt(pts.get(path)) : gpx.has(path) ? gpx.get(path)() : health ? health(path) : "")
+          : null;
     const raw = work.length,
       list = hiDedup(work);
     if (!list.length) {
