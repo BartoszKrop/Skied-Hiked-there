@@ -22,3 +22,4 @@
   po utworzeniu ikonka jest podświetlona i ma licznik osób; dopasowanie po `trip_id` + dacie dnia) → `create_outing` z `ptrip`/`ptday`;
   osoby z wyjazdu (`shared_trips.members`) trafiają do wyjścia automatycznie, tylko właściciel wyjazdu.
 - `social14.sql`: tabela `signup_src` (tylko insert własnego wiersza) i RPC `admin_stats()` (tylko dla `admins`) – kafelki, wykres nowych kont 14 dni i źródła w panelu admina (`adminStats` w `10f-places-admin.js`).
+- Czat testowy „Co polecasz?” (`10k-ai.js`, Ustawienia → tylko admin) → funkcja `supabase/functions/ai-polecaj` (sprawdza `admins`, Gemini, sekret `GEMINI_API_KEY`, darmowy próg). Przed udostępnieniem innym: płatny Gemini (warunki Google dla EOG), limit na osobę, wpis w `prawne/`.

@@ -201,6 +201,8 @@ function bindAccount() {
   if (uc) uc.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
   const ad = $("ladm");
   if (ad) ad.onclick = openAdmin;
+  const ai = $("lai");
+  if (ai) ai.onclick = openAi;
   const ld = $("ldel");
   if (ld) ld.onclick = openDelAcct;
   const rf = $("lrfsh");
