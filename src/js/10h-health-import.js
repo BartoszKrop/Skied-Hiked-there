@@ -564,38 +564,120 @@ function hiPlaces() {
     .sort((a, b) => (byIdW[a.id].n || "").localeCompare(byIdW[b.id].n || ""));
 }
 
-/* zapis do wVisits; powtórny import nie dubluje dni (porównanie po dl[].t), ręczną wizytę z tego samego miesiąca bez dl uzupełnia danymi */
+/* zapis do wVisits. Każdy import ma numer `b` (czas) na swoich dniach, więc można go usunąć.
+   Pomijane: dzień już wpisany w tym miejscu oraz identyczny (data i km) gdziekolwiek. `w` = stan miejsca sprzed importu. */
 function hiApply(places) {
+  const b = Date.now(),
+    same = new Set();
+  Object.values(wVisits).forEach(e => (e.stays || []).forEach(s => (s.dl || []).forEach(x => same.add(x.t + "|" + x.km))));
   let np = 0,
     nv = 0,
-    nd = 0;
+    nd = 0,
+    dup = 0;
   places.forEach(p => {
     if (!p.on) return;
-    const e = wVisits[p.id] || (wVisits[p.id] = newEntry("v"));
-    e.s = "v";
-    if (!Array.isArray(e.stays)) e.stays = [];
-    const have = new Set();
-    e.stays.forEach(s => (s.dl || []).forEach(x => have.add(x.t)));
-    let did = false;
+    const old = wVisits[p.id],
+      was = old ? (old.s === "p" ? "p" : "") : "n",
+      have = new Set();
+    ((old && old.stays) || []).forEach(s => (s.dl || []).forEach(x => have.add(x.t)));
+    let first = true;
     p.visits.forEach(v => {
-      const dl = v.dl.filter(x => !have.has(x.t));
-      if (!dl.length) return; /* pole `ask` nie trafia do zapisu */
+      const dl = v.dl.filter(x => !have.has(x.t) && !same.has(x.t + "|" + x.km)).map(x => Object.assign({}, x, { b })); /* pole `ask` nie trafia do zapisu */
+      dup += v.dl.length - dl.length;
+      if (!dl.length) return;
+      const e = wVisits[p.id] || (wVisits[p.id] = newEntry("v"));
+      e.s = "v";
+      if (!Array.isArray(e.stays)) e.stays = [];
+      if (first && was) dl[0].w = was;
       const nvis = hiSum({ y: dl[0].t.slice(0, 4), m: dl[0].t.slice(5, 7), dl }),
         man = e.stays.find(s => !s.dl && String(s.y) === nvis.y && (!s.m || s.m === nvis.m));
-      if (man) Object.assign(man, { y: nvis.y, m: nvis.m, d: nvis.d, km: nvis.km, vm: nvis.vm, dl });
-      else e.stays.push(nvis);
+      if (man) {
+        man.pre = Object.assign({}, man);
+        Object.assign(man, { y: nvis.y, m: nvis.m, d: nvis.d, km: nvis.km, vm: nvis.vm, dl });
+      } else e.stays.push(nvis);
+      e.stays = sortStays(e.stays);
+      if (first) np++;
+      first = false;
       nv++;
       nd += dl.length;
-      did = true;
     });
-    if (did) {
-      np++;
-      e.stays = sortStays(e.stays);
+  });
+  if (nd) {
+    scheduleSave();
+    renderAll();
+  }
+  return { b, np, nv, nd, dup };
+}
+
+/* lista zapisanych importów (z dni w wVisits); b = 0: dni sprzed numerowania */
+function hiBatches() {
+  const M = new Map();
+  Object.entries(wVisits).forEach(([id, e]) =>
+    (e.stays || []).forEach(s =>
+      (s.dl || []).forEach(x => {
+        const k = x.b || 0;
+        if (!M.has(k)) M.set(k, { b: k, days: 0, places: new Set() });
+        M.get(k).days++;
+        M.get(k).places.add(id);
+      })
+    )
+  );
+  return [...M.values()].sort((a, b) => b.b - a.b);
+}
+function hiRemove(b) {
+  Object.entries(wVisits).forEach(([id, e]) => {
+    let hit = false,
+      was = "";
+    const stays = (e.stays || []).flatMap(s => {
+      const keep = (s.dl || []).filter(x => (x.b || 0) !== b);
+      if (!s.dl || keep.length === s.dl.length) return [s];
+      hit = true;
+      s.dl.forEach(x => {
+        if ((x.b || 0) === b && x.w) was = x.w;
+      });
+      if (keep.length) return [hiSum(Object.assign(s, { dl: keep }))];
+      return s.pre ? [s.pre] : [];
+    });
+    if (!hit) return;
+    e.stays = sortStays(stays);
+    const next = stays.find(s => s.dl);
+    if (next) {
+      if (was) next.dl[0].w = was;
+    } else if (!stays.length && (was || !b)) {
+      if (was === "p") e.s = "p";
+      else if (!e.n && !e.r && !e.t && !e.pr && !Object.keys(e.done || {}).length) delete wVisits[id];
     }
   });
   scheduleSave();
   renderAll();
-  return { np, nv, nd };
+}
+function hiLog() {
+  const box = $("hilog");
+  if (!box) return;
+  const L = hiBatches(),
+    when = b =>
+      b
+        ? new Date(b).toLocaleString("pl-PL", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
+        : tr("Wcześniejsze importy");
+  box.innerHTML = L.length
+    ? `<div class="sect"><div class="sh"><b>Twoje importy</b></div>${L.map(
+        x =>
+          `<div class="hilg"><span><b>${when(x.b)}</b><span class="small"> ${x.days} ${plur(x.days, "dzień", "dni", "dni")} · ${x.places.size} ${plur(x.places.size, "ośrodek", "ośrodki", "ośrodków")}</span></span><button type="button" class="btn sm" data-b="${x.b}">Usuń</button></div>`
+      ).join("")}</div>`
+    : "";
+  box.querySelectorAll("button[data-b]").forEach(
+    btn =>
+      (btn.onclick = async () => {
+        const ok = await dlgBox(tr("Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają."), [
+          { t: tr("Anuluj"), v: false },
+          { t: tr("Usuń"), v: true, pri: true }
+        ]);
+        if (!ok) return;
+        hiRemove(+btn.dataset.b);
+        hiLog();
+        toast(tr("Import usunięty ✓"));
+      })
+  );
 }
 
 /* ---------- ekran importu ---------- */
@@ -654,9 +736,10 @@ function openHealthImport() {
   ovBox().innerHTML = `<div class="card"><h3>Import danych</h3>
     <div class="small">${an ? "Wybierz pliki GPX z dni na nartach (Ski Tracks, Slopes, zegarek lub Strava: opcja eksportu GPX), możesz zaznaczyć wiele naraz albo wskazać ZIP z nimi. Działa też plik bazy .db z trackera. Pliki są czytane tylko na tym urządzeniu. Aplikacja liczy ośrodek, dni, kilometry zjazdów i maksymalną prędkość." : "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość."}</div>
     <div class="fld" style="margin-top:10px"><input type="file" id="hifile" multiple></div>
-    <div class="small" id="histat"></div><div id="hires"></div>
+    <div class="small" id="histat"></div><div id="hires"></div><div id="hilog"></div>
     <div style="margin-top:10px"><button class="btn" id="hiclose" style="width:100%">Zamknij</button></div></div>`;
   $("hiclose").onclick = closeAccount;
+  hiLog();
   $("hifile").onchange = e => {
     const f = [...(e.target.files || [])];
     if (f.length) hiRun(f);
@@ -877,7 +960,7 @@ function hiRender() {
         })
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
-    `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
+    `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Powtórzone dni są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hiq2").forEach(hiPicker);
   box.querySelectorAll(".hinuname").forEach(i => (i.oninput = () => (HI.G.find(x => x.key === i.dataset.k).nu.name = i.value)));
   box.querySelectorAll(".hion").forEach(
@@ -927,8 +1010,12 @@ function hiRender() {
         return;
       }
       closeAccount();
-      toast(
-        `Dodano ${r.nv} ${plur(r.nv, "wizytę", "wizyty", "wizyt")} (${r.nd} ${plur(r.nd, "dzień", "dni", "dni")}) w ${r.np} ${plur(r.np, "ośrodku", "ośrodkach", "ośrodkach")} ✓`
+      const skip = r.dup ? ` · ${tr("pominięto powtórzone dni:")} ${r.dup}` : "";
+      if (!r.nd) return toast(tr("Te dni są już dodane, nic się nie zmieniło") + skip);
+      toastUndo(
+        `Dodano ${r.nv} ${plur(r.nv, "wizytę", "wizyty", "wizyt")} (${r.nd} ${plur(r.nd, "dzień", "dni", "dni")}) w ${r.np} ${plur(r.np, "ośrodku", "ośrodkach", "ośrodkach")} ✓` +
+          skip,
+        () => hiRemove(r.b)
       );
     };
 }

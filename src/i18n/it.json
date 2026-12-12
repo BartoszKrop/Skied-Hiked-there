@@ -1292,4 +1292,10 @@
 "Nowe miejsce":"Nuovo luogo",
 "Dodaj nowe miejsce:":"Aggiungi nuovo luogo:",
 "Nie ma takiego ośrodka w bazie":"Nessun comprensorio con questo nome",
-"Zacznij pisać, żeby znaleźć inny ośrodek":"Inizia a scrivere per trovare un altro comprensorio"}
+"Zacznij pisać, żeby znaleźć inny ośrodek":"Inizia a scrivere per trovare un altro comprensorio",
+"Twoje importy":"Le tue importazioni",
+"Wcześniejsze importy":"Importazioni precedenti",
+"Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają.":"Eliminare questa importazione? I giorni aggiunti spariranno. Le voci manuali restano.",
+"Import usunięty ✓":"Importazione eliminata ✓",
+"pominięto powtórzone dni:":"giorni doppi saltati:",
+"Te dni są już dodane, nic się nie zmieniło":"Questi giorni ci sono già, nulla è cambiato"}

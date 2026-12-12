@@ -1458,4 +1458,10 @@
 "Nowe miejsce":"New place",
 "Dodaj nowe miejsce:":"Add new place:",
 "Nie ma takiego ośrodka w bazie":"No such resort in the database",
-"Zacznij pisać, żeby znaleźć inny ośrodek":"Start typing to find another resort"}
+"Zacznij pisać, żeby znaleźć inny ośrodek":"Start typing to find another resort",
+"Twoje importy":"Your imports",
+"Wcześniejsze importy":"Earlier imports",
+"Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają.":"Delete this import? The days it added will disappear. Manual entries stay.",
+"Import usunięty ✓":"Import deleted ✓",
+"pominięto powtórzone dni:":"duplicate days skipped:",
+"Te dni są już dodane, nic się nie zmieniło":"These days are already added, nothing changed"}

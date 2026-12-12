@@ -1448,4 +1448,10 @@
 "Nowe miejsce":"Neuer Ort",
 "Dodaj nowe miejsce:":"Neuen Ort hinzufügen:",
 "Nie ma takiego ośrodka w bazie":"Kein solches Skigebiet in der Datenbank",
-"Zacznij pisać, żeby znaleźć inny ośrodek":"Tippe, um ein anderes Skigebiet zu finden"}
+"Zacznij pisać, żeby znaleźć inny ośrodek":"Tippe, um ein anderes Skigebiet zu finden",
+"Twoje importy":"Deine Importe",
+"Wcześniejsze importy":"Frühere Importe",
+"Usunąć ten import? Znikną dni, które dodał. Wpisy ręczne zostają.":"Diesen Import löschen? Die hinzugefügten Tage verschwinden. Manuelle Einträge bleiben.",
+"Import usunięty ✓":"Import gelöscht ✓",
+"pominięto powtórzone dni:":"doppelte Tage übersprungen:",
+"Te dni są już dodane, nic się nie zmieniło":"Diese Tage sind schon hinzugefügt, nichts geändert"}
