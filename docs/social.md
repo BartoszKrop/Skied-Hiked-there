@@ -17,7 +17,7 @@
   sam hub nie ma oceny, tylko „w N szlakach”), mapa pokazuje tylko huby z odhaczonymi szlakami, „Najwyżej oceniane” to szlaki (`topT`), a sekcja „Opinie” (`pcOpns`, `PC.opn`) zbiera notatki do odhaczonych szlaków (zimą notatki ośrodków), posortowane oceną i długością;
   `pcMini` daje podsumowanie osoby w wierszach ekranu Obserwowani, który ma też wiersz „Mój profil” i przycisk „Obserwuj” przy obserwujących, których jeszcze nie obserwujesz).
   `10h-health-import` (import dni narciarskich z Apple Health: wybór `export.zip`/`export.xml` w Ustawieniach → `openHealthImport`;
-  także baza `.db` z trackera na Androidzie (tabele `SkiInfos`/`MapRoutes`, czytnik SQLite `10j-db-import` → `hiDbRead`; ośrodek sam tylko gdy pierwszy punkt GPS i miejscowość z nazwy sesji się zgadzają, reszta w „Do sprawdzenia” z podpowiedzią);
+  także baza `.db` z trackera na Androidzie (tabele `SkiInfos`/`MapRoutes`, czytnik SQLite `10j-db-import` → `hiDbRead`; ośrodek sam tylko gdy pierwszy punkt GPS i miejscowość z nazwy sesji się zgadzają, reszta w „Do sprawdzenia” z podpowiedzią; dni z pliku bez ośrodka → miejsce w `import_places` widoczne tylko dla autora (`hiNewPlaces`, `loadMine`), admin zatwierdza ✓ do `extra_places` albo odrzuca ✕, `social15.sql`);
   parser przepływowy `hiScanXml`/`hiParseWorkout` czyta tylko bloki `<Workout>` treningów narciarskich, własny czytnik ZIP `hiZipIndex`/`hiZipStream`;
   przed rozpoznawaniem `hiDedup` odrzuca puste i prawie identyczne kopie z tego samego czasu, a dni z różnymi dystansami zbiera w `HI.C` (domyślnie: nakładające się → wpis z nazwą, rozłączne → suma;
   użytkownik wybiera w sekcji „Dni z kilkoma zapisami”, `hiPick`);

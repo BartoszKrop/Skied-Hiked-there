@@ -358,7 +358,10 @@ async function hiBuild(work, gpxOf) {
       label,
       via = "",
       hint = "",
-      sug = null;
+      sug = null,
+      nu = null,
+      pt = null,
+      cc = "";
     if (w.town !== undefined) {
       /* baza .db: sam zapisuje się tylko dzień, w którym GPS i nazwa miejscowości wskazują ten sam ośrodek */
       const r = w.pt && hiNearest(w.pt[0], w.pt[1]),
@@ -367,7 +370,12 @@ async function hiBuild(work, gpxOf) {
         id = r.id;
         via = "GPS i nazwa";
       }
-      sug = id || !r ? null : r.id;
+      sug = id || !near ? null : r.id;
+      pt = w.pt;
+      if (!id && pt) {
+        const far = hiNearest(pt[0], pt[1], 150);
+        cc = w.cc || (far ? String(far.c).split(",")[0] : "");
+      }
       key = id || "v:" + (sug || "") + ":" + hiNorm(w.town) + ":" + (w.pt || []).map(x => Math.round(x * 20)).join(","); // różne miejsca startu = osobne potwierdzenia
       label = w.town || "Bez nazwy miejsca";
     } else if (w.name) {
@@ -397,7 +405,7 @@ async function hiBuild(work, gpxOf) {
       label = "Bez nazwy miejsca"; // dni bez nazwy: osobny wiersz na każdy dzień
     }
     let g = G.get(key);
-    if (!g) G.set(key, (g = { key, label, id, sug, days: new Map(), hint, routes: [] }));
+    if (!g) G.set(key, (g = { key, label, id, sug, nu, pt, cc, days: new Map(), hint, routes: [] }));
     if (!id && w.route && g.routes.length < 8) g.routes.push(w.route);
     const d = g.days.get(w.date);
     if (d) {
@@ -408,6 +416,14 @@ async function hiBuild(work, gpxOf) {
     } else g.days.set(w.date, Object.assign({ km: w.km, vm: w.vm }, via ? { via } : null, w.cid ? { cid: w.cid } : null));
   }
   const gs = [...G.values()];
+  /* pozostałe importy plików (GPX, Apple Health): punkt startu z trasy, żeby dzień bez ośrodka też dało się dodać */
+  if (gpxOf)
+    for (const g of gs) {
+      if (g.pt || g.id || !g.routes.length) continue;
+      try {
+        g.pt = hiFirstPt((await gpxOf(g.routes[0])) || "");
+      } catch (e) {}
+    }
   if (gpxOf) for (const g of gs) if (!g.id && g.key.startsWith("n:")) await hiByGps(g, gpxOf);
   return gs;
 }
@@ -722,10 +738,22 @@ async function hiRun(files) {
     const used = list.reduce((a, w) => a + (w.cid ? HI.C.get(w.cid).alts.length : 1), 0);
     say("Dopasowuję ośrodki…");
     HI.G = await hiBuild(list, gpxOf);
+    HI.runs = new Set(list.filter(w => w.runs === 0).map(w => w.date));
     HI.off = new Set();
     HI.split = new Set();
     await hiSearchNames(say);
     hiInferDays();
+    /* co zostało bez ośrodka, dostanie nowe miejsce; domyślnie nie tylko przy 0 zjazdów i braku ośrodka w pobliżu (np. jazda autem) */
+    HI.G.forEach(g => {
+      if (g.id || !g.pt) return;
+      const near = hiNearest(g.pt[0], g.pt[1], HI.gpsKm),
+        far = hiNearest(g.pt[0], g.pt[1], 20000);
+      g.nu = {
+        name: g.label === "Bez nazwy miejsca" ? "" : g.label,
+        cc: g.cc || (far ? String(far.c).split(",")[0] : ""),
+        on: !!near || ![...g.days.keys()].every(d => HI.runs.has(d))
+      };
+    });
     say(
       `Znaleziono ${used} ${plur(used, "trening", "treningi", "treningów")} narciarskich` +
         (raw > used ? ` (pominięto ${raw - used} zdublowanych lub pustych wpisów).` : ".")
@@ -755,7 +783,7 @@ function hiRender() {
   box.innerHTML =
     hiConflicts() +
     (chk.length
-      ? `<div class="sect"><div class="sh"><b>Do sprawdzenia</b></div><div class="small">GPS i nazwa nagrania nie potwierdzają się. Sprawdź ośrodek; bez potwierdzenia te dni nie zostaną dodane.</div>${chk
+      ? `<div class="sect"><div class="sh"><b>Do sprawdzenia</b></div><div class="small">GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.</div>${chk
           .map(
             g =>
               `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${[...g.days.keys()]
@@ -763,12 +791,12 @@ function hiRender() {
                 .map(t => hiDm(t) + "." + t.slice(0, 4))
                 .join(
                   ", "
-                )}</span></div><div class="hiopts"><button type="button" class="hiopt" data-ok="${esc(g.key)}">✓ ${esc(byIdW[g.sug].n)}</button></div><select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`
+                )}</span></div><div class="hiopts"><button type="button" class="hiopt" data-ok="${esc(g.key)}">✓ ${esc(byIdW[g.sug].n)}</button></div><select class="sel hisel" data-k="${esc(g.key)}">${opts}</select>${g.nu ? hiNewRow(g) : ""}</div>`
           )
           .join("")}</div>`
       : "") +
     (un.length
-      ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych nazw nie rozpoznałem. Wybierz ośrodek albo zostaw bez wyboru, żeby je pominąć.</div>${un
+      ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.</div>${un
           .map(
             (g, i) =>
               `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${g.days.size} ${plur(g.days.size, "dzień", "dni", "dni")}</span></div><div class="small">${[
@@ -778,7 +806,7 @@ function hiRender() {
                 .map(t => hiDm(t) + "." + t.slice(0, 4) + " (" + hiF(g.days.get(t).km) + " km)")
                 .join(
                   ", "
-                )}</div>${g.hint ? `<div class="small">Najbliższy ośrodek w bazie: ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`
+                )}</div>${g.hint ? `<div class="small">Najbliższy ośrodek w bazie: ${esc(g.hint)}</div>` : ""}<select class="sel hisel" data-k="${esc(g.key)}">${opts}</select>${g.nu ? hiNewRow(g) : ""}</div>`
           )
           .join("")}</div>`
       : "") +
@@ -799,7 +827,7 @@ function hiRender() {
         })
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
-    `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
+    `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Dni dodane wcześniej tym importem są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hisel").forEach(
     s =>
       (s.onchange = () => {
@@ -808,6 +836,14 @@ function hiRender() {
           g.id = s.value || null;
           hiRender();
         }
+      })
+  );
+  box.querySelectorAll(".hinuname").forEach(i => (i.oninput = () => (HI.G.find(x => x.key === i.dataset.k).nu.name = i.value)));
+  box.querySelectorAll(".hinuon").forEach(
+    c =>
+      (c.onchange = () => {
+        HI.G.find(x => x.key === c.dataset.k).nu.on = c.checked;
+        hiRender();
       })
   );
   box.querySelectorAll(".hiopt[data-ok]").forEach(
@@ -857,8 +893,15 @@ function hiRender() {
   );
   const add = $("hiadd");
   if (add)
-    add.onclick = () => {
-      const r = hiApply(places);
+    add.onclick = async () => {
+      add.disabled = true;
+      const fail = HI.G.some(g => !g.id && g.nu && g.nu.on) ? await hiNewPlaces() : "";
+      const r = hiApply(hiPlaces());
+      if (fail) {
+        hiRender();
+        $("histat").textContent = "Nie wszystkie nowe miejsca się dodały: " + fail;
+        return;
+      }
       closeAccount();
       toast(
         `Dodano ${r.nv} ${plur(r.nv, "wizytę", "wizyty", "wizyt")} (${r.nd} ${plur(r.nd, "dzień", "dni", "dni")}) w ${r.np} ${plur(r.np, "ośrodku", "ośrodkach", "ośrodkach")} ✓`

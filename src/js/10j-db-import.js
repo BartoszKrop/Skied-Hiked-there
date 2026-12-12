@@ -132,6 +132,7 @@ function hiDbRead(buf, pts) {
       s: r.SessionId,
       e: r.SessionId + (r.ActivityTime || 0),
       src: "",
+      runs: r.NumOfRuns || 0,
       hm: p2(t.getHours()) + ":" + p2(t.getMinutes())
     });
   });
@@ -166,4 +167,46 @@ async function hiTownOk(w, r, cache) {
     dx = (r.x - pt[1]) * rad * Math.cos(((+r.y + pt[0]) * rad) / 2),
     dy = (r.y - pt[0]) * rad;
   return Math.hypot(dx, dy) * 6371 <= HI.townKm;
+}
+/* dni z pliku bez ośrodka z bazy: powstaje miejsce widoczne tylko dla autora (social15.sql); do ogólnej bazy po zatwierdzeniu przez admina */
+async function hiNewPlaces() {
+  let fail = "";
+  for (const g of HI.G.filter(x => !x.id && x.nu && x.nu.on)) {
+    try {
+      const day = [...g.days.keys()].sort()[0],
+        name = g.nu.name.trim() || "Nowe miejsce " + hiDm(day) + "." + day.slice(0, 4),
+        r = await store.sb.rpc("import_place", { pname: name, pcc: g.nu.cc, plat: g.pt[0], plon: g.pt[1] });
+      if (r.error) throw r.error;
+      applyExtra([r.data]);
+      g.id = r.data.id;
+    } catch (e) {
+      fail = String((e && e.message) || "zaloguj się").slice(0, 80);
+    }
+  }
+  buildCountrySelect();
+  buildDots();
+  return fail;
+}
+/* własne niezatwierdzone miejsca; kopia lokalna, żeby były widoczne od startu */
+try {
+  applyExtra(JSON.parse(localStorage.getItem("skibeen.mine") || "[]"));
+} catch (e) {}
+async function loadMine() {
+  try {
+    const u = (await store.sb.auth.getSession()).data.session;
+    if (!u) return localStorage.removeItem("skibeen.mine");
+    const r = await store.sb.from("import_places").select("id,data").eq("user_id", u.user.id);
+    if (r.error || !r.data) return;
+    const rows = r.data.map(x => ({ id: x.id, mode: "w", data: x.data }));
+    localStorage.setItem("skibeen.mine", JSON.stringify(rows));
+    if (applyExtra(rows)) {
+      buildCountrySelect();
+      buildDots();
+      renderAll();
+    }
+  } catch (e) {}
+}
+/* jeden wiersz na niezidentyfikowaną grupę dni: nazwa do poprawienia i ptaszek „dodaj” */
+function hiNewRow(g) {
+  return `<div class="hiopts"><input type="checkbox" class="hinuon" data-k="${esc(g.key)}" ${g.nu.on ? "checked" : ""} aria-label="Dodaj jako nowe miejsce"><input class="lin hinuname" data-k="${esc(g.key)}" value="${esc(g.nu.name)}" placeholder="Nazwa nowego miejsca" maxlength="60" style="flex:1"></div>`;
 }

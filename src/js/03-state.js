@@ -774,6 +774,7 @@ async function initSb() {
   $("acct").onclick = openAccount;
   renderStats();
   loadExtra();
+  loadMine();
   loadRatings();
   try {
     if (!RO && sessionStorage.getItem("skibeen.openlogin") === "1") {

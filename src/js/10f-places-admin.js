@@ -417,10 +417,11 @@ function openSuggest(q, fix) {
   };
 }
 async function openAdmin() {
-  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><div id="aimp"></div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
   $("lclose").onclick = closeAccount;
   $("anew").onclick = () => openAddPlace(null);
   adminStats();
+  adminImports();
   try {
     const ex = await store.sb.from("extra_places").select("id,mode,data,created_at").order("created_at", { ascending: false }).limit(20);
     if (!ex.error && (ex.data || []).length) {
@@ -926,4 +927,33 @@ async function adminStats() {
     `<div class="small" style="margin:8px 0 4px">Nowe konta, ostatnie 14 dni</div><div class="asbar">${days.map(d => `<i title="${d.n}" style="height:${Math.max(2, Math.round((d.n / mx) * 100))}%"><b>${d.n || ""}</b></i>`).join("")}</div><div class="asbx">${days.map(d => `<span>${d.l}</span>`).join("")}</div>` +
     `<div class="small" style="margin:10px 0 4px">Skąd przyszli (pierwsze wejście)</div><table>${(j.src || []).map(x => `<tr><td>${esc(x.s === "bezposrednio" ? "bezpośrednio (wpisany adres, aplikacja bez odsyłacza)" : x.s)}</td><td class="r">${x.n}</td></tr>`).join("")}<tr><td class="small">nieznane (konta sprzed zbierania)</td><td class="r">${j.srcnone}</td></tr></table>` +
     `<div class="small" style="margin-top:6px">Publiczne ${j.pub} · prywatne ${j.priv}. „Aktywni” = zapis danych w tym okresie.</div>`;
+}
+/* miejsca z importu czekające na decyzję (social15.sql): zatwierdzone trafia do ogólnej bazy, odrzucone zostaje tylko u autora */
+async function adminImports() {
+  const box = $("aimp");
+  if (!box) return;
+  const r = await store.sb.from("import_places").select("id,data").eq("rejected", false).order("created_at");
+  if (r.error || !r.data.length) return;
+  box.innerHTML =
+    `<div class="small" style="font-weight:700">Z importu, do zatwierdzenia (${r.data.length})</div>` +
+    r.data
+      .map(
+        x =>
+          `<div class="frow" data-id="${esc(x.id)}"><input class="lin" value="${esc(x.data.n)}" style="flex:1;min-width:0"><a class="small" href="https://www.google.com/maps?q=${+x.data.y},${+x.data.x}" target="_blank" rel="noopener">${esc(x.data.c)} mapa</a><button class="btn sm pri" data-ok="1">✓</button><button class="btn sm bad" data-ok="">✕</button></div>`
+      )
+      .join("");
+  box.querySelectorAll("button[data-ok]").forEach(
+    b =>
+      (b.onclick = async () => {
+        const row = b.parentNode;
+        b.disabled = true;
+        const res = await store.sb.rpc("review_import_place", { pid: row.dataset.id, ok: !!b.dataset.ok, pname: row.querySelector("input").value });
+        if (res.error) {
+          b.disabled = false;
+          return toast("Nie udało się: " + res.error.message.slice(0, 80));
+        }
+        row.remove();
+        if (b.dataset.ok) loadExtra();
+      })
+  );
 }

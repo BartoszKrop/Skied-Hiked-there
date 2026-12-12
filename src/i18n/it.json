@@ -1255,4 +1255,8 @@
 "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość.":"Scegli export.zip (Salute → foto profilo → “Esporta tutti i dati sanitari”) o export.xml estratto. Puoi anche scegliere file GPX. Il file è letto solo su questo dispositivo e non viene caricato (tranne i nomi non riconosciuti, cercati in OpenStreetMap). L'app prende solo gli allenamenti di sci: dove, quanti giorni e km e velocità massima. Puoi usare anche il file di database .db di un tracker.",
 "Do sprawdzenia":"Da controllare",
 "GPS i nazwa nagrania nie potwierdzają się. Sprawdź ośrodek; bez potwierdzenia te dni nie zostaną dodane.":"GPS e nome della registrazione non si confermano. Controlla la località; i giorni non confermati non verranno aggiunti.",
-"GPS i nazwa":"GPS e nome"}
+"GPS i nazwa":"GPS e nome",
+"GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"GPS e nome della registrazione non si confermano. Scegli una località; con la casella sotto spuntata i giorni vengono aggiunti come nuovo luogo, visibile solo a te fino all'approvazione.",
+"Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"Questi luoghi non sono nel database. Scegli una località o lascia la casella spuntata: vengono aggiunti come nuovo luogo, visibile solo a te fino all'approvazione.",
+"Nazwa nowego miejsca":"Nome del nuovo luogo",
+"dni w nowych miejscach":"giorni in nuovi luoghi"}

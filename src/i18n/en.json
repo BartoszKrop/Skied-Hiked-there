@@ -1422,4 +1422,8 @@
 "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość.":"Pick export.zip (Health → profile picture → “Export All Health Data”) or the unzipped export.xml. You can also pick GPX files. The file is read only on this device and never uploaded (except resort names it cannot recognise, which are looked up in OpenStreetMap). The app takes only ski workouts: where you were, how many days and kilometres, and top speed. You can also use a tracker's .db database file.",
 "Do sprawdzenia":"To check",
 "GPS i nazwa nagrania nie potwierdzają się. Sprawdź ośrodek; bez potwierdzenia te dni nie zostaną dodane.":"GPS and the recording name don't confirm each other. Check the resort; unconfirmed days won't be added.",
-"GPS i nazwa":"GPS and name"}
+"GPS i nazwa":"GPS and name",
+"GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"GPS and the recording name don't confirm each other. Pick a resort; with the box below ticked, the days are added as a new place, visible only to you until approved.",
+"Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"These places aren't in the database. Pick a resort or leave the box ticked: they're added as a new place, visible only to you until approved.",
+"Nazwa nowego miejsca":"New place name",
+"dni w nowych miejscach":"days in new places"}

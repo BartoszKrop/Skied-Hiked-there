@@ -1412,4 +1412,8 @@
 "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość.":"Wähle export.zip (Health → Profilbild → „Alle Gesundheitsdaten exportieren“) oder die entpackte export.xml. GPX-Dateien gehen auch. Die Datei wird nur auf diesem Gerät gelesen und nirgends hochgeladen (außer unbekannte Skigebietsnamen, die in OpenStreetMap gesucht werden). Die App übernimmt nur Ski-Workouts: wo, wie viele Tage und Kilometer und die Höchstgeschwindigkeit. Auch eine .db-Datenbankdatei eines Trackers funktioniert.",
 "Do sprawdzenia":"Zu prüfen",
 "GPS i nazwa nagrania nie potwierdzają się. Sprawdź ośrodek; bez potwierdzenia te dni nie zostaną dodane.":"GPS und Name der Aufnahme bestätigen sich nicht. Prüfe das Skigebiet; unbestätigte Tage werden nicht hinzugefügt.",
-"GPS i nazwa":"GPS und Name"}
+"GPS i nazwa":"GPS und Name",
+"GPS i nazwa nagrania nie potwierdzają się. Wybierz ośrodek; z zaznaczonym polem na dole dni dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"GPS und Name der Aufnahme bestätigen sich nicht. Wähle ein Skigebiet; mit Häkchen unten werden die Tage als neuer Ort hinzugefügt, bis zur Freigabe nur für dich sichtbar.",
+"Tych miejsc nie ma w bazie. Wybierz ośrodek albo zostaw zaznaczone pole: dodadzą się jako nowe miejsce, widoczne tylko dla Ciebie do zatwierdzenia.":"Diese Orte sind nicht in der Datenbank. Wähle ein Skigebiet oder lass das Häkchen: sie werden als neuer Ort hinzugefügt, bis zur Freigabe nur für dich sichtbar.",
+"Nazwa nowego miejsca":"Name des neuen Ortes",
+"dni w nowych miejscach":"Tage an neuen Orten"}
