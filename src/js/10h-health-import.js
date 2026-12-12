@@ -1,6 +1,6 @@
 /* === import dni narciarskich z Apple Health (export.zip / export.xml): parser w przeglądarce, dopasowanie ośrodków, grupowanie w wizyty, ekran importu; pola stay.km/vm/dl === */
 // Zapis wizyty z importu: stay = {y, m, d (dni), km, vm (max km/h), dl:[{t:"RRRR-MM-DD", km, vm}]}; migrate() w 03-state.js zachowuje te pola.
-const HI = { C: new Map(), split: new Set(), gap: 4, maxKm: 40, vmMax: 150, G: [], off: new Set(), busy: false }; // gap: największa różnica dat dwóch dni narciarskich w jednej wizycie bez pytania (4 = do 3 dni przerwy)
+const HI = { C: new Map(), split: new Set(), gap: 4, maxKm: 40, gpsKm: 15, townKm: 8, vmMax: 150, G: [], off: new Set(), busy: false }; // gap: największa różnica dat dwóch dni narciarskich w jednej wizycie bez pytania (4 = do 3 dni przerwy)
 
 const hiNorm = s =>
   String(s || "")
@@ -350,14 +350,27 @@ function hiFirstPt(gpx) {
 /* lista treningów → grupy (klucz = ośrodek, "n:nazwa" nierozpoznana nazwa albo "d:data" dzień bez nazwy), każda z mapą dni.
    Kolejność rozpoznawania: nazwa z Ski Tracks → trasa GPS (nazwa lub jej brak) → OpenStreetMap (hiSearchNames) → sąsiednie dni (hiInferDays) → ręcznie */
 async function hiBuild(work, gpxOf) {
-  const G = new Map();
+  const G = new Map(),
+    towns = new Map();
   for (const w of work) {
     let id = null,
       key,
       label,
       via = "",
-      hint = "";
-    if (w.name) {
+      hint = "",
+      sug = null;
+    if (w.town !== undefined) {
+      /* baza .db: sam zapisuje się tylko dzień, w którym GPS i nazwa miejscowości wskazują ten sam ośrodek */
+      const r = w.pt && hiNearest(w.pt[0], w.pt[1]),
+        near = !!r && HI.lastD <= HI.gpsKm;
+      if (near && (await hiTownOk(w, r, towns))) {
+        id = r.id;
+        via = "GPS i nazwa";
+      }
+      sug = id || !r ? null : r.id;
+      key = id || "v:" + (sug || "") + ":" + hiNorm(w.town) + ":" + (w.pt || []).map(x => Math.round(x * 20)).join(","); // różne miejsca startu = osobne potwierdzenia
+      label = w.town || "Bez nazwy miejsca";
+    } else if (w.name) {
       const r = hiMatchName(w.name);
       if (r) id = r.id;
       key = id || "n:" + hiNorm(w.name);
@@ -384,7 +397,7 @@ async function hiBuild(work, gpxOf) {
       label = "Bez nazwy miejsca"; // dni bez nazwy: osobny wiersz na każdy dzień
     }
     let g = G.get(key);
-    if (!g) G.set(key, (g = { key, label, id, days: new Map(), hint, routes: [] }));
+    if (!g) G.set(key, (g = { key, label, id, sug, days: new Map(), hint, routes: [] }));
     if (!id && w.route && g.routes.length < 8) g.routes.push(w.route);
     const d = g.days.get(w.date);
     if (d) {
@@ -727,7 +740,9 @@ function hiRender() {
   const box = $("hires");
   if (!box) return;
   const places = hiPlaces(),
-    un = HI.G.filter(g => !g.id).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])),
+    free = HI.G.filter(g => !g.id).sort((a, b) => [...a.days.keys()].sort()[0].localeCompare([...b.days.keys()].sort()[0])),
+    chk = free.filter(g => g.sug),
+    un = free.filter(g => !g.sug),
     opts =
       `<option value="">— wybierz ośrodek —</option>` +
       WINTER.R.slice()
@@ -739,6 +754,19 @@ function hiRender() {
     td = on.reduce((a, p) => a + p.days.size, 0);
   box.innerHTML =
     hiConflicts() +
+    (chk.length
+      ? `<div class="sect"><div class="sh"><b>Do sprawdzenia</b></div><div class="small">GPS i nazwa nagrania nie potwierdzają się. Sprawdź ośrodek; bez potwierdzenia te dni nie zostaną dodane.</div>${chk
+          .map(
+            g =>
+              `<div class="hiun"><div><b>${esc(g.label)}</b> <span class="small">${[...g.days.keys()]
+                .sort()
+                .map(t => hiDm(t) + "." + t.slice(0, 4))
+                .join(
+                  ", "
+                )}</span></div><div class="hiopts"><button type="button" class="hiopt" data-ok="${esc(g.key)}">✓ ${esc(byIdW[g.sug].n)}</button></div><select class="sel hisel" data-k="${esc(g.key)}">${opts}</select></div>`
+          )
+          .join("")}</div>`
+      : "") +
     (un.length
       ? `<div class="sect"><div class="sh"><b>Do przypisania</b></div><div class="small">Tych nazw nie rozpoznałem. Wybierz ośrodek albo zostaw bez wyboru, żeby je pominąć.</div>${un
           .map(
@@ -778,6 +806,16 @@ function hiRender() {
         const g = HI.G.find(x => x.key === s.dataset.k);
         if (g) {
           g.id = s.value || null;
+          hiRender();
+        }
+      })
+  );
+  box.querySelectorAll(".hiopt[data-ok]").forEach(
+    b =>
+      (b.onclick = () => {
+        const g = HI.G.find(x => x.key === b.dataset.ok);
+        if (g) {
+          g.id = g.sug;
           hiRender();
         }
       })

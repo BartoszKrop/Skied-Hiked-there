@@ -126,9 +126,9 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.CTRY_URL="assets/countries.cd4cc9ef9b.json",window.HDESC_URL="assets/hdesc.d649724d53.json",window.TRASY_URL="assets/trasy.ca3d163bab.json",window.DESC_URL={"en":"assets/desc-en.6cd0efbf67.json","it":"assets/desc-it.88d57420e0.json","de":"assets/desc-de.195c209e25.json"}</script>
-<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.82b97913a9.js","de":"assets/i18n-de.8f7df9de51.js","it":"assets/i18n-it.8e4d85a3b4.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
+<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.9e9bff4b27.js","de":"assets/i18n-de.5d415b6508.js","it":"assets/i18n-it.8ba7d780ab.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
 <script src="assets/data.58befa5e77.js"></script>
-<script src="assets/app.c7c7b0ded9.js"></script>
+<script src="assets/app.ef3739c164.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>

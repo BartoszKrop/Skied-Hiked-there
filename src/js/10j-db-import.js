@@ -126,6 +126,8 @@ function hiDbRead(buf, pts) {
       km: (r.SkiDistance || 0) / 1000,
       vm: r.MaxSpeed > 0 && r.MaxSpeed <= HI.vmMax ? r.MaxSpeed : null,
       name: "",
+      ...hiDbTown(r.SessionName),
+      pt: f ? [f.Latitude, f.Longitude] : null,
       route: f ? key : "",
       s: r.SessionId,
       e: r.SessionId + (r.ActivityTime || 0),
@@ -134,4 +136,34 @@ function hiDbRead(buf, pts) {
     });
   });
   return work;
+}
+/* nazwa sesji „Miejscowość, AT, 09:15:09” → miejscowość i kraj; sama data → brak nazwy */
+function hiDbTown(name) {
+  const m = String(name || "").match(/^(.+), ([A-Z]{2}), \d\d?:\d\d/);
+  return m ? { town: m[1].trim(), cc: m[2] } : { town: "", cc: "" };
+}
+/* czy miejscowość z nazwy sesji potwierdza ośrodek wskazany przez GPS: nazwa ośrodka albo miejscowość leżąca do HI.townKm od tego ośrodka */
+async function hiTownOk(w, r, cache) {
+  if (!w.town) return false;
+  const q = " " + hiNorm(w.town) + " ";
+  if ([r.n, r.full, r.l].some(x => (" " + hiNorm(x) + " ").includes(q))) return true;
+  const k = w.town + "|" + w.cc;
+  if (!cache.has(k)) {
+    if (cache.size) await new Promise(res => setTimeout(res, 1100));
+    let pt = null;
+    try {
+      const res = await fetch(
+          "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=" + w.cc.toLowerCase() + "&q=" + encodeURIComponent(w.town)
+        ),
+        j = await res.json();
+      if (j && j[0]) pt = [+j[0].lat, +j[0].lon];
+    } catch (e) {}
+    cache.set(k, pt);
+  }
+  const pt = cache.get(k);
+  if (!pt) return false;
+  const rad = Math.PI / 180,
+    dx = (r.x - pt[1]) * rad * Math.cos(((+r.y + pt[0]) * rad) / 2),
+    dy = (r.y - pt[0]) * rad;
+  return Math.hypot(dx, dy) * 6371 <= HI.townKm;
 }
