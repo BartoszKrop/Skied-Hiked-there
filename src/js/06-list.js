@@ -310,6 +310,14 @@ function ownTxt(id) {
       .join(" ")
   );
 }
+/* lato: miejsce można znaleźć też po nazwie punktu lub szlaku, który w nim jest */
+function pointHit(r, q) {
+  if (!q || q.length < 3 || !r.hikes) return "";
+  const hit = h => !h.del && matchT((h._q = h._q || norm(h.n)), q),
+    h = r.hikes.find(h => !h.rt && hit(h)) || r.hikes.find(hit);
+  return h ? h.n : "";
+}
+const matchP = (r, q) => matchR(r, q) || !!pointHit(r, q);
 function matchR(r, q) {
   return matchT(r.s, q) || (!!visits[r.id] && matchT(ownTxt(r.id), q));
 }
@@ -613,7 +621,7 @@ function emptyFix() {
     ]
   };
   let best = null;
-  const cnt = () => R.filter(r => passF(r) && matchR(r, fQ)).length;
+  const cnt = () => R.filter(r => passF(r) && matchP(r, fQ)).length;
   Object.keys(F).forEach(id => {
     const [g, st, d] = F[id],
       cur = g();
@@ -673,7 +681,7 @@ function renderList() {
   try {
     fChips();
   } catch (e) {}
-  let a = R.filter(r => passF(r) && matchR(r, fQ));
+  let a = R.filter(r => passF(r) && matchP(r, fQ));
   LISTIDS = a.map(r => r.id);
   const pr = id => (visits[id] && visits[id].s === "p" ? visits[id].pr : -1);
   if (fSort === "k") a.sort((x, y) => y.k - x.k);
@@ -766,7 +774,7 @@ function renderList() {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
         return hd + (hd ? ex : ex.replace(/^ · /, ""));
-      })()}</small>${friendChips(r.id)}</div>
+      })()}</small>${fQ && !matchR(r, fQ) ? `<small>📍 ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
       <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "szlak", "szlaki", "szlaków")}</div>
       <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? "📅" : "✓"}</button>
     </div>`

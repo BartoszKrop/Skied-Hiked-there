@@ -354,7 +354,7 @@ function openAddSummer(q, rr) {
       w.innerHTML = `<input id="adq" class="lin" placeholder="${esc(tr("Miejscowość lub pasmo, np. Zakopane"))}" maxlength="60"><div id="adr"></div>`;
       $("adq").oninput = () => {
         const t = $("adq").value.trim(),
-          L = t.length < 2 ? [] : R.filter(r => r.hikes && matchR(r, norm(t))).slice(0, 5);
+          L = t.length < 2 ? [] : R.filter(r => r.hikes && matchP(r, norm(t))).slice(0, 5);
         $("adr").innerHTML =
           t.length < 2
             ? ""
