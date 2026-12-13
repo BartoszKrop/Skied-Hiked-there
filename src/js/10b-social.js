@@ -52,6 +52,7 @@ const SOC = {
   friends: [],
   inReq: [],
   outReq: [],
+  sug: [] /* „Możesz znać” (RPC suggest_friends, social17.sql) */,
   inInv: [],
   outInv: [],
   notes: [],
@@ -144,11 +145,12 @@ async function socLoad() {
   try {
     const me = String((store.prof && store.prof.username) || "").toLowerCase(),
       sb = store.sb;
-    const [a, b, c0, c1] = await Promise.all([
+    const [a, b, c0, c1, sg] = await Promise.all([
       sb.from("friend_requests").select("*"),
       sb.from("trip_invites").select("*").eq("status", "pending"),
       sb.from("notifications").select("*").eq("read", false).order("created_at", { ascending: false }),
-      sb.from("notifications").select("*").eq("read", true).order("created_at", { ascending: false }).limit(25)
+      sb.from("notifications").select("*").eq("read", true).order("created_at", { ascending: false }).limit(25),
+      sb.rpc("suggest_friends")
     ]);
     if (tk !== SOC.tk) return;
     const er = a.error || b.error || c0.error || c1.error,
@@ -159,6 +161,7 @@ async function socLoad() {
       return;
     }
     SOC.err = "";
+    SOC.sug = (!sg.error && sg.data) || []; /* bez social17.sql sekcja się nie pokazuje */
     const fr = a.data || [],
       iv = b.data || [],
       low = x => String(x || "").toLowerCase();
@@ -210,7 +213,8 @@ async function socLoad() {
       SOC.outReq.map(r => r.id),
       SOC.inInv.map(r => r.id),
       SOC.outInv.map(r => r.id),
-      SOC.notes.map(key)
+      SOC.notes.map(key),
+      SOC.sug.map(x => x.username)
     ]);
     if (sig !== SOC.sig) {
       SOC.sig = sig;
@@ -603,6 +607,19 @@ const fAv = u =>
 const fRow = (u, btns, sub, go) =>
   `<div class="frow frc${go ? " go" : ""}"${go ? ` data-go="${esc(u)}"` : ""}>${fAv(u)}<div class="nbd"><div class="fnm">@${esc(u)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div><span class="fbt">${btns}</span></div>`;
 const fEmpty = (ic, t) => `<div class="fempty">${IC[ic] || ""}<div>${t}</div></div>`;
+/* „Możesz znać”: powód i przycisk; obserwowani i zaproszeni znikają od razu, bez czekania na serwer */
+function sugHtml() {
+  const taken = [...SOC.friends, ...SOC.outReq.map(r => pLow(r.to_name))];
+  const L = SOC.sug.filter(x => !taken.includes(pLow(x.username)));
+  if (!store.authed || !L.length) return "";
+  const why = x => {
+    if (x.trip) return tr("Wspólny wyjazd");
+    if (x.outing) return tr("Wspólne wyjście");
+    const n = x.via.length;
+    return tr("Obserwują") + ": @" + esc(x.via[0]) + (n > 1 ? " +" + (n - 1) : "");
+  };
+  return `<div class="sech">Możesz znać</div><div class="nlist">${L.map(x => fRow(pLow(x.username), `<button class="btn sm pri fiv2" data-u="${esc(pLow(x.username))}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>`, why(x), x.is_public !== false)).join("")}</div>`;
+}
 function friendsCard() {
   if (!(SBC && window.supabase && store.sb))
     return `<div class="card"><h3>Obserwowani</h3><div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div><div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
@@ -620,6 +637,7 @@ function friendsCard() {
     <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji właściciela.</div>
     <div id="fsres" class="nlist"></div>
     ${store.authed && store.prof && store.prof.username ? `<div class="nrow go fshr" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mojej mapy</div><div class="tm">${store.prof.is_public === false ? "Konto prywatne: mapę zobaczą tylko zaakceptowani" : navigator.share ? "Wyślij i pokaż znajomym, gdzie byłeś" : "Skopiuj i pokaż znajomym, gdzie byłeś"}</div></div><span class="fbt" style="color:var(--mute)">${IC.share}</span></div>` : ""}
+    ${sugHtml()}
     <div class="sech">Obserwujesz</div><div class="nlist">
     ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
     ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;

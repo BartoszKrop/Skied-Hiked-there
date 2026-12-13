@@ -5,6 +5,8 @@
   Obserwowani to pełny ekran: klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”;
   na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
   „Obserwuj też”; `socNew`), czyszczona przy zamknięciu ekranu w `closeAccount`;
+  sekcja „Możesz znać” (`sugHtml`, `SOC.sug`, RPC `suggest_friends` z `social17.sql`, max 8): tylko wspólny wyjazd, wspólne wyjście albo obserwowani przez obserwowanych (pośrednik obserwujący ponad 150 osób się nie liczy);
+  celowo bez „te same ośrodki” i bez samych obserwujących mnie, żeby nie polecać obcych;
   plakietka z liczbą `#fbdg` na przycisku `#frbtn` (`updFbdg`, wołana z `updateBell`);
   powiadomienie `follow`/`friend_ok` otwiera ten ekran od góry;
   `frLow()` w `03-state.js` = wszyscy obserwowani, używane do rozdzielania opinii znajomych od reszty), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu).
