@@ -66,7 +66,7 @@ function recHtml() {
     liked < 3
       ? `<div class="small" style="margin:8px 0 6px">${tr("Dodaj 3 ulubione ośrodki, w których byłeś. Trafią na mapę jako „Byłem”.")} (${liked}/3)</div><input id="recq" class="lin" placeholder="${tr("Szukaj ośrodka…")}" autocomplete="off" value="${esc(REC.q)}"><div id="recr" style="margin-top:6px;display:grid;gap:4px"></div>`
       : "";
-  return `<div class="card" id="rec" style="margin-bottom:14px"><h3>${tr("Gdzie jechać dalej")}</h3><div class="sub">${tr("Kraje alpejskie, na podstawie Twoich ośrodków i ocen.")}</div>${rows ? `<div class="nlist">${rows}</div>` : ""}${items.length && (REC.all || items.length === 3) ? `<button class="btn sm" id="recmore" style="width:100%;margin-top:8px">${tr(REC.all ? "Pokaż mniej" : "Pokaż więcej")}</button>` : ""}${pick}</div>`;
+  return `<div class="card" id="rec" style="margin-top:14px"><h3>${tr("Gdzie jechać dalej")}</h3><div class="sub">${tr("Kraje alpejskie, na podstawie Twoich ośrodków i ocen.")}</div>${rows ? `<div class="nlist">${rows}</div>` : ""}${items.length && (REC.all || items.length === 3) ? `<button class="btn sm" id="recmore" style="width:100%;margin-top:8px">${tr(REC.all ? "Pokaż mniej" : "Pokaż więcej")}</button>` : ""}${pick}</div>`;
 }
 function bindRec() {
   document.querySelectorAll("#rec [data-rec]").forEach(b => (b.onclick = () => openSheet(b.dataset.rec)));

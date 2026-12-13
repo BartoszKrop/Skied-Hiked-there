@@ -16,7 +16,6 @@ function renderTiers() {
         .join("")}</div></div>`
     : "";
   $("tiers").innerHTML =
-    recHtml() +
     (vis.length
       ? `<div class="hint">Przytrzymaj miejsce i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły.</div>`
       : `<div class="empty">Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.</div>`) +
@@ -24,7 +23,8 @@ function renderTiers() {
     (vis.length
       ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="sub">Miejsca, w których byłeś i które nie mają jeszcze tieru.</div><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
       : "") +
-    wish;
+    wish +
+    recHtml();
   bindRec();
 }
 (function () {
