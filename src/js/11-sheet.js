@@ -365,9 +365,8 @@ function loadDesc() {
     .catch(() => {});
 }
 /* Podział tras wg trudności (r.d = km [zielone, niebieskie, czerwone, czarne], z OpenSkiMap): pasek i procenty */
-const PISTE_ON = false; // ukryte, dopóki dane o trudności tras nie są sprawdzone
 function pisteTile(r) {
-  const d = PISTE_ON && r.d;
+  const d = r.d;
   if (!Array.isArray(d)) return "";
   const T = d.reduce((a, b) => a + (+b || 0), 0);
   if (T <= 0) return "";
