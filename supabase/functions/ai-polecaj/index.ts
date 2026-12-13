@@ -40,6 +40,11 @@ PLANOWANIE WYJAZDU. Dziś jest ${cut(b.today, 10)}. Gdy użytkownik prosi o prop
 - Po krótkim opisie dodaj na samym końcu jedną linię: PLAN: {"mode":"w" lub "s","name":"krótka nazwa","from":"RRRR-MM-DD","to":"RRRR-MM-DD","add":false,"items":[{"day":1,"place":"nazwa dokładnie z BAZA","hike":"nazwa szlaku dokładnie z BAZA, tylko dla s"}]}
 - "add":true tylko wtedy, gdy użytkownik wyraźnie każe dodać lub zapisać plan jako wyjazd; wtedy powtórz cały PLAN. Sam nie pisz, że coś zostało zapisane, aplikacja to pokaże.
 
+NAZWY MIEJSC: każde miejsce z BAZA, które wymieniasz w tekście, zapisz jako [[n:Nazwa dokładnie z BAZA|tekst widoczny]] dla ośrodków albo [[s:Nazwa dokładnie z BAZA|tekst widoczny]] dla miejsc ze szlakami (tekst widoczny może być odmieniony). Aplikacja zrobi z tego link. W liniach PLAN i VISIT same nazwy, bez nawiasów.
+WIZYTY: gdy użytkownik mówi, że gdzieś był, i chce to zapisać (albo po prostu to zgłasza), odpowiedz jednym krótkim zdaniem i dodaj na końcu jedną linię: VISIT: {"mode":"w" lub "s","items":[{"place":"nazwa z BAZA","hike":"nazwa szlaku z BAZA, tylko dla s","date":"RRRR-MM-DD, RRRR-MM, RRRR lub puste","days":0,"km":0,"vmax":0,"rating":0}]}
+Wpisuj tylko to, co użytkownik podał (0 i puste, gdy nie podał); "wczoraj" itp. przelicz od dzisiejszej daty. Jeśli nie wiadomo, o które miejsce chodzi, dopytaj zamiast zgadywać. Nie pisz, że zapisane – użytkownik zatwierdza przyciskiem.
+WYJŚCIA: możesz je tylko wyszukiwać w OTWARTE WYJŚCIA. Nie tworzysz wyjść; użytkownik robi to sam w zakładce wyjść.
+
 BYŁEM: ${cut(b.visited, 14000) || "nic"}
 PLANUJĘ: ${cut(b.planned, 4000) || "nic"}
 DANE:

@@ -171,7 +171,7 @@ function aiPlanHtml(P, k) {
       const r = aiPlace(P, i),
         km = prev && prev.id !== r.id ? aiKm(prev, r) : 0;
       prev = r;
-      return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${esc(i.n)}${P.mode === "s" ? ` <span class="small">${esc(r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
+      return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${P.mode === "w" ? aiLink("w", r, i.n) : esc(i.n)}${P.mode === "s" ? ` <span class="small">${aiLink(P.mode, r, r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
     })
     .join("");
   return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
@@ -186,6 +186,104 @@ function aiAddTrip(P) {
   tripSave();
   renderTrips();
   toast("Dodano wyjazd: " + P.name + (P.mode !== MODE ? ` (tryb ${P.mode === "w" ? "narty" : "szlaki"})` : ""));
+}
+// wizyty: model dopisuje „VISIT: {json}”, zapis dopiero po przycisku
+function aiParseVisit(text) {
+  const i = text.indexOf("VISIT:");
+  if (i < 0) return { text, visit: null };
+  const tail = text.slice(i + 6),
+    end = tail.lastIndexOf("}");
+  let j;
+  try {
+    j = JSON.parse(tail.slice(tail.indexOf("{"), end + 1));
+  } catch (e) {
+    return { text: text.slice(0, i).trim() || "Nie udało się odczytać wizyty, napisz jeszcze raz.", visit: null };
+  }
+  const W = j.mode === "w",
+    L = W ? WINTER.R : SUMMER.R,
+    num = (v, max) => Math.min(max, Math.max(0, Math.round(+v) || 0)),
+    items = [],
+    skipped = [];
+  (Array.isArray(j.items) ? j.items : []).slice(0, 20).forEach(x => {
+    const r = L.find(p => norm(p.n) === norm(String(x.place || ""))),
+      hi = r && !W && x.hike ? (r.hikes || []).findIndex(k => !k.del && norm(k.n) === norm(String(x.hike))) : -1;
+    if (!r || (!W && x.hike && hi < 0)) return skipped.push(String(x.hike || x.place || "?"));
+    const date = /^\d{4}(-\d\d(-\d\d)?)?$/.test(x.date || "") ? x.date : "";
+    items.push({ id: r.id, hi, date, days: num(x.days, 99), km: num(x.km, 9999), vm: num(x.vmax, 250), rating: num(x.rating, 5) });
+  });
+  return { text: (text.slice(0, i) + tail.slice(end + 1)).trim(), visit: items.length || skipped.length ? { mode: W ? "w" : "s", items, skipped } : null };
+}
+function aiVisitHtml(V, k) {
+  const W = V.mode === "w",
+    rows = V.items
+      .map(x => {
+        const r = (W ? byIdW : byIdS)[x.id],
+          info = [
+            x.date ? x.date.split("-").reverse().join(".") : "bez daty",
+            W && x.days ? `${x.days} dni` : "",
+            W && x.km ? `${x.km} km` : "",
+            W && x.vm ? `max ${x.vm} km/h` : "",
+            x.rating ? `ocena ${x.rating}/5` : ""
+          ]
+            .filter(Boolean)
+            .join(" · ");
+        return `<div style="padding:3px 0">${aiLink(V.mode, r, r.n)}${x.hi >= 0 ? ` – ${esc(r.hikes[x.hi].n)}` : ""}<div class="small">${esc(info)}</div></div>`;
+      })
+      .join("");
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${W ? "Wizyta na nartach" : "Wizyta w górach"}</b>${rows}${V.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(V.skipped.join(", "))}</div>` : ""}${V.items.length ? `<button class="btn pri aivis" data-k="${k}" style="width:100%;margin-top:8px"${V.done ? " disabled" : ""}>${V.done ? "✓ Zapisano" : "Zapisz wizytę"}</button>` : ""}</div>`;
+}
+function aiSaveVisit(V) {
+  if (V.done || RO) return;
+  const W = V.mode === "w",
+    all = W ? wVisits : sVisits;
+  V.items.forEach(x => {
+    const e = all[x.id] || (all[x.id] = newEntry("v"));
+    e.s = "v";
+    e.stays = e.stays || [];
+    const [y = "", m = ""] = x.date.split("-");
+    if (x.hi >= 0) {
+      e.done = e.done || {};
+      e.done[x.hi] = 1;
+      if (e.hp) delete e.hp[x.hi];
+      if (x.rating) (e.hr = e.hr || {})[x.hi] = x.rating;
+      if (x.date) {
+        e.hd = e.hd || {};
+        e.hd[x.hi] = [...new Set([...hikeDates(e.hd[x.hi]), x.date])].join(",");
+      }
+      return;
+    }
+    if (x.rating) e.r = x.rating;
+    if (!y) return;
+    const st = { y, m, d: W ? x.days || (x.date.length === 10 ? 1 : 0) : 0 };
+    if (W && x.km) st.km = x.km;
+    if (W && x.vm) st.vm = x.vm;
+    e.stays = sortStays([...e.stays, st]);
+  });
+  V.done = true;
+  scheduleSave();
+  renderAll();
+  toast("Zapisano wizytę");
+}
+// nazwy miejsc w odpowiedzi: model pisze [[n:Nazwa|tekst]] (narty) lub [[s:Nazwa|tekst]] (szlaki)
+const aiLink = (m, r, t) =>
+  `<button type="button" class="aiplace" data-m="${m}" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;color:var(--accent);text-decoration:underline">${esc(t)}</button>`;
+function aiRich(t) {
+  return esc(t).replace(/\[\[(?:([ns]):)?([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, m, name, shown) => {
+    const un = x =>
+        x
+          .replace(/&amp;/g, "&")
+          .replace(/&#39;/g, "'")
+          .replace(/&quot;/g, '"')
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">"),
+      key = norm(un(name));
+    const order = m === "n" ? ["w", "s"] : m === "s" ? ["s", "w"] : MODE === "w" ? ["w", "s"] : ["s", "w"];
+    for (const md of order) {
+      const r = (md === "w" ? WINTER.R : SUMMER.R).find(p => norm(p.n) === key);
+      if (r) return aiLink(md, r, un(shown || name));
+    }
+    return shown || name;
+  });
 }
 function openAi() {
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Co polecasz?</h3><div class="sub">Czat testowy, widoczny tylko dla admina · ${MODE === "w" ? "narty" : "szlaki"}</div>
@@ -203,10 +301,25 @@ function aiDraw() {
   const box = $("ailog");
   if (!box) return;
   const bubble = (t, me) =>
-    `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${esc(t)}</div>`;
+    `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${me ? esc(t) : aiRich(t)}</div>`;
   box.innerHTML =
-    AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "")).join("") +
+    AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "") + (m.visit ? aiVisitHtml(m.visit, k) : "")).join("") +
     (AI.busy ? `<div class="aidots" role="status" aria-label="Odpowiada"><i></i><i></i><i></i></div>` : "");
+  box.querySelectorAll(".aivis").forEach(
+    b =>
+      (b.onclick = () => {
+        aiSaveVisit(AI.chat[b.dataset.k].visit);
+        aiDraw();
+      })
+  );
+  box.querySelectorAll(".aiplace").forEach(
+    b =>
+      (b.onclick = () => {
+        closeAccount();
+        if (b.dataset.m !== MODE) setMode(b.dataset.m);
+        openSheet(b.dataset.id);
+      })
+  );
   box.querySelectorAll(".aiadd").forEach(
     b =>
       (b.onclick = () => {
@@ -242,8 +355,9 @@ async function aiSend() {
   } catch (e) {
     text = "Błąd połączenia.";
   }
-  const a = aiParsePlan(String(text || ""));
-  AI.chat.push({ me: false, t: a.text, raw: text, plan: a.plan });
+  const v = aiParseVisit(String(text || "")),
+    a = aiParsePlan(v.text);
+  AI.chat.push({ me: false, t: a.text, raw: text, plan: a.plan, visit: v.visit });
   if (a.plan && a.plan.add) aiAddTrip(a.plan);
   AI.busy = false;
   aiDraw();
