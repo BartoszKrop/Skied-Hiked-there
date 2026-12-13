@@ -35,6 +35,7 @@ function ddEnh(sel) {
   b.type = "button";
   b.className = "ddb";
   m.className = "ddm";
+  if (sel.dataset.az != null) m.className += " az";
   b.setAttribute("aria-haspopup", "listbox");
   ["width", "flex", "minWidth", "maxWidth", "margin", "marginTop"].forEach(k => {
     if (sel.style[k]) w.style[k] = sel.style[k];
@@ -47,7 +48,7 @@ function ddEnh(sel) {
   w.append(b, m);
   const lab = () => {
     const o = sel.options[sel.selectedIndex];
-    b.innerHTML = "<span>" + esc(o ? o.text : "") + "</span>" + DDC;
+    b.innerHTML = "<span>" + esc(o ? o.dataset.short || o.text : "") + "</span>" + DDC;
   };
   const items = () => [...m.children];
   const build = () => {
@@ -78,10 +79,11 @@ function ddEnh(sel) {
     m._w = w;
     document.body.append(m);
     m.style.display = "block";
-    const h = Math.min(m.scrollHeight, 280),
+    const cap = sel.dataset.az != null ? 220 : 280,
+      h = Math.min(m.scrollHeight, cap),
       below = innerHeight - r.bottom - 10,
       up = below < h && r.top > below;
-    m.style.maxHeight = Math.max(120, Math.min(280, up ? r.top - 10 : below)) + "px";
+    m.style.maxHeight = Math.max(120, Math.min(cap, up ? r.top - 10 : below)) + "px";
     m.style.minWidth = r.width + "px";
     m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px";
     m.style[up ? "bottom" : "top"] = up ? innerHeight - r.top + 4 + "px" : r.bottom + 4 + "px";
@@ -123,6 +125,36 @@ function ddEnh(sel) {
   }).observe(document.body, { childList: true, subtree: true });
   run();
   document.addEventListener("click", ddClose);
+  /* listy z data-az: litera z klawiatury przewija do pierwszej pozycji na tę literę, Enter ją wybiera */
+  document.addEventListener(
+    "keydown",
+    e => {
+      const m = document.querySelector("body > .ddm.az");
+      if (!m) return;
+      if (e.key === "Enter") {
+        const h = m.querySelector(".hl");
+        if (h) {
+          e.preventDefault();
+          h.click();
+        }
+        return;
+      }
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLocaleUpperCase(),
+        it = [...m.children].find(c =>
+          c.textContent
+            .replace(/^[^\p{L}]+/u, "")
+            .toLocaleUpperCase()
+            .startsWith(k)
+        );
+      if (!it) return;
+      e.preventDefault();
+      m.querySelectorAll(".hl").forEach(c => c.classList.remove("hl"));
+      it.classList.add("hl");
+      m.scrollTop = it.offsetTop - 5;
+    },
+    true
+  );
   {
     let iw = innerWidth;
     addEventListener("resize", () => {

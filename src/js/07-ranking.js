@@ -59,9 +59,9 @@ function renderTiers() {
     ["w", tr("🌍 Reszta świata")]
   ]
     .map(([k, l]) => `<button data-reg="${k}" class="${tierReg === k ? "on" : ""}">${l}</button>`)
-    .join("")}</div><label class="tierhome">▾<select id="tierhome" aria-label="${tr("Twój kraj")}" title="${tr("Twój kraj")}" >${ccs
-    .map(c => `<option value="${c}"${c === home ? " selected" : ""}>${flag(c)} ${esc(tr(cname(c)))}</option>`)
-    .join("")}</select></label></div>`;
+    .join("")}</div><div class="tierhome"><select class="sel" data-az id="tierhome" aria-label="${tr("Twój kraj")}">${ccs
+    .map(c => `<option value="${c}" data-short="${flag(c)}"${c === home ? " selected" : ""}>${flag(c)} ${esc(tr(cname(c)))}</option>`)
+    .join("")}</select></div></div>`;
   $("tiers").innerHTML =
     reg +
     (vis.length
