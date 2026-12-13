@@ -1,11 +1,13 @@
 /* === „Gdzie jechać dalej”: podobieństwo do ośrodków, które ktoś odwiedził i dobrze ocenił (zima, kraje alpejskie) === */
-/* Wzór: przewidywana ocena = 3,5 + wagi × cechy ośrodka + dopasowanie do gustu + efekt ośrodka.
-   Wagi i efekt liczą się z ocen społeczności (RATE.w), gust z własnych ocen. Przy małej liczbie ocen
-   wszystko jest ściągane do zera, więc na starcie decyduje podobieństwo (REC_W), potem coraz bardziej dane. */
+/* Wzór: przewidywana ocena = 3,5 + wagi wszystkich × cechy + efekt ośrodka + Twoje wagi × cechy + podobieństwo.
+   Cechy: wielkość, wysokość, udział łatwych i czarnych tras. Wagi wszystkich i efekt ośrodka liczą się
+   z ocen społeczności (RATE.w), Twoje wagi i podobieństwo z Twoich ocen. Przy małej liczbie ocen wagi są
+   ściągane do zera, więc na starcie decyduje podobieństwo, potem coraz bardziej dane. */
 const REC = { all: false, q: "" };
 const REC_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI"];
 const REC_W = { size: 0.45, elev: 0.35, place: 0.2 }; // co znaczy „podobny ośrodek”
-const REC_L = { w: 20, b: 5, u: 1 }; // siła ściągania do zera: wagi, efekt ośrodka, gust
+const REC_L = { w: 20, b: 5 }; // siła ściągania do zera: wagi wszystkich, efekt ośrodka
+const REC_P = [1, 0.3, 0.3, 0.15, 0.15]; // jak mocno Twoje oceny mogą ruszyć: średnią, wielkość, wysokość, łatwe, czarne
 const recAlpine = r => r.c.split(",").some(c => REC_CC.includes(c));
 // własna ocena w skali 1–5: gwiazdki, potem tier, sama wizyta = umiarkowanie dobrze
 function recScore(v) {
@@ -18,6 +20,20 @@ function recSim(a, b) {
     reg = cc && a.r === b.r;
   return { size, elev, cc, reg, s: REC_W.size * size + REC_W.elev * elev + REC_W.place * (reg ? 1 : cc ? 0.5 : 0) };
 }
+// cechy ośrodka względem typowego alpejskiego (brak danych o trasach = typowy)
+function recFeat(r) {
+  const clip = x => Math.max(-2, Math.min(2, x)),
+    T = Array.isArray(r.d) ? r.d.reduce((a, b) => a + b, 0) : 0;
+  return [
+    1,
+    clip(Math.log((r.k || 65) / 65) / 0.7),
+    clip(((r.e || 2400) - 2400) / 500),
+    T ? clip(((r.d[0] + r.d[1]) / T - 0.42) / 0.2) : 0,
+    T ? clip((r.d[3] / T - 0.11) / 0.1) : 0
+  ];
+}
+// im pewniejsza informacja, tym mniejszy szum: gwiazdki > tier > samo „Byłem”
+const recNoise = v => (v.r ? 0.6 : v.t ? 1 : 2);
 // układ równań A·x = y (eliminacja Gaussa; A dodatnio określona dzięki dodatkowi na przekątnej)
 function recSolve(A, y) {
   const n = y.length,
@@ -31,16 +47,15 @@ function recSolve(A, y) {
   for (let r = n - 1; r >= 0; r--) x[r] = (M[r][n] - x.reduce((t, v, j) => t + (j > r ? M[r][j] * v : 0), 0)) / M[r][r];
   return x;
 }
-// wagi cech (wielkość, wysokość) wyuczone na średnich ocenach społeczności; zwraca bazową ocenę ośrodka
+// wagi wszystkich, wyuczone na średnich ocenach społeczności; zwraca bazową ocenę ośrodka
 function recBase() {
   const R = RATE.w || {},
-    feat = r => [1, Math.log((r.k || 50) / 50), ((r.e || 2000) - 2000) / 500],
-    A = [0, 1, 2].map(i => [0, 1, 2].map(j => (i === j ? REC_L.w : 0))),
-    y = [0, 0, 0];
+    A = REC_P.map((_, i) => REC_P.map((_, j) => (i === j ? REC_L.w : 0))),
+    y = REC_P.map(() => 0);
   WINTER.R.forEach(r => {
     const q = R[r.id];
     if (!q || !q.n) return;
-    const x = feat(r),
+    const x = recFeat(r),
       n = Math.min(q.n, 20);
     x.forEach((xi, i) => {
       y[i] += n * xi * (q.a - 3.5);
@@ -50,7 +65,7 @@ function recBase() {
   const w = recSolve(A, y);
   return r => {
     const q = R[r.id],
-      base = 3.5 + feat(r).reduce((t, x, i) => t + x * w[i], 0);
+      base = 3.5 + recFeat(r).reduce((t, x, i) => t + x * w[i], 0);
     return q && q.n ? base + (q.n / (q.n + REC_L.b)) * (q.a - base) : base; // efekt ośrodka
   };
 }
@@ -59,15 +74,19 @@ function recList(n) {
     liked = seen.filter(r => recScore(wVisits[r.id]) > 3.5);
   if (!liked.length) return { liked: 0, items: [] };
   const base = recBase(),
-    // gust: regresja grzbietowa na własnych odchyłkach, z podobieństwem ośrodków jako jądrem
+    Z = seen.map(recFeat),
+    // powiązanie dwóch ośrodków: wspólne cechy (z nich wynikają Twoje wagi) + ogólne podobieństwo
+    link = (za, a, j) => za.reduce((t, x, k) => t + x * REC_P[k] * Z[j][k], 0) + recSim(a, seen[j]).s,
+    // regresja grzbietowa na tym, o ile Twoje oceny odbiegają od bazowych
     taste = recSolve(
-      seen.map((a, i) => seen.map((b, j) => recSim(a, b).s + (i === j ? REC_L.u : 0))),
+      seen.map((a, i) => seen.map((b, j) => link(Z[i], a, j) + (i === j ? recNoise(wVisits[a.id]) : 0))),
       seen.map(r => recScore(wVisits[r.id]) - base(r))
     );
   const L = WINTER.R.filter(r => recAlpine(r) && !wVisits[r.id])
     .map(r => {
       const sims = seen.map(s => recSim(r, s)),
-        score = base(r) + sims.reduce((t, m, i) => t + m.s * taste[i], 0);
+        z = recFeat(r),
+        score = base(r) + taste.reduce((t, a, j) => t + a * link(z, r, j), 0);
       let k = -1;
       seen.forEach((s, i) => {
         if (liked.includes(s) && (k < 0 || sims[i].s > sims[k].s)) k = i;
