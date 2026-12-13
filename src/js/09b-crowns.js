@@ -17,7 +17,8 @@ const KGP = [
     [
       ["h-zawoja", "Babia Góra z Krowiarek"],
       ["h-zawoja", "Babia Góra – Markowe Szczawiny"],
-      ["h-zawoja", "Babia Góra – Perć Akademików"]
+      ["h-zawoja", "Babia Góra – Perć Akademików"],
+      ["h-zawoja", "Babia Góra"]
     ]
   ],
   ["Śnieżka", 1603, "Karkonosze", [["h-karpacz", "Śnieżka"]]],
