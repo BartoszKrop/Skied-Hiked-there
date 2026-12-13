@@ -29,7 +29,7 @@ function tierItems() {
     const v = visits[r.id];
     if (!v || !v.done || !inReg(r)) return;
     (r.hikes || []).forEach((h, i) => {
-      if (h.del || !v.done[i]) return;
+      if (h.del || h.rt || !v.done[i]) return;
       L.push({ id: r.id, hi: i, t: (v.ht && v.ht[i]) || "", s: (v.hr && v.hr[i]) || 0, html: `${esc(h.n)} <span class="small">${esc(r.n)}</span>` });
     });
   });

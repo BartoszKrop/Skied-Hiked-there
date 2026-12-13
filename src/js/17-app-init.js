@@ -9,6 +9,7 @@ function mineDefault() {
   } catch (e) {}
 }
 function renderAll() {
+  splitSync();
   mineDefault();
   renderHeader();
   renderList();

@@ -28,6 +28,43 @@ function setStatus(id, st) {
     } else if (st === "p") toast("Dodano do planów");
   }
 }
+/* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */
+const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && r.hikes[i].rt);
+function splitSync() {
+  if (MODE !== "s") return;
+  let changed = false;
+  Object.keys(visits).forEach(id => {
+    const r = byId[id],
+      v = visits[id];
+    if (!r || !v.done || !(r.hikes || []).some(h => h.rt)) return;
+    const at = n => r.hikes.findIndex(h => !h.rt && !h.del && (h.on || h.n) === n);
+    r.hikes.forEach((h, i) => {
+      if (!h.rt) return;
+      v.pm = v.pm || {};
+      if (v.done[i] && !v.pm[i]) {
+        // trasa „Byłem” → raz odhacza swoje punkty
+        v.pm[i] = h.rt.map(at).filter(j => j >= 0 && !v.done[j]);
+        v.pm[i].forEach(j => {
+          v.done[j] = 1;
+          if (v.hp) delete v.hp[j];
+          if (v.hd && v.hd[i]) v.hd[j] = v.hd[i];
+        });
+        changed = true;
+      } else if (!v.done[i] && v.pm[i]) {
+        // cofnięta trasa → cofa to, co sama odhaczyła (bez ocen, notatek i punktów innych tras)
+        v.pm[i].forEach(j => {
+          const n = r.hikes[j] && (r.hikes[j].on || r.hikes[j].n);
+          if ((v.hr && v.hr[j]) || (v.hn && v.hn[j]) || r.hikes.some((o, k) => o.rt && v.done[k] && o.rt.includes(n))) return;
+          delete v.done[j];
+          if (v.hd) delete v.hd[j];
+        });
+        delete v.pm[i];
+        changed = true;
+      }
+    });
+  });
+  if (changed && !RO) scheduleSave();
+}
 function stats() {
   const v = R.filter(r => isVis(r.id));
   const countries = new Set();
@@ -42,7 +79,7 @@ function stats() {
       days += +x.d || 0;
       skied += +x.km || 0;
     });
-    hikes += Object.keys(visits[r.id].done).length;
+    hikes += Object.keys(visits[r.id].done).filter(i => !isRoute(r, i)).length;
   });
   const gdone = G.filter(g => g.m.length >= 2 && g.m.every(isVis)).length;
   const kmSki = skied > 0,
