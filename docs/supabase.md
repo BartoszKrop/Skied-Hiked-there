@@ -26,3 +26,4 @@
 - Czat dostaje z klienta (`aiContext`) tylko dane zbiorcze: oceny, rankingi, otwarte wyjścia bez nicków i zbiórek, własne statystyki i sezony, zawsze dla obu trybów; temat: narty, góry, dane z apki. Ikona czatu zastępuje „Obecny wyjazd” (`updateFab`, admin, gdy brak obecnego wyjazdu).
 - Czat może zaproponować wyjazd: linia `PLAN: {json}` na końcu odpowiedzi, `aiParsePlan`/`aiAddTrip` w `10k-ai.js` dopasowują nazwy do bazy i zapisują wyjazd po stronie klienta (model nie ma zapisu do bazy).
 - Czat: linia `VISIT: {json}` → karta „Zapisz wizytę” (`aiSaveVisit`, zapis tylko po przycisku); `[[n:…|…]]`/`[[s:…|…]]` → linki do kart miejsc (`aiRich`). Wyjść czat nie tworzy.
+- Karta otwarta linkiem z czatu po zamknięciu wraca do czatu (`aiReturn`, wołane z `closeSheet`).

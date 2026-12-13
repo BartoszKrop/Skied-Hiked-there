@@ -285,6 +285,20 @@ function aiRich(t) {
     return shown || name;
   });
 }
+// po zamknięciu karty otwartej z czatu wróć do czatu; nie wracaj, gdy karta zamknęła się, bo użytkownik poszedł gdzie indziej
+function aiReturn() {
+  const b = AI.back;
+  if (!b) return;
+  AI.back = null;
+  setTimeout(() => {
+    const ov = $("acctov");
+    if (curId || MODE !== b.mode || document.querySelector(".view.on")?.id !== b.view) return;
+    if (ov && ov.style.display === "flex" && !ov.classList.contains("out")) return;
+    if (MODE !== b.prev) setMode(b.prev);
+    openAi();
+    $("ailog").scrollTop = b.top;
+  }, 230);
+}
 function openAi() {
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Co polecasz?</h3><div class="sub">Czat testowy, widoczny tylko dla admina · ${MODE === "w" ? "narty" : "szlaki"}</div>
     <div id="ailog" style="height:min(46vh,360px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0"></div>
@@ -315,9 +329,12 @@ function aiDraw() {
   box.querySelectorAll(".aiplace").forEach(
     b =>
       (b.onclick = () => {
+        const back = { prev: MODE, mode: b.dataset.m, top: box.scrollTop };
         closeAccount();
         if (b.dataset.m !== MODE) setMode(b.dataset.m);
         openSheet(b.dataset.id);
+        back.view = document.querySelector(".view.on")?.id;
+        AI.back = back;
       })
   );
   box.querySelectorAll(".aiadd").forEach(

@@ -43,6 +43,7 @@ function closeSheet() {
     bg = $("sheetbg"),
     vis = sh.style.display === "block" && !sh.classList.contains("out");
   curId = null;
+  aiReturn();
   document.body.classList.remove("shopen");
   mapRefresh();
   if (_vPulse && Date.now() - _vPulse.t < 8000 && !document.body.classList.contains("wide")) {
