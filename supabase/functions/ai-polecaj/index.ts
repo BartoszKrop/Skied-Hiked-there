@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
   const cut = (s: unknown, n: number) => String(s || "").slice(0, n);
   const chat = (Array.isArray(b.chat) ? b.chat : []).slice(-8).map((m: { me?: boolean; t?: string }) => ({
     role: m.me ? "user" : "model",
-    parts: [{ text: cut(m.t, 1500) }],
+    parts: [{ text: cut(m.t, 4000) }],
   }));
   if (!chat.length) return out({ error: "Puste pytanie." });
 
@@ -33,13 +33,20 @@ Deno.serve(async (req) => {
 Użytkownik ma teraz otwarty tryb: ${b.mode === "w" ? "zima (narty)" : "lato (szlaki)"}. Dane poniżej obejmują oba tryby.
 Liczby o użytkowniku i rankingi bierz z sekcji DANE; jeśli czegoś tam nie ma, powiedz to wprost. Polecając miejsca, korzystaj z listy BAZA i pisz nazwy tak jak tam. Nie zmyślaj cen, warunków ani pogody, nie masz ich na żywo. Odpowiadaj naturalnie, w języku pytania, zwięźle, zwykłym tekstem bez markdownu.
 
+PLANOWANIE WYJAZDU. Dziś jest ${cut(b.today, 10)}. Gdy użytkownik prosi o propozycję wyjść lub wyjazdu:
+- Jeśli nie wiadomo, skąd rusza ani w jakim rejonie chce być, najpierw o to zapytaj (jedno krótkie pytanie, bez planu).
+- W BAZA po kraju są współrzędne (szerokość,długość). Wybieraj miejsca realne do dojazdu: blisko punktu startu, a kolejne dni blisko siebie (orientacyjnie do 100 km w linii prostej, chyba że użytkownik chce więcej).
+- Uwzględnij porę roku: w zimie nie proponuj wysokogórskich szlaków.
+- Po krótkim opisie dodaj na samym końcu jedną linię: PLAN: {"mode":"w" lub "s","name":"krótka nazwa","from":"RRRR-MM-DD","to":"RRRR-MM-DD","add":false,"items":[{"day":1,"place":"nazwa dokładnie z BAZA","hike":"nazwa szlaku dokładnie z BAZA, tylko dla s"}]}
+- "add":true tylko wtedy, gdy użytkownik wyraźnie każe dodać lub zapisać plan jako wyjazd; wtedy powtórz cały PLAN. Sam nie pisz, że coś zostało zapisane, aplikacja to pokaże.
+
 BYŁEM: ${cut(b.visited, 14000) || "nic"}
 PLANUJĘ: ${cut(b.planned, 4000) || "nic"}
 DANE:
 ${cut(b.info, 20000)}
 
 BAZA:
-${cut(b.places, 90000)}`;
+${cut(b.places, 150000)}`;
 
   let status = 0;
   // dwie rundy po wszystkich modelach: 503 (przeciążenie) zwykle mija po chwili

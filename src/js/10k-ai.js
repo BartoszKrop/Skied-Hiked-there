@@ -109,7 +109,8 @@ async function aiContext() {
             return [
               r.n,
               r.c,
-              r.k || "",
+              isFinite(r.y) && isFinite(r.x) ? `${(+r.y).toFixed(1)},${(+r.x).toFixed(1)}` : "",
+              W ? r.k || "" : (r.hikes || []).map(h => h.n).join("; "),
               W && r.e ? r.e + " m" : "",
               q && q.n ? `ocena ${(+q.a).toFixed(1)} z ${q.n}` : "",
               c && c.v ? `byli ${c.v}` : "",
@@ -126,6 +127,65 @@ async function aiContext() {
       .filter(Boolean)
       .join("\n");
   return { mode: MODE, visited: join("vis"), planned: join("plan"), places: parts.map(p => p.places).join("\n"), info: parts.map(p => p.info).join("\n") };
+}
+// propozycja wyjazdu: model dopisuje na końcu „PLAN: {json}”; aplikacja sama dopasowuje nazwy do bazy i zapisuje wyjazd
+function aiParsePlan(text) {
+  const i = text.indexOf("PLAN:");
+  if (i < 0) return { text, plan: null };
+  const head = text.slice(0, i).trim(),
+    tail = text.slice(i + 5);
+  let j;
+  try {
+    j = JSON.parse(tail.slice(tail.indexOf("{"), tail.lastIndexOf("}") + 1));
+  } catch (e) {
+    return { text: head || "Nie udało się odczytać planu, poproś jeszcze raz.", plan: null };
+  }
+  const W = j.mode === "w",
+    L = W ? WINTER.R : SUMMER.R,
+    date = d => (/^\d{4}-\d\d-\d\d$/.test(d || "") ? d : ""),
+    items = [],
+    skipped = [];
+  (Array.isArray(j.items) ? j.items : []).slice(0, 60).forEach(x => {
+    const r = L.find(p => norm(p.n) === norm(String(x.place || ""))),
+      h = r && !W ? (r.hikes || []).find(k => norm(k.n) === norm(String(x.hike || ""))) : null;
+    if (!r || (!W && !h)) return skipped.push(String(x.hike || x.place || "?"));
+    items.push({ p: r.id, n: W ? r.n : h.n, day: Math.max(1, Math.min(21, Math.round(+x.day) || 1)) });
+  });
+  const plan = items.length
+    ? { mode: W ? "w" : "s", name: String(j.name || "Wyjazd").slice(0, 60), from: date(j.from), to: date(j.to), items, skipped, add: j.add === true }
+    : null;
+  return { text: head, plan };
+}
+const aiPlace = (P, i) => (P.mode === "w" ? byIdW : byIdS)[i.p];
+function aiKm(a, b) {
+  const R = Math.PI / 180,
+    h = Math.sin(((b.y - a.y) * R) / 2) ** 2 + Math.cos(a.y * R) * Math.cos(b.y * R) * Math.sin(((b.x - a.x) * R) / 2) ** 2;
+  return Math.round(12742 * Math.asin(Math.sqrt(h)));
+}
+function aiPlanHtml(P, k) {
+  let prev = null;
+  const rows = P.items
+    .slice()
+    .sort((a, b) => a.day - b.day)
+    .map(i => {
+      const r = aiPlace(P, i),
+        km = prev && prev.id !== r.id ? aiKm(prev, r) : 0;
+      prev = r;
+      return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${esc(i.n)}${P.mode === "s" ? ` <span class="small">${esc(r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
+    })
+    .join("");
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
+}
+function aiAddTrip(P) {
+  if (P.tid) return;
+  const at = Date.now(),
+    x = { id: newTripId(), name: P.name, from: P.from, to: P.to, note: "", dn: {}, costs: [], pack: [], cur: "zł", mode: P.mode };
+  x.items = P.items.map((i, n) => Object.assign({ p: i.p, n: i.n, day: i.day, at: at + n }, P.mode === "w" ? { m: "w" } : {}));
+  TRIPS.unshift(x);
+  P.tid = x.id;
+  tripSave();
+  renderTrips();
+  toast("Dodano wyjazd: " + P.name + (P.mode !== MODE ? ` (tryb ${P.mode === "w" ? "narty" : "szlaki"})` : ""));
 }
 function openAi() {
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Co polecasz?</h3><div class="sub">Czat testowy, widoczny tylko dla admina · ${MODE === "w" ? "narty" : "szlaki"}</div>
@@ -144,7 +204,22 @@ function aiDraw() {
   if (!box) return;
   const bubble = (t, me) =>
     `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${esc(t)}</div>`;
-  box.innerHTML = AI.chat.map(m => bubble(m.t, m.me)).join("") + (AI.busy ? bubble("…", false) : "");
+  box.innerHTML = AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "")).join("") + (AI.busy ? bubble("…", false) : "");
+  box.querySelectorAll(".aiadd").forEach(
+    b =>
+      (b.onclick = () => {
+        const P = AI.chat[b.dataset.k].plan;
+        if (!P.tid) {
+          aiAddTrip(P);
+          aiDraw();
+          return;
+        }
+        closeAccount();
+        if (P.mode !== MODE) setMode(P.mode);
+        show("wyjazdy");
+        openTrip(P.tid);
+      })
+  );
   box.scrollTop = box.scrollHeight;
 }
 async function aiSend() {
@@ -157,12 +232,17 @@ async function aiSend() {
   aiDraw();
   let text = "";
   try {
-    const { data, error } = await store.sb.functions.invoke("ai-polecaj", { body: { ...(await aiContext()), chat: AI.chat.slice(-8) } });
+    const d = new Date(),
+      today = dayISO(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, 1),
+      chat = AI.chat.slice(-8).map(m => ({ me: m.me, t: m.raw || m.t }));
+    const { data, error } = await store.sb.functions.invoke("ai-polecaj", { body: { ...(await aiContext()), today, chat } });
     text = error ? "Nie udało się połączyć z funkcją ai-polecaj (czy jest wdrożona?)." : data.text || data.error;
   } catch (e) {
     text = "Błąd połączenia.";
   }
-  AI.chat.push({ me: false, t: text });
+  const a = aiParsePlan(String(text || ""));
+  AI.chat.push({ me: false, t: a.text, raw: text, plan: a.plan });
+  if (a.plan && a.plan.add) aiAddTrip(a.plan);
   AI.busy = false;
   aiDraw();
 }
