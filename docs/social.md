@@ -36,3 +36,4 @@
 
 - Karta szlaku: znajomi, którzy go przeszli, to przycisk z ludzikiem i liczbą w `.hka` (`hikeWho`/`openHikeWho` w `03-state.js`: nick, ocena, daty, notatka); `hikeFriends` pokazuje już tylko „chcą/razem”.
 - Logowanie Google i Discord (`10l-google.js`, lista `OAUTH`): przyciski tylko, gdy provider włączony w Supabase; „Zaloguj z …” lub w trybie rejestracji „Utwórz konto z …”; w koncie lista „Połączone konta” (`linkIdentity`, wymaga „Allow manual linking”); nowe konto wybiera nick.
+- Profile obserwowanych (`fetchFriends` w `03-state.js`): kopia w `localStorage` `sht-frd` (kasowana w `wipeLocal`), RPC `get_friend_profiles` z `social18.sql` przysyła dane tylko zmienionych (porównanie md5); bez tego SQL działa po staremu.

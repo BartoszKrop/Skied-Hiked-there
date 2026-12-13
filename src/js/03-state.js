@@ -153,6 +153,7 @@ function wipeLocal() {
     localStorage.removeItem(LST);
     localStorage.removeItem("skibeen.packs");
     localStorage.removeItem("skibeen.tcov");
+    localStorage.removeItem("sht-frd");
   } catch (e) {}
 }
 function setSaveState(t) {
@@ -701,20 +702,60 @@ function hikeFriends(r, i, v) {
   if (!plan.length) return "";
   return `<div class="frl" style="margin:4px 0 2px"><span class="fc pl${me ? " both" : ""}">${me ? "🤝 razem: " : "chcą: "}${nickList(plan)}</span></div>`;
 }
+/* Kopia profili obserwowanych w telefonie: z serwera przychodzą tylko zmienione (social18.sql). */
+const FRD_LS = "sht-frd";
+function frdCached() {
+  try {
+    const c = JSON.parse(localStorage.getItem(FRD_LS));
+    return c && c.uid === store.uid ? c.p : {};
+  } catch (e) {
+    return {};
+  }
+}
+function frdKeep(p) {
+  try {
+    localStorage.setItem(FRD_LS, JSON.stringify({ uid: store.uid, p }));
+  } catch (e) {
+    try {
+      localStorage.removeItem(FRD_LS); // brak miejsca: działamy bez kopii
+    } catch (e2) {}
+  }
+}
+// zwraca pary [nick, profil]
+async function fetchFriends(names) {
+  const old = frdCached(),
+    have = {};
+  names.forEach(n => (have[n] = old[n] ? old[n].h : ""));
+  const r = await Promise.resolve(store.sb.rpc("get_friend_profiles", { have })).catch(error => ({ error }));
+  if (!r.error && r.data) {
+    const keep = {};
+    names.forEach(n => {
+      const x = r.data[n],
+        d = x && (x.d || (old[n] && old[n].d));
+      if (d) keep[n] = { h: x.h, d: { visits: d.visits, hvisits: d.hvisits } };
+    });
+    frdKeep(keep);
+    return names.map(n => [n, keep[n] && keep[n].d]);
+  }
+  // brak funkcji w bazie (social18.sql nieuruchomiony): po staremu, osobno każdy profil
+  if (r.error && r.error.code === "PGRST202")
+    return Promise.all(
+      names.map(f =>
+        store.sb
+          .rpc("get_friend_profile", { uname: f })
+          .then(x => [f, x.data])
+          .catch(() => [f, null])
+      )
+    );
+  return names.map(n => [n, old[n] && old[n].d]); // brak sieci: ostatnia kopia
+}
 async function loadFriendsData() {
   const names = [...new Set([...(store.friends || []), ...SOC.friends].map(x => String(x).toLowerCase()))];
   if (RO || !store.sb || !names.length) {
     FRD = {};
     return;
   }
-  const res = await Promise.all(
-    names.map(f =>
-      store.sb
-        .rpc("get_friend_profile", { uname: f })
-        .then(r => [f, r.data])
-        .catch(() => [f, null])
-    )
-  );
+  const res = await fetchFriends(names);
   const nf = {};
   res.forEach(([f, d]) => {
     if (d) nf[f] = { visits: migrate(cloneJ(d.visits)), hvisits: migrate(cloneJ(d.hvisits)) };
