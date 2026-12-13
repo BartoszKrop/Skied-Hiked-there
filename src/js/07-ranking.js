@@ -1,18 +1,33 @@
 /* ---------- ranking ---------- */
-let tierReg = "pl"; // zima: osobne tier listy „pl” i „w” (reszta)
+let tierReg = "pl"; // osobne tier listy: „pl” = Twój kraj, „w” = reszta świata
+/* Twój kraj: wybór z listy, a domyślnie PL dla polskiej strefy/języka, inaczej z języka przeglądarki (np. de-CH → CH) */
+function homeCC() {
+  try {
+    const s = localStorage.getItem("homeCC");
+    if (s) return s;
+  } catch (_) {}
+  let tz = "";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch (_) {}
+  if (tz === "Europe/Warsaw" || (navigator.languages || []).some(x => /^pl\b/i.test(x))) return "PL";
+  return (/-([A-Z]{2})\b/i.exec(navigator.language || "") || [0, "PL"])[1].toUpperCase();
+}
 try {
   tierReg = localStorage.getItem("tierReg") === "w" ? "w" : "pl";
 } catch (_) {}
 /* pozycje tier listy: zimą ośrodki (v.t), latem przebyte szlaki (v.ht[i]) */
 function tierItems() {
+  const h = homeCC(),
+    inReg = r => r.c.split(",").includes(h) === (tierReg === "pl");
   if (MODE === "w")
-    return R.filter(r => isVis(r.id) && (r.c.split(",")[0] === "PL") === (tierReg === "pl"))
+    return R.filter(r => isVis(r.id) && inReg(r))
       .sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)
       .map(r => ({ id: r.id, t: visits[r.id].t, html: esc(r.n) }));
   const L = [];
   R.forEach(r => {
     const v = visits[r.id];
-    if (!v || !v.done) return;
+    if (!v || !v.done || !inReg(r)) return;
     (r.hikes || []).forEach((h, i) => {
       if (h.del || !v.done[i]) return;
       L.push({ id: r.id, hi: i, t: (v.ht && v.ht[i]) || "", s: (v.hr && v.hr[i]) || 0, html: `${esc(h.n)} <span class="small">${esc(r.n)}</span>` });
@@ -37,14 +52,16 @@ function renderTiers() {
         .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(r.n)}</button>`)
         .join("")}</div></div>`
     : "";
-  const reg = W
-    ? `<div class="seg" id="tierreg" style="margin-bottom:12px">${[
-        ["pl", "🇵🇱 Polska"],
-        ["w", "🌍 Reszta świata"]
-      ]
-        .map(([k, l]) => `<button data-reg="${k}" class="${tierReg === k ? "on" : ""}">${l}</button>`)
-        .join("")}</div>`
-    : "";
+  const home = homeCC(),
+    ccs = [...new Set([home, ...R.flatMap(r => r.c.split(","))])].sort((a, b) => tr(cname(a)).localeCompare(tr(cname(b))));
+  const reg = `<div style="display:flex;gap:6px;margin-bottom:12px"><div class="seg" id="tierreg">${[
+    ["pl", `${flag(home)} ${esc(tr(cname(home)))}`],
+    ["w", tr("🌍 Reszta świata")]
+  ]
+    .map(([k, l]) => `<button data-reg="${k}" class="${tierReg === k ? "on" : ""}">${l}</button>`)
+    .join("")}</div><label class="tierhome">▾<select id="tierhome" aria-label="${tr("Twój kraj")}" title="${tr("Twój kraj")}" >${ccs
+    .map(c => `<option value="${c}"${c === home ? " selected" : ""}>${flag(c)} ${esc(tr(cname(c)))}</option>`)
+    .join("")}</select></label></div>`;
   $("tiers").innerHTML =
     reg +
     (vis.length
@@ -167,6 +184,14 @@ function renderTiers() {
       renderAll();
     }
   }
+  host.addEventListener("change", e => {
+    if (e.target.id !== "tierhome") return;
+    try {
+      localStorage.setItem("homeCC", e.target.value);
+    } catch (_) {}
+    tierReg = "pl";
+    renderTiers();
+  });
   host.addEventListener("pointerup", e => end(e, false));
   host.addEventListener("pointercancel", e => end(e, true));
   host.addEventListener(
