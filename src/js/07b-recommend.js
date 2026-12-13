@@ -102,17 +102,16 @@ function recList(n) {
   }
   return { liked: liked.length, items };
 }
-// liczby, które stoją za podpowiedzią: trasy wg trudności, prognoza z Twoich ocen, oceny użytkowników
+// liczby pod nazwą: trasy wg trudności i ocena użytkowników (bez zgadywania, jak Ty byś ocenił)
 function recInfo(x) {
   const r = x.r,
     d = r.d,
     T = Array.isArray(d) ? d.reduce((a, b) => a + b, 0) : 0,
     pct = v => Math.round((v / T) * 100),
     q = (RATE.w || {})[r.id],
-    mine = (3.5 + 1.5 * Math.tanh((x.score - 3.5) / 1.5)).toFixed(1), // spłaszczone do 2–5, żeby nie udawać pewności
     lines = [];
   if (T) lines.push(`🔵&nbsp;${pct(d[0] + d[1])}% · 🔴&nbsp;${pct(d[2])}% · ⚫&nbsp;${pct(d[3])}%`);
-  lines.push(`${tr("Prognoza dla Ciebie")}: ★&nbsp;${mine}${q && q.n ? ` · ${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})` : ""}`);
+  if (q && q.n) lines.push(`${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})`);
   return lines.map(l => `<div class="tm">${l}</div>`).join("");
 }
 function recHtml() {
@@ -121,7 +120,10 @@ function recHtml() {
   const rows = items
     .map(
       x =>
-        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.k} km · ${x.r.e} m</div>${recInfo(x)}</div></div>`
+        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.c
+          .split(",")
+          .map(c => tr(cname(c)))
+          .join(" / ")} · ${x.r.k} km · ${x.r.e} m</div>${recInfo(x)}</div></div>`
     )
     .join("");
   const pick =
