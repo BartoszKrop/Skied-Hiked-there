@@ -204,7 +204,9 @@ function aiDraw() {
   if (!box) return;
   const bubble = (t, me) =>
     `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${esc(t)}</div>`;
-  box.innerHTML = AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "")).join("") + (AI.busy ? bubble("…", false) : "");
+  box.innerHTML =
+    AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "")).join("") +
+    (AI.busy ? `<div class="aidots" role="status" aria-label="Odpowiada"><i></i><i></i><i></i></div>` : "");
   box.querySelectorAll(".aiadd").forEach(
     b =>
       (b.onclick = () => {
