@@ -84,14 +84,9 @@ function recList(n) {
     );
   const L = WINTER.R.filter(r => recAlpine(r) && !wVisits[r.id])
     .map(r => {
-      const sims = seen.map(s => recSim(r, s)),
-        z = recFeat(r),
+      const z = recFeat(r),
         score = base(r) + taste.reduce((t, a, j) => t + a * link(z, r, j), 0);
-      let k = -1;
-      seen.forEach((s, i) => {
-        if (liked.includes(s) && (k < 0 || sims[i].s > sims[k].s)) k = i;
-      });
-      return { r, score, like: seen[k], m: sims[k] };
+      return { r, score };
     })
     .sort((a, b) => b.score - a.score || b.r.k - a.r.k);
   const perReg = {},
@@ -104,13 +99,18 @@ function recList(n) {
   }
   return { liked: liked.length, items };
 }
-function recWhy(x) {
-  const p = [];
-  if (x.m.size > 0.7) p.push(tr("podobna wielkość"));
-  if (x.m.elev > 0.7) p.push(tr("podobna wysokość"));
-  if (x.m.reg) p.push(tr("ten sam region"));
-  else if (x.m.cc) p.push(tr("ten sam kraj"));
-  return `${tr("Podobny do")}: ${esc(x.like.n)}${p.length ? " · " + p.join(", ") : ""}`;
+// liczby, które stoją za podpowiedzią: trasy wg trudności, prognoza z Twoich ocen, oceny użytkowników
+function recInfo(x) {
+  const r = x.r,
+    d = r.d,
+    T = Array.isArray(d) ? d.reduce((a, b) => a + b, 0) : 0,
+    pct = v => Math.round((v / T) * 100),
+    q = (RATE.w || {})[r.id],
+    mine = (3.5 + 1.5 * Math.tanh((x.score - 3.5) / 1.5)).toFixed(1), // spłaszczone do 2–5, żeby nie udawać pewności
+    lines = [];
+  if (T) lines.push(`🔵&nbsp;${pct(d[0] + d[1])}% · 🔴&nbsp;${pct(d[2])}% · ⚫&nbsp;${pct(d[3])}%`);
+  lines.push(`${tr("Prognoza dla Ciebie")}: ★&nbsp;${mine}${q && q.n ? ` · ${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})` : ""}`);
+  return lines.map(l => `<div class="tm">${l}</div>`).join("");
 }
 function recHtml() {
   if (MODE !== "w" || RO) return "";
@@ -118,7 +118,7 @@ function recHtml() {
   const rows = items
     .map(
       x =>
-        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.k} km · ${x.r.e} m</div><div class="tm">${recWhy(x)}</div></div></div>`
+        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.k} km · ${x.r.e} m</div>${recInfo(x)}</div></div>`
     )
     .join("");
   const pick =
