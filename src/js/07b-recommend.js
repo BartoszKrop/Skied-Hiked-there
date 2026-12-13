@@ -1,25 +1,33 @@
 /* === „Gdzie jechać dalej”: podobieństwo do ośrodków, które ktoś odwiedził i dobrze ocenił (zima, kraje alpejskie) === */
 /* Wzór: przewidywana ocena = 3,5 + wagi wszystkich × cechy + efekt ośrodka + Twoje wagi × cechy + podobieństwo.
-   Cechy: wielkość, wysokość, udział łatwych i czarnych tras. Wagi wszystkich i efekt ośrodka liczą się
+   Cechy: wielkość, wysokość, udział łatwych i czarnych tras.
+   Siły wag wynikają z ocen ważności 1–10 od właściciela (13.12.2026). Wagi wszystkich i efekt ośrodka liczą się
    z ocen społeczności (RATE.w), Twoje wagi i podobieństwo z Twoich ocen. Przy małej liczbie ocen wagi są
    ściągane do zera, więc na starcie decyduje podobieństwo, potem coraz bardziej dane. */
 const REC = { all: false, q: "" };
 const REC_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI"];
-const REC_W = { size: 0.45, elev: 0.35, place: 0.2 }; // co znaczy „podobny ośrodek”
-const REC_L = { w: 20, b: 5 }; // siła ściągania do zera: wagi wszystkich, efekt ośrodka
-const REC_P = [1, 0.3, 0.3, 0.15, 0.15]; // jak mocno Twoje oceny mogą ruszyć: średnią, wielkość, wysokość, łatwe, czarne
-const REC_CT = { been: 0.15, share: 0.15 }; // lekki plus za kraj, w którym już byłeś (większy, im częściej)
+const REC_W = { size: 7, elev: 9, easy: 7, black: 4, place: 7 }; // co znaczy „podobny ośrodek” (ważność 1–10)
+const REC_L = { w: 20, b: 2 }; // siła ściągania do zera: wagi wszystkich, efekt ośrodka
+const REC_P = [1, 0.26, 0.33, 0.26, 0.15]; // jak mocno Twoje oceny mogą ruszyć: średnią, wielkość, wysokość, łatwe, czarne
+const REC_CT = { been: 0.1, share: 0.1 }; // lekki plus za kraj, w którym już byłeś (większy, im częściej)
 const recAlpine = r => r.c.split(",").some(c => REC_CC.includes(c));
-// własna ocena w skali 1–5: gwiazdki, potem tier, sama wizyta = umiarkowanie dobrze
+// własna ocena w skali 1–5: tier, potem gwiazdki, sama wizyta = umiarkowanie dobrze
 function recScore(v) {
-  return v.r || (v.t && { S: 5, A: 4.5, B: 4, C: 3, D: 2 }[v.t]) || 4;
+  return (v.t && { S: 5, A: 4.5, B: 4, C: 3, D: 2 }[v.t]) || v.r || 4;
 }
 function recSim(a, b) {
   const size = Math.exp(-((Math.log(a.k / b.k) / 0.6) ** 2)),
     elev = Math.exp(-(((a.e - b.e) / 450) ** 2)),
     cc = a.c.split(",").some(c => b.c.split(",").includes(c)),
-    reg = cc && a.r === b.r;
-  return { size, elev, cc, reg, s: REC_W.size * size + REC_W.elev * elev + REC_W.place * (reg ? 1 : cc ? 0.5 : 0) };
+    reg = cc && a.r === b.r,
+    fa = recFeat(a),
+    fb = recFeat(b),
+    known = Array.isArray(a.d) && Array.isArray(b.d), // bez danych o trasach: neutralnie
+    mix = i => (known ? Math.exp(-(((fa[i] - fb[i]) / 1.2) ** 2)) : 0.5),
+    W = REC_W,
+    sum = W.size + W.elev + W.easy + W.black + W.place;
+  const s = W.size * size + W.elev * elev + W.easy * mix(3) + W.black * mix(4) + W.place * (reg ? 1 : cc ? 4 / 7 : 0);
+  return { size, elev, cc, reg, s: s / sum };
 }
 // cechy ośrodka względem typowego alpejskiego (brak danych o trasach = typowy)
 function recFeat(r) {
@@ -33,8 +41,8 @@ function recFeat(r) {
     T ? clip((r.d[3] / T - 0.11) / 0.1) : 0
   ];
 }
-// im pewniejsza informacja, tym mniejszy szum: gwiazdki > tier > samo „Byłem”
-const recNoise = v => (v.r ? 0.6 : v.t ? 1 : 2);
+// im pewniejsza informacja, tym mniejszy szum: tier > gwiazdki > samo „Byłem”
+const recNoise = v => (v.t ? 0.6 : v.r ? 0.8 : 3);
 // układ równań A·x = y (eliminacja Gaussa; A dodatnio określona dzięki dodatkowi na przekątnej)
 function recSolve(A, y) {
   const n = y.length,
@@ -92,14 +100,7 @@ function recList(n) {
       return { r, score };
     })
     .sort((a, b) => b.score - a.score || b.r.k - a.r.k);
-  const perReg = {},
-    items = [];
-  for (const x of L) {
-    const key = x.r.c + x.r.r;
-    if ((perReg[key] = (perReg[key] || 0) + 1) > 2) continue; // nie więcej niż 2 z jednego regionu
-    items.push(x);
-    if (items.length === n) break;
-  }
+  const items = L.slice(0, n);
   return { liked: liked.length, items };
 }
 // liczby pod nazwą: trasy wg trudności i ocena użytkowników (bez zgadywania, jak Ty byś ocenił)
