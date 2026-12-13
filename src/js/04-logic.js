@@ -29,7 +29,8 @@ function setStatus(id, st) {
   }
 }
 /* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */
-const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && r.hikes[i].rt);
+const isLink = h => !!(h.rt && !h.own); /* połączenie „A – B”; szlak z własną nazwą (`own`) liczy się jak punkt */
+const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && isLink(r.hikes[i]));
 function splitSync() {
   if (MODE !== "s") return;
   let changed = false;

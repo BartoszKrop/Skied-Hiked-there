@@ -144,7 +144,10 @@ function openAddHike(r, pre) {
   $("ahsave").onclick = async () => {
     const m = $("ahm"),
       h = { n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: "" };
-    if (p.rt) h.rt = p.rt;
+    if (p.rt) {
+      h.rt = p.rt;
+      if (!/ – | - |→/.test(h.n)) h.own = 1;
+    }
     if (h.n.length < 2) {
       m.textContent = "Wpisz nazwę szlaku.";
       return;
@@ -407,6 +410,7 @@ function openAddSummer(q, rr) {
     const h = { n, d, t: "", o: "", s: "" };
     /* trasa w hubie z podziałem (albo z wybranymi punktami) trafia do zakładki Trasy */
     if (place && kind === "r" && (picked.size || place.hikes.some(x => x.rt))) h.rt = [...picked];
+    if (h.rt && !/ – | - |→/.test(n)) h.own = 1; /* nazwa własna, nie „A – B” */
     if (adm && !place) return openAddPlace({ name: fresh, mode: "s", note: "nowy " + what + ": " + n + "; " + d });
     $("ads").disabled = true;
     m.textContent = tr("Wysyłam…");

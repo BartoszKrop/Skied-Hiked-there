@@ -419,12 +419,12 @@ function renderSheet0() {
             : ""
           : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino",
-    split = !W && r.hikes.some(h => h.rt);
+    split = !W && r.hikes.some(isLink);
   if (hkTabId !== curId) {
     hkTabId = curId;
     hkTab = "p";
   }
-  const inTab = h => !split || !!h.rt === (hkTab === "r");
+  const inTab = h => !split || isLink(h) === (hkTab === "r");
   let lastSec = null,
     lastDf = -2;
   const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && inTab(h) && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length,
@@ -527,8 +527,8 @@ function renderSheet0() {
       : `<div class="sect${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
-                ["p", "Punkty"],
-                ["r", "Trasy"]
+                ["p", "Punkty i szlaki"],
+                ["r", "Połączenia"]
               ]
                 .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
                 .join("")}</div>`
@@ -601,7 +601,7 @@ function renderSheet0() {
         : W
           ? ""
           : (() => {
-              const L = r.hikes.filter(x => !x.del && !x.rt),
+              const L = r.hikes.filter(x => !x.del && !isLink(x)),
                 c = [0, 1, 2].map(i => L.filter(x => x.d === DIFF[i]).length);
               const T = c[0] + c[1] + c[2] || 1;
               return `<div class="tile dbt"><div class="dbar">${c.map((n, k) => (n ? `<i class="db${k}" style="flex:${n}"></i>` : "")).join("")}</div><span>${[
