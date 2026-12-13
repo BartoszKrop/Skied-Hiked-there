@@ -8,6 +8,7 @@ const REC_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI"];
 const REC_W = { size: 0.45, elev: 0.35, place: 0.2 }; // co znaczy „podobny ośrodek”
 const REC_L = { w: 20, b: 5 }; // siła ściągania do zera: wagi wszystkich, efekt ośrodka
 const REC_P = [1, 0.3, 0.3, 0.15, 0.15]; // jak mocno Twoje oceny mogą ruszyć: średnią, wielkość, wysokość, łatwe, czarne
+const REC_CT = { been: 0.15, share: 0.15 }; // lekki plus za kraj, w którym już byłeś (większy, im częściej)
 const recAlpine = r => r.c.split(",").some(c => REC_CC.includes(c));
 // własna ocena w skali 1–5: gwiazdki, potem tier, sama wizyta = umiarkowanie dobrze
 function recScore(v) {
@@ -85,7 +86,9 @@ function recList(n) {
   const L = WINTER.R.filter(r => recAlpine(r) && !wVisits[r.id])
     .map(r => {
       const z = recFeat(r),
-        score = base(r) + taste.reduce((t, a, j) => t + a * link(z, r, j), 0);
+        cc = r.c.split(","),
+        home = seen.filter(s => s.c.split(",").some(c => cc.includes(c))).length / seen.length,
+        score = base(r) + taste.reduce((t, a, j) => t + a * link(z, r, j), 0) + (home ? REC_CT.been + REC_CT.share * home : 0);
       return { r, score };
     })
     .sort((a, b) => b.score - a.score || b.r.k - a.r.k);
