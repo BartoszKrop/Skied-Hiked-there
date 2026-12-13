@@ -1704,3 +1704,8 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 .aidots i:nth-child(2){animation-delay:.15s}
 .aidots i:nth-child(3){animation-delay:.3s}
 @keyframes aidot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* wyjazd: sam ✕ (bez głosów i komentarzy) stoi w prawym dolnym rogu, bez osobnej linijki */
+#trips .hike.tsolo{min-height:70px}
+#trips .hike.tsolo .hb{position:static;padding-right:40px!important}
+#trips .hike.tsolo .tctl{position:absolute;right:8px;bottom:5px;margin:0}
