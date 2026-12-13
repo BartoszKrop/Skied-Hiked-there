@@ -774,7 +774,11 @@ function renderList() {
         })
         .join("")
     : `<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`;
-  if (!RO && SBC) $("list").insertAdjacentHTML("beforeend", `<div class="sugg"><button class="btn sm" id="sgbtn">+ Brakuje miejsca? Zgłoś</button></div>`);
+  if (!RO && SBC)
+    $("list").insertAdjacentHTML(
+      "beforeend",
+      `<div class="sugg"><button class="btn sm" id="sgbtn">${MODE === "s" ? "+ Brakuje czegoś? Dodaj" : "+ Brakuje miejsca? Zgłoś"}</button></div>`
+    );
   {
     let n = 0;
     document.querySelectorAll("#list .lwx").forEach(el => {

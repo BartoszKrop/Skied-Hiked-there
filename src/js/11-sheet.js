@@ -533,7 +533,7 @@ function renderSheet0() {
                 .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
                 .join("")}</div>`
             : ""
-        }${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący szlak</button>` : ""}</div>`;
+        }${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -713,7 +713,7 @@ function renderSheet0() {
             adminHidePlace(r);
           } else if (bt.dataset.a === "h") {
             closeSheet();
-            openAddHike(r, null);
+            openAddSummer("", r);
           } else {
             closeSheet();
             openSuggest(r.n, r);
@@ -817,7 +817,7 @@ function renderSheet0() {
     b =>
       (b.onclick = () => {
         closeSheet();
-        openAddHike(r, null);
+        openAddSummer("", r);
       })
   );
   document.querySelectorAll("#sheet .hkall").forEach(

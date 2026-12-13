@@ -144,6 +144,7 @@ function openAddHike(r, pre) {
   $("ahsave").onclick = async () => {
     const m = $("ahm"),
       h = { n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: "" };
+    if (p.rt) h.rt = p.rt;
     if (h.n.length < 2) {
       m.textContent = "Wpisz nazwę szlaku.";
       return;
@@ -295,8 +296,153 @@ function openEditPlace(r, pre) {
     }
   };
 }
+/* lato: jedno okno „dodaj brakujące”. Dwa pytania: CO (punkt / szlak) i GDZIE (istniejące miejsce albo nowe);
+   „nowe miejsce” to nie osobny rodzaj, tylko odpowiedź na „gdzie”, dzięki czemu nie powstają duplikaty */
+function openAddSummer(q, rr) {
+  if (!store.authed) {
+    ovBox().innerHTML = `<div class="card"><h3>Dodaj brakujące</h3><div class="sub">Zaloguj się, żeby dodać.</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
+    $("lclose").onclick = closeAccount;
+    return;
+  }
+  const adm = !!store.admin,
+    DF = ["łatwa", "średnia", "trudna"];
+  let kind = "p",
+    place = rr || null,
+    fresh = "";
+  const picked = new Set();
+  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
+    <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="adk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="adkh" style="margin-top:4px"></div></div>
+    <div class="fld"><label>NAZWA</label><input id="adn" class="lin" maxlength="70" value="${esc(q || "")}"></div>
+    <div class="fld"><label>GDZIE?</label><div id="adw"></div></div>
+    <div id="adpts"></div>
+    <div class="fld"><label>TRUDNOŚĆ</label><select id="add" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
+    <div class="small" id="adm" style="min-height:16px"></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
+  $("lclose").onclick = closeAccount;
+  const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
+  const drawPts = () => {
+    $("adkh").textContent = tr(kind === "p" ? "Szczyt, przełęcz, staw, schronisko, wodospad." : "Trasa przez kilka punktów.");
+    const L = kind === "r" ? points() : [];
+    $("adpts").innerHTML = L.length
+      ? `<div class="fld"><label>PUNKTY NA TRASIE (OPCJONALNIE)</label><div class="members" style="max-height:130px;overflow:auto">${L.map((n, i) => `<button type="button" class="m${picked.has(n) ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("")}</div></div>`
+      : "";
+    $("adpts")
+      .querySelectorAll("[data-i]")
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            const n = L[+b.dataset.i];
+            picked.has(n) ? picked.delete(n) : picked.add(n);
+            b.classList.toggle("on", picked.has(n));
+          })
+      );
+  };
+  const drawWhere = () => {
+    const w = $("adw");
+    if (place || fresh) {
+      w.innerHTML = `<div class="frow"><span>${place ? flag(place.c.split(",")[0]) + " " + esc(place.n) : "➕ " + esc(tr("Nowe miejsce")) + ": " + esc(fresh)}</span><button type="button" class="btn sm" id="adx">Zmień</button></div>`;
+      $("adx").onclick = () => {
+        place = null;
+        fresh = "";
+        picked.clear();
+        drawWhere();
+      };
+    } else {
+      w.innerHTML = `<input id="adq" class="lin" placeholder="${esc(tr("Miejscowość lub pasmo, np. Zakopane"))}" maxlength="60"><div id="adr"></div>`;
+      $("adq").oninput = () => {
+        const t = $("adq").value.trim(),
+          L = t.length < 2 ? [] : R.filter(r => r.hikes && matchR(r, norm(t))).slice(0, 5);
+        $("adr").innerHTML =
+          t.length < 2
+            ? ""
+            : L.map(
+                r =>
+                  `<button type="button" class="btn sm" data-id="${esc(r.id)}" style="width:100%;margin-top:6px">${flag(r.c.split(",")[0])} ${esc(r.n)}</button>`
+              ).join("") +
+              `<button type="button" class="btn sm" data-new="1" style="width:100%;margin-top:6px">➕ ${esc(tr("Nie ma go na liście, nowe miejsce"))}: ${esc(t)}</button>`;
+        $("adr")
+          .querySelectorAll("button")
+          .forEach(
+            b =>
+              (b.onclick = () => {
+                if (b.dataset.new) fresh = t;
+                else place = byId[b.dataset.id];
+                drawWhere();
+              })
+          );
+      };
+    }
+    drawPts();
+  };
+  $("adk")
+    .querySelectorAll("button")
+    .forEach(
+      b =>
+        (b.onclick = () => {
+          kind = b.dataset.k;
+          $("adk")
+            .querySelectorAll("button")
+            .forEach(x => x.classList.toggle("on", x === b));
+          drawPts();
+        })
+    );
+  drawWhere();
+  $("ads").onclick = async () => {
+    const m = $("adm"),
+      n = $("adn").value.trim().replace(/[;·]/g, ",").slice(0, 70),
+      d = $("add").value,
+      what = kind === "p" ? "punkt" : "szlak";
+    if (n.length < 2) {
+      m.textContent = tr("Wpisz nazwę.");
+      return;
+    }
+    if (!place && !fresh) {
+      m.textContent = tr("Wybierz, gdzie to jest.");
+      return;
+    }
+    if (place && place.hikes.some(h => !h.del && norm(h.n) === norm(n))) {
+      m.textContent = tr("To już jest w tym miejscu.");
+      return;
+    }
+    const h = { n, d, t: "", o: "", s: "" };
+    /* trasa w hubie z podziałem (albo z wybranymi punktami) trafia do zakładki Trasy */
+    if (place && kind === "r" && (picked.size || place.hikes.some(x => x.rt))) h.rt = [...picked];
+    if (adm && !place) return openAddPlace({ name: fresh, mode: "s", note: "nowy " + what + ": " + n + "; " + d });
+    $("ads").disabled = true;
+    m.textContent = tr("Wysyłam…");
+    try {
+      if (adm) {
+        await ovrApply(place, "s", x => {
+          x.addHikes = [...(x.addHikes || []), h];
+          return x;
+        });
+        renderAll();
+        m.textContent = tr("Dodano ✓");
+      } else {
+        const rt = h.rt && h.rt.length ? "#rt:" + encodeURIComponent(JSON.stringify(h.rt)) + " " : "";
+        let note = place ? "#id:" + place.id + " · " + rt + "(" + what + ") szlak: " + [n, d].join("; ") : "nowy " + what + ": " + n + "; " + d;
+        if (note.length > 500) note = note.replace(rt, "");
+        const ins = await store.sb.from("suggestions").insert({
+          user_id: store.uid,
+          username: (store.prof && store.prof.username) || store.name || "",
+          mode: "s",
+          name: (place ? "Szlak: " + place.n : fresh).slice(0, 120),
+          country: "",
+          note: note.slice(0, 500)
+        });
+        if (ins && ins.error) throw ins.error;
+        m.textContent = tr("Dzięki! Zgłoszenie wysłane ✓");
+      }
+      $("ads").style.display = "none";
+    } catch (e) {
+      $("ads").disabled = false;
+      m.textContent = tr("Nie udało się:") + " " + String((e && e.message) || e).slice(0, 90);
+    }
+  };
+}
 function openSuggest(q, fix) {
   const W = MODE === "w";
+  if (!W && !fix) return openAddSummer(q);
   if (!store.authed) {
     ovBox().innerHTML = `<div class="card"><h3>Zgłoś brakujące miejsce</h3><div class="sub">Zaloguj się, żeby zgłosić miejsce.</div><button class="btn" id="lclose" style="width:100%">Zamknij</button></div>`;
     $("lclose").onclick = closeAccount;
@@ -641,7 +787,12 @@ async function openAdmin() {
           }
           const q = t[1].split(";").map(z => z.trim());
           const prevM = MODE;
-          openAddHike(rr, { n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), sid: x.id });
+          let rt = null;
+          try {
+            const mr = /#rt:(\S+)/.exec(x.note || "");
+            if (mr) rt = JSON.parse(decodeURIComponent(mr[1]));
+          } catch (e) {}
+          openAddHike(rr, { n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), rt, sid: x.id });
         })
     );
     box.querySelectorAll(".adok").forEach(
@@ -735,6 +886,10 @@ function openAddPlace(sg) {
   $("apm").value = w0 ? "w" : "s";
   $("apm").onchange = sync;
   sync();
+  {
+    const nh = /now[ya] (?:punkt|szlak):\s*([^·]+)/.exec((sg && sg.note) || "");
+    if (nh) $("aph").value = nh[1].trim();
+  }
   if (sg && sg.note) {
     const xm = /#xy:(-?[\d.]+),(-?[\d.]+)/.exec(sg.note),
       cm = /#cc:([A-Z]{2})/.exec(sg.note);
