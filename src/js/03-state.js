@@ -117,6 +117,7 @@ function migrate(o) {
     v.n = v.n || "";
     v.done = v.done && typeof v.done === "object" ? Object.assign({}, v.done) : {};
     v.hp = v.hp && typeof v.hp === "object" ? Object.assign({}, v.hp) : {};
+    if (v.ht) v.ht = Object.assign({}, v.ht);
     v.sz = v.sz && typeof v.sz === "object" ? Object.assign({}, v.sz) : {};
     out[id] = v;
   });

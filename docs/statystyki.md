@@ -1,6 +1,6 @@
 # Statystyki i rankingi
 
-- Rankingi: `07-ranking.js` (tier list); statystyki: `09-stats.js`, `08-groups.js`;
+- Rankingi: `07-ranking.js` (tier list: zimą ośrodki `v.t`, przełącznik Polska / reszta świata `tierReg`; latem przebyte szlaki `v.ht[i]`); statystyki: `09-stats.js`, `08-groups.js`;
   rankingi w `renderStats` (`OPTS` moje, `COPTS` społeczności: latem najpierw „Najwyżej oceniane szlaki” (`ch`), potem „Najpopularniejsze” (`cv`, gdzie było najwięcej osób) i „Najczęściej planowane” (`cp`), obie z przełącznikiem Szlaki (domyślnie) / Miejsca `#rkkind` (stan `comKind`, dane szlaków z `COMH` przez `hikePop`;
   zimą bez przełącznika), dalej oceny, najwięcej ocen, szarlotki;
   bez rankingu „byli+planują”; moje rankingi zimą także „najwięcej km” i „najwięcej dni” w ośrodku (z `stays[].km`/`d`) oraz „Najwięcej km jednego dnia”, „Najwięcej km w jednej wizycie” i „Najszybsze dni” (`kmday`/`kmvis`/`fast`: pojedyncze dni z `dl`, a bez `dl` wizyta z `km`/`vm`;

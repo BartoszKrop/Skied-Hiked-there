@@ -1,13 +1,35 @@
 /* ---------- ranking ---------- */
+let tierReg = "pl"; // zima: osobne tier listy „pl” i „w” (reszta)
+try {
+  tierReg = localStorage.getItem("tierReg") === "w" ? "w" : "pl";
+} catch (_) {}
+/* pozycje tier listy: zimą ośrodki (v.t), latem przebyte szlaki (v.ht[i]) */
+function tierItems() {
+  if (MODE === "w")
+    return R.filter(r => isVis(r.id) && (r.c.split(",")[0] === "PL") === (tierReg === "pl"))
+      .sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)
+      .map(r => ({ id: r.id, t: visits[r.id].t, html: esc(r.n) }));
+  const L = [];
+  R.forEach(r => {
+    const v = visits[r.id];
+    if (!v || !v.done) return;
+    (r.hikes || []).forEach((h, i) => {
+      if (h.del || !v.done[i]) return;
+      L.push({ id: r.id, hi: i, t: (v.ht && v.ht[i]) || "", s: (v.hr && v.hr[i]) || 0, html: `${esc(h.n)} <span class="small">${esc(r.n)}</span>` });
+    });
+  });
+  return L.sort((x, y) => y.s - x.s);
+}
 function renderTiers() {
-  const vis = R.filter(r => isVis(r.id)).sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k);
-  const chip = r => `<button class="m on chip" data-id="${esc(r.id)}">${esc(r.n)}</button>`;
+  const W = MODE === "w",
+    vis = tierItems();
+  const chip = x => `<button class="m on chip" data-id="${esc(x.id)}"${W ? "" : ` data-hi="${x.hi}"`}>${x.html}</button>`;
   const rows = TIERS.map(([t, c]) => {
-    const a = vis.filter(r => visits[r.id].t === t);
+    const a = vis.filter(x => x.t === t);
     return `<div class="tier"><div class="lab" style="background:${c}">${t}</div><div class="box" data-t="${t}">${a.map(chip).join("")}</div></div>`;
   }).join("");
-  const none = vis.filter(r => !visits[r.id].t);
-  const plans = R.filter(r => isPlan(r.id));
+  const none = vis.filter(x => !x.t);
+  const plans = W ? R.filter(r => isPlan(r.id)) : [];
   const wish = plans.length
     ? `<div class="card" style="margin-top:14px"><h3>📅 Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
         .slice()
@@ -15,13 +37,22 @@ function renderTiers() {
         .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(r.n)}</button>`)
         .join("")}</div></div>`
     : "";
+  const reg = W
+    ? `<div class="seg" id="tierreg" style="margin-bottom:12px">${[
+        ["pl", "🇵🇱 Polska"],
+        ["w", "🌍 Reszta świata"]
+      ]
+        .map(([k, l]) => `<button data-reg="${k}" class="${tierReg === k ? "on" : ""}">${l}</button>`)
+        .join("")}</div>`
+    : "";
   $("tiers").innerHTML =
+    reg +
     (vis.length
-      ? `<div class="hint">Przytrzymaj miejsce i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły.</div>`
-      : `<div class="empty">Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.</div>`) +
+      ? `<div class="hint">${W ? "Przytrzymaj miejsce i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły." : "Przytrzymaj szlak i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły."}</div>`
+      : `<div class="empty">${W ? 'Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.' : 'Oznacz kilka szlaków jako "Byłem", a potem ułożysz je tutaj w tier listę.'}</div>`) +
     rows +
     (vis.length
-      ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="sub">Miejsca, w których byłeś i które nie mają jeszcze tieru.</div><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
+      ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="sub">${W ? "Miejsca, w których byłeś i które nie mają jeszcze tieru." : "Szlaki, które przeszedłeś i które nie mają jeszcze tieru."}</div><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
       : "") +
     wish +
     recHtml();
@@ -73,7 +104,7 @@ function renderTiers() {
   host.addEventListener("pointerdown", e => {
     const c = e.target.closest(".chip");
     if (!c) return;
-    drag = { c, id: c.dataset.id, x: e.clientX, y: e.clientY, on: false, g: null, pid: e.pointerId, over: null };
+    drag = { c, id: c.dataset.id, hi: c.dataset.hi, x: e.clientX, y: e.clientY, on: false, g: null, pid: e.pointerId, over: null };
     const mouse = e.pointerType === "mouse";
     drag.timer = setTimeout(() => start(), mouse ? 0 : 230);
   });
@@ -129,7 +160,9 @@ function renderTiers() {
     setTimeout(() => (host._swallow = false), 0);
     const b = cancel ? null : boxAt(e.clientX, e.clientY);
     if (b && visits[d.id]) {
-      visits[d.id].t = b.dataset.t;
+      const v = visits[d.id];
+      if (d.hi == null) v.t = b.dataset.t;
+      else (v.ht = v.ht || {})[d.hi] = b.dataset.t;
       scheduleSave();
       renderAll();
     }
@@ -143,8 +176,19 @@ function renderTiers() {
         e.stopPropagation();
         return;
       }
+      const g = e.target.closest("[data-reg]");
+      if (g) {
+        tierReg = g.dataset.reg;
+        try {
+          localStorage.setItem("tierReg", tierReg);
+        } catch (_) {}
+        renderTiers();
+        return;
+      }
       const b = e.target.closest(".m");
-      if (b) openSheet(b.dataset.id);
+      if (!b) return;
+      openSheet(b.dataset.id);
+      if (b.dataset.hi != null) trvOpen(b.dataset.id, +b.dataset.hi);
     },
     true
   );

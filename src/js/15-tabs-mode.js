@@ -96,12 +96,7 @@ function show(t) {
     t = "statystyki";
     if (MODE === "w") renderStats();
   }
-  if (
-    !["mapa", "lista", "ranking", "grupy", "statystyki", "wyjazdy", "wyjscia"].includes(t) ||
-    (t === "ranking" && MODE !== "w") ||
-    ((t === "wyjazdy" || t === "wyjscia") && RO)
-  )
-    t = "mapa";
+  if (!["mapa", "lista", "ranking", "grupy", "statystyki", "wyjazdy", "wyjscia"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
   {
     const ord = ["mapa", "lista", "ranking", "statystyki", "wyjscia", "wyjazdy"],
       np = ord.indexOf(t),
@@ -485,7 +480,6 @@ function setMode(m) {
     if (ML) setTimeout(mlTheme, 0);
   } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  document.querySelector('#nav button[data-t="ranking"]').style.display = m === "w" ? "" : "none";
   document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : "";
   document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : "";
   OUTF = null;
@@ -549,8 +543,7 @@ function setMode(m) {
   buildDots();
   renderAll();
   const cur = (document.querySelector(".view.on") || {}).id || "v-mapa";
-  if (cur === "v-ranking") show("mapa");
-  else if (cur !== "v-wyjazdy") {
+  if (cur !== "v-wyjazdy" && cur !== "v-ranking") {
     if (mapFitted) applyVB();
     else fit();
   }
