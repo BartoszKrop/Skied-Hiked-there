@@ -494,7 +494,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/dolina-echern/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/wodospad-waldbachstrub/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/hallstatter-see/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/obertraun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/rudolfsturm/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/hoher-krippenstein-gjaidalm/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/hallstatt/gjaidalm/</loc></url>
@@ -521,6 +520,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/garmisch/alpspitz-alpspix/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/garmisch/alpspitze/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/garmisch/alpspix/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/garmisch/hollentalangerhutte/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/garmisch/zugspitze-przez-reintal/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/garmisch/zugspitze/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/berchtesgaden/</loc></url>
@@ -590,8 +590,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/alpe-di-siusi-rifugio-zallinger/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/compatsch-saltria/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/rifugio-zallinger/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/compatsch/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/saltria/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/dookola-sassolungo/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/schlern-santner-steig/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpe-di-siusi/schlern/</loc></url>
@@ -820,14 +818,13 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/hundstein/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/meglisalp/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/hundwiler-hohi/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/alpstein/urnasch/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/schwagalp/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/lisengrat-santis-altmann/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/trzy-jeziora-alpsteinu-seealpsee-falensee-samtisersee/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/alpstein/santis-2/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/altmann/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/alpstein/samtisersee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/melchsee/tannensee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/vier-seen-wanderung-cztery-jeziora/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/bonistock-circular-tour/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/erzegg-circular-tour/</loc></url>
@@ -835,6 +832,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/melchsee-trubsee-engelberg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/melchsee-frutt/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/trubsee/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/melchsee/engstlensee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/melchsee/hochstollen-loop/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/meiringen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/meiringen/triftbrucke-most-wiszacy/</loc></url>
@@ -899,8 +897,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/saasfee/grachen-saas-fee-europaweg-lite/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/saasfee/mittelallalin-plattjen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/saasfee/almagelleralp/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/saasfee/grachen/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/saasfee/saas-fee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/saasfee/mittelallalin/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/saasfee/plattjen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/verbier/</loc></url>
@@ -931,6 +927,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/caumasee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/ruinaulta-rhein-gorge/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/flims/crestasee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/segnas-naraus/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/flimserstein-petla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/flims/cassons-oberer-segnesboden-segnes/</loc></url>
@@ -948,7 +945,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/strelapass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/schiahorn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/weisshorn/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/arosa/arosa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/schwarzhorn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/fanezmeta/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/arosa/joriseen-winterlucke/</loc></url>
@@ -958,7 +954,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/pizol/chaserrugg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pizol/5-seen-wanderung-pizol/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pizol/wildhaus-gamserrugg/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/pizol/wildhaus/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pizol/gamserrugg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pizol/peter-s-long-trail-garmil-5-jezior/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/gstaad/</loc></url>
@@ -1167,7 +1162,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/levada-do-furado-pr10/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/vereda-do-larano/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/achada-do-teixeira/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/madeira/monte/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/curral-das-freiras/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/pico-do-arieiro-pico-ruivo/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/madeira/pico-grande-pr12/</loc></url>
@@ -1263,7 +1257,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/achensee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/achensee/gaisalm-i-pertisau/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/achensee/gaisalm/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/achensee/pertisau/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/achensee/seekarspitze/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/schafberg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/schafberg/falkensteinwand/</loc></url>
@@ -1287,7 +1280,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/brocken/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/brocken/ilsetal-i-ilsenburg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/brocken/ilsetal/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/brocken/ilsenburg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/brocken/brocken-z-schierke/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/brocken/brocken/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/walchensee/</loc></url>
@@ -1382,14 +1374,12 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/lackowa/lackowa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/izery/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/izery/jakuszyce-orle-wokol-torfowisk/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/izery/jakuszyce/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/izery/orle/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/izery/stog-izerski/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/izery/wysoka-kopa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/sowie/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/sowie/zamek-grodno-i-zagorze-slaskie/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/sowie/zamek-grodno/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/sowie/zagorze-slaskie/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/sowie/wielka-sowa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/walbrzych/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/walbrzych/chelmiec/</loc></url>
@@ -1458,7 +1448,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-song-kul/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-song-kul/petla-wokol-song-kol/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-song-kul/song-kol-kyzart-i-jurty/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/kg-song-kul/kyzart/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-kel-suu/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-kel-suu/jezioro-kel-suu/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-tash-rabat/</loc></url>
@@ -2157,7 +2146,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-sils/fex-curtins/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-val-bavona/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-val-bavona/sentiero-val-bavona-bignasco-foroglio/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-val-bavona/bignasco/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-val-bavona/foroglio/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-derborence/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-derborence/lac-de-derborence/</loc></url>
@@ -2168,8 +2156,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-mythen/grosser-mythen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergun/bahnerlebnisweg-preda-bergun/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-bergun/preda/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-bergun/bergun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-zernez/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-zernez/val-trupchun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-zernez/margunet/</loc></url>
@@ -2187,8 +2173,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-moleson/moleson/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-lavaux/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-lavaux/lutry-cully/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-lavaux/lutry/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-lavaux/cully/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/it-rosetta/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/it-rosetta/baita-segantini/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/it-rosetta/rifugio-rosetta/</loc></url>
@@ -2257,7 +2241,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/at-wachau/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-wachau/welterbesteig-durnstein-krems/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-wachau/durnstein/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/at-wachau/krems/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-alpbachtal/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-alpbachtal/grosser-galtenberg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-karwendel/</loc></url>
@@ -2386,7 +2369,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/us-new-river/long-point-trail/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/myrdal-flam/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/myrdal/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/flam/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/breiskrednosi/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/</loc></url>
@@ -2619,7 +2601,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/s-charl-ofenpass-limbowy-las-tamangur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/s-charl-cruschetta-mustair/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/s-charl/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/ofenpass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/cruschetta/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-scuol/mustair/</loc></url>
@@ -2628,8 +2609,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/friedrichshafener-hutte-kappl/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/szlak-przemytnikow-ischgl-samnaun/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/ischgl/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/samnaun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-paznaun/paznauner-hohenweg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-greina-disentis/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-greina-disentis/senda-sursilvana-andermatt-chur/</loc></url>
@@ -2646,16 +2625,15 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/wawoz-schollenen-i-teufelsbrucke/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/wawoz-schollenen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/teufelsbrucke/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/oberalpsee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/andermatt-oberalppass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/tomasee-zrodlo-renu/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/oberalppass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-andermatt/vier-quellen-weg-szlak-czterech-zrodel/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/vicosoprano-soglio-via-bregaglia/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/vicosoprano/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/soglio/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/sentiero-panoramico-casaccia-soglio/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/casaccia/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/panoramica-alta-plan-lo/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-bergell/sentiero-alpino-bregaglia/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-lechtal/</loc></url>
@@ -2717,8 +2695,6 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/weg-der-schweiz-seelisberg-fluelen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/klewenalp/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/stockhutte/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/seelisberg/</loc></url>
-<url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/fluelen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-klewenalp/niederbauen-chulm/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-isenthal/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ch-isenthal/biwaldalp-petla/</loc></url>
