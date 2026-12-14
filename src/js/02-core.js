@@ -192,6 +192,12 @@ function applyExtra(rows) {
           });
           r.k = r.hikes.filter(h => !h.del).length;
         }
+        if (!w && d.ll && r.hikes) {
+          r.hikes.forEach(h => {
+            const p = d.ll[h.on || h.n];
+            if (p && p.length === 2) h.ll = p;
+          });
+        }
         if (!w && d.editHikes && r.hikes) {
           r.hikes.forEach(h => {
             const e = d.editHikes[h.on || h.n];
