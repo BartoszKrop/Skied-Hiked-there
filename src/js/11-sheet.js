@@ -419,7 +419,7 @@ function renderSheet0() {
             : ""
           : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino",
-    split = !W && r.hikes.some(isLink);
+    split = !W && (r.hikes.some(isLink) || rtOn(r));
   if (hkTabId !== curId) {
     hkTabId = curId;
     hkTab = "p";
@@ -519,6 +519,7 @@ function renderSheet0() {
           );
         })
         .join("");
+  const rtTab = rtOn(r) && hkTab === "r" && !trvOn;
   const frsec = !showOp && !RO && friendsHtml(r.id) ? `<div id="opfr">${friendsHtml(r.id)}</div>` : "";
   const hikes = W
     ? ""
@@ -528,12 +529,12 @@ function renderSheet0() {
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
-                ["r", "Połączenia"]
+                ["r", rtOn(r) ? "Trasy" : "Połączenia"]
               ]
                 .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
                 .join("")}</div>`
             : ""
-        }${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${hikeCards}${!RO && SBC && store.sb ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
+        }${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -762,6 +763,7 @@ function renderSheet0() {
         if (h && h.rid) openTrack(h.rid, h.n);
       })
   );
+  rtBind(r);
   document.querySelectorAll("#sheet .hktab").forEach(
     b =>
       (b.onclick = e => {

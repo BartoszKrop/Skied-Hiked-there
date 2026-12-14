@@ -174,7 +174,7 @@ function aiPlanHtml(P, k) {
       return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${P.mode === "w" ? aiLink("w", r, i.n) : esc(i.n)}${P.mode === "s" ? ` <span class="small">${aiLink(P.mode, r, r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
     })
     .join("");
-  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}${rtFromPlan(P) ? `<button class="btn airt" data-k="${k}" style="width:100%;margin-top:8px">Otwórz w kreatorze trasy</button>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
 }
 function aiAddTrip(P) {
   if (P.tid) return;
@@ -335,6 +335,16 @@ function aiDraw() {
         openSheet(b.dataset.id);
         back.view = document.querySelector(".view.on")?.id;
         AI.back = back;
+      })
+  );
+  box.querySelectorAll(".airt").forEach(
+    b =>
+      (b.onclick = () => {
+        const x = rtFromPlan(AI.chat[b.dataset.k].plan);
+        if (MODE !== "s") setMode("s");
+        closeAccount();
+        openSheet(x.r.id);
+        rtBuild(x.r, x.p);
       })
   );
   box.querySelectorAll(".aiadd").forEach(

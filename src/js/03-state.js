@@ -26,6 +26,10 @@ try {
   TRIPS = [];
 }
 let TCOV = {};
+let ROUTES = {}; /* własne trasy: {idHuba: [{id,name,p}]} (11c-routes.js) */
+try {
+  ROUTES = JSON.parse(localStorage.getItem("skibeen.routes") || "{}") || {};
+} catch (e) {}
 try {
   TCOV = JSON.parse(localStorage.getItem("skibeen.tcov") || "{}") || {};
 } catch (e) {
@@ -144,6 +148,7 @@ function saveLocal() {
     localStorage.setItem(LST, JSON.stringify(TRIPS));
     localStorage.setItem("skibeen.packs", JSON.stringify(PACKS));
     localStorage.setItem("skibeen.tcov", JSON.stringify(TCOV));
+    localStorage.setItem("skibeen.routes", JSON.stringify(ROUTES));
   } catch (e) {}
 }
 const exportJSON = pretty => JSON.stringify({ visits: wVisits, hvisits: sVisits }, null, pretty ? 1 : 0);
@@ -154,6 +159,7 @@ function wipeLocal() {
     localStorage.removeItem(LST);
     localStorage.removeItem("skibeen.packs");
     localStorage.removeItem("skibeen.tcov");
+    localStorage.removeItem("skibeen.routes");
     localStorage.removeItem("sht-frd");
   } catch (e) {}
 }
@@ -199,7 +205,7 @@ async function flush() {
         .from("profiles")
         .upsert({
           user_id: store.uid,
-          data: { visits: wVisits, hvisits: sVisits, friends: store.friends || [], trips: TRIPS, packs: PACKS, tcov: TCOV },
+          data: { visits: wVisits, hvisits: sVisits, friends: store.friends || [], trips: TRIPS, packs: PACKS, tcov: TCOV, routes: ROUTES },
           updated_at: new Date().toISOString()
         })
         .select("updated_at")
@@ -284,6 +290,7 @@ async function attachUser(user) {
     if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips;
     if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs;
     if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
+    if (rd.routes) ROUTES = Object.assign({}, ROUTES, rd.routes);
     syncVisits();
     store.mode = "sb";
     authPending = false;
@@ -343,6 +350,7 @@ async function refreshSb() {
       if (Array.isArray(rd.trips)) TRIPS = rd.trips;
       if (Array.isArray(rd.packs)) PACKS = rd.packs;
       if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov;
+      if (rd.routes) ROUTES = rd.routes;
       syncVisits();
       store.rev = r.data.updated_at;
       closeSheet();
@@ -367,6 +375,7 @@ async function pullSb() {
     if (Array.isArray(rd.trips)) TRIPS = rd.trips;
     if (Array.isArray(rd.packs)) PACKS = rd.packs;
     if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov;
+    if (rd.routes) ROUTES = rd.routes;
     syncVisits();
     store.rev = r.data.updated_at;
     renderAll();

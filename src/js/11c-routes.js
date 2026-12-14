@@ -1,0 +1,317 @@
+/* === „Moja trasa” (test: tylko admin, huby PL i CH, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
+const rtOn = r => !!(r && MODE === "s" && !RO && store.admin && r.hikes && /^(PL|CH)/.test(r.c));
+const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
+/* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
+const RT_STARTS = {
+  "h-zakopane": [
+    ["Palenica Białczańska (parking)", 20.1034, 49.2554],
+    ["Kuźnice", 19.9813, 49.2698],
+    ["Kiry (Dolina Kościeliska)", 19.8688, 49.2755],
+    ["Siwa Polana (Chochołowska)", 19.8456, 49.2767]
+  ],
+  "h-zermatt": [["Zermatt (dworzec)", 7.7481, 46.0244]],
+  "h-grindelwald": [["Grindelwald (dworzec)", 8.0342, 46.6242]],
+  "h-lauterbrunnen": [["Lauterbrunnen (dworzec)", 7.9085, 46.5985]]
+};
+let RTD = null; /* otwarty kreator: {r, id, name, p: [nazwy; start z „@”]} */
+const rtList = id => (ROUTES[id] = ROUTES[id] || []);
+/* wszystko, co można dodać do trasy: starty i punkty (bez tras) */
+function rtPool(r) {
+  const S = (RT_STARTS[r.id] || []).map(([n, x, y]) => ({ k: "@" + n, n, ll: [x, y], start: true }));
+  const P = r.hikes
+    .map((h, i) => ({ h, i }))
+    .filter(x => !x.h.del && !x.h.rt)
+    .map(({ h, i }) => ({ k: h.on || h.n, n: h.n, ll: h.ll && h.ll.length === 2 ? h.ll : null, i }));
+  return S.concat(P);
+}
+const rtFind = (r, k) => rtPool(r).find(x => x.k === k);
+const rtName = (r, p) => {
+  const N = p.map(k => ((rtFind(r, k) || {}).n || k.replace(/^@/, "")).replace(/\s*\([^)]*\)/g, ""));
+  return N.length > 1 ? N[0] + " → " + N[N.length - 1] : N[0] || "Nowa trasa";
+};
+function rtUrl(r, p) {
+  const L = p.map(k => (rtFind(r, k) || {}).ll).filter(Boolean);
+  if (L.length < 2) return "";
+  const c = x => x[0] + "," + x[1],
+    mid = L.slice(1, -1);
+  return `https://mapy.com/fnc/v1/route?mapset=outdoor&start=${c(L[0])}&end=${c(L[L.length - 1])}${mid.length ? "&waypoints=" + mid.map(c).join(";") : ""}&routeType=foot_hiking`;
+}
+/* zakładka „Trasy” w karcie huba */
+function rtPanel(r) {
+  const row = (name, n, attr) =>
+    `<button type="button" class="rtrow" ${attr}><span><b>${esc(name)}</b><small>${n} ${plur(n, "punkt", "punkty", "punktów")}</small></span><i>›</i></button>`;
+  const mine = ROUTES[r.id] || [],
+    sug = r.hikes.map((h, i) => ({ h, i })).filter(x => !x.h.del && isLink(x.h));
+  return `<button type="button" class="btn pri rtnew" style="width:100%">＋ Ułóż trasę</button>
+${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)).join("")}` : ""}
+${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`)).join("")}<div class="small">Sugerowana trasa otwiera się w kreatorze jako kopia.</div>` : ""}`;
+}
+function rtBind(r) {
+  const n = document.querySelector("#sheet .rtnew");
+  if (n) n.onclick = () => rtBuild(r, []);
+  document.querySelectorAll("#sheet [data-rt]").forEach(b => (b.onclick = () => rtView(r, b.dataset.rt)));
+  document.querySelectorAll("#sheet [data-sug]").forEach(
+    b =>
+      (b.onclick = () => {
+        const h = r.hikes[+b.dataset.sug];
+        rtBuild(
+          r,
+          h.rt.filter(k => rtFind(r, k))
+        );
+      })
+  );
+}
+const rtDone = () => {
+  closeAccount();
+  if (curId) renderSheet();
+};
+const rtFrame = (title, sub, body) => {
+  const ov = ovBox();
+  ov.innerHTML = `<div class="card hmc rtc"><button type="button" class="ovx" id="rtx" aria-label="Zamknij">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}</div>`;
+  $("rtx").onclick = rtDone;
+};
+const rtNum = (k, i, r) => ((rtFind(r, k) || {}).start && i === 0 ? "S" : i + 1);
+/* mapa z pinezkami; wybrane mają numery. Zoom ustawiany tylko raz, przy otwarciu. */
+async function rtMap(r, getSel, onPick) {
+  const box = $("rtmap"),
+    pool = rtPool(r).filter(x => x.ll);
+  if (!box) return () => {};
+  let draw = () => {};
+  try {
+    await mlLoad();
+    if (!box.isConnected) return draw;
+    const first = getSel()
+        .map(k => (rtFind(r, k) || {}).ll)
+        .filter(Boolean),
+      B = new maplibregl.LngLatBounds();
+    (first.length > 1 ? first : pool.map(x => x.ll)).forEach(c => B.extend(c));
+    if (B.isEmpty()) B.extend([r.x, r.y]);
+    const map = new maplibregl.Map({
+      container: box,
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      bounds: B,
+      fitBoundsOptions: { padding: 36, maxZoom: 13 },
+      attributionControl: { compact: true },
+      dragRotate: false,
+      pitchWithRotate: false
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    const M = pool.map(x => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.title = x.n;
+      el.setAttribute("aria-label", x.n);
+      el.onclick = e => {
+        e.stopPropagation();
+        onPick(x.k);
+      };
+      new maplibregl.Marker({ element: el }).setLngLat(x.ll).addTo(map);
+      return { x, el };
+    });
+    draw = () =>
+      M.forEach(({ x, el }) => {
+        const i = getSel().indexOf(x.k);
+        el.className = "rtpin" + (i >= 0 ? " on" : "") + (x.start ? " st" : "");
+        el.innerHTML = `<i>${i >= 0 ? i + 1 : ""}</i>${i >= 0 || x.start ? `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>` : ""}`;
+      });
+    draw();
+  } catch (e) {
+    box.innerHTML = `<div class="small" style="padding:12px">Nie udało się wczytać mapy. Punkty można dodać z listy.</div>`;
+  }
+  return () => draw();
+}
+function rtBuild(r, p, id) {
+  RTD = { r, id: id || "", p: p.slice(0, RT_MAX) };
+  rtFrame(
+    id ? "Edytuj trasę" : "Nowa trasa",
+    "Klikaj punkty w kolejności (mapa albo wyszukiwarka)",
+    `<div id="rtmap" class="rtmap"></div>
+<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><div id="rtres"></div><div id="rtsel"></div>
+<div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ↗</a></div>`
+  );
+  let redraw = () => {};
+  const add = k => {
+    if (RTD.p[RTD.p.length - 1] === k) return;
+    if (RTD.p.length >= RT_MAX) return toast("Najwięcej " + RT_MAX + " punktów");
+    RTD.p.push(k);
+    list();
+  };
+  const found = () => {
+    const q = norm($("rtq").value.trim()),
+      L = rtPool(r)
+        .filter(x => (q ? norm(x.n).includes(q) : x.start && !RTD.p.length))
+        .slice(0, 6);
+    $("rtres").innerHTML = L.map(
+      x => `<button type="button" class="rtsg" data-k="${esc(x.k)}">＋ ${esc(x.n)}${x.ll ? "" : " <small>bez pinezki</small>"}</button>`
+    ).join("");
+    $("rtres")
+      .querySelectorAll("button")
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            $("rtq").value = "";
+            add(b.dataset.k);
+          })
+      );
+  };
+  const list = () => {
+    const P = RTD.p,
+      url = rtUrl(r, P),
+      noll = P.filter(k => !(rtFind(r, k) || {}).ll).length;
+    $("rtsel").innerHTML =
+      P.map((k, i) => {
+        const x = rtFind(r, k);
+        return `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "punkt" : "punkt bez pinezki"}</small></span><button type="button" data-up="${i}" aria-label="Przesuń wyżej"${i ? "" : " disabled"}>↑</button><button type="button" data-del="${i}" aria-label="Usuń">✕</button></div>`;
+      }).join("") +
+      `<div class="rtfoot"><span class="small">${P.length} z ${RT_MAX}${noll ? " · " + noll + " bez pinezki pominie Mapy.com" : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`;
+    $("rtsel")
+      .querySelectorAll("[data-up]")
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            const i = +b.dataset.up;
+            [P[i - 1], P[i]] = [P[i], P[i - 1]];
+            list();
+          })
+      );
+    $("rtsel")
+      .querySelectorAll("[data-del]")
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            P.splice(+b.dataset.del, 1);
+            list();
+          })
+      );
+    if ($("rtloop")) $("rtloop").onclick = () => add(P[0]);
+    const go = $("rtgo");
+    if (url) go.href = url;
+    else go.removeAttribute("href");
+    go.classList.toggle("off", !url);
+    $("rtsave").disabled = P.length < 2;
+    found();
+    redraw();
+  };
+  $("rtq").oninput = found;
+  $("rtsave").onclick = () => {
+    const L = rtList(r.id),
+      old = L.find(t => t.id === RTD.id),
+      t = old || { id: "t" + Date.now().toString(36) };
+    if (!old) L.push(t);
+    t.p = RTD.p.slice();
+    if (!t.own) t.name = rtName(r, t.p);
+    scheduleSave();
+    renderSheet();
+    rtView(r, t.id);
+  };
+  list();
+  rtMap(r, () => RTD.p, add).then(f => (redraw = f));
+}
+function rtView(r, id) {
+  const t = rtList(r.id).find(x => x.id === id);
+  if (!t) return;
+  const url = rtUrl(r, t.p);
+  rtFrame(
+    t.name,
+    r.n + " · moja trasa",
+    `<div id="rtmap" class="rtmap"></div>${t.p
+      .map((k, i) => {
+        const x = rtFind(r, k),
+          v = visits[r.id];
+        return x
+          ? `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.start ? "start" : v && v.done && v.done[x.i] ? "✓ byłem" : "punkt"}</small></span></div>`
+          : "";
+      })
+      .join("")}
+${url ? `<a class="btn" style="display:block;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="${url}">Otwórz w Mapy.com ↗</a><div class="small" style="margin-top:6px">Przebieg po szlakach, czas i przewyższenie sprawdzisz w Mapy.com.</div>` : ""}
+<div class="rtbtns"><button type="button" class="btn" id="rtplan">Planuję</button><button type="button" class="btn pri" id="rtwas">✓ Przeszedłem</button></div>
+<div class="rtlinks"><button type="button" id="rted">Edytuj</button><button type="button" id="rtren">Zmień nazwę</button><button type="button" id="rtrm">Usuń</button></div>`
+  );
+  rtMap(
+    r,
+    () => t.p,
+    () => {}
+  );
+  const pts = () => [...new Set(t.p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
+  $("rtplan").onclick = () => {
+    if (!visits[r.id]) visits[r.id] = newEntry("p");
+    const v = visits[r.id];
+    v.hp = v.hp || {};
+    pts().forEach(x => {
+      if (!v.done[x.i]) v.hp[x.i] = 1;
+    });
+    scheduleSave();
+    renderAll();
+    renderSheet();
+    toast("Dodano do planów ✓");
+  };
+  $("rtwas").onclick = () => rtWent(r, t, pts());
+  $("rted").onclick = () => rtBuild(r, t.p, t.id);
+  $("rtren").onclick = () => {
+    const n = (prompt("Nazwa trasy", t.name) || "").trim().slice(0, 60);
+    if (!n) return;
+    t.name = n;
+    t.own = 1;
+    scheduleSave();
+    renderSheet();
+    rtView(r, id);
+  };
+  $("rtrm").onclick = () => {
+    if (!confirm("Usunąć trasę „" + t.name + "”? Zaliczone punkty zostaną.")) return;
+    ROUTES[r.id] = rtList(r.id).filter(x => x !== t);
+    scheduleSave();
+    rtDone();
+  };
+}
+function rtWent(r, t, pts) {
+  const y = new Date().getFullYear(),
+    v0 = visits[r.id];
+  rtFrame(
+    "Gdzie byłeś?",
+    "Odznacz to, czego nie udało się dojść",
+    `<div class="rtdate"><label>Rok<select id="rty">${Array.from({ length: 30 }, (_, i) => `<option>${y - i}</option>`).join("")}</select></label><label>Miesiąc (opcjonalnie)<select id="rtm"><option value="">–</option>${"Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień"
+      .split(" ")
+      .map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`)
+      .join("")}</select></label></div>
+${pts.map(x => `<label class="rtchk"><input type="checkbox" checked data-i="${x.i}"><span><b>${esc(x.n)}</b><small>${v0 && v0.done && v0.done[x.i] ? "już zaliczone" : "nowy punkt"}</small></span></label>`).join("")}
+<div class="rtbtns"><button type="button" class="btn" id="rtno">Anuluj</button><button type="button" class="btn pri" id="rtok">Zapisz</button></div>`
+  );
+  $("rtno").onclick = () => rtView(r, t.id);
+  $("rtok").onclick = () => {
+    const I = [...document.querySelectorAll(".rtchk input:checked")].map(c => +c.dataset.i);
+    if (!I.length) return rtView(r, t.id);
+    if (!visits[r.id]) visits[r.id] = newEntry("v");
+    const v = visits[r.id],
+      date = $("rty").value + ($("rtm").value ? "-" + $("rtm").value : "");
+    v.s = "v";
+    v.hd = v.hd || {};
+    I.forEach(i => {
+      v.done[i] = 1;
+      if (v.hp) delete v.hp[i];
+      v.hd[i] = [...new Set([...hikeDates(v.hd[i]), date])].join(",");
+    });
+    scheduleSave();
+    renderAll();
+    renderSheet();
+    rtView(r, t.id);
+    toast("Zaliczone ✓ · " + I.length + " " + plur(I.length, "punkt", "punkty", "punktów"));
+  };
+}
+/* czat: propozycja z jednego huba → przycisk „Otwórz w kreatorze” */
+function rtFromPlan(P) {
+  if (!P || P.mode !== "s") return null;
+  const hubs = [...new Set(P.items.map(i => i.p))],
+    r = hubs.length === 1 ? SUMMER.R.find(x => x.id === hubs[0]) : null;
+  if (!r || !store.admin || !/^(PL|CH)/.test(r.c)) return null;
+  const p = [];
+  P.items
+    .slice()
+    .sort((a, b) => a.day - b.day)
+    .forEach(i => {
+      const h = r.hikes.find(k => k.n === i.n);
+      (h && h.rt ? h.rt : h ? [h.on || h.n] : []).forEach(k => {
+        if (rtFind(r, k) && p[p.length - 1] !== k) p.push(k);
+      });
+    });
+  return p.length > 1 ? { r, p } : null;
+}
