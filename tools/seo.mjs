@@ -105,6 +105,7 @@ export function buildSeo() {
   const dk = d => DL[d] || "x";
   const DIFF = ["łatwa", "średnia", "trudna"];
 
+  const isLink = h => !!(h.rt && !h.own); /* połączenia bez przebiegu: nie na mapie */
   const P = [];
   D.resorts.forEach(r => P.push({ ...r, kind: "w", c0: r.c.split(",")[0] }));
   D.hubs.filter(h => !h.fo && h.id !== "h-scranton").forEach(h => P.push({ ...h, kind: "s", c0: h.c.split(",")[0] }));
@@ -205,8 +206,8 @@ export function buildSeo() {
     /* hub */
     const cnt = DIFF.map(d => [d, T.filter(h => h.d === d).length]).filter(x => x[1]);
     const huts = [...new Set(T.filter(h => h.sk).map(h => h.sk))];
-    const mp = T.map(h => ({ i: h.no, n: h.n, l: h.ll || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
-    const withLL = T.filter(h => h.ll).length;
+    const mp = T.map(h => ({ i: h.no, n: h.n, l: (!isLink(h) && h.ll) || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
+    const withLL = T.filter(h => h.ll && !isLink(h)).length;
     const chips = [
       `${flag(p.c0)} ${esc(where)}`,
       `${T.length} ${plur(T.length, "szlak", "szlaki", "szlaków")}`,
@@ -268,10 +269,10 @@ export function buildSeo() {
           bcHtml(BC2) +
           `<h1>${esc(h.n)}</h1><p class="sub">Szlak nr ${h.no} z ${T.length} · <a href="${U(p.slug)}">${esc(p.n)}</a></p><div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>${h.o ? `<p class="lede">${esc(h.o)}</p>` : ""}` +
           `<div class="acts"><a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, że tu byłeś</a><a class="btn2" href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest[1]},${dest[0]}" target="_blank" rel="noopener nofollow">Dojazd ↗</a><a class="btn2" href="https://www.google.com/search?q=${q}%20szlak" target="_blank" rel="noopener nofollow">Więcej w Google ↗</a></div>` +
-          mapBox(
+          (isLink(h) ? "" : mapBox(
             h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
             h.ll ? "" : `Na mapie: ${esc(p.n)}. Dokładny punkt szlaku dodamy wkrótce.`
-          ) +
+          )) +
           (prev || next
             ? `<nav class="pn">${prev ? `<a href="${U(prev.slug)}"><small>← poprzedni</small>${esc(prev.n)}</a>` : ""}${next ? `<a class="nx" href="${U(next.slug)}"><small>następny →</small>${esc(next.n)}</a>` : ""}</nav>`
             : "") +

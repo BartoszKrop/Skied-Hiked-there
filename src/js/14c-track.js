@@ -176,10 +176,10 @@ async function openTrack(rid, title) {
    Filtr trudności, lista pod mapą (klik = pokaż na mapie), okienko z opisem i „Otwórz na karcie” / „Dojazd”. focus = indeks szlaku do pokazania od razu. */
 async function openHubMap(r, focus) {
   const ix = [],
-    hs = (r.hikes || []).filter((h, k) => (h && !h.del && h.ll && h.ll.length === 2 ? ix.push(k) : 0)),
+    hs = (r.hikes || []).filter((h, k) => (onMap(h) ? ix.push(k) : 0)),
     ov = ovBox(),
     v = visits[r.id] || {},
-    total = (r.hikes || []).filter(h => h && !h.del).length;
+    total = (r.hikes || []).filter(h => h && !h.del && (MAP_LINKS || !isLink(h))).length;
   if (!hs.length) return;
   trasyLoad();
   const dk = h => Math.max(0, DIFF.indexOf(h.d)),

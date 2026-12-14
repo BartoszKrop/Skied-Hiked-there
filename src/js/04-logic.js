@@ -30,6 +30,10 @@ function setStatus(id, st) {
 }
 /* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */
 const isLink = h => !!(h.rt && !h.own); /* połączenie „A – B”; szlak z własną nazwą (`own`) liczy się jak punkt */
+/* Mapy szlaków pokazują tylko punkty (i szlaki z własną nazwą). Połączenia „A – B” nie mają jeszcze przebiegu,
+   więc kropka nic by nie mówiła. Gdy będą trasy (linie w src/trasy.json): MAP_LINKS = true i rysować linię zamiast pinezki. */
+const MAP_LINKS = false;
+const onMap = h => !!(h && !h.del && h.ll && h.ll.length === 2 && (MAP_LINKS || !isLink(h)));
 const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && isLink(r.hikes[i]));
 function splitSync() {
   if (MODE !== "s") return;
