@@ -38,4 +38,4 @@
 - Punkty i trasy (huby PL, alpejskie, IS, NZ, CA, NO, PT, KG): wpis w `hikes` z `rt: [nazwy punktów]` to trasa, reszta to punkty; szlak z własną nazwą (Weg, pętla, Perć) ma dodatkowo `own:1` i liczy się jak punkt; karta ma zakładki „Punkty i szlaki” / „Połączenia” (A – B, nieliczone), liczniki i tier lista liczą tylko punkty, `splitSync()` (`04-logic`) przenosi „Byłem” z trasy na punkty (`v.pm`). Nowe punkty dopisuj na końcu `hikes` (zapis jest po indeksie).
 - **Priorytet lata: punkty** (szlaki też zostają). Nowe treści dodawaj przede wszystkim jako punkty.
 - Dodawanie latem: `openAddSummer` (`10f`): „co” (punkt/szlak) + „gdzie” (istniejące miejsce albo nowe); zimą zostaje `openSuggest`.
-- „Pinezki” (`11d-pins.js`, admin, ustawienia): uzupełnia `ll` punktów; zapis w `extra_places` `ovr:<hub>`, pole `ll` (po nazwie), czytane w `applyExtra`.
+- „Pinezki” (`11d-pins.js`, admin, ustawienia): uzupełnia `ll` punktów; zapis w `extra_places` `ovr:<hub>`, pole `ll` (po nazwie), czytane w `applyExtra`. „Pomiń” zapamiętane w localStorage `pinSkip` („Przywróć pominięte”), „Cofnij” usuwa ostatnio zapisaną pinezkę.

@@ -1,11 +1,23 @@
 /* === „Pinezki” (tylko admin): punkty bez współrzędnych po kolei, propozycje z OpenStreetMap / pliku z Colaba, klik w mapę lub wpis ręczny.
    Zapis: nakładka extra_places „ovr:<hub>”, pole ll {nazwa punktu: [lon, lat]} (czyta applyExtra) === */
-const PINS = { cc: "PL", skip: new Set(), file: [], n: 0 };
+const PINS = { cc: "PL", skip: new Set(), file: [], n: 0, last: null, front: null };
+/* pominięte pamiętane na tym urządzeniu (Pomiń przeżywa zamknięcie okna); „Przywróć pominięte” czyści */
+try {
+  JSON.parse(localStorage.getItem("pinSkip") || "[]").forEach(k => PINS.skip.add(k));
+} catch (e) {}
+function pinSkipSave() {
+  try {
+    localStorage.setItem("pinSkip", JSON.stringify([...PINS.skip]));
+  } catch (e) {}
+}
 const pinKey = h => h.on || h.n;
 function pinTodo() {
-  return SUMMER.R.filter(r => r.hikes && (!PINS.cc || r.c.startsWith(PINS.cc))).flatMap(r =>
+  const L = SUMMER.R.filter(r => r.hikes && (!PINS.cc || r.c.startsWith(PINS.cc))).flatMap(r =>
     r.hikes.filter(h => !h.del && !h.rt && !(h.ll && h.ll.length === 2) && !PINS.skip.has(r.id + "|" + pinKey(h))).map(h => ({ r, h }))
   );
+  const i = PINS.front ? L.findIndex(x => x.r.id + "|" + pinKey(x.h) === PINS.front) : -1;
+  if (i > 0) L.unshift(L.splice(i, 1)[0]);
+  return L;
 }
 /* „49.20, 20.07”, „49,2013 20,0709” albo link z @lat,lon → [lon, lat] */
 function pinParse(t) {
@@ -44,10 +56,10 @@ ${
 <div style="display:flex;gap:8px"><input type="search" id="pnq" class="rtq" value="${esc(cur.h.n.replace(/\s*\([^)]*\)/g, ""))}"><button type="button" class="btn" id="pngo">Szukaj</button></div>
 <div id="pnres" class="small">Szukam…</div>
 <input id="pnll" class="rtq" style="margin-top:8px" placeholder="Albo ręcznie: 49.2013, 20.0709" autocomplete="off">
-<div class="rtbtns"><button type="button" class="btn" id="pnskip">Pomiń</button><button type="button" class="btn pri" id="pnok" disabled>Zapisz i dalej</button></div>`
+<div class="rtbtns"><button type="button" class="btn" id="pnskip">Pomiń (bez pinezki)</button><button type="button" class="btn pri" id="pnok" disabled>Zapisz i dalej</button></div>`
     : `<p class="small">Nie ma już punktów bez pinezki.</p>`
 }
-<div class="rtlinks"><label class="small" style="cursor:pointer">Wczytaj plik z Colaba (szlaki_ll.json)<input type="file" id="pnf" accept=".json" hidden></label></div></div>`;
+<div class="rtlinks">${PINS.last ? `<a href="#" id="pnundo" class="small">↶ Cofnij: ${esc(PINS.last.h.n)}</a> · ` : ""}${PINS.skip.size ? `<a href="#" id="pnrest" class="small">Przywróć pominięte (${PINS.skip.size})</a> · ` : ""}<label class="small" style="cursor:pointer">Wczytaj plik z Colaba (szlaki_ll.json)<input type="file" id="pnf" accept=".json" hidden></label></div></div>`;
   $("pnx").onclick = closeAccount;
   $("pncc")
     .querySelectorAll("button")
@@ -66,7 +78,36 @@ ${
       toast("Nie udało się odczytać pliku");
     }
   };
+  if ($("pnundo"))
+    $("pnundo").onclick = async e => {
+      e.preventDefault();
+      const u = PINS.last,
+        k = pinKey(u.h);
+      try {
+        await ovrApply(u.r, "s", x => {
+          const l = Object.assign({}, x.ll);
+          delete l[k];
+          x.ll = l;
+          return x;
+        });
+        delete u.h.ll;
+        PINS.n--;
+        PINS.front = u.r.id + "|" + k;
+        PINS.last = null;
+        openPins();
+      } catch (x) {
+        toast("Nie udało się cofnąć: " + String((x && x.message) || x).slice(0, 60));
+      }
+    };
+  if ($("pnrest"))
+    $("pnrest").onclick = e => {
+      e.preventDefault();
+      PINS.skip.clear();
+      pinSkipSave();
+      openPins();
+    };
   if (!cur) return;
+  PINS.front = null;
   const { r, h } = cur,
     id = r.id + "|" + pinKey(h);
   let sel = null,
@@ -116,6 +157,7 @@ ${
   $("pnll").oninput = () => pick(pinParse($("pnll").value), true);
   $("pnskip").onclick = () => {
     PINS.skip.add(id);
+    pinSkipSave();
     openPins();
   };
   $("pnok").onclick = async () => {
@@ -128,6 +170,7 @@ ${
         return x;
       });
       PINS.n++;
+      PINS.last = { r, h };
       openPins();
     } catch (e) {
       $("pnok").disabled = false;
