@@ -381,9 +381,7 @@ function pisteTile(r) {
     .forEach(([, i]) => {
       if (left-- > 0) p[i]++;
     });
-  return `<div class="dbt"><div class="dbh">tras wg trudności</div><div class="dbar">${p.map((n, k) => (n ? `<i class="sb${k}" style="flex:${d[k]}"></i>` : "")).join("")}</div><div class="dbn">${p
-    .map((n, k) => (n ? `<span><i class="sb${k}"></i><b>${n}%</b></span>` : ""))
-    .join("")}</div></div>`;
+  return `<div class="dbt"><div class="dbar">${p.map((n, k) => (n ? `<i class="sb${k}" style="flex:${d[k]}">${n >= 6 ? n + "%" : ""}</i>` : "")).join("")}</div></div>`;
 }
 function renderSheet() {
   setTimeout(() => $("trvmap") && trvMap(), 0);
