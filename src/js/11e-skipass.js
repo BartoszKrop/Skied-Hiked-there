@@ -143,6 +143,9 @@ function classicCard(r) {
   if (pill) meta.append(pill);
   if (link) $("sclose").parentNode.before(link);
   fitName(hero.querySelector("h2"));
+  /* wysokość z lewej, kilometry obok kółka trudności */
+  const tiles = sh.querySelectorAll(".tiles .tile");
+  if (tiles.length === 2) tiles[1].after(tiles[0]);
   /* wizyty w jednej ramce */
   const first = q(".stay.ro");
   if (first) {
