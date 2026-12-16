@@ -80,8 +80,7 @@ async function mlDetailStyle() {
     paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "rgba(60,50,35,.5)", "hillshade-accent-color": "rgba(0,0,0,0)" }
   });
   trasyLoad();
-  if (mlDet.on) hkClean(st);
-  else st.layers = st.layers.filter(l => !/^poi_r/.test(l.id));
+  hkClean(st);
   /* kraje, w których byłeś (jak na zwykłej mapie, tylko z daleka) */
   st.layers.splice(1, 0, {
     id: "vis",
@@ -121,9 +120,16 @@ function hkImages() {
 }
 /* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
 function hkClean(st) {
-  /* przy punktach szlaków nie pokazujemy miejscowości ani nazw i numerów dróg */
-  st.layers = st.layers.filter(l => !/^(poi_|label_(village|town|other)|highway-|road_shield)/.test(l.id));
-  if (MODE !== "s") return;
+  /* bez nazw państw i regionów; miejscowości dopiero z bardzo bliska i przygaszone, żeby nie udawały szlaków; bez nazw i numerów dróg */
+  st.layers = st.layers.filter(l => !/^(poi_r|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))/.test(l.id));
+  st.layers.forEach(l => {
+    if (l.type !== "symbol" || !/^label_(city|town|village|other)/.test(l.id)) return;
+    l.minzoom = 13;
+    l.paint = { ...l.paint, "text-color": "#8a8578", "text-opacity": 0.85 };
+    l.layout = { ...l.layout, "text-size": 11 };
+    delete l.layout["icon-image"];
+  });
+  if (!mlDet.on) return;
   const names = [...new Set(R.flatMap(r => hkList(r).map(x => x[0].n)))];
   if (!names.length) return;
   st.layers.forEach(l => {
