@@ -183,7 +183,7 @@ async function mlStyle() {
           "hillshade-accent-color": "rgba(0,0,0,0)"
         }
       },
-      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: 9.5, paint: { "raster-fade-duration": 150 } }]),
+      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: SNOW_Z, paint: { "raster-fade-duration": 150 } }]),
       {
         id: "bnd",
         type: "line",
@@ -344,11 +344,13 @@ function mlLayers() {
       ML.getLayer("wname") ? "wname" : undefined
     )
   );
+  const lmax = MODE === "w" ? SNOW_Z : 24;
   ML.addLayer({
     id: "pu-l",
     type: "symbol",
     source: "pu",
     minzoom: 7,
+    maxzoom: lmax,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
@@ -366,6 +368,7 @@ function mlLayers() {
     type: "symbol",
     source: "pm",
     minzoom: 6.5,
+    maxzoom: lmax,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,

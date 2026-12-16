@@ -1,5 +1,7 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 /* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
+/* zimą: od tego zoomu trasy i wyciągi (z dalszego widoku ich napisy i ikony zlewały się w bałagan) */
+const SNOW_Z = 11.6;
 const HK_DEF = 9.8,
   HK_HYS = 0.5,
   HK_SPREAD = new Map();
@@ -92,52 +94,35 @@ async function mlDetailStyle() {
   return st;
 }
 const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]));
-/* pinezka 30×38 px: niebieska = nie byłem, zielona z ✓ = byłem, pomarańczowa z zakładką = planuję */
+/* kropki jak u hubów: kolor mówi tylko o statusie (legenda) */
 function hkImages() {
   [
-    ["hk-n", "#3f74e0", null],
-    ["hk-v", "#1d9e5f", "M9 15.5l4 4l8-9"],
-    ["hk-p", "#e8940c", "M10.5 9.5h9v12l-4.5-3.5l-4.5 3.5z"]
-  ].forEach(([id, col, mark]) => {
+    ["hk-n", "#7aa8ff"],
+    ["hk-v", "#38e0a0"],
+    ["hk-p", "#ffc65c"]
+  ].forEach(([id, col]) => {
     if (ML.hasImage(id)) return;
     const c = document.createElement("canvas");
-    c.width = 72;
-    c.height = 84;
+    c.width = c.height = 40;
     const x = c.getContext("2d");
-    x.scale(2, 2);
-    x.translate(3, 2);
-    const pin = new Path2D("M15 38C11 31 1 24.5 1 15a14 14 0 0 1 28 0C29 24.5 19 31 15 38z");
-    x.shadowColor = "rgba(0,0,0,.45)";
-    x.shadowBlur = 6;
-    x.shadowOffsetY = 2;
+    x.shadowColor = "rgba(0,0,0,.35)";
+    x.shadowBlur = 4;
+    x.shadowOffsetY = 1;
     x.fillStyle = col;
-    x.fill(pin);
+    x.beginPath();
+    x.arc(20, 20, 14, 0, 7);
+    x.fill();
     x.shadowColor = "transparent";
-    x.lineWidth = 2.5;
+    x.lineWidth = 3.5;
     x.strokeStyle = "#fff";
-    x.stroke(pin);
-    if (mark) {
-      const p = new Path2D(mark);
-      x.lineCap = x.lineJoin = "round";
-      if (id === "hk-v") {
-        x.lineWidth = 3.4;
-        x.stroke(p);
-      } else {
-        x.fillStyle = "#fff";
-        x.fill(p);
-      }
-    } else {
-      x.fillStyle = "#fff";
-      x.beginPath();
-      x.arc(15, 15, 5, 0, 7);
-      x.fill();
-    }
-    ML.addImage(id, x.getImageData(0, 0, 72, 84), { pixelRatio: 2 });
+    x.stroke();
+    ML.addImage(id, x.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
   });
 }
 /* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
 function hkClean(st) {
-  st.layers = st.layers.filter(l => !/^poi_r/.test(l.id));
+  /* przy punktach szlaków nie pokazujemy miejscowości ani nazw i numerów dróg */
+  st.layers = st.layers.filter(l => !/^(poi_|label_(village|town|other)|highway-|road_shield)/.test(l.id));
   if (MODE !== "s") return;
   const names = [...new Set(R.flatMap(r => hkList(r).map(x => x[0].n)))];
   if (!names.length) return;
@@ -160,33 +145,24 @@ function hkLayers() {
   if (!mlDet.on) return;
   ML.addSource("hk", { type: "geojson", data: mlEmpty() });
   hkImages();
-  /* niewidoczny "klocek" pod pinezką: napisy i ikonki podkładu w pobliżu punktu same znikają */
-  ML.addLayer({
-    id: "hk-b",
-    type: "symbol",
-    source: "hk",
-    layout: { "icon-image": "blk", "icon-size": 24, "icon-offset": [0, -0.7], "icon-allow-overlap": true },
-    paint: { "icon-opacity": 0 }
-  });
-  /* kształt i kolor mówią tylko o statusie (jak legenda); trudność jest w dymku */
+  /* kropka i nazwa zawsze razem: gdy brak miejsca, punkt pojawia się dopiero po przybliżeniu (nie ma kropek bez nazwy) */
   ML.addLayer({
     id: "hk-p",
     type: "symbol",
     source: "hk",
     layout: {
       "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "hk-n"],
-      "icon-size": ["interpolate", ["linear"], ["zoom"], 9.3, 0.7, 11, 0.9, 13, 1.05],
-      "icon-anchor": "bottom",
-      "icon-allow-overlap": true,
+      "icon-padding": 1,
       "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
-      "text-field": ["step", ["zoom"], "", 10.6, ["get", "n"]],
-      "text-optional": true,
+      "text-field": ["get", "n"],
       "text-font": ["Noto Sans Bold"],
-      "text-size": 12.5,
-      "text-variable-anchor-offset": ["top", [0, 0.25], "left", [1.3, -1.45], "right", [-1.3, -1.45]],
+      "text-size": 12,
+      "text-variable-anchor": ["top", "bottom", "left", "right"],
+      "text-radial-offset": 0.8,
+      "text-padding": 1,
       "text-max-width": 9
     },
-    paint: { "text-color": "#14202f", "text-halo-color": "#ffffff", "text-halo-width": 2.2 }
+    paint: { "text-color": "#14202f", "text-halo-color": "#ffffff", "text-halo-width": 2 }
   });
   hkData._sig = null;
 }
@@ -223,7 +199,7 @@ function hkTap(p) {
   if (!f.length) return false;
   const dist = x => {
       const q = ML.project(x.geometry.coordinates);
-      return Math.hypot(q.x - p.x, q.y - 22 - p.y);
+      return Math.hypot(q.x - p.x, q.y - p.y);
     },
     { r: rid, k } = f.sort((a, b) => dist(a) - dist(b))[0].properties;
   hkPop(rid, +k);
@@ -234,7 +210,7 @@ function hkPop(rid, k) {
     h = r && (r.hikes || [])[k];
   if (!h) return;
   if (hkPop.p) hkPop.p.remove();
-  const pop = (hkPop.p = new maplibregl.Popup({ offset: 34, maxWidth: "280px", className: "hmpop", closeButton: false })
+  const pop = (hkPop.p = new maplibregl.Popup({ offset: 12, maxWidth: "280px", className: "hmpop", closeButton: false })
     .setLngLat(h.ll)
     .setHTML(hkPopHtml(rid, k, h.n))
     .addTo(ML));
