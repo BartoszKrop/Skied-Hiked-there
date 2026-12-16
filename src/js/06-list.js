@@ -318,6 +318,14 @@ function pointHit(r, q) {
   return h ? h.n : "";
 }
 const matchP = (r, q) => matchR(r, q) || !!pointHit(r, q);
+/* wynik wyszukiwania, który jest punktem lub szlakiem: od razu jego strona, a mapa leci w to miejsce */
+function goHike(id, i) {
+  openSheet(id);
+  const h = byId[id] && byId[id].hikes[i];
+  if (MODE !== "s" || !h) return;
+  trvOpen(id, i);
+  if (ML && h.ll) ML.flyTo({ center: h.ll, zoom: Math.max(ML.getZoom(), 12), duration: 1200 });
+}
 function matchR(r, q) {
   return matchT(r.s, q) || (!!visits[r.id] && matchT(ownTxt(r.id), q));
 }
@@ -347,7 +355,7 @@ function qSug() {
     for (const h of r.hikes || []) {
       if (h.del) continue;
       if (matchT(norm(h.n), q)) {
-        out.push({ id: r.id, t: h.n, sub: r.n });
+        out.push({ id: r.id, t: h.n, sub: r.n, i: r.hikes.indexOf(h) });
         nt++;
         break;
       }
@@ -361,7 +369,7 @@ function qSug() {
     .slice(0, 7)
     .map(
       o =>
-        `<div class="qr"><button type="button" class="qs" data-id="${esc(o.id)}"><b>${esc(o.t)}</b><span>${esc(o.sub)}</span></button>${o.hub ? `<button type="button" class="qt ${isVis(o.id) ? "on" : ""}" data-id="${esc(o.id)}" aria-label="Byłem">✓</button>` : ""}</div>`
+        `<div class="qr"><button type="button" class="qs" data-id="${esc(o.id)}" data-i="${o.hub ? "" : o.i}"><b>${esc(o.t)}</b><span>${esc(o.sub)}</span></button>${o.hub ? `<button type="button" class="qt ${isVis(o.id) ? "on" : ""}" data-id="${esc(o.id)}" aria-label="Byłem">✓</button>` : ""}</div>`
     )
     .join("");
   bx.querySelectorAll(".qt").forEach(
@@ -385,7 +393,8 @@ function qSug() {
         e.preventDefault();
         bx.style.display = "none";
         $("q").blur();
-        openSheet(b.dataset.id);
+        if (b.dataset.i) goHike(b.dataset.id, +b.dataset.i);
+        else openSheet(b.dataset.id);
       })
   );
 }
@@ -536,8 +545,18 @@ function initListControls() {
     if (!it) return;
     const id = it.dataset.id;
     if (t && !visits[id]) setStatus(id, "v");
-    openSheet(id);
-    if (MODE === "s" && it.dataset.hi != null) trvOpen(id, +it.dataset.hi); /* lista szlaków → strona klikniętego szlaku */
+    /* lista szlaków → strona klikniętego szlaku; miejsce znalezione tylko po nazwie punktu → od razu ten punkt */
+    const r = byId[id],
+      hit = !t && MODE === "s" && fQ && !matchR(r, fQ) ? pointHit(r, fQ) : "";
+    if (MODE === "s" && it.dataset.hi != null) {
+      openSheet(id);
+      trvOpen(id, +it.dataset.hi);
+    } else if (hit)
+      goHike(
+        id,
+        r.hikes.findIndex(h => !h.del && h.n === hit)
+      );
+    else openSheet(id);
   });
 }
 function emptyFix() {

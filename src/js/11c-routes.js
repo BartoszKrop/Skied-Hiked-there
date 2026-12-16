@@ -170,6 +170,8 @@ function rtBuild(r, p, id) {
 <input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><div id="rtres"></div><div id="rtsel"></div>
 <div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ↗</a></div>`
   );
+  /* telefon: cały ekran; komputer: mapa obok listy */
+  document.querySelector("#acctov .rtc").classList.add("rtfull");
   let redraw = () => {};
   const add = k => {
     if (RTD.p[RTD.p.length - 1] === k) return;
