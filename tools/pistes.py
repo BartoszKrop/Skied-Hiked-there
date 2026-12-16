@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Trasy i wyciągi wokół ośrodków z apki → pistes/*.json (dane OpenSkiMap z OpenStreetMap, ODbL).
+Uruchamia je GitHub Actions (.github/workflows/pistes.yml). Użycie: python3 tools/pistes.py [runs.geojson lifts.geojson]"""
+import json, math, os, sys, shutil, urllib.request
+import ijson
+
+sys.path.insert(0, "tools")
+from data import load
+
+CELL = 0.25  # rozmiar kafelka w stopniach (ten sam w src/js/14e-pistes.js)
+COL = {"novice": 0, "easy": 1, "intermediate": 2, "advanced": 3, "expert": 3, "extreme": 3}
+RES = [(r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r.get("x") is not None]
+GRID = {}
+for x, y, km in RES:
+    for i in range(math.floor(x) - 1, math.floor(x) + 2):
+        for j in range(math.floor(y) - 1, math.floor(y) + 2):
+            GRID.setdefault((i, j), []).append((x, y, km, math.cos(math.radians(y))))
+
+
+def near(p):
+    return any(math.hypot((p[0] - x) * k, p[1] - y) * 111 <= km for x, y, km, k in GRID.get((math.floor(p[0]), math.floor(p[1])), []))
+
+
+def simplify(P, tol=0.00007):
+    if len(P) < 3:
+        return P
+    keep = [False] * len(P)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(P) - 1)]
+    while stack:
+        a, b = stack.pop()
+        ax, ay = P[a]
+        dx, dy = P[b][0] - ax, P[b][1] - ay
+        L = dx * dx + dy * dy
+        best, at = 0, None
+        for i in range(a + 1, b):
+            px, py = P[i][0] - ax, P[i][1] - ay
+            t = max(0, min(1, (px * dx + py * dy) / L)) if L else 0
+            d = math.hypot(px - t * dx, py - t * dy)
+            if d > best:
+                best, at = d, i
+        if best > tol:
+            keep[at] = True
+            stack += [(a, at), (at, b)]
+    return [p for p, k in zip(P, keep) if k]
+
+
+def pack(P):
+    """[x0, y0, dx, dy, …] w jednostkach 1e-5 stopnia"""
+    out, px, py = [], 0, 0
+    for x, y in P:
+        ix, iy = round(x * 1e5), round(y * 1e5)
+        out += [ix - px, iy - py]
+        px, py = ix, iy
+    return out
+
+
+CELLS = {}
+
+
+def add(kind, col, line):
+    P = [(float(c[0]), float(c[1])) for c in line]
+    if len(P) < 2 or not (near(P[0]) or near(P[-1]) or near(P[len(P) // 2])):
+        return
+    P = simplify(P)
+    mid = P[len(P) // 2]
+    key = f"{math.floor(mid[0] / CELL)}_{math.floor(mid[1] / CELL)}"
+    cell = CELLS.setdefault(key, {"r": [], "l": []})
+    cell[kind].append([col, pack(P)] if kind == "r" else pack(P))
+
+
+def features(src):
+    if src.startswith("http"):
+        src = urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "mountained.pl piste builder"}), timeout=600)
+    else:
+        src = open(src, "rb")
+    with src as f:
+        yield from ijson.items(f, "features.item")
+
+
+def main():
+    a = sys.argv[1:]
+    runs = a[0] if a else "https://tiles.openskimap.org/geojson/runs.geojson"
+    lifts = a[1] if len(a) > 1 else "https://tiles.openskimap.org/geojson/lifts.geojson"
+    for f in features(runs):
+        p, g = f.get("properties") or {}, f.get("geometry") or {}
+        if "downhill" not in (p.get("uses") or []):
+            continue
+        col = COL.get(p.get("difficulty"), 4)
+        if g.get("type") == "LineString":
+            add("r", col, g["coordinates"])
+        elif g.get("type") == "MultiLineString":
+            for l in g["coordinates"]:
+                add("r", col, l)
+    for f in features(lifts):
+        p, g = f.get("properties") or {}, f.get("geometry") or {}
+        if p.get("status") not in (None, "operating") or g.get("type") != "LineString":
+            continue
+        add("l", 0, g["coordinates"])
+    n = sum(len(c["r"]) for c in CELLS.values())
+    if n < 1000 and not a:
+        sys.exit(f"Za mało tras ({n}) – nie nadpisuję danych.")
+    shutil.rmtree("pistes", ignore_errors=True)
+    os.makedirs("pistes")
+    for k, c in CELLS.items():
+        json.dump(c, open(f"pistes/{k}.json", "w"), separators=(",", ":"))
+    json.dump(sorted(CELLS), open("pistes/index.json", "w"), separators=(",", ":"))
+    print(f"kafelków: {len(CELLS)}, tras: {n}, wyciągów: {sum(len(c['l']) for c in CELLS.values())}")
+
+
+main()

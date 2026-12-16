@@ -144,18 +144,7 @@ async function mlStyle() {
         tileSize: 512,
         maxzoom: 11,
         attribution: "Teren: Mapzen / AWS"
-      },
-      ...(sum
-        ? {}
-        : {
-            snow: {
-              type: "raster",
-              tiles: ["https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png"],
-              tileSize: 256,
-              maxzoom: 18,
-              attribution: "Trasy: © OpenSnowMap.org, OpenStreetMap"
-            }
-          })
+      }
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": C.bg } },
@@ -183,7 +172,6 @@ async function mlStyle() {
           "hillshade-accent-color": "rgba(0,0,0,0)"
         }
       },
-      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: SNOW_Z, paint: { "raster-fade-duration": 150 } }]),
       {
         id: "bnd",
         type: "line",
@@ -344,13 +332,12 @@ function mlLayers() {
       ML.getLayer("wname") ? "wname" : undefined
     )
   );
-  const lmax = MODE === "w" ? SNOW_Z : 24;
+  psLayers();
   ML.addLayer({
     id: "pu-l",
     type: "symbol",
     source: "pu",
     minzoom: 7,
-    maxzoom: lmax,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
@@ -368,7 +355,6 @@ function mlLayers() {
     type: "symbol",
     source: "pm",
     minzoom: 6.5,
-    maxzoom: lmax,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
@@ -515,6 +501,7 @@ async function mlStart() {
   ML.on("moveend", mlEnsure);
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
+  ML.on("moveend", psLoad);
   ML.on("moveend", () => {
     const b = ML.getBounds();
     try {
@@ -606,19 +593,19 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-c"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
-    ["pm", "pu", "hk"].forEach(x => {
+    ["pm", "pu", "hk", "ps"].forEach(x => {
       if (ML.getSource(x)) ML.removeSource(x);
     });
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-c"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
-      ["pm", "pu", "hk"].forEach(x => {
+      ["pm", "pu", "hk", "ps"].forEach(x => {
         if (ML.getSource(x)) ML.removeSource(x);
       });
     } catch (e2) {}

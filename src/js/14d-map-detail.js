@@ -1,7 +1,5 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 /* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
-/* zimą: od tego zoomu trasy i wyciągi (z dalszego widoku ich napisy i ikony zlewały się w bałagan) */
-const SNOW_Z = 11.6;
 const HK_DEF = 9.8,
   HK_HYS = 0.5,
   HK_SPREAD = new Map();
@@ -31,7 +29,7 @@ function hkZoom() {
   const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 0.5;
   return Math.min(10.2, Math.max(8.8, z));
 }
-/* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z trasami narciarskimi (w mlStyle) */
+/* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z własnymi trasami (14e-pistes.js) */
 const mlDetWant = () => MODE === "s" && ML.getZoom() >= hkZoom() - (mlDet.on ? HK_HYS : 0);
 /* ustawienie „Szczegółowa mapa: cały czas” (tylko lato) */
 const detAlways = () => {
