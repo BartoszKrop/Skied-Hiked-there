@@ -45,6 +45,105 @@ function mlDet() {
   if (mlDet.on && hkPop.p) hkPop.p.remove();
   mlTheme();
 }
+/* dokładna mapa w kolorach aplikacji (letni piasek / ciemny brąz) zamiast jaskrawego „liberty” */
+function detColors(st, light) {
+  const C = light
+    ? {
+        bg: "#f1e7d2",
+        wood: "#d6d3ae",
+        grass: "#e7ddb8",
+        sand: "#eeddb0",
+        ice: "#ffffff",
+        town: "#ebdfc6",
+        house: "#ddcbaa",
+        water: "#a9cbd6",
+        road: "#fffaf0",
+        main: "#f3d9a4",
+        edge: "#cdb791",
+        path: "#9c7c52",
+        rail: "#b6a382",
+        bnd: "rgba(120,80,40,.6)",
+        txt: "#3b2a1c",
+        dim: "#7a6446",
+        wlab: "#2f6f8e",
+        halo: "#f6eedc",
+        sh: "rgba(92,58,24,.42)",
+        hi: "rgba(255,244,214,.5)"
+      }
+    : {
+        bg: "#18130d",
+        wood: "#232414",
+        grass: "#221d11",
+        sand: "#2b2316",
+        ice: "#4a443a",
+        town: "#1f1810",
+        house: "#2d2418",
+        water: "#1a3c48",
+        road: "#4a3d2b",
+        main: "#6b5332",
+        edge: "#100c08",
+        path: "#8d7450",
+        rail: "#4f4434",
+        bnd: "rgba(240,190,130,.45)",
+        txt: "#f6efe4",
+        dim: "#b39b78",
+        wlab: "#7fb9cf",
+        halo: "#18130d",
+        sh: "rgba(0,0,0,.6)",
+        hi: "rgba(255,196,120,.16)"
+      };
+  st.layers = st.layers.filter(l => l.type !== "raster" && l.id !== "road_area_pattern");
+  st.layers.forEach(l => {
+    const id = l.id,
+      sl = l["source-layer"] || "",
+      p = (l.paint = { ...l.paint });
+    if (l.type === "background") p["background-color"] = C.bg;
+    else if (l.type === "hillshade") Object.assign(p, { "hillshade-shadow-color": C.sh, "hillshade-highlight-color": C.hi });
+    else if (l.type === "fill" && sl) {
+      delete p["fill-pattern"];
+      delete p["fill-outline-color"];
+      p["fill-color"] =
+        sl === "water"
+          ? C.water
+          : /wood|park|cemetery/.test(id)
+            ? C.wood
+            : /grass|wetland|pitch|track/.test(id)
+              ? C.grass
+              : /ice/.test(id)
+                ? C.ice
+                : /sand/.test(id)
+                  ? C.sand
+                  : sl === "building"
+                    ? C.house
+                    : C.town;
+      if (sl === "park") p["fill-opacity"] = 0.45;
+    } else if (l.type === "fill-extrusion") p["fill-extrusion-color"] = C.house;
+    else if (l.type === "line") {
+      delete p["line-pattern"];
+      p["line-color"] =
+        sl === "waterway"
+          ? C.water
+          : sl === "park"
+            ? C.wood
+            : sl === "boundary"
+              ? C.bnd
+              : /casing/.test(id)
+                ? C.edge
+                : /path/.test(id)
+                  ? C.path
+                  : /rail/.test(id)
+                    ? C.rail
+                    : /motorway|trunk|primary|secondary/.test(id)
+                      ? C.main
+                      : C.road;
+    } else if (l.type === "symbol") {
+      p["text-color"] = /water/.test(sl) ? C.wlab : /transportation|^poi|^place/.test(sl) ? C.dim : C.txt;
+      p["text-halo-color"] = C.halo;
+      p["text-halo-width"] = 1.4;
+    }
+  });
+  return C;
+}
 async function mlDetailStyle() {
   if (!mlDet._s) {
     const r = await fetch(window.__MLDETAIL || "https://tiles.openfreemap.org/styles/liberty");
@@ -87,7 +186,8 @@ async function mlDetailStyle() {
     maxzoom: 6.5,
     paint: { "fill-color": "#a58a66", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, 0.17, 6.5, 0] }
   });
-  mlStyle.C = { txt: "#1f2c42", halo: "#ffffff" };
+  const C = detColors(st, document.body.classList.contains("light"));
+  mlStyle.C = { txt: C.txt, halo: C.halo };
   return st;
 }
 const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]));
