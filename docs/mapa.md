@@ -7,8 +7,8 @@
   Wersja v508 (stały pomarańcz u góry, granat na dole) została cofnięta w v510: na iOS 26 dawała pomarańczową poświatę nad mapą zimą.
 - **Dwie mapy**: stara SVG (`12-map.js`, `13-map-terrain.js`, kliknięcie → `tapAt`) i nowa MapLibre (`14-map-maplibre.js`, kliknięcie → `ML.on("click")`).
   Zmiany zachowania mapy rób w obu. Mini lista przy kilku kropkach: `tapPick(ids, x, y)`.
-  Stara mapa SVG pokazuje etykiety miejsc, w których nie byłeś, od zoomu 12 (zima, tylko `k` > 80) lub 9 (lato);
-  w MapLibre etykiety od 8 (reszta) i 6.5 (byłem/planuję/zaznaczone), a kolizje etykiet liczy ręcznie `13-map-terrain.js` (ważniejsze pierwsze).
+  Stara mapa SVG pokazuje etykiety miejsc, w których nie byłeś, od z 8 (zima, `k` > 80), 10 (`k` > 30), 13 (reszta) lub 8 (lato);
+  w MapLibre etykiety od 7 (reszta) i 6.5 (byłem/planuję/zaznaczone), a kolizje etykiet liczy ręcznie `13-map-terrain.js` (ważniejsze pierwsze).
   Etykiety na mapie używają `mname(r)` (`15-tabs-mode.js`: pole `mn` w danych = nazwa bez nawiasu, ustawione ręcznie tam, gdzie dodatek mało mówi;
   ważne dodatki jak „(Tatry)”, „(Zillertal)” nie mają `mn` i zostają;
   pełna nazwa jest w karcie/liście; nowe miejsce z nawiasem oceń tak samo);

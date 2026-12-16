@@ -326,11 +326,11 @@ function mlLayers() {
     id: "pu-l",
     type: "symbol",
     source: "pu",
-    minzoom: 8,
+    minzoom: 7,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 11, 11.5],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 7, 10, 11, 11.5],
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 0.9,
       "text-padding": 3,

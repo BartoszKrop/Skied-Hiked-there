@@ -578,7 +578,8 @@ function vbHeavy(full) {
       }
       return;
     }
-    const lab = showNames && (d._on || d._sel ? z >= 7 : z >= 18 || (MODE === "w" && z >= 12 && d.r.k > 80) || (MODE === "s" && z >= 9));
+    const lab =
+      showNames && (d._on || d._sel ? z >= 7 : z >= 13 || (MODE === "w" && ((z >= 8 && d.r.k > 80) || (z >= 10 && d.r.k > 30))) || (MODE === "s" && z >= 8));
     if (lab) cand.push(d);
     else if (d._lab !== false) {
       d.t.style.display = "none";
