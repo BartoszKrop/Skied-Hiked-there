@@ -319,12 +319,13 @@ function pointHit(r, q) {
 }
 const matchP = (r, q) => matchR(r, q) || !!pointHit(r, q);
 /* wynik wyszukiwania, który jest punktem lub szlakiem: od razu jego strona, a mapa leci w to miejsce */
-function goHike(id, i) {
+/* stay: stuknięcie na mapie otwiera podstronę bez ruszania mapy */
+function goHike(id, i, stay) {
   openSheet(id);
   const h = byId[id] && byId[id].hikes[i];
   if (MODE !== "s" || !h) return;
   trvOpen(id, i);
-  if (ML && h.ll) ML.flyTo({ center: h.ll, zoom: Math.max(ML.getZoom(), 12), duration: 1200 });
+  if (!stay && ML && h.ll) ML.flyTo({ center: h.ll, zoom: Math.max(ML.getZoom(), 12), duration: 1200 });
 }
 function matchR(r, q) {
   return matchT(r.s, q) || (!!visits[r.id] && matchT(ownTxt(r.id), q));

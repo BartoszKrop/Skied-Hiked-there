@@ -48,7 +48,6 @@ function mlDet() {
   }
   if (!ML || mlDetWant() === !!mlDet.on) return;
   if (mlDet.busy) return;
-  if (mlDet.on && hkPop.p) hkPop.p.remove();
   if (!mlDet.on) return mlTheme();
   /* oddalanie: punkty najpierw zbiegają się do huba, dopiero potem zmienia się styl */
   mlDet.busy = true;
@@ -568,7 +567,7 @@ function hkTap(p) {
     { layers: ["hk-p"] }
   );
   if (!f.length) {
-    /* stuknięcie w linię szlaku otwiera ten sam dymek */
+    /* stuknięcie w linię szlaku otwiera tę samą podstronę */
     const l = ML.queryRenderedFeatures(
       [
         [p.x - 8, p.y - 8],
@@ -577,7 +576,7 @@ function hkTap(p) {
       { layers: ML.getLayer("hk-l") ? ["hk-l"] : [] }
     );
     if (!ML.getLayer("hk-l") || !l.length) return false;
-    hkPop(l[0].properties.r, +l[0].properties.k);
+    goHike(l[0].properties.r, +l[0].properties.k, true);
     return true;
   }
   const dist = x => {
@@ -585,37 +584,10 @@ function hkTap(p) {
       return Math.hypot(q.x - p.x, q.y - p.y);
     },
     { r: rid, k } = f.sort((a, b) => dist(a) - dist(b))[0].properties;
-  hkPop(rid, +k);
+  goHike(rid, +k, true);
   return true;
 }
-function hkPop(rid, k) {
-  const r = byId[rid],
-    h = r && (r.hikes || [])[k];
-  if (!h) return;
-  if (hkPop.p) hkPop.p.remove();
-  const pop = (hkPop.p = new maplibregl.Popup({ offset: 12, maxWidth: "280px", className: "hmpop", closeButton: false })
-    .setLngLat(h.ll)
-    .setHTML(hkPopHtml(rid, k, h.n))
-    .addTo(ML));
-  hkPopBind(
-    pop,
-    rid,
-    k,
-    () => {
-      pop.remove();
-      openSheet(rid);
-      hkOpen.add(rid + ":" + k);
-      renderSheet();
-      const hd = document.querySelector('#sheet .hkhead[data-o="' + k + '"]');
-      if (hd) hd.scrollIntoView({ block: "center" });
-    },
-    () => {
-      pop.setHTML(hkPopHtml(rid, k, h.n));
-      hkData();
-    }
-  );
-}
-/* dymek punktu (duża mapa i mapka huba): nazwa otwiera szczegóły, po prawej ikonki „byłem” i „planuję” */
+/* dymek punktu (mapka huba): nazwa otwiera szczegóły, po prawej ikonki „byłem” i „planuję” */
 function hkPopHtml(rid, k, title) {
   const h = byId[rid].hikes[k],
     s = hkState(rid, k),
