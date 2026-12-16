@@ -4023,5 +4023,98 @@
 13.8533,
 47.87917
 ]
+},
+"h-ch-rheinfall": {
+"Schloss Laufen": [
+8.61485,
+47.6768
+],
+"Schlössli Wörth": [
+8.61192,
+47.67801
+]
+},
+"h-ch-chasseral": {
+"Chasseral": [
+7.0593,
+47.13299
+],
+"Combe Grède": [
+7.03279,
+47.14091
+]
+},
+"h-at-gesause": {
+"Hesshütte": [
+14.65213,
+47.56135
+],
+"Buchsteinhaus": [
+14.59348,
+47.60502
+],
+"Johnsbach": [
+14.58434,
+47.53982
+]
+},
+"h-at-rax": {
+"Ottohaus": [
+15.76214,
+47.7132
+],
+"Höllental": [
+15.76876,
+47.74721
+]
+},
+"h-at-nockberge": {
+"Falkert": [
+13.81644,
+46.86025
+],
+"Großer Rosennock": null,
+"Windebensee": [
+13.80421,
+46.88885
+]
+},
+"h-at-gastein": {
+"Gasteiner Wasserfall": [
+13.13636,
+47.11354
+],
+"Bockhartsee": [
+13.05846,
+47.06961
+],
+"Reedsee": [
+13.19425,
+47.09753
+]
+},
+"h-it-val-di-mello": {
+"Val di Mello": [
+9.6751,
+46.2696
+],
+"Rifugio Gianetti": [
+9.58419,
+46.28058
+]
+},
+"h-it-monviso": {
+"Pian del Re": [
+7.09601,
+44.70066
+],
+"Lago Fiorenza": [
+7.09339,
+44.69608
+],
+"Rifugio Quintino Sella": [
+7.10972,
+44.66567
+]
 }
 }
