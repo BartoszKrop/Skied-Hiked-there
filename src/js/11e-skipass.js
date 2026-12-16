@@ -142,6 +142,7 @@ function classicCard(r) {
   meta.prepend(flag(r.c.split(",")[0]) + " ");
   if (pill) meta.append(pill);
   if (link) $("sclose").parentNode.before(link);
+  fitName(hero.querySelector("h2"));
   /* wizyty w jednej ramce */
   const first = q(".stay.ro");
   if (first) {
@@ -152,4 +153,21 @@ function classicCard(r) {
   }
   const stars = q("#sstars");
   if (stars) stars.closest(".fld").classList.add("clrate");
+}
+/* nazwa zajmuje zawsze podobne miejsce: jedna linia (do 44px), bardzo długa — dwie mniejsze */
+function fitName(h) {
+  const fit = () => {
+    if (!h.clientWidth) return;
+    h.style.whiteSpace = "nowrap";
+    h.style.fontSize = "44px";
+    let px = Math.floor((44 * h.clientWidth) / Math.max(h.scrollWidth, h.clientWidth));
+    if (px < 28) {
+      h.style.whiteSpace = "normal";
+      px = 24;
+    }
+    h.style.fontSize = px + "px";
+  };
+  fit();
+  requestAnimationFrame(fit);
+  document.fonts.ready.then(fit);
 }
