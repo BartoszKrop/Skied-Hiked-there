@@ -535,7 +535,7 @@ async function mlStart() {
         { layers: ["pm-p", "pu-p"] }
       );
     if (!f.length) {
-      emptyMapTap();
+      if (!psTap(p)) emptyMapTap();
       return;
     }
     const seen = new Map();
@@ -597,7 +597,7 @@ function mlSet(v) {
   };
 }
 /* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
-const ML_TOP = ["ps-c", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "rt-n"];
+const ML_TOP = ["ps-c", "ps-d", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "rt-n"];
 function mlRaise() {
   try {
     const order = ML.getLayersOrder(),
@@ -616,7 +616,7 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-c"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-d", "ps-c"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu", "hk", "ps"].forEach(x => {
@@ -625,7 +625,7 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-c"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-d", "ps-c"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
       ["pm", "pu", "hk", "ps"].forEach(x => {

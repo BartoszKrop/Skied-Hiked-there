@@ -1831,3 +1831,4 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 .hmhd .hmv,.hmhd .hmw{flex:none;width:32px;height:32px;padding:7px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--mute);cursor:pointer}.hmhd svg{display:block;width:100%;height:100%}
 .hmhd .hmv.on{background:#2fbf87;border-color:#2fbf87;color:#fff}.hmhd .hmw.on{background:#e8a93a;border-color:#e8a93a;color:#fff}
 .hmpop .hmhd{padding-right:0}.hmpop:has(.hmhd) .maplibregl-popup-close-button{top:-10px;right:-6px;width:22px;height:22px;line-height:18px;padding:0;border-radius:50%;background:var(--bg2);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.psp b{display:flex;align-items:center;gap:7px;padding:0;margin:0}.psp b i{flex:none;width:12px;height:12px;border-radius:50%}.psp .psb{display:block;width:100%;margin:9px 0 7px}.psp .small{color:var(--mute)}

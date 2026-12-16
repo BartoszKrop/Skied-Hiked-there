@@ -10,6 +10,9 @@ from data import load
 CELL = 0.25  # rozmiar kafelka w stopniach (ten sam w src/js/14e-pistes.js)
 COL = {"novice": 0, "easy": 1, "intermediate": 2, "advanced": 3, "expert": 3, "extreme": 3}
 RES = [(r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r.get("x") is not None]
+# ośrodki, w których trasy można oznaczać jako przejechane (pilot): ich odcinki dostają nazwę/numer i id ośrodka
+MARK = {"78e5f98d8527df7216b08962f372659abcd4f711", "fc76f378a2f19efc5228c60d97c895dde82ac2c5"}  # Sölden, Zermatt
+MARKED = [(r["id"], r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r["id"] in MARK]
 GRID = {}
 for x, y, km in RES:
     for i in range(math.floor(x) - 1, math.floor(x) + 2):
@@ -58,7 +61,7 @@ def pack(P):
 CELLS = {}
 
 
-def add(kind, col, line):
+def add(kind, col, line, label=""):
     P = [(float(c[0]), float(c[1])) for c in line]
     if len(P) < 2 or not (near(P[0]) or near(P[-1]) or near(P[len(P) // 2])):
         return
@@ -66,7 +69,11 @@ def add(kind, col, line):
     mid = P[len(P) // 2]
     key = f"{math.floor(mid[0] / CELL)}_{math.floor(mid[1] / CELL)}"
     cell = CELLS.setdefault(key, {"r": [], "l": []})
-    cell[kind].append([col, pack(P)] if kind == "r" else pack(P))
+    if kind == "l":
+        cell["l"].append(pack(P))
+        return
+    rid = next((i for i, x, y, km in MARKED if math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111 <= km), None)
+    cell["r"].append([col, pack(P), label, rid] if rid else [col, pack(P)])
 
 
 def features(src):
@@ -87,11 +94,12 @@ def main():
         if "downhill" not in (p.get("uses") or []):
             continue
         col = COL.get(p.get("difficulty"), 4)
+        label = str(p.get("ref") or p.get("name") or "")[:60]
         if g.get("type") == "LineString":
-            add("r", col, g["coordinates"])
+            add("r", col, g["coordinates"], label)
         elif g.get("type") == "MultiLineString":
             for l in g["coordinates"]:
-                add("r", col, l)
+                add("r", col, l, label)
     for f in features(lifts):
         p, g = f.get("properties") or {}, f.get("geometry") or {}
         if p.get("status") not in (None, "operating") or g.get("type") != "LineString":
