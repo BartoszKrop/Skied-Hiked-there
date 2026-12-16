@@ -67,10 +67,45 @@ const rtDone = () => {
 };
 const rtFrame = (title, sub, body) => {
   const ov = ovBox();
-  ov.innerHTML = `<div class="card hmc rtc"><button type="button" class="ovx" id="rtx" aria-label="Zamknij">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}</div>`;
-  $("rtx").onclick = rtDone;
+  ov.innerHTML = `<div class="card hmc rtc"><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}</div>`;
+  $("rtcx").onclick = rtDone;
 };
 const rtNum = (k, i, r) => ((rtFind(r, k) || {}).start && i === 0 ? "S" : i + 1);
+/* nazwy przy pinezkach: każda próbuje po prawej, po lewej, nad i pod; bez miejsca chowa się (wróci po przybliżeniu). Wybrane mają pierwszeństwo */
+function rtLabels(map, M, sel) {
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1],
+    rank = m => (sel.includes(m.x.k) ? 0 : m.x.start ? 1 : 2),
+    P = M.map(m => ({ m, p: map.project(m.x.ll), s: m.el.querySelector("span") })),
+    used = P.map(({ p }) => [p.x - 10, p.y - 10, p.x + 10, p.y + 10]);
+  P.sort((a, b) => rank(a.m) - rank(b.m)).forEach(({ m, p, s }) => {
+    if (!s) return;
+    const w = s.offsetWidth,
+      h = s.offsetHeight,
+      spots = [
+        [14, -h / 2],
+        [-14 - w, -h / 2],
+        [-w / 2, -14 - h],
+        [-w / 2, 13]
+      ],
+      at = spots.find(([dx, dy]) => !used.some(u => hit([p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h], u))) || (sel.includes(m.x.k) ? spots[0] : null);
+    s.style.visibility = at ? "" : "hidden";
+    if (!at) return;
+    const el = s.parentNode;
+    s.style.left = el.offsetWidth / 2 + at[0] + "px";
+    s.style.top = el.offsetHeight / 2 + at[1] + "px";
+    used.push([p.x + at[0], p.y + at[1], p.x + at[0] + w, p.y + at[1] + h]);
+  });
+}
+/* podkład jak na dużej mapie (kolory aplikacji, cieniowanie, bez lodowców), bez nazw szczytów i POI, które dublowałyby punkty */
+async function rtStyle() {
+  try {
+    const st = await mlDetailStyle();
+    st.layers = st.layers.filter(l => !/^(mountain_peak|poi)$/.test(l["source-layer"] || ""));
+    return st;
+  } catch (e) {
+    return "https://tiles.openfreemap.org/styles/liberty";
+  }
+}
 /* mapa z pinezkami; wybrane mają numery. Zoom ustawiany tylko raz, przy otwarciu. */
 async function rtMap(r, getSel, onPick) {
   const box = $("rtmap"),
@@ -88,7 +123,7 @@ async function rtMap(r, getSel, onPick) {
     if (B.isEmpty()) B.extend([r.x, r.y]);
     const map = new maplibregl.Map({
       container: box,
-      style: "https://tiles.openfreemap.org/styles/liberty",
+      style: await rtStyle(),
       bounds: B,
       fitBoundsOptions: { padding: 36, maxZoom: 13 },
       attributionControl: { compact: true },
@@ -108,16 +143,19 @@ async function rtMap(r, getSel, onPick) {
       new maplibregl.Marker({ element: el }).setLngLat(x.ll).addTo(map);
       return { x, el };
     });
-    draw = () =>
+    draw = () => {
       M.forEach(({ x, el }) => {
         const i = getSel().indexOf(x.k);
         /* classList, nie className: MapLibre trzyma pinezkę w miejscu własnymi klasami */
         el.classList.add("rtpin");
         el.classList.toggle("on", i >= 0);
         el.classList.toggle("st", !!x.start);
-        el.innerHTML = `<i>${i >= 0 ? i + 1 : ""}</i>${i >= 0 || x.start ? `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>` : ""}`;
+        el.innerHTML = `<i>${i >= 0 ? i + 1 : ""}</i><span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
       });
+      rtLabels(map, M, getSel());
+    };
     draw();
+    map.on("move", () => rtLabels(map, M, getSel()));
   } catch (e) {
     box.innerHTML = `<div class="small" style="padding:12px">Nie udało się wczytać mapy. Punkty można dodać z listy.</div>`;
   }
