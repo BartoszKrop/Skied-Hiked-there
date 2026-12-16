@@ -1317,9 +1317,8 @@ function sunTag(lat, lon, cls) {
     ? `<span class="${cls}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${esc(tr("Zachód"))} ${t}</span>`
     : "";
 }
-/* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Czas w strefie urządzenia, więc dla miejsc z odległej strefy nic nie pokazujemy */
+/* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Godzina zawsze według zegara telefonu (decyzja właściciela) */
 function sunset(lat, lon, now = new Date()) {
-  if (Math.abs(-now.getTimezoneOffset() / 60 - lon / 15) > 2.5) return "";
   const R = Math.PI / 180,
     n = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12) / 864e5 - 10957.5),
     J = n - lon / 360,
