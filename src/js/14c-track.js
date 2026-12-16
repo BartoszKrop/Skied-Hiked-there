@@ -178,12 +178,14 @@ async function openHubMap(r, focus) {
   const ix = [],
     hs = (r.hikes || []).filter((h, k) => (onMap(h) ? ix.push(k) : 0)),
     ov = ovBox(),
-    v = visits[r.id] || {},
     total = (r.hikes || []).filter(h => h && !h.del && (MAP_LINKS || !isLink(h))).length;
   if (!hs.length) return;
   trasyLoad();
   const dk = h => Math.max(0, DIFF.indexOf(h.d)),
-    st = i => (v.done && v.done[ix[i]] ? "v" : v.hp && v.hp[ix[i]] ? "p" : ""),
+    st = i => {
+      const v = visits[r.id] || {};
+      return v.done && v.done[ix[i]] ? "v" : v.hp && v.hp[ix[i]] ? "p" : "";
+    },
     HM = { f: -1, sel: -1 };
   const inCH = r.x > 5.9 && r.x < 10.6 && r.y > 45.8 && r.y < 47.9,
     SW = l => ({
@@ -309,6 +311,18 @@ async function openHubMap(r, focus) {
       labs.forEach((l, k) => l.el.classList.toggle("on", k === i));
       document.querySelectorAll("#hml .hmr").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
     };
+    /* po zaznaczeniu z mapy: punkty i lista pod mapą */
+    const paint = () => {
+      labs.forEach((l, k) => (l.el.firstChild.outerHTML = pinHtml(hs[k], k)));
+      document.querySelectorAll("#hml .hmr").forEach(x => {
+        const k = +x.dataset.i;
+        x.querySelector(".hmp").outerHTML = pinHtml(hs[k], k);
+        const o = x.querySelector(".hms");
+        if (o) o.remove();
+        if (st(k))
+          x.insertAdjacentHTML("beforeend", st(k) === "v" ? `<span class="hms ok">✓ ${tr("Byłem")}</span>` : `<span class="hms pl">${tr("Planuję")}</span>`);
+      });
+    };
     const show = (i, fly) => {
       const h = hs[i];
       if (pop) pop.remove();
@@ -318,12 +332,23 @@ async function openHubMap(r, focus) {
       pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "280px", className: "hmpop" })
         .setLngLat(h.ll)
         .setHTML(
-          `<div class="hmpc"><b>${i + 1}. ${esc(h.n)}</b><span class="hkm"><span class="d${dk(h)} hdf">${esc(h.d || "")}</span>${h.t ? `<span class="hkti">${IC.clock}${esc(h.t)}</span>` : ""}${st(i) === "v" ? `<span class="hms ok">✓ Byłem</span>` : st(i) === "p" ? `<span class="hms pl">Planuję</span>` : ""}</span>${h.o ? `<p>${esc(descTr(h.o) || h.o)}</p>` : ""}${h.sk ? `<p class="hmsk">${esc(h.sk)}</p>` : ""}<div class="hmpa"><button type="button" class="btn sm pri hmgo">Szczegóły</button><a class="btn sm" href="${nav}" target="_blank" rel="noopener">Dojazd ↗</a></div></div>`
+          `<div class="hmpc"><b>${i + 1}. ${esc(h.n)}</b><span class="hkm"><span class="d${dk(h)} hdf">${esc(h.d || "")}</span>${h.t ? `<span class="hkti">${IC.clock}${esc(h.t)}</span>` : ""}${st(i) === "v" ? `<span class="hms ok">✓ Byłem</span>` : st(i) === "p" ? `<span class="hms pl">Planuję</span>` : ""}</span>${!RO && curId === r.id ? `<span class="hmact"><button type="button" class="btn sm hmv${st(i) === "v" ? " on" : ""}">✓ Byłem</button><button type="button" class="btn sm hmw${st(i) === "p" ? " on" : ""}">Planuję</button></span>` : ""}${h.o ? `<p>${esc(descTr(h.o) || h.o)}</p>` : ""}${h.sk ? `<p class="hmsk">${esc(h.sk)}</p>` : ""}<div class="hmpa"><button type="button" class="btn sm pri hmgo">Szczegóły</button><a class="btn sm" href="${nav}" target="_blank" rel="noopener">Dojazd ↗</a></div></div>`
         )
         .addTo(map);
       pop.on("close", () => {
         if (HM.sel === i) mark(-1);
       });
+      const tick = (sel, fn) => {
+        const x = pop.getElement().querySelector(sel);
+        if (x)
+          x.onclick = () => {
+            fn(ix[i]);
+            paint();
+            show(i);
+          };
+      };
+      tick(".hmv", toggleHike);
+      tick(".hmw", togglePlanHike);
       const go = pop.getElement().querySelector(".hmgo");
       if (go) go.onclick = () => openOnCard(i);
       if (fly) map.easeTo({ center: h.ll, zoom: Math.max(map.getZoom(), 12), offset: [0, -70], duration: 400 });

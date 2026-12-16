@@ -16,9 +16,12 @@ function skiPass(r, v) {
   const sh = $("sheet"),
     on = MODE === "w" && !RO && skipassOn();
   sh.classList.toggle("sp", on);
-  sh.classList.toggle("cl", !on && MODE === "w" && !RO);
+  const summer = MODE === "s" && !RO && !sh.classList.contains("trv");
+  sh.classList.toggle("cl", summer || (!on && MODE === "w" && !RO));
+  sh.classList.toggle("sm", summer);
   if (!on) {
-    if (MODE === "w" && !RO) classicCard(r);
+    if (summer) summerCard(r);
+    else if (MODE === "w" && !RO) classicCard(r);
     return;
   }
   if (SPID !== r.id) {
@@ -173,4 +176,88 @@ function fitName(h) {
   fit();
   requestAnimationFrame(fit);
   document.fonts.ready.then(fit);
+}
+/* karta lata: nagłówek jak zimą, mapka z punktami (klik = pełna mapa), krótki opis, link na dole */
+function summerCard(r) {
+  const sh = $("sheet"),
+    q = s => sh.querySelector(s),
+    nav = q(".snav"),
+    hero = q(".hero"),
+    desc = hero.nextElementSibling,
+    row = q(".hkmap") && q(".hkmap").parentNode,
+    link = q("a.offl");
+  if (nav) nav.append(hero.querySelector(".hbtns"));
+  hero.querySelector(".meta").prepend(flag(r.c.split(",")[0]) + " ");
+  fitName(hero.querySelector("h2"));
+  const mm = miniMap(r);
+  if (mm) hero.after(mm);
+  if (desc && !desc.classList.length) {
+    desc.className = "smdesc";
+    desc.onclick = () => desc.classList.toggle("open");
+  }
+  if (link) {
+    link.classList.add("offs");
+    link.removeAttribute("style");
+    $("sclose").parentNode.before(link);
+  }
+  if (row) row.remove();
+}
+/* jedna mapka na miejsce, przenoszona między przerysowaniami karty (bez nowego WebGL po każdym kliknięciu) */
+let MINI = null;
+function miniMap(r) {
+  const hs = [];
+  (r.hikes || []).forEach((h, i) => {
+    if (onMap(h)) hs.push({ h, i });
+  });
+  if (!hs.length) return null;
+  if (!MINI || MINI.id !== r.id) {
+    if (MINI && MINI.map) MINI.map.remove();
+    const el = document.createElement("div"),
+      box = document.createElement("div"),
+      hint = document.createElement("span");
+    el.className = "minimap";
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", tr("Otwórz mapę"));
+    box.className = "mmbox";
+    hint.className = "mmhint";
+    hint.textContent = "⤢ " + tr("Powiększ");
+    el.append(box, hint);
+    el.onclick = () => openHubMap(byId[curId]);
+    el.onkeydown = e => {
+      if (e.key === "Enter") el.onclick();
+    };
+    const M = { id: r.id, el, map: null, pins: [] };
+    MINI = M;
+    M.pins = hs.map((x, n) => {
+      const p = document.createElement("i");
+      p.className = "hmp d" + Math.max(0, DIFF.indexOf(x.h.d));
+      p.textContent = n + 1;
+      return { el: p, i: x.i, ll: x.h.ll };
+    });
+    mlLoad()
+      .then(() => {
+        if (MINI !== M) return;
+        const B = new maplibregl.LngLatBounds();
+        M.pins.forEach(p => B.extend(p.ll));
+        if (r.x != null) B.extend([r.x, r.y]);
+        M.map = new maplibregl.Map({
+          container: box,
+          style: "https://tiles.openfreemap.org/styles/liberty",
+          bounds: B,
+          fitBoundsOptions: { padding: 30, maxZoom: 13 },
+          interactive: false,
+          attributionControl: { compact: true }
+        });
+        M.pins.forEach(p => new maplibregl.Marker({ element: p.el }).setLngLat(p.ll).addTo(M.map));
+      })
+      .catch(() => el.classList.add("off"));
+  }
+  const v = visits[r.id] || {};
+  MINI.pins.forEach(p => {
+    p.el.classList.toggle("ok", !!(v.done && v.done[p.i]));
+    p.el.classList.toggle("pl", !!(v.hp && v.hp[p.i]));
+  });
+  requestAnimationFrame(() => MINI.map && MINI.map.resize());
+  return MINI.el;
 }
