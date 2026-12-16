@@ -202,6 +202,16 @@ function summerCard(r) {
   }
   if (row) row.remove();
 }
+/* kadr mapki: tylko skupisko punktów; dalekie pojedyncze zostają poza kadrem (widać je na pełnej mapie) */
+function miniCore(L) {
+  if (L.length < 3) return L;
+  const mid = k => L.map(p => p[k]).sort((a, b) => a - b)[Math.floor(L.length / 2)],
+    c = [mid(0), mid(1)],
+    d = L.map(p => pinKm(p, c)),
+    lim = Math.max(3, 2.2 * d.slice().sort((a, b) => a - b)[Math.floor((L.length - 1) * 0.6)]),
+    core = L.filter((p, i) => d[i] <= lim);
+  return core.length ? core : L;
+}
 /* jedna mapka na miejsce, przenoszona między przerysowaniami karty (bez nowego WebGL po każdym kliknięciu) */
 let MINI = null;
 function miniMap(r) {
@@ -239,13 +249,12 @@ function miniMap(r) {
       .then(() => {
         if (MINI !== M) return;
         const B = new maplibregl.LngLatBounds();
-        M.pins.forEach(p => B.extend(p.ll));
-        if (r.x != null) B.extend([r.x, r.y]);
+        miniCore(M.pins.map(p => p.ll)).forEach(ll => B.extend(ll));
         M.map = new maplibregl.Map({
           container: box,
           style: "https://tiles.openfreemap.org/styles/liberty",
           bounds: B,
-          fitBoundsOptions: { padding: 30, maxZoom: 13 },
+          fitBoundsOptions: { padding: 24, maxZoom: 14 },
           interactive: false,
           attributionControl: { compact: true }
         });
