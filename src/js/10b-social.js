@@ -632,7 +632,7 @@ function friendsCard() {
     : "";
   const me = store.authed && store.prof && store.prof.username,
     mine = me
-      ? `<div class="fme"><div class="fmt frc go" data-go="${esc(me)}">${fAv(me)}<div class="nbd"><div class="fnm">@${esc(me)}</div><div class="tm">Mój profil</div></div></div><div class="fmt go" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mapy</div><div class="tm">${store.prof.is_public === false ? "Tylko zaakceptowani" : navigator.share ? "Wyślij znajomym" : "Skopiuj"}</div></div></div></div>`
+      ? `<div class="fme"><div class="fmt frc go" data-go="${esc(me)}">${fAv(me)}<div class="nbd"><div class="fnm">@${esc(me)}</div><div class="tm">Mój profil</div></div></div><div class="fmt go fshl" id="fshare"><div class="fnm">Link do mapy</div></div></div>`
       : "";
   const ing = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
     ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
