@@ -630,17 +630,20 @@ function friendsCard() {
   const nowe = nN
     ? `<div class="sech" style="margin-top:0">Nowe · ${nN}</div><div class="nlist fnew">${nw.req.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`, "prosi o możliwość obserwowania Cię")).join("")}${nw.fol.map(u => fRow(u, F.includes(u) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj też</button>`, "zaczął(a) Cię obserwować", true)).join("")}</div>`
     : "";
+  const me = store.authed && store.prof && store.prof.username,
+    mine = me
+      ? `<div class="fme"><div class="fmt frc go" data-go="${esc(me)}">${fAv(me)}<div class="nbd"><div class="fnm">@${esc(me)}</div><div class="tm">Mój profil</div></div></div><div class="fmt go" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mapy</div><div class="tm">${store.prof.is_public === false ? "Tylko zaakceptowani" : navigator.share ? "Wyślij znajomym" : "Skopiuj"}</div></div></div></div>`
+      : "";
   const ing = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
     ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
-    ${store.authed && store.prof && store.prof.username ? fRow(store.prof.username, "", esc(tr("Mój profil")), true) : ""}
     <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm pri" id="fsgo">Szukaj</button></div>
-    <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji właściciela.</div>
+    <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji.</div>
     <div id="fsres" class="nlist"></div>
-    ${store.authed && store.prof && store.prof.username ? `<div class="nrow go fshr" id="fshare"><span class="nic nt">${IC.link}</span><div class="nbd"><div class="fnm">Link do mojej mapy</div><div class="tm">${store.prof.is_public === false ? "Konto prywatne: mapę zobaczą tylko zaakceptowani" : navigator.share ? "Wyślij i pokaż znajomym, gdzie byłeś" : "Skopiuj i pokaż znajomym, gdzie byłeś"}</div></div><span class="fbt" style="color:var(--mute)">${IC.share}</span></div>` : ""}
-    ${sugHtml()}
-    <div class="sech">Obserwujesz</div><div class="nlist">
+    ${mine}
+    <div class="nlist fflw">
     ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
-    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
+    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}
+    ${sugHtml()}`;
   const ers = `<div class="sech" style="margin-top:4px">Obserwujący</div><div class="nlist">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
   return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
