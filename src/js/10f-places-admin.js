@@ -144,6 +144,7 @@ function openAddHike(r, pre) {
   $("ahsave").onclick = async () => {
     const m = $("ahm"),
       h = { n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: "" };
+    if (p.ll) h.ll = p.ll;
     if (p.rt) {
       h.rt = p.rt;
       if (!/ – | - |→/.test(h.n)) h.own = 1;
@@ -488,6 +489,11 @@ function openAddSummer(q, rr) {
     $("adpts").innerHTML = L.length
       ? `<div class="fld"><label>PUNKTY NA TRASIE (OPCJONALNIE)</label><div class="members" style="max-height:130px;overflow:auto">${L.map((n, i) => `<button type="button" class="m${picked.has(n) ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("")}</div></div>`
       : "";
+    if (kind === "p" && place) {
+      $("adpts").innerHTML = `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML(place)}</div>`;
+      $("xyres").textContent = "";
+      xyWire(() => $("adn").value.trim(), place).show();
+    }
     $("adpts")
       .querySelectorAll("[data-i]")
       .forEach(
@@ -567,6 +573,12 @@ function openAddSummer(q, rr) {
       return;
     }
     const h = { n, d, t: "", o: "", s: "" };
+    const c = kind === "p" && $("xyy") ? xyRead() : null;
+    if (c === false) {
+      m.textContent = tr("Popraw współrzędne (np. 46.02 i 7.74).");
+      return;
+    }
+    if (c) h.ll = [c.x, c.y];
     /* trasa w hubie z podziałem (albo z wybranymi punktami) trafia do zakładki Trasy */
     if (place && kind === "r" && (picked.size || place.hikes.some(x => x.rt))) h.rt = [...picked];
     if (h.rt && !/ – | - |→/.test(n)) h.own = 1; /* nazwa własna, nie „A – B” */
@@ -583,7 +595,8 @@ function openAddSummer(q, rr) {
         m.textContent = tr("Dodano ✓");
       } else {
         const rt = h.rt && h.rt.length ? "#rt:" + encodeURIComponent(JSON.stringify(h.rt)) + " " : "";
-        let note = place ? "#id:" + place.id + " · " + rt + "(" + what + ") szlak: " + [n, d].join("; ") : "nowy " + what + ": " + n + "; " + d;
+        const at = h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + " " : "";
+        let note = place ? "#id:" + place.id + " · " + at + rt + "(" + what + ") szlak: " + [n, d].join("; ") : "nowy " + what + ": " + n + "; " + d;
         if (note.length > 500) note = note.replace(rt, "");
         const ins = await store.sb.from("suggestions").insert({
           user_id: store.uid,
@@ -986,7 +999,8 @@ async function openAdmin() {
             const mr = /#rt:(\S+)/.exec(x.note || "");
             if (mr) rt = JSON.parse(decodeURIComponent(mr[1]));
           } catch (e) {}
-          openAddHike(rr, { n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), rt, sid: x.id });
+          const mc = /#xy:(-?[\d.]+),(-?[\d.]+)/.exec(x.note || "");
+          openAddHike(rr, { n: q[0], d: q[1], t: q[2], o: q.slice(3).join("; "), rt, ll: mc ? [+mc[2], +mc[1]] : null, sid: x.id });
         })
     );
     box.querySelectorAll(".adok").forEach(
