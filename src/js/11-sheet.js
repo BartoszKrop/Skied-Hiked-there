@@ -1308,7 +1308,7 @@ function trvHead(r, v, i) {
           ? [pill("▲ " + hgt + " m", "", "wysokość")]
           : [])
     ].join("");
-  const sunPill = sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "trvp");
+  const sunPill = sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "trvp", true);
   const extra = [h.sk ? esc(h.sk) : "", CT[h.ct] ? esc(CT[h.ct]) : ""].filter(Boolean).join(" · "),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
   return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="sp"></span><span class="small">${pos + 1} / ${L.length}</span></div>
@@ -1317,10 +1317,10 @@ function trvHead(r, v, i) {
 <div class="trvpl">${pills}${sunPill}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
 }
 /* zachód jako mały znacznik: ikona w stylu pozostałych + godzina */
-function sunTag(lat, lon, cls) {
+function sunTag(lat, lon, cls, bare) {
   const t = sunset(lat, lon);
   return t
-    ? `<span class="${cls}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${esc(tr("Zachód"))} ${t}</span>`
+    ? `<span class="${cls}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${bare ? "" : esc(tr("Zachód")) + " "}${t}</span>`
     : "";
 }
 /* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Godzina zawsze według zegara telefonu (decyzja właściciela) */
