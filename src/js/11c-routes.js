@@ -24,7 +24,12 @@ function rtPool(r) {
     .map(({ h, i }) => ({ k: h.on || h.n, n: h.n, ll: h.ll && h.ll.length === 2 ? h.ll : null, i }));
   return S.concat(P);
 }
-const rtFind = (r, k) => rtPool(r).find(x => x.k === k);
+/* własna pinezka (np. parking): klucz „!lon,lat”, nie jest punktem huba i nie liczy się do zaliczonych */
+const rtOwn = k => {
+  const ll = k.slice(1).split(",").map(Number);
+  return { k, n: "Moja pinezka", ll, start: true, own: true };
+};
+const rtFind = (r, k) => (k && k[0] === "!" ? rtOwn(k) : rtPool(r).find(x => x.k === k));
 const rtName = (r, p) => {
   const N = p.map(k => ((rtFind(r, k) || {}).n || k.replace(/^@/, "")).replace(/\s*\([^)]*\)/g, ""));
   return N.length > 1 ? N[0] + " → " + N[N.length - 1] : N[0] || "Nowa trasa";
@@ -107,7 +112,7 @@ async function rtStyle() {
   }
 }
 /* mapa z pinezkami; wybrane mają numery. Zoom ustawiany tylko raz, przy otwarciu. */
-async function rtMap(r, getSel, onPick) {
+async function rtMap(r, getSel, onPick, edit) {
   const box = $("rtmap"),
     pool = rtPool(r).filter(x => x.ll);
   if (!box) return () => {};
@@ -131,7 +136,7 @@ async function rtMap(r, getSel, onPick) {
       pitchWithRotate: false
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    const M = pool.map(x => {
+    const mk = (x, drag) => {
       const el = document.createElement("button");
       el.type = "button";
       el.title = x.n;
@@ -140,10 +145,22 @@ async function rtMap(r, getSel, onPick) {
         e.stopPropagation();
         onPick(x.k);
       };
-      new maplibregl.Marker({ element: el }).setLngLat(x.ll).addTo(map);
-      return { x, el };
-    });
+      const marker = new maplibregl.Marker({ element: el, draggable: drag }).setLngLat(x.ll).addTo(map);
+      if (drag) marker.on("dragend", () => edit.move(x.k, marker.getLngLat()));
+      return { x, el, marker };
+    };
+    const M = pool.map(x => mk(x, false));
+    if (edit) map.on("click", e => edit.place(e.lngLat));
     draw = () => {
+      /* własne pinezki dochodzą i znikają razem z listą trasy */
+      for (let i = M.length - 1; i >= 0; i--)
+        if (M[i].x.own && !getSel().includes(M[i].x.k)) {
+          M[i].marker.remove();
+          M.splice(i, 1);
+        }
+      getSel()
+        .filter(k => k[0] === "!" && !M.some(m => m.x.k === k))
+        .forEach(k => M.push(mk(rtOwn(k), !!edit)));
       M.forEach(({ x, el }) => {
         const i = getSel().indexOf(x.k);
         /* classList, nie className: MapLibre trzyma pinezkę w miejscu własnymi klasami */
@@ -167,7 +184,7 @@ function rtBuild(r, p, id) {
     id ? "Edytuj trasę" : "Nowa trasa",
     "Klikaj punkty w kolejności (mapa albo wyszukiwarka)",
     `<div id="rtmap" class="rtmap"></div>
-<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><div id="rtres"></div><div id="rtsel"></div>
+<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><button type="button" class="btn sm" id="rtpin">📍 Postaw własną pinezkę</button><div id="rtres"></div><div id="rtsel"></div>
 <div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ↗</a></div>`
   );
   /* telefon: cały ekran; komputer: mapa obok listy */
@@ -178,6 +195,32 @@ function rtBuild(r, p, id) {
     if (RTD.p.length >= RT_MAX) return toast("Najwięcej " + RT_MAX + " punktów");
     RTD.p.push(k);
     list();
+  };
+  /* pinezka: po włączeniu następne stuknięcie w mapę dodaje punkt; bez startu trafia na początek */
+  let placing = false;
+  const ownKey = ll => "!" + ll.lng.toFixed(5) + "," + ll.lat.toFixed(5);
+  const pinMode = on => {
+    placing = on;
+    $("rtpin").classList.toggle("pri", on);
+    $("rtpin").textContent = on ? "Stuknij w mapę (lub tu, by anulować)" : "📍 Postaw własną pinezkę";
+  };
+  $("rtpin").onclick = () => pinMode(!placing);
+  const edit = {
+    place: ll => {
+      if (!placing) return;
+      pinMode(false);
+      if (RTD.p.length >= RT_MAX) return toast("Najwięcej " + RT_MAX + " punktów");
+      const first = RTD.p.length && rtFind(r, RTD.p[0]);
+      if (first && !first.start) {
+        RTD.p.unshift(ownKey(ll));
+        list();
+      } else add(ownKey(ll));
+    },
+    move: (k, ll) => {
+      const n = ownKey(ll);
+      RTD.p = RTD.p.map(x => (x === k ? n : x));
+      list();
+    }
   };
   const found = () => {
     const q = norm($("rtq").value.trim()),
@@ -204,7 +247,7 @@ function rtBuild(r, p, id) {
     $("rtsel").innerHTML =
       P.map((k, i) => {
         const x = rtFind(r, k);
-        return `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "punkt" : "punkt bez pinezki"}</small></span><button type="button" data-up="${i}" aria-label="Przesuń wyżej"${i ? "" : " disabled"}>↑</button><button type="button" data-del="${i}" aria-label="Usuń">✕</button></div>`;
+        return `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.own ? "przeciągnij na mapie, żeby poprawić" : x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "punkt" : "punkt bez pinezki"}</small></span><button type="button" data-up="${i}" aria-label="Przesuń wyżej"${i ? "" : " disabled"}>↑</button><button type="button" data-del="${i}" aria-label="Usuń">✕</button></div>`;
       }).join("") +
       `<div class="rtfoot"><span class="small">${P.length} z ${RT_MAX}${noll ? " · " + noll + " bez pinezki pominie Mapy.com" : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`;
     $("rtsel")
@@ -248,7 +291,10 @@ function rtBuild(r, p, id) {
     rtView(r, t.id);
   };
   list();
-  rtMap(r, () => RTD.p, add).then(f => (redraw = f));
+  rtMap(r, () => RTD.p, add, edit).then(f => {
+    redraw = f;
+    redraw();
+  });
 }
 function rtView(r, id) {
   const t = rtList(r.id).find(x => x.id === id);
