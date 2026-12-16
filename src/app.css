@@ -1643,8 +1643,6 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 .trvback{display:inline-flex;align-items:center;gap:6px;min-width:0;background:var(--glass2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px 7px 11px;font:600 14px var(--fb);cursor:pointer}
 .trvback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
 .trvh .hero{margin-bottom:4px}
-.trvt{flex-wrap:wrap}.trvt .tile{flex:1 1 30%;min-width:96px}.trvt .tile b .hdf{font-size:12px}
-.trva{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.trva .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-width:0}
 .trvnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
 .trvnav .btn:only-child{grid-column:1/-1}
 .trvnav .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;font-size:13.5px;min-width:0}
@@ -1654,7 +1652,6 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 #sheet.trv .hike.hk2.op .hkn{text-decoration:none;cursor:default}
 
 /* strona szlaku: rozwinięcie (v584) */
-.trvline{height:4px;border-radius:4px;margin:2px 0 10px;opacity:.9}.trvline.d0{background:#2fbf87}.trvline.d1{background:#e8a93a}.trvline.d2{background:#e0566a}
 .trvst{font-weight:700}.trvst.ok{color:#1d9e6b}.trvst.pl{color:#c98a12}
 .trvmapw{position:relative;margin:12px 0 2px;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:170px;background:var(--bg2)}
 #trvmap{position:absolute;inset:0;cursor:pointer}
@@ -1666,11 +1663,6 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 .trvhint{margin-top:8px;color:var(--mute)}
 #sheet.trv .trvsec .hops{margin:0}
 .trvx{margin:8px 2px 0;font-size:13.5px;color:var(--mute)}
-/* kafelki jako jeden pasek liczb z liniami, bez osobnych pudełek */
-#sheet.trv .trvt{gap:14px 0;border-bottom:1px solid var(--line);padding:4px 0 12px}
-#sheet.trv .trvt .tile{background:none;border:0;border-radius:0;box-shadow:none;padding:0 14px;min-width:92px}
-#sheet.trv .trvt .tile+.tile{border-left:1px solid var(--line)}
-#sheet.trv .trvt .tile:first-child{padding-left:2px}
 #sheet.trv .hops .frh{font:700 16px var(--fb);color:var(--text);margin-bottom:6px}
 .trvnone .small+.small{line-height:1.45}
 .trvoth{margin-top:16px}.trvoth .sh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.trvoth .sh b{font:700 16px var(--fb)}
@@ -1751,12 +1743,7 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 #sheet.trv .hike.hk2 .hkd{font-size:15px;line-height:1.55}
 #sheet.trv .trvsec{padding-left:0;padding-right:0}
 #sheet.trv .trvsec:has(.tk2){border-top:0;margin-top:6px;padding-top:0}
-#sheet.trv .hike.hk2 .trvsec .tk2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;flex-direction:row}
-#sheet.trv .trvsec .tick{min-height:44px;font-size:15px;font-weight:700;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0}
-#sheet.trv .trvhint{margin:8px 0 10px;font-size:13px}
 #sheet.trv .hops .frh{font:700 18px var(--fb);margin-bottom:8px}
-#sheet.trv .trvt .tile b{display:flex;align-items:center;min-height:32px}
-.trva .btn{min-height:44px;font-size:15px}
 .trvnav{margin:16px 0 4px}
 .trvnav .btn{font-size:14px}.trvnav .btn small{font-size:12px}
 .trvoth{margin-top:24px}
@@ -1764,3 +1751,31 @@ body.wide #outs:not(:has(.card)){max-width:820px;margin-left:auto;margin-right:a
 .trvoth .hmr b{font-size:15px;font-weight:600}
 .fmt.fshl{justify-content:center;font-size:13.5px}
 .trvoth .hmr{padding-left:0;padding-right:0}
+
+/* strona szlaku (v656): nagłówek bez kafelka z flagą, statystyki jako pigułki, Byłem/Planuję zaraz po opisie, akcje pomocnicze w jednym rzędzie, zębatka w górnym pasku */
+.trvbar .sp{flex:1}.trvbar{gap:8px;justify-content:flex-start}
+.trvbar .hkgear{width:34px;height:34px;padding:0;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}.trvbar .hkgear .ic{width:17px;height:17px}
+.trvt2{margin:0 0 4px;font:700 28px/1.05 var(--fd);letter-spacing:.01em;text-transform:uppercase;color:var(--text);text-wrap:balance}
+.trvsub{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}.trvsub .fl{font-size:17px;line-height:1}
+.trvpl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 16px}
+.trvp{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font:600 14px var(--fb);color:var(--text);white-space:nowrap}
+.trvp .ic{width:15px;height:15px;color:var(--mute)}.trvp .st{color:#c98a12}.trvp .st.mu{color:var(--mute);opacity:.6}.trvp s{text-decoration:none;font-weight:500;color:var(--mute);font-size:12.5px}
+.trvp u,.trvdot u{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;text-decoration:none}
+.cap{display:inline-block}.cap::first-letter{text-transform:uppercase}
+.trvp.p0{background:rgba(56,224,160,.15);border-color:rgba(56,224,160,.35);color:#6ff0bb}.trvp.p1{background:rgba(255,198,92,.15);border-color:rgba(255,198,92,.35);color:#ffd27f}.trvp.p2{background:rgba(255,111,125,.16);border-color:rgba(255,111,125,.35);color:#ff97a2}
+body.light .trvp.p0{background:rgba(15,158,114,.13);border-color:rgba(15,158,114,.3);color:#0a7a56}body.light .trvp.p1{background:rgba(184,116,0,.13);border-color:rgba(184,116,0,.3);color:#8a5600}body.light .trvp.p2{background:rgba(209,56,74,.11);border-color:rgba(209,56,74,.3);color:#b02a3b}
+.trvdot{display:inline-flex;align-items:center;gap:6px}.trvdot.p0{color:#2fbf87}.trvdot.p1{color:#e8a93a}.trvdot.p2{color:#e0566a}.trvdot .cap{color:var(--mute)}
+.trvom{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mute);margin-top:3px}
+#sheet.trv .hike.hk2 .trvsec .tk2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;flex-direction:row;margin-top:16px}
+#sheet.trv .trvsec .tick{min-height:46px;border-radius:13px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;border:1px solid rgba(56,224,160,.35);background:rgba(56,224,160,.15);color:#6ff0bb}
+#sheet.trv .trvsec .tick.plan{border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.15);color:#ffd27f}
+body.light #sheet.trv .trvsec .tick{border-color:rgba(15,158,114,.3);background:rgba(15,158,114,.13);color:#0a7a56}body.light #sheet.trv .trvsec .tick.plan{border-color:rgba(184,116,0,.3);background:rgba(184,116,0,.13);color:#8a5600}
+#sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transparent;color:#05241a}#sheet.trv .trvsec .tick.plan.pon{background:#ffc65c;border-color:transparent;color:#2b1d03}
+.trvpills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+#sheet.trv .trvpills>*{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;min-height:0;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:600 13px var(--fb);text-decoration:none;cursor:pointer;box-shadow:none}
+#sheet.trv .trvpills .ic{width:15px;height:15px;color:var(--mute)}
+.trvnav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0;margin:22px 0 4px}
+.trvnav .btn{background:none;border:0;border-radius:0;padding:12px 0;box-shadow:none;min-height:0}.trvnav .btn+.btn{border-left:1px solid var(--line);padding-left:14px}.trvnav .btn:first-child{padding-right:14px}
+.trvnav .btn b,.trvnav .btn span{font-size:14px;font-weight:600}
+.trvbar .hkgear{border:1px solid var(--line);background:var(--glass2);color:var(--text);box-shadow:none;outline:0}
+body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transparent;color:#05241a}body.light #sheet.trv .trvsec .tick.plan.pon{background:#ffc65c;border-color:transparent;color:#2b1d03}

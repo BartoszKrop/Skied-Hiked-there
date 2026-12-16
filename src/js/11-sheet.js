@@ -516,10 +516,11 @@ function renderSheet0() {
               ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small frh">Opinie</div><div class="small">Nikt jeszcze nie napisał opinii o tym szlaku. Zaznacz „Byłem”, oceń go i dodaj notatkę, a pojawi się tutaj.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
               : "";
           if (trvOn && !RO) {
+            const trvA = `<div class="trvpills">${onMap(h) ? `<button type="button" onclick="openHubMap(byId[curId], ${i})">${IC.map} Mapa</button>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
             const ops =
               hikeOpsHtml(r, i, hk) ||
               `<div class="hops trvnone"><div class="small frh">Opinie</div><div class="small">Nikt jeszcze nie napisał opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${dateTxt}${noteUi}${d ? "" : `<div class="small trvhint">Zaznacz „Byłem”, żeby dodać ocenę i notatkę.</div>`}${acts}</div><div class="trvsec">${frH}${ops}</div></div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${dateTxt}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div></div></div>`;
           }
           return (
             sh +
@@ -641,6 +642,7 @@ function renderSheet0() {
         : ""
     }
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
+  if (trvOn) trvFix();
   $("sclose").onclick = closeSheet;
   {
     const hc = $("hclose");
@@ -1251,26 +1253,36 @@ function trvHead(r, v, i) {
     hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
     CT = { j: "Jezioro", w: "Wodospad", k: "Kanion / skały", p: "Park narodowy" },
     q = RATEH[r.id] && RATEH[r.id][i],
-    tile = (b, l) => `<div class="tile"><b>${b}</b><span>${l}</span></div>`;
+    pill = (t, c = "", ti = "") => `<span class="trvp ${c}"${ti ? ` title="${ti}"` : ""}>${t}</span>`;
   trasyLoad();
   const T = trasa(r, h),
-    tiles = [
-      tile(`<span class="d${dfi} hdf">${esc(h.d || "–")}</span>`, "trudność"),
-      tile(esc(h.t || "–"), "czas"),
+    pills = [
+      pill(`<u></u><span class="cap">${esc(h.d || "–")}</span>`, "p" + dfi, "trudność"),
+      h.t ? pill(IC.clock + esc(h.t), "", "czas") : "",
+      pill(q && q.n ? `<b class="st">★</b>${fmtAvg(q.a)} <s>(${q.n})</s>` : `<b class="st mu">★</b><s>brak ocen</s>`, "", "ocena"),
       ...(T
-        ? [tile(String(T.km).replace(".", ",") + " km", "długość"), tile("↑ " + T.up + " m", "podejście"), tile(T.mx + " m", "najwyższy punkt")]
+        ? [
+            pill(String(T.km).replace(".", ",") + " km", "", "długość"),
+            pill("↑ " + T.up + " m", "", "podejście"),
+            pill("▲ " + T.mx + " m", "", "najwyższy punkt")
+          ]
         : hgt
-          ? [tile(hgt + " m", "wysokość")]
-          : []),
-      ...(q && q.n ? [tile(`★ ${fmtAvg(q.a)}`, plur(q.n, "ocena", "oceny", "ocen"))] : [])
+          ? [pill("▲ " + hgt + " m", "", "wysokość")]
+          : [])
     ].join("");
-  const extra = [h.sk ? esc(h.sk) : "", CT[h.ct] ? esc(CT[h.ct]) : ""].filter(Boolean).join(" · ");
-  const url = trvUrl(r, i),
+  const extra = [h.sk ? esc(h.sk) : "", CT[h.ct] ? esc(CT[h.ct]) : ""].filter(Boolean).join(" · "),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
-  return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="small">${pos + 1} / ${L.length}</span></div>
-<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${h.n.length > 26 ? "hl2" : h.n.length > 16 ? "hl1" : ""}">${esc(h.n)}</h2><div class="meta">Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div></div></div><div class="trvline d${dfi}"></div>
-<div class="tiles trvt">${tiles}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}
-<div class="trva">${onMap(h) ? `<button type="button" class="btn" onclick="openHubMap(byId[curId], ${i})">${IC.pin} Mapa</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">Dojazd ↗</a>${url ? `<button type="button" class="btn" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}</div></div>`;
+  return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="sp"></span><span class="small">${pos + 1} / ${L.length}</span></div>
+<h2 class="trvt2">${esc(h.n)}</h2>
+<div class="trvsub"><span class="fl">${flag(r.c.split(",")[0])}</span>Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div>
+<div class="trvpl">${pills}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
+}
+/* po wyrenderowaniu strony szlaku: zębatka opcji przechodzi do górnego paska (obok licznika) */
+function trvFix() {
+  const sh = $("sheet"),
+    g = sh.querySelector(".trvpills .hkgear"),
+    bar = sh.querySelector(".trvbar");
+  if (g && bar) bar.insertBefore(g, bar.querySelector(".small"));
 }
 /* pod treścią strony szlaku: mapka, profil, poprzedni / następny (pojedynczy przycisk zajmuje cały rząd) */
 function trvFoot(r, i) {
@@ -1293,7 +1305,7 @@ function trvOthers(r, v, i, L) {
       const x = r.hikes[k],
         dd = Math.max(0, DIFF.indexOf(x.d)),
         st = v && v.done && v.done[k] ? `<span class="hms ok">✓</span>` : v && v.hp && v.hp[k] ? `<span class="hms pl">◷</span>` : "";
-      return `<button type="button" class="hmr" onclick="trvOpen(curId, ${k})"><span class="hmn"><b>${esc(x.n)}</b><span class="hkm"><span class="d${dd} hdf">${esc(x.d || "")}</span>${x.t ? `<span class="hkti">${IC.clock}${esc(x.t)}</span>` : ""}</span></span>${st}<span class="trvchev">›</span></button>`;
+      return `<button type="button" class="hmr" onclick="trvOpen(curId, ${k})"><span class="hmn"><b>${esc(x.n)}</b><span class="trvom"><span class="trvdot p${dd}"><u></u><span class="cap">${esc(x.d || "")}</span></span>${x.t ? `<span class="hkti">${IC.clock}${esc(x.t)}</span>` : ""}</span></span>${st}<span class="trvchev">›</span></button>`;
     })
     .join(
       ""
