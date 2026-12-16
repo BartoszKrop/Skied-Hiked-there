@@ -49,7 +49,7 @@ function psLayers() {
     source: "ps",
     minzoom: PS_Z,
     filter: psDoneFilter(),
-    layout: round,
+    layout: Object.assign({ visibility: psPaint ? "visible" : "none" }, round),
     paint: { "line-color": "#7cc4ff", "line-opacity": 0.55, "line-width": w(6, 12, 22) }
   });
   ML.addLayer({
@@ -150,6 +150,8 @@ function psStart(r) {
 function psBrush() {
   if (!ML) return;
   if (MODE !== "w") psPaint = false;
+  if (ML.getLayer("ps-d") && ML.getLayoutProperty("ps-d", "visibility") !== (psPaint ? "visible" : "none"))
+    ML.setLayoutProperty("ps-d", "visibility", psPaint ? "visible" : "none");
   let b = document.getElementById("psdone");
   if (!b) {
     if (!psPaint) return;
@@ -166,16 +168,45 @@ function psBrush() {
   b.textContent = "✓ " + tr("Gotowe");
   b.hidden = !psPaint;
 }
-/* true = stuknięcie zużyte przez pędzel */
-function psTap(pt) {
-  if (!psPaint || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
-  const f = ML.queryRenderedFeatures(
+const psRunAt = pt =>
+  ML.queryRenderedFeatures(
     [
       [pt.x - 11, pt.y - 11],
       [pt.x + 11, pt.y + 11]
     ],
     { layers: ["ps-r"] }
   ).find(x => x.properties.k);
+/* przytrzymanie palca na trasie włącza tryb */
+let psHeld = 0;
+function psHoldBind() {
+  let t = null,
+    at = null;
+  const stop = () => clearTimeout(t),
+    down = e => {
+      stop();
+      if (psPaint || RO || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return;
+      if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
+      at = e.point;
+      t = setTimeout(() => {
+        if (!psRunAt(at)) return;
+        psPaint = true;
+        psHeld = Date.now();
+        psBrush();
+        toast(tr("Stukaj w trasy, którymi już jechałeś"));
+      }, 550);
+    },
+    move = e => at && Math.hypot(e.point.x - at.x, e.point.y - at.y) > 8 && stop();
+  ML.on("mousedown", down);
+  ML.on("touchstart", down);
+  ML.on("mousemove", move);
+  ML.on("touchmove", move);
+  ["mouseup", "touchend", "touchcancel", "movestart", "zoomstart"].forEach(n => ML.on(n, stop));
+}
+/* true = stuknięcie zużyte przez tryb odhaczania */
+function psTap(pt) {
+  if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
+  if (!psPaint || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
+  const f = psRunAt(pt);
   if (f) {
     const k = f.properties.k;
     if (RUNS[k]) delete RUNS[k];
