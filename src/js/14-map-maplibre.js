@@ -597,7 +597,7 @@ function mlSet(v) {
   };
 }
 /* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
-const ML_TOP = ["ps-c", "ps-d", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "rt-n"];
+const ML_TOP = ["ps-c", "ps-d", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "hk-ah", "hk-a", "rt-n"];
 function mlRaise() {
   try {
     const order = ML.getLayersOrder(),
@@ -644,6 +644,7 @@ const mlSig = () =>
   (typeof LANG !== "undefined" ? LANG : "");
 function mlTheme() {
   if (!ML) return;
+  const was = !!mlDet.on;
   mlDet.on = mlDetWant();
   /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
   if (mlSig() === mlTheme._ap) return;
@@ -652,7 +653,11 @@ function mlTheme() {
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
-    ML.setStyle(st, { diff: false });
+    const swap = () => ML && ML.setStyle(st, { diff: false });
+    if (was !== mlDet.on && MODE === "s") {
+      mlDet.fly = mlDet.on;
+      mlVeil(swap);
+    } else swap();
     [350, 1500].forEach(ms =>
       setTimeout(() => {
         if (!ML) return;

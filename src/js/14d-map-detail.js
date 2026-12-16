@@ -42,8 +42,174 @@ const detAlways = () => {
 const detBase = () => MODE === "s" && (!!mlDet.on || detAlways());
 function mlDet() {
   if (!ML || mlDetWant() === !!mlDet.on) return;
+  if (mlDet.busy) return;
   if (mlDet.on && hkPop.p) hkPop.p.remove();
-  mlTheme();
+  if (!mlDet.on) return mlTheme();
+  /* oddalanie: punkty najpierw zbiegają się do huba, dopiero potem zmienia się styl */
+  mlDet.busy = true;
+  hkFly(-1, () => {
+    mlDet.busy = false;
+    mlTheme();
+    /* ktoś zdążył znów przybliżyć: przywróć kropki */
+    if (mlDet.on) {
+      hkFlyEnd();
+      hkShow(1);
+    }
+  });
+}
+/* ---------- płynne przejście hub ↔ punkty ---------- */
+const hkStill = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* zdjęcie starej mapy przykrywa podmianę stylu i znika, gdy nowa jest gotowa (bez błysku); ruch palcem zdejmuje je od razu */
+function mlVeil(swap) {
+  if (mlVeil.drop) mlVeil.drop(0);
+  let done = false;
+  const go = img => {
+    if (done) return;
+    done = true;
+    clearTimeout(late);
+    let gone = false,
+      timer = 0;
+    const drop = ms => {
+      if (gone) return;
+      gone = true;
+      mlVeil.drop = null;
+      clearInterval(timer);
+      ML.off("movestart", quick);
+      if (img) {
+        img.style.transition = `opacity ${ms}ms ease`;
+        img.style.opacity = "0";
+        setTimeout(() => img.remove(), ms);
+      }
+      hkReveal();
+    };
+    const quick = () => drop(120);
+    if (img) ML.getCanvas().after(img);
+    mlVeil.drop = drop;
+    swap();
+    const t0 = Date.now();
+    ML.on("movestart", quick);
+    timer = setInterval(() => {
+      const age = Date.now() - t0,
+        ready = age > 450 && ML.getLayer("pm-p") && ML.areTilesLoaded();
+      if (ready || age > 2200) drop(380);
+    }, 90);
+  };
+  /* obraz płótna da się odczytać tylko w trakcie rysowania */
+  const late = setTimeout(() => go(null), 250);
+  ML.once("render", () => {
+    let img = null;
+    try {
+      img = new Image();
+      img.src = ML.getCanvas().toDataURL();
+      img.alt = "";
+      img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
+    } catch (e) {
+      img = null;
+    }
+    if (img && img.decode)
+      img.decode().then(
+        () => go(img),
+        () => go(null)
+      );
+    else go(img);
+  });
+  ML.triggerRepaint();
+}
+const hkShow = v => {
+  if (!ML.getLayer("hk-p")) return;
+  ML.setPaintProperty("hk-p", "icon-opacity", v);
+  ML.setPaintProperty("hk-p", "text-opacity", v);
+};
+function hkReveal() {
+  if (!mlDet.fly) return;
+  mlDet.fly = false;
+  hkFly(1);
+}
+function hkFlyEnd() {
+  cancelAnimationFrame(hkFly.raf);
+  clearTimeout(hkFly.off);
+  ["hk-ah", "hk-a"].forEach(l => ML.getLayer(l) && ML.removeLayer(l));
+  if (ML.getSource("hka")) ML.removeSource("hka");
+}
+/* dir 1: punkty wylatują z huba na swoje miejsca, -1: wracają; kropka huba w tym czasie gaśnie / pojawia się */
+function hkFly(dir, done) {
+  const end = () => {
+    hkShow(1);
+    if (done) done();
+  };
+  try {
+    hkFlyEnd();
+    if (hkStill() || MODE !== "s") return end();
+    const b = ML.getBounds(),
+      col = { v: "#38e0a0", p: "#ffc65c", "": "#7aa8ff" },
+      hubs = [],
+      pts = [];
+    dots.forEach(d => {
+      if (!d._show) return;
+      const list = hkList(d.r);
+      if (!list.some(([h]) => b.contains(h.ll))) return;
+      const from = [d.r.x, d.r.y];
+      hubs.push({ from, col: d._col || col[""] });
+      list.forEach(([h, k]) => pts.push({ from, to: h.ll, col: col[hkState(d.r.id, k)] }));
+    });
+    if (!pts.length) return end();
+    const dur = dir > 0 ? 650 : 380,
+      stag = dir > 0 ? 0.3 : 0,
+      frame = t => {
+        const F = hubs.map(h => ({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: h.from },
+          properties: { col: h.col, hub: 1 }
+        }));
+        pts.forEach((p, i) => {
+          const u = Math.min(1, Math.max(0, (t - (stag * i) / pts.length) / (1 - stag))),
+            e = 1 - Math.pow(1 - u, 3),
+            m = dir > 0 ? e : 1 - e;
+          F.push({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [p.from[0] + (p.to[0] - p.from[0]) * m, p.from[1] + (p.to[1] - p.from[1]) * m] },
+            properties: { col: p.col, hub: 0 }
+          });
+        });
+        return { type: "FeatureCollection", features: F };
+      };
+    ML.addSource("hka", { type: "geojson", data: frame(0) });
+    const dot = (id, hub) =>
+      ML.addLayer({
+        id,
+        type: "circle",
+        source: "hka",
+        filter: ["==", ["get", "hub"], hub],
+        paint: { "circle-color": ["get", "col"], "circle-radius": 7, "circle-stroke-color": "#fff", "circle-stroke-width": 1.75 }
+      });
+    dot("hk-ah", 1);
+    dot("hk-a", 0);
+    hkShow(0);
+    const t0 = performance.now();
+    const step = now => {
+      try {
+        const t = Math.min(1, (now - t0) / dur),
+          hubOp = dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1);
+        ML.getSource("hka").setData(frame(t));
+        ML.setPaintProperty("hk-ah", "circle-opacity", hubOp);
+        ML.setPaintProperty("hk-ah", "circle-stroke-opacity", hubOp);
+        if (t < 1) hkFly.raf = requestAnimationFrame(step);
+        else {
+          if (dir > 0) {
+            hkShow(1);
+            /* kropki bez miejsca na nazwę nie znikają nagle, tylko gasną razem z animacją */
+            ["circle-opacity", "circle-stroke-opacity"].forEach(n => ML.setPaintProperty("hk-a", n, 0));
+            hkFly.off = setTimeout(hkFlyEnd, 320);
+          } else if (done) done();
+        }
+      } catch (e) {
+        end();
+      }
+    };
+    hkFly.raf = requestAnimationFrame(step);
+  } catch (e) {
+    end();
+  }
 }
 /* dokładna mapa w kolorach aplikacji (letni piasek / ciemny brąz) zamiast jaskrawego „liberty” */
 function detColors(st, light) {
@@ -265,7 +431,16 @@ function hkLayers() {
       "text-padding": 1,
       "text-max-width": 9
     },
-    paint: { "text-color": "#1f2c42", "text-halo-color": "#ffffff", "text-halo-width": 1.7 }
+    paint: {
+      "text-color": "#1f2c42",
+      "text-halo-color": "#ffffff",
+      "text-halo-width": 1.7,
+      /* przy przełączaniu właściwe kropki czekają, aż dolecą te animowane */
+      "icon-opacity": mlDet.fly ? 0 : 1,
+      "text-opacity": mlDet.fly ? 0 : 1,
+      "icon-opacity-transition": { duration: 260 },
+      "text-opacity-transition": { duration: 260 }
+    }
   });
   hkData._sig = null;
 }
