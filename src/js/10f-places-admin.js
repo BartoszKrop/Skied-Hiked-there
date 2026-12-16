@@ -105,6 +105,62 @@ function openHikeReport(r, h) {
     }
   };
 }
+/* admin: poprawka szlaku od razu dla wszystkich (nakładka ovr:<hub>: editHikes i ll, klucz = pierwotna nazwa) */
+function openHikeEdit(r, h) {
+  const inp = (id, label, v, max) => `<div class="fld"><label>${label}</label><input id="${id}" class="lin" value="${esc(v)}" maxlength="${max}"></div>`,
+    ll = h.ll ? h.ll[1] + ", " + h.ll[0] : "";
+  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Edytuj szlak</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
+    ${inp("he_n", "NAZWA", h.n, 70)}
+    <div class="fld"><label>TRUDNOŚĆ</label><select id="he_d" class="sel">${["łatwa", "średnia", "trudna"].map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+    <div style="display:flex;gap:8px">${inp("he_t", "CZAS", h.t || "", 20)}${inp("he_km", "DYSTANS (KM)", h.km || "", 5)}</div>
+    <div class="fld"><label>OPIS</label><textarea id="he_o" class="lin" rows="4" maxlength="300">${esc(h.o || "")}</textarea></div>
+    ${inp("he_ll", "PINEZKA (SZER., DŁ.)", ll, 40)}
+    <div class="small" id="he_m" style="min-height:16px"></div>
+    <div style="display:flex;gap:8px"><button class="btn pri" id="he_s" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div></div>`;
+  $("lclose").onclick = closeAccount;
+  $("he_s").onclick = async () => {
+    const m = $("he_m"),
+      g = id => $(id).value.trim(),
+      e = {};
+    if (g("he_n").length < 2) return (m.textContent = "Wpisz nazwę szlaku.");
+    if (g("he_n") !== h.n) e.n = g("he_n");
+    if (g("he_d") !== h.d) e.d = g("he_d");
+    if (g("he_t") !== (h.t || "")) e.t = g("he_t");
+    const km = g("he_km") ? parseFloat(g("he_km").replace(",", ".")) : "";
+    if (km !== (h.km || "")) {
+      if (km !== "" && !(km > 0 && km <= 200)) return (m.textContent = "Dystans: liczba od 0 do 200.");
+      e.km = km;
+    }
+    if (g("he_o") && g("he_o") !== (h.o || "")) e.o = g("he_o");
+    let pt = null;
+    if (g("he_ll") && g("he_ll") !== ll) {
+      const [y, x] = g("he_ll")
+        .split(/[,;\s]+/)
+        .map(Number);
+      if (!(Math.abs(y) <= 90 && Math.abs(x) <= 180)) return (m.textContent = "Pinezka: np. 49.2013, 20.0709");
+      pt = [x, y];
+    }
+    if (!Object.keys(e).length && !pt) return closeAccount();
+    const k = h.on || h.n;
+    $("he_s").disabled = true;
+    m.textContent = "Zapisuję…";
+    try {
+      await ovrApply(r, "s", d => {
+        d.editHikes = Object.assign({}, d.editHikes);
+        d.editHikes[k] = Object.assign({}, d.editHikes[k], e);
+        if (pt) d.ll = Object.assign({}, d.ll, { [k]: pt });
+        return d;
+      });
+      closeAccount();
+      renderAll();
+      renderSheet();
+      toast("Zapisano ✓");
+    } catch (err) {
+      $("he_s").disabled = false;
+      m.textContent = "Nie udało się: " + String((err && err.message) || err).slice(0, 90);
+    }
+  };
+}
 function askTosia(what) {
   const t = prompt(what + "\n\nTo nieodwracalnie zmienia dane u wszystkich. Aby potwierdzić, wpisz imię psa małymi literami:");
   if (t === null) return false;

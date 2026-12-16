@@ -1843,3 +1843,11 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 
 #rtpin{align-self:flex-start;margin:8px 0 0}@media (min-width:720px){.rtfull>#rtpin{grid-column:2;justify-self:start}.rtfull .rtmap{grid-row:3/8}#acctov .hmc.rtfull{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto}}
 #sheet .nview.nvempty{width:100%;align-items:center;gap:8px;min-height:46px;padding:7px 12px;color:var(--faint);font:13px var(--fb);text-align:left;cursor:pointer}.nvempty .ic{width:16px;height:16px;flex:none}
+#sheet.trv .trvbar .tick{width:38px;height:38px;min-width:0;min-height:0;margin:0;padding:0;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;border:1px solid rgba(56,224,160,.35);background:rgba(56,224,160,.15);color:#6ff0bb}
+#sheet.trv .trvbar .tick.plan{border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.15);color:#ffd27f}
+#sheet.trv .trvbar .tick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.light #sheet.trv .trvbar .tick{border-color:rgba(15,158,114,.3);background:rgba(15,158,114,.13);color:#0a7a56}body.light #sheet.trv .trvbar .tick.plan{border-color:rgba(184,116,0,.3);background:rgba(184,116,0,.13);color:#8a5600}
+#sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transparent;color:#05241a}#sheet.trv .trvbar .tick.plan.pon{background:#ffc65c;border-color:transparent;color:#2b1d03}
+#sheet.trv .trvbar .trvback{min-width:0;overflow:hidden}.trvbar .trvback span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet.trv .trvsec .tk2:empty{display:none!important}
+body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transparent;color:#05241a}body.light #sheet.trv .trvbar .tick.plan.pon{background:#ffc65c;border-color:transparent;color:#2b1d03}

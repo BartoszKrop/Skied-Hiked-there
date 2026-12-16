@@ -825,7 +825,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = SBC && store.sb;
-        p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${canRep && store.admin ? `<button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`;
+        p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${canRep && store.admin ? `<button data-a="f">${IC.edit} Edytuj szlak (admin)</button><button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`;
         p.style.display = "block";
         const bb = b.getBoundingClientRect(),
           w = p.offsetWidth;
@@ -838,6 +838,7 @@ function renderSheet0() {
           if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
           else if (bt.dataset.a === "e") openHikeReport(r, h);
           else if (bt.dataset.a === "d") hikeDel(h);
+          else if (bt.dataset.a === "f") openHikeEdit(r, h);
         };
       })
   );
@@ -877,7 +878,7 @@ function renderSheet0() {
         if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w);
       });
   }
-  document.querySelectorAll("#sheet .hike .tick[data-h]").forEach(
+  document.querySelectorAll("#sheet .hike .tick[data-h], #sheet .trvbar .tick[data-h]").forEach(
     b =>
       (b.onclick = () => {
         const i = +b.dataset.h,
@@ -900,7 +901,7 @@ function renderSheet0() {
         renderSheet();
       })
   );
-  document.querySelectorAll("#sheet .hike .tick[data-p]").forEach(
+  document.querySelectorAll("#sheet .hike .tick[data-p], #sheet .trvbar .tick[data-p]").forEach(
     b =>
       (b.onclick = () => {
         togglePlanHike(+b.dataset.p);
@@ -1344,6 +1345,16 @@ function trvFix() {
     g = sh.querySelector(".trvpills .hkgear"),
     bar = sh.querySelector(".trvbar");
   if (g && bar) bar.insertBefore(g, bar.querySelector(".small"));
+  /* „Byłem” i „Planuję” jako kółka w górnym pasku */
+  if (bar)
+    sh.querySelectorAll(".trvsec .tick").forEach(b => {
+      const plan = b.classList.contains("plan");
+      b.innerHTML = plan
+        ? '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+      b.title = tr(plan ? "Planuję" : "Byłem");
+      bar.insertBefore(b, g || bar.querySelector(".small"));
+    });
 }
 /* pod treścią strony szlaku: mapka, profil, poprzedni / następny (pojedynczy przycisk zajmuje cały rząd) */
 function trvFoot(r, i) {

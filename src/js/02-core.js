@@ -187,7 +187,7 @@ function applyExtra(rows) {
         if (!w && Array.isArray(d.addHikes)) {
           r.hikes = r.hikes || [];
           d.addHikes.forEach(h => {
-            if (h && h.n && !r.hikes.some(z => z.n === h.n)) r.hikes.push(Object.assign({}, h, { added: true }));
+            if (h && h.n && !r.hikes.some(z => z.n === h.n || z.on === h.n)) r.hikes.push(Object.assign({}, h, { added: true }));
           });
           r.k = r.hikes.length;
         }
@@ -208,10 +208,12 @@ function applyExtra(rows) {
             const e = d.editHikes[h.on || h.n];
             if (!e) return;
             if (!h.on) h.on = h.n;
-            ["n", "t", "d", "o"].forEach(k => {
+            ["n", "d", "o"].forEach(k => {
               if (e[k]) h[k] = e[k];
             });
-            if (e.km) h.km = e.km;
+            /* czas i km admin może też wyczyścić */
+            if ("t" in e) h.t = e.t;
+            if ("km" in e) h.km = e.km;
           });
         }
         r.s = norm([r.full, r.n, r.l, r.r, String(r.c).split(",").map(cname).join(" ")].join(" "));
