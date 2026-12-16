@@ -1,0 +1,24 @@
+name: Współrzędne szlaków
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/geocode.py, .github/workflows/geocode.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/geocode.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ll.json
+          git diff --cached --quiet || git commit -m "Współrzędne szlaków z Nominatim"
+          git pull --rebase
+          git push
