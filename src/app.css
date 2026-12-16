@@ -1842,3 +1842,4 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 #sheet .trvpl{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#sheet .trvpl>.trvp{flex:none;height:29px;padding:0 9px;gap:5px;font-size:12.5px}#sheet .trvpl .ic{width:13px;height:13px}#sheet .trvpl s{font-size:11.5px}
 
 #rtpin{align-self:flex-start;margin:8px 0 0}@media (min-width:720px){.rtfull>#rtpin{grid-column:2;justify-self:start}.rtfull .rtmap{grid-row:3/8}#acctov .hmc.rtfull{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto}}
+#sheet .nview.nvempty{width:100%;align-items:center;gap:8px;min-height:46px;padding:7px 12px;color:var(--faint);font:13px var(--fb);text-align:left;cursor:pointer}.nvempty .ic{width:16px;height:16px;flex:none}
