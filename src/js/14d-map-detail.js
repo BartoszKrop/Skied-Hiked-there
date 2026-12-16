@@ -30,7 +30,8 @@ function hkZoom() {
   return Math.min(10.2, Math.max(8.8, z));
 }
 /* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z własnymi trasami (14e-pistes.js) */
-const mlDetWant = () => MODE === "s" && ML.getZoom() >= hkZoom() - (mlDet.on ? HK_HYS : 0);
+/* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
+const mlDetWant = () => MODE === "s" && ML.getZoom() >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
 /* ustawienie „Szczegółowa mapa: cały czas” (tylko lato) */
 const detAlways = () => {
   try {
@@ -41,6 +42,10 @@ const detAlways = () => {
 };
 const detBase = () => MODE === "s" && (!!mlDet.on || detAlways());
 function mlDet() {
+  if (ML && MODE === "s" && ML.getZoom() > 7.5) {
+    hkStyleLoad().catch(() => {});
+    trasyLoad();
+  }
   if (!ML || mlDetWant() === !!mlDet.on) return;
   if (mlDet.busy) return;
   if (mlDet.on && hkPop.p) hkPop.p.remove();
@@ -90,7 +95,7 @@ function mlVeil(swap) {
     ML.on("movestart", quick);
     timer = setInterval(() => {
       const age = Date.now() - t0,
-        ready = age > 450 && ML.getLayer("pm-p") && ML.areTilesLoaded();
+        ready = age > 200 && ML.getLayer("pm-p") && ML.areTilesLoaded();
       if (ready || age > 2200) drop(380);
     }, 90);
   };
@@ -310,12 +315,20 @@ function detColors(st, light) {
   });
   return C;
 }
+/* styl pobierany raz; latem już przy zbliżaniu do progu, żeby przejście nie czekało na sieć */
+function hkStyleLoad() {
+  return (hkStyleLoad.p ||= fetch(window.__MLDETAIL || "https://tiles.openfreemap.org/styles/liberty")
+    .then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .catch(e => {
+      hkStyleLoad.p = null;
+      throw e;
+    }));
+}
 async function mlDetailStyle() {
-  if (!mlDet._s) {
-    const r = await fetch(window.__MLDETAIL || "https://tiles.openfreemap.org/styles/liberty");
-    if (!r.ok) throw new Error(r.status);
-    mlDet._s = await r.json();
-  }
+  mlDet._s ||= await hkStyleLoad();
   const st = JSON.parse(JSON.stringify(mlDet._s)),
     src = st.sources || (st.sources = {});
   /* to samo źródło wektorowe co na małym przybliżeniu nazywa się "omt" (kafelki nie ładują się od nowa) */
