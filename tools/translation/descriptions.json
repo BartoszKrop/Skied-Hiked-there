@@ -26514,6 +26514,150 @@
         "it": "Un rifugio sotto la parete est del Monviso.",
         "de": "Eine Hütte unter der Ostwand des Monviso."
       }
+    },
+    {
+      "id": "b61605e5f50bffc3a0908fbb912a31111b48bf62",
+      "source": "Szwajcarska strona Portes du Soleil z widokiem na Dents du Midi.",
+      "translations": {
+        "en": "The Swiss side of Portes du Soleil, facing the Dents du Midi.",
+        "it": "Il versante svizzero delle Portes du Soleil, di fronte ai Dents du Midi.",
+        "de": "Die Schweizer Seite der Portes du Soleil mit Blick auf die Dents du Midi."
+      }
+    },
+    {
+      "id": "9d79e5920594df28c0b7622a17041a3c9bad89aa",
+      "source": "Słoneczny ośrodek nad doliną Rodanu z obrotową restauracją na Berneuse.",
+      "translations": {
+        "en": "A sunny resort above the Rhône valley with a revolving restaurant on the Berneuse.",
+        "it": "Una stazione soleggiata sopra la valle del Rodano con un ristorante girevole sulla Berneuse.",
+        "de": "Ein sonniger Ort über dem Rhonetal mit Drehrestaurant auf der Berneuse."
+      }
+    },
+    {
+      "id": "76fbc6ed10135d6683a91a5b89dbf01fa757b80b",
+      "source": "Narty w odludnej dolinie Lötschental, z wysokim zjazdem spod lodowca.",
+      "translations": {
+        "en": "Skiing in the secluded Lötschental, with a high run from the glacier.",
+        "it": "Sci nella appartata Lötschental, con una discesa d'alta quota dal ghiacciaio.",
+        "de": "Skifahren im abgeschiedenen Lötschental mit hoher Abfahrt vom Gletscher."
+      }
+    },
+    {
+      "id": "67a84872331001ee2d7615a03eb9d424c66e6006",
+      "source": "Kameralny ośrodek w Ticino u stóp przełęczy Gotarda.",
+      "translations": {
+        "en": "A small Ticino resort at the foot of the Gotthard Pass.",
+        "it": "Una piccola stazione ticinese ai piedi del passo del San Gottardo.",
+        "de": "Ein kleines Tessiner Skigebiet am Fuß des Gotthards."
+      }
+    },
+    {
+      "id": "39daafb4d6541b404e54e01331568e80f40481a7",
+      "source": "Lodowiec w Karyntii z długim sezonem, ulubiony na treningi.",
+      "translations": {
+        "en": "A Carinthian glacier with a long season, popular for training.",
+        "it": "Un ghiacciaio della Carinzia con una lunga stagione, amato per gli allenamenti.",
+        "de": "Ein Kärntner Gletscher mit langer Saison, beliebt zum Training."
+      }
+    },
+    {
+      "id": "b6b13fdcf2309d393d1de3f774fa865e4f351ade",
+      "source": "Wysoko położona część doliny Gastein z pewnym śniegiem i freeride'em.",
+      "translations": {
+        "en": "The high part of the Gastein valley with reliable snow and freeride.",
+        "it": "La parte alta della valle di Gastein, con neve sicura e freeride.",
+        "de": "Der hoch gelegene Teil des Gasteinertals mit Schneesicherheit und Freeride."
+      }
+    },
+    {
+      "id": "cdf9fe4555d883edac5cf2896c70ca34ab763f95",
+      "source": "Spokojny, wysokogórski ośrodek w Wysokich Taurach.",
+      "translations": {
+        "en": "A quiet high-mountain resort in the High Tauern.",
+        "it": "Una tranquilla stazione d'alta montagna negli Alti Tauri.",
+        "de": "Ein ruhiges Hochgebirgsskigebiet in den Hohen Tauern."
+      }
+    },
+    {
+      "id": "1f9b6a3906948d322f4c3334ce7ff06574eff479",
+      "source": "Największy ośrodek rejonu Semmeringu, blisko Wiednia.",
+      "translations": {
+        "en": "The largest resort of the Semmering area, close to Vienna.",
+        "it": "La stazione più grande della zona del Semmering, vicina a Vienna.",
+        "de": "Das größte Skigebiet am Semmering, nahe Wien."
+      }
+    },
+    {
+      "id": "222578468bd24884d04bf5d8d29f7e2fe76a5198",
+      "source": "Rodzinny ośrodek w Stubaital pod skałami Kalkkögel.",
+      "translations": {
+        "en": "A family resort in the Stubai valley below the Kalkkögel rocks.",
+        "it": "Una stazione per famiglie nella valle dello Stubai sotto le rocce dei Kalkkögel.",
+        "de": "Ein Familienskigebiet im Stubaital unter den Kalkkögeln."
+      }
+    },
+    {
+      "id": "0f17e89de28821511c59e184dd520b7d6aea6a51",
+      "source": "Śnieżny i spokojniejszy sąsiad Ischgl na końcu doliny Paznaun.",
+      "translations": {
+        "en": "Ischgl's snowy, quieter neighbour at the head of the Paznaun valley.",
+        "it": "Il vicino nevoso e tranquillo di Ischgl in fondo alla valle Paznaun.",
+        "de": "Der schneereiche, ruhigere Nachbar von Ischgl am Ende des Paznauntals."
+      }
+    },
+    {
+      "id": "5b89c3ba88e8c1263685a34ee3ddeea390a37874",
+      "source": "Słoneczny ośrodek w Paznaun, dobry na freeride.",
+      "translations": {
+        "en": "A sunny Paznaun resort, good for freeriding.",
+        "it": "Una stazione soleggiata del Paznaun, adatta al freeride.",
+        "de": "Ein sonniges Skigebiet im Paznaun, gut zum Freeriden."
+      }
+    },
+    {
+      "id": "525c3d6dae6550a31a8fc5d3e576493153863b4e",
+      "source": "Góra nad Brixen z bardzo długim zjazdem i widokiem na Dolomity.",
+      "translations": {
+        "en": "The mountain above Brixen with a very long run and Dolomite views.",
+        "it": "La montagna di Bressanone con una discesa lunghissima e vista sulle Dolomiti.",
+        "de": "Der Brixner Hausberg mit sehr langer Abfahrt und Dolomitenblick."
+      }
+    },
+    {
+      "id": "43be2b7a7a7fc12ba084871981485ccd34a5424f",
+      "source": "Rodzinny ośrodek w Południowym Tyrolu niedaleko Sterzing.",
+      "translations": {
+        "en": "A family resort in South Tyrol near Sterzing.",
+        "it": "Una stazione per famiglie in Alto Adige vicino a Vipiteno.",
+        "de": "Ein Familienskigebiet in Südtirol bei Sterzing."
+      }
+    },
+    {
+      "id": "7a164e4c774d9a66c0d90f9c78b30c340c36ed0c",
+      "source": "Słoneczny płaskowyż nad Meranem, dostępny kolejką z miasta.",
+      "translations": {
+        "en": "A sunny plateau above Merano, reached by cable car from town.",
+        "it": "Un altopiano soleggiato sopra Merano, raggiungibile in funivia dalla città.",
+        "de": "Ein sonniges Hochplateau über Meran, per Seilbahn erreichbar."
+      }
+    },
+    {
+      "id": "82faebb76e68b9d8589b9cb4f305e739d959c261",
+      "source": "Wysoko położony ośrodek obok Bormio z trasami Pucharu Świata.",
+      "translations": {
+        "en": "A high resort next to Bormio with World Cup pistes.",
+        "it": "Una stazione d'alta quota accanto a Bormio con piste di Coppa del Mondo.",
+        "de": "Ein hoch gelegenes Skigebiet neben Bormio mit Weltcuppisten."
+      }
+    },
+    {
+      "id": "7671147d78933eab52cb426f7b13a3246ac334b2",
+      "source": "Ośrodek we Friuli z widokowym płaskowyżem na szczycie.",
+      "translations": {
+        "en": "A Friuli resort with a scenic plateau at the top.",
+        "it": "Una stazione friulana con un altopiano panoramico in cima.",
+        "de": "Ein Skigebiet in Friaul mit aussichtsreicher Hochfläche."
+      }
     }
   ]
 }

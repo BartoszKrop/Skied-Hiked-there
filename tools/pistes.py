@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (po dodaniu nowych ośrodków dopisz cokolwiek tutaj, by Actions przeliczyło trasy)
 """Trasy i wyciągi wokół ośrodków z apki → pistes/*.json (dane OpenSkiMap z OpenStreetMap, ODbL).
 Uruchamia je GitHub Actions (.github/workflows/pistes.yml). Użycie: python3 tools/pistes.py [runs.geojson lifts.geojson]"""
 import json, math, os, sys, shutil, urllib.request
