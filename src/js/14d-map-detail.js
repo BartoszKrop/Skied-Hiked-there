@@ -131,12 +131,8 @@ function hkClean(st) {
     if (Array.isArray(t)) l.layout["text-field"] = ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
   });
 }
-/* duża kropka znika, gdy większość szlaków huba ma swój punkt */
-function hkHides(r) {
-  if (!mlDet.on || MODE !== "s") return false;
-  const n = hkList(r).length;
-  return n > 0 && n * 2 >= (r.hikes || []).filter(h => h && !h.del && !isLink(h)).length;
-}
+/* z bliska kropka huba znika, gdy ma choć jeden własny punkt na mapie (hub to tylko zgrupowanie) */
+const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).length > 0;
 const hkState = (rid, k) => {
   const v = visits[rid] || {};
   return v.done && v.done[k] ? "v" : v.hp && v.hp[k] ? "p" : "";
