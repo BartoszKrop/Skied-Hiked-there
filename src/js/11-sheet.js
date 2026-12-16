@@ -430,7 +430,7 @@ function renderSheet0() {
           ? friendsHtml(r.id)
             ? `<div class="sect"><div id="opfr">${friendsHtml(r.id)}</div></div>`
             : ""
-          : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opfr">${friendsHtml(r.id)}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
+          : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino",
     split = !W && (r.hikes.some(isLink) || rtOn(r));
   if (hkTabId !== curId) {

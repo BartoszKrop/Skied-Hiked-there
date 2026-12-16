@@ -122,13 +122,14 @@ function opinionsHtml(id) {
   if (!o) return "";
   const fr = frLow();
   const base = o.list.filter(x => x.author !== store.uid && !fr.includes(String(x.username || "").toLowerCase()));
-  const hasFr = !!friendsHtml(id),
+  const frs = friendRows(id),
+    nAll = base.length + frs.length,
     sel =
       base.length > 1
         ? `<select id="opsort" style="font:inherit;font-size:12px;padding:2px 4px;border-radius:8px;background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>`
         : "",
-    head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">${hasFr ? "Pozostali" : "Wszyscy"}${base.length ? " (" + base.length + ")" : ""}</span>${sel}</div>`;
-  if (!base.length)
+    head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">Wszyscy${nAll ? " (" + nAll + ")" : ""}</span>${sel}</div>`;
+  if (!nAll)
     return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
   const L = base
     .slice()
@@ -139,11 +140,38 @@ function opinionsHtml(id) {
     );
   const n = o.shown || 3,
     V = L.slice(0, n);
-  return `<div>${head}${V.map(x => {
+  return `<div>${head}${frs.join("")}${V.map(x => {
     const lv = String(x.last_visit || ""),
       ym = /^(\d{4})-(\d{2})$/.exec(lv);
     return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : ""}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`;
   }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
+}
+/* znajomi w zwykłej liście opinii: te same wiersze, zawsze na początku */
+function friendRows(id) {
+  const r = byId[id],
+    W = MODE === "w";
+  if (!r || RO) return [];
+  const list = (OPN[opKey(id)] || {}).list || [];
+  const note = t =>
+    `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${esc(t.length > 160 ? t.slice(0, 159) + "…" : t)}${tlBtn(t)}</div>`;
+  const stars = n => `<span style="color:var(--warn)">${"★".repeat(n)}</span>`;
+  return friendsAt(id).map(x => {
+    const lk = list.find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()),
+      ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
+      nt = (x.e.n || "").trim(),
+      trails = W
+        ? ""
+        : Object.keys(x.e.done || {})
+            .map(i => {
+              const h = r.hikes[i];
+              if (!h) return "";
+              const st = (x.e.hr && x.e.hr[i]) || 0,
+                hn = ((x.e.hn && x.e.hn[i]) || "").trim();
+              return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? stars(st) : ""}${hn ? note(hn) : ""}</div>`;
+            })
+            .join("");
+    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${ys ? ` <span class="small">${esc(ys)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">♥ ${lk.likes}</button>` : ""}</div>`;
+  });
 }
 function friendsHtml(id) {
   const r = byId[id],

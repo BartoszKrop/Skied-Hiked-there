@@ -16,7 +16,7 @@
 - Opisy: PL z danych (`ds`, `o` szlaku; `o` build wycina z `assets/data` do `assets/hdesc.<hash>.json`, pobieranego w tle od razu przy starcie – `HDESC` na końcu `11-sheet.js` uzupełnia `h.o` i odświeża otwartą kartę; kod, który czyta `h.o`, musi znieść jego brak przez pierwsze chwile); IT/DE i EN poza `DS_EN` z `src/desc/*.json` (`descTr`/`loadDesc` w `11-sheet.js`, klucz = skrót tekstu PL).
 - Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`.
   Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
-- Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`; opinie znajomych tylko w sekcji znajomych (`friendsHtml`), reszta bez nich (`opinionsHtml` używa `frLow()`;
+- Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`; w sekcji „Opinie” znajomi są pierwsi na zwykłej liście (`friendRows` w `opinionsHtml`; osobne `friendsHtml` tylko bez tej sekcji, np. po wizycie);
   latem `hikeOps`), a „Chcą tu pojechać/Planujecie razem” to jedna skromna linia pod przyciskami Byłem/Planuję (`friendWant` w `03-state.js`), `noteUi`, szlaki `hikeOps`);
   przycisk szarlotki 🥧 (`hkpie`, pole `sk` szlaku) pojawia się dopiero po „Byłem” przy szlaku, a stan jest wspólny dla wszystkich szlaków z tą samą chatą (`v.sz[sk]`).
   Wizyty zimą i notatki (ośrodek, hub, szlak) są tylko do odczytu: wiersz wizyty (`stayRoHtml`) i widok notatki (`noteView`) mają zębatkę (szlak: ołówek), która otwiera mini okno `editDlg` (`stayEdit` – rok, miesiąc, dni, km, max km/h, Usuń;
