@@ -1056,8 +1056,10 @@ const RCATS = [
   ],
   RATEC = {};
 let RCOPEN = false;
+/* tymczasowo ukryte (właściciel przemyśliwa, jak mają działać); dane rc w wizytach nietknięte */
+const RCAT_ON = false;
 function loadCatRatings(id) {
-  if (MODE !== "w" || !(SBC && store && store.sb) || RATEC[id] !== undefined) return;
+  if (!RCAT_ON || MODE !== "w" || !(SBC && store && store.sb) || RATEC[id] !== undefined) return;
   RATEC[id] = null;
   store.sb.rpc("get_place_cat_ratings", { pid: id }).then(
     r => {
@@ -1073,6 +1075,7 @@ function loadCatRatings(id) {
   );
 }
 function catHtml(id) {
+  if (!RCAT_ON) return "";
   if (MODE !== "w" || !rateOn()) return "";
   loadCatRatings(id);
   const v = visits[id],

@@ -29,7 +29,7 @@
   Powiadomienia o zmianach w wyjeździe sklejają się (`groupNotes`), rozwijają do listy (`SOC.ex`), filtr w nagłówku (`#nflt`).
   Zakończenie wyjazdu jest wspólne (`finishTrip`: `t.closed`;
   przed końcem terminu zgody wszystkich w `t.fv`; wizyty zapisuje każdy sobie, `t.finBy`).
-  Zimą szczegółowe oceny `visits[id].rc` (`RCATS`, `catHtml` w `11-sheet.js`).
+  Zimą szczegółowe oceny `visits[id].rc` (`RCATS`, `catHtml` w `11-sheet.js`). Tymczasowo ukryte flagą `RCAT_ON = false` (11-sheet.js), dane nietknięte.
   Wymaga `social13.sql` (`trips_notify`, `get_community_km`, `get_place_cat_ratings`).
 - Pułapka: nie nazywaj lokalnych zmiennych `tr` – zasłaniają globalne tłumaczenie `tr()` (w v515–v517 wywalało to widok wyjazdu z rozliczeniem).
 - v519: Pakowanie (`renderPacks`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
