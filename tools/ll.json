@@ -1,0 +1,3791 @@
+{
+"h-zermatt": {
+"Edelweissweg": [
+7.80724,
+46.08645
+],
+"Europaweg (Grächen – Zermatt)": [
+7.78119,
+46.04132
+],
+"Stellisee": [
+7.80038,
+46.01344
+],
+"Grindjisee": [
+7.79158,
+46.01147
+],
+"Grünsee": [
+7.78566,
+46.00559
+],
+"Moosjisee": null,
+"Leisee": [
+7.77268,
+46.01497
+],
+"Riffelsee": [
+7.76205,
+45.98336
+],
+"Gornergrat": [
+7.78499,
+45.98334
+],
+"Riffelalp": [
+7.75053,
+46.00167
+],
+"Sunnegga": [
+7.76976,
+46.01717
+],
+"Blauherd": [
+7.78736,
+46.01685
+],
+"Findeln": [
+7.76743,
+46.01338
+],
+"Riffelberg": [
+7.75508,
+45.99294
+],
+"Rothorn": [
+7.64329,
+46.24424
+],
+"Fluhalp": [
+7.81093,
+46.01273
+],
+"Gandegghütte": [
+7.72565,
+45.96414
+],
+"Trockener Steg": [
+7.72225,
+45.9714
+],
+"Zmutt": [
+7.71709,
+46.00648
+],
+"Schwarzsee": [
+7.70682,
+45.99077
+]
+},
+"h-grindelwald": {
+"Eiger Trail": null,
+"Faulhornweg (First – Schynige Platte)": [
+8.03567,
+46.71815
+],
+"First": [
+8.1115,
+46.78988
+],
+"Bachalpsee": [
+8.02095,
+46.66958
+],
+"Männlichen": [
+7.93804,
+46.61814
+],
+"Kleine Scheidegg": [
+7.96131,
+46.58525
+],
+"Pfingstegg": [
+8.05686,
+46.61752
+],
+"Marmorbruch": [
+8.04919,
+46.61392
+],
+"Bussalp": [
+7.99104,
+46.65045
+],
+"Faulhorn": [
+7.99932,
+46.67493
+],
+"Schynige Platte": [
+7.91117,
+46.65226
+],
+"First Cliff Walk": [
+8.05327,
+46.65931
+],
+"Bäregg": [
+8.28235,
+46.55084
+],
+"Grosse Scheidegg": [
+8.10187,
+46.65588
+]
+},
+"h-lauterbrunnen": {
+"Dolina wodospadów (Lauterbrunnen – Stechelberg)": null,
+"Mürren": [
+7.89288,
+46.55914
+],
+"Gimmelwald": [
+7.894,
+46.54686
+],
+"Grütschalp": [
+7.89071,
+46.59656
+],
+"Schilthorn": [
+7.83517,
+46.55728
+],
+"Obersteinberg": [
+7.88542,
+46.51854
+],
+"Tanzbödeli": [
+7.88788,
+46.52705
+]
+},
+"h-kandersteg": {
+"Sunnbüel": [
+7.65015,
+46.45799
+],
+"Gemmipass": [
+7.61147,
+46.39628
+]
+},
+"h-pontresina": {
+"Lodowiec Morteratsch": [
+9.92673,
+46.3922
+],
+"Muottas Muragl": [
+9.90983,
+46.52396
+],
+"Alp Languard": [
+9.92204,
+46.48774
+],
+"Val Roseg": [
+9.86627,
+46.43762
+],
+"Hotel Roseg": [
+9.84419,
+46.2725
+],
+"Diavolezza": [
+9.96706,
+46.4107
+],
+"Munt Pers": [
+9.95349,
+46.42143
+],
+"Ospizio Bernina": [
+10.01986,
+46.40876
+],
+"Lago Bianco": [
+10.02113,
+46.40369
+]
+},
+"h-hallstatt": {
+"Soleweg do Rudolfsturm": null,
+"Krippenstein": [
+13.692,
+47.52422
+],
+"5 Fingers": [
+13.69204,
+47.52865
+],
+"Gjaidalm": [
+13.67077,
+47.51728
+],
+"Dolina Echern": null,
+"Wodospad Waldbachstrub": [
+13.61515,
+47.54934
+],
+"Hallstätter See": [
+13.66397,
+47.57932
+],
+"Rudolfsturm": [
+13.64307,
+47.56109
+]
+},
+"h-mayrhofen": {
+"Berliner Höhenweg": null,
+"Schlegeis-Stausee": null,
+"Friesenberghaus": [
+11.70207,
+47.06765
+]
+},
+"h-heiligenblut": {
+"Gamsgrubenweg (Pasterze)": [
+12.74727,
+47.08114
+],
+"Franz-Josefs-Höhe": [
+12.75178,
+47.07516
+],
+"Lodowiec Pasterze": [
+12.7184,
+47.08637
+]
+},
+"h-garmisch": {
+"Partnachklamm": [
+11.12212,
+47.46465
+],
+"Eibsee dookoła": null,
+"Kramer-Plateauweg": null,
+"Alpspitze": [
+11.04781,
+47.4295
+],
+"AlpspiX": [
+11.05031,
+47.43937
+],
+"Zugspitze": [
+10.9863,
+47.42121
+],
+"Höllentalangerhütte": [
+11.02516,
+47.43792
+]
+},
+"h-berchtesgaden": {
+"Königssee": [
+12.97657,
+47.55511
+],
+"Röthbachfall": [
+13.01219,
+47.50194
+],
+"Jenner": [
+13.02038,
+47.57568
+]
+},
+"h-chamonix": {
+"Grand Balcon Sud (Planpraz – Flégère)": [
+6.84929,
+45.94067
+],
+"Tour du Mont Blanc": [
+6.7333,
+45.69634
+],
+"Lac de Chéserys": [
+6.89981,
+45.98297
+],
+"Grand Balcon Nord": [
+6.91596,
+45.92946
+],
+"Planpraz": [
+6.85789,
+45.92995
+],
+"La Flégère": [
+6.88707,
+45.96054
+],
+"Le Brévent": [
+6.83783,
+45.93391
+],
+"Aiguille du Midi": [
+6.88735,
+45.87864
+],
+"Plan de l'Aiguille": [
+6.88921,
+45.89757
+],
+"Tête Rousse": [
+6.82036,
+45.85607
+],
+"Col de Balme": [
+6.97029,
+46.02637
+]
+},
+"h-gavarnie": {
+"Cyrk Gavarnie": null,
+"Grande Cascade de Gavarnie": [
+-0.00445,
+42.69332
+]
+},
+"h-cauterets": {
+"Refuge de Baysselance (Vignemale)": null,
+"Pont d'Espagne": [
+-0.13983,
+42.85092
+],
+"Lac de Gaube": [
+-0.13964,
+42.83143
+]
+},
+"h-cortina": {
+"Lago di Sorapis": [
+12.2235,
+46.52056
+],
+"Lago Federa": [
+12.10452,
+46.48818
+],
+"Croda da Lago": [
+12.10579,
+46.48629
+]
+},
+"h-tre-cime": {
+"Tre Cime dookoła": null,
+"Lago di Misurina dookoła": null,
+"Cadini di Misurina": [
+12.29547,
+46.60093
+],
+"Rifugio Fonda Savio": [
+12.2874,
+46.58528
+]
+},
+"h-braies": {
+"Lago di Braies dookoła": null,
+"Alta Via 1": [
+12.22244,
+46.72846
+],
+"Seekofel": [
+12.07264,
+46.67499
+],
+"Croda del Becco": [
+12.07264,
+46.67499
+]
+},
+"h-alpe-di-siusi": {
+"Dookoła Sassolungo": null,
+"Schlern – Santner Steig": null,
+"Rifugio Zallinger": [
+11.68783,
+46.51115
+],
+"Schlern": [
+11.56075,
+46.51084
+]
+},
+"h-seceda": {
+"Seceda: granią": null,
+"Puez – Odle": [
+11.79677,
+46.61072
+],
+"Seceda": [
+11.72578,
+46.60059
+],
+"Troier Hütte": [
+11.73954,
+46.59803
+]
+},
+"h-val-di-funes": {
+"Santa Maddalena – Kirchsteig": null
+},
+"h-courmayeur": {
+"Lago di Combal": null,
+"Tour du Mont Blanc (etap włoski)": [
+6.7333,
+45.69634
+]
+},
+"h-cinque-terre": {
+"Monterosso": [
+9.64899,
+44.14589
+],
+"Vernazza": [
+9.68278,
+44.13494
+],
+"Levanto": [
+9.61204,
+44.16991
+],
+"Corniglia": [
+9.70869,
+44.11996
+]
+},
+"h-bled": {
+"Wąwóz Vintgar": null,
+"Pokljuka – jezioro Zeleni Rob": null,
+"Ojstrica": [
+14.07846,
+46.35963
+],
+"Mala Osojnica": [
+14.08101,
+46.35756
+]
+},
+"h-bohinj": {
+"Wodospad Savica": [
+13.79631,
+46.29316
+],
+"Dolina Siedmiu Jezior Triglavskich": null,
+"Vogel": [
+13.81252,
+46.23832
+],
+"Šija": [
+13.66931,
+46.29353
+]
+},
+"h-zakopane": {
+"Kopieniec Wielki (1328 m)": [
+20.0163,
+49.27166
+],
+"Orla Perć (Zawrat – Krzyżne)": [
+20.03248,
+49.21896
+],
+"Krzyżne (2112 m)": [
+20.04728,
+49.22865
+],
+"Czarny Staw Gąsienicowy": [
+20.01753,
+49.2307
+],
+"Zielony Staw Gąsienicowy": [
+19.99903,
+49.22862
+],
+"Hala Kondratowa": [
+19.95324,
+49.24751
+],
+"Rusinowa Polana": [
+20.09004,
+49.26069
+],
+"Gęsia Szyja": [
+20.07652,
+49.25903
+],
+"Smreczyński Staw": [
+19.86389,
+49.22221
+],
+"Dolina Strążyska": [
+19.93214,
+49.2704
+],
+"Siklawica": [
+19.93024,
+49.25917
+],
+"Dolina Małej Łąki": [
+19.90311,
+49.26105
+],
+"Przysłop Miętusi": [
+19.89185,
+49.26221
+]
+},
+"h-zawoja": {
+"Babia Góra": [
+19.52933,
+49.57302
+],
+"Markowe Szczawiny": [
+19.51651,
+49.58769
+],
+"Perć Akademików": [
+19.52441,
+49.57535
+]
+},
+"h-karpacz": {
+"Samotnia": [
+15.70271,
+50.74904
+],
+"Mały Staw": [
+15.70064,
+50.74866
+]
+},
+"h-pec": {
+"Sněžka z Pece pod Sněžkou": null
+},
+"h-bieszczady": {
+"Jeziorka Duszatyńskie": [
+22.16778,
+49.31412
+]
+},
+"h-strbske": {
+"Popradské pleso": [
+20.07966,
+49.15325
+],
+"Rysy ze strony słowackiej": null,
+"Predné Solisko (2093 m)": [
+20.03906,
+49.14964
+],
+"Hincowe plesá (Hińczowe Stawy)": null,
+"Symboliczny cmentarz i Popradskie Pleso": null
+},
+"h-ordesa": {
+"Circo de Soaso": null
+},
+"h-cares": {
+"Ruta del Cares": [
+-4.83409,
+43.25655
+]
+},
+"h-sierra-nevada": {
+"Mulhacén (3479 m)": [
+-3.26291,
+37.00075
+],
+"Veleta (3396 m)": [
+-3.36569,
+37.05602
+]
+},
+"h-tlomnica": {
+"Lomnický štít (2634 m)": [
+20.21303,
+49.19514
+],
+"Skalnaté pleso i Lomnické sedlo": null,
+"Téryho chata (2015 m)": [
+20.19895,
+49.19005
+],
+"Zelené pleso (Zielony Staw Kieżmarski)": [
+20.22033,
+49.20946
+],
+"Slavkovský štít (2452 m)": [
+20.18459,
+49.16608
+]
+},
+"h-zuberec": {
+"Baníkov (2178 m)": [
+19.71035,
+49.19806
+],
+"Wołowiec z Zubercu": null,
+"Rohacze – Szlak Główny": null
+},
+"h-szczawnica": {
+"Trzy Korony": [
+20.41422,
+49.41383
+],
+"Czerwony Klasztor": [
+20.41716,
+49.3989
+]
+},
+"h-klodzko": {
+"Śnieżnik (1425 m)": [
+16.63539,
+50.3084
+],
+"Kłodzka Góra (765 m)": [
+16.49861,
+50.37556
+],
+"Rudawiec (1106 m)": null,
+"Kowadło (989 m)": null,
+"Radkowskie Skały": [
+16.39365,
+50.47994
+]
+},
+"h-rabka": {
+"Radziejowa (1262 m)": null
+},
+"h-pilsko": {
+"Hala Rysianka": [
+19.23484,
+49.53493
+],
+"Romanka": [
+19.24192,
+49.56075
+]
+},
+"h-slezanie": {
+"Łysica (614 m)": [
+16.88441,
+50.68346
+],
+"Skopiec (724 m)": null,
+"Orlica (1084 m)": null,
+"Biskupia Kopa (889 m)": null
+},
+"h-alpstein": {
+"Saxer Lücke": null,
+"Trzy jeziora Alpsteinu (Seealpsee, Fälensee, Sämtisersee)": null,
+"Appenzeller Alpenweg (Urnäsch – Schwägalp)": null,
+"Hoher Kasten": [
+9.48525,
+47.28362
+],
+"Fälensee": [
+9.42554,
+47.25433
+],
+"Seealpsee": [
+9.40077,
+47.26827
+],
+"Ebenalp": [
+9.41099,
+47.28421
+],
+"Schäfler": [
+9.39034,
+47.276
+],
+"Äscher Gasthaus": null,
+"Hundstein": [
+9.40202,
+47.25251
+],
+"Meglisalp": [
+9.38577,
+47.25585
+],
+"Altmann": [
+9.37157,
+47.23954
+],
+"Sämtisersee": [
+9.45847,
+47.2713
+],
+"Gäbris": [
+9.46794,
+47.38157
+],
+"Hundwiler Höhi": [
+9.33338,
+47.3408
+],
+"Schwägalp": [
+9.31925,
+47.25613
+]
+},
+"h-melchsee": {
+"Vier-Seen-Wanderung (cztery jeziora)": null,
+"Hochstollen Loop": null,
+"Bonistock Circular Tour": null,
+"Erzegg Circular Tour": null,
+"Europaleiter – środek Szwajcarii": null,
+"Melchsee-Frutt": [
+8.26954,
+46.77411
+],
+"Trübsee": [
+8.39086,
+46.79373
+],
+"Tannensee": [
+8.30404,
+46.77324
+],
+"Engstlensee": [
+8.35614,
+46.77311
+]
+},
+"h-meiringen": {
+"Triftbrücke (most wiszący)": [
+8.35739,
+46.6944
+],
+"Rosenlaui": [
+8.15337,
+46.68016
+],
+"Grosse Scheidegg": [
+8.10187,
+46.65588
+]
+},
+"h-engelberg": {
+"Titlis Cliff Walk": [
+8.42616,
+46.77038
+],
+"Brunni Panoramaweg (Ristis)": [
+8.70132,
+47.04402
+],
+"Trübsee": [
+8.39086,
+46.79373
+],
+"Jochpass": [
+8.38409,
+46.7775
+],
+"Brunnistöckli": [
+8.41389,
+46.84175
+],
+"Hahnen": [
+8.45561,
+46.82389
+],
+"Fürenalp": [
+8.46843,
+46.80134
+],
+"Fürenwand": [
+8.46304,
+46.80121
+],
+"Engstlenalp": [
+8.34293,
+46.77634
+],
+"Stanserhorn": [
+8.34037,
+46.92976
+]
+},
+"h-luzern": {
+"Hoch Ybrig Panorama": null,
+"Rigi Kaltbad – Scheidegg (Panoramaweg)": null,
+"Bürgenstock Felsenweg": [
+8.38528,
+46.99807
+],
+"Klingenstock": null,
+"Rigi Kaltbad": [
+8.46618,
+47.04471
+],
+"Rigi Scheidegg": [
+8.51957,
+47.02744
+],
+"Rigi Staffel": [
+8.47417,
+47.05344
+],
+"Klösterli": [
+8.48635,
+47.04268
+],
+"Tomlishorn": [
+8.24122,
+46.97391
+]
+},
+"h-interlaken": {
+"Harder Kulm": [
+7.85614,
+46.69968
+],
+"Hardergrat": null
+},
+"h-aletsch": {
+"Aletsch Panoramaweg": [
+8.04777,
+46.39619
+],
+"Märjelensee": [
+8.09202,
+46.44083
+],
+"Fiescheralp": [
+8.10199,
+46.41218
+],
+"Bettmeralp": [
+8.0628,
+46.39059
+],
+"Aletschwald": [
+8.02604,
+46.39048
+],
+"Gletscherschlucht Massa": null
+},
+"h-saasfee": {
+"Hannigalp": [
+7.86793,
+46.20655
+],
+"Mittelallalin": [
+7.90488,
+46.05755
+],
+"Plattjen": [
+7.94379,
+46.09026
+]
+},
+"h-verbier": {
+"Cabane de Mont Fort": null,
+"Lac des Vaux": [
+7.2727,
+46.1076
+],
+"Savoleyres": [
+7.21229,
+46.12241
+],
+"Champex-Lac": [
+7.11682,
+46.03058
+],
+"Fenêtre d'Arpette": [
+7.03989,
+46.0191
+]
+},
+"h-lotschental": {
+"Lötschentaler Höhenweg": [
+7.86074,
+46.43511
+],
+"Fafleralp": [
+7.85456,
+46.43488
+],
+"Gletscherstafel": [
+7.86399,
+46.43538
+]
+},
+"h-ticino": {
+"Monte Generoso": [
+9.05209,
+45.95216
+],
+"Sentiero di Gole": null,
+"Cardada": [
+8.783,
+46.19162
+],
+"Cimetta": [
+8.96949,
+46.24062
+]
+},
+"h-flims": {
+"Ruinaulta (Rhein Gorge)": [
+9.20778,
+46.7752
+],
+"Flimserstein (pętla)": [
+9.29186,
+46.86307
+],
+"Segnas": [
+9.23924,
+46.87738
+],
+"Naraus": [
+9.26875,
+46.86036
+],
+"Cassons": [
+9.26049,
+46.87059
+],
+"Oberer Segnesboden": [
+9.24473,
+46.88479
+],
+"Crestasee": [
+9.32104,
+46.83133
+]
+},
+"h-arosa": {
+"Davosersee dookoła": null,
+"Weisshorn": [
+9.63878,
+46.78959
+],
+"Schwarzhorn": [
+9.94175,
+46.7358
+],
+"Fanezmeta": null,
+"Bärentritt": [
+9.72469,
+46.70022
+],
+"Schatzalp": [
+9.81497,
+46.80139
+],
+"Joriseen": [
+9.97066,
+46.77942
+],
+"Winterlücke": [
+9.96129,
+46.76778
+]
+},
+"h-pizol": {
+"5-Seen-Wanderung (Pizol)": null,
+"Peter's Long Trail (Garmil + 5 jezior)": null,
+"Gamserrugg": [
+9.33336,
+47.15823
+]
+},
+"h-gstaad": {
+"Iffigenalp": [
+7.44147,
+46.39983
+],
+"Wildstrubel": [
+7.52843,
+46.40051
+]
+},
+"h-elm": {
+"Elm Höhenweg (Obererbs – Ämpächli)": [
+9.11696,
+46.89943
+],
+"Foopass": [
+9.23816,
+46.94279
+],
+"Martinsloch": [
+9.22241,
+46.89963
+],
+"Obererbs": [
+9.11308,
+46.89942
+],
+"Ämpächli": [
+9.15427,
+46.92197
+],
+"Martinsmadhütte": [
+9.18831,
+46.89256
+]
+},
+"h-camino": {
+"Etap 1: St-Jean-Pied-de-Port → Roncesvalles": null,
+"Etap 2: Roncesvalles → Zubiri": null,
+"Etap 3: Zubiri → Pamplona": null,
+"Etap 4: Pamplona → Puente la Reina": null,
+"Etap 5: Puente la Reina → Estella": null,
+"Etap 6: Estella → Los Arcos": null,
+"Etap 7: Los Arcos → Logroño": null,
+"Etap 8: Logroño → Nájera": null,
+"Etap 9: Nájera → Santo Domingo de la Calzada": null,
+"Etap 10: Santo Domingo → Belorado": null,
+"Etap 11: Belorado → San Juan de Ortega": null,
+"Etap 12: San Juan de Ortega → Burgos": null,
+"Etap 13: Burgos → Hornillos del Camino": null,
+"Etap 14: Hornillos → Castrojeriz": null,
+"Etap 15: Castrojeriz → Frómista": null,
+"Etap 16: Frómista → Carrión de los Condes": null,
+"Etap 17: Carrión → Terradillos de los Templarios": null,
+"Etap 18: Terradillos → Bercianos del Real Camino": null,
+"Etap 19: Bercianos → Mansilla de las Mulas": null,
+"Etap 20: Mansilla → León": null,
+"Etap 21: León → San Martín del Camino": null,
+"Etap 22: San Martín → Astorga": null,
+"Etap 23: Astorga → Foncebadón": null,
+"Etap 24: Foncebadón → Ponferrada": null,
+"Etap 25: Ponferrada → Villafranca del Bierzo": null,
+"Etap 26: Villafranca → O Cebreiro": null,
+"Etap 27: O Cebreiro → Triacastela": null,
+"Etap 28: Triacastela → Sarria": null,
+"Etap 29: Sarria → Portomarín": null,
+"Etap 30: Portomarín → Palas de Rei": null,
+"Etap 31: Palas de Rei → Arzúa": null,
+"Etap 32: Arzúa → O Pedrouzo": null,
+"Etap 33: O Pedrouzo → Santiago de Compostela": null
+},
+"h-reykjavik": {
+"Fagradalsfjall – pola lawy": null
+},
+"h-thingvellir": {
+"Almannagjá": [
+-21.12495,
+64.25828
+],
+"Öxarárfoss": [
+-21.11805,
+64.26583
+],
+"Geysir": [
+-21.18864,
+64.00099
+],
+"Haukadalur": null
+},
+"h-landmannalaugar": {
+"Laugavegur (Landmannalaugar → Þórsmörk)": [
+-19.37536,
+63.76669
+],
+"Laugahraun": [
+-19.07292,
+63.98728
+],
+"Brennisteinsalda": [
+-19.09557,
+63.98089
+]
+},
+"h-thorsmork": {
+"Skógafoss": [
+-19.51129,
+63.5321
+],
+"Fimmvörðuháls": [
+-19.44071,
+63.62155
+],
+"Þórsmörk": [
+-19.521,
+63.68668
+]
+},
+"h-vik": {
+"Reynisfjara": [
+-19.0588,
+63.40443
+],
+"Reynisdrangar": [
+-19.03047,
+63.39914
+]
+},
+"h-skaftafell": {
+"Sjónarnípa": [
+-16.93679,
+64.03044
+],
+"Svartifoss": [
+-16.97529,
+64.02772
+]
+},
+"h-fjadrargljufur": {
+"Systrafoss": [
+-18.05965,
+63.78749
+],
+"Systravatn": [
+-18.06826,
+63.79021
+]
+},
+"h-jokulsargljufur": {
+"Dettifoss": [
+-16.38449,
+65.81435
+],
+"Selfoss": [
+-16.38647,
+65.80476
+]
+},
+"h-snaefellsnes": {
+"Arnarstapi": [
+-23.62808,
+64.76673
+],
+"Hellnar": [
+-23.64692,
+64.75091
+],
+"Kirkjufell": null,
+"Kirkjufellsfoss": null
+},
+"h-westfjords": {
+"Látrabjarg": null,
+"Rauðasandur": null,
+"Hornvík": null,
+"Hornbjarg": null
+},
+"h-akureyri": {
+"Súlur": [
+-18.19842,
+65.6036
+]
+},
+"h-askja": {
+"Víti – krater z jeziorem": null
+},
+"h-lysefjord": {
+"Preikestolen (Pulpit Rock)": [
+6.1857,
+58.98451
+],
+"Hengjanefossen": [
+6.23025,
+58.99884
+],
+"Ørnaberget": null,
+"Kjerag": null,
+"Kjeragbolten": null
+},
+"h-odda": {
+"Buerbreen (lodowiec)": null
+},
+"h-jotunheimen": {
+"Galdhøpiggen (2469 m)": null,
+"Memurubu": [
+8.63107,
+61.49084
+],
+"Gjendebu": [
+8.48857,
+61.45141
+]
+},
+"h-lofoten": {
+"Munkebu Hut": null,
+"Offersøykammen": null,
+"Kvalvika": [
+13.10065,
+67.94206
+],
+"Ryten": [
+13.0929,
+68.08933
+],
+"Haukland": null,
+"Uttakleiv": null
+},
+"h-andalsnes": {
+"Romsdalseggen": [
+7.71249,
+62.56044
+],
+"Trollstigen": [
+7.54787,
+62.41113
+],
+"Stigbotthornet": [
+7.70798,
+62.44944
+]
+},
+"h-lake-district": {
+"Catbells": [
+-3.12391,
+54.59485
+]
+},
+"h-skye": {
+"Neist Point": null,
+"Coire Lagan": null
+},
+"h-tramuntana": {
+"Puig de Galatzó": [
+2.48667,
+39.63393
+]
+},
+"h-aiguestortes": {
+"Estany de Sant Maurici i Mirador": null
+},
+"h-caminito": {
+"Caminito del Rey": [
+-4.78899,
+36.93253
+]
+},
+"h-madeira": {
+"Vereda da Ponta de São Lourenço (PR8)": null,
+"Las Fanal (Laurisilva)": null,
+"Vereda dos Balcões (PR11)": [
+-16.88683,
+32.74048
+],
+"Pico Grande (PR12)": [
+-16.99192,
+32.72097
+],
+"Pico do Arieiro": [
+-16.92871,
+32.73573
+],
+"Pico Ruivo": [
+-16.94353,
+32.76032
+],
+"Achada do Teixeira": [
+-16.92085,
+32.76533
+],
+"Curral das Freiras": [
+-16.96571,
+32.72084
+]
+},
+"h-azory": {
+"Pico (2351 m)": [
+-25.75164,
+37.81921
+],
+"Caldeira Faial": null,
+"Sete Cidades": [
+-25.78756,
+37.85891
+],
+"Miradouro da Vista do Rei": [
+-25.79487,
+37.83935
+]
+},
+"h-carezza": {
+"Rifugio Torre di Pisa": [
+11.55955,
+46.36093
+],
+"Rifugio Vajolet": [
+11.63276,
+46.4586
+]
+},
+"h-marmolada": {
+"Viel del Pan": null,
+"Lago Fedaia": [
+11.8698,
+46.45901
+],
+"Rifugio Pian dei Fiacconi": null
+},
+"h-como": {
+"Sentiero del Viandante": [
+9.43581,
+46.12794
+],
+"Villa del Balbianello (Lenno)": [
+9.2025,
+45.96509
+]
+},
+"h-gran-paradiso": {
+"Alta Via 2 – etap Cogne": null
+},
+"h-amalfi": {
+"Sentiero degli Dei": [
+14.53761,
+40.62795
+],
+"Valle delle Ferriere": [
+14.58944,
+40.64753
+]
+},
+"h-garda": {
+"Cima Valdritta": [
+10.84388,
+45.72639
+]
+},
+"h-cervinia": {
+"Lago Goillet": [
+7.68158,
+45.92089
+]
+},
+"h-krimml": {
+"Krimmler Tauernhaus": [
+12.19089,
+47.13896
+]
+},
+"h-innsbruck": {
+"Zirbenweg (Patscherkofel – Tulfeinalm)": [
+11.28672,
+47.10105
+],
+"Hafelekar": [
+11.39331,
+47.31674
+],
+"Gleirschjöchl": [
+11.39552,
+47.3134
+],
+"Patscherkofel": [
+11.46061,
+47.20883
+],
+"Goetheweg": [
+11.4114,
+47.32216
+],
+"Tulfeinalm": null,
+"Frau-Hitt-Sattel": [
+11.34902,
+47.30501
+],
+"Seegrube": [
+11.37866,
+47.30746
+],
+"Höttinger Alm": [
+11.36662,
+47.29841
+],
+"Pfeishütte": [
+11.42556,
+47.33
+],
+"Hoadl": [
+11.28149,
+47.18304
+],
+"Pleisen": [
+11.28078,
+47.1924
+],
+"Axamer Kögele": [
+11.27796,
+47.20007
+],
+"Kemater Alm": [
+11.26405,
+47.185
+],
+"Solsteinhaus": [
+11.28818,
+47.30812
+]
+},
+"h-stubai": {
+"Elferhütte": [
+11.31951,
+47.09507
+],
+"Stubaier Höhenweg – etapy": null
+},
+"h-schladming": {
+"Seewigtal – wodospad Riesachfall": null,
+"Planai": [
+13.72636,
+47.36898
+],
+"Hochwurzen": [
+13.63959,
+47.35999
+]
+},
+"h-zell-kaprun": {
+"Schmittenhöhe": [
+12.73762,
+47.32936
+],
+"Kitzsteinhorn": [
+12.6875,
+47.18804
+],
+"Mooserboden": [
+12.71579,
+47.15959
+]
+},
+"h-achensee": {
+"Gaisalm": [
+11.70193,
+47.47672
+]
+},
+"h-wilder-kaiser": {
+"Adlerweg (całość)": [
+12.07498,
+47.39886
+]
+},
+"h-oberstdorf": {
+"Nebelhorn": [
+10.34235,
+47.42187
+]
+},
+"h-sachsische-schweiz": {
+"Malerweg – etapy": null,
+"Bastei": [
+14.07196,
+50.96175
+],
+"Schwedenlöcher": [
+14.07629,
+50.97023
+]
+},
+"h-brocken": {
+"Ilsetal": [
+10.67031,
+51.85385
+],
+"Brocken": [
+10.61564,
+51.79913
+]
+},
+"h-walchensee": {
+"Walchensee dookoła": null,
+"Herzogstand": [
+11.30849,
+47.61346
+],
+"Heimgarten": [
+11.28066,
+47.61258
+]
+},
+"h-annecy": {
+"Plateau du Parmelan (Lapiaz)": [
+6.24245,
+45.94479
+]
+},
+"h-sixt": {
+"Lac de Anterne": null
+},
+"h-vanoise": {
+"Lac des Vaches": [
+6.77644,
+45.39799
+],
+"Lacs Merlet (Courchevel)": [
+6.64036,
+45.36029
+]
+},
+"h-la-grave": {
+"Lac du Pontet": [
+6.35194,
+45.05082
+]
+},
+"h-calanques": {
+"Port-Miou": [
+5.52205,
+43.20988
+],
+"Port-Pin": [
+5.51082,
+43.20322
+],
+"Cap Canaille": [
+5.54778,
+43.19937
+]
+},
+"h-korsyka": {
+"Calanche de Piana": [
+8.65696,
+42.2531
+],
+"Lac de Nino": [
+8.94052,
+42.25517
+],
+"Cascades des Anglais (Vizzavona)": null,
+"Lac de Melo": null,
+"Lac de Capitello": null
+},
+"h-ventoux": {
+"Mont Ventoux": [
+5.2784,
+44.17396
+]
+},
+"h-verdon": {
+"Sentier Blanc-Martel": [
+6.3911,
+43.78024
+],
+"Sentier de l'Imbut": null
+},
+"h-plitvice": {
+"Plitvice – trasa Gornja Jezera (Szlak K)": null,
+"Plitvice – trasa H": null
+},
+"h-durmitor": {
+"Crno Jezero (Czarne Jezioro)": [
+19.09374,
+43.14539
+]
+},
+"h-rila": {
+"Siedem Jezior Rylskich": null
+},
+"h-bucegi": {
+"Vârful Omu (2505 m)": [
+25.45633,
+45.44561
+]
+},
+"h-fagaras": {
+"Lacul Bâlea – Vârful Negoiu": null
+},
+"h-retezat": {
+"Lacul Bucura": [
+22.87469,
+45.36041
+],
+"Vârful Peleaga": null
+},
+"h-lackowa": {
+"Magura Wątkowska": [
+21.38216,
+49.57205
+]
+},
+"h-izery": {
+"Orle": [
+15.38251,
+50.81588
+]
+},
+"h-sowie": {
+"Zamek Grodno": [
+16.41048,
+50.74938
+]
+},
+"h-walbrzych": {
+"Zamek Książ": [
+16.29185,
+50.84222
+]
+},
+"h-jeseniky": {
+"Praděd z Ovčárny": null
+},
+"h-adrspach": {
+"Adršpašské skály": [
+16.12293,
+50.61522
+],
+"Teplické skály": [
+16.14735,
+50.59486
+]
+},
+"h-slovensky-raj": {
+"Tomášovský výhľad": [
+20.45961,
+48.94499
+]
+},
+"h-kazbegi": {
+"Cminda Sameba (Gergeti Trinity Church)": null
+},
+"h-kz-bao": {
+"Wielkie Jezioro Ałmatyńskie – punkt widokowy": null
+},
+"h-kz-charyn": {
+"Dolina Zamków (Valley of Castles)": null
+},
+"h-kz-kolsai": {
+"Dolne Jezioro Kolsaj": null,
+"Środkowe Kolsaj (Kolsai II)": null,
+"Górne Kolsaj (Kolsai III)": null,
+"Zatopiony las Kaindy": null
+},
+"h-kz-altyn-emel": {
+"Śpiewająca Wydma": null,
+"Góry Aktau i Katutau": null
+},
+"h-kz-bayanaul": {
+"Jezioro Dżasybaj i skały": null
+},
+"h-kz-burabay": {
+"Okżetpes i Jezioro Burabaj": null
+},
+"h-kg-karakol": {
+"Ala-Kul Trek": null,
+"Ałtyn Arasan – gorące źródła": null,
+"Wodospad Barskoon": null,
+"Wodospad Jeti-Ögüz": null,
+"Wodospad Arashan": null,
+"Ala-Kul": [
+78.53573,
+42.31773
+]
+},
+"h-kg-jeti-oguz": {
+"Dolina Dżeti-Ögüz": null,
+"Złamane Serce": null
+},
+"h-kg-skazka": {
+"Kanion Skazka": null
+},
+"h-kg-song-kul": {
+"Pętla wokół Song-Köl": null
+},
+"h-kg-kel-suu": {
+"Jezioro Kel-Suu": null
+},
+"h-kg-tash-rabat": {
+"Karawanseraj Tasz Rabat": null
+},
+"h-kg-arslanbob": {
+"Wielkie Wodospady Arsłanbob": null
+},
+"h-kg-ala-archa": {
+"Lodowiec Ak-Sai (Alplager)": null,
+"Szczyt Korona (Korona Peak)": [
+74.56524,
+42.5089
+],
+"Wodospad Ak-Sai": null,
+"Tuyuk-Su": [
+74.48405,
+42.49057
+]
+},
+"h-kg-lenin": {
+"Obóz Bazowy Piku Lenina": null
+},
+"h-kg-sary-chelek": {
+"Jezioro Sary-Czełek": null
+},
+"h-ge-svaneti": {
+"Lodowiec Czalaadi": null,
+"Jeziora Koruldi": null
+},
+"h-ge-ushguli": {
+"Uszguli – lodowiec Szchary": null
+},
+"h-ge-okatse": {
+"Ścieżka w Kanionie Okacze": null
+},
+"h-ge-martvili": {
+"Kanion Martvili": null
+},
+"h-ge-lagodekhi": {
+"Wodospad Ninoskhevi": [
+46.26784,
+41.89764
+]
+},
+"h-ge-mtirala": {
+"Wodospad Mtirala": null
+},
+"h-am-aragats": {
+"Aragats – szczyt południowy (3879 m)": null,
+"Jezioro Kari": null
+},
+"h-am-dilijan": {
+"Jezioro Parz – Goshavank": null
+},
+"h-am-sevan": {
+"Półwysep Sevan – klasztor Sevanawank": null
+},
+"h-am-tatev": {
+"Kanion Worotan – klasztor Tatew": null
+},
+"h-az-xinaliq": {
+"Chinalig – wysokogórska wioska": null
+},
+"h-tj-iskanderkul": {
+"Jezioro Iskanderkul i wodospad Fan": null
+},
+"h-tj-fann": {
+"Siedem Jezior Marguzor": null,
+"Jeziora Alauddin": null
+},
+"h-uz-chimgan": {
+"Wielki Czymgan (3309 m)": null,
+"Jezioro Charvak": null
+},
+"h-mn-gobi": {
+"Wydmy Chongor Els": null,
+"Jolyn Am (Dolina Lodowa)": null
+},
+"h-mn-terelj": {
+"Żółw Skała i Aryabal": null
+},
+"h-mn-altai": {
+"Tavan Bogd – lodowiec Potanin": null
+},
+"h-np-ebc": {
+"Everest Base Camp": [
+86.73176,
+27.68854
+],
+"Jeziora Gokyo": null
+},
+"h-np-tilicho": {
+"Jezioro Tilicho": null
+},
+"h-np-langtang": {
+"Langtang Valley Trek": null
+},
+"h-pk-hunza": {
+"Jezioro Attabad": null
+},
+"h-pk-deosai": {
+"Jezioro Sheosar": null
+},
+"h-in-pangong": {
+"Pangong Tso – brzeg jeziora": null
+},
+"h-in-valley-flowers": {
+"Valley of Flowers": [
+79.59586,
+30.70568
+]
+},
+"h-in-triund": {
+"Triund Trek": [
+76.32649,
+32.25495
+]
+},
+"h-pe-inca": {
+"Klasyczna Droga Inków": null,
+"Machu Picchu Mountain": [
+-72.52878,
+-13.15413
+],
+"Ollantaytambo – Pinkuylluna": [
+-72.26085,
+-13.25692
+]
+},
+"h-pe-salkantay": {
+"Salkantay Trek": [
+-72.55524,
+-13.47585
+]
+},
+"h-pe-laguna-69": {
+"Laguna 69": [
+-77.61204,
+-9.01035
+]
+},
+"h-pe-colca": {
+"Oaza Sangalle": null
+},
+"h-ar-fitz-roy": {
+"Laguna de los Tres (Fitz Roy)": [
+-72.98955,
+-49.27838
+],
+"Laguna Torre (Cerro Torre)": [
+-73.00243,
+-49.32318
+],
+"Chorrillo del Salto": [
+-72.90359,
+-49.29983
+],
+"Huemul Circuit": null
+},
+"h-ar-aconcagua": {
+"Laguna de Horcones": null
+},
+"h-cl-torres": {
+"Base de las Torres": [
+-72.94966,
+-50.94267
+],
+"Trek W": null,
+"Circuito O (Paine Circuit)": [
+-72.8939,
+-50.86845
+]
+},
+"h-ec-cotopaxi": {
+"Pętla Quilotoa": null,
+"Iliniza Norte": [
+-78.71665,
+-0.65054
+]
+},
+"h-ca-louise": {
+"Lake Agnes Tea House": [
+-116.24422,
+51.41642
+],
+"Plain of Six Glaciers": [
+-116.23977,
+51.40811
+],
+"Consolation Lakes": [
+-116.15276,
+51.31534
+],
+"Eiffel Lake": [
+-116.24406,
+51.32136
+],
+"Larch Valley": [
+-116.19009,
+51.32564
+],
+"Sentinel Pass": [
+-116.2219,
+51.34055
+]
+},
+"h-ca-banff": {
+"Johnston Canyon": [
+-115.83795,
+51.25361
+],
+"Ink Pots": [
+-115.82358,
+51.27857
+]
+},
+"h-ca-jasper": {
+"Maligne Canyon": null,
+"Skyline Trail": [
+-117.78069,
+52.75018
+],
+"Valley of the Five Lakes": null,
+"Mount Edith Cavell Meadows": null,
+"Tonquin Valley": null,
+"Maligne Lake": [
+-117.52821,
+52.6613
+],
+"Spirit Island": [
+-117.49238,
+52.64313
+]
+},
+"h-ca-garibaldi": {
+"Garibaldi Lake": [
+-123.0113,
+49.92775
+]
+},
+"h-us-yosemite": {
+"Cathedral Lakes": [
+-119.37865,
+37.87345
+],
+"Panorama Trail": [
+-119.57034,
+37.72008
+],
+"Cloud's Rest": null
+},
+"h-us-grand-canyon": {
+"Rim Trail": [
+-112.13813,
+36.05773
+],
+"Rim to Rim": null
+},
+"h-us-zion": {
+"Emerald Pools": [
+-112.95868,
+37.25305
+]
+},
+"h-us-glacier": {
+"Highline Trail": [
+-113.74574,
+48.74825
+]
+},
+"h-us-rocky": {
+"Dream Lake i Emerald Lake": null,
+"Sky Pond": [
+-105.6692,
+40.27795
+],
+"Chasm Lake": [
+-105.60513,
+40.25851
+]
+},
+"h-us-whitney": {
+"Mount Whitney Trail": [
+-118.24014,
+36.58905
+]
+},
+"h-nz-tongariro": {
+"Tongariro Alpine Crossing": [
+175.65202,
+-39.11076
+],
+"Tama Lakes": [
+175.60089,
+-39.19514
+],
+"Tongariro Northern Circuit": null
+},
+"h-nz-aoraki": {
+"Hooker Valley Track": [
+170.09987,
+-43.7073
+],
+"Sealy Tarns": [
+170.07424,
+-43.71319
+],
+"Red Tarns Track": [
+170.09878,
+-43.74784
+]
+},
+"h-nz-milford": {
+"Milford Track": [
+167.79313,
+-44.82876
+],
+"Routeburn Track (część)": [
+168.1691,
+-44.76009
+],
+"Kepler Track (Luxmore Hut)": null,
+"Lake Marian Track": [
+168.12663,
+-44.81906
+]
+},
+"h-nz-wanaka": {
+"Rob Roy Glacier": [
+168.71858,
+-44.46292
+],
+"Diamond Lake": [
+168.96358,
+-44.64763
+],
+"Rocky Mountain": [
+168.96951,
+-44.63969
+]
+},
+"h-ma-ouzoud": {
+"Wodospady Ouzoud": null
+},
+"h-ma-todra": {
+"Wąwóz Todra": null
+},
+"h-tr-cappadocia": {
+"Dolina Różowa i Miłości": null,
+"Dolina Gołębi (Güvercinlik)": null,
+"Dolina Miecza (Kılıçlar)": null
+},
+"h-tr-kackar": {
+"Kaçkar – jeziora i przełęcz": null,
+"Kaçkar – Dilber Düzü": null,
+"Ayder Plateau": null
+},
+"h-tr-pamukkale": {
+"Trawertyny Pamukkale": null
+},
+"h-jp-kamikochi": {
+"Kappa Bridge – Taisho Pond": null
+},
+"h-jp-nikko": {
+"Wodospad Kegon i jezioro Chuzenji": null
+},
+"h-tz-kili": {
+"Kilimandżaro – Marangu": [
+37.52298,
+-3.28376
+],
+"Mount Meru": null
+},
+"h-id-bromo": {
+"Bromo – krater": null
+},
+"h-vn-fansipan": {
+"Fansipan": [
+103.77544,
+22.30308
+]
+},
+"h-za-table": {
+"Platteklip Gorge": [
+18.41153,
+-33.96019
+]
+},
+"h-al-theth": {
+"Blue Eye Theth": [
+19.74626,
+42.36437
+]
+},
+"h-gr-vikos": {
+"Wąwóz Vikos – Monodendri": null,
+"Wąwóz Vikos – Papigo i Rogovo": null,
+"Wąwóz Aoos – Papigo Rock Pools": null,
+"Kamienne mosty Zagori": null,
+"Jezioro Drakolimni": null
+},
+"h-gr-olympus": {
+"Olimp – Enipeas Gorge": null
+},
+"h-gr-meteora": {
+"Klasztory Meteory": null
+},
+"h-me-biogradska": {
+"Jezioro Biogradsko": null
+},
+"h-mk-matka": {
+"Kanion Matka": null
+},
+"h-gb-glencoe": {
+"Three Sisters / Lost Valley": null,
+"Devil's Staircase": [
+-4.91294,
+56.6739
+]
+},
+"h-no-geiranger": {
+"Storseterfossen": null
+},
+"h-fi-pallas": {
+"Pallas – Hetta": null
+},
+"h-nz-queenstown": {
+"Lake Sylvan": [
+168.78772,
+-44.99957
+]
+},
+"h-nz-abel-tasman": {
+"Abel Tasman Coast Track": [
+173.04639,
+-40.95719
+],
+"Cleopatra's Pool": null
+},
+"h-nz-franz-josef": {
+"Franz Josef Glacier Valley Walk": null,
+"Lake Matheson": [
+169.96524,
+-43.43916
+]
+},
+"h-nz-taranaki": {
+"Pouakai Circuit": null,
+"Wejście na Taranaki": null,
+"Pouakai Crossing": [
+174.05735,
+-39.20208
+]
+},
+"h-nz-tekapo": {
+"Mount John Walkway": [
+170.46723,
+-43.99412
+],
+"Lake Alexandrina": [
+170.45245,
+-43.9382
+]
+},
+"h-nz-rotorua": {
+"Redwoods Forest Walk": null
+},
+"h-nz-coromandel": {
+"Coromandel Walkway": [
+175.71427,
+-36.83383
+]
+},
+"h-nz-waitomo": {
+"Waitomo Glowworm Caves": [
+175.10354,
+-38.26087
+]
+},
+"h-nz-cape-reinga": {
+"Twilight – Te Werahi Loop": [
+172.68998,
+-34.47885
+],
+"Cape Reinga": [
+172.67747,
+-34.42658
+]
+},
+"h-kg-jyrgalan": {
+"Dolina Dżyrgałan": null,
+"Przełęcz Kuugandy": null
+},
+"h-kg-chon-kemin": {
+"Dolina Czon-Kemin": null
+},
+"h-kg-suusamyr": {
+"Dolina Suusamyr": null,
+"Sary-Dżaz": null
+},
+"h-kg-sary-mogul": {
+"Łąki Achik Tash": null
+},
+"h-kg-naryn": {
+"Tasz Rabat": null
+},
+"h-azory-flores": {
+"Poço da Alagoinha i wodospady Flores": null
+},
+"h-no-hardanger": {
+"Rembesdalskåka": null
+},
+"h-no-rondane": {
+"Rondane Triangle": null,
+"Rondslottet": [
+9.85116,
+61.91491
+]
+},
+"h-pl-roztocze": {
+"Rezerwat Szumy na Tanwi": null
+},
+"h-pl-sokoliki": {
+"Ojców": [
+19.82948,
+50.20962
+],
+"Maczuga Herkulesa": [
+19.78299,
+50.2429
+]
+},
+"h-tr-mt-ararat": {
+"Mount Ararat (5137 m)": [
+44.2984,
+39.70193
+]
+},
+"h-tr-saklikent": {
+"Wąwóz Saklıkent": null
+},
+"h-tr-lake-van": {
+"Wyspa Akdamar": null
+},
+"h-gr-samaria": {
+"Wąwóz Samaria": null,
+"Wąwóz Agia Irini": null
+},
+"h-gr-mount-pelion": {
+"Kalderimia Piliona": null
+},
+"h-ca-yoho": {
+"Iceline Trail": [
+-116.48578,
+51.48729
+]
+},
+"h-ca-kananaskis": {
+"Rawson Lake": null,
+"Grassi Lakes (Canmore)": [
+-115.39505,
+51.08132
+],
+"Chester Lake": [
+-115.27401,
+50.81172
+]
+},
+"h-ca-waterton": {
+"Crypt Lake": [
+-113.84073,
+49.00122
+]
+},
+"h-ca-sunshine": {
+"Rock Isle Lake": [
+-115.78353,
+51.06282
+],
+"Grizzly Lake": [
+-115.79434,
+51.05809
+]
+},
+"h-ca-whistler": {
+"Joffre Lakes": null,
+"Cheakamus Lake": [
+-122.91859,
+50.0086
+],
+"Rainbow Lake": [
+-123.06563,
+50.15497
+],
+"Black Tusk": [
+-123.04275,
+49.97512
+]
+},
+"h-ca-niagara": {
+"Niagara Gorge Trail": [
+-79.04409,
+43.16177
+]
+},
+"h-ca-gros-morne": {
+"Gros Morne Mountain": [
+-57.81433,
+49.56872
+],
+"Western Brook Pond": [
+-57.79154,
+49.75105
+]
+},
+"h-ca-cape-breton": {
+"Skyline Trail": [
+-60.404,
+46.6405
+],
+"Franey Trail": [
+-60.41767,
+46.65993
+]
+},
+"h-us-bryce": {
+"Navajo Loop – Queen's Garden": null,
+"Fairyland Loop": [
+-112.14747,
+37.64957
+]
+},
+"h-us-yellowstone": {
+"Mount Washburn": null,
+"Artist Point – Lower Falls": null,
+"Avalanche Peak": null
+},
+"h-us-olympic": {
+"Hoh Rain Forest – Hall of Mosses": null
+},
+"h-us-rainier": {
+"Skyline Trail": [
+-121.71829,
+46.78985
+],
+"Wonderland Trail (część)": [
+-121.74649,
+46.76975
+]
+},
+"h-us-hawaii": {
+"Kalalau Trail": null,
+"Diamond Head": null,
+"Mauna Kea (okolice)": null,
+"Pipiwai Trail": [
+-156.05672,
+20.67408
+],
+"Manoa Falls": null
+},
+"h-us-great-smoky": {
+"Charlies Bunion": null
+},
+"h-us-acadia": {
+"Precipice Trail": [
+-68.18805,
+44.34947
+],
+"Beehive Trail": [
+-68.18875,
+44.33387
+]
+},
+"h-us-alaska": {
+"Mount Healy Overlook": null,
+"Exit Glacier – Harding Icefield": null
+},
+"h-us-colorado-flat": {
+"Four Pass Loop": null
+},
+"h-pe-lares": {
+"Lares Trek": null
+},
+"h-pe-huaraz": {
+"Santa Cruz Trek": [
+-77.52711,
+-9.5288
+],
+"Pastoruri – lodowiec": null
+},
+"h-pe-rainbow-mountain-lite": {
+"Ausangate Circuit": null
+},
+"h-bo-uyuni": {
+"Laguna Colorada": null
+},
+"h-bo-la-paz": {
+"El Choro (Choro Trek)": [
+-68.011,
+-16.27549
+]
+},
+"h-bo-condoriri": {
+"Condoriri Base Camp": null
+},
+"h-ar-fitz-roy-2": {
+"Pasarelas Perito Moreno": null,
+"Mini trekking po lodowcu": null
+},
+"h-ar-iguazu": {
+"Circuito Superior i Inferior": null
+},
+"h-ar-bariloche": {
+"Cerro Llao Llao": [
+-71.57179,
+-41.0664
+],
+"Refugio López (Cerro López)": [
+-71.55961,
+-41.10224
+],
+"Frey por el Filo": null,
+"Refugio Jakob (San Martín) z Frey": null,
+"Refugio Laguna Negra (Italia)": [
+-71.56211,
+-41.18621
+],
+"Przejście Nahuel Huapi (4 schroniska)": null
+},
+"h-ar-ushuaia": {
+"Senda Costera": [
+-68.48954,
+-54.84764
+]
+},
+"h-ar-salta": {
+"Cerro de los Siete Colores": null,
+"Quebrada de las Conchas": null
+},
+"h-cl-atacama": {
+"Gejzery El Tatio": null
+},
+"h-cl-patagonia-carretera": {
+"Cerro Castillo": null
+},
+"h-cl-puyehue": {
+"Volcán Osorno – Refugio La Picada": null
+},
+"h-cl-conguillio": {
+"Sierra Nevada Trail": null
+},
+"h-ec-galapagos": {
+"Bartolomé – Pinnacle Rock": null,
+"Sierra Negra – Volcán Chico": null
+},
+"h-co-cocora": {
+"Valle de Cocora – Palmy Woskowe": null
+},
+"h-br-chapada": {
+"Pai Inácio": [
+-41.47153,
+-12.45909
+],
+"Vale do Pati": [
+-41.51195,
+-12.75675
+]
+},
+"h-usnp-badlands": {
+"Notch Trail": null
+},
+"h-usnp-big-bend": {
+"Lost Mine Trail": [
+-103.27301,
+29.2714
+],
+"Santa Elena Canyon": null
+},
+"h-usnp-everglades": {
+"Shark Valley Loop": null
+},
+"h-usnp-north-cascades": {
+"Cascade Pass": null,
+"Blue Lake": null
+},
+"h-usnp-shenandoah": {
+"Old Rag": [
+-78.32991,
+38.55399
+],
+"Dark Hollow Falls": [
+-78.4234,
+38.51875
+]
+},
+"h-usnp-white-sands": {
+"Alkali Flat Trail": [
+-106.29035,
+32.82358
+]
+},
+"h-pl-ojcow": {
+"Dolina Prądnika": [
+19.93319,
+50.1049
+],
+"Skała Kraków": [
+19.82408,
+50.05369
+]
+},
+"h-wn-giants-causeway": {
+"Giant's Causeway Cliff Path": null
+},
+"h-wn-moher": {
+"Cliffs of Moher Coastal Walk": null
+},
+"h-wn-victoria-falls": {
+"Victoria Falls Rainforest Walk": null
+},
+"h-wn-uluru": {
+"Uluru Base Walk": [
+131.04848,
+-25.33701
+],
+"Kata Tjuta, Valley of the Winds": [
+130.74064,
+-25.2993
+]
+},
+"h-wn-ha-long": {
+"Rejs i kajaki po zatoce": null
+},
+"h-wn-zhangjiajie": {
+"Złota Bicz, szlak w dolinie": null
+},
+"h-wn-wadi-rum": {
+"Jebel Umm Fruth": null
+},
+"h-wn-angel-falls": {
+"Mirador Laime": null
+},
+"h-wn-roraima": {
+"Roraima Trek": null
+},
+"h-wn-jiuzhaigou": {
+"Five Flower Lake": null,
+"Nuorilang Falls": null
+},
+"h-wn-kinabalu": {
+"Mount Kinabalu Summit Trail": null
+},
+"h-wn-lencois": {
+"Lagoa Azul": [
+-42.86212,
+-2.66306
+]
+},
+"h-wn-pico": {
+"Montanha do Pico": [
+-28.401,
+38.46634
+]
+},
+"h-wn-mt-kenya": {
+"Sirimon–Chogoria Trek": null
+},
+"h-wn-fish-river": {
+"Fish River Canyon Hike": null
+},
+"h-gb-cairngorms": {
+"Cairn Gorm z Coire Cas": null
+},
+"h-gb-torridon": {
+"Liathach": [
+-5.46362,
+57.56422
+]
+},
+"h-gb-arran": {
+"Glen Rosa": [
+-5.17388,
+55.59166
+]
+},
+"h-gb-loch-lomond": {
+"The Cobbler (Ben Arthur)": [
+-4.80915,
+56.21318
+],
+"Loch Katrine": [
+-4.49527,
+56.25758
+]
+},
+"h-gb-orkney": {
+"Yesnaby Cliffs": null
+},
+"h-gb-lochnagar": {
+"Lochnagar": [
+-3.2315,
+56.95951
+]
+},
+"h-gb-west-highland-way": {
+"West Highland Way (cały szlak)": [
+-4.6782,
+56.42285
+],
+"Kinlochleven – Fort William": null
+},
+"h-ch-sils": {
+"Lej da Segl, pętla": null,
+"Fex Curtins": [
+9.77582,
+46.40104
+]
+},
+"h-ch-val-bavona": {
+"Sentiero Val Bavona (Bignasco – Foroglio)": [
+8.50106,
+46.42202
+],
+"Foroglio": [
+8.54721,
+46.37389
+]
+},
+"h-ch-derborence": {
+"Lac de Derborence": [
+7.21695,
+46.27908
+]
+},
+"h-ch-mythen": {
+"Haggenegg": [
+8.68217,
+47.052
+],
+"Holzegg": [
+8.70155,
+47.02839
+]
+},
+"h-ch-bergun": {
+"Bahnerlebnisweg Preda – Bergün": [
+9.77449,
+46.58942
+]
+},
+"h-ch-zernez": {
+"Val Trupchun": null
+},
+"h-ch-zinal": {
+"Chemin des Planètes": null,
+"Lac de Moiry": [
+7.56975,
+46.12647
+]
+},
+"h-ch-leukerbad": {
+"Gemmipass": [
+7.61147,
+46.39628
+],
+"Daubensee": [
+7.61919,
+46.41163
+]
+},
+"h-it-rosetta": {
+"Rifugio Rosetta": [
+11.83902,
+46.26742
+],
+"Baita Segantini": [
+11.80437,
+46.29859
+]
+},
+"h-it-dobbiaco": {
+"Lago di Dobbiaco dookoła": null,
+"Plätzwiese (Prato Piazza)": [
+12.17626,
+46.65639
+]
+},
+"h-it-ortler": {
+"Rifugio Payer (Payerhütte)": [
+10.54342,
+46.52771
+],
+"Ortler Höhenweg": [
+10.62905,
+46.51147
+]
+},
+"h-it-nivolet": {
+"Lago Agnel": [
+7.13916,
+45.47099
+],
+"Lago Serrù": [
+7.12605,
+45.45934
+]
+},
+"h-it-portofino": {
+"Camogli": [
+9.15249,
+44.35114
+],
+"San Fruttuoso": [
+8.96114,
+44.40797
+],
+"Portofino": [
+9.20956,
+44.30325
+],
+"Punta Chiappa": [
+9.14568,
+44.32267
+]
+},
+"h-it-stromboli": {
+"Vulcano – La Fossa": null
+},
+"h-it-brenta": {
+"Cascate di Vallesinella": [
+10.86944,
+46.20694
+],
+"Rifugio Brentei": [
+10.87603,
+46.17525
+]
+},
+"h-it-fusine": {
+"Laghi di Fusine, pętla": null
+},
+"h-at-obergurgl": {
+"Rotmoostal": [
+11.03225,
+46.83862
+],
+"Hohe Mut Alm": [
+11.02864,
+46.8485
+]
+},
+"h-at-lech": {
+"Formarinsee": [
+9.99132,
+47.16721
+],
+"Lechweg (etap)": [
+10.34393,
+47.25512
+],
+"Arlberg Trail (3 dni)": [
+10.12867,
+47.21718
+]
+},
+"h-at-silvretta": {
+"Silvretta-Stausee dookoła": null
+},
+"h-at-ausseerland": {
+"Toplitzsee": [
+13.92778,
+47.64377
+],
+"Loser Panoramaweg": null
+},
+"h-at-wachau": {
+"Welterbesteig Dürnstein – Krems": null,
+"Dürnstein": [
+15.52031,
+48.39539
+]
+},
+"h-at-karwendel": {
+"Eng Alm": [
+11.5838,
+47.39482
+]
+},
+"h-is-vestmannaeyjar": {
+"Heimaklettur": [
+-20.26119,
+63.45003
+]
+},
+"h-nz-rangitoto": {
+"Rangitoto Summit Track": null
+},
+"h-nz-tarawera": {
+"Tarawera Falls Track": null
+},
+"h-nz-taupo": {
+"Huka Falls Walk": null,
+"Mount Tauhara": [
+176.09795,
+-38.67176
+]
+},
+"h-nz-te-mata": {
+"Te Mata Peak Track": null
+},
+"h-nz-kaikoura": {
+"Kaikōura Peninsula Walkway": null
+},
+"h-nz-nelson-lakes": {
+"Mount Robert Circuit": null
+},
+"h-nz-godley": {
+"Godley Head – Awaroa": [
+172.80331,
+-43.58855
+]
+},
+"h-nz-rakiura": {
+"Rakiura Track": [
+168.01865,
+-46.88319
+]
+},
+"h-nz-westport": {
+"Charming Creek Walkway": [
+171.90788,
+-41.60909
+]
+},
+"h-nz-east-cape": {
+"East Cape Lighthouse": [
+178.54813,
+-37.68898
+]
+},
+"h-ca-ohara": {
+"Lake O'Hara Alpine Circuit": null,
+"Opabin Plateau": [
+-116.31503,
+51.34122
+]
+},
+"h-ca-icefields": {
+"Parker Ridge": null,
+"Wilcox Pass": null
+},
+"h-ca-squamish": {
+"Stawamus Chief": [
+-123.15431,
+49.67757
+],
+"Elfin Lakes": [
+-122.98881,
+49.7853
+]
+},
+"h-ca-vancouver": {
+"Grouse Grind": [
+-123.0914,
+49.37314
+]
+},
+"h-ca-west-coast-trail": {
+"West Coast Trail": [
+-125.11674,
+48.78659
+]
+},
+"h-ca-algonquin": {
+"Booth's Rock": [
+-78.39936,
+45.51814
+]
+},
+"h-ca-gaspe": {
+"Mont Albert": [
+-65.96091,
+48.86019
+]
+},
+"h-ca-st-johns": {
+"North Head Trail": [
+-52.68163,
+47.56801
+],
+"Spout Path (East Coast Trail)": [
+-52.73695,
+47.3458
+]
+},
+"h-us-moab": {
+"Fisher Towers": [
+-109.30898,
+38.72544
+]
+},
+"h-us-escalante": {
+"Peek-a-boo i Spooky Gulch": null
+},
+"h-us-boulder": {
+"Chautauqua Trail": [
+-105.28615,
+39.99602
+]
+},
+"h-us-tahoe": {
+"Eagle Lake": [
+-120.12236,
+38.94215
+]
+},
+"h-us-point-reyes": {
+"Tomales Point": [
+-122.98616,
+38.22997
+],
+"Alamere Falls": null
+},
+"h-us-enchantments": {
+"Colchuck Lake": [
+-120.83325,
+47.49314
+],
+"Enchantments Traverse": null
+},
+"h-us-mount-st-helens": {
+"Mount St. Helens Climb": null
+},
+"h-us-franconia": {
+"Franconia Ridge Loop": null
+},
+"h-us-new-river": {
+"Long Point Trail": [
+-81.07549,
+38.05334
+]
+},
+"h-no-naeroyfjord": {
+"Flåm": [
+7.11318,
+60.86295
+]
+},
+"h-no-dovrefjell": {
+"Snøhetta Viewpoint": [
+9.49016,
+62.22386
+]
+},
+"h-no-oslo": {
+"Sognsvann": [
+10.72909,
+59.9752
+],
+"Ullevålseter": [
+10.7113,
+60.00944
+]
+},
+"h-no-tromso": {
+"Fløya": [
+18.99907,
+69.62027
+],
+"Tromsdalstind": null
+},
+"h-gb-mull": {
+"Iona Abbey Walk": null
+},
+"h-gb-cape-wrath": {
+"Cape Wrath Trail": null
+},
+"h-gb-shetland": {
+"Eshaness Cliffs": null
+},
+"h-gb-southern-upland": {
+"Southern Upland Way": null
+},
+"h-scranton": {
+"Siedziba Dunder Mifflin": null,
+"Znak Electric City": null
+},
+"h-film-hobbiton": {
+"Hobbiton Movie Set": [
+175.68091,
+-37.85795
+]
+},
+"h-film-edoras": {
+"Mount Sunday": [
+170.89289,
+-43.54782
+]
+},
+"h-film-pelennor": {
+"Pelennor Fields": null
+},
+"h-film-rivendell": {
+"Kaitoke Regional Park": [
+175.19343,
+-41.05637
+]
+},
+"h-film-arrowtown": {
+"Arrow River Trail": [
+168.85166,
+-44.97734
+]
+},
+"h-film-pelorus": {
+"Pelorus Bridge, rzeka": null
+},
+"h-film-naboo-sevilla": {
+"Plaza de España": [
+-5.986,
+37.37658
+]
+},
+"h-film-caserta": {
+"Pałac i ogrody w Casercie": null
+},
+"h-film-matmata": {
+"Hotel Sidi Driss": [
+9.96728,
+33.54271
+]
+},
+"h-film-ong-jemel": {
+"Ong Jemel i Mos Espa": null
+},
+"h-film-dubrovnik": {
+"Mury miejskie Dubrownika": null
+},
+"h-film-aitbenhaddou": {
+"Aït Ben Haddou": [
+-7.13097,
+31.04515
+]
+},
+"h-film-darkhedges": {
+"Dark Hedges": [
+-6.38158,
+55.1347
+]
+},
+"h-film-gaztelugatxe": {
+"San Juan de Gaztelugatxe": [
+-2.78483,
+43.44741
+]
+},
+"h-film-alnwick": {
+"Alnwick Castle": [
+-1.70649,
+55.41547
+]
+},
+"h-film-solden": {
+"Gaislachkogl – Ice Q": null
+},
+"h-film-petra": {
+"Siq i Al-Khazneh": null
+},
+"h-film-deadhorse": {
+"Dead Horse Point Rim Trail": [
+-109.7356,
+38.48768
+]
+},
+"h-film-mondsee": {
+"Bazylika w Mondsee i jezioro": null
+},
+"h-film-flockhill": {
+"Flock Hill": [
+171.74779,
+-43.17832
+]
+},
+"h-film-elephantrocks": {
+"Elephant Rocks": [
+170.65583,
+-44.8942
+]
+},
+"h-film-bovec": {
+"Dolina Soczy – Boka i Kozjak": null,
+"Wodospad Virje": [
+13.51397,
+46.33492
+],
+"Jezioro Krn (Krnsko jezero)": null,
+"Gaj wodny Šunik": null
+},
+"h-film-stadlandet": {
+"Kråkenes – klify Stad": null
+},
+"h-film-liwa": {
+"Wydmy Liwa": null
+},
+"h-film-brion": {
+"Cmentarz Brion": null
+},
+"h-wallilabou": {
+"Wallilabou Bay, plan filmowy": null
+},
+"h-bonneville": {
+"Bonneville Salt Flats": [
+-114.02374,
+40.7448
+]
+},
+"h-li-liechtenstein": {
+"Fürstensteig z Gaflei (pętla)": [
+9.54818,
+47.1438
+],
+"Liechtenstein Panoramaweg": null,
+"Grauspitz (2599 m)": [
+9.28624,
+46.94967
+],
+"Fürstensteig": [
+9.54818,
+47.1438
+],
+"Drei Schwestern": [
+9.57297,
+47.17557
+],
+"Augstenberg": [
+9.61011,
+47.08239
+],
+"Pfälzerhütte": [
+9.61326,
+47.07132
+],
+"Sareis": [
+9.61953,
+47.10291
+],
+"Stafelbach": [
+9.71677,
+47.32619
+],
+"Gafadurahütte": [
+9.56845,
+47.18614
+]
+},
+"h-at-brandnertal-ratikon": {
+"Lünersee dookoła": null,
+"Totalphütte": [
+9.72703,
+47.05269
+]
+},
+"h-at-vorarlberg-bodensee": {
+"Karren": [
+9.75073,
+47.3879
+],
+"Staufenspitze": null,
+"Hohe Kugel": [
+9.71592,
+47.33513
+]
+},
+"h-de-tegernsee": {
+"Tegernsee dookoła": null
+},
+"h-de-lenggries": {
+"Brauneck": [
+11.52479,
+47.66419
+]
+},
+"h-de-chiemgau": {
+"Kampenwand (1669 m)": [
+12.36401,
+47.75547
+],
+"Herreninsel": [
+12.39768,
+47.86285
+],
+"Schloss Herrenchiemsee": [
+12.39588,
+47.86726
+]
+},
+"h-de-oberammergau": {
+"Linderhof – spacer": null,
+"Laber": [
+11.10217,
+47.58584
+],
+"Ettaler Manndl": [
+11.11568,
+47.58468
+]
+},
+"h-vallouise": {
+"Lac de l'Eychauda": [
+6.47733,
+44.93201
+],
+"Pré de Madame Carle": [
+6.4202,
+44.91632
+],
+"Cascade de la Pisse": [
+6.13083,
+44.88594
+]
+},
+"h-oisans": {
+"Lac du Lauvitel": null,
+"Lac Blanc (Alpe d'Huez)": [
+6.10518,
+45.11354
+],
+"La Bérarde": [
+6.29213,
+44.93272
+],
+"Refuge du Carrelet": [
+6.31465,
+44.90578
+]
+},
+"h-contamines": {
+"Notre-Dame de la Gorge": [
+6.71524,
+45.79205
+],
+"Refuge de Tré-la-Tête": [
+6.73478,
+45.79175
+],
+"Col du Bonhomme": [
+6.7066,
+45.73501
+]
+},
+"h-mercantour": {
+"Lacs de Vens": null
+},
+"h-neouvielle": {
+"Lac de Cap de Long": [
+0.13037,
+42.82357
+],
+"Lac d'Aumar": [
+0.14921,
+42.8426
+],
+"Lac d'Aubert": [
+0.14031,
+42.84248
+]
+},
+"h-canigou": {
+"Abbaye Saint-Martin-du-Canigou": [
+2.40151,
+42.52832
+],
+"Pic du Canigó": [
+2.45656,
+42.5189
+]
+},
+"h-vercors": {
+"Tour du Mont Aiguille": null,
+"Moucherotte": [
+5.68409,
+45.0904
+]
+},
+"h-chartreuse": {
+"Grand Som": [
+5.81208,
+45.37049
+]
+},
+"h-owernia": {
+"Puy Mary": [
+3.1927,
+45.7253
+]
+},
+"h-wogezy": {
+"Hohneck": [
+7.01629,
+48.03761
+],
+"Lac Blanc": [
+7.09058,
+48.12718
+],
+"Lac Noir": [
+7.09688,
+48.1131
+]
+},
+"h-bretania": {
+"Cap Fréhel": null,
+"Pointe du Raz": null,
+"Ploumanac'h": [
+-3.48444,
+48.83178
+],
+"Trégastel": [
+-3.50014,
+48.81023
+]
+},
+"h-etretat": {
+"Falaises d'Étretat (Porte d'Aval – Porte d'Amont)": [
+0.1936,
+49.70732
+],
+"Porte d'Aval": [
+0.19354,
+49.70734
+],
+"Porte d'Amont": [
+0.20586,
+49.71454
+]
+},
+"h-us-ak-anchorage": {
+"Crow Pass (Eagle River – Girdwood)": null
+},
+"h-us-ak-hatcher": {
+"Gold Cord Lake": [
+-149.26509,
+61.79695
+]
+},
+"h-us-ak-wrangell": {
+"Kennecott Mines – szlak do kopalni": null
+},
+"h-us-ak-juneau": {
+"Mount Roberts": [
+-134.39665,
+58.30193
+]
+},
+"h-us-ak-homer": {
+"Grewingk Glacier Lake": [
+-151.19608,
+59.62262
+]
+},
+"h-gl-kangerlussuaq": {
+"Arctic Circle Trail": null,
+"Lodowiec Russell": null
+},
+"h-gl-tasiilaq": {
+"Dolina Kwiatów": null
+},
+"h-ch-flumserberg": {
+"7-Gipfel-Tour (Flumserberg)": [
+9.23364,
+47.06504
+],
+"Walensee – ścieżka nad brzegiem": null
+},
+"h-ch-praettigau": {
+"Prättigauer Höhenweg (etap z Madrisa)": [
+9.85004,
+46.99163
+],
+"Madrisa": [
+9.87745,
+46.90972
+],
+"Rätschahorn": null,
+"Mässplatte": [
+9.85194,
+46.90765
+]
+},
+"h-ch-lenzerheide": {
+"Heidsee dookoła": null,
+"Weisshorn": [
+9.63878,
+46.78959
+]
+},
+"h-at-montafon": {
+"Montafoner Rätikon-Runde (etap Golm – Douglass-Hütte)": null,
+"Golm": [
+9.87111,
+47.07571
+],
+"Douglass-Hütte": [
+9.75477,
+47.05968
+],
+"Schweizer Tor": [
+9.78434,
+47.03857
+],
+"Drei Türme": [
+9.81015,
+47.02334
+]
+},
+"h-ch-scuol": {
+"Ofenpass": [
+10.29217,
+46.63977
+],
+"Cruschetta": [
+10.39419,
+46.691
+],
+"Müstair": [
+10.44662,
+46.62709
+]
+},
+"h-at-paznaun": {
+"Paznauner Höhenweg": null
+},
+"h-ch-greina-disentis": {
+"Płaskowyż Greina (2 dni)": null,
+"Senda Sursilvana (Andermatt – Chur)": [
+9.11198,
+46.80758
+]
+},
+"h-ch-vals": {
+"Zervreilasee": [
+9.09908,
+46.56705
+],
+"Gadastatt": [
+9.15115,
+46.60606
+],
+"Guraletschsee": [
+9.1376,
+46.56092
+],
+"Selvasee": [
+9.16363,
+46.58444
+]
+},
+"h-ch-andermatt": {
+"Tomasee – źródło Renu": null,
+"Vier-Quellen-Weg (Szlak Czterech Źródeł)": [
+8.56721,
+46.55576
+],
+"Oberalppass": [
+8.67117,
+46.65874
+],
+"Wąwóz Schöllenen": null,
+"Teufelsbrücke": [
+8.59029,
+46.64736
+],
+"Oberalpsee": [
+8.66382,
+46.65996
+]
+},
+"h-ch-bergell": {
+"Sentiero Panoramico (Casaccia – Soglio)": [
+9.515,
+46.34094
+],
+"Panoramica Alta (Plan Lo)": null,
+"Sentiero Alpino Bregaglia": null,
+"Soglio": [
+9.53988,
+46.34207
+]
+},
+"h-at-lechtal": {
+"Lechtaler Höhenweg": null
+},
+"h-at-tannheimer-tal": {
+"Einstein": [
+10.51359,
+47.52232
+],
+"Schneetalalpe": null,
+"Gimpelhaus": [
+10.61409,
+47.49402
+],
+"Krinnenspitze": [
+10.58536,
+47.47428
+]
+},
+"h-at-kleinwalsertal": {
+"Gottesacker": [
+10.10002,
+47.36433
+],
+"Schwarzwassertal": [
+10.13702,
+47.33935
+]
+},
+"h-de-nagelfluhkette": {
+"Panorama Nagelfluhkette z Steibis": null,
+"Hochgrat": [
+10.07863,
+47.49535
+],
+"Stuiben": [
+10.16115,
+47.51725
+]
+},
+"h-ch-braunwald": {
+"Panoramaweg Braunwald": null,
+"Klöntalersee dookoła": null
+},
+"h-ch-toggenburg": {
+"Churfirsten Panorama": null,
+"Wodospady Thur (z Wildhaus)": null,
+"Gräppelensee i widok na Säntis": null,
+"Toggenburger Höhenweg": [
+9.08529,
+47.24563
+],
+"Chäserrugg": [
+9.31277,
+47.15481
+],
+"Hinterrugg": [
+9.30525,
+47.15364
+]
+},
+"h-de-hegau": {
+"Hegau-Vulkan-Tour (Premium)": null
+},
+"h-ch-soerenberg": {
+"Brienzer Rothorn": [
+8.04687,
+46.7871
+],
+"Eisee": [
+8.0659,
+46.79128
+],
+"Schönebode": [
+8.07224,
+47.03798
+],
+"Glaubenbielen": [
+8.09317,
+46.81881
+],
+"Haglere": null,
+"Hirsegg": [
+7.7174,
+47.07962
+],
+"Schrattenfluh": null
+},
+"h-ch-klewenalp": {
+"Niederbauen Chulm": null,
+"Weg der Schweiz (Seelisberg – Flüelen)": [
+8.62656,
+46.9542
+],
+"Klewenalp": [
+8.47416,
+46.93911
+],
+"Stockhütte": [
+8.50495,
+46.94566
+]
+},
+"h-ch-isenthal": {
+"Uri Rotstock": [
+8.50254,
+46.84806
+]
+},
+"h-ch-nidwalden": {
+"Stanserhorn": [
+8.34037,
+46.92976
+],
+"Haldigrat": [
+8.44441,
+46.90093
+],
+"Brisen": [
+8.45831,
+46.89878
+]
+},
+"h-ch-napf": {
+"Lüderenalp": [
+7.8255,
+47.00263
+],
+"Napf": [
+7.93994,
+47.004
+],
+"Mettlenalp": [
+7.94131,
+46.99411
+]
+},
+"h-ch-muotathal": {
+"Urwaldweg Bödmeren": null
+},
+"h-ch-goescheneralp": {
+"Göscheneralpsee (pętla wokół jeziora)": [
+8.48447,
+46.64641
+]
+},
+"h-ch-thun": {
+"Niesen": [
+7.65237,
+46.64619
+],
+"Schwandegg": [
+7.81494,
+46.86646
+],
+"Chrindi": [
+7.60022,
+46.67878
+],
+"Oberstockensee": [
+7.52034,
+46.68718
+],
+"Stockhorn": [
+7.53774,
+46.69401
+],
+"Gantrisch": [
+7.45076,
+46.70469
+]
+},
+"h-kranjska-gora": {
+"Jezioro Jasna": null,
+"Rezerwat Zelenci": null,
+"Planica": [
+13.72038,
+46.4663
+],
+"Tamar": [
+13.96592,
+46.2181
+]
+},
+"h-mojstrana": {
+"Wodospad Peričnik": [
+13.89353,
+46.43923
+],
+"Triglav": [
+13.83658,
+46.3783
+],
+"Dolina Vrata": [
+13.87358,
+46.4238
+],
+"Aljažev dom": [
+13.84342,
+46.40903
+]
+},
+"h-trenta": {
+"Źródło Soczy (Izvir Soče)": null,
+"Soška pot – część górna": null,
+"Wąwóz Mlinarica": null,
+"Zadnja Trenta": [
+13.71226,
+46.40448
+]
+},
+"h-kobarid": {
+"Wodospad Kozjak": [
+13.59039,
+46.2591
+],
+"Napoleonów most i Soča": null,
+"Historyczna ścieżka Kobarid": null,
+"Wąwóz Koseč": null,
+"Krn (2244 m)": [
+13.65892,
+46.26628
+]
+},
+"h-kamnik": {
+"Velika Planina – Gradišče": [
+14.64278,
+46.29886
+],
+"Velika Planina pieszo (Podvolovljek)": null,
+"Wąwóz Kamniška Bistrica – Wysoki Most": null
+},
+"h-logarska": {
+"Wodospad Rinka": [
+14.59254,
+46.37096
+]
+},
+"h-golica": {
+"Golica – pola narcyzów": null,
+"Planina pod Golico": [
+14.05049,
+46.46589
+],
+"Koča na Golici": [
+14.06194,
+46.48595
+]
+},
+"h-jezersko": {
+"Jezero Planšarsko": [
+14.51583,
+46.40315
+],
+"Štularjeva planina": [
+14.52692,
+46.3808
+],
+"Dolina Ravenska Kočna": [
+14.53477,
+46.39096
+]
+},
+"h-ar-san-martin": {
+"Volcán Lanín": [
+-71.22702,
+-40.13208
+],
+"Lago Queñi": null,
+"Cerro Falkner": null
+},
+"h-ar-villa-la-angostura": {
+"Cascada Inayacal": null
+},
+"h-ar-los-alerces": {
+"Alerzal Milenario": null,
+"Cinco Saltos": [
+-71.6322,
+-42.862
+],
+"Sendero Lago Krüger": null
+},
+"h-cl-navarino": {
+"Circuito Dientes de Navarino": [
+-67.62958,
+-54.95541
+]
+},
+"h-cl-pumalin": {
+"Cascadas Escondidas": null,
+"Laguna Tronador": null
+},
+"h-cl-huerquehue": {
+"Sendero Los Lagos": null
+},
+"h-pe-huayhuash": {
+"Circuito Huayhuash": [
+-76.99324,
+-10.47235
+]
+},
+"h-ec-cuicocha": {
+"Pętla wokół Cuicocha": null
+},
+"h-br-serra-orgaos": {
+"Travessia Petrópolis–Teresópolis": null,
+"Pedra do Sino": [
+-43.03111,
+-22.46167
+]
+}
+}
