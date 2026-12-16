@@ -1563,4 +1563,6 @@
 "Popraw współrzędne (np. 46.02 i 7.74).":"Fix the coordinates (e.g. 46.02 and 7.74).",
 "Wpisz nową nazwę, poprawne km, wysokość, współrzędne albo uwagę.":"Enter a new name, correct km, altitude, coordinates or a note.",
 "MIEJSCE NA MAPIE (OPCJONALNIE)":"LOCATION ON MAP (OPTIONAL)",
-"Kiedy byłeś?":"When were you there?"}
+"Kiedy byłeś?":"When were you there?",
+"Zachód":"Sunset",
+"zachód słońca dzisiaj":"sunset today"}

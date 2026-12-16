@@ -1302,12 +1302,30 @@ function trvHead(r, v, i) {
           ? [pill("▲ " + hgt + " m", "", "wysokość")]
           : [])
     ].join("");
+  const set = sunset(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x),
+    sunPill = set ? `<span title="${esc(tr("zachód słońca dzisiaj"))}">🌇 ${esc(tr("Zachód"))} ${set}</span>` : "";
   const extra = [h.sk ? esc(h.sk) : "", CT[h.ct] ? esc(CT[h.ct]) : ""].filter(Boolean).join(" · "),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
   return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="sp"></span><span class="small">${pos + 1} / ${L.length}</span></div>
 <h2 class="trvt2">${esc(h.n)}</h2>
 <div class="trvsub"><span class="fl">${flag(r.c.split(",")[0])}</span>Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div>
-<div class="trvpl">${pills}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
+<div class="trvpl">${pills}${sunPill}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
+}
+/* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Czas w strefie urządzenia, więc dla miejsc z odległej strefy nic nie pokazujemy */
+function sunset(lat, lon, now = new Date()) {
+  if (Math.abs(-now.getTimezoneOffset() / 60 - lon / 15) > 2.5) return "";
+  const R = Math.PI / 180,
+    n = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12) / 864e5 - 10957.5),
+    J = n - lon / 360,
+    M = (357.5291 + 0.98560028 * J) % 360,
+    C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R),
+    L = (M + C + 282.9372) % 360,
+    transit = J + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R),
+    d = Math.asin(Math.sin(L * R) * Math.sin(23.4397 * R)),
+    w = (Math.sin(-0.833 * R) - Math.sin(lat * R) * Math.sin(d)) / (Math.cos(lat * R) * Math.cos(d));
+  if (Math.abs(w) > 1) return "";
+  const t = new Date((transit + Math.acos(w) / R / 360 + 10957.5) * 864e5);
+  return t.getHours() + ":" + String(t.getMinutes()).padStart(2, "0");
 }
 /* po wyrenderowaniu strony szlaku: zębatka opcji przechodzi do górnego paska (obok licznika) */
 function trvFix() {
