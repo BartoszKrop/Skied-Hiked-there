@@ -215,7 +215,7 @@ async function adminHidePlace(r) {
 }
 /* wybór współrzędnych: wpisane ręcznie („47.1, 9.6” też można wkleić) albo znalezione po nazwie (Nominatim) */
 function xyHTML(r) {
-  return `<div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--accent)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ↗</a></div>`;
+  return `<div id="xymap" style="height:200px;border-radius:12px;overflow:hidden;margin-bottom:6px;background:#8883"></div><div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--accent)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ↗</a></div>`;
 }
 function xyRead() {
   let a = $("xyy").value.trim(),
@@ -227,8 +227,48 @@ function xyRead() {
     x = +b.replace(",", ".");
   return a && b && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? { y: +y.toFixed(5), x: +x.toFixed(5) } : false;
 }
-function xyWire(name, done) {
-  let auto = "";
+function xyWire(name, r) {
+  let auto = "",
+    map = null,
+    mk = null,
+    started = false;
+  const box = $("xymap"),
+    put = (c, fly) => {
+      if (!map || !c) return;
+      mk.setLngLat([c.x, c.y]);
+      if (fly) map.jumpTo({ center: [c.x, c.y], zoom: Math.max(map.getZoom(), 12) });
+    },
+    set = (y, x) => {
+      $("xyy").value = y.toFixed(5);
+      $("xyx").value = x.toFixed(5);
+      put({ x, y });
+    },
+    show = () => {
+      if (started) return map && map.resize();
+      started = true;
+      mlLoad()
+        .then(() => {
+          if (!box.isConnected) return;
+          map = new maplibregl.Map({
+            container: box,
+            style: "https://tiles.openfreemap.org/styles/liberty",
+            center: [r.x, r.y],
+            zoom: 11,
+            attributionControl: { compact: true },
+            dragRotate: false
+          });
+          map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+          mk = new maplibregl.Marker({ color: "#e5484d", draggable: true }).setLngLat([r.x, r.y]).addTo(map);
+          mk.on("dragend", () => {
+            const p = mk.getLngLat();
+            set(p.lat, p.lng);
+          });
+          map.on("click", e => set(e.lngLat.lat, e.lngLat.lng));
+          put(xyRead() || null, true);
+        })
+        .catch(() => (box.style.display = "none"));
+    };
+  $("xyy").onchange = $("xyx").onchange = () => put(xyRead() || null, true);
   $("xyfind").onclick = async () => {
     const res = $("xyres"),
       q = name();
@@ -254,14 +294,14 @@ function xyWire(name, done) {
             $("xyx").value = (+p.lon).toFixed(5);
             auto = $("xyy").value + $("xyx").value;
             res.textContent = "Wybrano: " + String(p.display_name).slice(0, 90) + " ✓";
-            if (done) done();
+            put(xyRead() || null, true);
           })
       );
     } catch (e) {
       res.textContent = "Nie udało się połączyć. Wpisz współrzędne ręcznie.";
     }
   };
-  return () => !!auto && $("xyy").value + $("xyx").value === auto;
+  return { show, auto: () => !!auto && $("xyy").value + $("xyx").value === auto };
 }
 function openEditPlace(r, pre) {
   const W = MODE === "w",
@@ -292,11 +332,11 @@ function openEditPlace(r, pre) {
     buildDots();
     renderAll();
   };
-  xyWire(() => $("epn").value.trim());
   if (p.x != null && p.x !== "") {
     $("xyy").value = p.y;
     $("xyx").value = p.x;
   }
+  xyWire(() => $("epn").value.trim(), r).show();
   $("epsave").onclick = async () => {
     const m = $("epm"),
       n = $("epn").value.trim().slice(0, 120);
@@ -515,7 +555,7 @@ function openSuggest(q, fix) {
     return;
   }
   ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn pri" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div>${fix ? "" : `<button type="button" class="wpskip" id="sgman" style="margin:4px 0 0;text-align:left">Wpisz współrzędne ręcznie</button><div id="sgxy" style="display:none;gap:8px;margin-top:6px"><input id="sgy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1"><input id="sgx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1"></div>`}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
-  let xyAuto = null;
+  let xyPick = null;
   if (fix) {
     const f = document.createElement("div");
     f.className = "fld";
@@ -528,8 +568,9 @@ function openSuggest(q, fix) {
     $("xybad").onclick = () => {
       const b = $("xybox");
       b.style.display = b.style.display === "none" ? "block" : "none";
+      if (b.style.display === "block") xyPick.show();
     };
-    xyAuto = xyWire(() => fix.n);
+    xyPick = xyWire(() => fix.n, fix);
   }
   $("lclose").onclick = closeAccount;
   let xy = null;
@@ -622,7 +663,7 @@ function openSuggest(q, fix) {
         country: $("sgc").value.trim().slice(0, 120),
         note: [
           fix ? "#id:" + fix.id : "",
-          fc ? "#xy:" + fc.y + "," + fc.x + (xyAuto() ? " #src:auto" : " #src:manual") : "",
+          fc ? "#xy:" + fc.y + "," + fc.x + (xyPick.auto() ? " #src:auto" : " #src:manual") : "",
           $("sgnn") && $("sgnn").value.trim() ? "nazwa: " + $("sgnn").value.trim().slice(0, 100) : "",
           W && $("sgk") && $("sgk").value.trim() ? "km: " + $("sgk").value.trim().replace(",", ".") : "",
           W && $("sge") && $("sge").value.trim() ? "wys.: " + $("sge").value.trim() + " m" : "",
