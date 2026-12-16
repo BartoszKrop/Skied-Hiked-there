@@ -1840,3 +1840,4 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 #sheet.trv .trvsec .tk2+*{margin-top:12px}#sheet.trv .trvsec .tk2>:only-child{grid-column:1/-1}
 /* znaczniki szlaku w jednej linii */
 #sheet .trvpl{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#sheet .trvpl>.trvp{flex:none;height:29px;padding:0 9px;gap:5px;font-size:12.5px}#sheet .trvpl .ic{width:13px;height:13px}#sheet .trvpl s{font-size:11.5px}
+.nedit.nadd{width:auto;align-self:flex-start;margin-top:10px}
