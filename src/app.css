@@ -1808,7 +1808,7 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 #sheet.cl .tiles .tile{flex:1 1 0;min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:2px 6px;text-align:center}#sheet.cl .tiles .tile+.tile,#sheet.cl .tiles .pst{border-left:1px solid var(--line)}#sheet.cl .tiles b{font-size:30px;line-height:1}
 #sheet.cl .tiles .pst{flex:none;position:relative;padding:0 4px 0 14px}#sheet.cl .pdn{display:block;width:52px;height:52px}#sheet.cl .pdn text{display:none}#sheet.cl .pst::after{content:"";position:absolute;top:50%;right:4px;width:52px;height:52px;transform:translateY(-50%);background:radial-gradient(circle closest-side,var(--bg2) 56%,transparent 58%);pointer-events:none}
 #sheet.cl #sstat{background:none;border:0;box-shadow:none;padding:0;gap:10px;margin:12px 0 4px}#sheet.cl #sstat button{min-height:48px;border:1.5px solid var(--line);border-radius:14px}#sheet.cl #sstat button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none}
-#sheet.cl .two{gap:10px}#sheet.cl .two .btn{min-height:48px;border-radius:14px;box-shadow:none}#sheet.cl #sadd{background:var(--accent);border:1.5px solid var(--accent);color:#fff}#sheet.cl #splan{background:none;border:1.5px solid var(--line);color:var(--text)}
+#sheet.cl .two{gap:10px}#sheet.cl .two .btn{min-height:48px;border-radius:14px;box-shadow:none}#sheet.cl #sadd,#sheet.cl #splan{background:none;border:1.5px solid var(--line);color:var(--text)}
 #sheet.cl #saddstay{background:none;border:0;box-shadow:none;color:var(--accent);padding-right:2px}
 #sheet.cl .sh b{font-size:19px;text-transform:none;letter-spacing:0;color:var(--text)}
 #sheet.cl .clst{border:1px solid var(--line);border-radius:16px;overflow:hidden}#sheet.cl .clst .stay{margin:0;border:0;border-radius:0;background:none}#sheet.cl .clst .stay~.stay{border-top:1px solid var(--line)}#sheet.cl .clst .stay .sti b::first-letter{text-transform:uppercase}#sheet.cl .clst .stay .sti b{display:block}#sheet.cl .clst .hidet{margin:-4px 8px 6px}
@@ -1816,3 +1816,4 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 #sheet.cl .fld:has(>.nview)>label{display:none}#sheet.cl .nview{border:0;border-radius:16px;padding:10px 8px 10px 14px}
 #sheet.cl .offl.offs{border:0;padding:0 2px;margin:6px 0 0;color:var(--accent);font-weight:700}
 #sheet.cl .hero h2{min-height:46px;display:flex;align-items:center;line-height:1}
+#sheet.cl .two .btn,#sheet.cl #sstat button{font-size:14px;font-weight:700}
