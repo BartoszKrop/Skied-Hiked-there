@@ -1,5 +1,7 @@
 # Stan użytkownika, karta miejsca, lista, filtry
 
+- Gesty karty na telefonie (`sheetSwipe` w `11-sheet.js`): w dół zamyka, na stronie szlaku w bok = poprzedni/następny. Linia trasy animuje się raz (`trvGrow`).
+
 - Dwa tryby: `MODE === "w"` zima (ośrodki `DATA.resorts` → `R`), `MODE === "s"` lato (huby `DATA.hubs` → `SUMMER.R`, szlaki w hubie, kategorie `ct` g/j/w/k).
   `setMode()` w `15-tabs-mode.js`.
 - Stan użytkownika: `03-state.js` (`visits[id]` = `newEntry('v'|'p')`: s, stays, r, n, done{}, sz{}, hr{}, hp{}, hn{};

@@ -1131,6 +1131,31 @@ function trasyLoad() {
 }
 const trasa = (r, h) => (TRASY && TRASY[r.id + "|" + h.n]) || null;
 /* rysuje trasę szlaku (linia w kolorze trudności, parkingi P, źródła) na mapie MapLibre; zwraca punkty do dopasowania widoku */
+const trvLine = c => ({ type: "Feature", geometry: { type: "LineString", coordinates: c } });
+/* po otwarciu szlaku linia „biegnie” od startu do mety; raz na szlak, żeby nie powtarzała się przy każdym kliknięciu na karcie */
+function trvGrow(map, line, key) {
+  if (trvGrow.last === key || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  trvGrow.last = key;
+  const at = [0];
+  for (let i = 1; i < line.length; i++) at.push(at[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  let t0 = 0;
+  const step = now => {
+    const src = map.getSource && map.style && map.getSource("rt");
+    if (!src) return;
+    t0 ||= now;
+    const u = Math.min(1, (now - t0) / 1300),
+      len = at[at.length - 1] * u * u * (3 - 2 * u);
+    let i = 1;
+    while (i < line.length - 1 && at[i] < len) i++;
+    const a = line[i - 1],
+      b = line[i],
+      f = Math.min(1, Math.max(0, (len - at[i - 1]) / (at[i] - at[i - 1] || 1)));
+    src.setData(trvLine(line.slice(0, i).concat([[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]])));
+    if (u < 1) requestAnimationFrame(step);
+  };
+  map.getSource("rt").setData(trvLine([line[0], line[0]]));
+  requestAnimationFrame(step);
+}
 function trvRoute(map, r, h, marks) {
   const t = trasa(r, h);
   if (!t || !t.line || t.line.length < 2) return null;
@@ -1138,7 +1163,7 @@ function trvRoute(map, r, h, marks) {
     draw = () => {
       ["rt1", "rt0"].forEach(i => map.getLayer(i) && map.removeLayer(i));
       if (map.getSource("rt")) map.removeSource("rt");
-      map.addSource("rt", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: t.line } } });
+      map.addSource("rt", { type: "geojson", data: trvLine(t.line) });
       map.addLayer({
         id: "rt0",
         type: "line",
@@ -1153,6 +1178,7 @@ function trvRoute(map, r, h, marks) {
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": col, "line-width": 4 }
       });
+      trvGrow(map, t.line, r.id + "|" + h.n);
     };
   map.loaded() || map.isStyleLoaded() ? draw() : map.once("load", draw);
   (map._rtm || []).forEach(m => m.remove());
@@ -1381,3 +1407,108 @@ async function trvShare(i) {
     prompt("Link do szlaku:", url);
   }
 }
+
+/* ---------- karta palcem (telefon): w dół zamyka, na stronie szlaku w bok = poprzedni / następny ---------- */
+function sheetSwipe() {
+  const sh = $("sheet");
+  let g = null;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+    move = (css, ms) => {
+      sh.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.8,.3,1), opacity ${ms}ms` : "none";
+      sh.style.transform = css;
+    },
+    reset = () => {
+      sh.style.transition = sh.style.transform = sh.style.opacity = sh.style.animation = "";
+    },
+    neighbour = dir => {
+      const r = TRV && byId[TRV.id];
+      if (!r) return null;
+      const L = hikeOrder(r).filter(k => !r.hikes[k].del),
+        k = L[L.indexOf(TRV.i) + dir];
+      return k == null ? null : k;
+    },
+    sideways = el => {
+      for (; el && el !== sh; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+      return false;
+    };
+  sh.addEventListener(
+    "touchstart",
+    e => {
+      g = null;
+      if (document.body.classList.contains("wide") || e.touches.length !== 1) return;
+      if (e.target.closest(".maplibregl-map,#trvmap,input,textarea,select,.szs")) return;
+      const t = e.touches[0];
+      g = { x: t.clientX, y: t.clientY, t: e.timeStamp, top: sh.scrollTop <= 0, side: !sideways(e.target), axis: "", d: 0 };
+    },
+    { passive: true }
+  );
+  sh.addEventListener(
+    "touchmove",
+    e => {
+      if (!g) return;
+      if (e.touches.length !== 1) {
+        g = null;
+        return reset();
+      }
+      const dx = e.touches[0].clientX - g.x,
+        dy = e.touches[0].clientY - g.y;
+      if (!g.axis) {
+        if (Math.hypot(dx, dy) < 10) return;
+        /* przy krawędzi ekranu zostaje systemowy gest „wstecz” */
+        if (g.top && dy > Math.abs(dx)) g.axis = "y";
+        else if (TRV && g.side && g.x > 24 && g.x < innerWidth - 24 && Math.abs(dx) > Math.abs(dy) * 1.6) g.axis = "x";
+        else return void (g = null);
+        sh.style.animation = "none";
+      }
+      e.preventDefault();
+      if (g.axis === "y") {
+        g.d = Math.max(0, dy);
+        move(`translateY(${g.d}px)`);
+      } else {
+        g.d = dx;
+        move(`translateX(${neighbour(dx < 0 ? 1 : -1) == null ? dx * 0.15 : dx * 0.6}px)`);
+      }
+    },
+    { passive: false }
+  );
+  const end = e => {
+    if (!g || !g.axis) return void (g = null);
+    const { axis, d } = g,
+      fast = Math.abs(d) / Math.max(1, e.timeStamp - g.t) > 0.5 && Math.abs(d) > 30,
+      go = e.type === "touchend" && (fast || Math.abs(d) > (axis === "y" ? 110 : 80));
+    g = null;
+    if (go && axis === "y") {
+      move("translateY(100%)", still() ? 0 : 180);
+      setTimeout(
+        () => {
+          closeSheet();
+          setTimeout(reset, 220);
+        },
+        still() ? 0 : 180
+      );
+      return;
+    }
+    const dir = d < 0 ? 1 : -1,
+      k = go && axis === "x" ? neighbour(dir) : null;
+    if (k == null) {
+      move("", 200);
+      return void setTimeout(reset, 210);
+    }
+    move(`translateX(${-dir * 45}%)`, still() ? 0 : 130);
+    sh.style.opacity = "0";
+    setTimeout(
+      () => {
+        trvOpen(curId, k);
+        move(`translateX(${dir * 30}%)`);
+        void sh.offsetWidth;
+        move("", still() ? 0 : 200);
+        sh.style.opacity = "";
+        setTimeout(reset, 210);
+      },
+      still() ? 0 : 130
+    );
+  };
+  sh.addEventListener("touchend", end);
+  sh.addEventListener("touchcancel", end);
+}
+sheetSwipe();
