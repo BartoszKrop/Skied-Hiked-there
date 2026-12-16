@@ -213,12 +213,63 @@ async function adminHidePlace(r) {
     alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
   }
 }
+/* wybór współrzędnych: wpisane ręcznie („47.1, 9.6” też można wkleić) albo znalezione po nazwie (Nominatim) */
+function xyHTML(r) {
+  return `<div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--accent)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ↗</a></div>`;
+}
+function xyRead() {
+  let a = $("xyy").value.trim(),
+    b = $("xyx").value.trim();
+  const m = /^(-?\d+[.,]\d+)[;,\s]+(-?\d+[.,]\d+)$/.exec(a);
+  if (m && !b) [, a, b] = m;
+  if (!a && !b) return null;
+  const y = +a.replace(",", "."),
+    x = +b.replace(",", ".");
+  return a && b && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? { y: +y.toFixed(5), x: +x.toFixed(5) } : false;
+}
+function xyWire(name, done) {
+  let auto = "";
+  $("xyfind").onclick = async () => {
+    const res = $("xyres"),
+      q = name();
+    if (q.length < 2) return;
+    res.textContent = "Szukam…";
+    try {
+      const j = await (await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=pl&q=" + encodeURIComponent(q))).json();
+      if (!j.length) {
+        res.textContent = "Nic nie znaleziono. Wpisz współrzędne ręcznie.";
+        return;
+      }
+      res.innerHTML = j
+        .map(
+          (p, k) =>
+            `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 100))} <a href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lon}" target="_blank" rel="noopener" style="color:var(--accent)">↗</a></span><button type="button" class="btn sm pri xyuse" data-k="${k}">To to</button></div>`
+        )
+        .join("");
+      res.querySelectorAll(".xyuse").forEach(
+        b =>
+          (b.onclick = () => {
+            const p = j[+b.dataset.k];
+            $("xyy").value = (+p.lat).toFixed(5);
+            $("xyx").value = (+p.lon).toFixed(5);
+            auto = $("xyy").value + $("xyx").value;
+            res.textContent = "Wybrano: " + String(p.display_name).slice(0, 90) + " ✓";
+            if (done) done();
+          })
+      );
+    } catch (e) {
+      res.textContent = "Nie udało się połączyć. Wpisz współrzędne ręcznie.";
+    }
+  };
+  return () => !!auto && $("xyy").value + $("xyx").value === auto;
+}
 function openEditPlace(r, pre) {
   const W = MODE === "w",
     p = pre || {};
   ovBox().innerHTML = `<div class="card"><h3>Edytuj: ${esc(r.n)}</h3><div class="sub">Zmiana jest widoczna u wszystkich użytkowników.</div>
     <div class="fld"><label>NAZWA</label><input id="epn" class="lin" value="${esc(p.n || r.n)}"></div>
     ${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="epk" class="lin" inputmode="decimal" value="${p.k !== "" && p.k != null ? p.k : Math.round(r.k * 10) / 10}"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M</label><input id="epe" class="lin" inputmode="numeric" value="${p.e !== "" && p.e != null ? p.e : r.e || ""}"></div></div><div class="fld"><label>STRONA OŚRODKA (URL)</label><input id="epw" class="lin" value="${esc(r.w || "")}" placeholder="https://…"></div><div class="fld"><label>KATEGORIA CEN</label><select id="ept" class="sel"><option value="0">Automatyczna (szacunek)</option>${[1, 2, 3, 4].map(i => `<option value="${i}" ${r.pt === i ? "selected" : ""}>${"$".repeat(i)} ${PT_NAMES[i]}</option>`).join("")}</select></div>` : ""}
+    <div class="fld"><label>WSPÓŁRZĘDNE</label>${xyHTML(r)}</div>
     <div class="small" id="epm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="epsave" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div>
     <button class="btn sm" id="eprev" style="margin-top:8px;width:100%">Przywróć oryginalne dane</button></div>`;
@@ -241,6 +292,11 @@ function openEditPlace(r, pre) {
     buildDots();
     renderAll();
   };
+  xyWire(() => $("epn").value.trim());
+  if (p.x != null && p.x !== "") {
+    $("xyy").value = p.y;
+    $("xyx").value = p.x;
+  }
   $("epsave").onclick = async () => {
     const m = $("epm"),
       n = $("epn").value.trim().slice(0, 120);
@@ -249,6 +305,12 @@ function openEditPlace(r, pre) {
       return;
     }
     const data = { n };
+    const c = xyRead();
+    if (c === false) {
+      m.textContent = "Popraw współrzędne (np. 46.02 i 7.74).";
+      return;
+    }
+    if (c) Object.assign(data, c);
     if (W) {
       const k = parseFloat($("epk").value.replace(",", ".")),
         e = parseInt($("epe").value),
@@ -453,11 +515,21 @@ function openSuggest(q, fix) {
     return;
   }
   ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn pri" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div>${fix ? "" : `<button type="button" class="wpskip" id="sgman" style="margin:4px 0 0;text-align:left">Wpisz współrzędne ręcznie</button><div id="sgxy" style="display:none;gap:8px;margin-top:6px"><input id="sgy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1"><input id="sgx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1"></div>`}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
+  let xyAuto = null;
   if (fix) {
     const f = document.createElement("div");
     f.className = "fld";
     f.innerHTML = `<label>NOWA NAZWA (OPCJONALNIE)</label><input id="sgnn" class="lin" placeholder="np. poprawna nazwa ośrodka">`;
     $("sgt").parentElement.before(f);
+    const g = document.createElement("div");
+    g.className = "fld";
+    g.innerHTML = `<button type="button" class="btn sm" id="xybad" style="width:100%">📍 Złe współrzędne</button><div id="xybox" style="display:none;margin-top:8px">${xyHTML(fix)}</div>`;
+    $("sgt").parentElement.before(g);
+    $("xybad").onclick = () => {
+      const b = $("xybox");
+      b.style.display = b.style.display === "none" ? "block" : "none";
+    };
+    xyAuto = xyWire(() => fix.n);
   }
   $("lclose").onclick = closeAccount;
   let xy = null;
@@ -523,14 +595,20 @@ function openSuggest(q, fix) {
       m.textContent = "Wpisz nazwę.";
       return;
     }
+    const fc = fix && $("xybox").style.display !== "none" ? xyRead() : null;
+    if (fc === false) {
+      m.textContent = "Popraw współrzędne (np. 46.02 i 7.74).";
+      return;
+    }
     if (
       fix &&
+      !fc &&
       !($("sgk") && $("sgk").value.trim()) &&
       !($("sge") && $("sge").value.trim()) &&
       !($("sgnn") && $("sgnn").value.trim()) &&
       !$("sgt").value.trim()
     ) {
-      m.textContent = "Wpisz nową nazwę, poprawne km, wysokość albo uwagę.";
+      m.textContent = "Wpisz nową nazwę, poprawne km, wysokość, współrzędne albo uwagę.";
       return;
     }
     $("sgsend").disabled = true;
@@ -544,6 +622,7 @@ function openSuggest(q, fix) {
         country: $("sgc").value.trim().slice(0, 120),
         note: [
           fix ? "#id:" + fix.id : "",
+          fc ? "#xy:" + fc.y + "," + fc.x + (xyAuto() ? " #src:auto" : " #src:manual") : "",
           $("sgnn") && $("sgnn").value.trim() ? "nazwa: " + $("sgnn").value.trim().slice(0, 100) : "",
           W && $("sgk") && $("sgk").value.trim() ? "km: " + $("sgk").value.trim().replace(",", ".") : "",
           W && $("sge") && $("sge").value.trim() ? "wys.: " + $("sge").value.trim() + " m" : "",
@@ -628,7 +707,12 @@ async function openAdmin() {
         id = pidOf(x),
         rr = id && (byIdW[id] || byIdS[id]);
       if (!rr) return null;
-      const o = { rr };
+      const o = { rr },
+        mc = /#xy:(-?[\d.]+),(-?[\d.]+)/.exec(n);
+      if (mc) {
+        o.y = +mc[1];
+        o.x = +mc[2];
+      }
       if (mn && mn[1].trim()) o.n = mn[1].trim().slice(0, 100);
       if (mk) {
         const k = parseFloat(mk[1].replace(",", "."));
@@ -638,7 +722,7 @@ async function openAdmin() {
         const e = parseInt(me[1]);
         if (e > 0 && e < 9000) o.e = e;
       }
-      return o.n || o.k != null || o.e != null ? o : null;
+      return o.n || o.k != null || o.e != null || o.x != null ? o : null;
     };
     const DL = { t: "Czas", km: "Dystans", d: "Trudność", o: "Opis", n: "Nazwa" };
     const dif = (lab, a, b) =>
@@ -673,7 +757,11 @@ async function openAdmin() {
         lines =
           (q.n ? dif("Nazwa", q.rr.n, q.n) : "") +
           (q.k != null && byIdW[q.rr.id] ? dif("Km tras", Math.round(q.rr.k * 10) / 10, q.k) : "") +
-          (q.e != null && byIdW[q.rr.id] ? dif("Wysokość", q.rr.e ? q.rr.e + " m" : "", q.e + " m") : "");
+          (q.e != null && byIdW[q.rr.id] ? dif("Wysokość", q.rr.e ? q.rr.e + " m" : "", q.e + " m") : "") +
+          (q.x != null
+            ? dif("Współrzędne", (+q.rr.y).toFixed(4) + ", " + (+q.rr.x).toFixed(4), q.y + ", " + q.x) +
+              `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${q.y},${q.x}" target="_blank" rel="noopener" style="color:var(--accent)">Sprawdź nowe na mapie ↗</a>`
+            : "");
         if (!lines) return "";
       } else return "";
       const n0 = String(x.note || ""),
@@ -710,6 +798,10 @@ async function openAdmin() {
         const mode = byIdW[q.rr.id] ? "w" : "s";
         await ovrApply(q.rr, mode, d => {
           if (q.n) d.n = q.n;
+          if (q.x != null) {
+            d.x = q.x;
+            d.y = q.y;
+          }
           if (mode === "w") {
             if (q.k != null) d.k = q.k;
             if (q.e != null) d.e = q.e;

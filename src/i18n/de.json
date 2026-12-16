@@ -1544,4 +1544,11 @@
 "Stukaj w trasy, którymi już jechałeś":"Tippe auf Pisten, die du schon gefahren bist",
 "Odhaczone trasy":"Abgehakte Pisten",
 "Nie udało się:":"Fehlgeschlagen:",
-"Wpisz nazwę.":"Gib einen Namen ein."}
+"Wpisz nazwę.":"Gib einen Namen ein.",
+"Sprawdź po nazwie":"Nach Namen suchen",
+"Złe współrzędne":"Falsche Koordinaten",
+"📍 Złe współrzędne":"📍 Falsche Koordinaten",
+"WSPÓŁRZĘDNE":"KOORDINATEN",
+"Nie udało się połączyć. Wpisz współrzędne ręcznie.":"Keine Verbindung. Gib die Koordinaten manuell ein.",
+"Popraw współrzędne (np. 46.02 i 7.74).":"Korrigiere die Koordinaten (z. B. 46.02 und 7.74).",
+"Wpisz nową nazwę, poprawne km, wysokość, współrzędne albo uwagę.":"Gib neuen Namen, korrekte km, Höhe, Koordinaten oder eine Notiz ein."}

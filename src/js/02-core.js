@@ -172,6 +172,11 @@ function applyExtra(rows) {
           r.n = d.n;
           r.full = d.n;
         }
+        if (isFinite(d.x) && isFinite(d.y) && d.x !== null && d.y !== null) {
+          r.x = +d.x;
+          r.y = +d.y;
+          if (typeof mlData === "function") mlData._sig = "";
+        }
         if (w && "pt" in d) r.pt = +d.pt || 0;
         if (w) {
           if (d.k != null && d.k !== "") r.k = +d.k;
