@@ -501,7 +501,7 @@ function renderSheet0() {
           const tkBtns = RO
             ? ""
             : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
-          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
           const hd = descTr(h.o),
             descH =
               (h.rt
@@ -605,7 +605,7 @@ function renderSheet0() {
       .map(c => esc(cname(c)))
       .join(
         ", "
-      )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+      )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}${sunTag(r.y, r.x, "sunt")}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
     ${(() => {
       const t = (LANG === "en" && DS_EN[r.id]) || descTr(r.ds);
       return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
@@ -1302,14 +1302,20 @@ function trvHead(r, v, i) {
           ? [pill("▲ " + hgt + " m", "", "wysokość")]
           : [])
     ].join("");
-  const set = sunset(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x),
-    sunPill = set ? `<span title="${esc(tr("zachód słońca dzisiaj"))}">🌇 ${esc(tr("Zachód"))} ${set}</span>` : "";
+  const sunPill = sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "trvp");
   const extra = [h.sk ? esc(h.sk) : "", CT[h.ct] ? esc(CT[h.ct]) : ""].filter(Boolean).join(" · "),
     nm = r.n.replace(/\s*\([^)]*\)/g, "").trim();
   return `<div class="trvk trvh"><div class="trvbar"><button type="button" class="trvback" onclick="trvClose()">${IC.back || "←"} <span>${esc(r.n)}</span></button><span class="sp"></span><span class="small">${pos + 1} / ${L.length}</span></div>
 <h2 class="trvt2">${esc(h.n)}</h2>
 <div class="trvsub"><span class="fl">${flag(r.c.split(",")[0])}</span>Szlak · ${esc(nm)}${v && v.done && v.done[i] ? ` · <b class="trvst ok">✓ byłem</b>` : v && v.hp && v.hp[i] ? ` · <b class="trvst pl">planuję</b>` : ""}</div>
 <div class="trvpl">${pills}${sunPill}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
+}
+/* zachód jako mały znacznik: ikona w stylu pozostałych + godzina */
+function sunTag(lat, lon, cls) {
+  const t = sunset(lat, lon);
+  return t
+    ? `<span class="${cls}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${esc(tr("Zachód"))} ${t}</span>`
+    : "";
 }
 /* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Czas w strefie urządzenia, więc dla miejsc z odległej strefy nic nie pokazujemy */
 function sunset(lat, lon, now = new Date()) {
