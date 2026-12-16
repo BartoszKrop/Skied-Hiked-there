@@ -46,6 +46,8 @@ function hiPut(id, x) {
 const hiHas = (id, t, not) => !!wVisits[id] && (wVisits[id].stays || []).some(s => (s.dl || []).some(y => y !== not && y.t === t));
 /* poprzedni (wcześniejszy) wyjazd z importu w tym samym miejscu */
 const hiPrev = (id, st) => wVisits[id].stays.filter(s => s !== st && s.dl && s.dl[0].t < st.dl[0].t).sort((a, b) => b.dl[0].t.localeCompare(a.dl[0].t))[0];
+/* rozwinięte dni w edycji importu (domyślnie lista zwinięta) */
+const HIOPEN = new WeakSet();
 function hiEdit(b) {
   const box = $("hilog");
   if (!box) return;
@@ -73,7 +75,9 @@ function hiEdit(b) {
               : hiPrev(id, st)
                 ? `<button type="button" class="hiopt" data-join="${i}">Połącz z poprzednim wyjazdem</button>`
                 : "";
-          return `<div class="hied" data-i="${i}"><div><input type="date" class="lin" data-f="t" value="${x.t}" aria-label="Data"><button type="button" class="btn sm bad" data-del="${i}" aria-label="Usuń dzień">✕</button></div><select class="sel" data-f="id">${opts}</select><div><label>km <input class="lin" data-f="km" inputmode="decimal" value="${hiF(x.km)}"></label><label>max km/h <input class="lin" data-f="vm" inputmode="decimal" value="${x.vm ? hiF(x.vm) : ""}"></label></div>${link}</div>`;
+          const open = HIOPEN.has(x),
+            sum = [`${hiDm(x.t)}.${x.t.slice(0, 4)}`, `${hiF(x.km)} km`, x.vm ? `${hiF(x.vm)} km/h` : ""].filter(Boolean);
+          return `<div class="hied${open ? " op" : ""}" data-i="${i}"><button type="button" class="hidh" aria-expanded="${open}"><b>${sum[0]}</b><span class="small">${sum.slice(1).join(" · ")}</span></button><div class="hidb"><div><input type="date" class="lin" data-f="t" value="${x.t}" aria-label="Data"><button type="button" class="btn sm bad" data-del="${i}" aria-label="Usuń dzień">✕</button></div><select class="sel" data-f="id">${opts}</select><div><label>km <input class="lin" data-f="km" inputmode="decimal" value="${hiF(x.km)}"></label><label>max km/h <input class="lin" data-f="vm" inputmode="decimal" value="${x.vm ? hiF(x.vm) : ""}"></label></div>${link}</div></div>`;
         })
         .join("");
       return `<div class="hiun"><div><b>${esc((byIdW[id] || {}).n || id)}</b> <span class="small">${hiRange(st)}</span></div>${days}</div>`;
@@ -88,6 +92,13 @@ function hiEdit(b) {
   box.querySelectorAll(".hied").forEach(el => {
     const { id, st, x } = rows[+el.dataset.i];
     el.querySelector("select").value = id;
+    const head = el.querySelector(".hidh");
+    head.onclick = () => {
+      const on = el.classList.toggle("op");
+      head.setAttribute("aria-expanded", on);
+      if (on) HIOPEN.add(x);
+      else HIOPEN.delete(x);
+    };
     el.querySelectorAll("[data-f]").forEach(
       f =>
         (f.onchange = () => {
