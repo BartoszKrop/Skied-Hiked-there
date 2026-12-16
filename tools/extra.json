@@ -1,0 +1,598 @@
+[
+{
+"id": "ovr:h-thingvellir",
+"mode": "s"
+},
+{
+"id": "ovr:h-snaefellsnes",
+"mode": "s"
+},
+{
+"id": "ovr:h-tramuntana",
+"mode": "s"
+},
+{
+"id": "x-w-seefeld-in-tirol-p6m7",
+"mode": "w",
+"c": "AT",
+"k": 0,
+"n": "Seefeld in Tirol",
+"r": "Tyrol",
+"x": 11.1867,
+"y": 47.3289
+},
+{
+"id": "x-w-ciampac-0jky",
+"mode": "w",
+"c": "IT",
+"k": 0,
+"n": "Ciampac",
+"r": "Trentino – Alto Adige/Südtirol",
+"x": 11.7688,
+"y": 46.4416
+},
+{
+"id": "x-w-schlick-2000-5r30",
+"mode": "w",
+"c": "AT",
+"k": 0,
+"n": "Schlick 2000",
+"r": "Tyrol",
+"x": 11.319,
+"y": 47.1517
+},
+{
+"id": "x-w-serre-chevalier-iq3v",
+"mode": "w",
+"c": "FR",
+"k": 250,
+"n": "Serre Chevalier",
+"r": "Provence-Alpes-Côte d'Azur",
+"x": 6.55,
+"y": 44.9107
+},
+{
+"id": "ovr:fa9477e20c9caa871737f7a1348b911870394799",
+"mode": "w",
+"k": 174.5,
+"n": "4 Vallées – Verbier/La Tzoumaz/Rest of them"
+},
+{
+"id": "ovr:dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90",
+"mode": "w",
+"k": 60.3,
+"n": "Seiser Alm - Alpe di Siusi"
+},
+{
+"id": "x-w-rabka-zdro-j-k8wj",
+"mode": "w",
+"c": "PL",
+"k": 0,
+"n": "Rabka-Zdrój",
+"r": "Lesser Poland Voivodeship",
+"x": 19.9623,
+"y": 49.6077
+},
+{
+"id": "ovr:e61adbd637839187e907618f82887995b324f482",
+"mode": "w",
+"n": "Silvretta Montafon",
+"hidden": true
+},
+{
+"id": "ovr:a52b30a524e35adb64e78425a0a8e62dad0f0006",
+"mode": "w",
+"k": 122,
+"n": "Schladming"
+},
+{
+"id": "ovr:h-pl-pieniny",
+"mode": "s",
+"n": "Pieniny (Trzy Korony)",
+"hidden": true
+},
+{
+"id": "ovr:h-scranton",
+"mode": "s",
+"n": "Scranton"
+},
+{
+"id": "ovr:h-film-gaztelugatxe",
+"mode": "s",
+"n": "Gaztelugatxe",
+"hidden": true
+},
+{
+"id": "ovr:h-ch-thun",
+"mode": "s",
+"n": "Thun"
+},
+{
+"id": "ovr:h-at-paznaun",
+"mode": "s",
+"n": "Ischgl"
+},
+{
+"id": "ovr:h-tr-cappadocia",
+"mode": "s",
+"n": "Kapadocja"
+},
+{
+"id": "ovr:f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+"mode": "w",
+"k": 155,
+"n": "St Moritz (Corviglia)"
+},
+{
+"id": "ovr:403c8d67ddd348bfa3f7d02c6c21163479964926",
+"mode": "w",
+"k": 101.5,
+"n": "Davos (Parsenn)"
+},
+{
+"id": "ovr:h-at-dornbirn-hohe-kugel",
+"mode": "s",
+"n": "Bodensee-Vorarlberg"
+},
+{
+"id": "x-s-kabul-12av",
+"mode": "s",
+"c": "AF",
+"n": "Kabul",
+"r": "Kabul Province",
+"x": 69.1851,
+"y": 34.527
+},
+{
+"id": "ovr:x-s-kabul-12av",
+"mode": "s"
+},
+{
+"id": "x-s-lago-d-arpy-a9aq",
+"mode": "s",
+"c": "IT",
+"n": "Lago d'Arpy",
+"r": "",
+"x": 7.0005,
+"y": 45.7229
+},
+{
+"id": "x-s-kjerag-914k",
+"mode": "s",
+"c": "NO",
+"n": "Kjerag",
+"r": "",
+"x": 6.5957,
+"y": 59.0263
+},
+{
+"id": "ovr:x-s-kjerag-914k",
+"mode": "s",
+"n": "Kjerag",
+"hidden": true
+},
+{
+"id": "ovr:x-w-serre-chevalier-iq3v",
+"mode": "w",
+"n": "Serre Chevalier",
+"merge": "94cb050e1e20e04e822c14216840885aea2eafcc",
+"hidden": true
+},
+{
+"id": "ovr:h-zakopane",
+"mode": "s"
+},
+{
+"id": "ovr:h-zawoja",
+"mode": "s"
+},
+{
+"id": "ovr:h-karpacz",
+"mode": "s"
+},
+{
+"id": "ovr:h-bieszczady",
+"mode": "s"
+},
+{
+"id": "ovr:h-szczawnica",
+"mode": "s"
+},
+{
+"id": "ovr:h-klodzko",
+"mode": "s"
+},
+{
+"id": "ovr:h-rabka",
+"mode": "s"
+},
+{
+"id": "ovr:h-pilsko",
+"mode": "s"
+},
+{
+"id": "ovr:h-slezanie",
+"mode": "s"
+},
+{
+"id": "ovr:x-w-rabka-zdro-j-k8wj",
+"mode": "w",
+"k": 2,
+"n": "Rabka-Zdrój"
+},
+{
+"id": "ovr:h-at-lech",
+"mode": "s"
+},
+{
+"id": "ovr:h-landmannalaugar",
+"mode": "s"
+},
+{
+"id": "ovr:h-akureyri",
+"mode": "s"
+},
+{
+"id": "ovr:h-caminito",
+"mode": "s"
+},
+{
+"id": "ovr:h-zermatt",
+"mode": "s"
+},
+{
+"id": "ovr:h-kandersteg",
+"mode": "s"
+},
+{
+"id": "ovr:h-mayrhofen",
+"mode": "s"
+},
+{
+"id": "ovr:h-cauterets",
+"mode": "s"
+},
+{
+"id": "ovr:h-ch-mythen",
+"mode": "s"
+},
+{
+"id": "ovr:h-thorsmork",
+"mode": "s"
+},
+{
+"id": "ovr:h-melchsee",
+"mode": "s"
+},
+{
+"id": "ovr:h-lysefjord",
+"mode": "s"
+},
+{
+"id": "ovr:h-madeira",
+"mode": "s"
+},
+{
+"id": "ovr:h-saasfee",
+"mode": "s"
+},
+{
+"id": "ovr:h-verbier",
+"mode": "s"
+},
+{
+"id": "ovr:h-pizol",
+"mode": "s"
+},
+{
+"id": "ovr:h-gstaad",
+"mode": "s"
+},
+{
+"id": "ovr:h-elm",
+"mode": "s"
+},
+{
+"id": "ovr:h-carezza",
+"mode": "s"
+},
+{
+"id": "ovr:h-garda",
+"mode": "s"
+},
+{
+"id": "ovr:h-cervinia",
+"mode": "s"
+},
+{
+"id": "ovr:h-krimml",
+"mode": "s"
+},
+{
+"id": "ovr:h-innsbruck",
+"mode": "s"
+},
+{
+"id": "ovr:h-stubai",
+"mode": "s"
+},
+{
+"id": "ovr:h-schladming",
+"mode": "s"
+},
+{
+"id": "ovr:h-zell-kaprun",
+"mode": "s"
+},
+{
+"id": "ovr:h-oberstdorf",
+"mode": "s"
+},
+{
+"id": "ovr:h-sachsische-schweiz",
+"mode": "s"
+},
+{
+"id": "ovr:h-brocken",
+"mode": "s"
+},
+{
+"id": "ovr:h-walchensee",
+"mode": "s"
+},
+{
+"id": "ovr:h-vanoise",
+"mode": "s"
+},
+{
+"id": "ovr:h-la-grave",
+"mode": "s"
+},
+{
+"id": "ovr:h-calanques",
+"mode": "s"
+},
+{
+"id": "ovr:h-ventoux",
+"mode": "s"
+},
+{
+"id": "ovr:h-ch-val-bavona",
+"mode": "s"
+},
+{
+"id": "ovr:h-ch-derborence",
+"mode": "s"
+},
+{
+"id": "ovr:h-ch-zinal",
+"mode": "s"
+},
+{
+"id": "ovr:h-ch-leukerbad",
+"mode": "s"
+},
+{
+"id": "ovr:h-at-ausseerland",
+"mode": "s"
+},
+{
+"id": "ovr:h-vik",
+"mode": "s"
+},
+{
+"id": "ovr:h-jotunheimen",
+"mode": "s"
+},
+{
+"id": "ovr:h-azory",
+"mode": "s"
+},
+{
+"id": "ovr:h-it-rosetta",
+"mode": "s"
+},
+{
+"id": "ovr:h-skaftafell",
+"mode": "s"
+},
+{
+"id": "ovr:h-lofoten",
+"mode": "s"
+},
+{
+"id": "ovr:h-marmolada",
+"mode": "s"
+},
+{
+"id": "ovr:h-it-dobbiaco",
+"mode": "s"
+},
+{
+"id": "ovr:h-fjadrargljufur",
+"mode": "s"
+},
+{
+"id": "ovr:h-andalsnes",
+"mode": "s"
+},
+{
+"id": "ovr:h-como",
+"mode": "s",
+"n": "Jezioro Como"
+},
+{
+"id": "ovr:h-it-nivolet",
+"mode": "s"
+},
+{
+"id": "ovr:h-jokulsargljufur",
+"mode": "s"
+},
+{
+"id": "ovr:h-lake-district",
+"mode": "s"
+},
+{
+"id": "ovr:h-it-portofino",
+"mode": "s"
+},
+{
+"id": "ovr:h-meiringen",
+"mode": "s"
+},
+{
+"id": "ovr:h-at-obergurgl",
+"mode": "s"
+},
+{
+"id": "ovr:h-li-liechtenstein",
+"mode": "s",
+"n": "Liechtenstein"
+},
+{
+"id": "ovr:h-at-brandnertal-ratikon",
+"mode": "s"
+},
+{
+"id": "ovr:h-at-vorarlberg-bodensee",
+"mode": "s",
+"n": "Bregenz, Dornbirn, Feldkirch"
+},
+{
+"id": "ovr:h-de-chiemgau",
+"mode": "s"
+},
+{
+"id": "ovr:h-strbske",
+"mode": "s"
+},
+{
+"id": "ovr:h-cares",
+"mode": "s"
+},
+{
+"id": "ovr:h-tlomnica",
+"mode": "s"
+},
+{
+"id": "ovr:h-zuberec",
+"mode": "s"
+},
+{
+"id": "ovr:h-grindelwald",
+"mode": "s"
+},
+{
+"id": "ovr:h-lauterbrunnen",
+"mode": "s"
+},
+{
+"id": "ovr:h-pontresina",
+"mode": "s"
+},
+{
+"id": "ovr:h-hallstatt",
+"mode": "s"
+},
+{
+"id": "ovr:h-heiligenblut",
+"mode": "s"
+},
+{
+"id": "ovr:h-garmisch",
+"mode": "s"
+},
+{
+"id": "ovr:h-berchtesgaden",
+"mode": "s"
+},
+{
+"id": "ovr:h-chamonix",
+"mode": "s"
+},
+{
+"id": "ovr:h-gavarnie",
+"mode": "s"
+},
+{
+"id": "ovr:h-cortina",
+"mode": "s"
+},
+{
+"id": "ovr:h-tre-cime",
+"mode": "s"
+},
+{
+"id": "ovr:h-braies",
+"mode": "s"
+},
+{
+"id": "ovr:h-alpe-di-siusi",
+"mode": "s"
+},
+{
+"id": "ovr:h-seceda",
+"mode": "s"
+},
+{
+"id": "ovr:h-courmayeur",
+"mode": "s"
+},
+{
+"id": "ovr:h-cinque-terre",
+"mode": "s"
+},
+{
+"id": "ovr:h-bled",
+"mode": "s"
+},
+{
+"id": "ovr:h-bohinj",
+"mode": "s"
+},
+{
+"id": "ovr:h-sierra-nevada",
+"mode": "s"
+},
+{
+"id": "ovr:h-alpstein",
+"mode": "s",
+"n": "Appenzell"
+},
+{
+"id": "ovr:h-engelberg",
+"mode": "s",
+"n": "Engelberg"
+},
+{
+"id": "ovr:h-luzern",
+"mode": "s",
+"n": "Luzern"
+},
+{
+"id": "ovr:h-interlaken",
+"mode": "s",
+"n": "Interlaken"
+},
+{
+"id": "ovr:h-aletsch",
+"mode": "s"
+},
+{
+"id": "ovr:h-lotschental",
+"mode": "s"
+},
+{
+"id": "ovr:h-ticino",
+"mode": "s"
+},
+{
+"id": "ovr:h-flims",
+"mode": "s"
+},
+{
+"id": "ovr:h-arosa",
+"mode": "s"
+}
+]
