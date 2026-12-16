@@ -5,6 +5,7 @@
   bez nich karta działa, ale bez liczników i list cudzych kont), `get_community_stats`, `get_hike_stats` (`social10.sql`: ile osób było/planuje na danym szlaku, ranking „Najwięcej osób było: szlaki” i „Najczęściej planowane: szlaki” latem, dane w `COMH`, ładowane w `loadCommunity`), `delete_my_account` (`social10.sql`: „Usuń konto” w koncie, `openDelAcct` w `10g-account-stats.js`;
   wymaga wpisania własnego nicka małymi literami i drugiego przycisku;
   kasuje wyjścia, wyjazdy, obserwowanie, powiadomienia, polubienia, profil i `auth.users`), `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `list_outings`, `create_outing`, `join_outing`, `respond_outing`, `leave_outing`, `delete_outing`, `send_outing_msg`, `nick_free`.
+- `tools/schema-full.sql` – pełna struktura (tabele, funkcje, RLS, uprawnienia) do odtworzenia bazy od zera; odświeżanie: `tools/dump-schema.sql`.
 - `tools/schema-snapshot.sql` – zrzut struktury tabel z Supabase (30.11.2026), tylko do wglądu, nie do uruchamiania;
   bez funkcji, RLS i uprawnień. Po większych zmianach bazy poproś właściciela o nowy zrzut (Supabase → Table Editor/Schema).
 - Zmiany bazy: pliki `social*.sql` w katalogu głównym (nowe numerujemy dalej).
