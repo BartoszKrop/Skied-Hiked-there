@@ -33,6 +33,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`).
 - Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json` → `src/i18n/{en,de,it}.json` (nie czytaj; build robi z nich osobny plik na język, ładowany przed aplikacją tylko dla wybranego języka). Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
 - Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`.
+- Przed dodaniem miejsca sprawdź też dodane ręcznie w apce: `tools/extra.json` (kopia z bazy; odświeża ją Actions po zmianie `tools/extra.py`).
 
 ## Dokumentacja (czytaj tylko potrzebny plik)
 | Plik | Temat |
