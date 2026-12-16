@@ -324,7 +324,6 @@
 "ea967c6c": "Dalla Hala Gąsienicowa si raggiunge il lago ai piedi del Kościelec: un itinerario più breve e tranquillo di quello per il Czarny Staw. L'acqua ha una tonalità verdastra.",
 "0c469e4a": "Sopra il Morskie Oko si trova un lago scuro ai piedi della parete dei Mięguszowieckie. Si sale per gradini di pietra; d'estate è affollato e in primavera può esserci neve.",
 "a11ecd93": "Una valle di origine glaciale con cinque laghi e un rifugio alpino, più tranquilla del Morskie Oko. Si arriva dal Morskie Oko attraverso il passo Szpiglasowa oppure da Roztoka.",
-"6f9d9c15": "Da Palenica Białczańska si raggiungono le cascate di Roztoka, tra cui la Siklawa, la più alta dei Tatra. La strada è ampia e adatta alle famiglie, anche se un po' lunga.",
 "5100126d": "Dal rifugio Murowaniec si scende a Kuźnice attraverso la valle Jaworzynka. Meno frequentata del percorso per Boczań, offre viste sul Giewont.",
 "aedcb43a": "Un'ampia e dolce valle con la radura di Polana Chochołowska e un rifugio. A marzo e aprile si riempie di crochi, attirando molti visitatori. Ideale per una gita in famiglia.",
 "a8e31c21": "Un anello che passa dalla cascata Siklawica; spesso è il punto di partenza per salire al Giewont.",
@@ -1822,7 +1821,6 @@
 "55d00776": "Un anello intorno al lago artificiale di montagna, con vista sullo Schesaplana e sul ghiacciaio. La funivia da Brand accorcia l'avvicinamento.",
 "9e4894d0": "La cima più alta del Rätikon (2.965 m), raggiunta di solito dal Lünersee passando per il ghiacciaio Brandner. Richiede allenamento ed esperienza; sul ghiacciaio è consigliata l'attrezzatura adeguata.",
 "add7d05d": "Tappa del sentiero del Rätikon: attraverso la Lünerkrinne e sopra il Lünersee fino al rifugio Totalphütte, ai piedi della Schesaplana; circa 7,6 km e 855 m di salita.",
-"49174730": "La valle del Reno e i dintorni del lago di Costanza, con il Pfänder sopra Bregenz e la gola Rappenlochschlucht vicino a Dornbirn. La zona è adatta a brevi escursioni facili partendo dalle città. A Feldkirch si trova il castello medievale di Schattenburg.",
 "f719a35d": "La gola del fiume Dornbirner Ach vicino a Dornbirn, con passerelle e scale nella roccia. Il sentiero prosegue verso il lago Staufensee; d'inverno può essere chiuso.",
 "52f09f8b": "Si sale in funivia sul Pfänder (circa 1.060 m) sopra Bregenz, con vista sul lago di Costanza e su tre paesi. È possibile anche scendere a piedi.",
 "f9e18a01": "Una passeggiata dal centro di Feldkirch al castello medievale sopra la città. Dalle mura si vede la valle del Reno.",
@@ -1989,7 +1987,6 @@
 "f3921c09": "Anello di circa 12,5 km e 450 m di salita da Unterwasser al lago Gräppelensee (1.307 m), sotto il Lütispitz.",
 "8a999b29": "Sentiero lungo la valle del Thur, con vista dall’alto sulla valle verde; è uno degli itinerari più belli e impegnativi della regione.",
 "c6cf04d1": "Gola isolata tra il Neckertal e il Toggenburg, chiamata il Grand Canyon della Svizzera orientale.",
-"abb4f4be": "Montagne sopra la valle del Reno e il Lago di Costanza. Dornbirn ha la sua montagna, il Karren, con vista sulla Svizzera, sulla valle del Reno e sul lago; sopra Ebnit si innalza l’Hohe Kugel (1.645 m).",
 "6ef4b4f3": "Anello di circa 12 km e 716 m di salita attraverso la Schneewaldalpe e la Kugelalpe, fino alla vetta a 1.645 m, con vista sulla valle del Reno e sul Lago di Costanza.",
 "4fe4afea": "Anello alpino di circa 6 km e 560 m di salita dalla stazione a monte della funivia Karren alla Staufenspitze.",
 "7947939f": "Breve itinerario di circa 3,4 km dalla stazione della funivia Karren, con la piattaforma panoramica Karrenkante.",
@@ -2025,5 +2022,12 @@
 "1b7dcdf9": "Salita di circa 8 km dalla stazione a valle della funivia, con oltre 1.600 m di dislivello; lungo il percorso si trovano le scale più lunghe del mondo.",
 "4b4148a4": "Anello di circa 8 km dalla stazione intermedia alla vetta, passando per Oberniesen e tornando indietro.",
 "d8d27f8f": "Anello di circa 10 km dalla stazione intermedia, passando per il laghetto Oberstockensee, fino alla vetta dello Stockhorn.",
-"04bce5f1": "Anello di circa 10 km attraverso il passo Leiterepass fino alla vetta del Gantrisch (2.175 m)."
+"04bce5f1": "Anello di circa 10 km attraverso il passo Leiterepass fino alla vetta del Gantrisch (2.175 m).",
+"a74bc3ed": "Una cima di circa 2255 m sopra il Melchsee, con vista sulle Alpi Bernesi e sul Titlis.",
+"9b8b199d": "Una cima panoramica di circa 2160 m sopra l'altopiano, meta frequente di un breve anello.",
+"6b6ded65": "Una cresta di circa 2150 m con prati e vista sui laghi.",
+"71548b63": "La cima più alta della zona, circa 2481 m. Salita ripida e ampio panorama.",
+"62efc1ac": "Un valico sotto l'Hochstollen, sulla discesa verso il Blausee.",
+"52be1f5e": "Un piccolo lago vicino al villaggio di Frutt, sulla via verso i sentieri più alti.",
+"756e2600": "Un passo di circa 2207 m tra Engstlensee e Trübsee, il valico verso Engelberg."
 }

@@ -324,7 +324,6 @@
 "ea967c6c": "Ein Weg von der Hala Gąsienicowa zum See unterhalb des Kościelec, kürzer und ruhiger als der Weg zum Czarny Staw. Das Wasser hat hier einen grünlichen Farbton.",
 "0c469e4a": "Oberhalb des Morskie Oko liegt der dunkle See unter den Wänden der Mięguszowieckie-Gipfel. Der Aufstieg führt über steinerne Stufen; im Sommer ist es voll, im Frühling liegt noch Schnee.",
 "a11ecd93": "Ein Gletschertal mit fünf Seen und einer Berghütte, ruhiger als am Morskie Oko. Zugang vom Morskie Oko über den Szpiglasowa-Pass oder von Roztoka.",
-"6f9d9c15": "Von Palenica Białczańska zu den Wasserfällen im Roztoka-Tal, darunter die Siklawa, der höchste Wasserfall der Tatra. Ein breiter Weg, gut für Familien, aber etwas lang.",
 "5100126d": "Abstieg von der Murowaniec-Hütte nach Kuźnice durch das Jaworzynka-Tal. Weniger frequentiert als Boczań, mit Blick auf Giewont.",
 "aedcb43a": "Ein breites, sanftes Tal mit der Chochołowska-Alm und einer Hütte. Im März und April blühen hier Krokusse, was viele Besucher anzieht. Gut für einen Familienausflug.",
 "a8e31c21": "Eine Rundwanderung über den Siklawica-Wasserfall; oft ist sie der Auftakt zum Aufstieg auf den Giewont.",
@@ -1822,7 +1821,6 @@
 "55d00776": "Eine Runde um einen Bergstausee mit Blick auf die Schesaplana und den Gletscher. Die Seilbahn von Brand verkürzt den Zustieg.",
 "9e4894d0": "Der höchste Gipfel des Rätikon (2.965 m), meist von Lünersee über den Brandner Gletscher. Erfordert Kondition und Erfahrung; auf dem Gletscher wird Ausrüstung empfohlen.",
 "add7d05d": "Etappe des Rätikon-Höhenwegs: über Lünerkrinne und oberhalb des Lünersees zur Totalphütte am Fuß der Schesaplana; rund 7,6 km und 855 Höhenmeter im Aufstieg.",
-"49174730": "Das Rheintal und die Umgebung des Bodensees mit dem Pfänder über Bregenz und der Rappenlochschlucht bei Dornbirn. Ideal für kurze, leichte Ausflüge von den Städten aus. In Feldkirch steht die mittelalterliche Schattenburg.",
 "f719a35d": "Eine Schlucht des Flusses Dornbirner Ach bei Dornbirn mit Stegen und in den Fels gehauenen Stufen. Der Weg führt weiter in Richtung Staufensee. Im Winter ist die Schlucht manchmal geschlossen.",
 "52f09f8b": "Mit der Seilbahn auf den Pfänder (etwa 1.060 m) oberhalb von Bregenz, mit Blick auf den Bodensee und drei Länder. Der Abstieg ist auch zu Fuß möglich.",
 "f9e18a01": "Ein Spaziergang vom Zentrum Feldkirchs hinauf zur mittelalterlichen Burg über der Stadt. Von den Mauern sieht man ins Rheintal.",
@@ -1989,7 +1987,6 @@
 "f3921c09": "Rundwanderung von etwa 12,5 km mit 450 Höhenmetern ab Unterwasser zum Gräppelensee (1.307 m) unterhalb des Lütispitz.",
 "8a999b29": "Wanderweg entlang des Thur-Tals mit Blick hinunter ins grüne Tal; eine der schönsten und anspruchsvollsten Routen der Region.",
 "c6cf04d1": "Abgelegene Schlucht zwischen Neckertal und Toggenburg, auch als Grand Canyon der Ostschweiz bezeichnet.",
-"abb4f4be": "Berge oberhalb des Rheintals und des Bodensees. Dornbirns Hausberg Karren bietet Ausblicke auf die Schweiz, das Rheintal und den Bodensee; oberhalb von Ebnit erhebt sich die Hohe Kugel (1.645 m).",
 "6ef4b4f3": "Rundwanderung von etwa 12 km mit 716 Höhenmetern über die Schneewaldalpe und Kugelalpe zum Gipfel auf 1.645 m, mit Blick auf Rheintal und Bodensee.",
 "4fe4afea": "Alpine Rundwanderung von etwa 6 km mit rund 560 Höhenmetern von der Bergstation der Karrenbahn zur Staufenspitze.",
 "7947939f": "Kurze Wanderung von etwa 3,4 km ab der Bergstation der Karrenbahn zur Aussichtsplattform Karrenkante.",
@@ -2025,5 +2022,12 @@
 "1b7dcdf9": "Etwa 8 km langer Aufstieg ab der Talstation der Bergbahn, mit mehr als 1.600 Höhenmetern, entlang der längsten Treppe der Welt.",
 "4b4148a4": "Rundwanderung von etwa 8 km von der Mittelstation über Oberniesen hinauf zum Gipfel und zurück.",
 "d8d27f8f": "Rundwanderung von etwa 10 km ab der Mittelstation über den kleinen Oberstockensee zum Gipfel des Stockhorns.",
-"04bce5f1": "Rundwanderung von etwa 10 km über den Leiterepass zum Gipfel des Gantrisch (2.175 m)."
+"04bce5f1": "Rundwanderung von etwa 10 km über den Leiterepass zum Gipfel des Gantrisch (2.175 m).",
+"a74bc3ed": "Ein etwa 2255 m hoher Gipfel über dem Melchsee mit Blick auf die Berner Alpen und den Titlis.",
+"9b8b199d": "Ein Aussichtsgipfel von etwa 2160 m über der Hochebene, beliebtes Ziel einer kurzen Runde.",
+"6b6ded65": "Ein etwa 2150 m hoher Rücken mit Wiesen und Blick auf die Seen.",
+"71548b63": "Der höchste Gipfel der Umgebung, etwa 2481 m. Steiler Aufstieg und weites Panorama.",
+"62efc1ac": "Ein Übergang unterhalb des Hochstollens, auf dem Abstieg zum Blausee.",
+"52be1f5e": "Ein kleiner See beim Dorf Frutt auf dem Weg zu den höheren Wegen.",
+"756e2600": "Ein etwa 2207 m hoher Pass zwischen Engstlensee und Trübsee, der Übergang nach Engelberg."
 }

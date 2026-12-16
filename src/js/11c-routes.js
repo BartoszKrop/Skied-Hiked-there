@@ -111,7 +111,10 @@ async function rtMap(r, getSel, onPick) {
     draw = () =>
       M.forEach(({ x, el }) => {
         const i = getSel().indexOf(x.k);
-        el.className = "rtpin" + (i >= 0 ? " on" : "") + (x.start ? " st" : "");
+        /* classList, nie className: MapLibre trzyma pinezkę w miejscu własnymi klasami */
+        el.classList.add("rtpin");
+        el.classList.toggle("on", i >= 0);
+        el.classList.toggle("st", !!x.start);
         el.innerHTML = `<i>${i >= 0 ? i + 1 : ""}</i>${i >= 0 || x.start ? `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>` : ""}`;
       });
     draw();

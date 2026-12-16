@@ -25749,6 +25749,69 @@
         "it": "Anello di circa 10 km attraverso il passo Leiterepass fino alla vetta del Gantrisch (2.175 m).",
         "de": "Rundwanderung von etwa 10 km über den Leiterepass zum Gipfel des Gantrisch (2.175 m)."
       }
+    },
+    {
+      "id": "h-melchsee-Balmeregghorn",
+      "source": "Szczyt ok. 2255 m nad jeziorem Melchsee, z widokiem na Alpy Berneńskie i Titlis.",
+      "translations": {
+        "en": "A peak of about 2255 m above Melchsee, with views of the Bernese Alps and Titlis.",
+        "it": "Una cima di circa 2255 m sopra il Melchsee, con vista sulle Alpi Bernesi e sul Titlis.",
+        "de": "Ein etwa 2255 m hoher Gipfel über dem Melchsee mit Blick auf die Berner Alpen und den Titlis."
+      }
+    },
+    {
+      "id": "h-melchsee-Bonistock",
+      "source": "Widokowy wierzchołek ok. 2160 m nad płaskowyżem, częsty cel krótkiej pętli.",
+      "translations": {
+        "en": "A viewpoint summit of about 2160 m above the plateau, a popular goal for a short loop.",
+        "it": "Una cima panoramica di circa 2160 m sopra l'altopiano, meta frequente di un breve anello.",
+        "de": "Ein Aussichtsgipfel von etwa 2160 m über der Hochebene, beliebtes Ziel einer kurzen Runde."
+      }
+    },
+    {
+      "id": "h-melchsee-Erzegg",
+      "source": "Grzbiet ok. 2150 m z łąkami i widokami na jeziora.",
+      "translations": {
+        "en": "A ridge of about 2150 m with meadows and views of the lakes.",
+        "it": "Una cresta di circa 2150 m con prati e vista sui laghi.",
+        "de": "Ein etwa 2150 m hoher Rücken mit Wiesen und Blick auf die Seen."
+      }
+    },
+    {
+      "id": "h-melchsee-Hochstollen",
+      "source": "Najwyższy szczyt w okolicy, ok. 2481 m. Strome podejście i szeroka panorama.",
+      "translations": {
+        "en": "The highest summit nearby, about 2481 m. A steep climb and a wide panorama.",
+        "it": "La cima più alta della zona, circa 2481 m. Salita ripida e ampio panorama.",
+        "de": "Der höchste Gipfel der Umgebung, etwa 2481 m. Steiler Aufstieg und weites Panorama."
+      }
+    },
+    {
+      "id": "h-melchsee-Abgschütz",
+      "source": "Przełęcz pod Hochstollenem, na drodze zejściowej do jeziora Blausee.",
+      "translations": {
+        "en": "A saddle below the Hochstollen, on the way down to the Blausee.",
+        "it": "Un valico sotto l'Hochstollen, sulla discesa verso il Blausee.",
+        "de": "Ein Übergang unterhalb des Hochstollens, auf dem Abstieg zum Blausee."
+      }
+    },
+    {
+      "id": "h-melchsee-Blausee",
+      "source": "Małe jeziorko niedaleko wioski Frutt, przy drodze na wyższe szlaki.",
+      "translations": {
+        "en": "A small lake near Frutt village, on the way to the higher trails.",
+        "it": "Un piccolo lago vicino al villaggio di Frutt, sulla via verso i sentieri più alti.",
+        "de": "Ein kleiner See beim Dorf Frutt auf dem Weg zu den höheren Wegen."
+      }
+    },
+    {
+      "id": "h-melchsee-Jochpass",
+      "source": "Przełęcz ok. 2207 m między Engstlensee a Trübsee, przejście w stronę Engelbergu.",
+      "translations": {
+        "en": "A pass of about 2207 m between Engstlensee and Trübsee, the crossing towards Engelberg.",
+        "it": "Un passo di circa 2207 m tra Engstlensee e Trübsee, il valico verso Engelberg.",
+        "de": "Ein etwa 2207 m hoher Pass zwischen Engstlensee und Trübsee, der Übergang nach Engelberg."
+      }
     }
   ]
 }
