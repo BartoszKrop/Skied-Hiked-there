@@ -311,22 +311,41 @@ async function openHubMap(r, focus) {
       labs.forEach((l, k) => l.el.classList.toggle("on", k === i));
       document.querySelectorAll("#hml .hmr").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
     };
+    /* po zaznaczeniu w dymku: punkty i lista pod mapą */
+    const paint = () => {
+      labs.forEach((l, k) => (l.el.firstChild.outerHTML = pinHtml(hs[k], k)));
+      document.querySelectorAll("#hml .hmr").forEach(x => {
+        const k = +x.dataset.i;
+        x.querySelector(".hmp").outerHTML = pinHtml(hs[k], k);
+        const o = x.querySelector(".hms");
+        if (o) o.remove();
+        if (st(k))
+          x.insertAdjacentHTML("beforeend", st(k) === "v" ? `<span class="hms ok">✓ ${tr("Byłem")}</span>` : `<span class="hms pl">${tr("Planuję")}</span>`);
+      });
+    };
     const show = (i, fly) => {
       const h = hs[i];
       if (pop) pop.remove();
       mark(i);
       trvRoute(map, r, h, true);
-      pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "280px", className: "hmpop" })
+      const html = () => hkPopHtml(r.id, ix[i], i + 1 + ". " + h.n);
+      const p = (pop = new maplibregl.Popup({ offset: 18, closeOnClick: false, maxWidth: "280px", className: "hmpop" })
         .setLngLat(h.ll)
-        .setHTML(
-          `<div class="hmpc"><button type="button" class="hmgo">${i + 1}. ${esc(h.n)} ›</button><span class="hkm"><span class="d${dk(h)} hdf">${esc(h.d || "")}</span>${h.t ? `<span class="hkti">${IC.clock}${esc(h.t)}</span>` : ""}${st(i) === "v" ? `<span class="hms ok">✓ Byłem</span>` : st(i) === "p" ? `<span class="hms pl">Planuję</span>` : ""}</span>${h.o ? `<p>${esc(descTr(h.o) || h.o)}</p>` : ""}${h.sk ? `<p class="hmsk">${esc(h.sk)}</p>` : ""}</div>`
-        )
-        .addTo(map);
-      pop.on("close", () => {
-        if (HM.sel === i) mark(-1);
+        .setHTML(html())
+        .addTo(map));
+      p.on("close", () => {
+        if (HM.sel === i && pop === p) mark(-1);
       });
-      const go = pop.getElement().querySelector(".hmgo");
-      if (go) go.onclick = () => openOnCard(i);
+      hkPopBind(
+        p,
+        r.id,
+        ix[i],
+        () => openOnCard(i),
+        () => {
+          p.setHTML(html());
+          paint();
+        }
+      );
       if (fly) map.easeTo({ center: h.ll, zoom: Math.max(map.getZoom(), 12), offset: [0, -70], duration: 400 });
       else map.easeTo({ center: h.ll, offset: [0, -70], duration: 350 });
     };

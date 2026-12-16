@@ -36,6 +36,13 @@ if (mlOn) {
   } catch (e) {}
 } else mlRdy();
 async function mlStyle() {
+  if (mlDet.on) {
+    try {
+      return await mlDetailStyle();
+    } catch (e) {
+      mlDet.on = false;
+    }
+  }
   const light = document.body.classList.contains("light"),
     sum = document.body.classList.contains("summer");
   let src = { type: "vector", url: "https://tiles.openfreemap.org/planet" },
@@ -274,8 +281,11 @@ function mlData(noHeavy) {
   const on = [],
     off = [],
     sg = [];
+  try {
+    hkData();
+  } catch (e) {}
   dots.forEach(d => {
-    if (!d._show) return;
+    if (!d._show || hkHides(d.r)) return;
     sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : ""));
     const f = {
       type: "Feature",
@@ -284,7 +294,7 @@ function mlData(noHeavy) {
     };
     (d._on || d._sel ? on : off).push(f);
   });
-  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "");
+  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "");
   if (sig === mlData._sig && ML.getLayer("pm-p")) return;
   mlData._sig = sig;
   ML.getSource("pm").setData({ type: "FeatureCollection", features: on });
@@ -319,7 +329,7 @@ function mlLayers() {
         layout: { "icon-image": "blk", "icon-size": 30, "icon-allow-overlap": true, "icon-padding": 0 },
         paint: { "icon-opacity": 0 }
       },
-      "wname"
+      ML.getLayer("wname") ? "wname" : undefined
     )
   );
   ML.addLayer({
@@ -395,6 +405,7 @@ function mlLayers() {
       "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]
     }
   });
+  hkLayers();
   mlData();
 }
 async function mlStart() {
@@ -433,7 +444,7 @@ async function mlStart() {
       pitchWithRotate: false,
       touchPitch: false,
       renderWorldCopies: true,
-      maxZoom: 15,
+      maxZoom: 17,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       fadeDuration: 120,
       refreshExpiredTiles: false
@@ -487,6 +498,8 @@ async function mlStart() {
   ML.on("idle", mlEnsure);
   ML.on("sourcedata", mlEnsure);
   ML.on("moveend", mlEnsure);
+  ML.on("load", mlDet);
+  ML.on("zoomend", mlDet);
   ML.on("moveend", () => {
     const b = ML.getBounds();
     try {
@@ -497,6 +510,7 @@ async function mlStart() {
     } catch (e) {}
   });
   ML.on("click", e => {
+    if (hkTap(e.point)) return;
     const p = e.point,
       f = ML.queryRenderedFeatures(
         [
@@ -577,19 +591,19 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-p", "hk-v", "hk-l"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
-    ["pm", "pu"].forEach(x => {
+    ["pm", "pu", "hk"].forEach(x => {
       if (ML.getSource(x)) ML.removeSource(x);
     });
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-p", "hk-v", "hk-l"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
-      ["pm", "pu"].forEach(x => {
+      ["pm", "pu", "hk"].forEach(x => {
         if (ML.getSource(x)) ML.removeSource(x);
       });
     } catch (e2) {}
@@ -598,6 +612,7 @@ function mlEnsure() {
   }
 }
 const mlSig = () =>
+  (mlDet.on ? "D" : "") +
   (document.body.classList.contains("light") ? "l" : "d") +
   (document.body.classList.contains("summer") ? "s" : "w") +
   (typeof LANG !== "undefined" ? LANG : "");
