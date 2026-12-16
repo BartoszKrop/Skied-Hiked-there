@@ -1,0 +1,59 @@
+# Jak to wszystko działa (i dlaczego)
+
+Opis całości dla właściciela i nowej osoby. Szczegóły techniczne są w pozostałych plikach `docs/` (odnośniki w nawiasach).
+
+## Po co i co to jest
+Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa światy: **Skied there** (zima: ośrodki narciarskie) i **Hiked there** (lato: huby, czyli miejscowości lub rejony, a w nich punkty i szlaki). Działa w przeglądarce, bez sklepu z aplikacjami, można dodać ją do ekranu telefonu. Konto nie jest wymagane: bez niego dane zostają w telefonie, z nim synchronizują się przez Supabase (`supabase.md`, `social.md`).
+
+## Zasady, które widać w całej aplikacji
+- **Kliknięcie nic nie przerzuca.** Bez samoczynnego przewijania, zmiany zakładki czy zoomu, żeby nie gubić miejsca. Wyjątek: wynik z wyszukiwarki leci na mapie do znalezionego miejsca, bo po to się szuka.
+- **Nic nie może zginąć.** Notatki i wizyty zapisują się na bieżąco, także gdy ktoś zamknie okno bez „Zapisz”.
+- **Punkty są ważniejsze niż trasy** (lato). Liczy się „byłem na Giewoncie”, niezależnie którędy. Trasa z punktów przenosi „Byłem” na punkty.
+- **Ostrożnie z nowościami dla wszystkich.** Rzeczy w budowie widzi tylko admin (dziś „Moja trasa”).
+
+## Co się jak robi
+| Czynność | Jak | Co się dzieje |
+|---|---|---|
+| Odhaczenie miejsca lub szlaku | „Byłem” / „Planuję” na karcie | zmienia liczniki, kolor kropki na mapie, staty i rankingi |
+| Strona szlaku | stuknięcie w szlak na mapie, liście lub w wyszukiwarce | od razu pełna strona szlaku, mapa się nie rusza (poza wyszukiwarką) |
+| Następny / poprzedni szlak | przesunięcie w bok | oszczędza wracanie do listy |
+| Zamknięcie karty | przesunięcie w dół lub ✕ | wraca się tam, gdzie się było |
+| Data, ocena, notatka | na karcie, po „Byłem” | z nich powstają sezony i rankingi (`karta.md`, `statystyki.md`) |
+| Własna trasa | zakładka „Trasy” w hubie | punkty po kolei, „📍” stawia własny punkt (np. parking), potem Mapy.com (`karta.md`) |
+| Wyjazd | zakładka „Wyjazdy” | plan dni, koszty i rozliczenie ze znajomymi (`wyjazdy.md`) |
+
+## Mapa
+- **Z daleka** widać miejsca (ośrodki lub huby), żeby nie było tłoku.
+- **Z bliska latem** hub „rozpada się” na swoje punkty i szlaki, a jego kropka znika, bo była tylko zgrupowaniem. Próg zależy od rozrzutu punktów: zwarty rejon rozkłada się później niż rozległy.
+- Podkład z bliska jest dokładniejszy (rzeźba terenu, ścieżki). Ukryte są rzeczy, które udawały informację: lodowce (niezrozumiałe białe plamy), numery dróg, punkty usługowe. Nazwy miejscowości pojawiają się późno i są przygaszone, żeby nie wyglądały jak szlaki.
+- **Ścieżki** z podkładu widać od zoomu ok. 12. Na 12 dane mapy zawierają głównie duże szlaki, od 13 większość oznakowanych.
+- Kolory: kropki pokazują stan (byłem / planuję / nie), przebiegi szlaków (gdy zaimportowane) trudność.
+- W Ustawieniach można włączyć szczegółowy podkład na stałe (`mapa.md`).
+
+## Informacje o szlaku
+Trudność, czas i ocena w jednym rzędzie, żeby były widoczne od razu. Zachód słońca liczy sam telefon (bez internetu) i pokazuje według swojego zegara. Pogoda pochodzi z Open-Meteo. „Mapy.com” i „Dojazd” oddają nawigację aplikacjom, które robią ją lepiej. „Więcej informacji” to zwykłe wyszukiwanie.
+
+## Animacje i ruch
+Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
+
+| Gdzie | Co | Po co |
+|---|---|---|
+| Karta miejsca | wjeżdża od dołu, zjeżdża przy zamykaniu (na komputerze wyskakuje) | wiadomo, skąd przyszła i jak ją zamknąć |
+| Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
+| „Byłem” | pierścień, iskry/konfetti, puls na mapie, licznik „podskakuje” | mała nagroda i potwierdzenie |
+| Nagłówek | liczby doliczają się, pasek postępu rośnie i błyszczy | postęp |
+| Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |
+| Zima / lato | przejście kolorem przez ekran; śnieg albo słońce i chmury w nagłówku | od razu widać tryb |
+| Zakładki, okna, menu | krótkie przesunięcie lub zanikanie | mniej „drewniane” przełączanie |
+| Ładowanie | szare migoczące paski | wiadomo, że coś się wczytuje |
+
+Przy włączonym w telefonie „ogranicz ruch” przelot punktów i część animacji są wyłączone.
+
+## Wygląd
+Domyślnie jasny, zima błękitna, lato ziemisty brąz; kolor przycisków można zmienić. Historia decyzji i cofniętych pomysłów: `ui.md`.
+
+## Jak powstaje i trafia do ludzi
+Źródła są w `src/`, `tools/ship.sh` buduje, testuje oba tryby i publikuje na mountained.pl. Numer wersji (`APPV`) musi rosnąć, bo po nim telefony poznają, że mają pobrać nowe pliki. Współrzędne i przebiegi szlaków przygotowują notatniki Colab (`strona.md`, `mapa.md`), bo pobieranie ich trwa długo i wymaga otwartego internetu.
+
+## Utrzymanie tego pliku
+Zmiana mechaniki, gestu lub animacji: popraw odpowiedni wiersz w tym samym commicie.

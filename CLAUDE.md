@@ -38,6 +38,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 ## Dokumentacja (czytaj tylko potrzebny plik)
 | Plik | Temat |
 |---|---|
+| `docs/jak-to-dziala.md` | **całość po ludzku**: mechaniki, animacje, dlaczego (aktualizuj przy ich zmianie) |
 | `docs/gdzie.md` | **gdzie czego szukać**: funkcje i sekcje CSS według tematu, podgląd w testach |
 | `docs/mapa.md` | mapy, trasa sezonu, trasy szlaków |
 | `docs/karta.md` | stan, wizyty, karta miejsca, oceny, lista, filtry |
