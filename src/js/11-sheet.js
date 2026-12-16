@@ -382,16 +382,17 @@ function pisteTile(r) {
       if (left-- > 0) p[i]++;
     });
   let cum = 0;
-  const g = p.filter(Boolean).length > 1 ? 1 : 0,
+  const g = p.filter(Boolean).length > 1 ? 0.8 : 0,
     seg = p
       .map((n, k) => {
         if (!n) return "";
         const L = Math.max(n - g, 0.1),
           o = 25 - cum,
-          an = ((cum + n / 2) / 100) * 2 * Math.PI - Math.PI / 2;
+          an = ((cum + n / 2) / 100) * 2 * Math.PI - Math.PI / 2,
+          rl = n < 15 ? 15 : 12.5;
         cum += n;
-        return `<circle class="s${k}" r="15.9155" cx="22" cy="22" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${o}"/>${
-          n >= 6 ? `<text x="${(22 + 15.9155 * Math.cos(an)).toFixed(2)}" y="${(22 + 15.9155 * Math.sin(an)).toFixed(2)}">${n}%</text>` : ""
+        return `<circle class="s${k}" r="10.5" cx="22" cy="22" pathLength="100" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${o}"/>${
+          n >= 6 ? `<text x="${(22 + rl * Math.cos(an)).toFixed(2)}" y="${(22 + rl * Math.sin(an)).toFixed(2)}" dy=".35em">${n}%</text>` : ""
         }`;
       })
       .join("");
