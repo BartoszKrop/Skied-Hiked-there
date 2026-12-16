@@ -381,7 +381,20 @@ function pisteTile(r) {
     .forEach(([, i]) => {
       if (left-- > 0) p[i]++;
     });
-  return `<div class="dbt"><div class="dbar">${p.map((n, k) => (n ? `<i class="sb${k}" style="flex:${d[k]}">${n >= 6 ? n + "%" : ""}</i>` : "")).join("")}</div></div>`;
+  let cum = 0;
+  const g = p.filter(Boolean).length > 1 ? 1 : 0,
+    seg = p
+      .map((n, k) => {
+        if (!n) return "";
+        const L = Math.max(n - g, 0.1),
+          o = 25 - cum;
+        cum += n;
+        return `<circle class="s${k}" r="15.9155" cx="21" cy="21" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${o}"/>`;
+      })
+      .join("");
+  return `<div class="pst"><svg class="pdn" viewBox="0 0 42 42" aria-hidden="true">${seg}</svg><div class="pl">${p
+    .map((n, k) => (n ? `<span><i class="sb${k}"></i>${n}%</span>` : ""))
+    .join("")}</div></div>`;
 }
 function renderSheet() {
   setTimeout(() => $("trvmap") && trvMap(), 0);
@@ -576,7 +589,7 @@ function renderSheet0() {
     body = mid + (v.s === "v" ? `<div class="fld"><label>NOTATKA / OPINIA</label>${noteView(v.n, "res")}</div>` : "") + ``;
   }
   const t1 = W
-    ? `<div class="tile"><b>${Math.round(r.k * 10) / 10}</b><span>km tras zjazdowych</span></div>`
+    ? `<div class="tile"><b>${Math.round(r.k * 10) / 10}<i class="tu"> km</i></b><span>tras zjazdowych</span></div>`
     : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
   const gpill = W && r.g.length ? `<span class="gpill">${esc(r.g[r.g.length - 1])}</span>` : "",
     t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
@@ -592,9 +605,9 @@ function renderSheet0() {
       const t = (LANG === "en" && DS_EN[r.id]) || descTr(r.ds);
       return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
     })()}
-    <div class="tiles">${t1}${t2}${
+    <div class="tiles${W && pisteTile(r) ? " hasd" : ""}">${t1}${t2}${
       W && r.e
-        ? `<div class="tile"><b>${r.e} m</b><span>najwyższy punkt</span></div>`
+        ? `<div class="tile"><b>${r.e}<i class="tu"> m</i></b><span>najwyższy punkt</span></div>`
         : W
           ? ""
           : (() => {
@@ -611,8 +624,8 @@ function renderSheet0() {
                 .join(" · ")}</span></div>`;
             })()
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" id="wxn" style="margin:8px 2px 0;min-height:16px"></div>
-    ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? `<a class="offl" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
-    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
+    ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
+    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : ""}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
     ${trvOn ? trvFoot(r, TRV.i) : ""}${
       trvOn
         ? trvOthers(
