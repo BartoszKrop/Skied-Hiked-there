@@ -41,4 +41,4 @@
 - Z bliska (lato) kropka huba znika, gdy hub ma choć jeden punkt z `ll`.
 - Zimowe trasy (`14e-pistes.js`, od zoomu 10.4): linie z `pistes/<x>_<y>.json` (kafelki 0.25°), które z danych OpenSkiMap/OSM robi `tools/pistes.py` w GitHub Actions (`pistes.yml`, raz w miesiącu i po zmianie skryptu; po dodaniu ośrodków uruchomić ręcznie). Katalogu `pistes/` nie edytować.
 - Zima z bliska ma w podkładzie las, rzeki, drogi i budynki (`winterNear`), teren do zoomu 13. Nasze warstwy trzyma na wierzchu `mlRaise` (lista `ML_TOP`; nową warstwę dopisz).
-- Przejechane trasy (pilot Sölden i Zermatt, `MARK` w `tools/pistes.py`): klik w trasę → „Przejechana” (`psTap`), zapis `visits[ośrodek].runs = {numer|kolor: metry}`, żółta poświata `ps-d`.
+- Kolorowanie tras (kraje alpejskie, `ALPS` w `tools/pistes.py`): pędzel `#psbrush` w trybie zimowym; stuknięcie w trasę zapisuje `RUNS[ośrodek|numer|kolor]` (`profiles.data.runs`), przy włączonym pędzlu przejechane bledną. Nic nie liczy i nie zmienia wizyt.

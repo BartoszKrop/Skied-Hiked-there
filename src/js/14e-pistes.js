@@ -42,16 +42,6 @@ function psLayers() {
     layout: round,
     paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
   });
-  /* przejechane: żółta poświata pod linią trasy */
-  ML.addLayer({
-    id: "ps-d",
-    type: "line",
-    source: "ps",
-    minzoom: PS_Z,
-    filter: psDoneFilter(),
-    layout: round,
-    paint: { "line-color": "#ffd21e", "line-width": w(5, 11, 20) }
-  });
   ML.addLayer({
     id: "ps-r",
     type: "line",
@@ -85,18 +75,11 @@ function psDecode(a) {
   for (let i = 0, x = 0, y = 0; i < a.length; i += 2) out.push([(x += a[i]) / 1e5, (y += a[i + 1]) / 1e5]);
   return out;
 }
-/* n = numer/nazwa trasy, p = id ośrodka (tylko tam, gdzie można oznaczać), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
+/* p = skrót id ośrodka (tylko kraje alpejskie), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
 function psFeature(t, c, a, n, p) {
   const xy = psDecode(a),
     props = { t, c };
-  if (p) {
-    props.p = p;
-    props.n = n || "";
-    props.k = n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join();
-    let m = 0;
-    for (let i = 1; i < xy.length; i++) m += Math.hypot((xy[i][0] - xy[i - 1][0]) * Math.cos((xy[i][1] * Math.PI) / 180), xy[i][1] - xy[i - 1][1]) * 111195;
-    props.m = Math.round(m);
-  }
+  if (p) props.k = p + "|" + (n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join());
   return { type: "Feature", properties: props, geometry: { type: "LineString", coordinates: xy } };
 }
 function psCell(k) {
@@ -137,66 +120,55 @@ async function psLoad() {
   if (sig !== PS.sig || !ML || !ML.getSource("ps")) return;
   ML.getSource("ps").setData({ type: "FeatureCollection", features: parts.flat() });
 }
-/* oznaczanie przejechanych tras: visits[ośrodek].runs = { klucz trasy: metry } */
-const psRuns = rid => (wVisits[rid] && wVisits[rid].runs) || {};
-function psDoneFilter() {
-  const done = Object.keys(wVisits).flatMap(rid => Object.keys(psRuns(rid)).map(k => rid + "/" + k));
-  return ["in", ["concat", ["coalesce", ["get", "p"], ""], "/", ["coalesce", ["get", "k"], ""]], ["literal", done]];
+/* „kolorowanie” przejechanych tras (dla zabawy, nic się nie liczy): przy włączonym pędzlu przejechane bledną */
+let psPaint = false;
+function psFade() {
+  if (!ML || !ML.getLayer("ps-r")) return;
+  const op = psPaint && MODE === "w" ? ["case", ["in", ["coalesce", ["get", "k"], ""], ["literal", Object.keys(RUNS)]], 0.2, 1] : 1;
+  ML.setPaintProperty("ps-r", "line-opacity", op);
+  ML.setPaintProperty("ps-c", "line-opacity", op);
 }
-function psToggle(rid, key, m) {
-  if (!wVisits[rid]) wVisits[rid] = newEntry("v");
-  const v = wVisits[rid],
-    runs = Object.assign({}, v.runs);
-  v.s = "v";
-  if (runs[key]) delete runs[key];
-  else runs[key] = m;
-  v.runs = runs;
-  scheduleSave();
-  renderAll();
-  if (ML.getLayer("ps-d")) ML.setFilter("ps-d", psDoneFilter());
+function psBrush() {
+  if (!ML) return;
+  let b = document.getElementById("psbrush");
+  if (!b) {
+    b = document.createElement("button");
+    b.id = "psbrush";
+    b.type = "button";
+    b.textContent = "🖌️";
+    b.title = tr("Zaznacz przejechane trasy");
+    b.setAttribute("aria-label", b.title);
+    b.onclick = e => {
+      e.stopPropagation();
+      psPaint = !psPaint;
+      psBrush();
+      if (psPaint) toast(tr("Stukaj w trasy, którymi już jechałeś"));
+    };
+    ML.getContainer().appendChild(b);
+  }
+  const can = !RO && MODE === "w" && ML.getZoom() >= PS_Z && !!ML.getLayer("ps-r") && ML.queryRenderedFeatures({ layers: ["ps-r"] }).some(f => f.properties.k);
+  if (!can && MODE !== "w") psPaint = false;
+  b.hidden = !can;
+  b.setAttribute("aria-pressed", psPaint);
+  psFade();
 }
+/* true = stuknięcie zużyte przez pędzel */
 function psTap(pt) {
-  if (MODE !== "w" || !ML.getLayer("ps-r")) return false;
+  const b = document.getElementById("psbrush");
+  if (!psPaint || !b || b.hidden) return false;
   const f = ML.queryRenderedFeatures(
     [
       [pt.x - 11, pt.y - 11],
       [pt.x + 11, pt.y + 11]
     ],
     { layers: ["ps-r"] }
-  ).find(x => x.properties.p);
-  if (!f) return false;
-  const { p: rid, k, n, c } = f.properties,
-    r = byId[rid];
-  if (!r) return false;
-  psFull(rid, k, +f.properties.m).then(m => {
-    const pop = new maplibregl.Popup({ offset: 8, maxWidth: "260px", className: "hmpop", closeButton: false }).setLngLat(ML.unproject(pt)),
-      html = () => {
-        const runs = psRuns(rid),
-          on = !!runs[k],
-          sum = Object.values(runs).reduce((s, x) => s + x, 0) / 1000,
-          title = n ? (/^\d+[a-z]?$/i.test(n) ? tr("Trasa") + " " + n : n) : tr("Trasa bez numeru"),
-          col = ["#2fae66", "#2b72e0", "#e0392f", "#1c2430", "#8a93a3"][c];
-        return `<div class="hmpc psp"><b><i style="background:${col}"></i>${esc(title)}</b><div class="small">${(m / 1000).toFixed(1)} km · ${esc(mname(r))}</div>${
-          RO ? "" : `<button type="button" class="btn sm psb${on ? " pri" : ""}" aria-pressed="${on}">✓ ${tr("Przejechana")}</button>`
-        }<div class="small">${tr("Twoje trasy tutaj")}: ${sum.toFixed(1)} km</div></div>`;
-      },
-      bind = () => {
-        const b = pop.getElement().querySelector(".psb");
-        if (b)
-          b.onclick = () => {
-            psToggle(rid, k, Math.round(m));
-            pop.setHTML(html());
-            bind();
-          };
-      };
-    pop.setHTML(html()).addTo(ML);
-    bind();
-  });
+  ).find(x => x.properties.k);
+  if (f) {
+    const k = f.properties.k;
+    if (RUNS[k]) delete RUNS[k];
+    else RUNS[k] = 1;
+    scheduleSave();
+    psFade();
+  }
   return true;
-}
-/* długość całej trasy (wszystkie jej odcinki), także tych poza ekranem */
-async function psFull(rid, k, fallback) {
-  const parts = await Promise.all([...PS.cells.values()]);
-  const m = parts.flat().reduce((s, x) => s + (x.properties.p === rid && x.properties.k === k ? x.properties.m : 0), 0);
-  return m || fallback;
 }

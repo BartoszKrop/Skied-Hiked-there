@@ -10,9 +10,9 @@ from data import load
 CELL = 0.25  # rozmiar kafelka w stopniach (ten sam w src/js/14e-pistes.js)
 COL = {"novice": 0, "easy": 1, "intermediate": 2, "advanced": 3, "expert": 3, "extreme": 3}
 RES = [(r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r.get("x") is not None]
-# ośrodki, w których trasy można oznaczać jako przejechane (pilot): ich odcinki dostają nazwę/numer i id ośrodka
-MARK = {"78e5f98d8527df7216b08962f372659abcd4f711", "fc76f378a2f19efc5228c60d97c895dde82ac2c5"}  # Sölden, Zermatt
-MARKED = [(r["id"], r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r["id"] in MARK]
+# kraje, w których trasy można kolorować jako przejechane: ich odcinki dostają numer/nazwę i skrót id najbliższego ośrodka
+ALPS = {"AT", "CH", "FR", "IT", "DE", "SI", "LI"}
+MARKED = [(r["id"][:8], r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if ALPS & set(r["c"].split(","))]
 GRID = {}
 for x, y, km in RES:
     for i in range(math.floor(x) - 1, math.floor(x) + 2):
@@ -72,7 +72,8 @@ def add(kind, col, line, label=""):
     if kind == "l":
         cell["l"].append(pack(P))
         return
-    rid = next((i for i, x, y, km in MARKED if math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111 <= km), None)
+    near_r = [(math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111, i, km) for i, x, y, km in MARKED if abs(mid[1] - y) < 0.3]
+    rid = min(((d, i) for d, i, km in near_r if d <= km), default=(0, None))[1]
     cell["r"].append([col, pack(P), label, rid] if rid else [col, pack(P)])
 
 
