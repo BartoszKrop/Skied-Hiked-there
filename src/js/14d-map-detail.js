@@ -1,13 +1,11 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 const HK_IN = 10.8,
   HK_OUT = 10.3;
+/* szczegółowy podkład tylko w lecie; zimą zostaje zimowy styl z nakładką tras narciarskich (w mlStyle) */
+const mlDetWant = () => MODE === "s" && ML.getZoom() >= (mlDet.on ? HK_OUT + 0.001 : HK_IN);
 function mlDet() {
-  if (!ML) return;
-  const z = ML.getZoom(),
-    on = mlDet.on ? z > HK_OUT : z >= HK_IN;
-  if (on === !!mlDet.on) return;
-  mlDet.on = on;
-  if (!on && hkPop.p) hkPop.p.remove();
+  if (!ML || mlDetWant() === !!mlDet.on) return;
+  if (mlDet.on && hkPop.p) hkPop.p.remove();
   mlTheme();
 }
 async function mlDetailStyle() {
@@ -42,10 +40,66 @@ async function mlDetailStyle() {
     source: "dem",
     paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "rgba(60,50,35,.5)", "hillshade-accent-color": "rgba(0,0,0,0)" }
   });
+  trasyLoad();
+  hkClean(st);
   mlStyle.C = { txt: "#1f2c42", halo: "#ffffff" };
   return st;
 }
 const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]));
+/* pinezka 30×38 px: niebieska = nie byłem, zielona z ✓ = byłem, pomarańczowa z zakładką = planuję */
+function hkImages() {
+  [
+    ["hk-n", "#3f74e0", null],
+    ["hk-v", "#1d9e5f", "M9 15.5l4 4l8-9"],
+    ["hk-p", "#e8940c", "M10.5 9.5h9v12l-4.5-3.5l-4.5 3.5z"]
+  ].forEach(([id, col, mark]) => {
+    if (ML.hasImage(id)) return;
+    const c = document.createElement("canvas");
+    c.width = 72;
+    c.height = 84;
+    const x = c.getContext("2d");
+    x.scale(2, 2);
+    x.translate(3, 2);
+    const pin = new Path2D("M15 38C11 31 1 24.5 1 15a14 14 0 0 1 28 0C29 24.5 19 31 15 38z");
+    x.shadowColor = "rgba(0,0,0,.45)";
+    x.shadowBlur = 6;
+    x.shadowOffsetY = 2;
+    x.fillStyle = col;
+    x.fill(pin);
+    x.shadowColor = "transparent";
+    x.lineWidth = 2.5;
+    x.strokeStyle = "#fff";
+    x.stroke(pin);
+    if (mark) {
+      const p = new Path2D(mark);
+      x.lineCap = x.lineJoin = "round";
+      if (id === "hk-v") {
+        x.lineWidth = 3.4;
+        x.stroke(p);
+      } else {
+        x.fillStyle = "#fff";
+        x.fill(p);
+      }
+    } else {
+      x.fillStyle = "#fff";
+      x.beginPath();
+      x.arc(15, 15, 5, 0, 7);
+      x.fill();
+    }
+    ML.addImage(id, x.getImageData(0, 0, 72, 84), { pixelRatio: 2 });
+  });
+}
+/* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
+function hkClean(st) {
+  st.layers = st.layers.filter(l => !/^poi_r/.test(l.id));
+  if (MODE !== "s") return;
+  const names = [...new Set(R.flatMap(r => hkList(r).map(x => x[0].n)))];
+  if (!names.length) return;
+  st.layers.forEach(l => {
+    const t = l.type === "symbol" && l.layout && l.layout["text-field"];
+    if (Array.isArray(t)) l.layout["text-field"] = ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
+  });
+}
 /* duża kropka znika, gdy większość szlaków huba ma swój punkt */
 function hkHides(r) {
   if (!mlDet.on || MODE !== "s") return false;
@@ -59,39 +113,34 @@ const hkState = (rid, k) => {
 function hkLayers() {
   if (!mlDet.on) return;
   ML.addSource("hk", { type: "geojson", data: mlEmpty() });
+  hkImages();
+  /* niewidoczny "klocek" pod pinezką: napisy i ikonki podkładu w pobliżu punktu same znikają */
+  ML.addLayer({
+    id: "hk-b",
+    type: "symbol",
+    source: "hk",
+    layout: { "icon-image": "blk", "icon-size": 24, "icon-offset": [0, -0.7], "icon-allow-overlap": true },
+    paint: { "icon-opacity": 0 }
+  });
+  /* kształt i kolor mówią tylko o statusie (jak legenda); trudność jest w dymku */
   ML.addLayer({
     id: "hk-p",
-    type: "circle",
-    source: "hk",
-    paint: {
-      "circle-color": ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"],
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 10.5, 5, 13, 8.5],
-      "circle-stroke-color": ["match", ["get", "s"], "p", "#e8a93a", "#ffffff"],
-      "circle-stroke-width": ["match", ["get", "s"], "p", 3.5, "v", 2.5, 1.5]
-    }
-  });
-  ML.addLayer({
-    id: "hk-v",
     type: "symbol",
     source: "hk",
-    filter: ["==", ["get", "s"], "v"],
-    layout: { "text-field": "✓", "text-font": ["Noto Sans Bold"], "text-size": 11, "text-allow-overlap": true, "text-ignore-placement": true },
-    paint: { "text-color": "#ffffff" }
-  });
-  ML.addLayer({
-    id: "hk-l",
-    type: "symbol",
-    source: "hk",
-    minzoom: 11.5,
     layout: {
-      "text-field": ["get", "n"],
-      "text-font": ["Noto Sans Regular"],
-      "text-size": 11.5,
-      "text-variable-anchor": ["left", "right", "top", "bottom"],
-      "text-radial-offset": 0.9,
+      "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "hk-n"],
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 10.5, 0.85, 13, 1.05],
+      "icon-anchor": "bottom",
+      "icon-allow-overlap": true,
+      "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
+      "text-field": ["step", ["zoom"], "", 11.3, ["get", "n"]],
+      "text-optional": true,
+      "text-font": ["Noto Sans Bold"],
+      "text-size": 12.5,
+      "text-variable-anchor-offset": ["top", [0, 0.25], "left", [1.3, -1.45], "right", [-1.3, -1.45]],
       "text-max-width": 9
     },
-    paint: { "text-color": "#1f2c42", "text-halo-color": "#ffffff", "text-halo-width": 1.6 }
+    paint: { "text-color": "#14202f", "text-halo-color": "#ffffff", "text-halo-width": 2.2 }
   });
   hkData._sig = null;
 }
@@ -120,15 +169,15 @@ function hkTap(p) {
   if (!ML.getLayer("hk-p")) return false;
   const f = ML.queryRenderedFeatures(
     [
-      [p.x - 14, p.y - 14],
-      [p.x + 14, p.y + 14]
+      [p.x - 12, p.y - 12],
+      [p.x + 12, p.y + 12]
     ],
     { layers: ["hk-p"] }
   );
   if (!f.length) return false;
   const dist = x => {
       const q = ML.project(x.geometry.coordinates);
-      return Math.hypot(q.x - p.x, q.y - p.y);
+      return Math.hypot(q.x - p.x, q.y - 22 - p.y);
     },
     { r: rid, k } = f.sort((a, b) => dist(a) - dist(b))[0].properties;
   hkPop(rid, +k);
@@ -139,7 +188,7 @@ function hkPop(rid, k) {
     h = r && (r.hikes || [])[k];
   if (!h) return;
   if (hkPop.p) hkPop.p.remove();
-  const pop = (hkPop.p = new maplibregl.Popup({ offset: 12, maxWidth: "280px", className: "hmpop", closeButton: false })
+  const pop = (hkPop.p = new maplibregl.Popup({ offset: 34, maxWidth: "280px", className: "hmpop", closeButton: false })
     .setLngLat(h.ll)
     .setHTML(hkPopHtml(rid, k, h.n))
     .addTo(ML));

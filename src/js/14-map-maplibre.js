@@ -144,7 +144,18 @@ async function mlStyle() {
         tileSize: 512,
         maxzoom: 11,
         attribution: "Teren: Mapzen / AWS"
-      }
+      },
+      ...(sum
+        ? {}
+        : {
+            snow: {
+              type: "raster",
+              tiles: ["https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png"],
+              tileSize: 256,
+              maxzoom: 18,
+              attribution: "Trasy: © OpenSnowMap.org, OpenStreetMap"
+            }
+          })
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": C.bg } },
@@ -172,6 +183,7 @@ async function mlStyle() {
           "hillshade-accent-color": "rgba(0,0,0,0)"
         }
       },
+      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: HK_IN, paint: { "raster-fade-duration": 150 } }]),
       {
         id: "bnd",
         type: "line",
@@ -591,7 +603,7 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-p", "hk-v", "hk-l"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu", "hk"].forEach(x => {
@@ -600,7 +612,7 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-p", "hk-v", "hk-l"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
       ["pm", "pu", "hk"].forEach(x => {
@@ -618,6 +630,7 @@ const mlSig = () =>
   (typeof LANG !== "undefined" ? LANG : "");
 function mlTheme() {
   if (!ML) return;
+  mlDet.on = mlDetWant();
   /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
   if (mlSig() === mlTheme._ap) return;
   mlTheme._ap = mlSig();
