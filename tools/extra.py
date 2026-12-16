@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (dopisek = odświeżenie kopii przez Actions)
 """Kopia miejsc dodanych ręcznie w apce (tabela extra_places, odczyt publicznym kluczem strony) → tools/extra.json.
 Tylko dane miejsc (nazwa, kraj, współrzędne, km), bez autorów. Uruchamia GitHub Actions (.github/workflows/extra.yml)."""
 import json, re, urllib.request
