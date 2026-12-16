@@ -158,6 +158,10 @@
 "Tanzbödeli": [
 7.88788,
 46.52705
+],
+"Oberhornsee": [
+7.87322,
+46.50359
 ]
 },
 "h-kandersteg": {
@@ -234,6 +238,10 @@
 "Rudolfsturm": [
 13.64307,
 47.56109
+],
+"Vorderer Gosausee": [
+13.50815,
+47.52775
 ]
 },
 "h-mayrhofen": {
@@ -242,6 +250,10 @@
 "Friesenberghaus": [
 11.70207,
 47.06765
+],
+"Olpererhütte": [
+11.68837,
+47.04201
 ]
 },
 "h-heiligenblut": {
@@ -384,6 +396,10 @@
 "Rifugio Fonda Savio": [
 12.2874,
 46.58528
+],
+"Forcella Lavaredo": [
+12.31145,
+46.6225
 ]
 },
 "h-braies": {
@@ -429,13 +445,25 @@
 ]
 },
 "h-val-di-funes": {
-"Santa Maddalena – Kirchsteig": null
+"Santa Maddalena – Kirchsteig": null,
+"Geisleralm": [
+11.7495,
+46.62099
+],
+"Schlüterhütte": [
+11.80458,
+46.63532
+]
 },
 "h-courmayeur": {
 "Lago di Combal": null,
 "Tour du Mont Blanc (etap włoski)": [
 6.7333,
 45.69634
+],
+"Rifugio Bertone": [
+6.97886,
+45.80924
 ]
 },
 "h-cinque-terre": {
@@ -872,7 +900,11 @@
 7.85614,
 46.69968
 ],
-"Hardergrat": null
+"Hardergrat": null,
+"Giessbachfälle": [
+8.02382,
+46.73355
+]
 },
 "h-aletsch": {
 "Aletsch Panoramaweg": [
@@ -895,7 +927,15 @@
 8.02604,
 46.39048
 ],
-"Gletscherschlucht Massa": null
+"Gletscherschlucht Massa": null,
+"Eggishorn": [
+8.09423,
+46.43135
+],
+"Bettmerhorn": [
+8.0802,
+46.41435
+]
 },
 "h-saasfee": {
 "Hannigalp": [
@@ -909,6 +949,14 @@
 "Plattjen": [
 7.94379,
 46.09026
+],
+"Längfluh": [
+7.89556,
+46.08421
+],
+"Mattmarksee": [
+7.95999,
+46.03545
 ]
 },
 "h-verbier": {
@@ -1033,6 +1081,10 @@
 "Wildstrubel": [
 7.52843,
 46.40051
+],
+"Arnensee": [
+7.21735,
+46.38895
 ]
 },
 "h-elm": {
@@ -1358,10 +1410,15 @@
 "Villa del Balbianello (Lenno)": [
 9.2025,
 45.96509
+],
+"Rifugio Menaggio": [
+9.21867,
+46.06025
 ]
 },
 "h-gran-paradiso": {
-"Alta Via 2 – etap Cogne": null
+"Alta Via 2 – etap Cogne": null,
+"Rifugio Vittorio Emanuele II": null
 },
 "h-amalfi": {
 "Sentiero degli Dei": [
@@ -1377,12 +1434,20 @@
 "Cima Valdritta": [
 10.84388,
 45.72639
+],
+"Punta Larici": [
+10.81632,
+45.83526
 ]
 },
 "h-cervinia": {
 "Lago Goillet": [
 7.68158,
 45.92089
+],
+"Lago Blu": [
+7.7436,
+45.89107
 ]
 },
 "h-krimml": {
@@ -1455,7 +1520,15 @@
 11.31951,
 47.09507
 ],
-"Stubaier Höhenweg – etapy": null
+"Stubaier Höhenweg – etapy": null,
+"Grawa Wasserfall": [
+11.19023,
+47.01203
+],
+"Franz-Senn-Hütte": [
+11.16869,
+47.08514
+]
 },
 "h-schladming": {
 "Seewigtal – wodospad Riesachfall": null,
@@ -1466,6 +1539,10 @@
 "Hochwurzen": [
 13.63959,
 47.35999
+],
+"Giglachsee": [
+13.64929,
+47.28338
 ]
 },
 "h-zell-kaprun": {
@@ -1486,12 +1563,28 @@
 "Gaisalm": [
 11.70193,
 47.47672
+],
+"Bärenkopf": [
+11.71227,
+47.41479
+],
+"Rofanspitze": [
+11.79319,
+47.45765
 ]
 },
 "h-wilder-kaiser": {
 "Adlerweg (całość)": [
 12.07498,
 47.39886
+],
+"Hintersteiner See": [
+12.21439,
+47.54103
+],
+"Gruttenhütte": [
+12.31106,
+47.55357
 ]
 },
 "h-oberstdorf": {
@@ -2633,6 +2726,10 @@
 "Fex Curtins": [
 9.77582,
 46.40104
+],
+"Lägh dal Lunghin": [
+9.67424,
+46.41733
 ]
 },
 "h-ch-val-bavona": {
@@ -2665,16 +2762,25 @@
 "Bahnerlebnisweg Preda – Bergün": [
 9.77449,
 46.58942
+],
+"Lai da Palpuogna": [
+9.78611,
+46.58169
 ]
 },
 "h-ch-zernez": {
-"Val Trupchun": null
+"Val Trupchun": null,
+"Lais da Macun": null
 },
 "h-ch-zinal": {
 "Chemin des Planètes": null,
 "Lac de Moiry": [
 7.56975,
 46.12647
+],
+"Cabane du Petit Mountet": [
+7.6333,
+46.09226
 ]
 },
 "h-ch-leukerbad": {
@@ -2695,6 +2801,10 @@
 "Baita Segantini": [
 11.80437,
 46.29859
+],
+"Laghi di Colbricon": [
+11.76531,
+46.2817
 ]
 },
 "h-it-dobbiaco": {
@@ -2702,6 +2812,10 @@
 "Plätzwiese (Prato Piazza)": [
 12.17626,
 46.65639
+],
+"Strudelkopf": [
+12.21268,
+46.6445
 ]
 },
 "h-it-ortler": {
@@ -2712,6 +2826,10 @@
 "Ortler Höhenweg": [
 10.62905,
 46.51147
+],
+"Tabarettahütte": [
+10.55077,
+46.53009
 ]
 },
 "h-it-nivolet": {
@@ -2753,10 +2871,22 @@
 "Rifugio Brentei": [
 10.87603,
 46.17525
+],
+"Rifugio Tuckett": [
+10.88215,
+46.19202
+],
+"Lago di Tovel": [
+10.95044,
+46.26021
 ]
 },
 "h-it-fusine": {
-"Laghi di Fusine, pętla": null
+"Laghi di Fusine, pętla": null,
+"Monte Lussari": [
+13.5235,
+46.47977
+]
 },
 "h-at-obergurgl": {
 "Rotmoostal": [
@@ -2766,6 +2896,10 @@
 "Hohe Mut Alm": [
 11.02864,
 46.8485
+],
+"Langtalereckhütte": [
+10.9919,
+46.82867
 ]
 },
 "h-at-lech": {
@@ -2780,6 +2914,10 @@
 "Arlberg Trail (3 dni)": [
 10.12867,
 47.21718
+],
+"Körbersee": [
+10.10899,
+47.25261
 ]
 },
 "h-at-silvretta": {
@@ -2790,7 +2928,11 @@
 13.92778,
 47.64377
 ],
-"Loser Panoramaweg": null
+"Loser Panoramaweg": null,
+"Altausseer See": [
+13.78669,
+47.64193
+]
 },
 "h-at-wachau": {
 "Welterbesteig Dürnstein – Krems": null,
@@ -2803,6 +2945,10 @@
 "Eng Alm": [
 11.5838,
 47.39482
+],
+"Falkenhütte": [
+11.49893,
+47.39961
 ]
 },
 "h-is-vestmannaeyjar": {
@@ -3814,6 +3960,68 @@
 "Pedra do Sino": [
 -43.03111,
 -22.46167
+]
+},
+"h-creux": {
+"Le Soliat": [
+6.72471,
+46.92861
+]
+},
+"h-etna": {
+"Valle del Bove": [
+15.0483,
+37.72997
+]
+},
+"h-schafberg": {
+"Zwölferhorn": [
+13.35143,
+47.74251
+]
+},
+"h-ch-lugano": {
+"Monte Boglia": [
+9.00756,
+46.02978
+],
+"Monte Lema": [
+8.83284,
+46.04052
+]
+},
+"h-ch-moleson": {
+"Teysachaux": [
+6.99634,
+46.53405
+]
+},
+"h-it-gran-sasso": {
+"Rocca Calascio": [
+13.69077,
+42.32803
+]
+},
+"h-at-kitzbuhel": {
+"Schwarzsee": [
+12.3697,
+47.45771
+],
+"Hahnenkamm": [
+12.36492,
+47.42379
+]
+},
+"h-at-lienz": {
+"Tristacher See": [
+12.79666,
+46.80703
+]
+},
+"h-at-traunsee": {
+"Laudachsee": [
+13.8533,
+47.87917
 ]
 }
 }
