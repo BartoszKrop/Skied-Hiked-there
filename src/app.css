@@ -1838,3 +1838,5 @@ body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transpare
 @media (min-width:720px){#acctov .hmc.rtfull{width:min(1100px,100%);max-width:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;column-gap:18px;align-content:start}.rtfull>h3,.rtfull>.sub{grid-column:1/-1}.rtfull>.rtmap{grid-column:1;grid-row:3/7;height:min(70vh,640px);margin:0}.rtfull>.rtq,.rtfull>#rtres,.rtfull>#rtsel,.rtfull>.rtbtns{grid-column:2}.rtfull>#rtsel{max-height:42vh;overflow:auto;align-self:start}}
 .sunt{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.sunt .ic{width:14px;height:14px}.hero .meta .sunt{margin-left:8px;vertical-align:middle}#sheet.cl .hero .meta .sunt{margin-left:4px}
 #sheet.trv .trvsec .tk2+*{margin-top:12px}#sheet.trv .trvsec .tk2>:only-child{grid-column:1/-1}
+/* znaczniki szlaku w jednej linii */
+#sheet .trvpl{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#sheet .trvpl>.trvp{flex:none;height:29px;padding:0 9px;gap:5px;font-size:12.5px}#sheet .trvpl .ic{width:13px;height:13px}#sheet .trvpl s{font-size:11.5px}
