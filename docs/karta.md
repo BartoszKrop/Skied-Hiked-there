@@ -39,4 +39,4 @@
 - **Priorytet lata: punkty** (szlaki też zostają). Nowe treści dodawaj przede wszystkim jako punkty.
 - Dodawanie latem: `openAddSummer` (`10f`): „co” (punkt/szlak) + „gdzie” (istniejące miejsce albo nowe); zimą zostaje `openSuggest`.
 - „Pinezki” (`11d-pins.js`, admin, ustawienia): uzupełnia `ll` punktów; zapis w `extra_places` `ovr:<hub>`, pole `ll` (po nazwie), czytane w `applyExtra`. „Pomiń” zapamiętane w localStorage `pinSkip` („Przywróć pominięte”), „Cofnij” usuwa ostatnio zapisaną pinezkę.
-- Widok ośrodka „Skipass” (test, zima; Ustawienia → Wygląd, `skibeen.sheetview`): `11e-skipass.js` przenosi gotowe elementy karty pod karnet i zakładki Ośrodek/Dziennik; Dziennik domyślny tylko przy konkretnych dniach. Zmieniając układ karty, sprawdź oba widoki.
+- Widok ośrodka „Skipass” (test, zima; Ustawienia → Wygląd, `skibeen.sheetview`): `11e-skipass.js` klasyczny widok zimą układa `classicCard` (styl `#sheet.cl`), skipass przenosi gotowe elementy karty pod karnet i zakładki Ośrodek/Dziennik; Dziennik domyślny tylko przy konkretnych dniach. Zmieniając układ karty, sprawdź oba widoki.

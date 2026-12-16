@@ -16,7 +16,11 @@ function skiPass(r, v) {
   const sh = $("sheet"),
     on = MODE === "w" && !RO && skipassOn();
   sh.classList.toggle("sp", on);
-  if (!on) return;
+  sh.classList.toggle("cl", !on && MODE === "w" && !RO);
+  if (!on) {
+    if (MODE === "w" && !RO) classicCard(r);
+    return;
+  }
   if (SPID !== r.id) {
     SPID = r.id;
     SPTAB = null;
@@ -124,4 +128,28 @@ function skiPass(r, v) {
   };
   const rb = card.querySelector(".sprecb");
   if (rb) rb.onclick = () => (SPREC = card.classList.toggle("rec"));
+}
+/* klasyczny widok ośrodka (zima): przestawia gotowe elementy, styl w app.css pod #sheet.cl */
+function classicCard(r) {
+  const sh = $("sheet"),
+    q = s => sh.querySelector(s),
+    nav = q(".snav"),
+    hero = q(".hero"),
+    meta = hero.querySelector(".meta"),
+    pill = hero.querySelector(".gpill"),
+    link = q(".offs");
+  if (nav) nav.append(hero.querySelector(".hbtns"));
+  meta.prepend(flag(r.c.split(",")[0]) + " ");
+  if (pill) meta.append(pill);
+  if (link) $("sclose").parentNode.before(link);
+  /* wizyty w jednej ramce */
+  const first = q(".stay.ro");
+  if (first) {
+    const box = document.createElement("div");
+    box.className = "clst";
+    first.before(box);
+    while (box.nextElementSibling && box.nextElementSibling.matches(".stay.ro,.hidet")) box.append(box.nextElementSibling);
+  }
+  const stars = q("#sstars");
+  if (stars) stars.closest(".fld").classList.add("clrate");
 }
