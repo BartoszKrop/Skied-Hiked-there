@@ -1,5 +1,7 @@
 # Strona startowa i prawna
 
+- Adresy `miejsca/`: `tools/adresy.json` (generuje build, commitować) pamięta opublikowane adresy; po zmianie nazwy powstaje przekierowanie. Id huba/ośrodka i kolejność `hikes` nie mogą się zmieniać.
+
 - `start/` – strona startowa pod link z bio; trzy wejścia: „Zacznij bez konta”, „Zaloguj się” i „Załóż konto” (jeden dialog `#lg` w dwóch trybach, `setReg`;
   bezpośrednio do Supabase Auth REST: `/auth/v1/token`, `/auth/v1/signup` z `data.nick`, RPC `nick_free`;
   teksty PL/EN/DE/IT w `T`/`PLX`). Logowanie przyjmuje e-mail albo nick (bez „@” → funkcja Edge `login-nick`, kod w `supabase/functions/login-nick/index.ts`, wdrażana ręcznie przez właściciela: `supabase functions deploy login-nick --no-verify-jwt`;

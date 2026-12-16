@@ -1125,6 +1125,7 @@ function trasyLoad() {
     .then(M => {
       TRASY = M;
       if (TRV && $("sheet")) renderSheet();
+      if (typeof hkData === "function") hkData();
     })
     .catch(() => {});
 }

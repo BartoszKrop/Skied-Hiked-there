@@ -283,6 +283,32 @@ export function buildSeo() {
     });
   });
 
+  /* stare adresy nie mogą przestać działać (Google, udostępnione linki): tools/adresy.json pamięta każdy opublikowany adres i do czego należał; po zmianie nazwy lub usunięciu zostaje przekierowanie */
+  const REG = "tools/adresy.json",
+    old = existsSync(REG) ? JSON.parse(readFileSync(REG, "utf8")) : {},
+    now = {},
+    at = {};
+  P.forEach(p => {
+    const key = p.kind + ":" + p.id;
+    now[p.slug] = key;
+    at[key] = p.slug;
+    (p.T || []).forEach(h => {
+      now[h.slug] = key + "|" + h.i;
+      at[key + "|" + h.i] = h.slug;
+    });
+  });
+  Object.entries(old).forEach(([slug, key]) => {
+    if (now[slug]) return;
+    const to = U(at[key] || at[key.split("|")[0]] || "").replace(/\/\/$/, "/");
+    mkdirSync("miejsca/" + slug, { recursive: true });
+    writeFileSync(
+      `miejsca/${slug}/index.html`,
+      `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Przeniesione | Mountained</title><link rel="canonical" href="${HOST + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">Strona została przeniesiona</a></body></html>`
+    );
+  });
+  const reg = { ...old, ...now };
+  writeFileSync(REG, "{\n" + Object.keys(reg).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(reg[k])).join(",\n") + "\n}\n");
+
   /* indeks: kraje, osobno narty i szlaki */
   const byC = {};
   P.forEach(p => ((byC[p.c0] = byC[p.c0] || { w: [], s: [] })[p.kind]).push(p));

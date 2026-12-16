@@ -597,7 +597,27 @@ function mlSet(v) {
   };
 }
 /* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
-const ML_TOP = ["ps-c", "ps-d", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "hk-ah", "hk-a", "rt-n"];
+const ML_TOP = [
+  "ps-c",
+  "ps-d",
+  "ps-r",
+  "ps-l",
+  "ps-s",
+  "pu-l",
+  "pm-l",
+  "pu-p",
+  "rt-l",
+  "rt-a",
+  "pm-h",
+  "pm-p",
+  "hk-b",
+  "hk-c",
+  "hk-l",
+  "hk-p",
+  "hk-ah",
+  "hk-a",
+  "rt-n"
+];
 function mlRaise() {
   try {
     const order = ML.getLayersOrder(),

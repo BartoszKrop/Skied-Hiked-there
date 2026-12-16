@@ -463,8 +463,8 @@ function hkToggle() {
     mlDet.fly = true;
     if (!ML.getSource("hk")) hkLayers();
   } else {
-    if (ML.getLayer("hk-p")) ML.removeLayer("hk-p");
-    if (ML.getSource("hk")) ML.removeSource("hk");
+    ["hk-p", "hk-l", "hk-c"].forEach(l => ML.getLayer(l) && ML.removeLayer(l));
+    ["hk", "hk-tr"].forEach(x => ML.getSource(x) && ML.removeSource(x));
     hkFly.off = setTimeout(hkFlyEnd, 150);
   }
   mlData._sig = "";
@@ -482,6 +482,22 @@ function hkLayers() {
   if (!mlDet.on) return;
   ML.addSource("hk", { type: "geojson", data: mlEmpty() });
   hkImages();
+  /* przebiegi szlaków (z danych tras, gdy są): biała obwódka i kolor trudności, pod kropkami */
+  ML.addSource("hk-tr", { type: "geojson", data: mlEmpty() });
+  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 11, a, 15, b];
+  [
+    ["hk-c", "#fff", zw(3.5, 8)],
+    ["hk-l", ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"], zw(2, 4.5)]
+  ].forEach(([id, col, w]) =>
+    ML.addLayer({
+      id,
+      type: "line",
+      source: "hk-tr",
+      minzoom: 11,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": col, "line-width": w, "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0, 11.6, 0.9] }
+    })
+  );
   /* kropka i nazwa zawsze razem: gdy brak miejsca, punkt pojawia się dopiero po przybliżeniu (nie ma kropek bez nazwy) */
   ML.addLayer({
     id: "hk-p",
@@ -514,24 +530,33 @@ function hkLayers() {
 }
 function hkData() {
   if (!ML || !ML.getSource("hk")) return;
-  const F = [];
+  const F = [],
+    L = [];
   if (MODE === "s") {
     trasyLoad();
     dots.forEach(d => {
       if (!d._show) return;
-      hkList(d.r).forEach(([h, k]) =>
+      hkList(d.r).forEach(([h, k]) => {
+        const t = trasa(d.r, h);
+        if (t && t.line && t.line.length > 1)
+          L.push({
+            type: "Feature",
+            geometry: { type: "LineString", coordinates: t.line },
+            properties: { r: d.r.id, k, d: Math.max(0, DIFF.indexOf(h.d)) }
+          });
         F.push({
           type: "Feature",
           geometry: { type: "Point", coordinates: h.ll },
           properties: { r: d.r.id, k, n: h.n, d: Math.max(0, DIFF.indexOf(h.d)), s: hkState(d.r.id, k) }
-        })
-      );
+        });
+      });
     });
   }
-  const sig = F.map(f => f.properties.r + ":" + f.properties.k + f.properties.s).join("|");
+  const sig = F.map(f => f.properties.r + ":" + f.properties.k + f.properties.s).join("|") + "~" + L.length;
   if (sig === hkData._sig) return;
   hkData._sig = sig;
   ML.getSource("hk").setData({ type: "FeatureCollection", features: F });
+  if (ML.getSource("hk-tr")) ML.getSource("hk-tr").setData({ type: "FeatureCollection", features: L });
 }
 function hkTap(p) {
   if (!ML.getLayer("hk-p")) return false;
@@ -542,7 +567,19 @@ function hkTap(p) {
     ],
     { layers: ["hk-p"] }
   );
-  if (!f.length) return false;
+  if (!f.length) {
+    /* stuknięcie w linię szlaku otwiera ten sam dymek */
+    const l = ML.queryRenderedFeatures(
+      [
+        [p.x - 8, p.y - 8],
+        [p.x + 8, p.y + 8]
+      ],
+      { layers: ML.getLayer("hk-l") ? ["hk-l"] : [] }
+    );
+    if (!ML.getLayer("hk-l") || !l.length) return false;
+    hkPop(l[0].properties.r, +l[0].properties.k);
+    return true;
+  }
   const dist = x => {
       const q = ML.project(x.geometry.coordinates);
       return Math.hypot(q.x - p.x, q.y - p.y);
