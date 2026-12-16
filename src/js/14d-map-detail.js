@@ -395,13 +395,37 @@ function hkImages() {
     ML.addImage(id, x.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
   });
 }
+/* kwadraty ok. 5 km wokół miejsc ze szlakami: tylko tam pokazują się nazwy wsi */
+function hkAround() {
+  return (hkAround.g ||= {
+    type: "MultiPolygon",
+    coordinates: R.filter(r => hkList(r).length).map(r => {
+      const dy = 0.045,
+        dx = dy / Math.cos((r.y * Math.PI) / 180),
+        [w, e, s, n] = [r.x - dx, r.x + dx, r.y - dy, r.y + dy];
+      return [
+        [
+          [w, s],
+          [e, s],
+          [e, n],
+          [w, n],
+          [w, s]
+        ]
+      ];
+    })
+  });
+}
 /* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
 function hkClean(st) {
-  /* bez nazw państw i regionów; miejscowości dopiero z bardzo bliska i przygaszone, żeby nie udawały szlaków; bez nazw i numerów dróg */
-  st.layers = st.layers.filter(l => !/^(poi_r|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))/.test(l.id));
+  /* bez nazw państw i regionów, bez nazw i numerów dróg i bez białych plam lodowców; miejscowości z bliska i przygaszone, żeby nie udawały szlaków: miasta i miasteczka od 10.5, wsie od 11.5 i tylko przy którymś z miejsc, przysiółki wcale */
+  st.layers = st.layers.filter(
+    l => !/^(poi_r|label_other|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))|(^|_)(ice|glacier)($|_)/.test(l.id)
+  );
   st.layers.forEach(l => {
-    if (l.type !== "symbol" || !/^label_(city|town|village|other)/.test(l.id)) return;
-    l.minzoom = 13;
+    if (l.type !== "symbol" || !/^label_(city|town|village)/.test(l.id)) return;
+    const village = l.id === "label_village";
+    l.minzoom = village ? 11.5 : 10.5;
+    if (village) l.filter = ["all", ["==", ["get", "class"], "village"], ["within", hkAround()]];
     l.paint = { ...l.paint, "text-color": "#8a8578", "text-opacity": 0.85 };
     l.layout = { ...l.layout, "text-size": 11 };
     delete l.layout["icon-image"];
