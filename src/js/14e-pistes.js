@@ -2,6 +2,31 @@
 const PS_Z = 10.4,
   PS_CELL = 0.25,
   PS = { idx: null, cells: new Map() };
+/* zimowy podkład z bliska: ostre kształty (las, drogi, potoki, budynki), żeby sama rozmyta rzeźba nie była tłem pod trasami */
+function winterNear(light) {
+  const base = { source: "omt", minzoom: 10.4 },
+    w = (a, b) => ["interpolate", ["linear"], ["zoom"], 10.4, a, 15, b];
+  return [
+    {
+      ...base,
+      id: "w-wood",
+      type: "fill",
+      "source-layer": "landcover",
+      filter: ["==", ["get", "class"], "wood"],
+      paint: { "fill-color": light ? "#8fa9ae" : "#2b4a52", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10.4, 0, 11.4, 0.45] }
+    },
+    { ...base, id: "w-river", type: "line", "source-layer": "waterway", paint: { "line-color": light ? "#86b3dc" : "#22608c", "line-width": w(0.6, 2) } },
+    {
+      ...base,
+      id: "w-road",
+      type: "line",
+      "source-layer": "transportation",
+      filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"], true, false],
+      paint: { "line-color": light ? "#a7b4c7" : "#4a5d7c", "line-width": w(0.6, 3.5) }
+    },
+    { ...base, id: "w-house", type: "fill", "source-layer": "building", minzoom: 13, paint: { "fill-color": light ? "#b4bfcf" : "#3b4d6b" } }
+  ];
+}
 function psLayers() {
   if (MODE !== "w" || ML.getSource("ps")) return;
   ML.addSource("ps", { type: "geojson", data: mlEmpty(), attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });

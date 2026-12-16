@@ -67,7 +67,7 @@ async function mlDetailStyle() {
     tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
     encoding: "terrarium",
     tileSize: 512,
-    maxzoom: 11,
+    maxzoom: 13,
     attribution: "Teren: Mapzen / AWS"
   };
   const at = st.layers.findIndex(l => l.type === "line" || l.type === "symbol");
@@ -155,14 +155,14 @@ function hkLayers() {
       "icon-padding": 1,
       "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
       "text-field": ["get", "n"],
-      "text-font": ["Noto Sans Bold"],
-      "text-size": 12,
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 12.5,
       "text-variable-anchor": ["top", "bottom", "left", "right"],
       "text-radial-offset": 0.8,
       "text-padding": 1,
       "text-max-width": 9
     },
-    paint: { "text-color": "#14202f", "text-halo-color": "#ffffff", "text-halo-width": 2 }
+    paint: { "text-color": "#1f2c42", "text-halo-color": "#ffffff", "text-halo-width": 1.7 }
   });
   hkData._sig = null;
 }

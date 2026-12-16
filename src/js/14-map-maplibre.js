@@ -142,7 +142,7 @@ async function mlStyle() {
         tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
         encoding: "terrarium",
         tileSize: 512,
-        maxzoom: 11,
+        maxzoom: 13,
         attribution: "Teren: Mapzen / AWS"
       }
     },
@@ -166,12 +166,25 @@ async function mlStyle() {
         source: "dem",
         minzoom: 7,
         paint: {
-          "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 7, 0, 8.5, light && !sum ? 0.5 : 0.3, 12, light && !sum ? 0.75 : 0.5],
+          "hillshade-exaggeration": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            7,
+            0,
+            8.5,
+            light && !sum ? 0.5 : 0.3,
+            11,
+            light && !sum ? 0.7 : 0.5,
+            13.5,
+            light && !sum ? 0.45 : 0.35
+          ],
           "hillshade-shadow-color": C.sh,
           "hillshade-highlight-color": C.hi,
           "hillshade-accent-color": "rgba(0,0,0,0)"
         }
       },
+      ...(sum ? [] : winterNear(light)),
       {
         id: "bnd",
         type: "line",
@@ -583,11 +596,21 @@ function mlSet(v) {
     } catch (e) {}
   };
 }
+/* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
+const ML_TOP = ["ps-c", "ps-r", "ps-l", "ps-s", "pu-l", "pm-l", "pu-p", "rt-l", "rt-a", "pm-h", "pm-p", "hk-b", "hk-p", "rt-n"];
+function mlRaise() {
+  try {
+    const order = ML.getLayersOrder(),
+      at = order.findIndex(id => ML_TOP.includes(id));
+    if (at < 0 || order.slice(at).every(id => ML_TOP.includes(id))) return;
+    ML_TOP.forEach(id => ML.getLayer(id) && ML.moveLayer(id));
+  } catch (e) {}
+}
 function mlEnsure() {
   /* isStyleLoaded() bywa false, dopóki płyną kafelki, a styledata potem już nie wraca – kropki znikały. Dlatego próbujemy wprost i łapiemy błąd "Style is not done loading". */
   if (!ML || mlEnsure._b) return;
   try {
-    if (ML.getSource("pm") && ML.getLayer("pm-p") && ML.getLayer("pu-p")) return;
+    if (ML.getSource("pm") && ML.getLayer("pm-p") && ML.getLayer("pu-p")) return mlRaise();
   } catch (e) {
     return;
   }
