@@ -1,5 +1,6 @@
-/* === „Moja trasa” (test: tylko admin, huby PL i CH, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
-const rtOn = r => !!(r && MODE === "s" && !RO && store.admin && r.hikes && /^(PL|CH)/.test(r.c));
+/* === „Moja trasa” (test: tylko admin, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
+const RT_C = /^(PL|CH|IS|KG|NO|GB|CA|NZ)/;
+const rtOn = r => !!(r && MODE === "s" && !RO && store.admin && r.hikes && RT_C.test(r.c));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
 const RT_STARTS = {
@@ -391,7 +392,7 @@ function rtFromPlan(P) {
   if (!P || P.mode !== "s") return null;
   const hubs = [...new Set(P.items.map(i => i.p))],
     r = hubs.length === 1 ? SUMMER.R.find(x => x.id === hubs[0]) : null;
-  if (!r || !store.admin || !/^(PL|CH)/.test(r.c)) return null;
+  if (!r || !store.admin || !RT_C.test(r.c)) return null;
   const p = [];
   P.items
     .slice()
