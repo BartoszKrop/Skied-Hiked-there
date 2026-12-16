@@ -1,8 +1,45 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
-const HK_IN = 10.8,
-  HK_OUT = 10.3;
-/* szczegółowy podkład tylko w lecie; zimą zostaje zimowy styl z nakładką tras narciarskich (w mlStyle) */
-const mlDetWant = () => MODE === "s" && ML.getZoom() >= (mlDet.on ? HK_OUT + 0.001 : HK_IN);
+/* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
+const HK_DEF = 9.8,
+  HK_HYS = 0.5,
+  HK_SPREAD = new Map();
+function hkZoom() {
+  const c = ML.getContainer(),
+    w = c.clientWidth || 390,
+    mid = [w / 2, (c.clientHeight || 600) / 2];
+  let best = null;
+  dots.forEach(d => {
+    if (!d._show || !d.r.hikes) return;
+    const p = ML.project([d.r.x, d.r.y]),
+      dist = Math.hypot(p.x - mid[0], p.y - mid[1]);
+    if (dist < w * 0.8 && (!best || dist < best.dist) && hkList(d.r).length > 1) best = { r: d.r, dist };
+  });
+  if (!best) return HK_DEF;
+  const r = best.r;
+  let km = HK_SPREAD.get(r.id);
+  if (km == null) {
+    trasyLoad();
+    const k = Math.cos((r.y * Math.PI) / 180),
+      all = hkList(r)
+        .map(([h]) => Math.hypot((h.ll[0] - r.x) * k, h.ll[1] - r.y) * 111)
+        .sort((a, b) => a - b);
+    HK_SPREAD.set(r.id, (km = all[Math.floor((all.length - 1) * 0.8)] || 5));
+  }
+  /* zoom, przy którym 80% punktów huba mieści się na szerokość ekranu, z zapasem */
+  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 0.5;
+  return Math.min(10.2, Math.max(8.8, z));
+}
+/* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z trasami narciarskimi (w mlStyle) */
+const mlDetWant = () => MODE === "s" && ML.getZoom() >= hkZoom() - (mlDet.on ? HK_HYS : 0);
+/* ustawienie „Szczegółowa mapa: cały czas” (tylko lato) */
+const detAlways = () => {
+  try {
+    return localStorage.getItem("skibeen.mapdet") === "1";
+  } catch (e) {
+    return false;
+  }
+};
+const detBase = () => MODE === "s" && (!!mlDet.on || detAlways());
 function mlDet() {
   if (!ML || mlDetWant() === !!mlDet.on) return;
   if (mlDet.on && hkPop.p) hkPop.p.remove();
@@ -41,7 +78,16 @@ async function mlDetailStyle() {
     paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "rgba(60,50,35,.5)", "hillshade-accent-color": "rgba(0,0,0,0)" }
   });
   trasyLoad();
-  hkClean(st);
+  if (mlDet.on) hkClean(st);
+  else st.layers = st.layers.filter(l => !/^poi_r/.test(l.id));
+  /* kraje, w których byłeś (jak na zwykłej mapie, tylko z daleka) */
+  st.layers.splice(1, 0, {
+    id: "vis",
+    type: "fill",
+    source: "vis",
+    maxzoom: 6.5,
+    paint: { "fill-color": "#a58a66", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, 0.17, 6.5, 0] }
+  });
   mlStyle.C = { txt: "#1f2c42", halo: "#ffffff" };
   return st;
 }
@@ -129,11 +175,11 @@ function hkLayers() {
     source: "hk",
     layout: {
       "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "hk-n"],
-      "icon-size": ["interpolate", ["linear"], ["zoom"], 10.5, 0.85, 13, 1.05],
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 9.3, 0.7, 11, 0.9, 13, 1.05],
       "icon-anchor": "bottom",
       "icon-allow-overlap": true,
       "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
-      "text-field": ["step", ["zoom"], "", 11.3, ["get", "n"]],
+      "text-field": ["step", ["zoom"], "", 10.6, ["get", "n"]],
       "text-optional": true,
       "text-font": ["Noto Sans Bold"],
       "text-size": 12.5,

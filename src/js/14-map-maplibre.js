@@ -36,7 +36,7 @@ if (mlOn) {
   } catch (e) {}
 } else mlRdy();
 async function mlStyle() {
-  if (mlDet.on) {
+  if (detBase()) {
     try {
       return await mlDetailStyle();
     } catch (e) {
@@ -183,7 +183,7 @@ async function mlStyle() {
           "hillshade-accent-color": "rgba(0,0,0,0)"
         }
       },
-      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: HK_IN, paint: { "raster-fade-duration": 150 } }]),
+      ...(sum ? [] : [{ id: "snow", type: "raster", source: "snow", minzoom: 9.5, paint: { "raster-fade-duration": 150 } }]),
       {
         id: "bnd",
         type: "line",
@@ -511,7 +511,7 @@ async function mlStart() {
   ML.on("sourcedata", mlEnsure);
   ML.on("moveend", mlEnsure);
   ML.on("load", mlDet);
-  ML.on("zoomend", mlDet);
+  ML.on("moveend", mlDet);
   ML.on("moveend", () => {
     const b = ML.getBounds();
     try {
@@ -624,7 +624,8 @@ function mlEnsure() {
   }
 }
 const mlSig = () =>
-  (mlDet.on ? "D" : "") +
+  (mlDet.on ? "P" : "") +
+  (detBase() ? "D" : "") +
   (document.body.classList.contains("light") ? "l" : "d") +
   (document.body.classList.contains("summer") ? "s" : "w") +
   (typeof LANG !== "undefined" ? LANG : "");
