@@ -132,7 +132,7 @@ async function psLoad() {
 }
 /* „odhaczone trasy” (dla zabawy, nic się nie liczy): włączane z menu ⋮ ośrodka, odhaczone mają lekką poświatę */
 let psPaint = false;
-const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI"]; /* jak ALPS w tools/pistes.py */
+const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"]; /* jak ALPS w tools/pistes.py */
 const psCan = r =>
   !!ML &&
   !RO &&

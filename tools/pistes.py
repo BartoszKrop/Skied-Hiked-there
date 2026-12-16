@@ -11,7 +11,7 @@ CELL = 0.25  # rozmiar kafelka w stopniach (ten sam w src/js/14e-pistes.js)
 COL = {"novice": 0, "easy": 1, "intermediate": 2, "advanced": 3, "expert": 3, "extreme": 3}
 RES = [(r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if r.get("x") is not None]
 # kraje, w których trasy można kolorować jako przejechane: ich odcinki dostają numer/nazwę i skrót id najbliższego ośrodka
-ALPS = {"AT", "CH", "FR", "IT", "DE", "SI", "LI"}
+ALPS = {"AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"}
 MARKED = [(r["id"][:8], r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in load()["resorts"] if ALPS & set(r["c"].split(","))]
 GRID = {}
 for x, y, km in RES:
