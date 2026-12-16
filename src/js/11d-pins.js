@@ -35,33 +35,11 @@ async function pinSearch(q, r) {
   const res = await fetch(
     "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=pl&bounded=1&viewbox=" + vb + "&q=" + encodeURIComponent(q)
   );
+  if (!res.ok) throw new Error(res.status);
   return (await res.json()).map(p => ({ ll: [+(+p.lon).toFixed(5), +(+p.lat).toFixed(5)], name: String(p.display_name).slice(0, 80), type: p.type }));
 }
-/* tryb automatyczny: zapisuje tylko trafienia o tej samej nazwie, w pobliżu miejsca i bez drugiego, odległego kandydata */
-const pinNorm = s =>
-  String(s || "")
-    .replace(/\([^)]*\)/g, "")
-    .toLowerCase()
-    .replace(/ß/g, "ss")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "");
+/* tryb automatyczny: jak ręczne „Szukaj” i wzięcie pierwszego wyniku; bez wyników punkt jest pomijany */
 const pinKm = (a, b) => Math.hypot((a[0] - b[0]) * 111 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 111);
-function pinSure(q, r, res) {
-  const want = pinNorm(q),
-    ok = res
-      .filter(p => ["natural", "water", "waterway", "tourism", "place", "mountain_pass", "aerialway", "historic", "leisure"].includes(p.category))
-      .filter(p =>
-        [p.name, ...Object.values(p.namedetails || {})].some(n =>
-          String(n || "")
-            .split(";")
-            .some(x => pinNorm(x) === want)
-        )
-      )
-      .map(p => [+(+p.lon).toFixed(5), +(+p.lat).toFixed(5)])
-      .filter(ll => pinKm(ll, [r.x, r.y]) <= 25);
-  return ok.length && ok.every(ll => pinKm(ll, ok[0]) <= 3) ? ok[0] : null;
-}
 async function pinAuto() {
   const L = pinTodo().filter(x => x.r.x != null),
     job = (PINS.auto = { stop: false });
@@ -90,13 +68,8 @@ async function pinAuto() {
         q = h.n.replace(/\s*\([^)]*\)/g, "").trim();
       say(`Sprawdzam ${k + 1} / ${L.length}: ${q} · zapisane: ${hit + Object.keys(buf).length}`);
       try {
-        const vb = [r.x - 0.35, r.y + 0.25, r.x + 0.35, r.y - 0.25].join(",");
-        const res = await fetch(
-          "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&namedetails=1&bounded=1&viewbox=" + vb + "&q=" + encodeURIComponent(q)
-        );
-        if (!res.ok) throw new Error(res.status);
-        const ll = pinSure(q, r, await res.json());
-        if (ll) buf[pinKey(h)] = ll;
+        const found = await pinSearch(q, r);
+        if (found[0]) buf[pinKey(h)] = found[0].ll;
         fail = 0;
       } catch (e) {
         fail++;
@@ -128,7 +101,7 @@ function openPins() {
   ]
     .map(([k, l]) => `<button type="button" data-c="${k}" class="${PINS.cc === k ? "on" : ""}">${l}</button>`)
     .join("")}</div>
-${cur ? `<button type="button" class="btn pri" id="pnauto" style="width:100%">⚡ Uzupełnij automatycznie pewne (${L.length})</button><div class="small" id="pnast" style="margin:4px 2px 10px">Ok. ${Math.ceil((L.length * 1.3) / 60)} min. Zostaw to okno otwarte. Wątpliwe zostaną do ręcznego zatwierdzenia.</div>` : ""}
+${cur ? `<button type="button" class="btn pri" id="pnauto" style="width:100%">⚡ Uzupełnij automatycznie (${L.length})</button><div class="small" id="pnast" style="margin:4px 2px 10px">Ok. ${Math.ceil((L.length * 1.3) / 60)} min. Zostaw to okno otwarte. Bierze pierwszy wynik; bez wyniku pomija.</div>` : ""}
 ${
   cur
     ? `<div class="rtit"><span><b>${esc(cur.h.n)}</b><small>${esc(cur.r.n)}</small></span><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(cur.h.n + " " + cur.r.n.replace(/\s*\([^)]*\)/g, ""))}">Google ↗</a></div>
