@@ -1,0 +1,653 @@
+{
+ "Champéry": [
+  {
+   "id": "18fc59dac7fcada9451a1b4487a95f2285ac4930",
+   "name": "Avoriaz",
+   "x": 6.7981,
+   "y": 46.1889,
+   "km": {
+    "advanced": 6.2,
+    "easy": 53.5,
+    "intermediate": 13.4,
+    "novice": 11.3,
+    "other": 3.7
+   },
+   "e": 2250,
+   "w": "https://www.avoriaz.com/en/discover/discover/ski-area-and-maps/",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-VS",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Champéry",
+      "region": "Valais"
+     }
+    }
+   }
+  },
+  {
+   "id": "b61605e5f50bffc3a0908fbb912a31111b48bf62",
+   "name": "Champéry – Les Crosets – Champoussin – Morgins",
+   "x": 6.8309,
+   "y": 46.2065,
+   "km": {
+    "advanced": 5.6,
+    "easy": 52.7,
+    "expert": 0.9,
+    "intermediate": 28.5
+   },
+   "e": 2145,
+   "w": "https://www.regiondentsdumidi.ch",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-VS",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Champéry",
+      "region": "Valais"
+     }
+    }
+   }
+  }
+ ],
+ "Leysin": [
+  {
+   "id": "9d79e5920594df28c0b7622a17041a3c9bad89aa",
+   "name": "Leysin",
+   "x": 7.0239,
+   "y": 46.3654,
+   "km": {
+    "advanced": 1.5,
+    "easy": 17.3,
+    "freeride": 0.6,
+    "intermediate": 5.5,
+    "novice": 0.2
+   },
+   "e": 2192,
+   "w": "https://leysin.ch/",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-VD",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Le Sepey",
+      "region": "Vaud"
+     }
+    }
+   }
+  }
+ ],
+ "Lauchernalp": [
+  {
+   "id": "76fbc6ed10135d6683a91a5b89dbf01fa757b80b",
+   "name": "Lauchernalp",
+   "x": 7.763,
+   "y": 46.4211,
+   "km": {
+    "advanced": 3.5,
+    "easy": 10.6,
+    "intermediate": 6.2
+   },
+   "e": 3084,
+   "w": "https://www.loetschental.ch/",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-VS",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Kippel",
+      "region": "Valais"
+     }
+    }
+   }
+  },
+  {
+   "id": "83e87ebe8a1f1de9592841d5a224edcb53916952",
+   "name": "Jeizinen",
+   "x": 7.7256,
+   "y": 46.3361,
+   "km": {
+    "advanced": 0.2,
+    "easy": 7.5,
+    "intermediate": 1.4
+   },
+   "e": 2189,
+   "w": "https://www.gampel-bratsch-tourismus.ch/",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-VS",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Bratsch",
+      "region": "Valais"
+     }
+    }
+   }
+  }
+ ],
+ "Airolo": [
+  {
+   "id": "67a84872331001ee2d7615a03eb9d424c66e6006",
+   "name": "Airolo Pesciüm",
+   "x": 8.6122,
+   "y": 46.5103,
+   "km": {
+    "advanced": 10.9,
+    "easy": 0.4,
+    "intermediate": 8.9,
+    "novice": 0.5
+   },
+   "e": 2253,
+   "w": "https://airolo.ch/",
+   "loc": {
+    "iso3166_1Alpha2": "CH",
+    "iso3166_2": "CH-TI",
+    "localized": {
+     "en": {
+      "country": "Switzerland",
+      "locality": "Airlonia",
+      "region": "Ticino"
+     }
+    }
+   }
+  }
+ ],
+ "Mölltaler Gletscher": [
+  {
+   "id": "39daafb4d6541b404e54e01331568e80f40481a7",
+   "name": "Mölltaler Gletscher",
+   "x": 13.0099,
+   "y": 47.0288,
+   "km": {
+    "advanced": 5.0,
+    "easy": 4.7,
+    "freeride": 3.7,
+    "intermediate": 11.5
+   },
+   "e": 3084,
+   "w": "https://www.moelltaler-gletscher.at/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-2",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": null,
+      "region": "Carinthia"
+     }
+    }
+   }
+  },
+  {
+   "id": "b6b13fdcf2309d393d1de3f774fa865e4f351ade",
+   "name": "Sportgastein",
+   "x": 13.0705,
+   "y": 47.0567,
+   "km": {
+    "advanced": 1.3,
+    "easy": 4.4,
+    "intermediate": 9.5
+   },
+   "e": 2642,
+   "w": "",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-5",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": null,
+      "region": "Salzburg"
+     }
+    }
+   }
+  },
+  {
+   "id": "cdf9fe4555d883edac5cf2896c70ca34ab763f95",
+   "name": "Ankogel Mallnitz",
+   "x": 13.199,
+   "y": 47.027,
+   "km": {
+    "advanced": 3.1,
+    "easy": 1.3,
+    "intermediate": 7.4
+   },
+   "e": 2630,
+   "w": "https://www.ankogel-ski.at/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-2",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": null,
+      "region": "Carinthia"
+     }
+    }
+   }
+  }
+ ],
+ "Stuhleck": [
+  {
+   "id": "1f9b6a3906948d322f4c3334ce7ff06574eff479",
+   "name": "Stuhleck - Semmering",
+   "x": 15.767,
+   "y": 47.5925,
+   "km": {
+    "easy": 15.8,
+    "intermediate": 5.9,
+    "other": 0.2
+   },
+   "e": 1767,
+   "w": "https://www.stuhleck.at/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-6",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Spital am Semmering",
+      "region": "Styria"
+     }
+    }
+   }
+  },
+  {
+   "id": "b4584f275ebe3093d0b421457f11def1250ffed1",
+   "name": "Semmering Hirschenkogel",
+   "x": 15.8307,
+   "y": 47.6272,
+   "km": {
+    "advanced": 0.7,
+    "easy": 3.5,
+    "intermediate": 4.3,
+    "other": 0.6
+   },
+   "e": 1328,
+   "w": "https://semmering.com/page/winter",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-3",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Semmering",
+      "region": "Lower Austria"
+     }
+    }
+   }
+  }
+ ],
+ "Schlick 2000": [
+  {
+   "id": "14e44f003d9b6e9b2b4b0558cb95b247b4008b3c",
+   "name": "11er Neustift/Neder",
+   "x": 11.3253,
+   "y": 47.1011,
+   "km": {
+    "freeride": 5.7,
+    "intermediate": 3.5,
+    "novice": 0.1
+   },
+   "e": 1808,
+   "w": "https://www.stubai.at/skigebiete/elferlifte/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Neustift",
+      "region": "Tyrol"
+     }
+    }
+   }
+  },
+  {
+   "id": "222578468bd24884d04bf5d8d29f7e2fe76a5198",
+   "name": "Schlick 2000",
+   "x": 11.3038,
+   "y": 47.1468,
+   "km": {
+    "advanced": 0.4,
+    "easy": 14.2,
+    "freeride": 0.9,
+    "intermediate": 5.3
+   },
+   "e": 2235,
+   "w": "https://www.stubai.at/skigebiete/schlick2000/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": null,
+      "region": "Tyrol"
+     }
+    }
+   }
+  },
+  {
+   "id": "4d065e674fc26a1c1142f9449bee9528e741468b",
+   "name": "Axamer Lizum - Muttereralm",
+   "x": 11.308,
+   "y": 47.1967,
+   "km": {
+    "advanced": 2.8,
+    "easy": 11.0,
+    "expert": 1.7,
+    "freeride": 2.4,
+    "intermediate": 20.0,
+    "other": 0.4
+   },
+   "e": 2334,
+   "w": "https://www.muttereralm.at/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Axams",
+      "region": "Tyrol"
+     }
+    }
+   }
+  },
+  {
+   "id": "60bf2e0677cb20240633a22d4f82730130629872",
+   "name": "Stubai",
+   "x": 11.2815,
+   "y": 47.0933,
+   "km": {
+    "advanced": 5.9,
+    "easy": 43.0,
+    "freeride": 9.0,
+    "intermediate": 44.1,
+    "novice": 1.1
+   },
+   "e": 3208,
+   "w": "https://www.stubai.at/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Mieders",
+      "region": "Tyrol"
+     }
+    }
+   }
+  },
+  {
+   "id": "fea767bea99cf55ec9f8d38639d9f916bab9c9cd",
+   "name": "Serlesbahnen",
+   "x": 11.4035,
+   "y": 47.1472,
+   "km": {
+    "easy": 3.4,
+    "intermediate": 2.5
+   },
+   "e": 1680,
+   "w": "https://www.stubai.at/skigebiete/serlesbahnen/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Mieders",
+      "region": "Tyrol"
+     }
+    }
+   }
+  }
+ ],
+ "Galtür": [
+  {
+   "id": "0f17e89de28821511c59e184dd520b7d6aea6a51",
+   "name": "Galtür",
+   "x": 10.1348,
+   "y": 46.9647,
+   "km": {
+    "advanced": 7.0,
+    "easy": 4.3,
+    "intermediate": 19.1,
+    "other": 0.5
+   },
+   "e": 2295,
+   "w": "https://www.galtuer.com/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": null,
+      "region": "Tyrol"
+     }
+    }
+   }
+  }
+ ],
+ "Kappl": [
+  {
+   "id": "5b89c3ba88e8c1263685a34ee3ddeea390a37874",
+   "name": "Kappl",
+   "x": 10.3561,
+   "y": 47.0712,
+   "km": {
+    "advanced": 5.0,
+    "easy": 7.5,
+    "intermediate": 20.0,
+    "other": 0.8
+   },
+   "e": 2639,
+   "w": "https://www.kappl.com/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Kappl",
+      "region": "Tyrol"
+     }
+    }
+   }
+  },
+  {
+   "id": "fb20868f99b43dbfe8cf7195c47619680ac21f37",
+   "name": "See",
+   "x": 10.4793,
+   "y": 47.0724,
+   "km": {
+    "advanced": 2.7,
+    "easy": 7.2,
+    "intermediate": 26.3,
+    "novice": 0.2
+   },
+   "e": 2567,
+   "w": "https://www.bergbahn.com/",
+   "loc": {
+    "iso3166_1Alpha2": "AT",
+    "iso3166_2": "AT-7",
+    "localized": {
+     "en": {
+      "country": "Austria",
+      "locality": "Messnerhaus",
+      "region": "Tyrol"
+     }
+    }
+   }
+  }
+ ],
+ "Plose": [
+  {
+   "id": "525c3d6dae6550a31a8fc5d3e576493153863b4e",
+   "name": "Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone",
+   "x": 11.7088,
+   "y": 46.6874,
+   "km": {
+    "advanced": 5.7,
+    "easy": 11.6,
+    "intermediate": 4.6,
+    "novice": 0.6,
+    "other": 0.1
+   },
+   "e": 2502,
+   "w": "https://www.plose.org/",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-BZ",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": null,
+      "region": "Bolzano/Bozen"
+     }
+    }
+   }
+  }
+ ],
+ "Ratschings": [
+  {
+   "id": "43be2b7a7a7fc12ba084871981485ccd34a5424f",
+   "name": "Ratschings-Jaufen",
+   "x": 11.3061,
+   "y": 46.8504,
+   "km": {
+    "advanced": 0.6,
+    "easy": 6.0,
+    "intermediate": 18.0,
+    "novice": 0.3
+   },
+   "e": 2142,
+   "w": "https://www.ratschings-jaufen.it/",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-BZ",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": null,
+      "region": "Bolzano/Bozen"
+     }
+    }
+   }
+  }
+ ],
+ "Meran 2000": [
+  {
+   "id": "7a164e4c774d9a66c0d90f9c78b30c340c36ed0c",
+   "name": "Meran 2000",
+   "x": 11.2669,
+   "y": 46.6825,
+   "km": {
+    "advanced": 1.2,
+    "easy": 9.7,
+    "intermediate": 5.4
+   },
+   "e": 2295,
+   "w": "https://www.meran2000.com/",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-BZ",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": null,
+      "region": "Bolzano/Bozen"
+     }
+    }
+   }
+  }
+ ],
+ "Santa Caterina": [
+  {
+   "id": "82faebb76e68b9d8589b9cb4f305e739d959c261",
+   "name": "Santa Caterina",
+   "x": 10.4895,
+   "y": 46.4014,
+   "km": {
+    "advanced": 3.7,
+    "easy": 2.5,
+    "intermediate": 19.1,
+    "other": 0.4
+   },
+   "e": 2879,
+   "w": "https://www.santacaterinaimpianti.it/",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-SO",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": null,
+      "region": "Sondrio"
+     }
+    }
+   }
+  },
+  {
+   "id": "d45b83e0e69c153a4880dd640f9e6c00a53401a7",
+   "name": "Bormio Ski",
+   "x": 10.3881,
+   "y": 46.4501,
+   "km": {
+    "advanced": 2.4,
+    "easy": 6.4,
+    "intermediate": 21.8,
+    "novice": 0.2,
+    "other": 1.3
+   },
+   "e": 3010,
+   "w": "https://www.bormioski.eu/",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-SO",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": "Bormio",
+      "region": "Sondrio"
+     }
+    }
+   }
+  }
+ ],
+ "Zoncolan": [
+  {
+   "id": "7671147d78933eab52cb426f7b13a3246ac334b2",
+   "name": "Zoncolan, Çoncolan",
+   "x": 12.9299,
+   "y": 46.5071,
+   "km": {
+    "advanced": 3.9,
+    "easy": 9.1,
+    "intermediate": 11.8,
+    "novice": 1.8
+   },
+   "e": 1962,
+   "w": "https://www.turismofvg.it/en/mountain365/ski-area-ravascletto-zoncolan",
+   "loc": {
+    "iso3166_1Alpha2": "IT",
+    "iso3166_2": "IT-UD",
+    "localized": {
+     "en": {
+      "country": "Italy",
+      "locality": null,
+      "region": "Udine"
+     }
+    }
+   }
+  }
+ ]
+}
