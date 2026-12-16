@@ -1,0 +1,24 @@
+name: Nowe ośrodki
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/newresorts.py, .github/workflows/newresorts.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/newresorts.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/newresorts.json
+          git diff --cached --quiet || git commit -m "Dane nowych ośrodków z OpenSkiMap"
+          git pull --rebase
+          git push

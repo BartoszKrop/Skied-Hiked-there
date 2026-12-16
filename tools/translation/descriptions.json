@@ -26253,6 +26253,267 @@
         "it": "Un lago tranquillo sopra Feutersoey.",
         "de": "Ein ruhiger See oberhalb von Feutersoey."
       }
+    },
+    {
+      "id": "h-ch-rheinfall",
+      "source": "Największy pod względem przepływu wodospad Europy z punktami widokowymi i ścieżką nad Renem.",
+      "translations": {
+        "en": "Europe's most powerful waterfall, with viewing platforms and a path along the Rhine.",
+        "it": "La cascata con la maggiore portata d'Europa, con terrazze panoramiche e un sentiero lungo il Reno.",
+        "de": "Europas wasserreichster Wasserfall mit Aussichtsplattformen und Uferweg am Rhein."
+      }
+    },
+    {
+      "id": "h-ch-rheinfall-Schloss Laufen",
+      "source": "Zamek nad wodospadem z zejściem na platformy tuż przy wodzie.",
+      "translations": {
+        "en": "A castle above the falls with access to platforms right by the water.",
+        "it": "Un castello sopra la cascata con accesso alle terrazze a filo d'acqua.",
+        "de": "Ein Schloss über dem Fall mit Zugang zu Plattformen direkt am Wasser."
+      }
+    },
+    {
+      "id": "h-ch-rheinfall-Schlössli Wörth",
+      "source": "Punkt na drugim brzegu z widokiem na cały wodospad.",
+      "translations": {
+        "en": "A spot on the opposite bank with a view of the whole falls.",
+        "it": "Un punto sulla riva opposta con vista sull'intera cascata.",
+        "de": "Ein Platz am anderen Ufer mit Blick auf den ganzen Fall."
+      }
+    },
+    {
+      "id": "h-ch-chasseral",
+      "source": "Najwyższy szczyt berneńskiej Jury z widokiem od Alp po Wogezy.",
+      "translations": {
+        "en": "The highest summit of the Bernese Jura, with views from the Alps to the Vosges.",
+        "it": "La cima più alta del Giura bernese, con vista dalle Alpi ai Vosgi.",
+        "de": "Der höchste Gipfel des Berner Juras mit Blick von den Alpen bis zu den Vogesen."
+      }
+    },
+    {
+      "id": "h-ch-chasseral-Chasseral",
+      "source": "Grzbiet z łąkami i szeroką panoramą.",
+      "translations": {
+        "en": "A grassy ridge with a wide panorama.",
+        "it": "Una cresta erbosa con ampio panorama.",
+        "de": "Ein Wiesenrücken mit weitem Panorama."
+      }
+    },
+    {
+      "id": "h-ch-chasseral-Combe Grède",
+      "source": "Stromy wąwóz z drabinkami prowadzący na grzbiet.",
+      "translations": {
+        "en": "A steep gorge with ladders leading up to the ridge.",
+        "it": "Una gola ripida con scalette che sale alla cresta.",
+        "de": "Eine steile Schlucht mit Leitern hinauf zum Grat."
+      }
+    },
+    {
+      "id": "h-at-gesause",
+      "source": "Park narodowy z dzikim przełomem Anizy i skalnymi ścianami.",
+      "translations": {
+        "en": "A national park with the wild Enns gorge and rock walls.",
+        "it": "Un parco nazionale con la selvaggia gola dell'Enns e pareti rocciose.",
+        "de": "Ein Nationalpark mit wildem Ennsdurchbruch und Felswänden."
+      }
+    },
+    {
+      "id": "h-at-gesause-Hesshütte",
+      "source": "Schronisko pod Hochtorem, klasyczny cel w Gesäuse.",
+      "translations": {
+        "en": "A hut below the Hochtor, a classic goal in the Gesäuse.",
+        "it": "Un rifugio sotto l'Hochtor, meta classica del Gesäuse.",
+        "de": "Eine Hütte unter dem Hochtor, ein Klassiker im Gesäuse."
+      }
+    },
+    {
+      "id": "h-at-gesause-Buchsteinhaus",
+      "source": "Schronisko z widokiem na główny grzbiet po drugiej stronie doliny.",
+      "translations": {
+        "en": "A hut facing the main ridge across the valley.",
+        "it": "Un rifugio di fronte alla cresta principale oltre la valle.",
+        "de": "Eine Hütte mit Blick auf den Hauptkamm gegenüber."
+      }
+    },
+    {
+      "id": "h-at-gesause-Johnsbach",
+      "source": "Dolina wspinaczy z łagodnymi ścieżkami.",
+      "translations": {
+        "en": "A climbers' valley with gentle paths.",
+        "it": "Una valle di alpinisti con sentieri dolci.",
+        "de": "Ein Bergsteigertal mit sanften Wegen."
+      }
+    },
+    {
+      "id": "h-at-rax",
+      "source": "Wysokie płaskowyże Alp Wiedeńskich, popularny cel z Wiednia.",
+      "translations": {
+        "en": "The high plateaus of the Vienna Alps, a popular trip from Vienna.",
+        "it": "Gli alti altopiani delle Alpi di Vienna, meta popolare da Vienna.",
+        "de": "Die Hochplateaus der Wiener Alpen, ein beliebtes Ziel ab Wien."
+      }
+    },
+    {
+      "id": "h-at-rax-Ottohaus",
+      "source": "Schronisko na płaskowyżu Rax, blisko górnej stacji kolejki.",
+      "translations": {
+        "en": "A hut on the Rax plateau near the cable car.",
+        "it": "Un rifugio sull'altopiano del Rax vicino alla funivia.",
+        "de": "Eine Hütte auf dem Raxplateau nahe der Seilbahn."
+      }
+    },
+    {
+      "id": "h-at-rax-Klosterwappen",
+      "source": "Najwyższy punkt Schneebergu i Dolnej Austrii.",
+      "translations": {
+        "en": "The highest point of the Schneeberg and of Lower Austria.",
+        "it": "Il punto più alto dello Schneeberg e della Bassa Austria.",
+        "de": "Der höchste Punkt des Schneebergs und Niederösterreichs."
+      }
+    },
+    {
+      "id": "h-at-rax-Höllental",
+      "source": "Głęboka dolina rozdzielająca Rax i Schneeberg.",
+      "translations": {
+        "en": "A deep valley separating the Rax and the Schneeberg.",
+        "it": "Una valle profonda che separa il Rax dallo Schneeberg.",
+        "de": "Ein tiefes Tal zwischen Rax und Schneeberg."
+      }
+    },
+    {
+      "id": "h-at-nockberge",
+      "source": "Łagodne, zaokrąglone góry w Karyntii, rezerwat biosfery.",
+      "translations": {
+        "en": "Gentle rounded mountains in Carinthia, a biosphere reserve.",
+        "it": "Montagne dolci e arrotondate in Carinzia, riserva della biosfera.",
+        "de": "Sanfte, runde Berge in Kärnten, ein Biosphärenpark."
+      }
+    },
+    {
+      "id": "h-at-nockberge-Falkert",
+      "source": "Widokowy szczyt nad jeziorkiem Falkertsee.",
+      "translations": {
+        "en": "A viewpoint summit above the Falkertsee.",
+        "it": "Una cima panoramica sopra il Falkertsee.",
+        "de": "Ein Aussichtsgipfel über dem Falkertsee."
+      }
+    },
+    {
+      "id": "h-at-nockberge-Großer Rosennock",
+      "source": "Jeden z najwyższych wierzchołków Nockberge.",
+      "translations": {
+        "en": "One of the highest summits of the Nockberge.",
+        "it": "Una delle cime più alte dei Nockberge.",
+        "de": "Einer der höchsten Gipfel der Nockberge."
+      }
+    },
+    {
+      "id": "h-at-nockberge-Windebensee",
+      "source": "Jeziorko przy drodze Nockalmstraße z krótką pętlą.",
+      "translations": {
+        "en": "A small lake on the Nockalm road with a short loop.",
+        "it": "Un laghetto lungo la Nockalmstraße con un breve anello.",
+        "de": "Ein kleiner See an der Nockalmstraße mit kurzer Runde."
+      }
+    },
+    {
+      "id": "h-at-gastein",
+      "source": "Długa dolina z termami, wodospadem w Bad Gastein i szlakami Wysokich Taurów.",
+      "translations": {
+        "en": "A long valley with thermal baths, the Bad Gastein waterfall and High Tauern trails.",
+        "it": "Una lunga valle con terme, la cascata di Bad Gastein e i sentieri degli Alti Tauri.",
+        "de": "Ein langes Tal mit Thermen, dem Gasteiner Wasserfall und Wegen der Hohen Tauern."
+      }
+    },
+    {
+      "id": "h-at-gastein-Gasteiner Wasserfall",
+      "source": "Wodospad w samym środku Bad Gastein.",
+      "translations": {
+        "en": "A waterfall in the middle of Bad Gastein.",
+        "it": "Una cascata nel centro di Bad Gastein.",
+        "de": "Ein Wasserfall mitten in Bad Gastein."
+      }
+    },
+    {
+      "id": "h-at-gastein-Bockhartsee",
+      "source": "Jeziora nad Sportgastein w dawnym rejonie kopalń złota.",
+      "translations": {
+        "en": "Lakes above Sportgastein in an old gold mining area.",
+        "it": "Laghi sopra Sportgastein in un'antica zona di miniere d'oro.",
+        "de": "Seen über Sportgastein im alten Goldbergbaugebiet."
+      }
+    },
+    {
+      "id": "h-at-gastein-Reedsee",
+      "source": "Leśne jezioro z widokiem na lodowce.",
+      "translations": {
+        "en": "A forest lake with glacier views.",
+        "it": "Un lago nel bosco con vista sui ghiacciai.",
+        "de": "Ein Waldsee mit Gletscherblick."
+      }
+    },
+    {
+      "id": "h-it-val-di-mello",
+      "source": "Granitowa dolina z krystaliczną rzeką, nazywana włoskim Yosemite.",
+      "translations": {
+        "en": "A granite valley with a crystal river, often called Italy's Yosemite.",
+        "it": "Una valle di granito con un torrente cristallino, detta la Yosemite italiana.",
+        "de": "Ein Granittal mit glasklarem Bach, oft das italienische Yosemite genannt."
+      }
+    },
+    {
+      "id": "h-it-val-di-mello-Val di Mello",
+      "source": "Płaska ścieżka wzdłuż zielonych rozlewisk.",
+      "translations": {
+        "en": "A flat path along green pools.",
+        "it": "Un sentiero pianeggiante lungo le pozze verdi.",
+        "de": "Ein ebener Weg entlang grüner Becken."
+      }
+    },
+    {
+      "id": "h-it-val-di-mello-Rifugio Gianetti",
+      "source": "Schronisko pod północną stroną Pizzo Badile.",
+      "translations": {
+        "en": "A hut below the Pizzo Badile.",
+        "it": "Un rifugio sotto il Pizzo Badile.",
+        "de": "Eine Hütte unter dem Pizzo Badile."
+      }
+    },
+    {
+      "id": "h-it-monviso",
+      "source": "Samotna piramida nad doliną Padu, u źródeł rzeki.",
+      "translations": {
+        "en": "A solitary pyramid above the Po valley, at the source of the river.",
+        "it": "Una piramide solitaria sopra la valle Po, alle sorgenti del fiume.",
+        "de": "Eine einsame Pyramide über dem Potal an der Quelle des Flusses."
+      }
+    },
+    {
+      "id": "h-it-monviso-Pian del Re",
+      "source": "Źródło Padu i start szlaków pod Monviso.",
+      "translations": {
+        "en": "The source of the Po and the start of the Monviso trails.",
+        "it": "La sorgente del Po e l'inizio dei sentieri del Monviso.",
+        "de": "Die Po-Quelle und Start der Monviso-Wege."
+      }
+    },
+    {
+      "id": "h-it-monviso-Lago Fiorenza",
+      "source": "Jezioro, w którym odbija się Monviso.",
+      "translations": {
+        "en": "A lake reflecting Monviso.",
+        "it": "Un lago in cui si specchia il Monviso.",
+        "de": "Ein See, in dem sich der Monviso spiegelt."
+      }
+    },
+    {
+      "id": "h-it-monviso-Rifugio Quintino Sella",
+      "source": "Schronisko pod wschodnią ścianą Monviso.",
+      "translations": {
+        "en": "A hut below the east face of Monviso.",
+        "it": "Un rifugio sotto la parete est del Monviso.",
+        "de": "Eine Hütte unter der Ostwand des Monviso."
+      }
     }
   ]
 }

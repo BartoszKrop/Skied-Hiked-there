@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# punkty dopisane później są sprawdzane przy kolejnym uruchomieniu (wynik w ll.json jest pamiętany; CH/AT/IT 2026-12)
+# punkty dopisane później są sprawdzane przy kolejnym uruchomieniu (wynik w ll.json jest pamiętany; CH/AT/IT 2026-12, nowe huby)
 """Współrzędne punktów szlaków bez `ll` (pierwszy wynik Nominatim w okolicy huba) → tools/ll.json {hub: {nazwa: [lon, lat] | null}}.
 Uruchamia je GitHub Actions (.github/workflows/geocode.yml); wynik nakłada się na data.js przez --apply."""
 import json, os, re, sys, time, urllib.parse, urllib.request
