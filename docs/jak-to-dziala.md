@@ -9,7 +9,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 - **Kliknięcie nic nie przerzuca.** Bez samoczynnego przewijania, zmiany zakładki czy zoomu, żeby nie gubić miejsca. Wyjątek: wynik z wyszukiwarki leci na mapie do znalezionego miejsca, bo po to się szuka.
 - **Nic nie może zginąć.** Notatki i wizyty zapisują się na bieżąco, także gdy ktoś zamknie okno bez „Zapisz”.
 - **Punkty są ważniejsze niż trasy** (lato). Liczy się „byłem na Giewoncie”, niezależnie którędy. Trasa z punktów przenosi „Byłem” na punkty.
-- **Ostrożnie z nowościami dla wszystkich.** Rzeczy w budowie widzi tylko admin (dziś „Moja trasa”).
+- **Ostrożnie z nowościami dla wszystkich.** Rzeczy w budowie widzi najpierw tylko admin.
 
 ## Co się jak robi
 | Czynność | Jak | Co się dzieje |

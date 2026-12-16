@@ -1,6 +1,6 @@
-/* === „Moja trasa” (test: tylko admin, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
+/* === „Moja trasa” (dla wszystkich, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
 const RT_C = /^(PL|CH|IS|KG|NO|GB|CA|NZ)/;
-const rtOn = r => !!(r && MODE === "s" && !RO && store.admin && r.hikes && RT_C.test(r.c));
+const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && RT_C.test(r.c));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
 const RT_STARTS = {
@@ -193,7 +193,7 @@ function rtBuild(r, p, id) {
   let redraw = () => {};
   const add = k => {
     if (RTD.p[RTD.p.length - 1] === k) return;
-    if (RTD.p.length >= RT_MAX) return toast("Najwięcej " + RT_MAX + " punktów");
+    if (RTD.p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
     RTD.p.push(k);
     list();
   };
@@ -210,7 +210,7 @@ function rtBuild(r, p, id) {
     place: ll => {
       if (!placing) return;
       pinMode(false);
-      if (RTD.p.length >= RT_MAX) return toast("Najwięcej " + RT_MAX + " punktów");
+      if (RTD.p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
       const first = RTD.p.length && rtFind(r, RTD.p[0]);
       if (first && !first.start) {
         RTD.p.unshift(ownKey(ll));
@@ -250,7 +250,7 @@ function rtBuild(r, p, id) {
         const x = rtFind(r, k);
         return `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.own ? "przeciągnij na mapie, żeby poprawić" : x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "punkt" : "punkt bez pinezki"}</small></span><button type="button" data-up="${i}" aria-label="Przesuń wyżej"${i ? "" : " disabled"}>↑</button><button type="button" data-del="${i}" aria-label="Usuń">✕</button></div>`;
       }).join("") +
-      `<div class="rtfoot"><span class="small">${P.length} z ${RT_MAX}${noll ? " · " + noll + " bez pinezki pominie Mapy.com" : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`;
+      `<div class="rtfoot"><span class="small">${P.length} / ${RT_MAX}${noll ? " · " + tr("bez pinezki, Mapy.com pominie:") + " " + noll : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`;
     $("rtsel")
       .querySelectorAll("[data-up]")
       .forEach(
@@ -303,7 +303,7 @@ function rtView(r, id) {
   const url = rtUrl(r, t.p);
   rtFrame(
     t.name,
-    r.n + " · moja trasa",
+    r.n + " · " + tr("moja trasa"),
     `<div id="rtmap" class="rtmap"></div>${t.p
       .map((k, i) => {
         const x = rtFind(r, k),
@@ -338,7 +338,7 @@ ${url ? `<a class="btn" style="display:block;text-align:center;margin-top:10px" 
   $("rtwas").onclick = () => rtWent(r, t, pts());
   $("rted").onclick = () => rtBuild(r, t.p, t.id);
   $("rtren").onclick = () => {
-    const n = (prompt("Nazwa trasy", t.name) || "").trim().slice(0, 60);
+    const n = (prompt(tr("Nazwa trasy"), t.name) || "").trim().slice(0, 60);
     if (!n) return;
     t.name = n;
     t.own = 1;
@@ -347,7 +347,7 @@ ${url ? `<a class="btn" style="display:block;text-align:center;margin-top:10px" 
     rtView(r, id);
   };
   $("rtrm").onclick = () => {
-    if (!confirm("Usunąć trasę „" + t.name + "”? Zaliczone punkty zostaną.")) return;
+    if (!confirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."))) return;
     ROUTES[r.id] = rtList(r.id).filter(x => x !== t);
     scheduleSave();
     rtDone();
@@ -392,7 +392,7 @@ function rtFromPlan(P) {
   if (!P || P.mode !== "s") return null;
   const hubs = [...new Set(P.items.map(i => i.p))],
     r = hubs.length === 1 ? SUMMER.R.find(x => x.id === hubs[0]) : null;
-  if (!r || !store.admin || !RT_C.test(r.c)) return null;
+  if (!r || RO || !RT_C.test(r.c)) return null;
   const p = [];
   P.items
     .slice()
