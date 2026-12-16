@@ -1,6 +1,6 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 /* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
-const HK_DEF = 8.2,
+const HK_DEF = 9,
   HK_HYS = 0.5,
   HK_SPREAD = new Map();
 function hkZoom() {
@@ -26,8 +26,8 @@ function hkZoom() {
     HK_SPREAD.set(r.id, (km = all[Math.floor((all.length - 1) * 0.8)] || 5));
   }
   /* zoom, przy którym 80% punktów huba mieści się na szerokość ekranu, z zapasem */
-  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 2.1;
-  return Math.min(8.6, Math.max(7.2, z));
+  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.3;
+  return Math.min(9.4, Math.max(8, z));
 }
 /* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z własnymi trasami (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
@@ -429,6 +429,13 @@ function hkClean(st) {
     l.layout = { ...l.layout, "text-size": 11 };
     delete l.layout["icon-image"];
   });
+  /* ścieżki w terenie o ok. dwa stopnie wcześniej niż w gotowym stylu (tam od 14) */
+  st.layers.forEach(l => {
+    if (l.type !== "line" || !/_path_pedestrian/.test(l.id)) return;
+    l.minzoom = 12;
+    const k = /casing/.test(l.id) ? 1.8 : 1;
+    l.paint = { ...l.paint, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.8 * k, 14, 1.4 * k, 20, 10 * k] };
+  });
   if (!mlDet.on) return;
   const names = hkNames();
   if (!names.length) return;
@@ -483,16 +490,16 @@ function hkLayers() {
   hkImages();
   /* przebiegi szlaków (z danych tras, gdy są): biała obwódka i kolor trudności, pod kropkami */
   ML.addSource("hk-tr", { type: "geojson", data: mlEmpty() });
-  const zw = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 8, a, 11, b, 15, c];
+  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 11, a, 15, b];
   [
-    ["hk-c", "#fff", zw(2.4, 3.5, 8)],
-    ["hk-l", ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"], zw(1.3, 2, 4.5)]
+    ["hk-c", "#fff", zw(3.5, 8)],
+    ["hk-l", ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"], zw(2, 4.5)]
   ].forEach(([id, col, w]) =>
     ML.addLayer({
       id,
       type: "line",
       source: "hk-tr",
-      minzoom: 8,
+      minzoom: 11,
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": col, "line-width": w, "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0, 11.6, 0.9] }
     })
