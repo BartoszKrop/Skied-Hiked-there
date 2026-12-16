@@ -1779,3 +1779,20 @@ body.light #sheet.trv .trvsec .tick{border-color:rgba(15,158,114,.3);background:
 .trvnav .btn b,.trvnav .btn span{font-size:14px;font-weight:600}
 .trvbar .hkgear{border:1px solid var(--line);background:var(--glass2);color:var(--text);box-shadow:none;outline:0}
 body.light #sheet.trv .trvsec .tick.on{background:#38d99a;border-color:transparent;color:#05241a}body.light #sheet.trv .trvsec .tick.plan.pon{background:#ffc65c;border-color:transparent;color:#2b1d03}
+
+/* widok ośrodka „Skipass” (11e-skipass.js) */
+#sheet.sp .sptop{display:flex;justify-content:flex-end;min-height:34px;margin-bottom:8px}#sheet.sp .sptop .hbtns{position:static;display:flex;gap:8px}#sheet.sp .sptop .hbtns button{position:static}
+.spcard{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 8px 22px rgba(15,40,80,.12)}
+.sphd{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:4px 8px 4px 18px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 55%,#000),color-mix(in srgb,var(--accent) 85%,#000));color:#fff;font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.sprecb{border:1.5px solid rgba(255,255,255,.8);border-radius:999px;background:none;color:#fff;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;cursor:pointer}.sprecb i{font-style:normal}
+.spbd{padding:14px 18px 12px}#sheet.sp .spname h2{margin:0}#sheet.sp .spname .meta{margin-top:4px;color:var(--mute)}
+.spst{display:flex;justify-content:space-between;gap:10px;margin-top:12px;min-height:46px}.spst b{display:block;font-family:var(--fd);font-size:30px;line-height:1}.spst span{font-size:11.5px;font-weight:600;color:var(--mute)}
+.spcard .sp2{display:none}.spcard.rec .sp1{display:none}.spcard.rec .sp2{display:flex}.spcard.rec i.sp2{display:inline}.spcard.rec .spst.sp2 b{color:var(--accent)}
+.spcut{position:relative;border-top:2px dashed var(--line)}.spcut::before,.spcut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);left:-12px}.spcut::after{left:auto;right:-12px}
+.spft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 14px}#sheet.sp .spft .fld{margin:0;min-width:0}.spft .fld label{display:none}
+.spstamp{margin-left:auto;flex:none;transform:rotate(-8deg);border:3px solid var(--accent);color:var(--accent);border-radius:10px;padding:2px 11px;font-family:var(--fd);font-weight:700;font-size:21px;letter-spacing:.1em;text-transform:uppercase}.spstamp.plan{border-style:dashed;border-color:var(--warn);color:var(--warn);font-size:17px}
+#sheet.sp #sstat,#sheet.sp .two{margin:12px 0 4px}
+.sptabs{display:flex;border-bottom:1px solid var(--line);margin:8px 0 10px}.sptabs button{flex:1;min-height:42px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}.sptabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.sppane[hidden]{display:none}.spempty{text-align:center;padding:18px 8px}
+.spbars{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:6px 2px 12px}.spbars div{flex:1 0 38px;max-width:76px;display:flex;flex-direction:column;align-items:center;gap:3px}.spbars b{font-size:12px}.spbars i{width:100%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--accent) 30%,transparent)}.spbars .best i{background:var(--accent)}.spbars span{font-size:10.5px;color:var(--mute)}
+#sheet.sp .spft .stars{gap:2px;margin:0;justify-content:flex-start;flex-wrap:nowrap}#sheet.sp .spft .stars button{font-size:25px;width:auto;height:36px;padding:0 3px;margin:0;flex:none;min-width:0;text-shadow:none;filter:none}#sheet.sp .spft .rrow{margin:0}

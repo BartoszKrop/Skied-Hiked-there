@@ -643,6 +643,7 @@ function renderSheet0() {
     }
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
   if (trvOn) trvFix();
+  skiPass(r, v);
   $("sclose").onclick = closeSheet;
   {
     const hc = $("hclose");
