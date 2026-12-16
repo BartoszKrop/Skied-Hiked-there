@@ -227,6 +227,62 @@ function xyRead() {
     x = +b.replace(",", ".");
   return a && b && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? { y: +y.toFixed(5), x: +x.toFixed(5) } : false;
 }
+/* zima: na mapce wyboru inne ośrodki (niebieskie kropki z nazwą) oraz z bliska trasy i wyciągi z pistes/ */
+async function xyWinter(map, me) {
+  const fc = features => ({ type: "FeatureCollection", features }),
+    dots = WINTER.R.filter(o => o.id !== me.id).map(o => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [o.x, o.y] },
+      properties: { n: mname(o) }
+    }));
+  map.addSource("xps", { type: "geojson", data: fc([]), attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });
+  map.addLayer({
+    id: "xps",
+    type: "line",
+    source: "xps",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: {
+      "line-color": ["case", ["==", ["get", "t"], "l"], "#4a5568", ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"]],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 10.4, 1.3, 13, 3, 16, 6]
+    }
+  });
+  map.addSource("xrs", { type: "geojson", data: fc(dots) });
+  map.addLayer({
+    id: "xrs",
+    type: "circle",
+    source: "xrs",
+    paint: { "circle-radius": 6, "circle-color": "#2b72e0", "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+  });
+  map.addLayer({
+    id: "xrs-n",
+    type: "symbol",
+    source: "xrs",
+    layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 0.8], "text-anchor": "top" },
+    paint: { "text-color": "#16325c", "text-halo-color": "#fff", "text-halo-width": 1.6 }
+  });
+  let idx,
+    last = "";
+  try {
+    idx = new Set(await (await fetch("pistes/index.json")).json());
+  } catch (e) {
+    return;
+  }
+  const load = async () => {
+    const b = map.getBounds(),
+      cell = v => Math.floor(v / PS_CELL),
+      keys = [];
+    if (map.getZoom() >= PS_Z)
+      for (let i = cell(b.getWest()) - 1; i <= cell(b.getEast()) + 1; i++)
+        for (let j = cell(b.getSouth()) - 1; j <= cell(b.getNorth()) + 1; j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+    const sig = keys.join();
+    if (sig === last) return;
+    last = sig;
+    const parts = await Promise.all(keys.map(psCell));
+    if (sig === last && map.getSource("xps")) map.getSource("xps").setData(fc(parts.flat()));
+  };
+  map.on("moveend", load);
+  load();
+}
 function xyWire(name, r) {
   let auto = "",
     map = null,
@@ -264,6 +320,7 @@ function xyWire(name, r) {
             set(p.lat, p.lng);
           });
           map.on("click", e => set(e.lngLat.lat, e.lngLat.lng));
+          if (MODE === "w") map.on("load", () => xyWinter(map, r));
           put(xyRead() || null, true);
         })
         .catch(() => (box.style.display = "none"));
