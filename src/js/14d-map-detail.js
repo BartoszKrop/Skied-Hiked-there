@@ -128,7 +128,10 @@ function hkClean(st) {
     delete l.layout["icon-image"];
   });
   if (!mlDet.on) return;
-  const names = [...new Set(R.flatMap(r => hkList(r).map(x => x[0].n)))];
+  const c = ML.getCenter(),
+    /* tylko huby w okolicy widoku: lista tysięcy nazw przy każdym napisie przycinała telefon */
+    near = R.filter(r => Math.abs(r.x - c.lng) < 1.5 && Math.abs(r.y - c.lat) < 1),
+    names = [...new Set(near.flatMap(r => hkList(r).map(x => x[0].n)))];
   if (!names.length) return;
   st.layers.forEach(l => {
     const t = l.type === "symbol" && l.layout && l.layout["text-field"];

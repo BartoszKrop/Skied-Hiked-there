@@ -651,7 +651,8 @@ function mlTheme() {
   const t = (mlTheme._t = (mlTheme._t || 0) + 1);
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
-    ML.setStyle(st);
+    /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
+    ML.setStyle(st, { diff: false });
     [350, 1500].forEach(ms =>
       setTimeout(() => {
         if (!ML) return;
