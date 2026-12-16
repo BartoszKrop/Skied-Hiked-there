@@ -649,6 +649,14 @@ function mlTheme() {
   if (mlDet.on && !was) mlDet.z = hkZoom();
   /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
   if (mlSig() === mlTheme._ap) return;
+  if (was !== mlDet.on && detAlways() && mlTheme._ap && mlTheme._ap.replace("P", "") === mlSig().replace("P", "")) {
+    mlTheme._ap = mlSig();
+    try {
+      return hkToggle();
+    } catch (e) {
+      mlTheme._ap = "";
+    }
+  }
   mlTheme._ap = mlSig();
   const t = (mlTheme._t = (mlTheme._t || 0) + 1);
   mlStyle().then(st => {

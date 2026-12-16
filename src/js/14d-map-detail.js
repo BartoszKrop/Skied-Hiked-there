@@ -407,15 +407,46 @@ function hkClean(st) {
     delete l.layout["icon-image"];
   });
   if (!mlDet.on) return;
-  const c = ML.getCenter(),
-    /* tylko huby w okolicy widoku: lista tysięcy nazw przy każdym napisie przycinała telefon */
-    near = R.filter(r => Math.abs(r.x - c.lng) < 1.5 && Math.abs(r.y - c.lat) < 1),
-    names = [...new Set(near.flatMap(r => hkList(r).map(x => x[0].n)))];
+  const names = hkNames();
   if (!names.length) return;
   st.layers.forEach(l => {
     const t = l.type === "symbol" && l.layout && l.layout["text-field"];
-    if (Array.isArray(t)) l.layout["text-field"] = ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
+    if (Array.isArray(t)) l.layout["text-field"] = hkNoName(t, names);
   });
+}
+/* tylko huby w okolicy widoku: lista tysięcy nazw przy każdym napisie przycinała telefon */
+function hkNames() {
+  const c = ML.getCenter(),
+    near = R.filter(r => Math.abs(r.x - c.lng) < 1.5 && Math.abs(r.y - c.lat) < 1),
+    names = [...new Set(near.flatMap(r => hkList(r).map(x => x[0].n)))];
+  return names;
+}
+const hkNoName = (t, names) => ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
+/* „szczegółowa mapa cały czas”: podkład już jest, więc bez podmiany stylu – tylko dochodzą lub znikają punkty */
+function hkToggle() {
+  const on = mlDet.on,
+    names = on ? hkNames() : [],
+    orig = (hkToggle.o ||= new WeakMap());
+  ML.getStyle().layers.forEach(l => {
+    if (l.type !== "symbol" || l.source !== "omt") return;
+    const lay = ML.getLayer(l.id),
+      t = orig.has(lay) ? orig.get(lay) : ML.getLayoutProperty(l.id, "text-field");
+    if (!Array.isArray(t)) return;
+    orig.set(lay, t);
+    ML.setLayoutProperty(l.id, "text-field", names.length ? hkNoName(t, names) : t);
+  });
+  if (on) {
+    mlDet.fly = true;
+    if (!ML.getSource("hk")) hkLayers();
+  } else {
+    if (ML.getLayer("hk-p")) ML.removeLayer("hk-p");
+    if (ML.getSource("hk")) ML.removeSource("hk");
+    hkFly.off = setTimeout(hkFlyEnd, 150);
+  }
+  mlData._sig = "";
+  mlData();
+  mlRaise();
+  if (on) hkReveal();
 }
 /* z bliska kropka huba znika, gdy ma choć jeden własny punkt na mapie (hub to tylko zgrupowanie) */
 const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).length > 0;
