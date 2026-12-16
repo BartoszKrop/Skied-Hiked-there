@@ -25812,6 +25812,447 @@
         "it": "Un passo di circa 2207 m tra Engstlensee e Trübsee, il valico verso Engelberg.",
         "de": "Ein etwa 2207 m hoher Pass zwischen Engstlensee und Trübsee, der Übergang nach Engelberg."
       }
+    },
+    {
+      "id": "h-tre-cime-Forcella Lavaredo",
+      "source": "Przełęcz pod Tre Cime z pierwszym widokiem na ich północne ściany.",
+      "translations": {
+        "en": "A saddle below the Tre Cime with the first view of their north faces.",
+        "it": "Una forcella sotto le Tre Cime con la prima vista sulle pareti nord.",
+        "de": "Ein Sattel unter den Drei Zinnen mit dem ersten Blick auf die Nordwände."
+      }
+    },
+    {
+      "id": "h-val-di-funes-Geisleralm",
+      "source": "Łąki z schroniskiem dokładnie naprzeciw turni Odle.",
+      "translations": {
+        "en": "Meadows with a mountain inn right opposite the Odle towers.",
+        "it": "Prati con una malga proprio di fronte alle Odle.",
+        "de": "Wiesen mit einer Alm direkt gegenüber den Geislerspitzen."
+      }
+    },
+    {
+      "id": "h-val-di-funes-Schlüterhütte",
+      "source": "Schronisko na przełęczy między Funes a Val Badia.",
+      "translations": {
+        "en": "A hut on the pass between Funes and Val Badia.",
+        "it": "Un rifugio sul passo tra la Val di Funes e la Val Badia.",
+        "de": "Eine Hütte am Übergang zwischen Villnöss und dem Gadertal."
+      }
+    },
+    {
+      "id": "h-courmayeur-Rifugio Bertone",
+      "source": "Schronisko nad Courmayeur z widokiem na masyw Mont Blanc.",
+      "translations": {
+        "en": "A hut above Courmayeur with views of the Mont Blanc massif.",
+        "it": "Un rifugio sopra Courmayeur con vista sul massiccio del Monte Bianco.",
+        "de": "Eine Hütte über Courmayeur mit Blick auf das Mont-Blanc-Massiv."
+      }
+    },
+    {
+      "id": "h-gran-paradiso-Rifugio Vittorio Emanuele II",
+      "source": "Klasyczne schronisko w Valsavarenche u stóp Gran Paradiso.",
+      "translations": {
+        "en": "A classic hut in Valsavarenche at the foot of Gran Paradiso.",
+        "it": "Un rifugio storico in Valsavarenche ai piedi del Gran Paradiso.",
+        "de": "Eine klassische Hütte im Valsavarenche am Fuß des Gran Paradiso."
+      }
+    },
+    {
+      "id": "h-cervinia-Lago Blu",
+      "source": "Małe jezioro, w którym odbija się Cervino.",
+      "translations": {
+        "en": "A small lake reflecting the Matterhorn.",
+        "it": "Un piccolo lago in cui si specchia il Cervino.",
+        "de": "Ein kleiner See, in dem sich das Matterhorn spiegelt."
+      }
+    },
+    {
+      "id": "h-it-ortler-Tabarettahütte",
+      "source": "Schronisko pod północną ścianą Ortlera.",
+      "translations": {
+        "en": "A hut beneath the north face of the Ortler.",
+        "it": "Un rifugio sotto la parete nord dell'Ortles.",
+        "de": "Eine Hütte unter der Ortler-Nordwand."
+      }
+    },
+    {
+      "id": "h-it-brenta-Rifugio Tuckett",
+      "source": "Schronisko wśród turni Brenty.",
+      "translations": {
+        "en": "A hut among the towers of the Brenta.",
+        "it": "Un rifugio tra le guglie del Brenta.",
+        "de": "Eine Hütte zwischen den Türmen der Brenta."
+      }
+    },
+    {
+      "id": "h-it-brenta-Lago di Tovel",
+      "source": "Górskie jezioro w lesie z łatwą ścieżką dookoła.",
+      "translations": {
+        "en": "A mountain lake in the forest with an easy path around it.",
+        "it": "Un lago alpino nel bosco con un facile sentiero tutt'intorno.",
+        "de": "Ein Bergsee im Wald mit leichtem Rundweg."
+      }
+    },
+    {
+      "id": "h-it-rosetta-Laghi di Colbricon",
+      "source": "Dwa jeziorka przy Passo Rolle z widokiem na Pale.",
+      "translations": {
+        "en": "Two small lakes near Passo Rolle with views of the Pale.",
+        "it": "Due laghetti vicino al Passo Rolle con vista sulle Pale.",
+        "de": "Zwei kleine Seen beim Rollepass mit Blick auf die Pala."
+      }
+    },
+    {
+      "id": "h-it-dobbiaco-Strudelkopf",
+      "source": "Łatwy szczyt nad Plätzwiese z widokiem na Dolomity.",
+      "translations": {
+        "en": "An easy summit above Plätzwiese with views of the Dolomites.",
+        "it": "Una cima facile sopra Prato Piazza con vista sulle Dolomiti.",
+        "de": "Ein leichter Gipfel über der Plätzwiese mit Dolomitenblick."
+      }
+    },
+    {
+      "id": "h-it-fusine-Monte Lussari",
+      "source": "Wzgórze z sanktuarium i panoramą Alp Julijskich.",
+      "translations": {
+        "en": "A summit with a sanctuary and a panorama of the Julian Alps.",
+        "it": "Un monte con un santuario e il panorama sulle Alpi Giulie.",
+        "de": "Ein Berg mit Wallfahrtsort und Blick auf die Julischen Alpen."
+      }
+    },
+    {
+      "id": "h-it-gran-sasso-Rocca Calascio",
+      "source": "Ruiny zamku na grzbiecie z widokiem na Gran Sasso.",
+      "translations": {
+        "en": "Castle ruins on a ridge facing the Gran Sasso.",
+        "it": "Ruderi di un castello su una cresta di fronte al Gran Sasso.",
+        "de": "Burgruine auf einem Grat gegenüber dem Gran Sasso."
+      }
+    },
+    {
+      "id": "h-garda-Punta Larici",
+      "source": "Punkt widokowy wysoko nad jeziorem Garda.",
+      "translations": {
+        "en": "A viewpoint high above Lake Garda.",
+        "it": "Un punto panoramico a picco sul Lago di Garda.",
+        "de": "Ein Aussichtspunkt hoch über dem Gardasee."
+      }
+    },
+    {
+      "id": "h-como-Rifugio Menaggio",
+      "source": "Schronisko nad Menaggio z widokiem na trzy ramiona jeziora.",
+      "translations": {
+        "en": "A hut above Menaggio overlooking the lake.",
+        "it": "Un rifugio sopra Menaggio con vista sul lago.",
+        "de": "Eine Hütte über Menaggio mit Blick auf den See."
+      }
+    },
+    {
+      "id": "h-etna-Valle del Bove",
+      "source": "Ogromna dolina zapadliskowa na wschodnim zboczu Etny.",
+      "translations": {
+        "en": "A huge collapse valley on Etna's eastern flank.",
+        "it": "Un'enorme valle di sprofondamento sul versante est dell'Etna.",
+        "de": "Ein riesiges Einsturztal an der Ostflanke des Ätna."
+      }
+    },
+    {
+      "id": "h-stubai-Grawa Wasserfall",
+      "source": "Szeroki wodospad przy ścieżce w głębi doliny Stubai.",
+      "translations": {
+        "en": "A broad waterfall by the path deep in the Stubai valley.",
+        "it": "Un'ampia cascata lungo il sentiero in fondo alla valle dello Stubai.",
+        "de": "Ein breiter Wasserfall am Weg hinten im Stubaital."
+      }
+    },
+    {
+      "id": "h-stubai-Franz-Senn-Hütte",
+      "source": "Duże schronisko w dolinie Oberbergtal.",
+      "translations": {
+        "en": "A large hut in the Oberbergtal valley.",
+        "it": "Un grande rifugio nella valle Oberbergtal.",
+        "de": "Eine große Hütte im Oberbergtal."
+      }
+    },
+    {
+      "id": "h-schladming-Giglachsee",
+      "source": "Jeziora w Niskich Taurach z łagodnym dojściem.",
+      "translations": {
+        "en": "Lakes in the Low Tauern with a gentle approach.",
+        "it": "Laghi nei Bassi Tauri con un accesso dolce.",
+        "de": "Seen in den Niederen Tauern mit sanftem Zustieg."
+      }
+    },
+    {
+      "id": "h-at-kitzbuhel-Schwarzsee",
+      "source": "Ciepłe jezioro pod Kitzbühel z widokiem na Wilder Kaiser.",
+      "translations": {
+        "en": "A warm lake below Kitzbühel with views of the Wilder Kaiser.",
+        "it": "Un lago tiepido sotto Kitzbühel con vista sul Wilder Kaiser.",
+        "de": "Ein warmer See bei Kitzbühel mit Blick zum Wilden Kaiser."
+      }
+    },
+    {
+      "id": "h-at-kitzbuhel-Hahnenkamm",
+      "source": "Góra nad miastem, znana z trasy Streif.",
+      "translations": {
+        "en": "The mountain above town, known for the Streif run.",
+        "it": "Il monte sopra la città, noto per la pista Streif.",
+        "de": "Der Hausberg, bekannt durch die Streif."
+      }
+    },
+    {
+      "id": "h-wilder-kaiser-Hintersteiner See",
+      "source": "Turkusowe jezioro u stóp Wilder Kaiser.",
+      "translations": {
+        "en": "A turquoise lake at the foot of the Wilder Kaiser.",
+        "it": "Un lago turchese ai piedi del Wilder Kaiser.",
+        "de": "Ein türkisfarbener See am Fuß des Wilden Kaisers."
+      }
+    },
+    {
+      "id": "h-wilder-kaiser-Gruttenhütte",
+      "source": "Wysoko położone schronisko pod skalnymi ścianami.",
+      "translations": {
+        "en": "A high hut beneath the rock walls.",
+        "it": "Un rifugio in quota sotto le pareti rocciose.",
+        "de": "Eine hoch gelegene Hütte unter den Felswänden."
+      }
+    },
+    {
+      "id": "h-achensee-Bärenkopf",
+      "source": "Widokowy szczyt nad Achensee.",
+      "translations": {
+        "en": "A viewpoint summit above the Achensee.",
+        "it": "Una cima panoramica sopra l'Achensee.",
+        "de": "Ein Aussichtsgipfel über dem Achensee."
+      }
+    },
+    {
+      "id": "h-achensee-Rofanspitze",
+      "source": "Szczyt w paśmie Rofan, dostępny od kolejki z Maurach.",
+      "translations": {
+        "en": "A summit in the Rofan range, reached from the Maurach cable car.",
+        "it": "Una cima del Rofan, raggiungibile dalla funivia di Maurach.",
+        "de": "Ein Gipfel im Rofan, erreichbar von der Seilbahn in Maurach."
+      }
+    },
+    {
+      "id": "h-schafberg-Zwölferhorn",
+      "source": "Góra nad St. Gilgen z widokiem na jeziora Salzkammergut.",
+      "translations": {
+        "en": "A mountain above St. Gilgen overlooking the Salzkammergut lakes.",
+        "it": "Un monte sopra St. Gilgen con vista sui laghi del Salzkammergut.",
+        "de": "Ein Berg über St. Gilgen mit Blick auf die Salzkammergutseen."
+      }
+    },
+    {
+      "id": "h-mayrhofen-Olpererhütte",
+      "source": "Schronisko ze słynnym mostem wiszącym nad Schlegeis.",
+      "translations": {
+        "en": "A hut with a famous suspension bridge above the Schlegeis lake.",
+        "it": "Un rifugio con un celebre ponte sospeso sopra lo Schlegeis.",
+        "de": "Eine Hütte mit berühmter Hängebrücke über dem Schlegeisspeicher."
+      }
+    },
+    {
+      "id": "h-at-karwendel-Falkenhütte",
+      "source": "Schronisko pod ścianami Lalidererwände.",
+      "translations": {
+        "en": "A hut beneath the Laliderer walls.",
+        "it": "Un rifugio sotto le pareti Lalidererwände.",
+        "de": "Eine Hütte unter den Lalidererwänden."
+      }
+    },
+    {
+      "id": "h-at-traunsee-Laudachsee",
+      "source": "Leśne jezioro za Grünbergiem.",
+      "translations": {
+        "en": "A forest lake beyond the Grünberg.",
+        "it": "Un lago nel bosco oltre il Grünberg.",
+        "de": "Ein Waldsee hinter dem Grünberg."
+      }
+    },
+    {
+      "id": "h-at-ausseerland-Altausseer See",
+      "source": "Jezioro z łatwą ścieżką dookoła.",
+      "translations": {
+        "en": "A lake with an easy path all around.",
+        "it": "Un lago con un facile sentiero tutt'intorno.",
+        "de": "Ein See mit leichtem Rundweg."
+      }
+    },
+    {
+      "id": "h-at-lienz-Tristacher See",
+      "source": "Kąpielowe jezioro nad Lienzem.",
+      "translations": {
+        "en": "A swimming lake above Lienz.",
+        "it": "Un lago balneabile sopra Lienz.",
+        "de": "Ein Badesee oberhalb von Lienz."
+      }
+    },
+    {
+      "id": "h-at-obergurgl-Langtalereckhütte",
+      "source": "Schronisko w głębi doliny z widokiem na lodowce.",
+      "translations": {
+        "en": "A hut deep in the valley with glacier views.",
+        "it": "Un rifugio in fondo alla valle con vista sui ghiacciai.",
+        "de": "Eine Hütte tief im Tal mit Gletscherblick."
+      }
+    },
+    {
+      "id": "h-at-lech-Körbersee",
+      "source": "Jezioro między Warth a Schröcken, łatwy spacer.",
+      "translations": {
+        "en": "A lake between Warth and Schröcken, an easy walk.",
+        "it": "Un lago tra Warth e Schröcken, passeggiata facile.",
+        "de": "Ein See zwischen Warth und Schröcken, leicht erreichbar."
+      }
+    },
+    {
+      "id": "h-hallstatt-Vorderer Gosausee",
+      "source": "Jezioro z klasycznym widokiem na Dachstein.",
+      "translations": {
+        "en": "A lake with the classic view of the Dachstein.",
+        "it": "Un lago con la classica vista sul Dachstein.",
+        "de": "Ein See mit dem klassischen Dachsteinblick."
+      }
+    },
+    {
+      "id": "h-lauterbrunnen-Oberhornsee",
+      "source": "Wysokie jezioro na końcu doliny Lauterbrunnen.",
+      "translations": {
+        "en": "A high lake at the head of the Lauterbrunnen valley.",
+        "it": "Un lago d'alta quota in fondo alla valle di Lauterbrunnen.",
+        "de": "Ein Bergsee ganz hinten im Lauterbrunnental."
+      }
+    },
+    {
+      "id": "h-saasfee-Längfluh",
+      "source": "Skalna wyspa między lodowcami nad Saas-Fee.",
+      "translations": {
+        "en": "A rocky island between glaciers above Saas-Fee.",
+        "it": "Un'isola di roccia tra i ghiacciai sopra Saas-Fee.",
+        "de": "Eine Felsinsel zwischen Gletschern über Saas-Fee."
+      }
+    },
+    {
+      "id": "h-saasfee-Mattmarksee",
+      "source": "Zbiornik w dolinie Saas z płaską ścieżką dookoła.",
+      "translations": {
+        "en": "A reservoir in the Saas valley with a flat path around it.",
+        "it": "Un bacino nella valle di Saas con un sentiero pianeggiante.",
+        "de": "Ein Stausee im Saastal mit ebenem Rundweg."
+      }
+    },
+    {
+      "id": "h-aletsch-Eggishorn",
+      "source": "Najlepszy punkt widokowy na lodowiec Aletsch.",
+      "translations": {
+        "en": "The finest viewpoint over the Aletsch Glacier.",
+        "it": "Il miglior punto panoramico sul ghiacciaio dell'Aletsch.",
+        "de": "Der beste Aussichtspunkt auf den Aletschgletscher."
+      }
+    },
+    {
+      "id": "h-aletsch-Bettmerhorn",
+      "source": "Szczyt z widokiem na zakręt lodowca.",
+      "translations": {
+        "en": "A summit overlooking the bend of the glacier.",
+        "it": "Una cima affacciata sulla curva del ghiacciaio.",
+        "de": "Ein Gipfel mit Blick auf die Gletscherbiegung."
+      }
+    },
+    {
+      "id": "h-interlaken-Giessbachfälle",
+      "source": "Kaskady spadające do jeziora Brienz.",
+      "translations": {
+        "en": "Cascades falling into Lake Brienz.",
+        "it": "Cascate che scendono nel Lago di Brienz.",
+        "de": "Kaskaden, die in den Brienzersee stürzen."
+      }
+    },
+    {
+      "id": "h-ch-lugano-Monte Boglia",
+      "source": "Szczyt nad Lugano z widokiem na jezioro.",
+      "translations": {
+        "en": "A summit above Lugano overlooking the lake.",
+        "it": "Una cima sopra Lugano con vista sul lago.",
+        "de": "Ein Gipfel über Lugano mit Seeblick."
+      }
+    },
+    {
+      "id": "h-ch-lugano-Monte Lema",
+      "source": "Początek grzbietowego szlaku w stronę Monte Tamaro.",
+      "translations": {
+        "en": "The start of the ridge walk towards Monte Tamaro.",
+        "it": "L'inizio della traversata di cresta verso il Monte Tamaro.",
+        "de": "Ausgangspunkt der Gratwanderung zum Monte Tamaro."
+      }
+    },
+    {
+      "id": "h-ch-moleson-Teysachaux",
+      "source": "Ostry wierzchołek obok Moléson.",
+      "translations": {
+        "en": "A sharp summit next to the Moléson.",
+        "it": "Una cima affilata accanto al Moléson.",
+        "de": "Ein spitzer Gipfel neben dem Moléson."
+      }
+    },
+    {
+      "id": "h-creux-Le Soliat",
+      "source": "Szczyt na krawędzi skalnego amfiteatru.",
+      "translations": {
+        "en": "The summit on the rim of the rock amphitheatre.",
+        "it": "La cima sull'orlo dell'anfiteatro roccioso.",
+        "de": "Der Gipfel am Rand des Felsenkessels."
+      }
+    },
+    {
+      "id": "h-ch-zernez-Lais da Macun",
+      "source": "Płaskowyż z wieloma jeziorkami nad Zernez.",
+      "translations": {
+        "en": "A plateau dotted with small lakes above Zernez.",
+        "it": "Un altopiano costellato di laghetti sopra Zernez.",
+        "de": "Eine Seenplatte oberhalb von Zernez."
+      }
+    },
+    {
+      "id": "h-ch-zinal-Cabane du Petit Mountet",
+      "source": "Schronisko przy morenie lodowca w Zinal.",
+      "translations": {
+        "en": "A hut by the glacier moraine above Zinal.",
+        "it": "Un rifugio presso la morena del ghiacciaio di Zinal.",
+        "de": "Eine Hütte an der Gletschermoräne bei Zinal."
+      }
+    },
+    {
+      "id": "h-ch-sils-Lägh dal Lunghin",
+      "source": "Jezioro u źródeł rzeki Inn.",
+      "translations": {
+        "en": "A lake at the source of the river Inn.",
+        "it": "Un lago alle sorgenti dell'Inn.",
+        "de": "Ein See an der Quelle des Inns."
+      }
+    },
+    {
+      "id": "h-ch-bergun-Lai da Palpuogna",
+      "source": "Jezioro przy drodze na przełęcz Albula.",
+      "translations": {
+        "en": "A lake on the road to the Albula Pass.",
+        "it": "Un lago lungo la strada del passo dell'Albula.",
+        "de": "Ein See an der Straße zum Albulapass."
+      }
+    },
+    {
+      "id": "h-gstaad-Arnensee",
+      "source": "Spokojne jezioro nad Feutersoey.",
+      "translations": {
+        "en": "A quiet lake above Feutersoey.",
+        "it": "Un lago tranquillo sopra Feutersoey.",
+        "de": "Ein ruhiger See oberhalb von Feutersoey."
+      }
     }
   ]
 }
