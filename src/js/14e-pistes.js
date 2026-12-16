@@ -42,6 +42,16 @@ function psLayers() {
     layout: round,
     paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
   });
+  /* odhaczone: lekka błękitna poświata pod linią trasy */
+  ML.addLayer({
+    id: "ps-d",
+    type: "line",
+    source: "ps",
+    minzoom: PS_Z,
+    filter: psDoneFilter(),
+    layout: round,
+    paint: { "line-color": "#7cc4ff", "line-opacity": 0.55, "line-width": w(6, 12, 22) }
+  });
   ML.addLayer({
     id: "ps-r",
     type: "line",
@@ -120,42 +130,45 @@ async function psLoad() {
   if (sig !== PS.sig || !ML || !ML.getSource("ps")) return;
   ML.getSource("ps").setData({ type: "FeatureCollection", features: parts.flat() });
 }
-/* „kolorowanie” przejechanych tras (dla zabawy, nic się nie liczy): przy włączonym pędzlu przejechane bledną */
+/* „odhaczone trasy” (dla zabawy, nic się nie liczy): włączane z menu ⋮ ośrodka, odhaczone mają lekką poświatę */
 let psPaint = false;
-function psFade() {
-  if (!ML || !ML.getLayer("ps-r")) return;
-  const op = psPaint && MODE === "w" ? ["case", ["in", ["coalesce", ["get", "k"], ""], ["literal", Object.keys(RUNS)]], 0.2, 1] : 1;
-  ML.setPaintProperty("ps-r", "line-opacity", op);
-  ML.setPaintProperty("ps-c", "line-opacity", op);
+const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI"]; /* jak ALPS w tools/pistes.py */
+const psCan = r =>
+  !!ML &&
+  !RO &&
+  MODE === "w" &&
+  String(r.c)
+    .split(",")
+    .some(c => PS_CC.includes(c));
+const psDoneFilter = () => ["in", ["coalesce", ["get", "k"], ""], ["literal", Object.keys(RUNS)]];
+function psStart(r) {
+  psPaint = true;
+  psBrush();
+  ML.flyTo({ center: [r.x, r.y], zoom: Math.max(ML.getZoom(), 12.3), duration: 900 });
+  toast(tr("Stukaj w trasy, którymi już jechałeś"));
 }
 function psBrush() {
   if (!ML) return;
-  let b = document.getElementById("psbrush");
+  if (MODE !== "w") psPaint = false;
+  let b = document.getElementById("psdone");
   if (!b) {
+    if (!psPaint) return;
     b = document.createElement("button");
-    b.id = "psbrush";
+    b.id = "psdone";
     b.type = "button";
-    b.textContent = "🖌️";
-    b.title = tr("Zaznacz przejechane trasy");
-    b.setAttribute("aria-label", b.title);
     b.onclick = e => {
       e.stopPropagation();
-      psPaint = !psPaint;
+      psPaint = false;
       psBrush();
-      if (psPaint) toast(tr("Stukaj w trasy, którymi już jechałeś"));
     };
     ML.getContainer().appendChild(b);
   }
-  const can = !RO && MODE === "w" && ML.getZoom() >= PS_Z && !!ML.getLayer("ps-r") && ML.queryRenderedFeatures({ layers: ["ps-r"] }).some(f => f.properties.k);
-  if (!can && MODE !== "w") psPaint = false;
-  b.hidden = !can;
-  b.setAttribute("aria-pressed", psPaint);
-  psFade();
+  b.textContent = "✓ " + tr("Gotowe");
+  b.hidden = !psPaint;
 }
 /* true = stuknięcie zużyte przez pędzel */
 function psTap(pt) {
-  const b = document.getElementById("psbrush");
-  if (!psPaint || !b || b.hidden) return false;
+  if (!psPaint || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
   const f = ML.queryRenderedFeatures(
     [
       [pt.x - 11, pt.y - 11],
@@ -168,7 +181,7 @@ function psTap(pt) {
     if (RUNS[k]) delete RUNS[k];
     else RUNS[k] = 1;
     scheduleSave();
-    psFade();
+    ML.setFilter("ps-d", psDoneFilter());
   }
   return true;
 }
