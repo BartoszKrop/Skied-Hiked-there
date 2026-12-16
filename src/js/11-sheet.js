@@ -387,14 +387,15 @@ function pisteTile(r) {
       .map((n, k) => {
         if (!n) return "";
         const L = Math.max(n - g, 0.1),
-          o = 25 - cum;
+          o = 25 - cum,
+          an = ((cum + n / 2) / 100) * 2 * Math.PI - Math.PI / 2;
         cum += n;
-        return `<circle class="s${k}" r="15.9155" cx="21" cy="21" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${o}"/>`;
+        return `<circle class="s${k}" r="15.9155" cx="22" cy="22" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${o}"/>${
+          n >= 6 ? `<text x="${(22 + 15.9155 * Math.cos(an)).toFixed(2)}" y="${(22 + 15.9155 * Math.sin(an)).toFixed(2)}">${n}%</text>` : ""
+        }`;
       })
       .join("");
-  return `<div class="pst"><svg class="pdn" viewBox="0 0 42 42" aria-hidden="true">${seg}</svg><div class="pl">${p
-    .map((n, k) => (n ? `<span><i class="sb${k}"></i>${n}%</span>` : ""))
-    .join("")}</div></div>`;
+  return `<div class="pst"><svg class="pdn" viewBox="0 0 44 44" aria-hidden="true">${seg}</svg></div>`;
 }
 function renderSheet() {
   setTimeout(() => $("trvmap") && trvMap(), 0);
@@ -557,7 +558,7 @@ function renderSheet0() {
   let body = "",
     top = "";
   if (!v) {
-    top = `<div class="two" style="margin:4px 0 12px"><button class="btn ok" id="sadd">✓ Byłem</button><button class="btn warn" id="splan">${IC.cal} Planuję</button></div>`;
+    top = `<div class="two" style="margin:16px 0 12px"><button class="btn ok" id="sadd">✓ Byłem</button><button class="btn warn" id="splan">${IC.cal} Planuję</button></div>`;
   } else {
     const seg = `<div class="seg" id="sstat" style="margin:4px 0 2px"><button data-s="v" class="${v.s === "v" ? "on" : ""}">✓ Byłem</button><button data-s="p" class="${v.s === "p" ? "on" : ""}">${IC.cal} Planuję</button></div>`;
     let mid = "";
@@ -595,7 +596,7 @@ function renderSheet0() {
     t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
   $("sheet").classList.toggle("trv", trvOn);
   $("sheet").innerHTML = `<div class="grab"></div>${trvOn ? trvHead(r, v, TRV.i) : ""}
-    ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c
+    ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}" style="--tl:${r.n.length}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c
       .split(",")
       .map(c => esc(cname(c)))
       .join(
