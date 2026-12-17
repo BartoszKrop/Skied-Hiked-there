@@ -47,6 +47,18 @@ function rcptShares(items, total) {
   return sh;
 }
 
+// inicjały do kółek: pierwsza litera, a przy powtórce tyle liter, żeby się różniły
+function rcptInitials(ppl) {
+  const nm = ppl.map(p => String(p).replace(/^@/, "").toLowerCase());
+  return nm.map((n, i) => {
+    let k = 1;
+    while (k < 3 && nm.some((o, j) => j !== i && o.slice(0, k) === n.slice(0, k))) k++;
+    // te same trzy litery (np. test1, test2): pierwsza i ostatnia
+    if (nm.some((o, j) => j !== i && o.slice(0, k) === n.slice(0, k))) return n.charAt(0).toUpperCase() + n.slice(-1);
+    return n.charAt(0).toUpperCase() + n.slice(1, k);
+  });
+}
+
 // podpina przycisk i listę pozycji; ppl = [] dla wyjazdu bez współdzielenia
 function rcptWire(root, ppl) {
   const btn = root.querySelector("#rcbtn");
@@ -55,6 +67,7 @@ function rcptWire(root, ppl) {
     list = root.querySelector("#rclist"),
     total = () => parseFloat(String($("qca").value).replace(",", "."));
   let items = [];
+  const ini = rcptInitials(ppl);
   const num = v => Math.round((parseFloat(String(v).replace(",", ".")) || 0) * 100) / 100,
     money = v => v.toFixed(2).replace(".", ",");
   // suma pozycji inna niż kwota: rabat, napiwek albo błąd odczytu – zawsze to pokazujemy
@@ -85,19 +98,36 @@ function rcptWire(root, ppl) {
   const addRow = it => {
     const row = document.createElement("div");
     row.className = "rcit";
-    row.innerHTML = `<div class="rchd"><input class="lin rcn" maxlength="60" placeholder="${esc(tr("Nazwa pozycji"))}" value="${esc(it.n)}"><input class="lin rca" inputmode="decimal" placeholder="0" aria-label="${esc(tr("Cena"))}" value="${it.a ? money(it.a) : ""}"><button type="button" class="rcx" aria-label="${esc(tr("Usuń pozycję"))}">×</button></div>${ppl.length > 1 ? `<div class="tspl">${ppl.map(p => `<label style="--pc:${pc(p)}"><input type="checkbox" value="${esc(p)}" ${it.who.includes(p) ? "checked" : ""}> ${pn(p)}</label>`).join("")}</div>` : ""}`;
+    row.innerHTML = `<div class="rchd"><input class="lin rcn" maxlength="60" placeholder="${esc(tr("Nazwa pozycji"))}" value="${esc(it.n)}"><input class="lin rca" inputmode="decimal" placeholder="0" aria-label="${esc(tr("Cena"))}" value="${it.a ? money(it.a) : ""}"><button type="button" class="rcx" aria-label="${esc(tr("Usuń pozycję"))}">×</button></div>${ppl.length > 1 ? `<div class="rcwho">${ppl.map((p, i) => `<button type="button" class="rcdot" style="--pc:${pc(p)}" data-p="${esc(p)}" title="@${esc(p)}" aria-label="@${esc(p)}">${esc(ini[i])}</button>`).join("")}<button type="button" class="rcall">${tr("Wszyscy")}</button></div>` : ""}`;
+    const dots = [...row.querySelectorAll(".rcdot")],
+      paint = () => {
+        dots.forEach(d => d.setAttribute("aria-pressed", it.who.includes(d.dataset.p)));
+        const all = row.querySelector(".rcall");
+        if (all) all.setAttribute("aria-pressed", it.who.length === ppl.length);
+        row.classList.toggle("none", ppl.length > 1 && !it.who.length);
+      };
+    dots.forEach(
+      d =>
+        (d.onclick = () => {
+          const p = d.dataset.p;
+          it.who = it.who.includes(p) ? it.who.filter(q => q !== p) : ppl.filter(q => q === p || it.who.includes(q));
+          paint();
+          apply();
+        })
+    );
+    // „Wszyscy”: zaznacza wszystkich, a gdy już są – czyści, żeby łatwo wybrać jedną osobę
+    if (dots.length)
+      row.querySelector(".rcall").onclick = () => {
+        it.who = it.who.length === ppl.length ? [] : ppl.slice();
+        paint();
+        apply();
+      };
+    paint();
     row.querySelector(".rcn").oninput = e => (it.n = e.target.value);
     row.querySelector(".rca").oninput = e => {
       it.a = Math.max(0, num(e.target.value));
       changed();
     };
-    row.querySelectorAll("input[type=checkbox]").forEach(
-      x =>
-        (x.onchange = () => {
-          it.who = [...row.querySelectorAll("input:checked")].map(c => c.value);
-          apply();
-        })
-    );
     row.querySelector(".rcx").onclick = () => {
       items.splice(items.indexOf(it), 1);
       row.remove();
