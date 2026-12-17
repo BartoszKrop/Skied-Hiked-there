@@ -42,5 +42,5 @@
 - Przebiegi na dużej mapie: warstwy `hk-c`/`hk-l` (od zoomu 11) z `TRASY`; pojawią się same po imporcie tras.
 - Z bliska (lato) kropka huba znika, gdy hub ma choć jeden punkt z `ll`.
 - Zimowe trasy (`14e-pistes.js`, od zoomu 9): linie z `pistes/<x>_<y>.json` (kafelki 0.25°), które z danych OpenSkiMap/OSM robi `tools/pistes.py` w GitHub Actions (`pistes.yml`, raz w miesiącu i po zmianie skryptu; po dodaniu ośrodków uruchomić ręcznie). Katalogu `pistes/` nie edytować.
-- Zima z bliska ma w podkładzie las, rzeki, drogi i budynki (`winterNear`), teren do zoomu 13. Nasze warstwy trzyma na wierzchu `mlRaise` (lista `ML_TOP`; nową warstwę dopisz).
+- Zima z bliska ma w podkładzie rzeki, drogi i budynki (`winterNear`; lasów nie ma nigdzie, a w podkładzie szczegółowym drogi, kolej i parki dopiero od z10, `hkClean`), teren do zoomu 13. Nasze warstwy trzyma na wierzchu `mlRaise` (lista `ML_TOP`; nową warstwę dopisz).
 - Odhaczone trasy (kraje alpejskie i PL, `ALPS` w `tools/pistes.py` i `PS_CC`): menu ⋮ ośrodka (zima) → `psStart(r)` (albo przytrzymanie trasy, `psHoldBind`), stuknięcie w trasę zapisuje `RUNS[ośrodek|numer|kolor]` (`profiles.data.runs`), przycisk „Gotowe” kończy; poświata `ps-d` widoczna tylko w tym trybie. Nic nie liczy i nie zmienia wizyt.

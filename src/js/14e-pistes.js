@@ -8,14 +8,6 @@ function winterNear(light) {
   const base = { source: "omt", minzoom: 10.4 },
     w = (a, b) => ["interpolate", ["linear"], ["zoom"], 10.4, a, 15, b];
   return [
-    {
-      ...base,
-      id: "w-wood",
-      type: "fill",
-      "source-layer": "landcover",
-      filter: ["==", ["get", "class"], "wood"],
-      paint: { "fill-color": light ? "#8fa9ae" : "#2b4a52", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10.4, 0, 11.4, 0.45] }
-    },
     { ...base, id: "w-river", type: "line", "source-layer": "waterway", paint: { "line-color": light ? "#86b3dc" : "#22608c", "line-width": w(0.6, 2) } },
     {
       ...base,

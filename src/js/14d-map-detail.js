@@ -660,6 +660,11 @@ function hkClean(st) {
     const k = /casing/.test(l.id) ? 1.8 : 1;
     l.paint = { ...l.paint, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.8 * k, 14, 1.4 * k, 20, 10 * k] };
   });
+  /* z daleka bez zbędnych rzeczy: lasów nie ma wcale, drogi i kolej dopiero od 10, parki też */
+  st.layers = st.layers.filter(l => !/(^|_)wood($|_)/.test(l.id));
+  st.layers.forEach(l => {
+    if (/^(transportation|park)$/.test(l["source-layer"] || "") && !/path/.test(l.id)) l.minzoom = Math.max(l.minzoom || 0, 10);
+  });
   if (!mlDet.on) return;
   const names = hkNames();
   if (!names.length) return;
