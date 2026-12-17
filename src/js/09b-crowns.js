@@ -220,7 +220,7 @@ function crHikeDone(hub, name) {
   const r = byIdS[hub],
     v = (MODE === "s" ? visits : sVisits)[hub];
   if (!r || !v || !v.done) return false;
-  return r.hikes.some((h, i) => h.n === name && !h.del && v.done[i]);
+  return r.hikes.some((h, i) => hkIs(h, name) && !h.del && v.done[i]);
 }
 
 function crPg(a, b, lab) {
@@ -233,7 +233,7 @@ function crownCard(title, sub, L0) {
   const L = L0.map(([n, m, pas, ln]) => {
     /* klik w szczyt: strona odhaczonego szlaku, a gdy żadnego – pierwszego z listy */
     const [hub, name] = ln.find(x => crHikeDone(x[0], x[1])) || ln.find(x => byIdS[x[0]]) || ln[0] || ["", ""];
-    const hi = byIdS[hub] ? byIdS[hub].hikes.findIndex(h => h.n === name && !h.del) : -1;
+    const hi = byIdS[hub] ? byIdS[hub].hikes.findIndex(h => hkIs(h, name) && !h.del) : -1;
     return { n, m, pas, hub, hi, ok: ln.some(x => crHikeDone(x[0], x[1])) };
   });
   const got = L.filter(x => x.ok).length;

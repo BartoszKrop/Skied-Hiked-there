@@ -694,7 +694,7 @@ function openAddSummer(q, rr) {
         renderAll();
         /* od razu na stronę dodanego, żeby było widać, że jest */
         openSheet(place.id);
-        const k = place.hikes.findIndex(z => !z.del && z.n === h.n);
+        const k = place.hikes.findIndex(z => !z.del && hkIs(z, h.n));
         if (k >= 0) goHike(place.id, k, true);
         toast(tr(k >= 0 ? "Dodano ✓" : "Nie udało się:"));
         return;

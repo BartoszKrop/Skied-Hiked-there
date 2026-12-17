@@ -29,6 +29,7 @@ function setStatus(id, st) {
   }
 }
 /* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */
+const hkIs = (h, n) => h.n === n || h.on === n; /* nazwa obecna albo stara (zapisane listy, wyjazdy) */
 const isLink = h => !!(h.rt && !h.own); /* połączenie „A – B”; szlak z własną nazwą (`own`) liczy się jak punkt */
 /* Mapy szlaków pokazują tylko punkty (i szlaki z własną nazwą). Połączenia „A – B” nie mają jeszcze przebiegu,
    więc kropka nic by nie mówiła. Gdy będą trasy (linie w src/trasy.json): MAP_LINKS = true i rysować linię zamiast pinezki. */

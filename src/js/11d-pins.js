@@ -185,7 +185,7 @@ ${
     map.easeTo({ center: ll, zoom: Math.max(map.getZoom(), 12.5), duration: 300 });
   };
   /* propozycja z Colaba (jeśli jest) zawsze pierwsza */
-  const fromFile = PINS.file.filter(x => x.hub === r.id && x.n === h.n).map(x => ({ ll: x.ll, name: "Colab: " + (x.match || x.n), type: x.type }));
+  const fromFile = PINS.file.filter(x => x.hub === r.id && hkIs(h, x.n)).map(x => ({ ll: x.ll, name: "Colab: " + (x.match || x.n), type: x.type }));
   const search = async () => {
     let found = [];
     try {

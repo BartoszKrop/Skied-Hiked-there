@@ -174,7 +174,7 @@ async function finishTrip(t) {
       its
         .filter(i => i.p === pid)
         .forEach(i => {
-          const k = (r.hikes || []).findIndex(h => h.n === i.n);
+          const k = (r.hikes || []).findIndex(h => hkIs(h, i.n));
           if (k >= 0 && !e.done[k]) {
             e.done[k] = 1;
             delete e.hp[k];

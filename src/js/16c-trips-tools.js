@@ -179,7 +179,7 @@ async function tripToProfile(t) {
   done.forEach(i => {
     const r = byIdS[i.p];
     if (!r) return;
-    const idx = (r.hikes || []).findIndex(h => h.n === i.n);
+    const idx = (r.hikes || []).findIndex(h => hkIs(h, i.n));
     if (idx < 0) return;
     let v = sVisits[i.p];
     if (!v) {

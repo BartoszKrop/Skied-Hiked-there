@@ -398,7 +398,7 @@ function rtFromPlan(P) {
     .slice()
     .sort((a, b) => a.day - b.day)
     .forEach(i => {
-      const h = r.hikes.find(k => k.n === i.n);
+      const h = r.hikes.find(k => hkIs(k, i.n));
       (h && h.rt ? h.rt : h ? [h.on || h.n] : []).forEach(k => {
         if (rtFind(r, k) && p[p.length - 1] !== k) p.push(k);
       });

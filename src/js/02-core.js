@@ -206,6 +206,13 @@ function applyExtra(rows) {
             if (p && p.length === 2) h.ll = p;
           });
         }
+        /* wybór zdjęć przez admina: ukryte i przypięte pliki Commons */
+        if (!w && d.ph && r.hikes) {
+          r.hikes.forEach(h => {
+            const p = d.ph[h.on || h.n];
+            if (p) h.ph = p;
+          });
+        }
         if (!w && d.editHikes && r.hikes) {
           r.hikes.forEach(h => {
             const e = d.editHikes[h.on || h.n];

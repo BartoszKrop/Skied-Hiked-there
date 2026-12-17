@@ -509,7 +509,7 @@ function renderSheet0() {
           const tkBtns = RO
             ? ""
             : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
-          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${h.hm ? `<span class="hkti">▲ ${h.hm} m</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
           const hd = descTr(h.o),
             descH =
               (h.rt
@@ -526,7 +526,7 @@ function renderSheet0() {
           if (trvOn && !RO) {
             const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
             const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h)}</div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i)}</div></div>`;
           }
           return (
             sh +
@@ -1290,7 +1290,7 @@ function trvHead(r, v, i) {
     L = hikeOrder(r).filter(k => !r.hikes[k].del),
     pos = L.indexOf(i),
     dfi = Math.max(0, DIFF.indexOf(h.d)),
-    hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
+    hgt = h.hm || (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
     CT = { j: "Jezioro", w: "Wodospad", k: "Kanion / skały", p: "Park narodowy" },
     q = RATEH[r.id] && RATEH[r.id][i],
     pill = (t, c = "", ti = "") => `<span class="trvp ${c}"${ti ? ` title="${ti}"` : ""}>${t}</span>`;
@@ -1389,12 +1389,13 @@ function trvOthers(r, v, i, L) {
 const TRVPH = new Map(),
   TRVPH_OK = new Map(),
   TRVPH_X = new Map();
-const trvPhotoBox = h => {
+const trvPhotoBox = (h, i) => {
   if (!(h.ll && h.ll.length === 2)) return "";
   /* nazwy do szukania: bez wysokości w nawiasie i słów typu „pętla”; „A – B” to dwie nazwy */
   const names = [
     ...new Set(
-      [h.n, h.on]
+      /* stara nazwa bywa drugim językiem w nawiasie („Zelené pleso”, „5-Seenweg”) – też do szukania */
+      [h.n, h.on, h.on && h.on !== h.n && (h.on.match(/\(([^)–,]{5,})\)/) || [])[1]]
         .filter(Boolean)
         .flatMap(n =>
           n
@@ -1406,7 +1407,7 @@ const trvPhotoBox = h => {
         .filter(n => n.length > 2)
     )
   ].slice(0, 3);
-  return `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" data-n="${esc(names.join("|"))}" hidden></div>`;
+  return `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" data-n="${esc(names.join("|"))}" data-i="${i}" hidden></div>`;
 };
 /* czego nie pokazywać: przyroda z bliska, tablice i mapy, pojazdy, wnętrza, portrety, stare zdjęcia (po tytule i kategoriach Commons) */
 const TRVPH_JUNK =
@@ -1433,31 +1434,57 @@ const trvFiles = q =>
     "commons.wikimedia.org",
     `${q}&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=330&iiextmetadatafilter=Artist%7CLicenseShortName%7CCategories`
   );
-/* zdjęcie główne artykułu Wikipedii o tym miejscu (często najlepsze ujęcie, nawet bez geotagu) */
-function trvLead(lang, lat, lon, names) {
+/* artykuły Wikipedii o tym miejscu (po nazwie, w promieniu 3 km) */
+function trvHits(lang, lat, lon, names) {
   return trvWiki(
     lang + ".wikipedia.org",
-    `generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=3000&ggslimit=30&prop=pageimages&piprop=name&pilimit=30`
+    `generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=3000&ggslimit=30&prop=pageimages%7Cpageprops&piprop=name&pilimit=30&ppprop=wikibase_item`
   ).then(pages => {
-    const want = names.map(trvNorm),
-      hit = pages.filter(x => {
-        const t = trvNorm(x.title).replace(/\s*\([^)]*\)/g, "");
-        return x.pageimage && want.some(n => t === n || (t.length > 5 && n.includes(t)) || (n.length > 5 && t.includes(n)));
-      });
-    return hit.length ? trvFiles("titles=" + encodeURIComponent(hit.map(x => "File:" + x.pageimage).join("|"))) : [];
+    const want = names.map(trvNorm);
+    return pages.filter(x => {
+      const t = trvNorm(x.title).replace(/\s*\([^)]*\)/g, "");
+      return want.some(n => t === n || (t.length > 5 && n.includes(t)) || (n.length > 5 && t.includes(n)));
+    });
   });
 }
-function trvPhotoList(key, ll, names) {
+/* zdjęcia główne tych artykułów (często najlepsze ujęcie, nawet bez geotagu) */
+const trvLead = hits =>
+  hits.then(H => {
+    const f = H.filter(x => x.pageimage).map(x => "File:" + x.pageimage);
+    return f.length ? trvFiles("titles=" + encodeURIComponent(f.join("|"))) : [];
+  });
+/* kategoria tego miejsca na Commons (Wikidata P373): pliki przypisane do niego przez ludzi */
+const trvCat = (a, b) =>
+  Promise.all([a, b]).then(([x, y]) => {
+    const ids = [...new Set([...x, ...y].map(p => p.pageprops && p.pageprops.wikibase_item).filter(Boolean))].slice(0, 3);
+    if (!ids.length) return [];
+    return fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids=${ids.join("%7C")}`)
+      .then(res => {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      })
+      .then(j => {
+        const c = Object.values(j.entities || {})
+          .map(e => ((((e.claims || {}).P373 || [])[0] || {}).mainsnak || {}).datavalue)
+          .find(Boolean);
+        return c ? trvFiles("generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle=" + encodeURIComponent("Category:" + c.value)) : [];
+      });
+  });
+function trvPhotoList(key, ll, names, top) {
   if (TRVPH.has(key)) return TRVPH.get(key);
   const [lon, lat] = ll.split(",");
   const plain = html => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").trim();
-  /* [zapytanie, waga]: artykuł o miejscu > nazwa miejsca w opisie zdjęcia w okolicy > cokolwiek spod pinezki */
+  const pl = trvHits("pl", lat, lon, names),
+    en = trvHits("en", lat, lon, names);
+  /* [zapytanie, waga]: przypięte przez admina > artykuł > kategoria miejsca > nazwa w opisie > cokolwiek spod pinezki */
   const asks = [
-    [trvLead("pl", lat, lon, names), 100],
-    [trvLead("en", lat, lon, names), 90],
+    [trvLead(pl), 100],
+    [trvLead(en), 90],
+    [trvCat(pl, en), 70],
     ...names.map(n => [trvFiles("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(`nearcoord:3km,${lat},${lon} "${n}"`)), 50]),
     [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0]
   ];
+  if (top.length) asks.push([trvFiles("titles=" + encodeURIComponent(top.join("|"))), 1000]);
   const p = Promise.allSettled(asks.map(a => a[0])).then(res => {
     const seen = new Map();
     res.forEach((r, q) => {
@@ -1467,16 +1494,17 @@ function trvPhotoList(key, ll, names) {
         if (!x || x.mime !== "image/jpeg" || !x.thumburl) return;
         const m = x.extmetadata || {},
           cats = (m.Categories && m.Categories.value) || "";
-        if (TRVPH_JUNK.test(`${pg.title} ${cats}`.replace(/[_|]/g, " "))) return;
+        if (asks[q][1] < 1000 && TRVPH_JUNK.test(`${pg.title} ${cats}`.replace(/[_|]/g, " "))) return;
         const score =
           asks[q][1] +
           (x.width > x.height ? 20 : 0) +
           (/\b(views?|panoramas?|landscapes?|mountains?|lakes?|waterfalls?|valleys?|peaks?|summits?)\b/i.test(cats) ? 10 : 0) -
           k / 10;
-        const old = seen.get(x.descriptionurl);
+        const old = seen.get(pg.title);
         if (old && old.score >= score) return;
         const author = plain(m.Artist && m.Artist.value);
-        seen.set(x.descriptionurl, {
+        seen.set(pg.title, {
+          t: pg.title,
           score,
           author,
           src: x.thumburl,
@@ -1485,31 +1513,81 @@ function trvPhotoList(key, ll, names) {
         });
       });
     });
-    /* najwyżej 3 od jednego autora, żeby pasek nie był serią niemal takich samych ujęć */
-    const per = {},
-      out = [...seen.values()]
-        .sort((a, b) => b.score - a.score)
-        .filter(x => !x.author || (per[x.author] = (per[x.author] || 0) + 1) <= 3)
-        .slice(0, 8);
     const full = res.every(r => r.status === "fulfilled");
     if (!full) TRVPH.delete(key);
-    return { list: out, full };
+    return { list: [...seen.values()].sort((a, b) => b.score - a.score), full };
   });
   TRVPH.set(key, p);
   return p;
 }
+/* wybór admina + najwyżej 3 od jednego autora, żeby pasek nie był serią niemal takich samych ujęć */
+function trvPick(list, ph) {
+  const hide = new Set(ph.hide || []),
+    top = ph.top || [],
+    by = new Map(list.map(x => [x.t, x])),
+    per = {};
+  return top
+    .map(t => by.get(t))
+    .filter(Boolean)
+    .concat(list.filter(x => !top.includes(x.t) && !hide.has(x.t) && (!x.author || (per[x.author] = (per[x.author] || 0) + 1) <= 3)))
+    .slice(0, 8);
+}
 function trvPhotos() {
   const el = document.querySelector("#sheet .trvph");
   if (!el) return;
+  const r = byId[curId],
+    h = r && r.hikes[+el.dataset.i];
+  if (!h) return;
   const ll = el.dataset.ll,
-    key = ll + "|" + el.dataset.n,
-    draw = L => {
-      if (!el.isConnected || !L.length) return;
-      el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons</div><div class="trvphr">${L.map(
-        x =>
-          `<a target="_blank" rel="noopener" href="${esc(x.page)}" title="${esc(x.by)}"><img loading="lazy" alt="" src="${esc(x.src)}"><span>${esc(x.by)}</span></a>`
+    ph = () => h.ph || {},
+    top = ph().top || [],
+    key = ll + "|" + el.dataset.n + "|" + top.join("|"),
+    draw = list => {
+      if (!el.isConnected) return;
+      const L = trvPick(list, ph()),
+        adm = !!store.admin,
+        nHide = (ph().hide || []).length;
+      if (!L.length && !(adm && nHide)) return void (el.hidden = true);
+      el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons${adm && nHide ? ` · <button type="button" class="trvphu">Przywróć ukryte (${nHide})</button>` : ""}</div><div class="trvphr">${L.map(
+        (x, k) =>
+          `<div class="trvphc"><button type="button" class="trvphi" data-k="${k}" title="${esc(x.by)}"><img loading="lazy" alt="" src="${esc(x.src)}"></button><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.by || "Commons")}</a>${
+            adm
+              ? `<div class="trvpha"><button type="button" data-a="top" data-k="${k}" class="${(ph().top || []).includes(x.t) ? "on" : ""}">★ Na początek</button><button type="button" data-a="hide" data-k="${k}">✕ Ukryj</button></div>`
+              : ""
+          }</div>`
       ).join("")}</div>`;
       el.hidden = false;
+      el.querySelectorAll(".trvphi").forEach(b => (b.onclick = () => trvZoom(L, +b.dataset.k)));
+      const save = async change => {
+        const k = h.on || h.n,
+          old = ph(),
+          next = change({ hide: [...(old.hide || [])], top: [...(old.top || [])] });
+        try {
+          await ovrApply(r, "s", d => {
+            d.ph = Object.assign({}, d.ph, { [k]: next });
+            return d;
+          });
+          h.ph = next;
+          draw(list);
+        } catch (e) {
+          toast("Nie udało się zapisać: " + String((e && e.message) || e).slice(0, 60));
+        }
+      };
+      el.querySelectorAll(".trvpha button").forEach(
+        b =>
+          (b.onclick = () => {
+            const t = L[+b.dataset.k].t;
+            save(n => {
+              const was = n.top.includes(t);
+              n.top = n.top.filter(x => x !== t);
+              if (b.dataset.a === "hide") n.hide.push(t);
+              else if (!was) n.top.push(t);
+              return n;
+            });
+          })
+      );
+      const undo = el.querySelector(".trvphu");
+      if (undo) undo.onclick = () => save(n => ((n.hide = []), n));
       /* przebudowa karty (np. „Byłem”) nie cofa przewiniętego paska */
       const row = el.lastElementChild;
       row.scrollLeft = TRVPH_X.get(key) || 0;
@@ -1517,10 +1595,49 @@ function trvPhotos() {
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
-    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean)).then(({ list, full }) => {
+    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean), top).then(({ list, full }) => {
       if (full && list.length) TRVPH_OK.set(key, list);
       draw(list);
     });
+}
+/* podgląd na cały ekran: strzałki, przesunięcie palcem, Esc */
+function trvZoom(L, k) {
+  const box = document.createElement("div");
+  box.className = "trvz";
+  const shut = () => {
+      box.remove();
+      removeEventListener("keydown", key, true);
+      removeEventListener("popstate", shut);
+    },
+    go = d => {
+      k = (k + d + L.length) % L.length;
+      show();
+    },
+    key = e => {
+      if (!["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.stopPropagation();
+      if (e.key === "Escape") shut();
+      else go(e.key === "ArrowLeft" ? -1 : 1);
+    },
+    show = () => {
+      const x = L[k];
+      box.innerHTML = `<button type="button" class="trvzx" aria-label="Zamknij">✕</button><button type="button" class="trvzl" aria-label="‹">‹</button><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.t.replace(/^File:/, ""))}?width=1600"><button type="button" class="trvzr" aria-label="›">›</button><a target="_blank" rel="noopener" href="${esc(x.page)}">${k + 1} / ${L.length} · ${esc(x.by || "Commons")}</a>`;
+      box.querySelector(".trvzx").onclick = shut;
+      box.querySelector(".trvzl").onclick = () => go(-1);
+      box.querySelector(".trvzr").onclick = () => go(1);
+    };
+  let x0 = null;
+  box.ontouchstart = e => (x0 = e.touches[0].clientX);
+  box.ontouchend = e => {
+    const d = x0 === null ? 0 : e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(d) > 50) go(d > 0 ? -1 : 1);
+  };
+  box.onclick = e => e.target === box && shut();
+  addEventListener("keydown", key, true);
+  addEventListener("popstate", shut);
+  show();
+  document.body.appendChild(box);
 }
 async function trvMap() {
   const box = $("trvmap");

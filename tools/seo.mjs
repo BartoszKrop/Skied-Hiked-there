@@ -247,7 +247,7 @@ export function buildSeo() {
       const td = h.o || `${h.n}: szlak w miejscu ${p.n} (${where}).`;
       const tit = `${h.n} – szlak${h.d ? ", " + h.d : ""}${h.t ? ", " + h.t : ""} | ${p.n} | Mountained`;
       const oth = T.filter(x => x !== h).sort((a, b) => (a.d === h.d ? 0 : 1) - (b.d === h.d ? 0 : 1) || a.no - b.no).slice(0, 8);
-      const hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
+      const hgt = h.hm || (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
         CATN = { j: "Jezioro", w: "Wodospad", k: "Kanion / formacja skalna", p: "Park narodowy" },
         nm = p.n.replace(/\s*\([^)]*\)/g, "").trim(),
         q = encodeURIComponent(h.n.replace(/\s*\([^)]*\)/g, "") + " " + nm),

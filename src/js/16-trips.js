@@ -233,7 +233,7 @@ const tripHike = it => {
   if (it.custom) return { r: undefined, h: undefined };
   if (it.m === "w") return { r: byIdW[it.p], h: undefined };
   const r = byIdS[it.p];
-  const h = r && (r.hikes || []).find(z => z.n === it.n && !z.del);
+  const h = r && (r.hikes || []).find(z => hkIs(z, it.n) && !z.del);
   return { r, h };
 };
 const unitT = (t, n) => (t && t.mode === "w" ? plur(n, "ośrodek", "ośrodki", "ośrodków") : plur(n, "szlak", "szlaki", "szlaków"));
