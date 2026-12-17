@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
   const image = typeof b.image === "string" ? b.image : "";
   if (!image || image.length > 4_000_000) return out({ error: "Brak zdjęcia albo jest za duże." });
 
-  let status = 0;
+  let limit = false;
   for (const model of MODELS) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
         generationConfig: { responseMimeType: "application/json" },
       }),
     });
-    status = r.status;
+    limit ||= r.status === 429;
     const j = await r.json().catch(() => ({}));
     const text = (j.candidates?.[0]?.content?.parts || []).map((p: { text?: string; thought?: boolean }) => (p.thought ? "" : p.text || "")).join("").trim();
     try {
@@ -65,5 +65,5 @@ Deno.serve(async (req) => {
       console.error(model, r.status, String(e));
     }
   }
-  return out({ error: status === 429 ? "Darmowy limit wyczerpany, spróbuj później." : "Nie udało się odczytać paragonu, spróbuj jeszcze raz." });
+  return out({ error: limit ? "Skończył się darmowy limit Gemini. Spróbuj później albo wpisz kwotę ręcznie." : "Nie udało się odczytać paragonu, spróbuj jeszcze raz." });
 });
