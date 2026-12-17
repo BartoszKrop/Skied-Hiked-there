@@ -64,11 +64,13 @@ function renderTiers() {
     .join("")}</select></div></div>`;
   $("tiers").innerHTML =
     reg +
-    (vis.length
-      ? `<div class="hint">${W ? "Przytrzymaj miejsce i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły." : "Przytrzymaj szlak i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły."}</div>`
-      : `<div class="empty">${W ? 'Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.' : 'Oznacz kilka szlaków jako "Byłem", a potem ułożysz je tutaj w tier listę.'}</div>`) +
+    (RO
+      ? "" /* cudzy ranking: bez instrukcji układania */
+      : vis.length
+        ? `<div class="hint">${W ? "Przytrzymaj miejsce i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły." : "Przytrzymaj szlak i przeciągnij do wybranego tieru (S–D). Z powrotem na dół, żeby zdjąć tier. Dotknięcie otwiera szczegóły."}</div>`
+        : `<div class="empty">${W ? 'Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.' : 'Oznacz kilka szlaków jako "Byłem", a potem ułożysz je tutaj w tier listę.'}</div>`) +
     rows +
-    (vis.length
+    (vis.length && !RO /* cudzy ranking: tylko to, co właściciel sam ułożył */
       ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="sub">${W ? "Miejsca, w których byłeś i które nie mają jeszcze tieru." : "Szlaki, które przeszedłeś i które nie mają jeszcze tieru."}</div><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
       : "") +
     wish +
