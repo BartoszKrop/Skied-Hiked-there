@@ -459,7 +459,7 @@ async function mlStart() {
       touchPitch: false,
       renderWorldCopies: true,
       maxZoom: 17,
-      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 1.75),
       fadeDuration: 120,
       refreshExpiredTiles: false
     });

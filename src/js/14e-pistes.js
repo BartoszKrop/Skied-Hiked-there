@@ -1,5 +1,6 @@
 /* ---------- zima, z bliska: własne trasy i wyciągi (pistes/*.json z tools/pistes.py), bez napisów i ikon ---------- */
-const PS_Z = 9,
+const PS_Z = 9.4,
+  PS_FULL = 10.4 /* obwódki i wyciągi dopiero stąd: z daleka same kolorowe linie */,
   PS_CELL = 0.25,
   PS = { idx: null, cells: new Map() };
 /* zimowy podkład z bliska: ostre kształty (las, drogi, potoki, budynki), żeby sama rozmyta rzeźba nie była tłem pod trasami */
@@ -29,7 +30,7 @@ function winterNear(light) {
 }
 function psLayers() {
   if (MODE !== "w" || ML.getSource("ps")) return;
-  ML.addSource("ps", { type: "geojson", data: mlEmpty(), attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });
+  ML.addSource("ps", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });
   const run = ["==", ["get", "t"], "r"],
     round = { "line-cap": "round", "line-join": "round" },
     w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.55, 10.4, a, 13, b, 16, c];
@@ -37,7 +38,7 @@ function psLayers() {
     id: "ps-c",
     type: "line",
     source: "ps",
-    minzoom: PS_Z,
+    minzoom: PS_FULL,
     filter: run,
     layout: round,
     paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
@@ -47,7 +48,7 @@ function psLayers() {
     id: "ps-d",
     type: "line",
     source: "ps",
-    minzoom: PS_Z,
+    minzoom: PS_FULL,
     filter: psDoneFilter(),
     layout: Object.assign({ visibility: psPaint ? "visible" : "none" }, round),
     paint: { "line-color": "#7cc4ff", "line-opacity": 0.55, "line-width": w(6, 12, 22) }
@@ -65,7 +66,7 @@ function psLayers() {
     id: "ps-l",
     type: "line",
     source: "ps",
-    minzoom: PS_Z,
+    minzoom: PS_FULL,
     filter: ["==", ["get", "t"], "l"],
     paint: { "line-color": "#4a5568", "line-width": w(0.8, 1.5, 2.5) }
   });

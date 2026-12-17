@@ -401,12 +401,7 @@ function pbFields(u) {
   }
   return F;
 }
-const pbMsg = (out, f, bytes) => {
-  pbPut(out, f * 8 + 2);
-  pbPut(out, bytes.length);
-  for (const b of bytes) out.push(b);
-};
-/* geometria zaczyna się od MoveTo z parametrami zig-zag; kolejne punkty są względne */
+/* geometria zaczyna się od MoveTo z parametrami zig-zag; kolejne punkty są względne. Zwraca [nowy początek, reszta bez kopiowania] */
 function pbShift(geom, ox, oy) {
   let [cmd, i] = pbNum(geom, 0),
     x,
@@ -415,12 +410,37 @@ function pbShift(geom, ox, oy) {
   [y, i] = pbNum(geom, i);
   const un = v => (v % 2 ? -(v + 1) / 2 : v / 2),
     zz = v => (v < 0 ? -v * 2 - 1 : v * 2),
-    out = [];
-  pbPut(out, cmd);
-  pbPut(out, zz(un(x) + ox));
-  pbPut(out, zz(un(y) + oy));
-  for (; i < geom.length; i++) out.push(geom[i]);
-  return out;
+    head = [];
+  pbPut(head, cmd);
+  pbPut(head, zz(un(x) + ox));
+  pbPut(head, zz(un(y) + oy));
+  return [Uint8Array.from(head), geom.subarray(i)];
+}
+const pbLen = parts => parts.reduce((n, p) => n + p.length, 0);
+/* wiadomość jako lista kawałków: nagłówek (numer i długość) + zawartość */
+const pbMsg = (f, parts) => {
+  const h = [];
+  pbPut(h, f * 8 + 2);
+  pbPut(h, pbLen(parts));
+  return [Uint8Array.from(h), ...parts];
+};
+/* numery w tablicach warstwy, pod którymi są klucz „class” i wartości „path”/„track” */
+function pbPaths(F) {
+  const txt = new TextDecoder(),
+    key = F.filter(x => x[0] === 3).findIndex(x => txt.decode(x[2]) === "class"),
+    vals = new Set();
+  F.filter(x => x[0] === 4).forEach((x, i) => {
+    const s = pbFields(x[2])[0];
+    if (s && s[0] === 1 && /^(path|track)$/.test(txt.decode(s[2]))) vals.add(i);
+  });
+  return tags => {
+    for (let i = 0, k, v; i < tags.length;) {
+      [k, i] = pbNum(tags, i);
+      [v, i] = pbNum(tags, i);
+      if (k === key) return vals.has(v);
+    }
+    return false;
+  };
 }
 function pathsMerge(tiles) {
   const out = [];
@@ -432,23 +452,32 @@ function pathsMerge(tiles) {
         name = F.find(x => x[0] === 1);
       if (!name || new TextDecoder().decode(name[2]) !== "transportation") return;
       const ext = (F.find(x => x[0] === 5) || [0, 0, 4096])[2],
-        L = [];
-      pbMsg(L, 1, [112, 48 + n]);
+        isPath = pbPaths(F),
+        L = [...pbMsg(1, [Uint8Array.of(112, 48 + n)])];
       F.forEach(([g, , v, raw]) => {
         if (g === 1 || g === 5) return;
-        if (g !== 2) return raw.forEach(b => L.push(b));
+        if (g !== 2) return L.push(raw);
+        const P = pbFields(v),
+          tags = P.find(x => x[0] === 2);
+        if (!tags || !isPath(tags[2])) return;
         const feat = [];
-        pbFields(v).forEach(([h, , val, r]) =>
-          h === 4 && val.length ? pbMsg(feat, 4, pbShift(val, (n % 2) * ext, (n >> 1) * ext)) : r.forEach(b => feat.push(b))
-        );
-        pbMsg(L, 2, feat);
+        P.forEach(([h, , val, r]) => (h === 4 && val.length ? feat.push(...pbMsg(4, pbShift(val, (n % 2) * ext, (n >> 1) * ext))) : feat.push(r)));
+        L.push(...pbMsg(2, feat));
       });
-      pbPut(L, 5 * 8);
-      pbPut(L, ext * 2);
-      pbMsg(out, 3, L);
+      const end = [];
+      pbPut(end, 5 * 8);
+      pbPut(end, ext * 2);
+      L.push(Uint8Array.from(end));
+      out.push(...pbMsg(3, L));
     });
   });
-  return new Uint8Array(out).buffer;
+  const all = new Uint8Array(pbLen(out));
+  let at = 0;
+  out.forEach(p => {
+    all.set(p, at);
+    at += p.length;
+  });
+  return all.buffer;
 }
 async function pathsTile(params, ac) {
   const [z, x, y] = params.url.slice(6).split("/").map(Number);
@@ -481,7 +510,7 @@ function pathsEarly(st) {
     maplibregl.addProtocol("pth", pathsTile);
     pathsTile.on = true;
   }
-  st.sources.pth = { type: "vector", tiles: ["pth://{z}/{x}/{y}"], minzoom: 11, maxzoom: 13 };
+  st.sources.pth = { type: "vector", tiles: ["pth://{z}/{x}/{y}"], minzoom: 11, maxzoom: 12 };
   const at = st.layers.indexOf(nat[0]),
     add = [];
   nat.forEach(l =>
@@ -492,7 +521,7 @@ function pathsEarly(st) {
         source: "pth",
         "source-layer": "p" + n,
         minzoom: 11,
-        maxzoom: 14,
+        maxzoom: 13,
         filter: ["match", ["get", "class"], ["path", "track"], true, false],
         paint: { ...l.paint }
       })
@@ -586,9 +615,9 @@ function hkImages() {
 }
 /* kwadraty ok. 5 km wokół miejsc ze szlakami: tylko tam pokazują się nazwy wsi */
 function hkAround() {
-  return (hkAround[MODE] ||= {
+  return (hkAround.g ||= {
     type: "MultiPolygon",
-    coordinates: R.filter(r => MODE === "w" || hkList(r).length).map(r => {
+    coordinates: R.filter(r => hkList(r).length).map(r => {
       const dy = 0.045,
         dx = dy / Math.cos((r.y * Math.PI) / 180),
         [w, e, s, n] = [r.x - dx, r.x + dx, r.y - dy, r.y + dy];
@@ -606,6 +635,8 @@ function hkAround() {
 }
 /* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
 function hkClean(st) {
+  /* bez brył budynków 3D: mapa jest płaska, a to osobne, kosztowne rysowanie */
+  st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
   /* bez nazw państw i regionów, bez nazw i numerów dróg i bez białych plam lodowców; miejscowości z bliska i przygaszone, żeby nie udawały szlaków: miasta i miasteczka od 10.5, wsie od 11.5 i tylko przy którymś z miejsc, przysiółki wcale */
   st.layers = st.layers.filter(
     l => !/^(poi_r|label_other|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))|(^|_)(ice|glacier)($|_)/.test(l.id)
@@ -614,7 +645,8 @@ function hkClean(st) {
     if (l.type !== "symbol" || !/^label_(city|town|village)/.test(l.id)) return;
     const village = l.id === "label_village";
     l.minzoom = village ? 11.5 : 10.5;
-    if (village) l.filter = ["all", ["==", ["get", "class"], "village"], ["within", hkAround()]];
+    if (village && MODE === "s") l.filter = ["all", ["==", ["get", "class"], "village"], ["within", hkAround()]];
+    else if (village) l.minzoom = 12.5;
     l.paint = { ...l.paint, "text-color": "#8a8578", "text-opacity": 0.85 };
     l.layout = { ...l.layout, "text-size": 11 };
     delete l.layout["icon-image"];
