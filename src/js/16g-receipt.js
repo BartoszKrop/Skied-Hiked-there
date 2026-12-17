@@ -46,7 +46,17 @@ function rcptWire(root, ppl) {
   const inp = root.querySelector("#rcfile"),
     list = root.querySelector("#rclist"),
     total = () => parseFloat(String($("qca").value).replace(",", "."));
-  let items = [];
+  let items = [],
+    read = [];
+  // suma pozycji inna niż kwota: rabat, napiwek albo błąd odczytu – zawsze to pokazujemy
+  const check = () => {
+    const el = list.querySelector(".rcwarn");
+    if (!el) return;
+    const sm = read.reduce((q, it) => q + it.a, 0),
+      off = Math.abs(sm - total()) > 0.01;
+    el.hidden = !off;
+    el.textContent = off ? tr("Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:") + " " + sm.toFixed(2).replace(".", ",") : "";
+  };
   const apply = () => {
     const blk = root.querySelector('.spblk[data-k="qc"]');
     if (!blk) return;
@@ -63,6 +73,7 @@ function rcptWire(root, ppl) {
     blk._sum();
   };
   btn.onclick = () => inp.click();
+  $("qca").addEventListener("input", check);
   $("qca").addEventListener("change", () => {
     if (items.length) apply();
   });
@@ -95,8 +106,10 @@ function rcptWire(root, ppl) {
     else if (cu) toast("Sprawdź walutę");
     $("qca").dispatchEvent(new Event("input", { bubbles: true }));
     sel.dispatchEvent(new Event("change"));
+    read = d.items;
     items = ppl.length > 1 ? d.items.map(it => ({ n: it.n, a: it.a, who: ppl.slice() })) : [];
-    list.innerHTML = items.length
+    list.innerHTML = `<div class="rcwarn" role="alert" hidden></div>`;
+    list.innerHTML += items.length
       ? `<div class="tflab">Kto się dokłada do czego</div>` +
         items
           .map(
@@ -107,5 +120,6 @@ function rcptWire(root, ppl) {
       : "";
     list.querySelectorAll("input").forEach(x => (x.onchange = apply));
     if (items.length) apply();
+    check();
   };
 }

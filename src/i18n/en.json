@@ -1620,4 +1620,5 @@
 "Kto się dokłada do czego":"Who chips in for what",
 "Sprawdź walutę":"Check the currency",
 "Nie udało się odczytać zdjęcia.":"Couldn't read the photo.",
-"Nie udało się połączyć z funkcją paragon (czy jest wdrożona?).":"Couldn't reach the receipt function (is it deployed?)."}
+"Nie udało się połączyć z funkcją paragon (czy jest wdrożona?).":"Couldn't reach the receipt function (is it deployed?).",
+"Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:":"Items don't match the amount, check the receipt. Items total:"}
