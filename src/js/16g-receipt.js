@@ -1,19 +1,27 @@
 /* === skan paragonu w „Dodaj wydatek” (na razie tylko admin; funkcja supabase/functions/paragon) === */
 const rcptOn = () => !!(store.sb && store.admin);
 
-// zdjęcie pomniejszone do 1600 px (JPEG), żeby wysyłka była mała
+// zdjęcie pomniejszone tylko tyle, ile trzeba: długi paragon musi zostać czytelny
 async function rcptImage(file) {
   const url = URL.createObjectURL(file);
   try {
     const im = new Image();
     im.src = url;
     await im.decode();
-    const k = Math.min(1, 1600 / Math.max(im.width, im.height)),
+    const k = Math.min(1, 4000 / Math.max(im.width, im.height), Math.sqrt(4.5e6 / (im.width * im.height))),
       cv = document.createElement("canvas");
     cv.width = Math.round(im.width * k);
     cv.height = Math.round(im.height * k);
-    cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-    return cv.toDataURL("image/jpeg", 0.82).split(",")[1];
+    const cx = cv.getContext("2d");
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(im, 0, 0, cv.width, cv.height);
+    // funkcja przyjmuje do 4 mln znaków, więc w razie potrzeby mocniejsza kompresja
+    let out = "";
+    for (const q of [0.85, 0.7, 0.55]) {
+      out = cv.toDataURL("image/jpeg", q).split(",")[1];
+      if (out.length < 3.8e6) break;
+    }
+    return out;
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -46,31 +54,68 @@ function rcptWire(root, ppl) {
   const inp = root.querySelector("#rcfile"),
     list = root.querySelector("#rclist"),
     total = () => parseFloat(String($("qca").value).replace(",", "."));
-  let items = [],
-    read = [];
+  let items = [];
+  const num = v => Math.round((parseFloat(String(v).replace(",", ".")) || 0) * 100) / 100,
+    money = v => v.toFixed(2).replace(".", ",");
   // suma pozycji inna niż kwota: rabat, napiwek albo błąd odczytu – zawsze to pokazujemy
   const check = () => {
     const el = list.querySelector(".rcwarn");
     if (!el) return;
-    const sm = read.reduce((q, it) => q + it.a, 0),
-      off = Math.abs(sm - total()) > 0.01;
+    const sm = items.reduce((q, it) => q + it.a, 0),
+      off = items.length > 0 && Math.abs(sm - total()) > 0.01;
     el.hidden = !off;
-    el.textContent = off ? tr("Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:") + " " + sm.toFixed(2).replace(".", ",") : "";
+    el.textContent = off ? tr("Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:") + " " + money(sm) : "";
   };
   const apply = () => {
     const blk = root.querySelector('.spblk[data-k="qc"]');
-    if (!blk) return;
-    items.forEach((it, n) => {
-      it.who = [...list.querySelectorAll('input[data-n="' + n + '"]:checked')].map(x => x.value);
-    });
+    if (!blk || ppl.length < 2) return;
     const all = items.every(it => it.who.length === ppl.length),
       sh = all ? {} : rcptShares(items, total());
     blk.querySelector('.spm button[data-m="' + (all ? "eq" : "am") + '"]').click();
     blk.querySelectorAll(".spa").forEach(i => {
-      i.value = sh[i.dataset.p] > 0 ? sh[i.dataset.p].toFixed(2).replace(".", ",") : "";
+      i.value = sh[i.dataset.p] > 0 ? money(sh[i.dataset.p]) : "";
       i.dataset.auto = "";
     });
     blk._sum();
+  };
+  const changed = () => {
+    apply();
+    check();
+  };
+  const addRow = it => {
+    const row = document.createElement("div");
+    row.className = "rcit";
+    row.innerHTML = `<div class="rchd"><input class="lin rcn" maxlength="60" placeholder="${esc(tr("Nazwa pozycji"))}" value="${esc(it.n)}"><input class="lin rca" inputmode="decimal" placeholder="0" aria-label="${esc(tr("Cena"))}" value="${it.a ? money(it.a) : ""}"><button type="button" class="rcx" aria-label="${esc(tr("Usuń pozycję"))}">×</button></div>${ppl.length > 1 ? `<div class="tspl">${ppl.map(p => `<label style="--pc:${pc(p)}"><input type="checkbox" value="${esc(p)}" ${it.who.includes(p) ? "checked" : ""}> ${pn(p)}</label>`).join("")}</div>` : ""}`;
+    row.querySelector(".rcn").oninput = e => (it.n = e.target.value);
+    row.querySelector(".rca").oninput = e => {
+      it.a = Math.max(0, num(e.target.value));
+      changed();
+    };
+    row.querySelectorAll("input[type=checkbox]").forEach(
+      x =>
+        (x.onchange = () => {
+          it.who = [...row.querySelectorAll("input:checked")].map(c => c.value);
+          apply();
+        })
+    );
+    row.querySelector(".rcx").onclick = () => {
+      items.splice(items.indexOf(it), 1);
+      row.remove();
+      changed();
+    };
+    list.querySelector(".rcrows").appendChild(row);
+  };
+  const show_ = found => {
+    items = found.map(it => ({ n: it.n, a: it.a, who: ppl.slice() }));
+    list.innerHTML = `<div class="tflab">${tr(ppl.length > 1 ? "Kto się dokłada do czego" : "Pozycje z paragonu")}</div><div class="rcwarn" role="alert" hidden></div><div class="rcrows"></div><button type="button" class="qcc rcadd">+ ${tr("Dodaj pozycję")}</button>`;
+    items.forEach(addRow);
+    list.querySelector(".rcadd").onclick = () => {
+      const it = { n: "", a: 0, who: ppl.slice() };
+      items.push(it);
+      addRow(it);
+      changed();
+    };
+    changed();
   };
   btn.onclick = () => inp.click();
   $("qca").addEventListener("input", check);
@@ -106,20 +151,6 @@ function rcptWire(root, ppl) {
     else if (cu) toast("Sprawdź walutę");
     $("qca").dispatchEvent(new Event("input", { bubbles: true }));
     sel.dispatchEvent(new Event("change"));
-    read = d.items;
-    items = ppl.length > 1 ? d.items.map(it => ({ n: it.n, a: it.a, who: ppl.slice() })) : [];
-    list.innerHTML = `<div class="rcwarn" role="alert" hidden></div>`;
-    list.innerHTML += items.length
-      ? `<div class="tflab">Kto się dokłada do czego</div>` +
-        items
-          .map(
-            (it, n) =>
-              `<div class="rcit"><div class="rchd"><span>${esc(it.n)}</span><b>${it.a.toFixed(2).replace(".", ",")}</b></div><div class="tspl">${ppl.map(p => `<label style="--pc:${pc(p)}"><input type="checkbox" data-n="${n}" value="${esc(p)}" checked> ${pn(p)}</label>`).join("")}</div></div>`
-          )
-          .join("")
-      : "";
-    list.querySelectorAll("input").forEach(x => (x.onchange = apply));
-    if (items.length) apply();
-    check();
+    show_(d.items);
   };
 }

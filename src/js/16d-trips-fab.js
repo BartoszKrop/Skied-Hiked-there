@@ -409,7 +409,7 @@ function openQuickCost(st) {
         ? `<div class="fld"><label>KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
     <div id="rclist"></div>
     ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}`
-        : ""
+        : `<div id="rclist"></div>`
     }
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="qcx" style="flex:1">Anuluj</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
   const cur_ = () => ({

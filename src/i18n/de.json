@@ -1611,4 +1611,8 @@
 "Sprawdź walutę":"Währung prüfen",
 "Nie udało się odczytać zdjęcia.":"Das Foto konnte nicht gelesen werden.",
 "Nie udało się połączyć z funkcją paragon (czy jest wdrożona?).":"Die Beleg-Funktion ist nicht erreichbar (ist sie bereitgestellt?).",
-"Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:":"Posten passen nicht zum Betrag, bitte mit dem Beleg vergleichen. Summe der Posten:"}
+"Pozycje nie zgadzają się z kwotą, sprawdź z paragonem. Suma pozycji:":"Posten passen nicht zum Betrag, bitte mit dem Beleg vergleichen. Summe der Posten:",
+"Nazwa pozycji":"Name des Postens",
+"Usuń pozycję":"Posten entfernen",
+"Dodaj pozycję":"Posten hinzufügen",
+"Pozycje z paragonu":"Posten vom Beleg"}

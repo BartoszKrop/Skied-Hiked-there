@@ -1047,7 +1047,9 @@ body>.ddm{z-index:20001}
 .qcd .qcrow{display:flex;gap:8px}.qcd .qcbig{font-size:22px;font-weight:700;flex:1;min-width:0}
 .qcd .qcrow select.sel{width:auto;flex:none;min-height:0}
 .qcd .rcwarn{color:#e5484d;font-size:13px;margin-bottom:8px}
-.qcd .rcit{margin-bottom:8px}.qcd .rchd{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
+.qcd .rcit{margin-bottom:10px}.qcd .rchd{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.qcd .rchd .lin{padding:8px 10px;font-size:16px;min-width:0;margin:0}.qcd .rcn{flex:1}.qcd .rchd .rca{width:88px;flex:none;text-align:right}
+.qcd .rcx{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}.qcd .rcadd{margin-bottom:10px}
 .qcd .qcconv{margin-top:4px;min-height:16px}
 .qcd .qcchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qcd .qcc{background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font:inherit;font-size:13px}.qcd .qcc:active{transform:scale(.96)}
