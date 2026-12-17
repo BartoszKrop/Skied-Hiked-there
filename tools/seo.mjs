@@ -32,6 +32,7 @@ pts.forEach(function(p){var e=pin((p.c||"")+(p.on?" on":""),p.i,p.on||D.f?p.n:""
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:"200px"});io.observe(box)}else go();
 })();`;
 
+const THEME_SNIP = `<script>try{var t=localStorage.getItem("skibeen.theme");if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)){document.body.classList.add("dk");document.querySelector('meta[name="theme-color"]').content="#08111f"}}catch(e){}</script>`;
 const CSS = `@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/barlow-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -48,9 +49,9 @@ const CSS = `@font-face{font-family:"Barlow";font-style:normal;font-weight:400;f
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root,body.s{--bg:#faf5ec;--ink:#2a2014;--mute:#6a5842;--line:rgba(80,50,10,.15);--paper:#fffdf8;--glass:rgba(80,50,10,.05);--acc:#ad7c52;--grad:linear-gradient(135deg,#c59a6e,#a8774d);--ctai:#1b120a;--mapbg:linear-gradient(160deg,#efe4d0,#e6d5b8);--sh:none;--e:#2fbf87;--m:#e8a93a;--h:#e0566a;--et:#0a7a56;--mt:#8a5600;--ht:#b02a3b;--eb:rgba(15,158,114,.13);--mb:rgba(184,116,0,.13);--hb:rgba(209,56,74,.11)}
 body.w{--bg:#f2f6fc;--ink:#0e1b2e;--mute:#4d5f7c;--line:rgba(10,30,70,.14);--paper:#fff;--glass:rgba(10,30,70,.045);--acc:#1e7fe0;--grad:linear-gradient(135deg,#2f93ea,#2b63c4);--ctai:#fff;--mapbg:linear-gradient(160deg,#dde8f5,#cfe0f5)}
-@media(prefers-color-scheme:dark){body.s{--bg:#15110c;--ink:#f6efe4;--mute:#b6a58f;--line:rgba(255,226,190,.11);--paper:#1f1812;--glass:rgba(255,226,190,.05);--acc:#d2a679;--grad:linear-gradient(135deg,#dcb48a,#ab7a52);--ctai:#15110c;--mapbg:linear-gradient(160deg,#2b2417,#1f1812)}
-body.w{--bg:#08111f;--ink:#eaf1ff;--mute:#8ea2c4;--line:rgba(255,255,255,.09);--paper:#0d1b30;--glass:rgba(255,255,255,.045);--acc:#5ac4ff;--grad:linear-gradient(135deg,#6fd0ff,#4f8ef7);--ctai:#071426;--mapbg:linear-gradient(160deg,#13233b,#0d1b30)}
-body{--et:#6ff0bb;--mt:#ffd27f;--ht:#ff97a2;--eb:rgba(56,224,160,.15);--mb:rgba(255,198,92,.15);--hb:rgba(255,111,125,.16)}}
+body.s.dk{--bg:#15110c;--ink:#f6efe4;--mute:#b6a58f;--line:rgba(255,226,190,.11);--paper:#1f1812;--glass:rgba(255,226,190,.05);--acc:#d2a679;--grad:linear-gradient(135deg,#dcb48a,#ab7a52);--ctai:#15110c;--mapbg:linear-gradient(160deg,#2b2417,#1f1812)}
+body.w.dk{--bg:#08111f;--ink:#eaf1ff;--mute:#8ea2c4;--line:rgba(255,255,255,.09);--paper:#0d1b30;--glass:rgba(255,255,255,.045);--acc:#5ac4ff;--grad:linear-gradient(135deg,#6fd0ff,#4f8ef7);--ctai:#071426;--mapbg:linear-gradient(160deg,#13233b,#0d1b30)}
+body.dk{--et:#6ff0bb;--mt:#ffd27f;--ht:#ff97a2;--eb:rgba(56,224,160,.15);--mb:rgba(255,198,92,.15);--hb:rgba(255,111,125,.16)}
 :root{--fd:"Barlow Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;--fb:Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb)}
 main{max-width:780px;margin:0 auto;padding:14px 16px 56px}a{color:var(--acc)}
@@ -86,6 +87,13 @@ h2{font:700 15px var(--fd);letter-spacing:.06em;text-transform:uppercase;margin:
 .near{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:0}.near a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-size:14px;color:var(--ink)}.near small{color:var(--mute)}
 .cols{columns:2;column-gap:24px;padding-left:18px;margin:0}@media(max-width:540px){.cols{columns:1}}.cols li{break-inside:avoid;margin:2px 0}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.jump a{font-size:13px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink)}
+body{--bg:#f8f7f4}body.w{--bg:#f4f6f9}body.s.dk{--bg:#15110c}body.w.dk{--bg:#08111f}
+.top .brand{font:800 22px var(--fd);text-transform:uppercase;color:var(--ink);text-decoration:none}.top .open{font:600 14px var(--fb);color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;margin:12px 0}.card h1{margin:0 0 4px;font-size:clamp(34px,10vw,52px)}.card .sub{margin:0}.card .lede{color:var(--mute);font-size:15.5px;margin:12px 0}
+.stats{display:flex;margin:16px 0 4px}.stats>div{flex:1;text-align:center;padding:0 8px}.stats>div+div{border-left:1px solid var(--line)}.stats b{display:block;font:800 36px/1 var(--fd)}.stats b i{font-style:normal;font-size:20px;color:var(--mute)}.stats small{color:var(--mute);font-size:13px}
+.cta{display:flex;justify-content:center;text-align:center;border-radius:16px;margin:14px 0 0}.site{display:block;text-align:center;margin:12px 0 0;font-weight:600;text-decoration:none}
+.fact,.tr{background:var(--paper)}.acts .cta{flex:1 1 100%;margin:0}.acts .btn2{flex:1;justify-content:center;background:var(--paper);border-radius:14px}#map{border-radius:20px}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}footer a{color:var(--mute)}`;
 
 export function buildSeo() {
@@ -143,9 +151,9 @@ export function buildSeo() {
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${HOST}/og.png?v=2"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${md === "w" ? "#f2f6fc" : "#faf5ec"}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="${md === "w" ? "#08111f" : "#15110c"}" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${md === "w" ? "#f4f6f9" : "#f8f7f4"}" >
 <link rel="icon" href="/icon.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
-<style>${CSS}</style>${SRC_SNIP}${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}</head><body class="${md || "s"}"><main><div class="top"><a href="/miejsca/">Mountained</a><a href="/start/">O aplikacji</a></div>`;
+<style>${CSS}</style>${SRC_SNIP}${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}</head><body class="${md || "s"}">${THEME_SNIP}<main><header class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></header>`;
   const foot = `<footer>Mapa © współtwórcy OpenStreetMap, OpenFreeMap, OpenMapTiles. Opisy Mountained, mogą zawierać błędy: przed wyjściem sprawdź warunki i mapę turystyczną. <a href="/prawne/#zrodla">Źródła danych</a> · <a href="/prawne/#regulamin">Regulamin</a></footer></main></body></html>`;
   const bcHtml = L => `<nav class="bc">${L.map((x, i) => (i ? "<span>" : "") + (x[1] ? `<a href="${x[1]}">${esc(x[0])}</a>` : esc(x[0])) + (i ? "</span>" : "")).join(" ")}</nav>`;
   const bcLd = L => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: L.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: HOST + (x[1] || "") })) });
@@ -194,9 +202,11 @@ export function buildSeo() {
         p.slug,
         head(`${p.n} – ośrodek narciarski, ${Math.round(p.k)} km tras | Mountained`, desc, url, [ld, bcLd(BC)], "w") +
           bcHtml(BC) +
-          `<h1>${esc(p.n)}</h1><p class="sub">Ośrodek narciarski${p.l && p.l !== p.n ? " · " + esc(p.l) : ""}</p><div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div><p class="lede">${esc(desc)}</p>` +
+          `<article class="card"><h1>${esc(p.n)}</h1><p class="sub">${flag(p.c0)} ${esc(where)} · Ośrodek narciarski${p.l && p.l !== p.n ? " · " + esc(p.l) : ""}</p>` +
+          `<div class="stats">${p.e ? `<div><b>${p.e}<i> m</i></b><small>najwyższy punkt</small></div>` : ""}<div><b>${Math.round(p.k * 10) / 10}<i> km</i></b><small>tras zjazdowych</small></div></div>` +
+          `<p class="lede">${esc(desc)}</p>${(p.g || []).length ? `<div class="chips">${p.g.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}` +
           `<a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, że tu jeździłeś</a>` +
-          (p.w ? ` <a href="${esc(p.w)}" rel="nofollow noopener" target="_blank" style="margin-left:10px">Strona ośrodka ↗</a>` : "") +
+          (p.w ? `<a class="site" href="${esc(p.w)}" rel="nofollow noopener" target="_blank">Oficjalna strona ośrodka ↗</a>` : "") + `</article>` +
           mapBox({ h: [p.x, p.y], hn: p.n, p: [], z: 11 }) +
           nearHtml +
           foot
@@ -220,8 +230,8 @@ export function buildSeo() {
       p.slug,
       head(`${p.n} – ${T.length} ${plur(T.length, "szlak", "szlaki", "szlaków")}: trudność, czas, mapa | Mountained`, desc, url, [ld, bcLd(BC)]) +
         bcHtml(BC) +
-        `<h1>${esc(p.n)}</h1><p class="sub">Szlaki i góry</p><div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div><p class="lede">${esc(desc)}</p>` +
-        `<a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, gdzie już byłeś</a>` +
+        `<article class="card"><h1>${esc(p.n)}</h1><p class="sub">Szlaki i góry</p><div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div><p class="lede">${esc(desc)}</p>` +
+        `<a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, gdzie już byłeś</a></article>` +
         mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 }, withLL ? `Na mapie ${withLL} z ${T.length} szlaków, numery i kolory jak na liście. Kliknij punkt, żeby zobaczyć szlak.` : "") +
         (groups.length > 1 ? `<div class="flt"><button type="button" class="on" data-f="">Wszystkie ${T.length}</button>${groups.map(([d, L]) => `<button type="button" data-f="${dk(d)}"><span class="d ${dk(d)}"></span>${d ? d.replace(/a$/, "e").replace(/^./, c => c.toUpperCase()) : "Pozostałe"} ${L.length}</button>`).join("")}</div>${FILTER_JS}` : "") +
         groups
@@ -267,7 +277,7 @@ export function buildSeo() {
         h.slug,
         head(tit, td, tu, [ld2, bcLd(BC2)]) +
           bcHtml(BC2) +
-          `<h1>${esc(h.n)}</h1><p class="sub">Szlak nr ${h.no} z ${T.length} · <a href="${U(p.slug)}">${esc(p.n)}</a></p><div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>${h.o ? `<p class="lede">${esc(h.o)}</p>` : ""}` +
+          `<article class="card"><h1>${esc(h.n)}</h1><p class="sub">Szlak nr ${h.no} z ${T.length} · <a href="${U(p.slug)}">${esc(p.n)}</a></p><div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>${h.o ? `<p class="lede">${esc(h.o)}</p>` : ""}</article>` +
           `<div class="acts"><a class="cta" href="/?p=${encodeURIComponent(p.id)}">Zaznacz w Mountained, że tu byłeś</a><a class="btn2" href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest[1]},${dest[0]}" target="_blank" rel="noopener nofollow">Dojazd ↗</a><a class="btn2" href="https://www.google.com/search?q=${q}%20szlak" target="_blank" rel="noopener nofollow">Więcej w Google ↗</a></div>` +
           (isLink(h) ? "" : mapBox(
             h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
