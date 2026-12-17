@@ -400,12 +400,14 @@ function openQuickCost(st) {
   const multi = L.length > 1,
     chips = ["Jedzenie", "Paliwo", "Nocleg", "Parking", t.mode === "w" ? "Karnet" : "Bilety", "Zakupy"];
   ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj wydatek</h3>${multi ? "" : `<div class="sub">${esc(t.name || "Wyjazd")}</div>`}
+    ${rcptOn() ? `<button type="button" class="btn" id="rcbtn" style="width:100%;margin-bottom:10px">📷 Skanuj paragon</button><input type="file" id="rcfile" accept="image/*" hidden>` : ""}
     <div class="fld"><label>Kwota</label><div class="qcrow"><input id="qca" class="lin qcbig" inputmode="decimal" placeholder="0" value="${esc(st.a || "")}"><select id="qccu" class="sel">${opts(allC(t), k => `<option value="${esc(k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div><div class="small qcconv" id="qcconv"></div></div>
     <div class="fld"><label>Co</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" maxlength="80" value="${esc(st.w || "")}"><div class="qcchips">${chips.map(c => `<button type="button" class="qcc">${c}</button>`).join("")}</div></div>
     ${multi ? `<div class="fld"><label>Wyjazd</label><select id="qct" class="sel">${opts(L, x => `<option value="${esc(x.id)}" ${x.id === t.id ? "selected" : ""}>${esc((x.name || "Wyjazd") + (tripRange(x) ? " · " + tripRange(x) : ""))}</option>`)}</select></div>` : ""}
     ${
       shared
         ? `<div class="fld"><label>KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
+    <div id="rclist"></div>
     ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}`
         : ""
     }
@@ -418,6 +420,7 @@ function openQuickCost(st) {
     sr: shared ? splitRead(document.querySelector('.spblk[data-k="qc"]'), parseFloat(String($("qca").value).replace(",", "."))) : null
   });
   splitWire(ovBox(), () => parseFloat(String($("qca").value).replace(",", ".")));
+  rcptWire(ovBox(), shared ? ppl : []);
   $("qcx").onclick = closeAccount;
   {
     const conv = () => {

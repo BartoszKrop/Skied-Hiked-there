@@ -41,3 +41,4 @@
   pokazują je pasek `#instbar` (40 s po zakończeniu/odrzuceniu poradnika) i sekcja APLIKACJA w Ustawieniach (`instSettingsHtml` w `10d-settings-tour.js`, bez zależności od Supabase).
 
 - Wyjazd narciarski: bez dużego „Dodaj cel” (są ＋ przy dniach; zostaje, gdy brak dni), „Zwiń dni” od 2 dni, pogoda dnia z pierwszego miejsca dnia (potem ośrodek wyjazdu), bez napisu „Przeciągnij tu ośrodek”.
+- Skan paragonu (`16g-receipt.js`, tylko admin): w oknie „Dodaj wydatek” zdjęcie (pomniejszane do 1600 px) idzie do funkcji `supabase/functions/paragon` (Gemini), która zwraca sklep, sumę, walutę i pozycje; pozycje można przypisać osobom (przelicza podział „Po kwotach”). Zdjęcie nie jest zapisywane.

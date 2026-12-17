@@ -1046,6 +1046,7 @@ body>.ddm{z-index:20001}
 .cebt{display:flex;gap:8px;margin-top:12px}.cebt .btn{flex:1}.cebt .btn.pri{flex:2}
 .qcd .qcrow{display:flex;gap:8px}.qcd .qcbig{font-size:22px;font-weight:700;flex:1;min-width:0}
 .qcd .qcrow select.sel{width:auto;flex:none;min-height:0}
+.qcd .rcit{margin-bottom:8px}.qcd .rchd{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
 .qcd .qcconv{margin-top:4px;min-height:16px}
 .qcd .qcchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qcd .qcc{background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font:inherit;font-size:13px}.qcd .qcc:active{transform:scale(.96)}

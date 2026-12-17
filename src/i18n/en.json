@@ -1614,4 +1614,10 @@
 "Min. 5 komentarzy":"Min. 5 comments",
 "Min. 10 komentarzy":"Min. 10 comments",
 "SZCZEGÓŁOWA MAPA":"DETAILED MAP",
-"Zdjęcia z okolicy":"Photos from nearby"}
+"Zdjęcia z okolicy":"Photos from nearby",
+"📷 Skanuj paragon":"📷 Scan receipt",
+"Czytam paragon…":"Reading receipt…",
+"Kto się dokłada do czego":"Who chips in for what",
+"Sprawdź walutę":"Check the currency",
+"Nie udało się odczytać zdjęcia.":"Couldn't read the photo.",
+"Nie udało się połączyć z funkcją paragon (czy jest wdrożona?).":"Couldn't reach the receipt function (is it deployed?)."}
