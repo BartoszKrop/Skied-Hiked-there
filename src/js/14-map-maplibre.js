@@ -683,8 +683,8 @@ function mlTheme() {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
     const swap = () => ML && ML.setStyle(st, { diff: false });
-    if (was !== mlDet.on && MODE === "s") {
-      mlDet.fly = mlDet.on;
+    if (was !== mlDet.on) {
+      mlDet.fly = mlDet.on && MODE === "s";
       mlVeil(swap);
     } else swap();
     [350, 1500].forEach(ms =>

@@ -1,6 +1,6 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 /* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
-const HK_DEF = 9,
+const HK_DEF = 8.4,
   HK_HYS = 0.5,
   HK_SPREAD = new Map();
 function hkZoom() {
@@ -26,13 +26,13 @@ function hkZoom() {
     HK_SPREAD.set(r.id, (km = all[Math.floor((all.length - 1) * 0.8)] || 5));
   }
   /* zoom, przy którym 80% punktów huba mieści się na szerokość ekranu, z zapasem */
-  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.3;
-  return Math.min(9.4, Math.max(8, z));
+  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.8;
+  return Math.min(8.9, Math.max(7.4, z));
 }
-/* Lato: od progu pinezki szlaków i szczegółowy podkład; zimą zostaje zimowy styl z własnymi trasami (14e-pistes.js) */
+/* Od progu szczegółowy podkład w kolorach sezonu; latem do tego pinezki szlaków, zimą na wierzchu własne trasy (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
-const mlDetWant = () => MODE === "s" && ML.getZoom() >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
-/* ustawienie „Szczegółowa mapa: cały czas” (tylko lato) */
+const mlDetWant = () => ML.getZoom() >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
+/* ustawienie „Szczegółowa mapa: cały czas” */
 const detAlways = () => {
   try {
     return localStorage.getItem("skibeen.mapdet") === "1";
@@ -40,15 +40,15 @@ const detAlways = () => {
     return false;
   }
 };
-const detBase = () => MODE === "s" && (!!mlDet.on || detAlways());
+const detBase = () => !!mlDet.on || detAlways();
 function mlDet() {
-  if (ML && MODE === "s" && ML.getZoom() > 7) {
+  if (ML && ML.getZoom() > 7) {
     hkStyleLoad().catch(() => {});
-    trasyLoad();
+    if (MODE === "s") trasyLoad();
   }
   if (!ML || mlDetWant() === !!mlDet.on) return;
   if (mlDet.busy) return;
-  if (!mlDet.on) return mlTheme();
+  if (!mlDet.on || MODE === "w") return mlTheme();
   /* oddalanie: punkty najpierw zbiegają się do huba, dopiero potem zmienia się styl */
   mlDet.busy = true;
   hkFly(-1, () => {
@@ -216,52 +216,101 @@ function hkFly(dir, done) {
   }
 }
 /* dokładna mapa w kolorach aplikacji (letni piasek / ciemny brąz) zamiast jaskrawego „liberty” */
-function detColors(st, light) {
-  const C = light
+/* zimowa paleta szczegółowego podkładu: te same chłodne barwy co zwykła zimowa mapa */
+const DET_W = light =>
+  light
     ? {
-        bg: "#f1e7d2",
-        wood: "#d6d3ae",
-        grass: "#e7ddb8",
-        sand: "#eeddb0",
+        bg: "#e8eef5",
+        wood: "#c3d5d9",
+        grass: "#e0e9ee",
+        sand: "#e3e8ee",
         ice: "#ffffff",
-        town: "#ebdfc6",
-        house: "#ddcbaa",
-        water: "#a9cbd6",
-        road: "#fffaf0",
-        main: "#f3d9a4",
-        edge: "#cdb791",
-        path: "#9c7c52",
-        rail: "#b6a382",
-        bnd: "rgba(120,80,40,.6)",
-        txt: "#3b2a1c",
-        dim: "#7a6446",
-        wlab: "#2f6f8e",
-        halo: "#f6eedc",
-        sh: "rgba(92,58,24,.42)",
-        hi: "rgba(255,244,214,.5)"
+        town: "#dde5ef",
+        house: "#c8d3e2",
+        water: "#9fc3e4",
+        road: "#ffffff",
+        main: "#bfd2ea",
+        edge: "#a7b4c7",
+        path: "#6f86a8",
+        rail: "#9aa8bd",
+        bnd: "rgba(50,70,105,.6)",
+        txt: "#1f2c42",
+        dim: "#55657f",
+        wlab: "#2d5f93",
+        halo: "#eef3f9",
+        sh: "rgba(36,58,92,.5)",
+        hi: "rgba(255,255,255,.75)"
       }
     : {
-        bg: "#18130d",
-        wood: "#232414",
-        grass: "#221d11",
-        sand: "#2b2316",
-        ice: "#4a443a",
-        town: "#1f1810",
-        house: "#2d2418",
-        water: "#1a3c48",
-        road: "#4a3d2b",
-        main: "#6b5332",
-        edge: "#100c08",
-        path: "#8d7450",
-        rail: "#4f4434",
-        bnd: "rgba(240,190,130,.45)",
-        txt: "#f6efe4",
-        dim: "#b39b78",
-        wlab: "#7fb9cf",
-        halo: "#18130d",
-        sh: "rgba(0,0,0,.6)",
-        hi: "rgba(255,196,120,.16)"
+        bg: "#152238",
+        wood: "#1b3242",
+        grass: "#172940",
+        sand: "#1c2a40",
+        ice: "#3a5175",
+        town: "#1a2942",
+        house: "#2a3d5f",
+        water: "#164a6e",
+        road: "#3b4d6b",
+        main: "#55709a",
+        edge: "#0d1726",
+        path: "#7590b5",
+        rail: "#3a4a66",
+        bnd: "rgba(190,208,235,.45)",
+        txt: "#dbe6f7",
+        dim: "#8193b0",
+        wlab: "#8cc0ea",
+        halo: "#152238",
+        sh: "rgba(0,0,0,.45)",
+        hi: "rgba(160,195,240,.24)"
       };
+function detColors(st, light) {
+  const C = !document.body.classList.contains("summer")
+    ? DET_W(light)
+    : light
+      ? {
+          bg: "#f1e7d2",
+          wood: "#d6d3ae",
+          grass: "#e7ddb8",
+          sand: "#eeddb0",
+          ice: "#ffffff",
+          town: "#ebdfc6",
+          house: "#ddcbaa",
+          water: "#a9cbd6",
+          road: "#fffaf0",
+          main: "#f3d9a4",
+          edge: "#cdb791",
+          path: "#9c7c52",
+          rail: "#b6a382",
+          bnd: "rgba(120,80,40,.6)",
+          txt: "#3b2a1c",
+          dim: "#7a6446",
+          wlab: "#2f6f8e",
+          halo: "#f6eedc",
+          sh: "rgba(92,58,24,.42)",
+          hi: "rgba(255,244,214,.5)"
+        }
+      : {
+          bg: "#18130d",
+          wood: "#232414",
+          grass: "#221d11",
+          sand: "#2b2316",
+          ice: "#4a443a",
+          town: "#1f1810",
+          house: "#2d2418",
+          water: "#1a3c48",
+          road: "#4a3d2b",
+          main: "#6b5332",
+          edge: "#100c08",
+          path: "#8d7450",
+          rail: "#4f4434",
+          bnd: "rgba(240,190,130,.45)",
+          txt: "#f6efe4",
+          dim: "#b39b78",
+          wlab: "#7fb9cf",
+          halo: "#18130d",
+          sh: "rgba(0,0,0,.6)",
+          hi: "rgba(255,196,120,.16)"
+        };
   st.layers = st.layers.filter(l => l.type !== "raster" && l.id !== "road_area_pattern");
   st.layers.forEach(l => {
     const id = l.id,
@@ -352,7 +401,11 @@ async function mlDetailStyle() {
     id: "hs",
     type: "hillshade",
     source: "dem",
-    paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "rgba(60,50,35,.5)", "hillshade-accent-color": "rgba(0,0,0,0)" }
+    paint: {
+      "hillshade-exaggeration": MODE === "w" && document.body.classList.contains("light") ? 0.55 : 0.35,
+      "hillshade-shadow-color": "rgba(60,50,35,.5)",
+      "hillshade-accent-color": "rgba(0,0,0,0)"
+    }
   });
   trasyLoad();
   hkClean(st);
@@ -362,7 +415,7 @@ async function mlDetailStyle() {
     type: "fill",
     source: "vis",
     maxzoom: 6.5,
-    paint: { "fill-color": "#a58a66", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, 0.17, 6.5, 0] }
+    paint: { "fill-color": MODE === "w" ? "#5b7394" : "#a58a66", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, 0.17, 6.5, 0] }
   });
   const C = detColors(st, document.body.classList.contains("light"));
   mlStyle.C = { txt: C.txt, halo: C.halo };
@@ -396,9 +449,9 @@ function hkImages() {
 }
 /* kwadraty ok. 5 km wokół miejsc ze szlakami: tylko tam pokazują się nazwy wsi */
 function hkAround() {
-  return (hkAround.g ||= {
+  return (hkAround[MODE] ||= {
     type: "MultiPolygon",
-    coordinates: R.filter(r => hkList(r).length).map(r => {
+    coordinates: R.filter(r => MODE === "w" || hkList(r).length).map(r => {
       const dy = 0.045,
         dx = dy / Math.cos((r.y * Math.PI) / 180),
         [w, e, s, n] = [r.x - dx, r.x + dx, r.y - dy, r.y + dy];
@@ -432,7 +485,7 @@ function hkClean(st) {
   /* ścieżki w terenie o ok. dwa stopnie wcześniej niż w gotowym stylu (tam od 14) */
   st.layers.forEach(l => {
     if (l.type !== "line" || !/_path_pedestrian/.test(l.id)) return;
-    l.minzoom = 12;
+    l.minzoom = 11;
     const k = /casing/.test(l.id) ? 1.8 : 1;
     l.paint = { ...l.paint, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.8 * k, 14, 1.4 * k, 20, 10 * k] };
   });
@@ -490,7 +543,7 @@ function hkLayers() {
   hkImages();
   /* przebiegi szlaków (z danych tras, gdy są): biała obwódka i kolor trudności, pod kropkami */
   ML.addSource("hk-tr", { type: "geojson", data: mlEmpty() });
-  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 11, a, 15, b];
+  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 9.5, a, 15, b];
   [
     ["hk-c", "#fff", zw(3.5, 8)],
     ["hk-l", ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"], zw(2, 4.5)]
@@ -499,7 +552,7 @@ function hkLayers() {
       id,
       type: "line",
       source: "hk-tr",
-      minzoom: 11,
+      minzoom: 9.5,
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": col, "line-width": w, "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0, 11.6, 0.9] }
     })
