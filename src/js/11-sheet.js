@@ -1550,7 +1550,7 @@ function trvPhotos() {
       if (!L.length && !(adm && nHide)) return void (el.hidden = true);
       el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons${adm && nHide ? ` · <button type="button" class="trvphu">Przywróć ukryte (${nHide})</button>` : ""}</div><div class="trvphr">${L.map(
         (x, k) =>
-          `<div class="trvphc"><button type="button" class="trvphi" data-k="${k}" title="${esc(x.by)}"><img loading="lazy" alt="" src="${esc(x.src)}"></button><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.by || "Commons")}</a>${
+          `<div class="trvphc"><button type="button" class="trvphi" data-k="${k}" title="${esc(x.by)}"><img loading="lazy" alt="" draggable="false" src="${esc(x.src)}"></button><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.by || "Commons")}</a>${
             adm
               ? `<div class="trvpha"><button type="button" data-a="top" data-k="${k}" class="${(ph().top || []).includes(x.t) ? "on" : ""}">★ Na początek</button><button type="button" data-a="hide" data-k="${k}">✕ Ukryj</button></div>`
               : ""
@@ -1609,6 +1609,7 @@ function trvPhotos() {
         ends();
       };
       ends();
+      trvDrag(strip);
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
@@ -1616,6 +1617,57 @@ function trvPhotos() {
       if (full && list.length) TRVPH_OK.set(key, list);
       draw(list);
     });
+}
+/* pasek przesuwany palcem i myszą w kodzie (sam scroll przeglądarki na telefonie nie łapał na miniaturkach);
+   w pionie przewija dalej przeglądarka (touch-action: pan-y) */
+function trvDrag(row) {
+  let g = null,
+    raf = 0,
+    moved = false;
+  row.onpointerdown = e => {
+    cancelAnimationFrame(raf);
+    moved = false;
+    if (e.button) return;
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, from: row.scrollLeft, last: e.clientX, t: e.timeStamp, v: 0 };
+  };
+  row.onpointermove = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x;
+    if (!moved) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
+      moved = true;
+      row.setPointerCapture(g.id);
+    }
+    g.v = (g.last - e.clientX) / Math.max(1, e.timeStamp - g.t);
+    g.last = e.clientX;
+    g.t = e.timeStamp;
+    row.scrollLeft = g.from - dx;
+  };
+  row.onpointerup = e => {
+    if (!g || e.pointerId !== g.id) return;
+    /* rozpęd po szybkim machnięciu */
+    let v = moved && e.timeStamp - g.t < 80 ? g.v * 16 : 0;
+    g = null;
+    const glide = () => {
+      if (Math.abs(v) < 0.6 || !row.isConnected) return;
+      row.scrollLeft += v;
+      v *= 0.94;
+      raf = requestAnimationFrame(glide);
+    };
+    glide();
+  };
+  row.onpointercancel = () => (g = null);
+  /* po przeciągnięciu nie otwieramy zdjęcia */
+  row.addEventListener(
+    "click",
+    e => {
+      if (!moved) return;
+      moved = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    true
+  );
 }
 /* podgląd na cały ekran: zdjęcie idzie za palcem (natywne przewijanie z zatrzaskiem), strzałki, Esc */
 function trvZoom(L, start) {
@@ -1762,7 +1814,7 @@ function sheetSwipe() {
     e => {
       g = null;
       if (document.body.classList.contains("wide") || e.touches.length !== 1) return;
-      if (e.target.closest(".maplibregl-map,#trvmap,input,textarea,select,.szs")) return;
+      if (e.target.closest(".maplibregl-map,#trvmap,input,textarea,select,.szs,.trvphr")) return;
       const t = e.touches[0];
       g = { x: t.clientX, y: t.clientY, t: e.timeStamp, top: sh.scrollTop <= 0, side: !sideways(e.target), axis: "", d: 0 };
     },
