@@ -812,5 +812,9 @@ const DS_EN = {
   "6d5ed079d0f2f0bffa48cee154db4ea730492f21": "A ski area in Valčianska dolina near Martin.",
   "81c4b13631b3589e6c5213937e381b192e6e961b": "Čertov slopes in the Javorníky near Lazy pod Makytou.",
   "7713563441513912df18a40372d4e498063142e7":
-    "Family ski area in Brenna Leśnica on the slopes of Świniorka: chairlift, T-bar, floodlit runs and a kids' zone with snowtubing."
+    "Family ski area in Brenna Leśnica on the slopes of Świniorka: chairlift, T-bar, floodlit runs and a kids' zone with snowtubing.",
+  "h-de-wutach":
+    "A deep, wild gorge on the edge of the Black Forest: rock walls, waterfalls and narrow paths. Slippery after rain; check that the trails are open.",
+  "h-ch-schnebelhorn": "Steep wooded ridges of the Zurich Oberland with the highest summit of the canton. Views of the Säntis and the Alps.",
+  "h-de-obere-donau": "The Danube breakthrough in the Swabian Jura: white limestone cliffs, ruins and viewpoints high above the river."
 };
