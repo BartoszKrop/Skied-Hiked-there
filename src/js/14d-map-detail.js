@@ -635,8 +635,10 @@ function hkAround() {
 }
 /* podkład bez tłumu: bez ikonek sklepów itp.; nazwa miejsca, które ma własną pinezkę, znika z podkładu */
 function hkClean(st) {
-  /* bez brył budynków 3D: mapa jest płaska, a to osobne, kosztowne rysowanie */
-  st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
+  /* bryły budynków 3D tylko z bardzo bliska: z dalej to kosztowne rysowanie */
+  st.layers.forEach(l => {
+    if (l.type === "fill-extrusion") l.minzoom = 15.5;
+  });
   /* bez nazw państw i regionów, bez nazw i numerów dróg i bez białych plam lodowców; miejscowości z bliska i przygaszone, żeby nie udawały szlaków: miasta i miasteczka od 10.5, wsie od 11.5 i tylko przy którymś z miejsc, przysiółki wcale */
   st.layers = st.layers.filter(
     l => !/^(poi_r|label_other|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))|(^|_)(ice|glacier)($|_)/.test(l.id)
