@@ -29,3 +29,4 @@
 - Czat: linia `VISIT: {json}` → karta „Zapisz wizytę” (`aiSaveVisit`, zapis tylko po przycisku); `[[n:…|…]]`/`[[s:…|…]]` → linki do kart miejsc (`aiRich`). Wyjść czat nie tworzy.
 - Karta otwarta linkiem z czatu po zamknięciu wraca do czatu (`aiReturn`, wołane z `closeSheet`).
 - `social19.sql`: `place_root` – `get_place_ratings` i `get_place_opinions` liczą wpisy spod połączonych (starych) id razem z nowym ośrodkiem.
+- `social20.sql`: `get_place_comment_counts` – liczba komentarzy na miejsce (sortowanie „Najwięcej komentarzy”; bez SQL liczone są oceny).

@@ -4,6 +4,7 @@ const OPN = {},
   OPS = { sort: "likes" };
 let RATE = { w: {}, s: {} },
   RATEH = {},
+  COMN = {},
   rateT = 0;
 const opKey = id => MODE + "|" + id;
 const nRat = n =>
@@ -44,6 +45,13 @@ async function loadRatings(force) {
       rh.data.forEach(x => {
         (oh[x.place_id] = oh[x.place_id] || {})[x.hike] = { a: +x.avg_rating, n: +x.n };
       });
+    /* liczba komentarzy na miejsce (social20.sql); bez niej sortowanie liczy oceny */
+    await Promise.all(
+      ["w", "s"].map(async md => {
+        const r = await store.sb.rpc("get_place_comment_counts", { md });
+        if (!r.error && r.data) COMN[md] = Object.fromEntries(r.data.map(x => [x.place_id, +x.n]));
+      })
+    );
     RATE = out;
     RATEH = oh;
     renderList();
@@ -113,6 +121,7 @@ async function loadCommunity(force) {
   if (statScope === "c" && $("v-statystyki").classList.contains("on") && MODE === md) renderStats();
 }
 const rateOf = id => (RATE[MODE] || {})[id];
+const comN = id => (COMN[MODE] ? COMN[MODE][id] || 0 : (rateOf(id) || {}).n || 0);
 function ratingLine(id) {
   const q = rateOf(id);
   return q && q.n ? `<span style="color:var(--warn)">★ ${fmtAvg(q.a)}</span> <span class="small">(${nRat(q.n)})</span>` : "";

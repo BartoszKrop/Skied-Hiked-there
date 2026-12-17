@@ -676,12 +676,12 @@ function renderList() {
     const fs = $("fsort");
     if (fs) {
       [...fs.options].forEach(o => {
-        if (o.value === "mr" || o.value === "r") {
+        if (o.value === "mr" || o.value === "r" || o.value === "kom") {
           o.hidden = !on;
           o.disabled = !on;
         }
       });
-      if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") {
+      if (!on && (fSort === "mr" || fSort === "r" || fSort === "kom") && fView !== "h") {
         fSort = "k";
         fs.value = "k";
       }
@@ -725,6 +725,8 @@ function renderList() {
       return q && q.n ? q.a : -1;
     };
     a.sort((x, y) => sc(y) - sc(x) || ((rateOf(y.id) || {}).n || 0) - ((rateOf(x.id) || {}).n || 0) || y.k - x.k);
+  } else if (fSort === "kom") {
+    a.sort((x, y) => comN(y.id) - comN(x.id) || ((rateOf(y.id) || {}).n || 0) - ((rateOf(x.id) || {}).n || 0) || y.k - x.k);
   } else if (fSort === "fr") {
     const fc = r => friendsAt(r.id).length * 2 + friendsPlan(r.id).length;
     a.sort((x, y) => fc(y) - fc(x) || y.k - x.k);
@@ -872,6 +874,7 @@ function renderHikeList() {
     E.sort((x, y) => mt(y) - mt(x));
   } else if (fSort === "mr") E.sort((x, y) => y.my - x.my || ga(y) - ga(x) || gn(y) - gn(x));
   else if (fSort === "r") E.sort((x, y) => ga(y) - ga(x) || gn(y) - gn(x) || y.my - x.my);
+  else if (fSort === "kom") E.sort((x, y) => comN(y.r.id) - comN(x.r.id) || gn(y) - gn(x));
   else if (fSort === "n") E.sort((x, y) => x.h.n.localeCompare(y.h.n, "pl"));
   else if (fSort === "c") {
     const o = new Map(geoOrder([...new Set(E.map(e => e.r))]).map((r, i) => [r, i]));
