@@ -566,26 +566,26 @@ function openAddSummer(q, rr) {
     fresh = "";
   const picked = new Set();
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
-    <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="adk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="adkh" style="margin-top:4px"></div></div>
-    <div class="fld"><label>NAZWA</label><input id="adn" class="lin" maxlength="70" value="${esc(q || "")}"></div>
-    <div class="fld"><label>GDZIE?</label><div id="adw"></div></div>
-    <div id="adpts"></div>
-    <div class="fld"><label>TRUDNOŚĆ</label><select id="add" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
-    <div class="adbar"><div class="small" id="adm"></div><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
+    <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="nwk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="nwkh" style="margin-top:4px"></div></div>
+    <div class="fld"><label>NAZWA</label><input id="nwn" class="lin" maxlength="70" value="${esc(q || "")}"></div>
+    <div class="fld"><label>GDZIE?</label><div id="nww"></div></div>
+    <div id="nwpts"></div>
+    <div class="fld"><label>TRUDNOŚĆ</label><select id="nwd" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
+    <div class="nwbar"><div class="small" id="nwm"></div><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="nws" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
   $("lclose").onclick = closeAccount;
   const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
   const drawPts = () => {
-    $("adkh").textContent = tr(kind === "p" ? "Szczyt, przełęcz, staw, schronisko, wodospad." : "Trasa przez kilka punktów.");
+    $("nwkh").textContent = tr(kind === "p" ? "Szczyt, przełęcz, staw, schronisko, wodospad." : "Trasa przez kilka punktów.");
     const L = kind === "r" ? points() : [];
-    $("adpts").innerHTML = L.length
+    $("nwpts").innerHTML = L.length
       ? `<div class="fld"><label>PUNKTY NA TRASIE (OPCJONALNIE)</label><div class="members" style="max-height:130px;overflow:auto">${L.map((n, i) => `<button type="button" class="m${picked.has(n) ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("")}</div></div>`
       : "";
     if (kind === "p" && place) {
-      $("adpts").innerHTML = `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML(place)}</div>`;
+      $("nwpts").innerHTML = `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML(place)}</div>`;
       $("xyres").textContent = "";
-      xyWire(() => $("adn").value.trim(), place).show();
+      xyWire(() => $("nwn").value.trim(), place).show();
     }
-    $("adpts")
+    $("nwpts")
       .querySelectorAll("[data-i]")
       .forEach(
         b =>
@@ -597,21 +597,21 @@ function openAddSummer(q, rr) {
       );
   };
   const drawWhere = () => {
-    const w = $("adw");
+    const w = $("nww");
     if (place || fresh) {
-      w.innerHTML = `<div class="frow"><span>${place ? flag(place.c.split(",")[0]) + " " + esc(place.n) : "➕ " + esc(tr("Nowe miejsce")) + ": " + esc(fresh)}</span><button type="button" class="btn sm" id="adx">Zmień</button></div>`;
-      $("adx").onclick = () => {
+      w.innerHTML = `<div class="frow"><span>${place ? flag(place.c.split(",")[0]) + " " + esc(place.n) : "➕ " + esc(tr("Nowe miejsce")) + ": " + esc(fresh)}</span><button type="button" class="btn sm" id="nwx">Zmień</button></div>`;
+      $("nwx").onclick = () => {
         place = null;
         fresh = "";
         picked.clear();
         drawWhere();
       };
     } else {
-      w.innerHTML = `<input id="adq" class="lin" placeholder="${esc(tr("Miejscowość lub pasmo, np. Zakopane"))}" maxlength="60"><div id="adr"></div>`;
-      $("adq").oninput = () => {
-        const t = $("adq").value.trim(),
+      w.innerHTML = `<input id="nwq" class="lin" placeholder="${esc(tr("Miejscowość lub pasmo, np. Zakopane"))}" maxlength="60"><div id="nwr"></div>`;
+      $("nwq").oninput = () => {
+        const t = $("nwq").value.trim(),
           L = t.length < 2 ? [] : R.filter(r => r.hikes && matchP(r, norm(t))).slice(0, 5);
-        $("adr").innerHTML =
+        $("nwr").innerHTML =
           t.length < 2
             ? ""
             : L.map(
@@ -619,7 +619,7 @@ function openAddSummer(q, rr) {
                   `<button type="button" class="btn sm" data-id="${esc(r.id)}" style="width:100%;margin-top:6px">${flag(r.c.split(",")[0])} ${esc(r.n)}</button>`
               ).join("") +
               `<button type="button" class="btn sm" data-new="1" style="width:100%;margin-top:6px">➕ ${esc(tr("Nie ma go na liście, nowe miejsce"))}: ${esc(t)}</button>`;
-        $("adr")
+        $("nwr")
           .querySelectorAll("button")
           .forEach(
             b =>
@@ -633,23 +633,23 @@ function openAddSummer(q, rr) {
     }
     drawPts();
   };
-  $("adk")
+  $("nwk")
     .querySelectorAll("button")
     .forEach(
       b =>
         (b.onclick = () => {
           kind = b.dataset.k;
-          $("adk")
+          $("nwk")
             .querySelectorAll("button")
             .forEach(x => x.classList.toggle("on", x === b));
           drawPts();
         })
     );
   drawWhere();
-  $("ads").onclick = async () => {
-    const m = $("adm"),
-      n = $("adn").value.trim().replace(/[;·]/g, ",").slice(0, 70),
-      d = $("add").value,
+  $("nws").onclick = async () => {
+    const m = $("nwm"),
+      n = $("nwn").value.trim().replace(/[;·]/g, ",").slice(0, 70),
+      d = $("nwd").value,
       what = kind === "p" ? "punkt" : "szlak";
     if (n.length < 2) {
       m.textContent = tr("Wpisz nazwę.");
@@ -674,7 +674,7 @@ function openAddSummer(q, rr) {
     if (place && kind === "r" && (picked.size || place.hikes.some(x => x.rt))) h.rt = [...picked];
     if (h.rt && !/ – | - |→/.test(n)) h.own = 1; /* nazwa własna, nie „A – B” */
     if (adm && !place) return openAddPlace({ name: fresh, mode: "s", note: "nowy " + what + ": " + n + "; " + d });
-    $("ads").disabled = true;
+    $("nws").disabled = true;
     m.textContent = tr("Wysyłam…");
     try {
       if (adm) {
@@ -704,10 +704,10 @@ function openAddSummer(q, rr) {
         if (ins && ins.error) throw ins.error;
         m.textContent = tr("Dzięki! Zgłoszenie wysłane ✓");
       }
-      $("ads").style.display = "none";
+      $("nws").style.display = "none";
       $("lclose").textContent = tr("Zamknij");
     } catch (e) {
-      $("ads").disabled = false;
+      $("nws").disabled = false;
       m.textContent = tr("Nie udało się:") + " " + String((e && e.message) || e).slice(0, 90);
     }
   };
@@ -853,7 +853,7 @@ function openSuggest(q, fix) {
   };
 }
 async function openAdmin() {
-  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><div id="aimp"></div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="adl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><div id="aimp"></div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="nwl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
   $("lclose").onclick = closeAccount;
   $("anew").onclick = () => openAddPlace(null);
   adminStats();
@@ -891,7 +891,7 @@ async function openAdmin() {
     const r = await store.sb.from("suggestions").select("*").order("created_at", { ascending: false }).limit(200);
     if (r.error) throw r.error;
     const a = r.data || [],
-      box = $("adl");
+      box = $("nwl");
     const fixOf = x => {
       const n = x.note || "",
         i = n.indexOf("##fix");
@@ -1167,7 +1167,7 @@ async function openAdmin() {
         })
     );
   } catch (e) {
-    $("adl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0, 80);
+    $("nwl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0, 80);
   }
 }
 function openAddPlace(sg) {
