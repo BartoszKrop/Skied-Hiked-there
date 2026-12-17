@@ -526,7 +526,7 @@ function renderSheet0() {
           if (trvOn && !RO) {
             const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
             const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div></div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h)}</div></div>`;
           }
           return (
             sh +
@@ -871,6 +871,7 @@ function renderSheet0() {
         likeHikeOp(b.dataset.k, b.dataset.a);
       })
   );
+  trvPhotos();
   {
     const wb = $("wxn");
     if (wb)
@@ -1384,6 +1385,69 @@ function trvOthers(r, v, i, L) {
     )}${O.length > show.length ? `<button type="button" class="btn" style="width:100%;margin-top:6px" onclick="trvClose()">Wszystkie szlaki (${L.length}) ›</button>` : ""}</div>`;
 }
 /* mała mapa na stronie szlaku (tylko gdy szlak ma ll); bez przesuwania, klik = pełna mapa huba */
+/* zdjęcia z okolicy pinezki: przeglądarka bierze je prosto z Wikimedia Commons, nic nie zapisujemy w bazie */
+const TRVPH = new Map(),
+  TRVPH_OK = new Map(),
+  TRVPH_X = new Map();
+const trvPhotoBox = h => (h.ll && h.ll.length === 2 ? `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" hidden></div>` : "");
+function trvPhotoList(ll) {
+  if (TRVPH.has(ll)) return TRVPH.get(ll);
+  const [lon, lat] = ll.split(",");
+  const plain = html => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").trim();
+  const p = fetch(
+    "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=30" +
+      `&ggscoord=${lat}%7C${lon}&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=330&iiextmetadatafilter=Artist%7CLicenseShortName`
+  )
+    .then(res => {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
+    .then(j => {
+      if (j.error) throw new Error(j.error.code);
+      return Object.values((j.query && j.query.pages) || {})
+        .sort((a, b) => a.index - b.index)
+        .map(x => (x.imageinfo || [])[0])
+        .filter(x => x && x.mime === "image/jpeg" && x.thumburl)
+        .slice(0, 8)
+        .map(x => {
+          const m = x.extmetadata || {};
+          return {
+            src: x.thumburl,
+            page: x.descriptionurl,
+            by: [plain(m.Artist && m.Artist.value), plain(m.LicenseShortName && m.LicenseShortName.value)].filter(Boolean).join(" · ")
+          };
+        });
+    })
+    .catch(() => {
+      TRVPH.delete(ll);
+      return [];
+    });
+  TRVPH.set(ll, p);
+  return p;
+}
+function trvPhotos() {
+  const el = document.querySelector("#sheet .trvph");
+  if (!el) return;
+  const ll = el.dataset.ll,
+    draw = L => {
+      if (!el.isConnected || !L.length) return;
+      el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons</div><div class="trvphr">${L.map(
+        x =>
+          `<a target="_blank" rel="noopener" href="${esc(x.page)}" title="${esc(x.by)}"><img loading="lazy" alt="" src="${esc(x.src)}"><span>${esc(x.by)}</span></a>`
+      ).join("")}</div>`;
+      el.hidden = false;
+      /* przebudowa karty (np. „Byłem”) nie cofa przewiniętego paska */
+      const row = el.lastElementChild;
+      row.scrollLeft = TRVPH_X.get(ll) || 0;
+      row.onscroll = () => TRVPH_X.set(ll, row.scrollLeft);
+    };
+  if (TRVPH_OK.has(ll)) draw(TRVPH_OK.get(ll));
+  else
+    trvPhotoList(ll).then(L => {
+      if (L.length) TRVPH_OK.set(ll, L);
+      draw(L);
+    });
+}
 async function trvMap() {
   const box = $("trvmap");
   if (!box || box._m) return;
