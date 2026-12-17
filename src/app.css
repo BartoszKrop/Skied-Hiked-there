@@ -1865,4 +1865,4 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 #fextra #frow5>*{flex:1 1 45%;min-width:0;width:auto}
 #fextra #frow5 .wxh{flex-basis:100%}
 #fextra .ddb{min-height:34px;padding:6px 8px 6px 12px;font-size:12.5px;gap:4px}
-#fextra #frow7{display:contents}#fextra #frow7>*{flex:0 0 100%;margin-top:8px}
+#fextra #frow7{display:none} /* tryb znajomi/filmowy wybiera się w filtrach mapy */
