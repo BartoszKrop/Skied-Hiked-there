@@ -82,8 +82,10 @@ function rcptWire(root, ppl) {
   const apply = () => {
     const blk = root.querySelector('.spblk[data-k="qc"]');
     if (!blk || ppl.length < 2) return;
-    const all = items.every(it => it.who.length === ppl.length),
-      sh = all ? {} : rcptShares(items, total());
+    // pozycja bez nikogo jest wspólna: dzielą ją wszyscy
+    const eff = items.map(it => ({ a: it.a, who: it.who.length ? it.who : ppl })),
+      all = eff.every(it => it.who.length === ppl.length),
+      sh = all ? {} : rcptShares(eff, total());
     blk.querySelector('.spm button[data-m="' + (all ? "eq" : "am") + '"]').click();
     blk.querySelectorAll(".spa").forEach(i => {
       i.value = sh[i.dataset.p] > 0 ? money(sh[i.dataset.p]) : "";
@@ -104,7 +106,6 @@ function rcptWire(root, ppl) {
         dots.forEach(d => d.setAttribute("aria-pressed", it.who.includes(d.dataset.p)));
         const all = row.querySelector(".rcall");
         if (all) all.setAttribute("aria-pressed", it.who.length === ppl.length);
-        row.classList.toggle("none", ppl.length > 1 && !it.who.length);
       };
     dots.forEach(
       d =>
@@ -136,11 +137,11 @@ function rcptWire(root, ppl) {
     list.querySelector(".rcrows").appendChild(row);
   };
   const show_ = found => {
-    items = found.map(it => ({ n: it.n, a: it.a, who: ppl.slice() }));
-    list.innerHTML = `<div class="tflab">${tr(ppl.length > 1 ? "Kto się dokłada do czego" : "Pozycje z paragonu")}</div><div class="rcwarn" role="alert" hidden></div><div class="rcrows"></div><button type="button" class="qcc rcadd">+ ${tr("Dodaj pozycję")}</button>`;
+    items = found.map(it => ({ n: it.n, a: it.a, who: [] }));
+    list.innerHTML = `<div class="tflab">${tr(ppl.length > 1 ? "Kto się dokłada do czego" : "Pozycje z paragonu")}</div>${ppl.length > 1 ? `<div class="rchint">${tr("Pozycje bez zaznaczonej osoby dzielą wszyscy.")}</div>` : ""}<div class="rcwarn" role="alert" hidden></div><div class="rcrows"></div><button type="button" class="qcc rcadd">+ ${tr("Dodaj pozycję")}</button>`;
     items.forEach(addRow);
     list.querySelector(".rcadd").onclick = () => {
-      const it = { n: "", a: 0, who: ppl.slice() };
+      const it = { n: "", a: 0, who: [] };
       items.push(it);
       addRow(it);
       changed();

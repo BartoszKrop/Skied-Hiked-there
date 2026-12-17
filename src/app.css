@@ -1047,13 +1047,16 @@ body>.ddm{z-index:20001}
 .qcd .qcrow{display:flex;gap:8px}.qcd .qcbig{font-size:22px;font-weight:700;flex:1;min-width:0}
 .qcd .qcrow select.sel{width:auto;flex:none;min-height:0}
 .qcd .rcwarn{color:#e5484d;font-size:13px;margin-bottom:8px}
-.qcd .rcit{margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}.qcd .rcit.none{border-style:dashed;border-color:#e5484d}.qcd .rchd{display:flex;gap:6px;align-items:center}
+.qcd .rcit{margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
+.qcd .rchint{font-size:12px;color:var(--mute);margin-bottom:8px}
+.qcd .fld input.lin,.qcd .fld select.sel{height:46px;min-height:46px;box-sizing:border-box;padding-top:0;padding-bottom:0;margin:0}
+.qcd .qcconv:empty{display:none}.qcd .rchd{display:flex;gap:6px;align-items:center}
 .qcd .rcwho{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .qcd .rcdot{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--pc);background:transparent;color:var(--text);opacity:.45;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0}
 .qcd .rcdot[aria-pressed=true]{background:var(--pc);color:#14181f;opacity:1}
 .qcd .rcall{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;color:var(--mute);font:inherit;font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer}
 .qcd .rcall[aria-pressed=true]{color:var(--text)}
-.qcd .rchd .lin{padding:8px 10px;font-size:16px;min-width:0;margin:0}.qcd .rcn{flex:1}.qcd .rchd .rca{width:88px;flex:none;text-align:right}
+.qcd .rchd .lin{height:40px;min-height:0;box-sizing:border-box;padding:0 10px;font-size:16px;min-width:0;margin:0}.qcd .rcn{flex:1}.qcd .rchd .rca{width:88px;flex:none;text-align:right}
 .qcd .rcx{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}.qcd .rcadd{margin-bottom:10px}
 .qcd .qcconv{margin-top:4px;min-height:16px}
 .qcd .qcchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
