@@ -161,7 +161,9 @@ function rcptWire(root, ppl) {
     let d = null;
     try {
       const { data, error } = await store.sb.functions.invoke("paragon", { body: { image: await rcptImage(file) } });
-      d = error ? { error: "Nie udało się połączyć z funkcją paragon (czy jest wdrożona?)." } : data;
+      // kod odpowiedzi (albo nazwa błędu) w komunikacie, żeby było wiadomo, co zawiodło
+      const why = error && ((error.context && error.context.status) || error.name || "?");
+      d = error ? { error: "Nie udało się połączyć z funkcją paragon (czy jest wdrożona?). [" + why + "]" } : data;
     } catch (e) {
       d = { error: "Nie udało się odczytać zdjęcia." };
     }
