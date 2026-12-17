@@ -572,7 +572,7 @@ function openAddSummer(q, rr) {
     <div id="adpts"></div>
     <div class="fld"><label>TRUDNOŚĆ</label><select id="add" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
     <div class="small" id="adm" style="min-height:16px"></div>
-    <div style="display:flex;gap:8px"><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
+    <div class="adbar"><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
   $("lclose").onclick = closeAccount;
   const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
   const drawPts = () => {
