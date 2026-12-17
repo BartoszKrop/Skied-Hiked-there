@@ -1557,6 +1557,20 @@ function trvPhotos() {
           }</div>`
       ).join("")}</div>`;
       el.hidden = false;
+      /* strzałki paska (mysz i telefon); znikają na końcach */
+      const strip = el.lastElementChild,
+        wrap = document.createElement("div");
+      wrap.className = "trvphw";
+      strip.before(wrap);
+      wrap.innerHTML = `<button type="button" class="trvpn l" aria-label="‹">‹</button><button type="button" class="trvpn r" aria-label="›">›</button>`;
+      wrap.prepend(strip);
+      const [bl, br] = wrap.querySelectorAll(".trvpn"),
+        ends = () => {
+          bl.hidden = strip.scrollLeft < 8;
+          br.hidden = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+        };
+      bl.onclick = () => strip.scrollBy({ left: -strip.clientWidth * 0.8, behavior: "smooth" });
+      br.onclick = () => strip.scrollBy({ left: strip.clientWidth * 0.8, behavior: "smooth" });
       el.querySelectorAll(".trvphi").forEach(b => (b.onclick = () => trvZoom(L, +b.dataset.k)));
       const save = async change => {
         const k = h.on || h.n,
@@ -1589,9 +1603,12 @@ function trvPhotos() {
       const undo = el.querySelector(".trvphu");
       if (undo) undo.onclick = () => save(n => ((n.hide = []), n));
       /* przebudowa karty (np. „Byłem”) nie cofa przewiniętego paska */
-      const row = el.lastElementChild;
-      row.scrollLeft = TRVPH_X.get(key) || 0;
-      row.onscroll = () => TRVPH_X.set(key, row.scrollLeft);
+      strip.scrollLeft = TRVPH_X.get(key) || 0;
+      strip.onscroll = () => {
+        TRVPH_X.set(key, strip.scrollLeft);
+        ends();
+      };
+      ends();
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
@@ -1600,44 +1617,58 @@ function trvPhotos() {
       draw(list);
     });
 }
-/* podgląd na cały ekran: strzałki, przesunięcie palcem, Esc */
-function trvZoom(L, k) {
+/* podgląd na cały ekran: zdjęcie idzie za palcem (natywne przewijanie z zatrzaskiem), strzałki, Esc */
+function trvZoom(L, start) {
   const box = document.createElement("div");
   box.className = "trvz";
-  const shut = () => {
+  const big = x => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.t.replace(/^File:/, ""))}?width=1600`;
+  /* najpierw miniatura (jest już w pamięci), duże zdjęcie podmienia ją po wczytaniu */
+  box.innerHTML = `<div class="trvzt">${L.map(x => `<div class="trvzs"><img alt="" src="${esc(x.src)}"></div>`).join("")}</div><button type="button" class="trvzx" aria-label="Zamknij">✕</button><button type="button" class="trvzl" aria-label="‹">‹</button><button type="button" class="trvzr" aria-label="›">›</button><a target="_blank" rel="noopener"></a>`;
+  document.body.appendChild(box);
+  const track = box.firstElementChild,
+    imgs = track.querySelectorAll("img"),
+    link = box.querySelector("a"),
+    [bl, br] = [box.querySelector(".trvzl"), box.querySelector(".trvzr")];
+  let k = -1;
+  const load = i => {
+      const img = imgs[i];
+      if (!img || img.dataset.big) return;
+      img.dataset.big = 1;
+      const full = new Image();
+      full.onload = () => (img.src = full.src);
+      full.src = big(L[i]);
+    },
+    at = i => {
+      if (i === k || !L[i]) return;
+      k = i;
+      link.href = L[i].page;
+      link.textContent = `${i + 1} / ${L.length} · ${L[i].by || "Commons"}`;
+      bl.hidden = i === 0;
+      br.hidden = i === L.length - 1;
+      [i, i + 1, i - 1].forEach(load);
+    },
+    go = d => track.scrollTo({ left: (k + d) * track.clientWidth, behavior: "smooth" }),
+    shut = () => {
       box.remove();
       removeEventListener("keydown", key, true);
       removeEventListener("popstate", shut);
     },
-    go = d => {
-      k = (k + d + L.length) % L.length;
-      show();
-    },
     key = e => {
       if (!["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
       e.stopPropagation();
+      e.preventDefault();
       if (e.key === "Escape") shut();
       else go(e.key === "ArrowLeft" ? -1 : 1);
-    },
-    show = () => {
-      const x = L[k];
-      box.innerHTML = `<button type="button" class="trvzx" aria-label="Zamknij">✕</button><button type="button" class="trvzl" aria-label="‹">‹</button><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.t.replace(/^File:/, ""))}?width=1600"><button type="button" class="trvzr" aria-label="›">›</button><a target="_blank" rel="noopener" href="${esc(x.page)}">${k + 1} / ${L.length} · ${esc(x.by || "Commons")}</a>`;
-      box.querySelector(".trvzx").onclick = shut;
-      box.querySelector(".trvzl").onclick = () => go(-1);
-      box.querySelector(".trvzr").onclick = () => go(1);
     };
-  let x0 = null;
-  box.ontouchstart = e => (x0 = e.touches[0].clientX);
-  box.ontouchend = e => {
-    const d = x0 === null ? 0 : e.changedTouches[0].clientX - x0;
-    x0 = null;
-    if (Math.abs(d) > 50) go(d > 0 ? -1 : 1);
-  };
-  box.onclick = e => e.target === box && shut();
+  track.scrollLeft = start * track.clientWidth;
+  track.onscroll = () => at(Math.round(track.scrollLeft / track.clientWidth));
+  at(start);
+  box.querySelector(".trvzx").onclick = shut;
+  bl.onclick = () => go(-1);
+  br.onclick = () => go(1);
+  track.onclick = e => e.target.tagName !== "IMG" && shut();
   addEventListener("keydown", key, true);
   addEventListener("popstate", shut);
-  show();
-  document.body.appendChild(box);
 }
 async function trvMap() {
   const box = $("trvmap");
