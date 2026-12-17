@@ -571,8 +571,7 @@ function openAddSummer(q, rr) {
     <div class="fld"><label>GDZIE?</label><div id="adw"></div></div>
     <div id="adpts"></div>
     <div class="fld"><label>TRUDNOŚĆ</label><select id="add" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
-    <div class="small" id="adm" style="min-height:16px"></div>
-    <div class="adbar"><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
+    <div class="adbar"><div class="small" id="adm"></div><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="ads" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
   $("lclose").onclick = closeAccount;
   const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
   const drawPts = () => {
@@ -683,8 +682,12 @@ function openAddSummer(q, rr) {
           x.addHikes = [...(x.addHikes || []), h];
           return x;
         });
+        closeAccount();
         renderAll();
-        m.textContent = tr("Dodano ✓");
+        /* od razu z powrotem na kartę miejsca, żeby było widać dodane */
+        openSheet(place.id);
+        toast(tr("Dodano ✓"));
+        return;
       } else {
         const rt = h.rt && h.rt.length ? "#rt:" + encodeURIComponent(JSON.stringify(h.rt)) + " " : "";
         const at = h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + " " : "";
@@ -702,6 +705,7 @@ function openAddSummer(q, rr) {
         m.textContent = tr("Dzięki! Zgłoszenie wysłane ✓");
       }
       $("ads").style.display = "none";
+      $("lclose").textContent = tr("Zamknij");
     } catch (e) {
       $("ads").disabled = false;
       m.textContent = tr("Nie udało się:") + " " + String((e && e.message) || e).slice(0, 90);
