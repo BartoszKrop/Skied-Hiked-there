@@ -675,7 +675,7 @@ function friendChips(id) {
     fp = friendsPlan(id);
   let h = "";
   if (fv.length && true) h += `<span class="fc ${me ? "pv" : "fr"}" title="Byli tutaj">byli: ${nickList(fv)}</span>`;
-  if (fp.length) h += `<span class="fc pl${me ? " both" : ""}" title="Chcą tu pojechać">${me ? "🤝 razem: " : "chcą: "}${nickList(fp)}</span>`;
+  if (fp.length && !me) h += `<span class="fc pl" title="Chcą tu pojechać">${"chcą: "}${nickList(fp)}</span>`;
   return h ? `<div class="frl">${h}</div>` : "";
 }
 /* znajomi, którzy przeszli szlak (przycisk z ludzikiem w karcie szlaku) */

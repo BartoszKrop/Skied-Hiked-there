@@ -64,7 +64,7 @@ setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
 if(!("serviceWorker" in navigator))sw=1;})()</script>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.ba313a0789.css">
+<link rel="stylesheet" href="assets/app.458d52f58f.css">
 <header>
   <div class="brand">
 
@@ -95,8 +95,10 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
       <div class="frowm"><select id="fstat" aria-label="Status"><option value="all">Wszystkie</option><option value="mine">Moje: byłem i planuję</option><option value="yes">Byłem</option><option value="plan">Planuję</option><option value="no">Nie byłem</option></select><select id="fcountry" aria-label="Kraj"></select><select id="fsort" aria-label="Sortowanie"><option value="c">Krajami</option><option value="k">Najwięksi</option><option value="n">A–Z</option><option value="mkm">Moje: najwięcej km</option><option value="mdd">Moje: najwięcej dni</option><option value="mr">Moja ocena</option><option value="r">Ocena ogólna</option><option value="kom">Najwięcej komentarzy</option><option value="p">Priorytet planów</option><option value="fr">Wg znajomych</option><option value="_w" style="display:none">Wg pogody</option></select></div>
       <button class="fmore" id="fmore" type="button">Więcej filtrów<span id="fmoren"></span></button>
       <div id="fextra" style="display:none">
+      <div class="fsec" id="fsecO">Ośrodek</div>
       <div class="row2" id="frow3"><select id="fgroup"></select></div>
-      <div class="row2" id="frow4"><select id="fminr" aria-label="Ocena"><option value="0">Ocena</option><option value="3">★ 3,0 i więcej</option><option value="3.5">★ 3,5 i więcej</option><option value="4">★ 4,0 i więcej</option><option value="4.5">★ 4,5 i więcej</option></select><select id="fminn" aria-label="Liczba ocen"><option value="0">Liczba ocen</option><option value="1">Mają oceny (od 1)</option><option value="3">Min. 3 oceny</option><option value="5">Min. 5 ocen</option><option value="10">Min. 10 ocen</option></select></div>
+      <div class="fsec" style="order:2">Opinie</div>
+      <div class="row2" id="frow4"><select id="fminr" aria-label="Ocena"><option value="0">Ocena</option><option value="3">★ 3,0 i więcej</option><option value="3.5">★ 3,5 i więcej</option><option value="4">★ 4,0 i więcej</option><option value="4.5">★ 4,5 i więcej</option></select><select id="fminn" aria-label="Liczba ocen"><option value="0">Liczba ocen</option><option value="1">Mają oceny (od 1)</option><option value="3">Min. 3 oceny</option><option value="5">Min. 5 ocen</option><option value="10">Min. 10 ocen</option></select><select id="fminc" aria-label="Komentarze"><option value="0">Komentarze</option><option value="1">Z komentarzem (od 1)</option><option value="3">Min. 3 komentarze</option><option value="5">Min. 5 komentarzy</option><option value="10">Min. 10 komentarzy</option></select></div>
       <div class="row2" id="frow2"><select id="fminkm"><option value="0">Wielkość</option><option value="30">od 30 km tras</option><option value="50">od 50 km</option><option value="100">od 100 km</option><option value="150">od 150 km</option><option value="200">od 200 km</option><option value="300">od 300 km</option></select><select id="fminel"><option value="0">Wysokość</option><option value="1000">powyżej 1000 m</option><option value="1500">powyżej 1500 m</option><option value="2000">powyżej 2000 m</option><option value="2500">powyżej 2500 m</option><option value="3000">powyżej 3000 m</option></select></div>
       <div id="frow6" style="display:none"><select id="fcat" aria-label="Rodzaj"><option value="">Rodzaj: wszystkie</option><option value="g">Szlaki i szczyty</option><option value="j">Jeziora</option><option value="w">Wodospady</option><option value="k">Kaniony i formacje</option></select></div>
       <div class="row2" id="frow7"><select id="fview" aria-label="Tryb"><option value="n">Tryb zwykły</option><option value="f">Tryb znajomi</option><option value="m">Tryb filmowy</option></select></div>
@@ -126,9 +128,9 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.CTRY_URL="assets/countries.cd4cc9ef9b.json",window.HDESC_URL="assets/hdesc.21bed5053d.json",window.TRASY_URL="assets/trasy.ca3d163bab.json",window.DESC_URL={"en":"assets/desc-en.38f42d91e7.json","it":"assets/desc-it.518f810963.json","de":"assets/desc-de.80e56ccc3b.json"}</script>
-<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.6f6cfe3985.js","de":"assets/i18n-de.109d2c9baa.js","it":"assets/i18n-it.979e1907a9.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
+<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.2bb1febce3.js","de":"assets/i18n-de.f85f78d79c.js","it":"assets/i18n-it.b77939f340.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
 <script src="assets/data.f7b8d117bb.js"></script>
-<script src="assets/app.39b98a36c0.js"></script>
+<script src="assets/app.28ad37051e.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>

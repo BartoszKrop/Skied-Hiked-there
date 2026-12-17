@@ -187,7 +187,10 @@ function applyExtra(rows) {
         if (!w && Array.isArray(d.addHikes)) {
           r.hikes = r.hikes || [];
           d.addHikes.forEach(h => {
-            if (h && h.n && !r.hikes.some(z => z.n === h.n || z.on === h.n)) r.hikes.push(Object.assign({}, h, { added: true }));
+            if (!h || !h.n) return;
+            const z = r.hikes.find(z => z.n === h.n || z.on === h.n);
+            if (!z) r.hikes.push(Object.assign({}, h, { added: true }));
+            else if (z.del) Object.assign(z, h, { del: false }); /* dodany ponownie po usunięciu */
           });
           r.k = r.hikes.length;
         }

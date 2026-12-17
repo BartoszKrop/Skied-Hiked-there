@@ -571,6 +571,7 @@ function openAddSummer(q, rr) {
     <div class="fld"><label>GDZIE?</label><div id="nww"></div></div>
     <div id="nwpts"></div>
     <div class="fld"><label>TRUDNOŚĆ</label><select id="nwd" class="sel">${DF.map(x => `<option value="${x}"${x === "średnia" ? " selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select></div>
+    <div class="fld"><label>KRÓTKI OPIS (OPCJONALNIE)</label><textarea id="nwo" class="lin" rows="2" maxlength="300"></textarea></div>
     <div class="nwbar"><div class="small" id="nwm"></div><button class="btn" id="lclose" style="flex:1">Anuluj</button><button class="btn pri" id="nws" style="flex:2">${adm ? "Dodaj" : "Wyślij"}</button></div></div>`;
   $("lclose").onclick = closeAccount;
   const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
@@ -659,11 +660,17 @@ function openAddSummer(q, rr) {
       m.textContent = tr("Wybierz, gdzie to jest.");
       return;
     }
-    if (place && place.hikes.some(h => !h.del && norm(h.n) === norm(n))) {
-      m.textContent = tr("To już jest w tym miejscu.");
+    /* już jest: pokaż je, zamiast zostawiać z komunikatem na dole okienka */
+    const dup = place ? place.hikes.findIndex(h => !h.del && norm(h.n) === norm(n)) : -1;
+    if (dup >= 0) {
+      closeAccount();
+      openSheet(place.id);
+      goHike(place.id, dup, true);
+      toast(tr("To już jest w tym miejscu."));
       return;
     }
-    const h = { n, d, t: "", o: "", s: "" };
+    const o = $("nwo").value.trim().slice(0, 300),
+      h = { n, d, t: "", o, s: "" };
     const c = kind === "p" && $("xyy") ? xyRead() : null;
     if (c === false) {
       m.textContent = tr("Popraw współrzędne (np. 46.02 i 7.74).");
@@ -679,19 +686,24 @@ function openAddSummer(q, rr) {
     try {
       if (adm) {
         await ovrApply(place, "s", x => {
-          x.addHikes = [...(x.addHikes || []), h];
+          x.addHikes = [...(x.addHikes || []).filter(z => z.n !== h.n), h];
+          if (x.delHikes) x.delHikes = x.delHikes.filter(z => z !== h.n);
           return x;
         });
         closeAccount();
         renderAll();
-        /* od razu z powrotem na kartę miejsca, żeby było widać dodane */
+        /* od razu na stronę dodanego, żeby było widać, że jest */
         openSheet(place.id);
-        toast(tr("Dodano ✓"));
+        const k = place.hikes.findIndex(z => !z.del && z.n === h.n);
+        if (k >= 0) goHike(place.id, k, true);
+        toast(tr(k >= 0 ? "Dodano ✓" : "Nie udało się:"));
         return;
       } else {
         const rt = h.rt && h.rt.length ? "#rt:" + encodeURIComponent(JSON.stringify(h.rt)) + " " : "";
         const at = h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + " " : "";
-        let note = place ? "#id:" + place.id + " · " + at + rt + "(" + what + ") szlak: " + [n, d].join("; ") : "nowy " + what + ": " + n + "; " + d;
+        let note = place
+          ? "#id:" + place.id + " · " + at + rt + "(" + what + ") szlak: " + [n, d, o].filter(Boolean).join("; ")
+          : "nowy " + what + ": " + [n, d, o].filter(Boolean).join("; ");
         if (note.length > 500) note = note.replace(rt, "");
         const ins = await store.sb.from("suggestions").insert({
           user_id: store.uid,

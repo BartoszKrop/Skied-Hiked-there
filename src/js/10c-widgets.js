@@ -25,6 +25,11 @@ function syncDD() {
   });
   stChips();
 }
+/* ukrywanie listy: po ddEnh widać nakładkę, a sam <select> ma zostać ukryty */
+function ddShow(sel, on) {
+  if (sel.dataset.dd) sel.nextElementSibling.style.display = on ? "" : "none";
+  else sel.style.display = on ? "" : "none";
+}
 function ddEnh(sel) {
   if (sel.dataset.dd) return;
   sel.dataset.dd = "1";

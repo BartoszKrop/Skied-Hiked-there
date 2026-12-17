@@ -224,6 +224,7 @@ function mapInit() {
     fMinEl = 0;
     fMinR = 0;
     fMinN = 0;
+    fMinC = 0;
     fPrice = 0;
     fCat = "";
     fFilm = "";
@@ -239,6 +240,7 @@ function mapInit() {
       ["fminel", "0"],
       ["fminr", "0"],
       ["fminn", "0"],
+      ["fminc", "0"],
       ["fcat", ""],
       ["fwx", ""],
       ["fwd", "0"],
@@ -646,6 +648,7 @@ function fChips() {
     ["fcat", fCat, ""],
     ["fminr", fMinR, 0],
     ["fminn", fMinN, 0],
+    ["fminc", fMinC, 0],
     ["fminkm", fMinKm, 0],
     ["fminel", fMinEl, 0],
     ["fprice", fPrice, 0],
@@ -838,6 +841,8 @@ function openMapFilters() {
       $("fminel").value = "0";
       fMinR = 0;
       fMinN = 0;
+      fMinC = 0;
+      $("fminc").value = "0";
       $("fminn").value = "0";
       $("fminr").value = "0";
       fCat = "";

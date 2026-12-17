@@ -409,6 +409,7 @@ function enterFilm() {
   fMinEl = 0;
   fMinR = 0;
   fMinN = 0;
+  fMinC = 0;
   fPrice = 0;
   fCat = "";
   fWx = "";
@@ -420,6 +421,7 @@ function enterFilm() {
   [
     ["fcountry", ""],
     ["fminr", "0"],
+    ["fminc", "0"],
     ["fcat", ""],
     ["fwx", ""],
     ["fwd", "0"],
@@ -507,8 +509,10 @@ function setMode(m) {
   fGroup = "";
   fMinR = 0;
   fMinN = 0;
+  fMinC = 0;
   fPrice = 0;
   $("fminr").value = "0";
+  $("fminc").value = "0";
   $("fminkm").value = "0";
   $("fminel").value = "0";
   $("frow2").style.display = m === "w" ? "" : "none";

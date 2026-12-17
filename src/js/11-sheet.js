@@ -1552,3 +1552,21 @@ function sheetSwipe() {
   sh.addEventListener("touchcancel", end);
 }
 sheetSwipe();
+
+/* długa nazwa: zmniejsza czcionkę, aż nie wchodzi pod przyciski i nie wystaje */
+function fitTitle() {
+  const h = document.querySelector("#sheet .hero h2");
+  if (!h) return;
+  h.style.fontSize = "";
+  const b = document.querySelector("#sheet .hbtns"),
+    g = document.createRange();
+  g.selectNodeContents(h);
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  const bad = () => {
+    const br = b && b.getBoundingClientRect(),
+      max = h.getBoundingClientRect().right + 1;
+    return [...g.getClientRects()].some(x => x.right > max || (br && x.right > br.left - 6 && x.left < br.right && x.bottom > br.top && x.top < br.bottom));
+  };
+  while (size > 22 && bad()) h.style.fontSize = (size -= 1) + "px";
+}
+new MutationObserver(() => requestAnimationFrame(fitTitle)).observe(document.getElementById("sheet"), { childList: true });

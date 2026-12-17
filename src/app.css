@@ -1854,3 +1854,15 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 #he_res .rtsg.on{outline:2px solid var(--accent)}
 .nwbar{display:flex;gap:8px;position:sticky;bottom:-14px;z-index:5;background:var(--bg2);margin:0 -4px -4px;padding:10px 4px calc(6px + var(--safe-b,0px))}
 .nwbar{flex-wrap:wrap}.nwbar>#nwm{width:100%;color:var(--warn);font-weight:600}.nwbar>#nwm:empty{display:none}
+
+/* „Więcej filtrów”: sekcje z nagłówkami, pola w równych rzędach (ukryte nie zostawiają dziur) */
+#fextra:not([style*="none"]){display:flex;flex-wrap:wrap;gap:6px}
+#fextra .fsec,#fextra #frow5 .wxh{flex:0 0 100%;order:0;display:flex;align-items:center;gap:6px;margin:8px 2px 0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+#fsecO~#frow3>*,#fsecO~#frow2>*{order:1}
+#fextra #frow4>*{order:3}#fextra #frow6>*,#fextra #frow7>*{order:6}
+#fextra .row2>*,#frow6>*{flex:1 1 30%;min-width:0}
+#fextra #frow5{order:4;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;padding:0}
+#fextra #frow5>*{flex:1 1 45%;min-width:0;width:auto}
+#fextra #frow5 .wxh{flex-basis:100%}
+#fextra .ddb{min-height:34px;padding:6px 8px 6px 12px;font-size:12.5px;gap:4px}
+#fextra #frow7{display:contents}#fextra #frow7>*{flex:0 0 100%;margin-top:8px}

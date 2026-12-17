@@ -44,6 +44,7 @@ let statRank = { w: "visits", s: "hikerate" },
   fGroup = "",
   fMinR = 0,
   fMinN = 0,
+  fMinC = 0,
   fPrice = 0,
   fView = "p",
   fWx = "",
@@ -139,7 +140,7 @@ const fixWxOpts = m => {
     } else if (m !== "w" && o) o.remove();
   });
   fs.querySelector('option[value="wp"]').textContent = m === "w" ? "🌨 Najmniejsza szansa opadów" : "🌧 Najmniejsza szansa opadów";
-  $("fws").style.display = m === "w" ? "" : "none";
+  ddShow($("fws"), m === "w");
   {
     const o = fs.querySelector('option[value="wc"]');
     if (!o) {
@@ -260,13 +261,27 @@ const passF1 = r =>
   (!fMinEl || (r.e || 0) >= fMinEl) &&
   (!fGroup || !G[+fGroup] || G[+fGroup].m.includes(r.id)) &&
   (!fMinN || nOk(r)) &&
+  (!fMinC || comN(r.id) >= fMinC) &&
   (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) &&
   (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) &&
   (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) &&
   (MODE === "w" || (filmMode ? (r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm)) : !r.fo)) &&
   wxOk(r);
 const filtN = () =>
-  !!OUTF + !!fCat + !!fWx + !!fWs + !!fWc + (fStat !== "all" && fStat !== "mine") + !!fCountry + !!fGroup + !!fMinKm + !!fMinEl + !!fMinR + !!fMinN + !!fPrice;
+  !!OUTF +
+  !!fCat +
+  !!fWx +
+  !!fWs +
+  !!fWc +
+  (fStat !== "all" && fStat !== "mine") +
+  !!fCountry +
+  !!fGroup +
+  !!fMinKm +
+  !!fMinEl +
+  !!fMinR +
+  !!fMinN +
+  !!fMinC +
+  !!fPrice;
 const ctryCnt = r => (MODE === "w" ? 1 : liveN(r) || 1); // zima: ośrodki, lato: szlaki (nie huby)
 /* kolejność państw w listach wyboru: Polska, kraje alpejskie (wg liczby), Islandia, Norwegia, Nowa Zelandia, Kirgistan, Kanada, Hiszpania, Portugalia, reszta wg liczby miejsc (lato: szlaków) */
 function ctryOrder(cs) {
@@ -499,6 +514,11 @@ function initListControls() {
     renderList();
     mapRefresh();
   });
+  $("fminc").addEventListener("change", e => {
+    fMinC = +e.target.value;
+    renderList();
+    mapRefresh();
+  });
   $("fminn").addEventListener("change", e => {
     fMinN = +e.target.value;
     renderList();
@@ -597,6 +617,13 @@ function emptyFix() {
       },
       0
     ],
+    fminc: [
+      () => fMinC,
+      v => {
+        fMinC = v;
+      },
+      0
+    ],
     fminkm: [
       () => fMinKm,
       v => {
@@ -672,7 +699,8 @@ function renderList() {
   {
     const on = rateOn();
     const r4 = $("fminr");
-    if (r4) r4.style.display = on ? "" : "none";
+    if (r4) ddShow(r4, on);
+    $("fsecO").style.display = MODE === "w" ? "" : "none";
     const fs = $("fsort");
     if (fs) {
       [...fs.options].forEach(o => {
@@ -846,7 +874,7 @@ function hikeFriendsRow(r, i) {
       .slice(0, 3)
       .map(x => "@" + esc(x.u) + (x.st ? " ★" + x.st : ""))
       .join(", ")}${d.length > 3 ? " +" + (d.length - 3) : ""}</span>`;
-  if (pl.length && !meD) h += `<span class="fc pl${me ? " both" : ""}">${me ? "🤝 razem: " : "chcą: "}${nickList(pl)}</span>`;
+  if (pl.length && !meD && !me) h += `<span class="fc pl">${"chcą: "}${nickList(pl)}</span>`;
   return h ? `<div class="frl">${h}</div>` : "";
 }
 function renderHikeList() {
@@ -856,6 +884,7 @@ function renderHikeList() {
     (r.hikes || []).forEach((h, i) => {
       if (h.del) return;
       if (fCat && (h.ct || "g") !== fCat) return;
+      if (fMinC && comN(r.id) < fMinC) return;
       if (fMinN && !(RATEH[r.id] && RATEH[r.id][i] && RATEH[r.id][i].n >= fMinN)) return;
       if (filmMode && !(h.fm || []).length) return;
       if (fFilm && !(h.fm || []).includes(fFilm)) return;
