@@ -1,6 +1,6 @@
 /* ---------- duża mapa po mocnym przybliżeniu: szczegółowy podkład (jak na mapce huba) i małe punkty szlaków ---------- */
 /* Próg przełączenia zależy od miejsca: hub z punktami daleko od siebie (np. Interlaken) przełącza się z dalszego widoku. */
-const HK_DEF = 8.4,
+const HK_DEF = 9,
   HK_HYS = 0.5,
   HK_SPREAD = new Map();
 function hkZoom() {
@@ -26,8 +26,8 @@ function hkZoom() {
     HK_SPREAD.set(r.id, (km = all[Math.floor((all.length - 1) * 0.8)] || 5));
   }
   /* zoom, przy którym 80% punktów huba mieści się na szerokość ekranu, z zapasem */
-  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.8;
-  return Math.min(8.9, Math.max(7.4, z));
+  const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.3;
+  return Math.min(9.4, Math.max(8, z));
 }
 /* Od progu szczegółowy podkład w kolorach sezonu; latem do tego pinezki szlaków, zimą na wierzchu własne trasy (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
@@ -364,6 +364,142 @@ function detColors(st, light) {
   return C;
 }
 /* styl pobierany raz; latem już przy zbliżaniu do progu, żeby przejście nie czekało na sieć */
+/* Ścieżki z podkładu o jeden poziom wcześniej: kafelki mają je dopiero od z12–14, więc „pth://” bierze cztery kafelki o poziom głębiej
+   i skleja je w jeden (warstwy p0–p3, przesunięty tylko pierwszy punkt każdej geometrii). */
+function pbNum(u, i) {
+  let v = 0,
+    m = 1,
+    b;
+  do {
+    b = u[i++];
+    v += (b & 127) * m;
+    m *= 128;
+  } while (b > 127);
+  return [v, i];
+}
+function pbPut(out, v) {
+  while (v > 127) {
+    out.push((v % 128) | 128);
+    v = Math.floor(v / 128);
+  }
+  out.push(v);
+}
+/* pola wiadomości protobuf: [numer, typ, wartość (liczba albo wycinek bajtów), całe pole] */
+function pbFields(u) {
+  const F = [];
+  for (let i = 0; i < u.length;) {
+    const from = i;
+    let tag, v, n;
+    [tag, i] = pbNum(u, i);
+    const w = tag & 7;
+    if (w === 0) [v, i] = pbNum(u, i);
+    else if (w === 2) {
+      [n, i] = pbNum(u, i);
+      v = u.subarray(i, (i += n));
+    } else i += w === 1 ? 8 : 4;
+    F.push([Math.floor(tag / 8), w, v, u.subarray(from, i)]);
+  }
+  return F;
+}
+const pbMsg = (out, f, bytes) => {
+  pbPut(out, f * 8 + 2);
+  pbPut(out, bytes.length);
+  for (const b of bytes) out.push(b);
+};
+/* geometria zaczyna się od MoveTo z parametrami zig-zag; kolejne punkty są względne */
+function pbShift(geom, ox, oy) {
+  let [cmd, i] = pbNum(geom, 0),
+    x,
+    y;
+  [x, i] = pbNum(geom, i);
+  [y, i] = pbNum(geom, i);
+  const un = v => (v % 2 ? -(v + 1) / 2 : v / 2),
+    zz = v => (v < 0 ? -v * 2 - 1 : v * 2),
+    out = [];
+  pbPut(out, cmd);
+  pbPut(out, zz(un(x) + ox));
+  pbPut(out, zz(un(y) + oy));
+  for (; i < geom.length; i++) out.push(geom[i]);
+  return out;
+}
+function pathsMerge(tiles) {
+  const out = [];
+  tiles.forEach((tile, n) => {
+    if (!tile) return;
+    pbFields(tile).forEach(([f, , layer]) => {
+      if (f !== 3) return;
+      const F = pbFields(layer),
+        name = F.find(x => x[0] === 1);
+      if (!name || new TextDecoder().decode(name[2]) !== "transportation") return;
+      const ext = (F.find(x => x[0] === 5) || [0, 0, 4096])[2],
+        L = [];
+      pbMsg(L, 1, [112, 48 + n]);
+      F.forEach(([g, , v, raw]) => {
+        if (g === 1 || g === 5) return;
+        if (g !== 2) return raw.forEach(b => L.push(b));
+        const feat = [];
+        pbFields(v).forEach(([h, , val, r]) =>
+          h === 4 && val.length ? pbMsg(feat, 4, pbShift(val, (n % 2) * ext, (n >> 1) * ext)) : r.forEach(b => feat.push(b))
+        );
+        pbMsg(L, 2, feat);
+      });
+      pbPut(L, 5 * 8);
+      pbPut(L, ext * 2);
+      pbMsg(out, 3, L);
+    });
+  });
+  return new Uint8Array(out).buffer;
+}
+async function pathsTile(params, ac) {
+  const [z, x, y] = params.url.slice(6).split("/").map(Number);
+  pathsTile.t ||= fetch(pathsTile.src)
+    .then(r => r.json())
+    .then(j => j.tiles[0])
+    .catch(e => {
+      pathsTile.t = null;
+      throw e;
+    });
+  const t = await pathsTile.t,
+    tiles = await Promise.all(
+      [0, 1, 2, 3].map(n =>
+        fetch(
+          t
+            .replace("{z}", z + 1)
+            .replace("{x}", 2 * x + (n % 2))
+            .replace("{y}", 2 * y + (n >> 1)),
+          { signal: ac && ac.signal }
+        ).then(r => (r.ok && r.status !== 204 ? r.arrayBuffer().then(b => new Uint8Array(b)) : null))
+      )
+    );
+  return { data: pathsMerge(tiles) };
+}
+function pathsEarly(st) {
+  const nat = st.layers.filter(l => l.type === "line" && /^road_path_pedestrian/.test(l.id));
+  if (!nat.length || !st.sources.omt || !st.sources.omt.url || !window.maplibregl || !maplibregl.addProtocol) return;
+  pathsTile.src = st.sources.omt.url;
+  if (!pathsTile.on) {
+    maplibregl.addProtocol("pth", pathsTile);
+    pathsTile.on = true;
+  }
+  st.sources.pth = { type: "vector", tiles: ["pth://{z}/{x}/{y}"], minzoom: 11, maxzoom: 13 };
+  const at = st.layers.indexOf(nat[0]),
+    add = [];
+  nat.forEach(l =>
+    [0, 1, 2, 3].forEach(n =>
+      add.push({
+        ...l,
+        id: l.id + "-early" + n,
+        source: "pth",
+        "source-layer": "p" + n,
+        minzoom: 11,
+        maxzoom: 14,
+        filter: ["match", ["get", "class"], ["path", "track"], true, false],
+        paint: { ...l.paint }
+      })
+    )
+  );
+  st.layers.splice(at, 0, ...add);
+}
 function hkStyleLoad() {
   return (hkStyleLoad.p ||= fetch(window.__MLDETAIL || "https://tiles.openfreemap.org/styles/liberty")
     .then(r => {
@@ -409,6 +545,7 @@ async function mlDetailStyle() {
   });
   trasyLoad();
   hkClean(st);
+  if (document.body.classList.contains("summer")) pathsEarly(st);
   /* kraje, w których byłeś (jak na zwykłej mapie, tylko z daleka) */
   st.layers.splice(1, 0, {
     id: "vis",
@@ -485,7 +622,7 @@ function hkClean(st) {
   /* ścieżki w terenie o ok. dwa stopnie wcześniej niż w gotowym stylu (tam od 14) */
   st.layers.forEach(l => {
     if (l.type !== "line" || !/_path_pedestrian/.test(l.id)) return;
-    l.minzoom = 11;
+    l.minzoom = 12;
     const k = /casing/.test(l.id) ? 1.8 : 1;
     l.paint = { ...l.paint, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.8 * k, 14, 1.4 * k, 20, 10 * k] };
   });
@@ -543,7 +680,7 @@ function hkLayers() {
   hkImages();
   /* przebiegi szlaków (z danych tras, gdy są): biała obwódka i kolor trudności, pod kropkami */
   ML.addSource("hk-tr", { type: "geojson", data: mlEmpty() });
-  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 9.5, a, 15, b];
+  const zw = (a, b) => ["interpolate", ["linear"], ["zoom"], 11, a, 15, b];
   [
     ["hk-c", "#fff", zw(3.5, 8)],
     ["hk-l", ["match", ["get", "d"], 0, "#2fbf87", 1, "#e8a93a", "#e0566a"], zw(2, 4.5)]
@@ -552,7 +689,7 @@ function hkLayers() {
       id,
       type: "line",
       source: "hk-tr",
-      minzoom: 9.5,
+      minzoom: 11,
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": col, "line-width": w, "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0, 11.6, 0.9] }
     })

@@ -1,5 +1,5 @@
 /* ---------- zima, z bliska: własne trasy i wyciągi (pistes/*.json z tools/pistes.py), bez napisów i ikon ---------- */
-const PS_Z = 10.4,
+const PS_Z = 9,
   PS_CELL = 0.25,
   PS = { idx: null, cells: new Map() };
 /* zimowy podkład z bliska: ostre kształty (las, drogi, potoki, budynki), żeby sama rozmyta rzeźba nie była tłem pod trasami */
@@ -32,7 +32,7 @@ function psLayers() {
   ML.addSource("ps", { type: "geojson", data: mlEmpty(), attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });
   const run = ["==", ["get", "t"], "r"],
     round = { "line-cap": "round", "line-join": "round" },
-    w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 10.4, a, 13, b, 16, c];
+    w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.55, 10.4, a, 13, b, 16, c];
   ML.addLayer({
     id: "ps-c",
     type: "line",
