@@ -1389,46 +1389,120 @@ function trvOthers(r, v, i, L) {
 const TRVPH = new Map(),
   TRVPH_OK = new Map(),
   TRVPH_X = new Map();
-const trvPhotoBox = h => (h.ll && h.ll.length === 2 ? `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" hidden></div>` : "");
-function trvPhotoList(ll) {
-  if (TRVPH.has(ll)) return TRVPH.get(ll);
-  const [lon, lat] = ll.split(",");
-  const plain = html => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").trim();
-  const p = fetch(
-    "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=30" +
-      `&ggscoord=${lat}%7C${lon}&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=330&iiextmetadatafilter=Artist%7CLicenseShortName`
-  )
+const trvPhotoBox = h => {
+  if (!(h.ll && h.ll.length === 2)) return "";
+  /* nazwy do szukania: bez wysokości w nawiasie i słów typu „pętla”; „A – B” to dwie nazwy */
+  const names = [
+    ...new Set(
+      [h.n, h.on]
+        .filter(Boolean)
+        .flatMap(n =>
+          n
+            .replace(/\([^)]*\)/g, " ")
+            .replace(/(^|\s)(pętla|petla|loop|rundweg|trail|szlak)(?=\s|$)/gi, " ")
+            .split(/\s[–—-]\s|:|,|\//)
+        )
+        .map(n => n.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim())
+        .filter(n => n.length > 2)
+    )
+  ].slice(0, 3);
+  return `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" data-n="${esc(names.join("|"))}" hidden></div>`;
+};
+/* czego nie pokazywać: przyroda z bliska, tablice i mapy, pojazdy, wnętrza, portrety, stare zdjęcia (po tytule i kategoriach Commons) */
+const TRVPH_JUNK =
+    /\b(flora|flowers?|plants?|fungi|mushrooms?|insects?|lepidoptera|butterfl\w+|beetles?|birds?|\w+aceae|maps?|mapa|karte|plans?|diagrams?|signs?|signposts?|tablica|schild|tafel|information boards?|plaques?|logos?|coats? of arms|stamps?|postcards?|documents?|portraits?|people|automobiles?|cars|buses|locomotives?|trains|interiors?|graves?|cemeter\w+|black and white|1[89]\d\d (in|photographs))\b/i,
+  trvNorm = t =>
+    String(t || "")
+      .toLowerCase()
+      .replace(/ł/g, "l")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+function trvWiki(host, q) {
+  return fetch(`https://${host}/w/api.php?action=query&format=json&origin=*&${q}`)
     .then(res => {
       if (!res.ok) throw new Error(res.status);
       return res.json();
     })
     .then(j => {
       if (j.error) throw new Error(j.error.code);
-      return Object.values((j.query && j.query.pages) || {})
-        .sort((a, b) => a.index - b.index)
-        .map(x => (x.imageinfo || [])[0])
-        .filter(x => x && x.mime === "image/jpeg" && x.thumburl)
-        .slice(0, 8)
-        .map(x => {
-          const m = x.extmetadata || {};
-          return {
-            src: x.thumburl,
-            page: x.descriptionurl,
-            by: [plain(m.Artist && m.Artist.value), plain(m.LicenseShortName && m.LicenseShortName.value)].filter(Boolean).join(" · ")
-          };
-        });
-    })
-    .catch(() => {
-      TRVPH.delete(ll);
-      return [];
+      return Object.values((j.query && j.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
     });
-  TRVPH.set(ll, p);
+}
+const trvFiles = q =>
+  trvWiki(
+    "commons.wikimedia.org",
+    `${q}&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=330&iiextmetadatafilter=Artist%7CLicenseShortName%7CCategories`
+  );
+/* zdjęcie główne artykułu Wikipedii o tym miejscu (często najlepsze ujęcie, nawet bez geotagu) */
+function trvLead(lang, lat, lon, names) {
+  return trvWiki(
+    lang + ".wikipedia.org",
+    `generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=3000&ggslimit=30&prop=pageimages&piprop=name&pilimit=30`
+  ).then(pages => {
+    const want = names.map(trvNorm),
+      hit = pages.filter(x => {
+        const t = trvNorm(x.title).replace(/\s*\([^)]*\)/g, "");
+        return x.pageimage && want.some(n => t === n || (t.length > 5 && n.includes(t)) || (n.length > 5 && t.includes(n)));
+      });
+    return hit.length ? trvFiles("titles=" + encodeURIComponent(hit.map(x => "File:" + x.pageimage).join("|"))) : [];
+  });
+}
+function trvPhotoList(key, ll, names) {
+  if (TRVPH.has(key)) return TRVPH.get(key);
+  const [lon, lat] = ll.split(",");
+  const plain = html => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").trim();
+  /* [zapytanie, waga]: artykuł o miejscu > nazwa miejsca w opisie zdjęcia w okolicy > cokolwiek spod pinezki */
+  const asks = [
+    [trvLead("pl", lat, lon, names), 100],
+    [trvLead("en", lat, lon, names), 90],
+    ...names.map(n => [trvFiles("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(`nearcoord:3km,${lat},${lon} "${n}"`)), 50]),
+    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0]
+  ];
+  const p = Promise.allSettled(asks.map(a => a[0])).then(res => {
+    const seen = new Map();
+    res.forEach((r, q) => {
+      if (r.status !== "fulfilled") return;
+      r.value.forEach((pg, k) => {
+        const x = (pg.imageinfo || [])[0];
+        if (!x || x.mime !== "image/jpeg" || !x.thumburl) return;
+        const m = x.extmetadata || {},
+          cats = (m.Categories && m.Categories.value) || "";
+        if (TRVPH_JUNK.test(`${pg.title} ${cats}`.replace(/[_|]/g, " "))) return;
+        const score =
+          asks[q][1] +
+          (x.width > x.height ? 20 : 0) +
+          (/\b(views?|panoramas?|landscapes?|mountains?|lakes?|waterfalls?|valleys?|peaks?|summits?)\b/i.test(cats) ? 10 : 0) -
+          k / 10;
+        const old = seen.get(x.descriptionurl);
+        if (old && old.score >= score) return;
+        const author = plain(m.Artist && m.Artist.value);
+        seen.set(x.descriptionurl, {
+          score,
+          author,
+          src: x.thumburl,
+          page: x.descriptionurl,
+          by: [author, plain(m.LicenseShortName && m.LicenseShortName.value)].filter(Boolean).join(" · ")
+        });
+      });
+    });
+    /* najwyżej 3 od jednego autora, żeby pasek nie był serią niemal takich samych ujęć */
+    const per = {},
+      out = [...seen.values()]
+        .sort((a, b) => b.score - a.score)
+        .filter(x => !x.author || (per[x.author] = (per[x.author] || 0) + 1) <= 3)
+        .slice(0, 8);
+    const full = res.every(r => r.status === "fulfilled");
+    if (!full) TRVPH.delete(key);
+    return { list: out, full };
+  });
+  TRVPH.set(key, p);
   return p;
 }
 function trvPhotos() {
   const el = document.querySelector("#sheet .trvph");
   if (!el) return;
   const ll = el.dataset.ll,
+    key = ll + "|" + el.dataset.n,
     draw = L => {
       if (!el.isConnected || !L.length) return;
       el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons</div><div class="trvphr">${L.map(
@@ -1438,14 +1512,14 @@ function trvPhotos() {
       el.hidden = false;
       /* przebudowa karty (np. „Byłem”) nie cofa przewiniętego paska */
       const row = el.lastElementChild;
-      row.scrollLeft = TRVPH_X.get(ll) || 0;
-      row.onscroll = () => TRVPH_X.set(ll, row.scrollLeft);
+      row.scrollLeft = TRVPH_X.get(key) || 0;
+      row.onscroll = () => TRVPH_X.set(key, row.scrollLeft);
     };
-  if (TRVPH_OK.has(ll)) draw(TRVPH_OK.get(ll));
+  if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
-    trvPhotoList(ll).then(L => {
-      if (L.length) TRVPH_OK.set(ll, L);
-      draw(L);
+    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean)).then(({ list, full }) => {
+      if (full && list.length) TRVPH_OK.set(key, list);
+      draw(list);
     });
 }
 async function trvMap() {
