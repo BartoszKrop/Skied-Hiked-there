@@ -676,12 +676,12 @@ function renderList() {
     const fs = $("fsort");
     if (fs) {
       [...fs.options].forEach(o => {
-        if (o.value === "mr" || o.value === "r" || o.value === "kom") {
+        if (o.value === "mr" || o.value === "r") {
           o.hidden = !on;
           o.disabled = !on;
         }
       });
-      if (!on && (fSort === "mr" || fSort === "r" || fSort === "kom") && fView !== "h") {
+      if (!on && (fSort === "mr" || fSort === "r") && fView !== "h") {
         fSort = "k";
         fs.value = "k";
       }
