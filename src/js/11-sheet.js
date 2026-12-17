@@ -1618,45 +1618,63 @@ function trvPhotos() {
       draw(list);
     });
 }
-/* pasek przesuwany palcem i myszą w kodzie (sam scroll przeglądarki na telefonie nie łapał na miniaturkach);
-   w pionie przewija dalej przeglądarka (touch-action: pan-y) */
+/* pasek przesuwany palcem i myszą w kodzie. Palec: zdarzenia touch z preventDefault od pierwszego ruchu w bok,
+   żeby przeglądarka nie przejęła gestu po kilku pikselach (tak robiło pointercancel); ruch w pionie zostaje dla niej */
 function trvDrag(row) {
   let g = null,
     raf = 0,
     moved = false;
-  row.onpointerdown = e => {
-    cancelAnimationFrame(raf);
-    moved = false;
-    if (e.button) return;
-    g = { id: e.pointerId, x: e.clientX, y: e.clientY, from: row.scrollLeft, last: e.clientX, t: e.timeStamp, v: 0 };
-  };
-  row.onpointermove = e => {
-    if (!g || e.pointerId !== g.id) return;
-    const dx = e.clientX - g.x;
-    if (!moved) {
-      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
-      moved = true;
-      row.setPointerCapture(g.id);
-    }
-    g.v = (g.last - e.clientX) / Math.max(1, e.timeStamp - g.t);
-    g.last = e.clientX;
-    g.t = e.timeStamp;
-    row.scrollLeft = g.from - dx;
-  };
-  row.onpointerup = e => {
-    if (!g || e.pointerId !== g.id) return;
-    /* rozpęd po szybkim machnięciu */
-    let v = moved && e.timeStamp - g.t < 80 ? g.v * 16 : 0;
-    g = null;
-    const glide = () => {
-      if (Math.abs(v) < 0.6 || !row.isConnected) return;
-      row.scrollLeft += v;
-      v *= 0.94;
-      raf = requestAnimationFrame(glide);
+  const start = (x, y, t) => {
+      cancelAnimationFrame(raf);
+      moved = false;
+      g = { x, y, from: row.scrollLeft, last: x, t, v: 0, axis: "" };
+    },
+    move = (x, y, t, e) => {
+      if (!g) return;
+      const dx = x - g.x,
+        dy = y - g.y;
+      if (!g.axis) {
+        if (!dx && !dy) return;
+        g.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      }
+      if (g.axis !== "x") return;
+      if (e.cancelable) e.preventDefault();
+      if (Math.abs(dx) > 6) moved = true;
+      if (t > g.t) g.v = (g.last - x) / (t - g.t);
+      g.last = x;
+      g.t = t;
+      row.scrollLeft = g.from - dx;
+    },
+    end = t => {
+      if (!g) return;
+      /* rozpęd po szybkim machnięciu */
+      let v = moved && t - g.t < 80 ? Math.max(-60, Math.min(60, g.v * 16)) : 0;
+      g = null;
+      const glide = () => {
+        if (Math.abs(v) < 0.6 || !row.isConnected) return;
+        row.scrollLeft += v;
+        v *= 0.94;
+        raf = requestAnimationFrame(glide);
+      };
+      glide();
     };
-    glide();
+  row.addEventListener("touchstart", e => e.touches.length === 1 && start(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp), { passive: true });
+  row.addEventListener("touchmove", e => e.touches.length === 1 && move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e), { passive: false });
+  row.addEventListener("touchend", e => end(e.timeStamp));
+  row.addEventListener("touchcancel", () => (g = null));
+  row.onmousedown = e => {
+    if (e.button) return;
+    e.preventDefault();
+    start(e.clientX, e.clientY, e.timeStamp);
+    const mm = ev => move(ev.clientX, ev.clientY, ev.timeStamp, ev),
+      mu = ev => {
+        removeEventListener("mousemove", mm);
+        removeEventListener("mouseup", mu);
+        end(ev.timeStamp);
+      };
+    addEventListener("mousemove", mm);
+    addEventListener("mouseup", mu);
   };
-  row.onpointercancel = () => (g = null);
   /* po przeciągnięciu nie otwieramy zdjęcia */
   row.addEventListener(
     "click",
