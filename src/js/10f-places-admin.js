@@ -114,10 +114,46 @@ function openHikeEdit(r, h) {
     <div class="fld"><label>TRUDNOŚĆ</label><select id="he_d" class="sel">${["łatwa", "średnia", "trudna"].map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x}</option>`).join("")}</select></div>
     <div style="display:flex;gap:8px">${inp("he_t", "CZAS", h.t || "", 20)}${inp("he_km", "DYSTANS (KM)", h.km || "", 5)}</div>
     <div class="fld"><label>OPIS</label><textarea id="he_o" class="lin" rows="4" maxlength="300">${esc(h.o || "")}</textarea></div>
+    <div class="fld"><label>SZUKAJ PINEZKI PO NAZWIE</label><div style="display:flex;gap:8px"><input id="he_q" class="lin" value="${esc(h.n.replace(/\s*\(.*?\)/g, ""))}" style="flex:1;min-width:0"><button type="button" class="btn sm" id="he_go">Szukaj</button></div></div>
+    <div id="he_res" class="small"></div>
     ${inp("he_ll", "PINEZKA (SZER., DŁ.)", ll, 40)}
+    <a id="he_map" class="small" target="_blank" rel="noopener" style="color:var(--accent)">Sprawdź na mapie ↗</a>
     <div class="small" id="he_m" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="he_s" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div></div>`;
   $("lclose").onclick = closeAccount;
+  const link = () => {
+    const v = pinParse($("he_ll").value),
+      a = $("he_map");
+    a.style.display = v ? "" : "none";
+    if (v) a.href = "https://mapy.com/fnc/v1/showmap?mapset=outdoor&marker=true&zoom=15&center=" + v[0] + "," + v[1];
+  };
+  $("he_ll").oninput = link;
+  link();
+  const find = async () => {
+    const box = $("he_res");
+    box.textContent = "Szukam…";
+    let C = [];
+    try {
+      C = await pinSearch($("he_q").value.trim(), r);
+    } catch (e) {}
+    if (!box.isConnected) return;
+    box.innerHTML = C.length
+      ? C.map((c, i) => `<button type="button" class="rtsg" data-i="${i}">${esc(c.name)} <small>${esc(c.type || "")}</small></button>`).join("")
+      : "Brak wyników. Zmień nazwę albo wpisz współrzędne.";
+    box.querySelectorAll("button").forEach(
+      b =>
+        (b.onclick = () => {
+          const c = C[+b.dataset.i].ll;
+          $("he_ll").value = c[1] + ", " + c[0];
+          box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+          link();
+        })
+    );
+  };
+  $("he_go").onclick = find;
+  $("he_q").onkeydown = e => {
+    if (e.key === "Enter") find();
+  };
   $("he_s").onclick = async () => {
     const m = $("he_m"),
       g = id => $(id).value.trim(),
