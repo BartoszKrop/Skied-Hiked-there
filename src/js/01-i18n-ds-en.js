@@ -810,5 +810,7 @@ const DS_EN = {
   "a08849ba6056aa2458967a9c1973530a7de68ae3": "A ski area on the Fačkovské sedlo pass near the Rajecká valley.",
   "d5689baa962cbd57fdc73f3724c113ee4864f3d8": "High slopes in the Roháče, Western Tatras.",
   "6d5ed079d0f2f0bffa48cee154db4ea730492f21": "A ski area in Valčianska dolina near Martin.",
-  "81c4b13631b3589e6c5213937e381b192e6e961b": "Čertov slopes in the Javorníky near Lazy pod Makytou."
+  "81c4b13631b3589e6c5213937e381b192e6e961b": "Čertov slopes in the Javorníky near Lazy pod Makytou.",
+  "7713563441513912df18a40372d4e498063142e7":
+    "Family ski area in Brenna Leśnica on the slopes of Świniorka: chairlift, T-bar, floodlit runs and a kids' zone with snowtubing."
 };
