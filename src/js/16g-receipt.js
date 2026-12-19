@@ -8,7 +8,10 @@ async function rcptImage(file) {
     const im = new Image();
     im.src = url;
     await im.decode();
-    const k = Math.min(1, 4000 / Math.max(im.width, im.height), Math.sqrt(4.5e6 / (im.width * im.height))),
+    // ok. 2 Mpx wystarcza do druku paragonu; długi, wąski paragon zachowuje szerokość min. ok. 1000 px (dłuższy bok do 4000)
+    const lo = Math.min(im.width, im.height),
+      hi = Math.max(im.width, im.height),
+      k = Math.max(Math.min(1, 3000 / hi, Math.sqrt(2.2e6 / (im.width * im.height))), Math.min(1, 1000 / lo, 4000 / hi)),
       cv = document.createElement("canvas");
     cv.width = Math.round(im.width * k);
     cv.height = Math.round(im.height * k);
@@ -17,7 +20,7 @@ async function rcptImage(file) {
     cx.drawImage(im, 0, 0, cv.width, cv.height);
     // funkcja przyjmuje do 4 mln znaków, więc w razie potrzeby mocniejsza kompresja
     let out = "";
-    for (const q of [0.85, 0.7, 0.55]) {
+    for (const q of [0.8, 0.65, 0.5]) {
       out = cv.toDataURL("image/jpeg", q).split(",")[1];
       if (out.length < 3.8e6) break;
     }
@@ -161,12 +164,16 @@ function rcptWire(root, ppl) {
     btn.textContent = "Czytam paragon…";
     let d = null;
     try {
-      const { data, error } = await store.sb.functions.invoke("paragon", { body: { image: await rcptImage(file) } });
+      const img = await rcptImage(file),
+        { data, error } = await Promise.race([
+          store.sb.functions.invoke("paragon", { body: { image: img } }),
+          new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 45000))
+        ]);
       // kod odpowiedzi (albo nazwa błędu) w komunikacie, żeby było wiadomo, co zawiodło
       const why = error && ((error.context && error.context.status) || error.name || "?");
       d = error ? { error: "Nie udało się połączyć z funkcją paragon (czy jest wdrożona?). [" + why + "]" } : data;
     } catch (e) {
-      d = { error: "Nie udało się odczytać zdjęcia." };
+      d = { error: e && e.message === "timeout" ? "Odczyt trwa za długo. Spróbuj jeszcze raz albo wpisz kwotę ręcznie." : "Nie udało się odczytać zdjęcia." };
     }
     if (!btn.isConnected) return;
     btn.disabled = false;

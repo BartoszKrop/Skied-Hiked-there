@@ -40,14 +40,20 @@ Deno.serve(async (req) => {
 
   let limit = false;
   for (const model of MODELS) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: PROMPT }, { inline_data: { mime_type: "image/jpeg", data: image } }] }],
-        generationConfig: { responseMimeType: "application/json" },
-      }),
-    });
+    // bez długiego „myślenia” modelu (odczyt tekstu go nie potrzebuje, a to najwolniejsza część); gdy model nie zna tego pola (400), ponawiamy bez niego
+    const ask = (thinking: boolean) =>
+      fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: PROMPT }, { inline_data: { mime_type: "image/jpeg", data: image } }] }],
+          generationConfig: { responseMimeType: "application/json", ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
+        }),
+      }).catch(() => null);
+    let r = await ask(true);
+    if (r && r.status === 400) r = await ask(false);
+    if (!r) continue;
     limit ||= r.status === 429;
     const j = await r.json().catch(() => ({}));
     const text = (j.candidates?.[0]?.content?.parts || []).map((p: { text?: string; thought?: boolean }) => (p.thought ? "" : p.text || "")).join("").trim();
