@@ -1386,6 +1386,22 @@ function trvOthers(r, v, i, L) {
 }
 /* mała mapa na stronie szlaku (tylko gdy szlak ma ll); bez przesuwania, klik = pełna mapa huba */
 /* zdjęcia z okolicy pinezki: przeglądarka bierze je prosto z Wikimedia Commons, nic nie zapisujemy w bazie */
+/* słowa „dookoła / pętla / loop…” przy nazwie miejsca psują szukanie: „Lago di Braies dookoła” to po prostu Lago di Braies */
+const TRV_LOOPW =
+  /(^|\s)(pętla|petla|loop|rundweg|rundtour|rundwanderung|runde|kreis|dookoła|dookola|wokół|wokol|wokoło|okrążenie|okrazenie|around|rund um|circuit|circular|autour de|autour du|intorno a|intorno al|anello|trail|szlak)(?=\s|$)/gi;
+const trvCore = n => {
+  const c = String(n || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(TRV_LOOPW, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return c.length > 2
+    ? c
+    : String(n || "")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+};
 const TRVPH = new Map(),
   TRVPH_OK = new Map(),
   TRVPH_X = new Map();
@@ -1400,7 +1416,7 @@ const trvPhotoBox = (h, i) => {
         .flatMap(n =>
           n
             .replace(/\([^)]*\)/g, " ")
-            .replace(/(^|\s)(pętla|petla|loop|rundweg|trail|szlak)(?=\s|$)/gi, " ")
+            .replace(TRV_LOOPW, " ")
             .split(/\s[–—-]\s|:|,|\//)
         )
         .map(n => n.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim())

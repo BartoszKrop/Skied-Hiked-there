@@ -13,9 +13,13 @@ function pinSkipSave() {
 }
 const pinKey = h => h.on || h.n;
 function pinTodo() {
-  const L = SUMMER.R.filter(r => r.hikes && (!PINS.cc || PIN_REG[PINS.cc].includes(r.c.split(",")[0]))).flatMap(r =>
-    r.hikes.filter(h => !h.del && !h.rt && !(h.ll && h.ll.length === 2) && !PINS.skip.has(r.id + "|" + pinKey(h))).map(h => ({ r, h }))
+  const all = SUMMER.R.filter(r => r.hikes && (!PINS.cc || PIN_REG[PINS.cc].includes(r.c.split(",")[0]))).flatMap(r =>
+    r.hikes.filter(h => !h.del && !h.rt && !(h.ll && h.ll.length === 2)).map(h => ({ r, h }))
   );
+  /* pominięte nie znikają: wracają na koniec listy, w kolejności pomijania (najdawniej pominięte pierwsze) */
+  const sk = [...PINS.skip],
+    rank = x => sk.indexOf(x.r.id + "|" + pinKey(x.h)),
+    L = all.filter(x => rank(x) < 0).concat(all.filter(x => rank(x) >= 0).sort((a, b) => rank(a) - rank(b)));
   const i = PINS.front ? L.findIndex(x => x.r.id + "|" + pinKey(x.h) === PINS.front) : -1;
   if (i > 0) L.unshift(L.splice(i, 1)[0]);
   return L;
@@ -65,7 +69,7 @@ async function pinAuto() {
   try {
     for (let k = 0; k < L.length && !job.stop && $("pnast") && fail < 5; k++) {
       const { r, h } = L[k],
-        q = h.n.replace(/\s*\([^)]*\)/g, "").trim();
+        q = trvCore(h.n);
       say(`Sprawdzam ${k + 1} / ${L.length}: ${q} · zapisane: ${hit + Object.keys(buf).length}`);
       try {
         const found = await pinSearch(q, r);
@@ -106,13 +110,13 @@ ${
   cur
     ? `<div class="rtit"><span><b>${esc(cur.h.n)}</b><small>${esc(cur.r.n)}</small></span><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(cur.h.n + " " + cur.r.n.replace(/\s*\([^)]*\)/g, ""))}">Google ↗</a></div>
 <div id="pnmap" class="rtmap" style="margin-top:8px"></div>
-<div style="display:flex;gap:8px"><input type="search" id="pnq" class="rtq" value="${esc(cur.h.n.replace(/\s*\([^)]*\)/g, ""))}"><button type="button" class="btn" id="pngo">Szukaj</button></div>
+<div style="display:flex;gap:8px"><input type="search" id="pnq" class="rtq" value="${esc(trvCore(cur.h.n))}"><button type="button" class="btn" id="pngo">Szukaj</button></div>
 <div id="pnres" class="small">Szukam…</div>
 <input id="pnll" class="rtq" style="margin-top:8px" placeholder="Albo ręcznie: 49.2013, 20.0709" autocomplete="off">
 <div class="rtbtns"><button type="button" class="btn" id="pnskip">Pomiń (bez pinezki)</button><button type="button" class="btn pri" id="pnok" disabled>Zapisz i dalej</button></div>`
     : `<p class="small">Nie ma już punktów bez pinezki.</p>`
 }
-<div class="rtlinks">${PINS.last ? `<a href="#" id="pnundo" class="small">↶ Cofnij: ${esc(PINS.last.h.n)}</a> · ` : ""}${PINS.skip.size ? `<a href="#" id="pnrest" class="small">Przywróć pominięte (${PINS.skip.size})</a> · ` : ""}<label class="small" style="cursor:pointer">Wczytaj plik z Colaba (szlaki_ll.json)<input type="file" id="pnf" accept=".json" hidden></label></div></div>`;
+<div class="rtlinks">${PINS.last ? `<a href="#" id="pnundo" class="small">↶ Cofnij: ${esc(PINS.last.h.n)}</a> · ` : ""}${PINS.skip.size ? `<a href="#" id="pnrest" class="small">Pominięte wracają na koniec listy (${PINS.skip.size}) · wyczyść kolejność</a> · ` : ""}<label class="small" style="cursor:pointer">Wczytaj plik z Colaba (szlaki_ll.json)<input type="file" id="pnf" accept=".json" hidden></label></div></div>`;
   $("pnx").onclick = closeAccount;
   $("pncc")
     .querySelectorAll("button")
@@ -210,6 +214,7 @@ ${
   };
   $("pnll").oninput = () => pick(pinParse($("pnll").value), true);
   $("pnskip").onclick = () => {
+    PINS.skip.delete(id);
     PINS.skip.add(id);
     pinSkipSave();
     openPins();
