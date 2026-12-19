@@ -31253,6 +31253,253 @@
         "it": "Una breve passeggiata fino a una cascata lungo la strada per Seyðisfjörður.",
         "de": "Kurzer Spaziergang zu einem Wasserfall an der Straße nach Seyðisfjörður."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#11",
+      "name": "Ak-Suu Arboretum",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Łatwa całodzienna wycieczka z Karakol, także punkt startu lub zejścia z trasy do Altyn Arasan; zimą z rakietami śnieżnymi.",
+      "translations": {
+        "en": "An easy day hike from Karakol, also a start or exit point for the Altyn Arashan route; doable in winter with snowshoes.",
+        "it": "Un'escursione facile in giornata da Karakol, anche punto di partenza o uscita per il percorso di Altyn Arashan; d'inverno con le ciaspole.",
+        "de": "Leichte Tageswanderung ab Karakol, auch Start- oder Ausstiegspunkt der Altyn-Arashan-Route; im Winter mit Schneeschuhen möglich."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#12",
+      "name": "Altyn Arasan przez Kok-Jar",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Jednodniowa trasa grzbietem z widokiem na Karakol, jezioro Issyk-Kul i wąwóz Karakol, ok. 18 km, najlepiej od czerwca do października.",
+      "translations": {
+        "en": "A one-day ridge route with views of Karakol, Lake Issyk-Kul and the Karakol gorge, about 18 km, best from June to October.",
+        "it": "Un percorso di cresta di un giorno con vista su Karakol, sul lago Issyk-Kul e sulla gola di Karakol, circa 18 km, meglio da giugno a ottobre.",
+        "de": "Eintägige Kammroute mit Blick auf Karakol, den Yssykköl und die Karakol-Schlucht, rund 18 km, am besten von Juni bis Oktober."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#13",
+      "name": "Jezioro Żaszył-Kol i wąwóz Czełpek",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Uznawana za jedną z najlepszych jednodniowych wycieczek w okolicy Karakol.",
+      "translations": {
+        "en": "Regarded as one of the best day hikes close to Karakol.",
+        "it": "Considerata una delle migliori escursioni in giornata vicino a Karakol.",
+        "de": "Gilt als eine der besten Tageswanderungen in der Nähe von Karakol."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#14",
+      "name": "Pik Karakol",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Wielodniowe wejście na szczyt nad miastem Karakol.",
+      "translations": {
+        "en": "A multi-day climb to the peak above the town of Karakol.",
+        "it": "Una salita di più giorni alla cima sopra la città di Karakol.",
+        "de": "Mehrtägige Besteigung des Gipfels über der Stadt Karakol."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#15",
+      "name": "Barskoon – Dżuku",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Czterodniowy trek z wąwozu Barskoon do doliny Dżuku.",
+      "translations": {
+        "en": "A four-day trek from the Barskoon gorge to the Juuku valley.",
+        "it": "Un trekking di quattro giorni dalla gola di Barskoon alla valle di Juuku.",
+        "de": "Viertägiger Trek von der Barskoon-Schlucht ins Juuku-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jeti-oguz#3",
+      "name": "Dolina Kwiatów",
+      "hub": "Dżeti-Ögüz",
+      "language": "pl",
+      "source": "Łąki i czerwone skały w pobliżu Dżeti-Ögüz, przystanek po drodze z Karakol.",
+      "translations": {
+        "en": "Meadows and red rocks near Jeti-Oguz, a stop on the way from Karakol.",
+        "it": "Prati e rocce rosse vicino a Jeti-Oguz, una tappa lungo la strada da Karakol.",
+        "de": "Wiesen und rote Felsen nahe Jeti-Ögüz, Zwischenstopp auf dem Weg von Karakol."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jeti-oguz#4",
+      "name": "Wodospad nad Dżeti-Ögüz (Kok-Jaiyk)",
+      "hub": "Dżeti-Ögüz",
+      "language": "pl",
+      "source": "Krótki, łatwy spacer przez jailoo Kok-Jaiyk do małego wodospadu nad doliną.",
+      "translations": {
+        "en": "A short, easy walk across the Kok-Jaiyk summer pasture to a small waterfall above the valley.",
+        "it": "Una breve e facile passeggiata sul pascolo estivo di Kok-Jaiyk fino a una piccola cascata sopra la valle.",
+        "de": "Kurzer, leichter Spaziergang über die Sommerweide Kok-Jaiyk zu einem kleinen Wasserfall über dem Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jeti-oguz#5",
+      "name": "Switłaja Polana – Dżeti-Ögüz",
+      "hub": "Dżeti-Ögüz",
+      "language": "pl",
+      "source": "Jednodniowa wycieczka z Switłaja Polana do Dżeti-Ögüz.",
+      "translations": {
+        "en": "A day hike from Svetlaya Polyana to Jeti-Oguz.",
+        "it": "Un'escursione in giornata da Svetlaya Polyana a Jeti-Oguz.",
+        "de": "Tageswanderung von Switlaja Poljana nach Jeti-Ögüz."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jeti-oguz#6",
+      "name": "Przełęcz Teleti",
+      "hub": "Dżeti-Ögüz",
+      "language": "pl",
+      "source": "Odcinek trasy Ak-Suu z Dżeti-Ögüz w stronę Ala-Kul.",
+      "translations": {
+        "en": "A section of the Ak-Suu route from Jeti-Oguz towards Ala-Kul.",
+        "it": "Un tratto del percorso Ak-Suu da Jeti-Oguz verso l'Ala-Kul.",
+        "de": "Abschnitt der Ak-Suu-Route von Jeti-Ögüz Richtung Ala-Kul."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jyrgalan#3",
+      "name": "Jezioro Turnaly-Kol",
+      "hub": "Dżyrgałan",
+      "language": "pl",
+      "source": "Jednodniowa wycieczka z doliny Dżyrgałan do górskiego jeziora.",
+      "translations": {
+        "en": "A day hike from the Jyrgalan valley to a mountain lake.",
+        "it": "Un'escursione in giornata dalla valle di Jyrgalan a un lago di montagna.",
+        "de": "Tageswanderung vom Jyrgalan-Tal zu einem Bergsee."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-jyrgalan#4",
+      "name": "Dżyrgałan – Ałtyn Arasan",
+      "hub": "Dżyrgałan",
+      "language": "pl",
+      "source": "Wielodniowa trasa z doliny Dżyrgałan do gorących źródeł w Ałtyn Arasan.",
+      "translations": {
+        "en": "A multi-day route from the Jyrgalan valley to the hot springs of Altyn Arashan.",
+        "it": "Un percorso di più giorni dalla valle di Jyrgalan alle sorgenti calde di Altyn Arashan.",
+        "de": "Mehrtägige Route vom Jyrgalan-Tal zu den heißen Quellen von Altyn Arashan."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-ala-archa#6",
+      "name": "Ścieżka nad rzeką Ala-Archa",
+      "hub": "Ala-Archa",
+      "language": "pl",
+      "source": "Łatwy spacer wzdłuż rzeki w dolinie, dobry na krótką wizytę z Bishkeku.",
+      "translations": {
+        "en": "An easy walk along the river in the valley, good for a short visit from Bishkek.",
+        "it": "Una facile passeggiata lungo il fiume nella valle, adatta a una breve visita da Bishkek.",
+        "de": "Leichter Spaziergang am Fluss im Tal, gut für einen kurzen Besuch ab Bischkek."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-ala-archa#7",
+      "name": "Dolina Adygene",
+      "hub": "Ala-Archa",
+      "language": "pl",
+      "source": "Ok. 12 km i 900 m podejścia w boczną dolinę, z cmentarzem alpinistów.",
+      "translations": {
+        "en": "About 12 km and 900 m of ascent into a side valley, with the climbers' cemetery.",
+        "it": "Circa 12 km e 900 m di salita in una valle laterale, con il cimitero degli alpinisti.",
+        "de": "Rund 12 km und 900 Höhenmeter in ein Seitental, mit dem Bergsteigerfriedhof."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-ala-archa#8",
+      "name": "Skała Złamane Serce",
+      "hub": "Ala-Archa",
+      "language": "pl",
+      "source": "Punkt widokowy na szlaku w parku, po drodze do Ak-Sai.",
+      "translations": {
+        "en": "A viewpoint on the trail through the park, on the way to Ak-Sai.",
+        "it": "Un punto panoramico lungo il sentiero nel parco, sulla strada per Ak-Sai.",
+        "de": "Aussichtspunkt am Weg durch den Park, auf dem Weg nach Ak-Sai."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-kel-suu#1",
+      "name": "Trek Bogoshtu – Kel-Suu",
+      "hub": "Kel-Suu",
+      "language": "pl",
+      "source": "Sześciodniowy trek ok. 98 km do jeziora Kel-Suu; wymagane pozwolenie strefy przygranicznej.",
+      "translations": {
+        "en": "A six-day trek of about 98 km to Lake Kel-Suu; a border-zone permit is required.",
+        "it": "Un trekking di sei giorni di circa 98 km fino al lago Kel-Suu; è richiesto un permesso per la zona di confine.",
+        "de": "Sechstägiger Trek von rund 98 km zum Kel-Suu-See; eine Grenzzonen-Genehmigung ist erforderlich."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-tash-rabat#1",
+      "name": "Pętla wokół Tasz Rabat",
+      "hub": "Tasz Rabat",
+      "language": "pl",
+      "source": "Krótka pętla ok. 7 km wokół karawanseraju, z niewielkim podejściem.",
+      "translations": {
+        "en": "A short loop of about 7 km around the caravanserai with a modest climb.",
+        "it": "Un breve anello di circa 7 km attorno al caravanserraglio con una salita contenuta.",
+        "de": "Kurze Runde von rund 7 km um die Karawanserei mit mäßigem Anstieg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-tash-rabat#2",
+      "name": "Jezioro Czatyr-Köl (trek z Tasz Rabat)",
+      "hub": "Tasz Rabat",
+      "language": "pl",
+      "source": "Dawny szlak Jedwabnego Szlaku z karawanseraju nad jezioro Czatyr-Köl; wymagane pozwolenie strefy przygranicznej.",
+      "translations": {
+        "en": "An old Silk Road path from the caravanserai to Lake Chatyr-Kol; a border-zone permit is required.",
+        "it": "Un antico sentiero della Via della Seta dal caravanserraglio al lago Chatyr-Kol; è richiesto un permesso per la zona di confine.",
+        "de": "Alter Seidenstraßen-Pfad von der Karawanserei zum Chatyr-Köl; eine Grenzzonen-Genehmigung ist erforderlich."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-naryn#3",
+      "name": "Salkyn-Tör",
+      "hub": "Naryn i Tasz Rabat",
+      "language": "pl",
+      "source": "Park przyrody w okolicy Naryn, krótki przystanek na trasie do Tasz Rabat.",
+      "translations": {
+        "en": "A nature park near Naryn, a short stop on the way to Tash Rabat.",
+        "it": "Un parco naturale vicino a Naryn, una breve tappa sulla strada per Tash Rabat.",
+        "de": "Naturpark bei Naryn, kurzer Stopp auf dem Weg nach Tasch Rabat."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-lenin#3",
+      "name": "Pik Juchina",
+      "hub": "Pik Lenina – Obóz Bazowy",
+      "language": "pl",
+      "source": "Szczyt ponad 5130 m w pobliżu obozu bazowego, osiągany w ramach treku wokół Piku Lenina.",
+      "translations": {
+        "en": "A peak above 5130 m near base camp, reached as part of the trek around Lenin Peak.",
+        "it": "Una vetta di oltre 5130 m vicino al campo base, raggiunta nell'ambito del trek attorno al Pik Lenin.",
+        "de": "Gipfel über 5130 m nahe dem Basislager, im Rahmen des Treks um den Pik Lenin erreichbar."
+      }
     }
   ]
 }
