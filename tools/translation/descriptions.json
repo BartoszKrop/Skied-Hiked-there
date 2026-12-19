@@ -30820,6 +30820,248 @@
         "it": "Circa 74 km in cinque giorni da Sary-Mogol, con il campo base del Pik Lenin e un passo a 4150 m.",
         "de": "Rund 74 km in fünf Tagen ab Sary-Mogol, mit Basislager am Pik Lenin und einem Pass auf 4150 m."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-hjorundfjord",
+      "name": "Hjørundfjord i Alpy Sunnmøre",
+      "language": "pl",
+      "source": "Wąski fiord pośród Alp Sunnmøre, znany z piramidalnych szczytów wznoszących się prosto z wody.",
+      "translations": {
+        "en": "A narrow fjord in the middle of the Sunnmøre Alps, known for pyramid-shaped peaks rising straight from the water.",
+        "it": "Un fiordo stretto nel cuore delle Alpi di Sunnmøre, noto per le cime piramidali che si alzano direttamente dall'acqua.",
+        "de": "Ein schmaler Fjord mitten in den Sunnmøre-Alpen, bekannt für pyramidenförmige Gipfel, die direkt aus dem Wasser aufsteigen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-hjorundfjord#0",
+      "name": "Slogen",
+      "hub": "Hjørundfjord i Alpy Sunnmøre",
+      "language": "pl",
+      "source": "Piramidalny szczyt (1564 m), prawdopodobnie najpiękniejszy w Alpach Sunnmøre; popularny start z Øye w dolinie Norangsdalen.",
+      "translations": {
+        "en": "A pyramid-shaped summit (1564 m), arguably the finest in the Sunnmøre Alps; a popular start is Øye in the Norangsdalen valley.",
+        "it": "Una vetta piramidale (1564 m), forse la più bella delle Alpi di Sunnmøre; un punto di partenza popolare è Øye nella valle di Norangsdalen.",
+        "de": "Pyramidenförmiger Gipfel (1564 m), wohl der schönste der Sunnmøre-Alpen; beliebter Ausgangspunkt ist Øye im Norangsdalen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-hjorundfjord#1",
+      "name": "Saksa",
+      "hub": "Hjørundfjord i Alpy Sunnmøre",
+      "language": "pl",
+      "source": "Szczyt nad Hjørundfjord z widokiem aż po koniec fiordu w stronę Øye.",
+      "translations": {
+        "en": "A summit above the Hjørundfjord with a view all the way to the head of the fjord towards Øye.",
+        "it": "Una cima sopra l'Hjørundfjord con vista fino in fondo al fiordo verso Øye.",
+        "de": "Gipfel über dem Hjørundfjord mit Blick bis ans Fjordende bei Øye."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-hjorundfjord#2",
+      "name": "Urkeegga",
+      "hub": "Hjørundfjord i Alpy Sunnmøre",
+      "language": "pl",
+      "source": "Wymagająca wycieczka grzbietem nad Hjørundfjord, jedna z klasycznych w tym regionie.",
+      "translations": {
+        "en": "A demanding ridge hike above the Hjørundfjord, one of the classics of the region.",
+        "it": "Un'impegnativa escursione di cresta sopra l'Hjørundfjord, una delle classiche della regione.",
+        "de": "Anspruchsvolle Kammwanderung über dem Hjørundfjord, einer der Klassiker der Region."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-trollheimen",
+      "name": "Trollheimen",
+      "language": "pl",
+      "source": "Górski region w środkowej Norwegii z pętlami między chatami DNT i otwartymi widokami na alpejskie szczyty.",
+      "translations": {
+        "en": "A mountain region in central Norway with loops between DNT huts and open views of alpine peaks.",
+        "it": "Una regione montuosa nella Norvegia centrale con anelli tra rifugi DNT e ampie viste su cime alpine.",
+        "de": "Bergregion in Mittelnorwegen mit Rundtouren zwischen DNT-Hütten und weiten Blicken auf alpine Gipfel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-trollheimen#0",
+      "name": "Trollheimen Triangle",
+      "hub": "Trollheimen",
+      "language": "pl",
+      "source": "Pętla ok. 59 km w trzy dni między chatami DNT, z ok. 2270 m podejść.",
+      "translations": {
+        "en": "A loop of about 59 km over three days between DNT huts, with about 2270 m of ascent.",
+        "it": "Un anello di circa 59 km in tre giorni tra rifugi DNT, con circa 2270 m di dislivello in salita.",
+        "de": "Rund 59 km lange Runde in drei Tagen zwischen DNT-Hütten, mit rund 2270 Höhenmetern im Aufstieg."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-lyngen",
+      "name": "Alpy Lyngeńskie",
+      "language": "pl",
+      "source": "Ostre, lodowcowe szczyty półwyspu Lyngen na wschód od Tromsø, z wąskimi fiordami i dolinami nad morzem.",
+      "translations": {
+        "en": "The sharp, glaciated peaks of the Lyngen peninsula east of Tromsø, with narrow fjords and valleys by the sea.",
+        "it": "Le cime aguzze e glaciali della penisola di Lyngen a est di Tromsø, con fiordi stretti e valli sul mare.",
+        "de": "Die scharfen, vergletscherten Gipfel der Lyngen-Halbinsel östlich von Tromsø mit schmalen Fjorden und Tälern am Meer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-lyngen#0",
+      "name": "Steindalsbreen",
+      "hub": "Alpy Lyngeńskie",
+      "language": "pl",
+      "source": "Ok. 6,6 km i 420 m podejścia do widoku na lodowiec w dolinie Steindalen.",
+      "translations": {
+        "en": "About 6.6 km and 420 m of ascent to a view of the glacier in the Steindalen valley.",
+        "it": "Circa 6,6 km e 420 m di salita fino a una vista sul ghiacciaio nella valle di Steindalen.",
+        "de": "Rund 6,6 km und 420 Höhenmeter zu einem Blick auf den Gletscher im Steindalen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-lyngen#1",
+      "name": "Kåfjorddalen (Gorsabrua)",
+      "hub": "Alpy Lyngeńskie",
+      "language": "pl",
+      "source": "Dolina z mostem Gorsabrua i wodospadem Gorzifossen, jedna z perełek Alp Lyngeńskich.",
+      "translations": {
+        "en": "A valley with the Gorsa bridge and the Gorzifossen waterfall, one of the highlights of the Lyngen Alps.",
+        "it": "Una valle con il ponte Gorsa e la cascata Gorzifossen, uno dei punti forti delle Alpi di Lyngen.",
+        "de": "Tal mit der Gorsa-Brücke und dem Wasserfall Gorzifossen, eines der Highlights der Lyngen-Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-lyngen#2",
+      "name": "Store Fornestinden",
+      "hub": "Alpy Lyngeńskie",
+      "language": "pl",
+      "source": "Szczyt 1477 m między Tromsø a Lyngseidet, wymagający zaawansowanej turystyki górskiej.",
+      "translations": {
+        "en": "A 1477 m peak between Tromsø and Lyngseidet, requiring experienced mountain travel.",
+        "it": "Una vetta di 1477 m tra Tromsø e Lyngseidet, che richiede esperienza di montagna.",
+        "de": "Gipfel mit 1477 m zwischen Tromsø und Lyngseidet, erfordert Bergerfahrung."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-okstindan",
+      "name": "Okstindan",
+      "language": "pl",
+      "source": "Masyw Okstindan na południe od Mo i Rana z najwyższym szczytem północnej Norwegii.",
+      "translations": {
+        "en": "The Okstindan massif south of Mo i Rana with the highest mountain in northern Norway.",
+        "it": "Il massiccio dell'Okstindan a sud di Mo i Rana con la montagna più alta della Norvegia settentrionale.",
+        "de": "Das Okstindan-Massiv südlich von Mo i Rana mit dem höchsten Berg Nordnorwegens."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-okstindan#0",
+      "name": "Oksskolten",
+      "hub": "Okstindan",
+      "language": "pl",
+      "source": "Najwyższy szczyt północnej Norwegii (ok. 1916 m), wymagający długiej wyprawy.",
+      "translations": {
+        "en": "The highest mountain in northern Norway (about 1916 m), a demanding long expedition.",
+        "it": "La montagna più alta della Norvegia settentrionale (circa 1916 m), una lunga e impegnativa spedizione.",
+        "de": "Der höchste Berg Nordnorwegens (rund 1916 m), eine anspruchsvolle lange Tour."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-vesteralen",
+      "name": "Vesterålen",
+      "language": "pl",
+      "source": "Archipelag na północ od Lofotów z dzikim wybrzeżem, fiordami i szczytami nad morzem.",
+      "translations": {
+        "en": "The archipelago north of the Lofoten with a wild coastline, fjords and peaks above the sea.",
+        "it": "L'arcipelago a nord delle Lofoten con coste selvagge, fiordi e cime sopra il mare.",
+        "de": "Der Archipel nördlich der Lofoten mit wilder Küste, Fjorden und Gipfeln über dem Meer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-vesteralen#0",
+      "name": "Måtind",
+      "hub": "Vesterålen",
+      "language": "pl",
+      "source": "Szlak przybrzeżny z szerokimi arktycznymi widokami, polecany jako alternatywa dla Lofotów.",
+      "translations": {
+        "en": "A coastal trail with sweeping Arctic views, recommended as an alternative to the Lofoten.",
+        "it": "Un sentiero costiero con ampie viste artiche, consigliato come alternativa alle Lofoten.",
+        "de": "Küstenweg mit weiten arktischen Ausblicken, empfohlen als Alternative zu den Lofoten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-film-hoth#1",
+      "name": "Aurlandsdalen (Finse – Aurland)",
+      "hub": "Finse",
+      "language": "pl",
+      "source": "Ok. 50 km z płaskowyżu do fiordu, przez cały dolinny kanion; sezon od czerwca do września.",
+      "translations": {
+        "en": "About 50 km from the plateau down to the fjord through the whole valley gorge; season from June to September.",
+        "it": "Circa 50 km dall'altopiano al fiordo attraverso tutta la gola della valle; stagione da giugno a settembre.",
+        "de": "Rund 50 km vom Plateau hinunter zum Fjord durch die ganze Talschlucht; Saison von Juni bis September."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-film-hoth#2",
+      "name": "Hallingskarvet",
+      "hub": "Finse",
+      "language": "pl",
+      "source": "Długi masyw między Geilo a Finse, najwyższy punkt Folarskardnuten (1933 m), z dzikimi reniferami.",
+      "translations": {
+        "en": "A long massif between Geilo and Finse, highest point Folarskardnuten (1933 m), with wild reindeer.",
+        "it": "Un lungo massiccio tra Geilo e Finse, punto più alto Folarskardnuten (1933 m), con renne selvatiche.",
+        "de": "Langer Gebirgszug zwischen Geilo und Finse, höchster Punkt Folarskardnuten (1933 m), mit wilden Rentieren."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-hardanger#3",
+      "name": "Dronningstien (Szlak Królowej Sonji)",
+      "hub": "Hardanger i Folgefonna",
+      "language": "pl",
+      "source": "Grzbiet i widoki na fiord Hardanger na szlaku nazwanym na cześć królowej.",
+      "translations": {
+        "en": "Ridge and fjord views over the Hardangerfjord on a trail named after the Queen.",
+        "it": "Cresta e viste sull'Hardangerfjord lungo un sentiero dedicato alla regina.",
+        "de": "Kamm- und Fjordblicke über den Hardangerfjord auf einem nach der Königin benannten Weg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-rondane#4",
+      "name": "Rondane – pętla 4-dniowa",
+      "hub": "Rondane",
+      "language": "pl",
+      "source": "Ok. 60 km i 1890 m podejść wśród otwartego płaskowyżu; start ze Spranget nad Mysuseter, sezon czerwiec–wrzesień.",
+      "translations": {
+        "en": "About 60 km and 1890 m of climbing across open plateau; starts at Spranget above Mysuseter, season June to September.",
+        "it": "Circa 60 km e 1890 m di salita su altopiano aperto; partenza da Spranget sopra Mysuseter, stagione da giugno a settembre.",
+        "de": "Rund 60 km und 1890 Höhenmeter über offenes Plateau; Start in Spranget oberhalb von Mysuseter, Saison Juni bis September."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-loen#4",
+      "name": "Skåla (od Loen)",
+      "hub": "Loen i Olden",
+      "language": "pl",
+      "source": "Szczyt z podnóżem w fiordzie, uznawany za najwyższą górę wznoszącą się wprost z fiordu.",
+      "translations": {
+        "en": "A summit with its foot in the fjord, regarded as the highest mountain rising straight from a fjord.",
+        "it": "Una vetta con la base nel fiordo, considerata la montagna più alta che sale direttamente da un fiordo.",
+        "de": "Gipfel mit Fuß im Fjord, gilt als höchster direkt aus einem Fjord aufsteigender Berg."
+      }
     }
   ]
 }

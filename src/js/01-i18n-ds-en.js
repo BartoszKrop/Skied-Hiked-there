@@ -855,5 +855,10 @@ const DS_EN = {
   "h-nz-northland-coast": "The Northland coast with ridge and cliff tracks above the Pacific, from Whangārei Heads to Cape Brett.",
   "h-kg-issyk-kul-north": "The north shore of Issyk-Kul with the Grigorievskoe and Semenovskoe gorges and the petroglyphs at Cholpon-Ata.",
   "h-kg-kochkor": "The village of Kochkor as a base for lakes, summer pastures and the red canyons southwest of Issyk-Kul.",
-  "h-kg-osh": "Kyrgyzstan's southern capital with the sacred Sulayman-Too mountain, a UNESCO site."
+  "h-kg-osh": "Kyrgyzstan's southern capital with the sacred Sulayman-Too mountain, a UNESCO site.",
+  "h-no-hjorundfjord": "A narrow fjord in the middle of the Sunnmøre Alps, known for pyramid-shaped peaks rising straight from the water.",
+  "h-no-trollheimen": "A mountain region in central Norway with loops between DNT huts and open views of alpine peaks.",
+  "h-no-lyngen": "The sharp, glaciated peaks of the Lyngen peninsula east of Tromsø, with narrow fjords and valleys by the sea.",
+  "h-no-okstindan": "The Okstindan massif south of Mo i Rana with the highest mountain in northern Norway.",
+  "h-no-vesteralen": "The archipelago north of the Lofoten with a wild coastline, fjords and peaks above the sea."
 };

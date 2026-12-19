@@ -1930,6 +1930,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-hardanger/bondhusbreen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-hardanger/rembesdalskaka/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-hardanger/hardangervidda/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-hardanger/dronningstien-szlak-krolowej-sonji/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-nordkapp/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-nordkapp/nordkapp-klif/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-nordkapp/knivskjellodden/</loc></url>
@@ -1950,6 +1951,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-rondane/rondane-rondslottet/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-rondane/rondane-triangle/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-rondane/rondslottet/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-rondane/rondane-petla-4-dniowa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pl-roztocze/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pl-roztocze/rezerwat-szumy-na-tanwi/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/pl-sokoliki/</loc></url>
@@ -2615,6 +2617,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/hoven/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/kjenndalsbreen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/skala/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-loen/skala-od-loen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-jostedal/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-jostedal/nigardsbreen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-utladalen/</loc></url>
@@ -2658,6 +2661,8 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/film-skellig/skellig-michael/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/film-hoth/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/film-hoth/hardangerjokulen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/film-hoth/aurlandsdalen-finse-aurland/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/film-hoth/hallingskarvet/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/film-gaztelugatxe/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/film-gaztelugatxe/san-juan-de-gaztelugatxe/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/film-petra/</loc></url>
@@ -3258,4 +3263,18 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-kochkor/jezioro-kol-ukok/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-osh/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-osh/sulejman-too/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-hjorundfjord/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-hjorundfjord/slogen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-hjorundfjord/saksa/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-hjorundfjord/urkeegga/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-trollheimen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-trollheimen/trollheimen-triangle/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-lyngen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-lyngen/steindalsbreen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-lyngen/kafjorddalen-gorsabrua/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-lyngen/store-fornestinden/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-okstindan/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-okstindan/oksskolten/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-vesteralen/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-vesteralen/matind/</loc></url>
 </urlset>
