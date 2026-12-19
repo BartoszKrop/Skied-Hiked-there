@@ -26658,6 +26658,1198 @@
         "it": "Una stazione friulana con un altopiano panoramico in cima.",
         "de": "Ein Skigebiet in Friaul mit aussichtsreicher Hochfläche."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-ehrwald",
+      "name": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Wieś u stóp Zugspitze w Tiroler Zugspitz Arena: jeziora Seebensee i Drachensee, schronisko Coburger Hütte i trasy na najwyższy szczyt Niemiec od strony austriackiej.",
+      "translations": {
+        "en": "A village at the foot of the Zugspitze in the Tyrolean Zugspitz Arena: the lakes Seebensee and Drachensee, the Coburger Hütte and routes up Germany's highest peak from the Austrian side.",
+        "it": "Paese ai piedi della Zugspitze nella Tiroler Zugspitz Arena: i laghi Seebensee e Drachensee, il rifugio Coburger Hütte e gli itinerari sulla vetta più alta della Germania dal versante austriaco.",
+        "de": "Dorf am Fuß der Zugspitze in der Tiroler Zugspitz Arena: Seebensee und Drachensee, die Coburger Hütte und Routen auf Deutschlands höchsten Berg von der österreichischen Seite."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#0",
+      "name": "Seebensee",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Turkusowe jezioro na 1657 m w paśmie Mieminger, otoczone trzema szczytami. Szeroka szutrowa droga od Ehrwalder Alm, łatwa także dla rodzin.",
+      "translations": {
+        "en": "A turquoise lake at 1657 m in the Mieming range, ringed by three peaks. A wide gravel path from the Ehrwalder Alm makes it easy for families too.",
+        "it": "Un lago turchese a 1657 m nel gruppo del Mieminger, circondato da tre cime. Un largo sentiero ghiaioso dall'Ehrwalder Alm lo rende facile anche per le famiglie.",
+        "de": "Türkisfarbener See auf 1657 m im Mieminger Gebirge, von drei Gipfeln umrahmt. Ein breiter Schotterweg ab der Ehrwalder Alm macht ihn auch für Familien leicht."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#1",
+      "name": "Drachensee",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Jezioro wyżej nad Seebensee, z widokiem na masyw Zugspitze. Ostatni odcinek jest stromy i wymaga solidnych butów.",
+      "translations": {
+        "en": "A lake higher above the Seebensee with views of the Zugspitze massif. The last stretch is steep and calls for sturdy boots.",
+        "it": "Un lago più in alto sopra il Seebensee, con vista sul massiccio della Zugspitze. L'ultimo tratto è ripido e richiede scarponi robusti.",
+        "de": "See oberhalb des Seebensees mit Blick auf das Zugspitzmassiv. Der letzte Abschnitt ist steil und verlangt feste Schuhe."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#2",
+      "name": "Coburger Hütte",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Schronisko na 1920 m nad Drachensee. Pętla z Tiroler Haus przez Seebensee i Drachensee to jedna z najpiękniejszych wędrówek w okolicy.",
+      "translations": {
+        "en": "A hut at 1920 m above the Drachensee. The loop from the Tiroler Haus via the Seebensee and Drachensee is one of the area's finest hikes.",
+        "it": "Rifugio a 1920 m sopra il Drachensee. L'anello dal Tiroler Haus via Seebensee e Drachensee è una delle escursioni più belle della zona.",
+        "de": "Hütte auf 1920 m oberhalb des Drachensees. Die Runde vom Tiroler Haus über Seebensee und Drachensee gehört zu den schönsten Wanderungen der Gegend."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#3",
+      "name": "Ehrwalder Sonnenspitze",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Szczyt nad Seebensee, nazywany Matterhornem Ehrwaldu. Wymaga doświadczenia w górach i pewnego kroku.",
+      "translations": {
+        "en": "A peak above the Seebensee, often called the Matterhorn of Ehrwald. It takes mountain experience and a sure foot.",
+        "it": "Una cima sopra il Seebensee, spesso chiamata il Cervino di Ehrwald. Richiede esperienza in montagna e passo sicuro.",
+        "de": "Gipfel über dem Seebensee, oft das Matterhorn von Ehrwald genannt. Verlangt alpine Erfahrung und Trittsicherheit."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#4",
+      "name": "Tajakopf (2450 m)",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Szczyt nad Seebensee z jedną z trudniejszych ferrat w okolicy (Tajakante, miejscami stopień D).",
+      "translations": {
+        "en": "A summit above the Seebensee with one of the tougher via ferratas in the area (Tajakante, partly grade D).",
+        "it": "Una vetta sopra il Seebensee con una delle ferrate più impegnative della zona (Tajakante, in parte grado D).",
+        "de": "Gipfel über dem Seebensee mit einem der anspruchsvolleren Klettersteige der Region (Tajakante, stellenweise Schwierigkeit D)."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#5",
+      "name": "Zugspitze (2962 m) z Ehrwalder Alm",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Najwyższy szczyt Niemiec zdobywany od strony austriackiej, z Ehrwalder Alm przez Gatterl. Długa, wysokogórska trasa.",
+      "translations": {
+        "en": "Germany's highest summit climbed from the Austrian side, from the Ehrwalder Alm via the Gatterl. A long, high-alpine route.",
+        "it": "La vetta più alta della Germania salita dal lato austriaco, dall'Ehrwalder Alm attraverso il Gatterl. Un percorso lungo e d'alta quota.",
+        "de": "Deutschlands höchster Gipfel von der österreichischen Seite, von der Ehrwalder Alm über das Gatterl. Eine lange, hochalpine Tour."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#6",
+      "name": "Gatterl (przejście graniczne)",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Pętla z Ehrwalder Alm do przełęczy Gatterl na granicy z Niemcami, ok. 16 km z szerokimi widokami.",
+      "translations": {
+        "en": "A loop from the Ehrwalder Alm to the Gatterl pass on the German border, about 16 km with wide views.",
+        "it": "Un anello dall'Ehrwalder Alm al passo Gatterl al confine con la Germania, circa 16 km con ampi panorami.",
+        "de": "Runde von der Ehrwalder Alm zum Gatterl an der Grenze zu Deutschland, etwa 16 km mit weiten Ausblicken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#7",
+      "name": "Ehrwalder Alm",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Hala z gospodą i dolną stacją kolejki Ehrwalder Almbahn, start większości tras w okolicy.",
+      "translations": {
+        "en": "An alpine pasture with an inn and the base of the Ehrwalder Almbahn cable car, the start of most routes nearby.",
+        "it": "Un alpeggio con locanda e la stazione a valle della funivia Ehrwalder Almbahn, punto di partenza della maggior parte degli itinerari.",
+        "de": "Alm mit Gasthof und Talstation der Ehrwalder Almbahn, Ausgangspunkt der meisten Touren der Umgebung."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#8",
+      "name": "Heiterwanger See",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Jedno z najpiękniejszych jezior Tyrolu u wejścia do Tiroler Zugspitz Arena. Spacer dookoła jeziora.",
+      "translations": {
+        "en": "One of Tyrol's loveliest lakes at the gateway to the Tyrolean Zugspitz Arena. An easy walk around the shore.",
+        "it": "Uno dei laghi più belli del Tirolo, alle porte della Tiroler Zugspitz Arena. Una facile passeggiata attorno alla riva.",
+        "de": "Einer der schönsten Seen Tirols am Tor zur Tiroler Zugspitz Arena. Gemütlicher Spaziergang rund um den See."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#9",
+      "name": "Tuftlalm (Lermoos)",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Łatwa wycieczka do hali nad Lermoos, jedna z najczęściej polecanych w regionie.",
+      "translations": {
+        "en": "An easy hike to an alpine pasture above Lermoos, one of the most recommended in the region.",
+        "it": "Una facile escursione a un alpeggio sopra Lermoos, tra le più consigliate della regione.",
+        "de": "Leichte Wanderung zu einer Alm oberhalb von Lermoos, eine der meistempfohlenen der Region."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ehrwald#10",
+      "name": "Grubigstein (Lermoos)",
+      "hub": "Ehrwald i Zugspitze",
+      "language": "pl",
+      "source": "Góra nad Lermoos z kolejką linową, popularny punkt widokowy nad doliną Ehrwald–Lermoos.",
+      "translations": {
+        "en": "A mountain above Lermoos with a cable car, a popular viewpoint over the Ehrwald–Lermoos basin.",
+        "it": "Una montagna sopra Lermoos con funivia, un punto panoramico molto frequentato sulla conca di Ehrwald e Lermoos.",
+        "de": "Berg oberhalb von Lermoos mit Seilbahn, beliebter Aussichtspunkt über dem Becken von Ehrwald und Lermoos."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-seefeld-leutasch",
+      "name": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Płaskowyż Seefeld z wąwozami, torfowiskami i halami w Leutasch, między Karwendlem, Wetterstein i pasmem Mieming.",
+      "translations": {
+        "en": "The Seefeld plateau with gorges, moorland and alpine pastures in Leutasch, between the Karwendel, the Wetterstein and the Mieming range.",
+        "it": "L'altopiano di Seefeld con gole, torbiere e alpeggi a Leutasch, tra il Karwendel, il Wetterstein e il gruppo del Mieming.",
+        "de": "Das Seefelder Plateau mit Klammen, Mooren und Almen in Leutasch, zwischen Karwendel, Wetterstein und Mieminger Kette."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#0",
+      "name": "Leutascher Geisterklamm",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Wąwóz Duchów z pomostami nad wodą i wodospadami. Pętla ok. 3 km z niewielkim przewyższeniem, dobra także na deszcz.",
+      "translations": {
+        "en": "The Spirit Gorge with walkways above the water and waterfalls. A loop of about 3 km with little climbing, good in the rain too.",
+        "it": "La Gola degli Spiriti con passerelle sull'acqua e cascate. Un anello di circa 3 km con poco dislivello, bello anche con la pioggia.",
+        "de": "Die Geisterklamm mit Stegen über dem Wasser und Wasserfällen. Rundweg von rund 3 km mit wenig Höhenmetern, auch bei Regen schön."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#1",
+      "name": "Gaistal (Almenparadies)",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Dolina hal w Leutasch między pasmem Mieming a Wetterstein, z gospodami Gaistalalm i Hämmermoosalm.",
+      "translations": {
+        "en": "A valley of alpine pastures in Leutasch between the Mieming range and the Wetterstein, with the Gaistalalm and Hämmermoosalm inns.",
+        "it": "Una valle di alpeggi a Leutasch tra il gruppo del Mieming e il Wetterstein, con le malghe Gaistalalm e Hämmermoosalm.",
+        "de": "Almental in Leutasch zwischen Mieminger Kette und Wetterstein, mit den Almen Gaistalalm und Hämmermoosalm."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#2",
+      "name": "Hohe Munde (2662 m)",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Symbol Leutasch i najbardziej rozpoznawalny szczyt regionu. Wymagająca wyprawa dla zaprawionych.",
+      "translations": {
+        "en": "The symbol of Leutasch and the region's best-known peak. A demanding outing for experienced hikers.",
+        "it": "Il simbolo di Leutasch e la vetta più nota della regione. Un'uscita impegnativa per escursionisti esperti.",
+        "de": "Wahrzeichen von Leutasch und bekanntester Gipfel der Region. Eine anspruchsvolle Tour für Geübte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#3",
+      "name": "Wildmoosalm",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Hala w rezerwacie torfowisk Wildmoos nad Seefeld, spokojny cel na krótki wypad.",
+      "translations": {
+        "en": "An alpine hut in the Wildmoos nature reserve above Seefeld, a quiet goal for a short outing.",
+        "it": "Una malga nella riserva naturale di Wildmoos sopra Seefeld, una meta tranquilla per una breve gita.",
+        "de": "Alm im Naturschutzgebiet Wildmoos oberhalb von Seefeld, ruhiges Ziel für einen kurzen Ausflug."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#4",
+      "name": "Eppzirler Alm",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Rustykalna hala w dolinie Eppzirlertal w Karwendlu, łatwa wycieczka z gospodą.",
+      "translations": {
+        "en": "A rustic alpine hut in the Eppzirlertal in the Karwendel, an easy hike with an inn at the end.",
+        "it": "Una malga rustica nella Eppzirlertal, nel Karwendel, escursione facile con locanda all'arrivo.",
+        "de": "Urige Alm im Eppzirlertal im Karwendel, leichte Wanderung mit Einkehr."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-seefeld-leutasch#5",
+      "name": "Rotmoosalm i Wangalm",
+      "hub": "Seefeld i Leutasch",
+      "language": "pl",
+      "source": "Wędrówka przez Gaistal do hal Rotmoosalm i Wangalm w masywie Wetterstein.",
+      "translations": {
+        "en": "A hike through the Gaistal to the Rotmoosalm and Wangalm huts in the Wetterstein.",
+        "it": "Un'escursione attraverso il Gaistal fino alle malghe Rotmoosalm e Wangalm nel Wetterstein.",
+        "de": "Wanderung durchs Gaistal zur Rotmoosalm und Wangalm im Wettersteingebirge."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-pitztal",
+      "name": "Pitztal",
+      "language": "pl",
+      "source": "Najdłuższa i najwyżej położona dolina Alp Ötztalskich: Rifflsee, schroniska pod lodowcami i trzytysięczniki z Wildspitze na czele.",
+      "translations": {
+        "en": "A long, high valley in the Ötztal Alps: the Rifflsee, huts beneath the glaciers and three-thousanders led by the Wildspitze.",
+        "it": "Una valle lunga e alta nelle Alpi Venoste: il Rifflsee, rifugi sotto i ghiacciai e tremila guidati dalla Wildspitze.",
+        "de": "Ein langes, hoch gelegenes Tal der Ötztaler Alpen: Rifflsee, Hütten unter den Gletschern und Dreitausender mit der Wildspitze an der Spitze."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-pitztal#0",
+      "name": "Rifflsee",
+      "hub": "Pitztal",
+      "language": "pl",
+      "source": "Największe jezioro w Alpach Ötztalskich, na ok. 2230 m, z wygodnym dojazdem kolejką. Krótkie spacery dookoła.",
+      "translations": {
+        "en": "The largest lake in the Ötztal Alps, at about 2230 m, reached comfortably by cable car. Short walks around the shore.",
+        "it": "Il lago più grande delle Alpi Venoste, a circa 2230 m, raggiungibile comodamente in funivia. Brevi passeggiate attorno alle rive.",
+        "de": "Der größte See der Ötztaler Alpen auf rund 2230 m, bequem mit der Bahn erreichbar. Kurze Spaziergänge rundherum."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-pitztal#1",
+      "name": "Riffelseehütte (2293 m)",
+      "hub": "Pitztal",
+      "language": "pl",
+      "source": "Schronisko DAV nad Rifflsee, cel dla spacerowiczów i baza dla wypraw w wyższe partie.",
+      "translations": {
+        "en": "A German Alpine Club hut above the Rifflsee, a goal for walkers and a base for higher tours.",
+        "it": "Un rifugio del Club Alpino Tedesco sopra il Rifflsee, meta per camminatori e base per escursioni più alte.",
+        "de": "Hütte des Deutschen Alpenvereins oberhalb des Rifflsees, Ziel für Spaziergänger und Basis für höhere Touren."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-pitztal#2",
+      "name": "Braunschweiger Hütte",
+      "hub": "Pitztal",
+      "language": "pl",
+      "source": "Popularne schronisko z tarasem i widokiem na Alpy Ötztalskie, w wysokogórskim terenie pod Wildspitze.",
+      "translations": {
+        "en": "A popular hut with a sun terrace and views of the Ötztal Alps, in high-alpine terrain beneath the Wildspitze.",
+        "it": "Un rifugio frequentato con terrazza e vista sulle Alpi Venoste, in ambiente d'alta quota sotto la Wildspitze.",
+        "de": "Beliebte Hütte mit Sonnenterrasse und Blick auf die Ötztaler Alpen, im hochalpinen Gelände unterhalb der Wildspitze."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-pitztal#3",
+      "name": "Taschachhaus",
+      "hub": "Pitztal",
+      "language": "pl",
+      "source": "Rodzinne schronisko w górnym Pitztal, pod lodowcem Taschachferner.",
+      "translations": {
+        "en": "A family-friendly hut in the upper Pitztal, beneath the Taschachferner glacier.",
+        "it": "Un rifugio adatto alle famiglie nell'alta Pitztal, sotto il ghiacciaio Taschachferner.",
+        "de": "Familienfreundliche Hütte im hinteren Pitztal, unterhalb des Taschachferners."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-pitztal#4",
+      "name": "Wildspitze (3768 m)",
+      "hub": "Pitztal",
+      "language": "pl",
+      "source": "Najwyższy szczyt Tyrolu i drugi w Austrii. Wysokogórska wyprawa przez lodowiec, tylko z doświadczeniem lub przewodnikiem.",
+      "translations": {
+        "en": "The highest summit in Tyrol and the second highest in Austria. A high-alpine tour over glacier, only with experience or a guide.",
+        "it": "La vetta più alta del Tirolo e la seconda dell'Austria. Una salita d'alta quota su ghiacciaio, solo con esperienza o con una guida.",
+        "de": "Der höchste Gipfel Tirols und zweithöchster Österreichs. Hochalpine Tour über den Gletscher, nur mit Erfahrung oder Bergführer."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-kals",
+      "name": "Kals am Großglockner",
+      "language": "pl",
+      "source": "Wioska u stóp Großglocknera w Parku Narodowym Wysokich Taurów: wąwóz Dabaklamm, dolina Dorfertal i jezioro Dorfer See.",
+      "translations": {
+        "en": "A village at the foot of the Großglockner in the Hohe Tauern National Park: the Dabaklamm gorge, the Dorfertal valley and the Dorfer See.",
+        "it": "Un paese ai piedi del Großglockner nel Parco Nazionale degli Alti Tauri: la gola Dabaklamm, la Dorfertal e il Dorfer See.",
+        "de": "Dorf am Fuß des Großglockners im Nationalpark Hohe Tauern: Dabaklamm, Dorfertal und Dorfer See."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-kals#0",
+      "name": "Dabaklamm i Bergeralm",
+      "hub": "Kals am Großglockner",
+      "language": "pl",
+      "source": "Przejście wąwozem Dabaklamm do hali Bergeralm na wejściu do doliny Dorfertal.",
+      "translations": {
+        "en": "A walk through the Dabaklamm gorge to the Bergeralm at the entrance to the Dorfertal valley.",
+        "it": "Una camminata attraverso la gola Dabaklamm fino alla Bergeralm, all'ingresso della Dorfertal.",
+        "de": "Durch die Dabaklamm zur Bergeralm am Eingang des Dorfertals."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-kals#1",
+      "name": "Kalser Tauernhaus",
+      "hub": "Kals am Großglockner",
+      "language": "pl",
+      "source": "Schronisko w głębi doliny Dorfertal, łatwy szeroki trakt wzdłuż potoku.",
+      "translations": {
+        "en": "A guesthouse deep in the Dorfertal valley, reached on an easy wide track along the stream.",
+        "it": "Un rifugio in fondo alla Dorfertal, raggiungibile su una comoda strada larga lungo il torrente.",
+        "de": "Gasthaus tief im Dorfertal, leicht auf einem breiten Weg entlang des Baches erreichbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-kals#2",
+      "name": "Dorfer See",
+      "hub": "Kals am Großglockner",
+      "language": "pl",
+      "source": "Jezioro w Parku Narodowym Wysokich Taurów, ok. 17 km w obie strony z Dabaklamm przez Kalser Tauernhaus. Najwyższy punkt ok. 1950 m.",
+      "translations": {
+        "en": "A lake in the Hohe Tauern National Park, about 17 km return via the Dabaklamm and the Kalser Tauernhaus. Highest point around 1950 m.",
+        "it": "Un lago nel Parco Nazionale degli Alti Tauri, circa 17 km andata e ritorno attraverso la Dabaklamm e il Kalser Tauernhaus. Punto più alto intorno a 1950 m.",
+        "de": "See im Nationalpark Hohe Tauern, rund 17 km hin und zurück durch die Dabaklamm und am Kalser Tauernhaus vorbei. Höchster Punkt etwa 1950 m."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-kals#3",
+      "name": "Wodospad Stotzbach",
+      "hub": "Kals am Großglockner",
+      "language": "pl",
+      "source": "Imponujący wodospad w dolinie Dorfertal, widoczny z drogi do Dorfer See.",
+      "translations": {
+        "en": "An impressive waterfall in the Dorfertal valley, seen on the way to the Dorfer See.",
+        "it": "Un'imponente cascata nella Dorfertal, visibile lungo la strada per il Dorfer See.",
+        "de": "Eindrucksvoller Wasserfall im Dorfertal, am Weg zum Dorfer See zu sehen."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-defereggen-virgental",
+      "name": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Dzikie doliny Tyrolu Wschodniego w Parku Narodowym Wysokich Taurów: jeziora, grupa Lasörling i widoki na lodowce Venedigergruppe.",
+      "translations": {
+        "en": "Wild East Tyrolean valleys in the Hohe Tauern National Park: lakes, the Lasörling group and views of the Venediger glaciers.",
+        "it": "Valli selvagge del Tirolo Orientale nel Parco Nazionale degli Alti Tauri: laghi, il gruppo del Lasörling e vista sui ghiacciai del Venediger.",
+        "de": "Wilde Täler Osttirols im Nationalpark Hohe Tauern: Seen, die Lasörlinggruppe und Blicke auf die Gletscher der Venedigergruppe."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#0",
+      "name": "Obersee (Defereggental)",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Spokojny spacer dookoła jeziora Obersee, ok. 5 km z minimalnym przewyższeniem.",
+      "translations": {
+        "en": "A quiet walk around the Obersee, about 5 km with almost no climbing.",
+        "it": "Una tranquilla passeggiata attorno all'Obersee, circa 5 km con dislivello minimo.",
+        "de": "Ruhiger Spaziergang rund um den Obersee, rund 5 km mit kaum Höhenmetern."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#1",
+      "name": "Speikbodenhütte (2050 m)",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Łatwa wycieczka z St. Veit do hali na 2050 m, ok. 550 m przewyższenia.",
+      "translations": {
+        "en": "An easy hike from St. Veit to a hut at 2050 m, with about 550 m of climbing.",
+        "it": "Un'escursione facile da St. Veit a una malga a 2050 m, con circa 550 m di dislivello.",
+        "de": "Leichte Wanderung von St. Veit zur Hütte auf 2050 m, rund 550 Höhenmeter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#2",
+      "name": "Lasörlingtreck",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Trzydniowy trek po grupie Lasörling, ok. 32 km z jeziorem Zupalsee, kończy się w Virgen.",
+      "translations": {
+        "en": "A three-day trek through the Lasörling group, about 32 km past the Zupalsee, ending in Virgen.",
+        "it": "Un trekking di tre giorni nel gruppo del Lasörling, circa 32 km oltre lo Zupalsee, con arrivo a Virgen.",
+        "de": "Dreitägiger Trek durch die Lasörlinggruppe, rund 32 km am Zupalsee vorbei, Ziel ist Virgen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#3",
+      "name": "Zupalsee",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Jezioro wysoko w grupie Lasörling, zwane tyrolskim „infinity poolem”, z widokiem na lodowce.",
+      "translations": {
+        "en": "A lake high in the Lasörling group, nicknamed East Tyrol's infinity pool, with views of the glaciers.",
+        "it": "Un lago in alto nel gruppo del Lasörling, soprannominato la piscina a sfioro del Tirolo Orientale, con vista sui ghiacciai.",
+        "de": "See hoch in der Lasörlinggruppe, wegen seiner Lage als Infinity-Pool Osttirols bekannt, mit Blick auf die Gletscher."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#4",
+      "name": "Lasörling (3098 m)",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Szczyt nad Virgental z widokiem na lodowce Venedigergruppe. Dla osób z doświadczeniem w terenie wysokogórskim.",
+      "translations": {
+        "en": "A summit above the Virgental with views of the Venediger glaciers. For hikers with high-alpine experience.",
+        "it": "Una vetta sopra la Virgental con vista sui ghiacciai del Venediger. Per escursionisti con esperienza in alta quota.",
+        "de": "Gipfel über dem Virgental mit Blick auf die Gletscher der Venedigergruppe. Für Geübte im hochalpinen Gelände."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-defereggen-virgental#5",
+      "name": "Innergschlöss",
+      "hub": "Defereggental i Virgental",
+      "language": "pl",
+      "source": "Alpejska dolina Gschlöss pod Großvenediger z osadą hal i widokiem na lodowiec, dojście z Matrei.",
+      "translations": {
+        "en": "The alpine Gschlöss valley beneath the Großvenediger with a hamlet and a glacier view, reached from Matrei.",
+        "it": "La valle alpina di Gschlöss sotto il Großvenediger con un piccolo nucleo di baite e vista sul ghiacciaio, raggiungibile da Matrei.",
+        "de": "Das Gschlösstal unterhalb des Großvenedigers mit kleiner Hüttensiedlung und Gletscherblick, erreichbar ab Matrei."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-dobratsch",
+      "name": "Dobratsch i Villach",
+      "language": "pl",
+      "source": "Najstarszy park przyrody Karyntii nad Villach, z największym osuwiskiem we Wschodnich Alpach i panoramą na kilka krajów.",
+      "translations": {
+        "en": "Carinthia's oldest nature park above Villach, with the largest landslide area in the Eastern Alps and a wide panorama.",
+        "it": "Il più antico parco naturale della Carinzia sopra Villach, con la più grande area di frana delle Alpi orientali e un ampio panorama.",
+        "de": "Kärntens ältester Naturpark oberhalb von Villach, mit dem größten Bergsturzgebiet der Ostalpen und weitem Panorama."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-dobratsch#0",
+      "name": "Dobratsch (Jägersteig)",
+      "hub": "Dobratsch i Villach",
+      "language": "pl",
+      "source": "Szlak na szczyt przez największe osuwisko we Wschodnich Alpach. Ok. 9 km i 420 m przewyższenia, szeroka panorama ze szczytu.",
+      "translations": {
+        "en": "A route up through the largest landslide area of the Eastern Alps. About 9 km and 420 m of climbing, with a wide summit panorama.",
+        "it": "Un itinerario che sale attraverso la più grande area di frana delle Alpi orientali. Circa 9 km e 420 m di dislivello, con ampio panorama in cima.",
+        "de": "Aufstieg durch das größte Bergsturzgebiet der Ostalpen. Rund 9 km und 420 Höhenmeter, am Gipfel weites Panorama."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-dobratsch#1",
+      "name": "Dobratsch Runde",
+      "hub": "Dobratsch i Villach",
+      "language": "pl",
+      "source": "Pięcioetapowa pętla wokół parku przyrody Dobratsch, łącząca krajobrazy i miejsca kultury.",
+      "translations": {
+        "en": "A five-stage loop around the Dobratsch nature park, linking landscapes and cultural sights.",
+        "it": "Un anello in cinque tappe attorno al parco naturale del Dobratsch, che collega paesaggi e luoghi di cultura.",
+        "de": "Fünf Etappen rund um den Naturpark Dobratsch, die Landschaften und Kulturorte verbinden."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-nassfeld",
+      "name": "Nassfeld i Karnische Alpen",
+      "language": "pl",
+      "source": "Przełęcz Nassfeld na granicy z Włochami: wąwozy, jezioro Pressegger See i Karnischer Höhenweg wzdłuż granicznego grzbietu.",
+      "translations": {
+        "en": "The Nassfeld pass on the Italian border: gorges, the Pressegger See and the Carnic High Trail along the border ridge.",
+        "it": "Il passo Nassfeld al confine con l'Italia: gole, il Pressegger See e il Sentiero Alto Carnico lungo la cresta di confine.",
+        "de": "Der Nassfeldpass an der Grenze zu Italien: Klammen, der Pressegger See und der Karnische Höhenweg entlang des Grenzkamms."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-nassfeld#0",
+      "name": "Garnitzenklamm",
+      "hub": "Nassfeld i Karnische Alpen",
+      "language": "pl",
+      "source": "Wąwóz, w którym woda przedziera się między dzikimi skałami. Łatwy spacer po pomostach.",
+      "translations": {
+        "en": "A gorge where the water forces its way through wild rock. An easy walk on boardwalks.",
+        "it": "Una gola in cui l'acqua si fa strada tra rocce selvagge. Una facile passeggiata su passerelle.",
+        "de": "Klamm, in der sich das Wasser durch wilde Felsen zwängt. Leichter Weg über Stege."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-nassfeld#1",
+      "name": "Pressegger See",
+      "hub": "Nassfeld i Karnische Alpen",
+      "language": "pl",
+      "source": "Jezioro u podnóża Alp Karnickich, spokojny spacer lub kąpiel latem.",
+      "translations": {
+        "en": "A lake at the foot of the Carnic Alps, a calm stroll or a summer swim.",
+        "it": "Un lago ai piedi delle Alpi Carniche, per una tranquilla passeggiata o un bagno estivo.",
+        "de": "See am Fuß der Karnischen Alpen, ruhiger Spaziergang oder Badespaß im Sommer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-nassfeld#2",
+      "name": "Karnischer Höhenweg",
+      "hub": "Nassfeld i Karnische Alpen",
+      "language": "pl",
+      "source": "Ok. 155 km wzdłuż granicy Karyntii z Włochami, zwykle w dziesięciu etapach. Grzbietowa wędrówka od schroniska do schroniska.",
+      "translations": {
+        "en": "About 155 km along the border between Carinthia and Italy, usually in ten stages. A ridge walk from hut to hut.",
+        "it": "Circa 155 km lungo il confine tra Carinzia e Italia, di solito in dieci tappe. Una traversata di cresta da rifugio a rifugio.",
+        "de": "Rund 155 km entlang der Grenze zwischen Kärnten und Italien, meist in zehn Etappen. Kammwanderung von Hütte zu Hütte."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-saalfelden-saalbach",
+      "name": "Saalfelden, Leogang i Saalbach",
+      "language": "pl",
+      "source": "Dolina Saalach z Steinernes Meer, Leoganger Steinberge i trawiastymi grzbietami nad Saalbach-Hinterglemm.",
+      "translations": {
+        "en": "The Saalach valley with the Steinernes Meer, the Leogang Steinberge and the grassy ridges above Saalbach-Hinterglemm.",
+        "it": "La valle della Saalach con lo Steinernes Meer, i Leoganger Steinberge e le creste erbose sopra Saalbach-Hinterglemm.",
+        "de": "Das Saalachtal mit dem Steinernen Meer, den Leoganger Steinbergen und den grasigen Kämmen über Saalbach-Hinterglemm."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-saalfelden-saalbach#0",
+      "name": "Riemannhaus",
+      "hub": "Saalfelden, Leogang i Saalbach",
+      "language": "pl",
+      "source": "Schronisko na płaskowyżu Steinernes Meer. Droga pokazuje skalną pustynię z jej najlepszej strony.",
+      "translations": {
+        "en": "A hut on the Steinernes Meer plateau. The way up shows the rocky plateau at its most impressive.",
+        "it": "Un rifugio sull'altopiano dello Steinernes Meer. La salita mostra l'altopiano roccioso nel suo aspetto più impressionante.",
+        "de": "Hütte auf dem Plateau des Steinernen Meeres. Der Weg zeigt die Felswüste von ihrer eindrucksvollsten Seite."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-saalfelden-saalbach#1",
+      "name": "Seven Summits Saalbach Hinterglemm",
+      "hub": "Saalfelden, Leogang i Saalbach",
+      "language": "pl",
+      "source": "Grzbietowa trasa po siedmiu szczytach nad Saalbach i Hinterglemm, z szerokimi widokami na Pinzgau.",
+      "translations": {
+        "en": "A ridge route over seven summits above Saalbach and Hinterglemm, with wide views over the Pinzgau.",
+        "it": "Un itinerario di cresta su sette cime sopra Saalbach e Hinterglemm, con ampie viste sul Pinzgau.",
+        "de": "Kammroute über sieben Gipfel oberhalb von Saalbach und Hinterglemm, mit weiten Ausblicken über den Pinzgau."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-saalfelden-saalbach#2",
+      "name": "Kitzlochklamm",
+      "hub": "Saalfelden, Leogang i Saalbach",
+      "language": "pl",
+      "source": "Jeden z najbardziej znanych wąwozów Salzburgerlandu, z pomostami nad wodospadami.",
+      "translations": {
+        "en": "One of SalzburgerLand's best-known gorges, with walkways above the waterfalls.",
+        "it": "Una delle gole più note del SalzburgerLand, con passerelle sopra le cascate.",
+        "de": "Eine der bekanntesten Klammen im SalzburgerLand, mit Stegen über den Wasserfällen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-saalfelden-saalbach#3",
+      "name": "Salzburger Almenweg (etapy)",
+      "hub": "Saalfelden, Leogang i Saalbach",
+      "language": "pl",
+      "source": "Długi szlak łączący hale i schroniska Salzburgerlandu. Można iść pojedyncze etapy jako jednodniowe wycieczki.",
+      "translations": {
+        "en": "A long-distance route linking the alpine pastures and huts of SalzburgerLand. Single stages work as day hikes.",
+        "it": "Un lungo sentiero che collega alpeggi e rifugi del SalzburgerLand. Le singole tappe si possono fare come escursioni in giornata.",
+        "de": "Weitwanderweg, der die Almen und Hütten des SalzburgerLands verbindet. Einzelne Etappen lassen sich als Tageswanderungen gehen."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-hochkonig",
+      "name": "Hochkönig",
+      "language": "pl",
+      "source": "Wapienny masyw nad Maria Alm, Dienten i Mühlbach z halami, jeziorami i pętlą Königsweg wokół góry.",
+      "translations": {
+        "en": "A limestone massif above Maria Alm, Dienten and Mühlbach, with alpine huts, lakes and the Königsweg loop around the mountain.",
+        "it": "Un massiccio calcareo sopra Maria Alm, Dienten e Mühlbach con malghe, laghi e il Königsweg attorno alla montagna.",
+        "de": "Kalkmassiv über Maria Alm, Dienten und Mühlbach mit Almhütten, Seen und dem Königsweg rund um den Berg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochkonig#0",
+      "name": "Hochkönig (2941 m)",
+      "hub": "Hochkönig",
+      "language": "pl",
+      "source": "Najwyższy szczyt masywu i całego regionu. Wymagająca wyprawa wysokogórska.",
+      "translations": {
+        "en": "The highest summit of the massif and the whole region. A demanding high-alpine outing.",
+        "it": "La vetta più alta del massiccio e dell'intera regione. Un'uscita impegnativa d'alta quota.",
+        "de": "Höchster Gipfel des Massivs und der ganzen Region. Eine anspruchsvolle hochalpine Tour."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochkonig#1",
+      "name": "Königsweg",
+      "hub": "Hochkönig",
+      "language": "pl",
+      "source": "Czteroetapowa pętla ok. 74 km pod wapiennymi ścianami Hochkönig, od schroniska do schroniska.",
+      "translations": {
+        "en": "A four-stage loop of about 74 km beneath the limestone walls of the Hochkönig, from hut to hut.",
+        "it": "Un anello in quattro tappe di circa 74 km sotto le pareti calcaree dell'Hochkönig, da rifugio a rifugio.",
+        "de": "Viertägige Runde von rund 74 km unter den Kalkwänden des Hochkönigs, von Hütte zu Hütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochkonig#2",
+      "name": "Mühlbacher Höhenweg",
+      "hub": "Hochkönig",
+      "language": "pl",
+      "source": "Panoramiczna ścieżka wysokogórska nad Mühlbach z widokiem na masyw Hochkönig.",
+      "translations": {
+        "en": "A panoramic high-level path above Mühlbach with views of the Hochkönig massif.",
+        "it": "Un sentiero d'alta quota panoramico sopra Mühlbach con vista sul massiccio dell'Hochkönig.",
+        "de": "Aussichtsreicher Höhenweg oberhalb von Mühlbach mit Blick auf das Hochkönigmassiv."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochkonig#3",
+      "name": "Hochkeil",
+      "hub": "Hochkönig",
+      "language": "pl",
+      "source": "Szczyt na grzbiecie nad Mühlbach, często łączony z jeziorem Troibodensee.",
+      "translations": {
+        "en": "A summit on the ridge above Mühlbach, often combined with the Troibodensee.",
+        "it": "Una cima sulla cresta sopra Mühlbach, spesso abbinata al Troibodensee.",
+        "de": "Gipfel auf dem Kamm oberhalb von Mühlbach, oft mit dem Troibodensee verbunden."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochkonig#4",
+      "name": "Troibodensee",
+      "hub": "Hochkönig",
+      "language": "pl",
+      "source": "Małe górskie jezioro w rejonie Hochkönig, łatwy cel na krótszą wycieczkę.",
+      "translations": {
+        "en": "A small mountain lake in the Hochkönig area, an easy goal for a shorter hike.",
+        "it": "Un piccolo lago di montagna nell'area dell'Hochkönig, meta facile per un'escursione più breve.",
+        "de": "Kleiner Bergsee im Hochkönig-Gebiet, leichtes Ziel für eine kürzere Wanderung."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-filzmoos",
+      "name": "Filzmoos i Gosaukamm",
+      "language": "pl",
+      "source": "Wieś pod ostrymi ścianami Gosaukamm z Bischofsmütze, na styku Salzburgerlandu i Styrii.",
+      "translations": {
+        "en": "A village beneath the sharp walls of the Gosaukamm and the Bischofsmütze, where SalzburgerLand meets Styria.",
+        "it": "Un paese sotto le pareti taglienti del Gosaukamm con la Bischofsmütze, dove il SalzburgerLand incontra la Stiria.",
+        "de": "Dorf unter den scharfen Wänden des Gosaukamms mit der Bischofsmütze, dort wo das SalzburgerLand an die Steiermark grenzt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-filzmoos#0",
+      "name": "Rötelstein (2247 m)",
+      "hub": "Filzmoos i Gosaukamm",
+      "language": "pl",
+      "source": "Szczyt zwany też Rettenstein, nad Filzmoos, z widokiem na Dachstein i Gosaukamm.",
+      "translations": {
+        "en": "A summit also called Rettenstein above Filzmoos, with views of the Dachstein and the Gosaukamm.",
+        "it": "Una cima chiamata anche Rettenstein sopra Filzmoos, con vista sul Dachstein e sul Gosaukamm.",
+        "de": "Gipfel, auch Rettenstein genannt, oberhalb von Filzmoos, mit Blick auf Dachstein und Gosaukamm."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-filzmoos#1",
+      "name": "Gosaukamm (pętla)",
+      "hub": "Filzmoos i Gosaukamm",
+      "language": "pl",
+      "source": "Wymagająca pętla w jeden dzień pod postrzępionym grzbietem Gosaukamm, z wyjątkowymi widokami.",
+      "translations": {
+        "en": "A demanding one-day circuit beneath the jagged Gosaukamm ridge, with outstanding views.",
+        "it": "Un impegnativo anello in giornata sotto la frastagliata cresta del Gosaukamm, con panorami eccezionali.",
+        "de": "Anspruchsvolle Tagesrunde unter dem zerklüfteten Gosaukamm mit hervorragenden Ausblicken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-filzmoos#2",
+      "name": "Bischofsmütze (2458 m)",
+      "hub": "Filzmoos i Gosaukamm",
+      "language": "pl",
+      "source": "Charakterystyczny szczyt w kształcie biskupiej mitry, symbol Gosaukamm.",
+      "translations": {
+        "en": "The distinctive mitre-shaped peak, the emblem of the Gosaukamm.",
+        "it": "La caratteristica vetta a forma di mitra, simbolo del Gosaukamm.",
+        "de": "Der markante, bischofsmützenförmige Gipfel, Wahrzeichen des Gosaukamms."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-kleinarl",
+      "name": "Kleinarl i Tappenkarsee",
+      "language": "pl",
+      "source": "Spokojna dolina w Radstädter Tauern z jeziorem Tappenkarsee w polodowcowym cyrku.",
+      "translations": {
+        "en": "A quiet valley in the Radstadt Tauern with the Tappenkarsee in a glacial cirque.",
+        "it": "Una valle tranquilla nei Tauri di Radstadt con il Tappenkarsee in un circo glaciale.",
+        "de": "Ein ruhiges Tal in den Radstädter Tauern mit dem Tappenkarsee in einem Gletscherkar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-kleinarl#0",
+      "name": "Tappenkarsee",
+      "hub": "Kleinarl i Tappenkarsee",
+      "language": "pl",
+      "source": "Jezioro w cyrku Tappenkar w Radstädter Tauern, klasyczna wycieczka z Kleinarl.",
+      "translations": {
+        "en": "A lake in the Tappenkar cirque in the Radstadt Tauern, a classic hike from Kleinarl.",
+        "it": "Un lago nel circo del Tappenkar nei Tauri di Radstadt, un'escursione classica da Kleinarl.",
+        "de": "See im Tappenkar in den Radstädter Tauern, klassische Wanderung ab Kleinarl."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-totes-gebirge",
+      "name": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Rozległy płaskowyż krasowy z jeziorami Almsee, Wildensee i Steirersee oraz ścianami Schermberg i Großer Priel.",
+      "translations": {
+        "en": "A vast karst plateau with the lakes Almsee, Wildensee and Steirersee and the walls of the Schermberg and the Großer Priel.",
+        "it": "Un vasto altopiano carsico con i laghi Almsee, Wildensee e Steirersee e le pareti dello Schermberg e del Großer Priel.",
+        "de": "Ein weites Karstplateau mit Almsee, Wildensee und Steirersee sowie den Wänden von Schermberg und Großem Priel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#0",
+      "name": "Almsee",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Jezioro u północnego podnóża Totes Gebirge, łatwy spacer brzegiem z widokiem na ściany.",
+      "translations": {
+        "en": "A lake at the northern foot of the Totes Gebirge, an easy shoreline walk with views of the walls.",
+        "it": "Un lago ai piedi settentrionali del Totes Gebirge, facile passeggiata sulla riva con vista sulle pareti.",
+        "de": "See am Nordfuß des Toten Gebirges, leichter Uferspaziergang mit Blick auf die Wände."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#1",
+      "name": "Großer Priel (2515 m)",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Najwyższy szczyt Totes Gebirge. Od Prielschutzhaus przez ścieżkę wspinaczkową, Brotfallscharte albo ferratę Priel.",
+      "translations": {
+        "en": "The highest summit of the Totes Gebirge. From the Prielschutzhaus via a climbing route, the Brotfallscharte or the Priel via ferrata.",
+        "it": "La vetta più alta del Totes Gebirge. Dal Prielschutzhaus per un itinerario di arrampicata, la Brotfallscharte o la ferrata del Priel.",
+        "de": "Höchster Gipfel des Toten Gebirges. Vom Prielschutzhaus über eine Kletterroute, die Brotfallscharte oder den Priel-Klettersteig."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#2",
+      "name": "Schermberg (2396 m)",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Szczyt z 1400-metrową ścianą północną, drugą co do wielkości w Alpach Wschodnich po ścianie Watzmanna.",
+      "translations": {
+        "en": "A summit with a 1400 m north face, the second largest in the Eastern Alps after the Watzmann east face.",
+        "it": "Una vetta con una parete nord di 1400 m, la seconda più grande delle Alpi orientali dopo la parete est del Watzmann.",
+        "de": "Gipfel mit 1400 m hoher Nordwand, nach der Watzmann-Ostwand die zweithöchste der Ostalpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#3",
+      "name": "Warscheneck",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Masywna góra nad Hinterstoder i Windischgarsten, klasyk wędrówek w Totes Gebirge.",
+      "translations": {
+        "en": "A massive mountain above Hinterstoder and Windischgarsten, a classic hike of the Totes Gebirge.",
+        "it": "Una montagna imponente sopra Hinterstoder e Windischgarsten, un classico del Totes Gebirge.",
+        "de": "Mächtiger Berg über Hinterstoder und Windischgarsten, ein Klassiker im Toten Gebirge."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#4",
+      "name": "Wildensee",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Jezioro w górach po styryjskiej stronie Totes Gebirge, wśród skalnych ścian.",
+      "translations": {
+        "en": "A lake on the Styrian side of the Totes Gebirge, among rock walls.",
+        "it": "Un lago sul versante stiriano del Totes Gebirge, tra pareti rocciose.",
+        "de": "See auf der steirischen Seite des Toten Gebirges, von Felswänden umgeben."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-totes-gebirge#5",
+      "name": "Steirersee",
+      "hub": "Totes Gebirge i Almtal",
+      "language": "pl",
+      "source": "Górskie jezioro w Totes Gebirge, cel wycieczki z dłuższym dojściem.",
+      "translations": {
+        "en": "A mountain lake in the Totes Gebirge, a goal for a hike with a longer approach.",
+        "it": "Un lago di montagna nel Totes Gebirge, meta di un'escursione con avvicinamento più lungo.",
+        "de": "Bergsee im Toten Gebirge, Ziel einer Wanderung mit längerem Zustieg."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-hochschwab",
+      "name": "Hochschwab i Eisenerz",
+      "language": "pl",
+      "source": "Pierwsze alpejskie góry Styrii patrząc z Wiednia: Hochschwab, Reichenstein i Wildalpen.",
+      "translations": {
+        "en": "Styria's first Alps as seen from Vienna: the Hochschwab, the Reichenstein and Wildalpen.",
+        "it": "Le prime Alpi della Stiria viste da Vienna: l'Hochschwab, il Reichenstein e Wildalpen.",
+        "de": "Die ersten Alpen der Steiermark von Wien aus gesehen: Hochschwab, Reichenstein und Wildalpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochschwab#0",
+      "name": "Hochschwab (2277 m)",
+      "hub": "Hochschwab i Eisenerz",
+      "language": "pl",
+      "source": "Klasyk Styrii. Jako pierwszy turysta wszedł tu arcyksiążę Jan, brat cesarza Franciszka Józefa.",
+      "translations": {
+        "en": "A Styrian classic. Archduke John, brother of Emperor Franz Joseph, was the first tourist to climb it.",
+        "it": "Un classico della Stiria. L'arciduca Giovanni, fratello dell'imperatore Francesco Giuseppe, fu il primo turista a salirvi.",
+        "de": "Ein Klassiker der Steiermark. Erzherzog Johann, Bruder von Kaiser Franz Joseph, bestieg ihn als erster Tourist."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-hochschwab#1",
+      "name": "Reichenstein (z Präbichl)",
+      "hub": "Hochschwab i Eisenerz",
+      "language": "pl",
+      "source": "Pętla z Präbichl przez schronisko Reichensteinhütte pod szczytem Eisenerzer Reichenstein.",
+      "translations": {
+        "en": "A loop from Präbichl via the Reichensteinhütte beneath the Eisenerzer Reichenstein.",
+        "it": "Un anello da Präbichl passando per il Reichensteinhütte sotto l'Eisenerzer Reichenstein.",
+        "de": "Runde von Präbichl über die Reichensteinhütte unter dem Eisenerzer Reichenstein."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-otscher",
+      "name": "Ötscher i Tormäuer",
+      "language": "pl",
+      "source": "Symbol Dolnej Austrii: góra Ötscher, wąwozy Tormäuer i hale z widokiem na Hochschwab i Dürrenstein.",
+      "translations": {
+        "en": "A Lower Austrian icon: the Ötscher mountain, the Tormäuer gorges and alpine huts with views of the Hochschwab and the Dürrenstein.",
+        "it": "Un simbolo della Bassa Austria: il monte Ötscher, le gole Tormäuer e malghe con vista su Hochschwab e Dürrenstein.",
+        "de": "Wahrzeichen Niederösterreichs: der Ötscher, die Tormäuer-Schluchten und Almhütten mit Blick auf Hochschwab und Dürrenstein."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-otscher#0",
+      "name": "Ötscher (1893 m)",
+      "hub": "Ötscher i Tormäuer",
+      "language": "pl",
+      "source": "Najsłynniejsza góra Dolnej Austrii. Kto nie był na Ötscherze, ten nie widział Dolnej Austrii, mówi stare powiedzenie.",
+      "translations": {
+        "en": "Lower Austria's most famous mountain. As the old saying goes, if you haven't been to the Ötscher, you haven't seen Lower Austria.",
+        "it": "La montagna più famosa della Bassa Austria. Come dice il vecchio proverbio, chi non è stato sull'Ötscher non ha visto la Bassa Austria.",
+        "de": "Der berühmteste Berg Niederösterreichs. Wer nicht am Ötscher war, hat Niederösterreich nicht gesehen, sagt man."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-otscher#1",
+      "name": "Ötschergräben (Tormäuer)",
+      "hub": "Ötscher i Tormäuer",
+      "language": "pl",
+      "source": "Dzikie wąwozy u podnóża Ötschera z mostkami i pomostami nad wodą.",
+      "translations": {
+        "en": "Wild gorges at the foot of the Ötscher with bridges and walkways above the water.",
+        "it": "Gole selvagge ai piedi dell'Ötscher con ponti e passerelle sopra l'acqua.",
+        "de": "Wilde Schluchten am Fuß des Ötschers mit Brücken und Stegen über dem Wasser."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-otscher#2",
+      "name": "Anna-Alm",
+      "hub": "Ötscher i Tormäuer",
+      "language": "pl",
+      "source": "Jedna z najładniejszych hal w Dolnej Austrii na Hennesteck, z widokiem na Ötscher, Hochschwab i Dürrenstein.",
+      "translations": {
+        "en": "One of Lower Austria's most beautiful huts, on the Hennesteck, with views of the Ötscher, Hochschwab and Dürrenstein.",
+        "it": "Una delle malghe più belle della Bassa Austria, sull'Hennesteck, con vista su Ötscher, Hochschwab e Dürrenstein.",
+        "de": "Eine der schönsten Almhütten Niederösterreichs auf dem Hennesteck, mit Blick auf Ötscher, Hochschwab und Dürrenstein."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-ramsau-dachstein",
+      "name": "Ramsau am Dachstein",
+      "language": "pl",
+      "source": "Słoneczny taras pod południową ścianą Dachsteinu z pięcioma schroniskami i jeziorem Spiegelsee.",
+      "translations": {
+        "en": "A sunny terrace beneath the Dachstein south face with five huts in one day and the Spiegelsee.",
+        "it": "Una terrazza soleggiata sotto la parete sud del Dachstein con cinque rifugi in un giorno e lo Spiegelsee.",
+        "de": "Eine Sonnenterrasse unter der Dachstein-Südwand mit fünf Hütten an einem Tag und dem Spiegelsee."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ramsau-dachstein#0",
+      "name": "5-Hüttenweg",
+      "hub": "Ramsau am Dachstein",
+      "language": "pl",
+      "source": "Dzienna wędrówka przez pięć schronisk w Ramsau am Dachstein, z widokami na Dachstein.",
+      "translations": {
+        "en": "A day hike through five huts in Ramsau am Dachstein with views of the Dachstein.",
+        "it": "Un'escursione in giornata tra cinque rifugi a Ramsau am Dachstein con vista sul Dachstein.",
+        "de": "Tageswanderung über fünf Hütten in Ramsau am Dachstein mit Blick auf den Dachstein."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-ramsau-dachstein#1",
+      "name": "Spiegelsee (Reiteralm)",
+      "hub": "Ramsau am Dachstein",
+      "language": "pl",
+      "source": "Jezioro na Reiteralm z odbiciem Dachsteinu, łatwy cel z widokiem.",
+      "translations": {
+        "en": "A lake on the Reiteralm mirroring the Dachstein, an easy goal with a view.",
+        "it": "Un lago sulla Reiteralm in cui si specchia il Dachstein, meta facile con vista.",
+        "de": "See auf der Reiteralm, in dem sich der Dachstein spiegelt, leichtes Ziel mit Aussicht."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-fieberbrunn",
+      "name": "Fieberbrunn i Wildseeloder",
+      "language": "pl",
+      "source": "Dolina Pillerseetal z górą Wildseeloder, jeziorem Wildsee i schroniskiem na grzbiecie nad Fieberbrunn.",
+      "translations": {
+        "en": "The Pillerseetal valley with the Wildseeloder peak, the Wildsee lake and a hut on the ridge above Fieberbrunn.",
+        "it": "La valle Pillerseetal con il Wildseeloder, il lago Wildsee e un rifugio sulla cresta sopra Fieberbrunn.",
+        "de": "Das Pillerseetal mit dem Wildseeloder, dem Wildsee und einem Schutzhaus am Kamm oberhalb von Fieberbrunn."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-fieberbrunn#0",
+      "name": "Wildseeloder",
+      "hub": "Fieberbrunn i Wildseeloder",
+      "language": "pl",
+      "source": "Szczyt nad Fieberbrunn, klasyk z Wildseeloderhaus, jeziorem i panoramą Kitzbüheler Alpen.",
+      "translations": {
+        "en": "A peak above Fieberbrunn, a classic with the Wildseeloderhaus, the lake and a panorama of the Kitzbühel Alps.",
+        "it": "Una cima sopra Fieberbrunn, un classico con il Wildseeloderhaus, il lago e il panorama sulle Alpi di Kitzbühel.",
+        "de": "Gipfel oberhalb von Fieberbrunn, ein Klassiker mit Wildseeloderhaus, See und Panorama der Kitzbüheler Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-fieberbrunn#1",
+      "name": "Wildsee (Wildseelodersee)",
+      "hub": "Fieberbrunn i Wildseeloder",
+      "language": "pl",
+      "source": "Górskie jezioro pod Wildseeloderhaus, łatwiejszy cel niż sam szczyt.",
+      "translations": {
+        "en": "A mountain lake beneath the Wildseeloderhaus, an easier goal than the summit.",
+        "it": "Un lago di montagna sotto il Wildseeloderhaus, una meta più facile della vetta.",
+        "de": "Bergsee unterhalb des Wildseeloderhauses, ein leichteres Ziel als der Gipfel."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-at-schwaz-tuxer",
+      "name": "Schwaz i Tuxer Alpen",
+      "language": "pl",
+      "source": "Zielone grzbiety Tuxer Alpen nad doliną Inn z klasyczną wycieczką na Kellerjoch.",
+      "translations": {
+        "en": "The green ridges of the Tux Alps above the Inn valley, with the classic hike up the Kellerjoch.",
+        "it": "Le creste verdi delle Alpi di Tux sopra la valle dell'Inn, con la classica escursione al Kellerjoch.",
+        "de": "Die grünen Kämme der Tuxer Alpen über dem Inntal mit der klassischen Wanderung aufs Kellerjoch."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-schwaz-tuxer#0",
+      "name": "Kellerjoch",
+      "hub": "Schwaz i Tuxer Alpen",
+      "language": "pl",
+      "source": "Pętla ok. 7 km i 590 m przewyższenia na panoramiczny szczyt w Tuxer Alpen.",
+      "translations": {
+        "en": "A loop of about 7 km and 590 m of climbing to a panoramic summit in the Tux Alps.",
+        "it": "Un anello di circa 7 km e 590 m di dislivello verso una cima panoramica delle Alpi di Tux.",
+        "de": "Runde von rund 7 km und 590 Höhenmetern auf einen Aussichtsgipfel in den Tuxer Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-karwendel#3",
+      "name": "Wolfsklamm",
+      "hub": "Karwendel",
+      "language": "pl",
+      "source": "Wąwóz rzeki w Karwendlu koło Stans, z pomostami nad wodą i wodospadami.",
+      "translations": {
+        "en": "A river gorge in the Karwendel near Stans, with walkways above the water and waterfalls.",
+        "it": "Una gola fluviale nel Karwendel vicino a Stans, con passerelle sull'acqua e cascate.",
+        "de": "Flussklamm im Karwendel bei Stans, mit Stegen über dem Wasser und Wasserfällen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-karwendel#4",
+      "name": "Gamsjoch",
+      "hub": "Karwendel",
+      "language": "pl",
+      "source": "Szczyt w Karwendlu z wymagającą wędrówką i szerokimi widokami.",
+      "translations": {
+        "en": "A Karwendel summit with a demanding hike and wide views.",
+        "it": "Una vetta del Karwendel con un'escursione impegnativa e ampie vedute.",
+        "de": "Gipfel im Karwendel mit anspruchsvoller Wanderung und weiten Ausblicken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-innsbruck#23",
+      "name": "Sellraintaler Höhenweg",
+      "hub": "Innsbruck",
+      "language": "pl",
+      "source": "Jedna z najpiękniejszych i najbardziej wymagających wędrówek w okolicy Innsbrucka, przez dolinę Sellrain, zwykle bez tłumów.",
+      "translations": {
+        "en": "One of the most beautiful and demanding hikes near Innsbruck, through the Sellrain valley, usually without crowds.",
+        "it": "Una delle escursioni più belle e impegnative vicino a Innsbruck, attraverso la valle di Sellrain, di solito senza folla.",
+        "de": "Eine der schönsten und anspruchsvollsten Wanderungen bei Innsbruck, durch das Sellraintal, meist ohne Gedränge."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-wilder-kaiser#4",
+      "name": "Kaiserkrone",
+      "hub": "Wilder Kaiser",
+      "language": "pl",
+      "source": "Pięcioetapowa pętla wokół masywu Wilder Kaiser, od schroniska do schroniska.",
+      "translations": {
+        "en": "A five-stage circuit around the Wilder Kaiser massif, hut to hut.",
+        "it": "Un anello in cinque tappe attorno al massiccio del Wilder Kaiser, da rifugio a rifugio.",
+        "de": "Fünf Etappen rund um das Wilde-Kaiser-Massiv, von Hütte zu Hütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-stubai#4",
+      "name": "Sunnenseit'n Weg",
+      "hub": "Stubaital",
+      "language": "pl",
+      "source": "Rodzinna ścieżka po słonecznej stronie doliny Stubai z widokami na dolinę.",
+      "translations": {
+        "en": "A family-friendly path along the sunny side of the Stubai valley with views over the valley.",
+        "it": "Un sentiero adatto alle famiglie sul lato soleggiato della Stubaital con vista sulla valle.",
+        "de": "Familienfreundlicher Weg auf der Sonnenseite des Stubaitals mit Blick ins Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-stubai#5",
+      "name": "Seven Summits Stubai (Habicht)",
+      "hub": "Stubaital",
+      "language": "pl",
+      "source": "Jedna z najtrudniejszych tras w regionie: ok. 25 km z odcinkami asekurowanymi linami i przejściem przez lodowiec.",
+      "translations": {
+        "en": "One of the most demanding hikes in the region: about 25 km with rope-secured sections and a glacier crossing.",
+        "it": "Una delle escursioni più impegnative della regione: circa 25 km con tratti attrezzati con corde e attraversamento di ghiacciaio.",
+        "de": "Eine der anspruchsvollsten Touren der Region: rund 25 km mit seilversicherten Passagen und Gletscherquerung."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-mayrhofen#8",
+      "name": "Szlak przemytników Ahrntal, etap 1 (Kasseler Hütte)",
+      "hub": "Mayrhofen",
+      "language": "pl",
+      "source": "Pierwszy etap dawnych szlaków przemytniczych z Mayrhofen do schroniska Kasseler Hütte.",
+      "translations": {
+        "en": "The first stage of the old smugglers' paths from Mayrhofen to the Kasseler Hütte.",
+        "it": "La prima tappa degli antichi sentieri dei contrabbandieri da Mayrhofen al rifugio Kasseler Hütte.",
+        "de": "Erste Etappe der alten Schmugglerwege von Mayrhofen zur Kasseler Hütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-alpbachtal#1",
+      "name": "Mühlbachweg (Weg der Besinnung)",
+      "hub": "Alpbachtal",
+      "language": "pl",
+      "source": "Spokojna ścieżka kontemplacji w Alpbach, wzdłuż potoku Mühlbach.",
+      "translations": {
+        "en": "A calm contemplative path in Alpbach along the Mühlbach stream.",
+        "it": "Un tranquillo sentiero di contemplazione ad Alpbach lungo il torrente Mühlbach.",
+        "de": "Ruhiger Weg der Besinnung in Alpbach entlang des Mühlbachs."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-at-weissensee#1",
+      "name": "Latschur",
+      "hub": "Weissensee",
+      "language": "pl",
+      "source": "Szczyt z widokiem na jezioro Weissensee, jeden z lepszych punktów widokowych w Karyntii.",
+      "translations": {
+        "en": "A summit with views over the Weissensee, one of the better viewpoints in Carinthia.",
+        "it": "Una cima con vista sul lago Weissensee, uno dei migliori punti panoramici della Carinzia.",
+        "de": "Gipfel mit Blick auf den Weißensee, einer der besseren Aussichtspunkte Kärntens."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-heiligenblut#6",
+      "name": "Alpe-Adria-Trail (Heiligenblut – Mölltal)",
+      "hub": "Heiligenblut",
+      "language": "pl",
+      "source": "Karynckie odcinki szlaku Alpe-Adria zaczynają się pod Pasterze i prowadzą Mölltalem do Gmünd.",
+      "translations": {
+        "en": "The Carinthian stages of the Alpe-Adria Trail start beneath the Pasterze and lead down the Mölltal to Gmünd.",
+        "it": "Le tappe carinziane dell'Alpe-Adria-Trail partono sotto la Pasterze e scendono lungo la Mölltal fino a Gmünd.",
+        "de": "Die Kärntner Etappen des Alpe-Adria-Trails beginnen unterhalb der Pasterze und führen durchs Mölltal nach Gmünd."
+      }
     }
   ]
 }

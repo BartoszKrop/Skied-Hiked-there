@@ -816,5 +816,24 @@ const DS_EN = {
   "h-de-wutach":
     "A deep, wild gorge on the edge of the Black Forest: rock walls, waterfalls and narrow paths. Slippery after rain; check that the trails are open.",
   "h-ch-schnebelhorn": "Steep wooded ridges of the Zurich Oberland with the highest summit of the canton. Views of the Säntis and the Alps.",
-  "h-de-obere-donau": "The Danube breakthrough in the Swabian Jura: white limestone cliffs, ruins and viewpoints high above the river."
+  "h-de-obere-donau": "The Danube breakthrough in the Swabian Jura: white limestone cliffs, ruins and viewpoints high above the river.",
+  "h-at-ehrwald":
+    "A village at the foot of the Zugspitze in the Tyrolean Zugspitz Arena: the lakes Seebensee and Drachensee, the Coburger Hütte and routes up Germany's highest peak from the Austrian side.",
+  "h-at-seefeld-leutasch":
+    "The Seefeld plateau with gorges, moorland and alpine pastures in Leutasch, between the Karwendel, the Wetterstein and the Mieming range.",
+  "h-at-pitztal": "A long, high valley in the Ötztal Alps: the Rifflsee, huts beneath the glaciers and three-thousanders led by the Wildspitze.",
+  "h-at-kals": "A village at the foot of the Großglockner in the Hohe Tauern National Park: the Dabaklamm gorge, the Dorfertal valley and the Dorfer See.",
+  "h-at-defereggen-virgental": "Wild East Tyrolean valleys in the Hohe Tauern National Park: lakes, the Lasörling group and views of the Venediger glaciers.",
+  "h-at-dobratsch": "Carinthia's oldest nature park above Villach, with the largest landslide area in the Eastern Alps and a wide panorama.",
+  "h-at-nassfeld": "The Nassfeld pass on the Italian border: gorges, the Pressegger See and the Carnic High Trail along the border ridge.",
+  "h-at-saalfelden-saalbach": "The Saalach valley with the Steinernes Meer, the Leogang Steinberge and the grassy ridges above Saalbach-Hinterglemm.",
+  "h-at-hochkonig": "A limestone massif above Maria Alm, Dienten and Mühlbach, with alpine huts, lakes and the Königsweg loop around the mountain.",
+  "h-at-filzmoos": "A village beneath the sharp walls of the Gosaukamm and the Bischofsmütze, where SalzburgerLand meets Styria.",
+  "h-at-kleinarl": "A quiet valley in the Radstadt Tauern with the Tappenkarsee in a glacial cirque.",
+  "h-at-totes-gebirge": "A vast karst plateau with the lakes Almsee, Wildensee and Steirersee and the walls of the Schermberg and the Großer Priel.",
+  "h-at-hochschwab": "Styria's first Alps as seen from Vienna: the Hochschwab, the Reichenstein and Wildalpen.",
+  "h-at-otscher": "A Lower Austrian icon: the Ötscher mountain, the Tormäuer gorges and alpine huts with views of the Hochschwab and the Dürrenstein.",
+  "h-at-ramsau-dachstein": "A sunny terrace beneath the Dachstein south face with five huts in one day and the Spiegelsee.",
+  "h-at-fieberbrunn": "The Pillerseetal valley with the Wildseeloder peak, the Wildsee lake and a hut on the ridge above Fieberbrunn.",
+  "h-at-schwaz-tuxer": "The green ridges of the Tux Alps above the Inn valley, with the classic hike up the Kellerjoch."
 };
