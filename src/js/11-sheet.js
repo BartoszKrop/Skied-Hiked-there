@@ -526,7 +526,7 @@ function renderSheet0() {
           if (trvOn && !RO) {
             const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
             const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i)}</div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c)}</div></div>`;
           }
           return (
             sh +
@@ -1408,7 +1408,7 @@ const trvCore = n => {
 const TRVPH = new Map(),
   TRVPH_OK = new Map(),
   TRVPH_X = new Map();
-const trvPhotoBox = (h, i) => {
+const trvPhotoBox = (h, i, c) => {
   if (!(h.ll && h.ll.length === 2)) return "";
   /* nazwy do szukania: bez wysokości w nawiasie i słów typu „pętla”; „A – B” to dwie nazwy */
   const names = [
@@ -1427,7 +1427,7 @@ const trvPhotoBox = (h, i) => {
         .filter(n => n.length > 2)
     )
   ].slice(0, 3);
-  return `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" data-n="${esc(names.join("|"))}" data-i="${i}" hidden></div>`;
+  return `<div class="trvph" data-ll="${h.ll[0]},${h.ll[1]}" data-n="${esc(names.join("|"))}" data-i="${i}" data-c="${esc(String(c || "").split(",")[0])}" hidden></div>`;
 };
 /* czego nie pokazywać: przyroda z bliska, tablice i mapy, pojazdy, wnętrza, portrety, stare zdjęcia (po tytule i kategoriach Commons) */
 const TRVPH_JUNK =
@@ -1490,7 +1490,9 @@ const trvCat = (a, b) =>
         return c ? trvFiles("generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle=" + encodeURIComponent("Category:" + c.value)) : [];
       });
   });
-function trvPhotoList(key, ll, names, top) {
+/* kraje, gdzie zdjęć jest mało i bywają oznaczone daleko od szlaku; w reszcie świata dalekie zdjęcie to prawie na pewno inne miejsce */
+const TRVPH_SPARSE = new Set(["KG", "NZ", "KZ", "MN", "PK", "GL", "IS"]);
+function trvPhotoList(key, ll, names, top, cc) {
   if (TRVPH.has(key)) return TRVPH.get(key);
   const [lon, lat] = ll.split(",");
   const plain = html => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").trim();
@@ -1533,7 +1535,7 @@ function trvPhotoList(key, ll, names, top) {
   const p = Promise.allSettled(asks.map(a => a[0])).then(async res => {
     res.forEach((r, q) => r.status === "fulfilled" && put(r.value, asks[q][1]));
     /* odludne miejsca (Kirgistan, NZ): zdjęcia bywają oznaczone kilka km od szlaku; szersze szukanie (4 km) tylko gdy bliskich zdjęć jest mało, wyniki na koniec paska */
-    if (seen.size < 4) {
+    if (seen.size < 4 && TRVPH_SPARSE.has(cc)) {
       try {
         put(await trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=4000&ggslimit=40&ggscoord=${lat}%7C${lon}`), -40);
       } catch (e) {
@@ -1640,7 +1642,7 @@ function trvPhotos() {
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
-    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean), top).then(({ list, full }) => {
+    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean), top, el.dataset.c).then(({ list, full }) => {
       if (full && list.length) TRVPH_OK.set(key, list);
       draw(list);
     });
