@@ -1482,7 +1482,9 @@ function trvPhotoList(key, ll, names, top) {
     [trvLead(en), 90],
     [trvCat(pl, en), 70],
     ...names.map(n => [trvFiles("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(`nearcoord:3km,${lat},${lon} "${n}"`)), 50]),
-    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0]
+    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0],
+    /* odludne miejsca: zdjęcia bywają oznaczone kilka km od szlaku (jezioro z brzegu, dolina z drogi); idą na koniec paska */
+    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=4000&ggslimit=40&ggscoord=${lat}%7C${lon}`), -40]
   ];
   if (top.length) asks.push([trvFiles("titles=" + encodeURIComponent(top.join("|"))), 1000]);
   const p = Promise.allSettled(asks.map(a => a[0])).then(res => {
