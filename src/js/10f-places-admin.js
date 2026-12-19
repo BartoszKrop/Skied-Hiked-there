@@ -10,9 +10,11 @@ function openHikeReport(r, h) {
       ["close", "Szlak zamknięty / wyłączony"],
       ["desc", "Błędny opis"],
       ["name", "Zła nazwa"],
+      ["pin", "Zła pinezka na mapie"],
       ["other", "Inny problem"]
     ],
-    DF = ["łatwa", "średnia", "trudna"];
+    DF = ["łatwa", "średnia", "trudna"],
+    hb = h.ll ? { x: h.ll[0], y: h.ll[1] } : { x: r.x, y: r.y };
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Zgłoś błąd w szlaku</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
     <div class="fld"><label>CO JEST NIE TAK</label><select id="hrt" class="sel">${T.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select></div>
     <div id="hrf"></div>
@@ -32,7 +34,17 @@ function openHikeReport(r, h) {
               ? `<div class="fld"><label>PRAWIDŁOWA NAZWA</label><input id="hf_n" class="lin" value="${esc(h.n)}" maxlength="70"></div>`
               : k === "close"
                 ? `<div class="small" style="margin:2px 0 6px">Szlak zostanie ukryty po zatwierdzeniu zgłoszenia.</div>`
-                : "";
+                : k === "pin"
+                  ? `<div class="fld"><label>GDZIE POWINNA BYĆ PINEZKA (KLIKNIJ ALBO PRZECIĄGNIJ)</label>${xyHTML(hb)}</div>`
+                  : "";
+    if (k === "pin") {
+      if (h.ll) {
+        $("xyy").value = (+h.ll[1]).toFixed(5);
+        $("xyx").value = (+h.ll[0]).toFixed(5);
+      }
+      $("xyres").textContent = "";
+      xyWire(() => h.n + " " + r.n, hb).show();
+    }
     $("hrxl").textContent = k === "other" ? "OPISZ PROBLEM" : "DODATKOWA UWAGA (OPCJONALNIE)";
   };
   $("hrt").onchange = draw;
@@ -74,6 +86,13 @@ function openHikeReport(r, h) {
         return;
       }
       fix.n = n.slice(0, 70);
+    } else if (k === "pin") {
+      const c = xyRead();
+      if (!c || (h.ll && Math.abs(c.x - h.ll[0]) < 1e-5 && Math.abs(c.y - h.ll[1]) < 1e-5)) {
+        m.textContent = c === false ? "Popraw współrzędne (np. 46.02 i 7.74)." : "Przesuń pinezkę na właściwe miejsce.";
+        return;
+      }
+      fix.ll = [c.x, c.y];
     } else if (k === "close") fix.del = 1;
     else if (g("hrx").length < 3) {
       m.textContent = "Opisz, co jest nie tak.";
@@ -108,7 +127,7 @@ function openHikeReport(r, h) {
 /* admin: poprawka szlaku od razu dla wszystkich (nakładka ovr:<hub>: editHikes i ll, klucz = pierwotna nazwa) */
 function openHikeEdit(r, h) {
   const inp = (id, label, v, max) => `<div class="fld"><label>${label}</label><input id="${id}" class="lin" value="${esc(v)}" maxlength="${max}"></div>`,
-    ll = h.ll ? h.ll[1] + ", " + h.ll[0] : "";
+    hb = h.ll ? { x: h.ll[0], y: h.ll[1] } : { x: r.x, y: r.y };
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Edytuj szlak</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
     ${inp("he_n", "NAZWA", h.n, 70)}
     <div class="fld"><label>TRUDNOŚĆ</label><select id="he_d" class="sel">${["łatwa", "średnia", "trudna"].map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x}</option>`).join("")}</select></div>
@@ -116,19 +135,17 @@ function openHikeEdit(r, h) {
     <div class="fld"><label>OPIS</label><textarea id="he_o" class="lin" rows="4" maxlength="300">${esc(h.o || "")}</textarea></div>
     <div class="fld"><label>SZUKAJ PINEZKI PO NAZWIE</label><div style="display:flex;gap:8px"><input id="he_q" class="lin" value="${esc(h.n.replace(/\s*\(.*?\)/g, ""))}" style="flex:1;min-width:0"><button type="button" class="btn sm" id="he_go">Szukaj</button></div></div>
     <div id="he_res" class="small"></div>
-    ${inp("he_ll", "PINEZKA (SZER., DŁ.)", ll, 40)}
-    <a id="he_map" class="small" target="_blank" rel="noopener" style="color:var(--accent)">Sprawdź na mapie ↗</a>
+    <div class="fld"><label>PINEZKA NA MAPIE (KLIKNIJ ALBO PRZECIĄGNIJ)</label>${xyHTML(hb)}</div>
     <div class="small" id="he_m" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="he_s" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div></div>`;
   $("lclose").onclick = closeAccount;
-  const link = () => {
-    const v = pinParse($("he_ll").value),
-      a = $("he_map");
-    a.style.display = v ? "" : "none";
-    if (v) a.href = "https://mapy.com/fnc/v1/showmap?mapset=outdoor&marker=true&zoom=15&center=" + v[0] + "," + v[1];
-  };
-  $("he_ll").oninput = link;
-  link();
+  const xp = xyWire(() => $("he_q").value.trim(), hb);
+  if (h.ll) {
+    $("xyy").value = (+h.ll[1]).toFixed(5);
+    $("xyx").value = (+h.ll[0]).toFixed(5);
+  }
+  $("xyres").textContent = "";
+  xp.show();
   const find = async () => {
     const box = $("he_res");
     box.textContent = "Szukam…";
@@ -144,9 +161,8 @@ function openHikeEdit(r, h) {
       b =>
         (b.onclick = () => {
           const c = C[+b.dataset.i].ll;
-          $("he_ll").value = c[1] + ", " + c[0];
+          xp.goto(c[1], c[0]);
           box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-          link();
         })
     );
   };
@@ -169,13 +185,9 @@ function openHikeEdit(r, h) {
     }
     if (g("he_o") && g("he_o") !== (h.o || "")) e.o = g("he_o");
     let pt = null;
-    if (g("he_ll") && g("he_ll") !== ll) {
-      const [y, x] = g("he_ll")
-        .split(/[,;\s]+/)
-        .map(Number);
-      if (!(Math.abs(y) <= 90 && Math.abs(x) <= 180)) return (m.textContent = "Pinezka: np. 49.2013, 20.0709");
-      pt = [x, y];
-    }
+    const pc = xyRead();
+    if (pc === false) return (m.textContent = "Pinezka: np. 49.2013, 20.0709");
+    if (pc && !(h.ll && Math.abs(pc.x - h.ll[0]) < 1e-5 && Math.abs(pc.y - h.ll[1]) < 1e-5)) pt = [pc.x, pc.y];
     if (!Object.keys(e).length && !pt) return closeAccount();
     const k = h.on || h.n;
     $("he_s").disabled = true;
@@ -230,13 +242,29 @@ function openAddHike(r, pre) {
     <div class="fld"><label>NAZWA SZLAKU</label><input id="ahn" class="lin" value="${esc(p.n || "")}"></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>TRUDNOŚĆ</label><select id="ahd" class="sel"><option>łatwa</option><option ${p.d === "średnia" || !p.d ? "selected" : ""}>średnia</option><option ${p.d === "trudna" ? "selected" : ""}>trudna</option></select></div><div class="fld" style="flex:1"><label>CZAS</label><input id="aht" class="lin" placeholder="np. 3–4 h" value="${esc(p.t || "")}"></div></div>
     <div class="fld"><label>KRÓTKI OPIS (OPCJONALNIE)</label><textarea id="aho" class="lin" rows="2">${esc(p.o || "")}</textarea></div>
+    <div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE, KLIKNIJ ALBO PRZECIĄGNIJ)</label>${xyHTML(p.ll ? { x: p.ll[0], y: p.ll[1] } : { x: r.x, y: r.y })}</div>
     <div class="small" id="ahm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="ahsave" style="flex:1">${adm ? "Dodaj" : "Wyślij"}</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div></div>`;
   $("lclose").onclick = closeAccount;
+  {
+    const xa = xyWire(() => $("ahn").value.trim() + " " + r.n, p.ll ? { x: p.ll[0], y: p.ll[1] } : { x: r.x, y: r.y });
+    if (p.ll) {
+      $("xyy").value = (+p.ll[1]).toFixed(5);
+      $("xyx").value = (+p.ll[0]).toFixed(5);
+    }
+    $("xyres").textContent = "";
+    xa.show();
+  }
   $("ahsave").onclick = async () => {
     const m = $("ahm"),
       h = { n: $("ahn").value.trim().slice(0, 100), d: $("ahd").value, t: $("aht").value.trim().slice(0, 30), o: $("aho").value.trim().slice(0, 300), s: "" };
-    if (p.ll) h.ll = p.ll;
+    const ac = xyRead();
+    if (ac === false) {
+      m.textContent = "Popraw współrzędne (np. 46.02 i 7.74).";
+      return;
+    }
+    if (ac) h.ll = [ac.x, ac.y];
+    else if (p.ll) h.ll = p.ll;
     if (p.rt) {
       h.rt = p.rt;
       if (!/ – | - |→/.test(h.n)) h.own = 1;
@@ -274,7 +302,7 @@ function openAddHike(r, pre) {
           mode: "s",
           name: ("Szlak: " + r.n).slice(0, 120),
           country: "",
-          note: ("#id:" + r.id + " · szlak: " + [h.n, h.d, h.t, h.o].join("; ")).slice(0, 500)
+          note: ("#id:" + r.id + " · " + (h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + " " : "") + "szlak: " + [h.n, h.d, h.t, h.o].join("; ")).slice(0, 500)
         });
         if (ins && ins.error) throw ins.error;
         m.textContent = "Dzięki! Zgłoszenie wysłane ✓";
@@ -307,6 +335,54 @@ async function adminHidePlace(r) {
   }
 }
 /* wybór współrzędnych: wpisane ręcznie („47.1, 9.6” też można wkleić) albo znalezione po nazwie (Nominatim) */
+/* mapa z pinezką do dwóch zwykłych pól (szerokość, długość): klik i przeciągnięcie wpisują współrzędne (zdarzenie input), wpisanie przesuwa pinezkę */
+function pinMapWire(boxId, yId, xId, base) {
+  let map = null,
+    mk = null;
+  const box = $(boxId),
+    rd = () => {
+      const y = parseFloat($(yId).value.replace(",", ".")),
+        x = parseFloat($(xId).value.replace(",", "."));
+      return isFinite(y) && isFinite(x) && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? [x, y] : null;
+    },
+    put = (y, x, fly) => {
+      if (!map) return;
+      mk.setLngLat([x, y]);
+      if (fly) map.jumpTo({ center: [x, y], zoom: Math.max(map.getZoom(), 12) });
+    },
+    set = (y, x) => {
+      $(yId).value = y.toFixed(5);
+      $(xId).value = x.toFixed(5);
+      $(yId).dispatchEvent(new Event("input"));
+      put(y, x);
+    };
+  mlLoad()
+    .then(() => {
+      if (!box.isConnected) return;
+      const c = rd() || [base.x, base.y];
+      map = new maplibregl.Map({
+        container: box,
+        style: "https://tiles.openfreemap.org/styles/liberty",
+        center: c,
+        zoom: rd() ? 12 : base.z || 4,
+        attributionControl: { compact: true },
+        dragRotate: false
+      });
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+      mk = new maplibregl.Marker({ color: "#e5484d", draggable: true }).setLngLat(c).addTo(map);
+      if (!rd()) mk.getElement().style.opacity = ".45";
+      mk.on("dragend", () => set(mk.getLngLat().lat, mk.getLngLat().lng));
+      map.on("click", e => set(e.lngLat.lat, e.lngLat.lng));
+    })
+    .catch(() => (box.style.display = "none"));
+  return {
+    put: (y, x) => {
+      const q = mk && mk.getLngLat();
+      put(y, x, !(q && Math.abs(q.lat - y) < 1e-5 && Math.abs(q.lng - x) < 1e-5)); /* po kliknięciu na mapie bez przeskoku widoku */
+      if (mk) mk.getElement().style.opacity = "";
+    }
+  };
+}
 function xyHTML(r) {
   return `<div id="xymap" style="height:200px;border-radius:12px;overflow:hidden;margin-bottom:6px;background:#8883"></div><div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--accent)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ↗</a></div>`;
 }
@@ -770,14 +846,12 @@ function openSuggest(q, fix) {
     $("sgt").parentElement.before(f);
     const g = document.createElement("div");
     g.className = "fld";
-    g.innerHTML = `<button type="button" class="btn sm" id="xybad" style="width:100%">📍 Złe współrzędne</button><div id="xybox" style="display:none;margin-top:8px">${xyHTML(fix)}</div>`;
+    g.innerHTML = `<label>PINEZKA NA MAPIE (KLIKNIJ ALBO PRZECIĄGNIJ, JEŚLI JEST OBOK)</label>${xyHTML(fix)}`;
     $("sgt").parentElement.before(g);
-    $("xybad").onclick = () => {
-      const b = $("xybox");
-      b.style.display = b.style.display === "none" ? "block" : "none";
-      if (b.style.display === "block") xyPick.show();
-    };
     xyPick = xyWire(() => fix.n, fix);
+    $("xyy").value = (+fix.y).toFixed(5);
+    $("xyx").value = (+fix.x).toFixed(5);
+    xyPick.show();
   }
   $("lclose").onclick = closeAccount;
   let xy = null;
@@ -838,7 +912,8 @@ function openSuggest(q, fix) {
       m.textContent = "Wpisz nazwę.";
       return;
     }
-    const fc = fix ? ($("xybox").style.display !== "none" ? xyRead() : null) : null;
+    let fc = fix ? xyRead() : null;
+    if (fc && Math.abs(fc.y - fix.y) < 1e-5 && Math.abs(fc.x - fix.x) < 1e-5) fc = null; /* nieruszona pinezka = bez poprawki */
     if (fc === false || (!fix && manXY() === false)) {
       m.textContent = "Popraw współrzędne (np. 46.02 i 7.74).";
       return;
@@ -990,7 +1065,11 @@ async function openAdmin() {
             : ["t", "km", "d", "o", "n"]
                 .filter(k => f[k] != null)
                 .map(k => dif(DL[k], h[k], f[k]))
-                .join("");
+                .join("") +
+              (f.ll
+                ? dif("Pinezka", h.ll ? h.ll[1].toFixed(4) + ", " + h.ll[0].toFixed(4) : "brak", (+f.ll[1]).toFixed(4) + ", " + (+f.ll[0]).toFixed(4)) +
+                  `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${f.ll[1]},${f.ll[0]}" target="_blank" rel="noopener" style="color:var(--accent)">Sprawdź nową na mapie ↗</a>`
+                : "");
         }
       } else if (/^Poprawka:/.test(x.name)) {
         const q = pfOf(x);
@@ -1029,9 +1108,11 @@ async function openAdmin() {
           if (["łatwa", "średnia", "trudna"].includes(f.d)) e.d = f.d;
           if (f.o) e.o = String(f.o).slice(0, 200);
           if (f.n) e.n = String(f.n).slice(0, 70);
+          const pt = Array.isArray(f.ll) && Math.abs(f.ll[0]) <= 180 && Math.abs(f.ll[1]) <= 90 ? [+f.ll[0], +f.ll[1]] : null;
           await ovrApply(rr, "s", d => {
             d.editHikes = Object.assign({}, d.editHikes);
             d.editHikes[f.k] = Object.assign({}, d.editHikes[f.k], e);
+            if (pt) d.ll = Object.assign({}, d.ll, { [f.k]: pt });
             return d;
           });
         }
@@ -1213,7 +1294,7 @@ function openAddPlace(sg) {
     <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apmap" target="_blank" rel="noopener" style="color:var(--accent)" href="#">Szukaj w Google Maps ↗</a></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KRAJ (KOD)</label><input id="apc" class="lin" maxlength="2" placeholder="IT" value=""></div><div class="fld" style="flex:2"><label>REGION</label><input id="apr" class="lin"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>SZEROKOŚĆ (LAT)</label><input id="apy" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>DŁUGOŚĆ (LON)</label><input id="apx" class="lin" inputmode="decimal"></div></div>
-    <div id="apprev" style="display:none;margin:0 0 10px"><iframe id="apfr" title="Podgląd miejsca" loading="lazy" style="width:100%;height:150px;border:0;border-radius:12px;background:var(--bg2)"></iframe><div class="small" id="apsrc" style="margin-top:4px"></div></div>
+    <div id="apprev" style="margin:0 0 10px"><div id="apmap" style="height:220px;border-radius:12px;overflow:hidden;background:#8883"></div><div class="small" style="margin-top:4px">Kliknij na mapie albo przeciągnij pinezkę, żeby ją ustawić.</div><div class="small" id="apsrc" style="margin-top:4px"></div></div>
     <div id="apw"><div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="apk" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ (M)</label><input id="ape" class="lin" inputmode="numeric"></div></div><div class="fld"><label>STRONA WWW</label><input id="apu" class="lin" placeholder="https://"></div></div>
     <div id="aps" style="display:none"><div class="fld"><label>SZLAKI (JEDEN W LINII: nazwa; łatwa/średnia/trudna; czas; opis)</label><textarea id="aph" class="lin" rows="5" placeholder="Five Lakes Walk; średnia; 3–4 h; Pięć jezior z widokiem na Matterhorn"></textarea></div></div>
     <div class="small" id="apst" style="min-height:16px"></div>
@@ -1254,24 +1335,11 @@ function openAddPlace(sg) {
         const y = parseFloat($("apy").value.replace(",", ".")),
           x = parseFloat($("apx").value.replace(",", ".")),
           b = $("apprev");
-        if (!isFinite(y) || !isFinite(x)) {
-          b.style.display = "none";
-          return;
-        }
-        b.style.display = "block";
-        const u =
-          "https://www.openstreetmap.org/export/embed.html?bbox=" +
-          [x - 0.03, y - 0.018, x + 0.03, y + 0.018].map(n => n.toFixed(5)).join("%2C") +
-          "&layer=mapnik&marker=" +
-          y +
-          "%2C" +
-          x;
-        if ($("apfr").dataset.u !== u) {
-          $("apfr").dataset.u = u;
-          $("apfr").src = u;
-        }
+        if (!isFinite(y) || !isFinite(x)) return;
+        apMap.put(y, x);
       }, 350);
     };
+    const apMap = pinMapWire("apmap", "apy", "apx", { x: 10, y: 47, z: 4 });
     $("apy").addEventListener("input", prev);
     $("apx").addEventListener("input", prev);
     window.__apPrev = prev;
