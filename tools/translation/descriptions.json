@@ -31500,6 +31500,201 @@
         "it": "Una vetta di oltre 5130 m vicino al campo base, raggiunta nell'ambito del trek attorno al Pik Lenin.",
         "de": "Gipfel über 5130 m nahe dem Basislager, im Rahmen des Treks um den Pik Lenin erreichbar."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-lysefjord#7",
+      "name": "Månafossen",
+      "hub": "Lysefjord",
+      "language": "pl",
+      "source": "Wodospad o wysokości 92 m, krótka wycieczka tam i z powrotem; dalej stara górska zagroda Mån.",
+      "translations": {
+        "en": "A 92 m waterfall, a short return hike of about an hour; the restored mountain farm Mån lies a little further.",
+        "it": "Una cascata di 92 m, breve escursione di circa un'ora andata e ritorno; poco oltre si trova la fattoria di montagna restaurata Mån.",
+        "de": "92 m hoher Wasserfall, kurze Wanderung von etwa einer Stunde hin und zurück; etwas weiter liegt der restaurierte Bergbauernhof Mån."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lysefjord#8",
+      "name": "Sokkaknuten",
+      "hub": "Lysefjord",
+      "language": "pl",
+      "source": "Widoki na Lysefjord podobne do Preikestolen, ale w połowie czasu i z mniejszym tłumem.",
+      "translations": {
+        "en": "Views of the Lysefjord similar to Preikestolen, but in half the time and with fewer people.",
+        "it": "Viste sul Lysefjord simili a quelle del Preikestolen, ma in metà del tempo e con meno gente.",
+        "de": "Ausblicke auf den Lysefjord ähnlich wie am Preikestolen, aber in der halben Zeit und mit weniger Andrang."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lysefjord#9",
+      "name": "Flørli 4444",
+      "hub": "Lysefjord",
+      "language": "pl",
+      "source": "Długie zejście lub podejście po drewnianych schodach przy dawnej rurze elektrowni, nad Lysefjordem.",
+      "translations": {
+        "en": "A long descent or ascent on wooden steps beside the old power-station pipe above the Lysefjord.",
+        "it": "Una lunga discesa o salita su gradini di legno accanto all'antica condotta della centrale, sopra il Lysefjord.",
+        "de": "Langer Ab- oder Aufstieg auf Holzstufen neben der alten Kraftwerksleitung über dem Lysefjord."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-odda#2",
+      "name": "Himakånå",
+      "hub": "Odda",
+      "language": "pl",
+      "source": "Punkt widokowy nazywany „mini-Trolltungą”, z podobnym zdjęciem na krawędzi i mniejszym wysiłkiem.",
+      "translations": {
+        "en": "A viewpoint nicknamed the \"mini Trolltunga\", with a similar edge photo and less effort.",
+        "it": "Un punto panoramico soprannominato «mini Trolltunga», con una foto simile sul bordo e meno fatica.",
+        "de": "Aussichtspunkt, genannt „Mini-Trolltunga“, mit ähnlichem Kantenfoto und weniger Aufwand."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-odda#3",
+      "name": "Nykkjesøyfossen",
+      "hub": "Odda",
+      "language": "pl",
+      "source": "Szlak wzdłuż kaskady wodospadów nad Odda.",
+      "translations": {
+        "en": "A trail alongside a cascade of waterfalls above Odda.",
+        "it": "Un sentiero lungo una serie di cascate sopra Odda.",
+        "de": "Weg entlang einer Kaskade von Wasserfällen oberhalb von Odda."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#8",
+      "name": "Knutshøe",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Ostrzejszy i cichszy grzbiet niż Besseggen, z widokami nad Gjende.",
+      "translations": {
+        "en": "A sharper and quieter ridge than Besseggen, with views over Gjende.",
+        "it": "Una cresta più affilata e tranquilla del Besseggen, con vista sul Gjende.",
+        "de": "Schärferer und ruhigerer Grat als Besseggen, mit Blick über den Gjende."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#9",
+      "name": "Bukkelægret",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Dramatyczna alternatywa po drugiej stronie Memurubu, ok. 13 km z Gjendebu.",
+      "translations": {
+        "en": "A dramatic alternative on the far side of Memurubu, about 13 km from Gjendebu.",
+        "it": "Un'alternativa spettacolare dall'altra parte di Memurubu, circa 13 km da Gjendebu.",
+        "de": "Dramatische Alternative auf der anderen Seite von Memurubu, rund 13 km ab Gjendebu."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#10",
+      "name": "Gjendetunga",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Punkt widokowy nad Gjendebu, start i koniec w schronisku; dobry na dzień wolny w trekkingu.",
+      "translations": {
+        "en": "The viewpoint above Gjendebu, starting and ending at the hut; a good rest-day option on a hut trek.",
+        "it": "Il punto panoramico sopra Gjendebu, con partenza e arrivo al rifugio; un'ottima scelta per un giorno di riposo.",
+        "de": "Aussichtspunkt über Gjendebu, Start und Ziel an der Hütte; gute Option für einen Ruhetag auf einer Hüttentour."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#11",
+      "name": "Storjuvtinden (Leirvassbu)",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Ok. 10 km wycieczka z Leirvassbu na jeden ze szczytów w okolicy.",
+      "translations": {
+        "en": "A hike of about 10 km from Leirvassbu to one of the peaks nearby.",
+        "it": "Un'escursione di circa 10 km da Leirvassbu a una delle cime vicine.",
+        "de": "Wanderung von rund 10 km ab Leirvassbu auf einen der Gipfel in der Nähe."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#12",
+      "name": "Kyrkja",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Charakterystyczny szczyt nad Gjende, popularny wśród doświadczonych turystów.",
+      "translations": {
+        "en": "A distinctive peak above Gjende, popular with experienced hikers.",
+        "it": "Una cima caratteristica sopra il Gjende, popolare tra gli escursionisti esperti.",
+        "de": "Markanter Gipfel über dem Gjende, beliebt bei erfahrenen Wanderern."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#13",
+      "name": "Galdhøpiggen z Juvasshytta",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Ok. 10 km tam i z powrotem na najwyższy szczyt Norwegii, z przejściem przez lodowiec Styggebrean zwykle z przewodnikiem.",
+      "translations": {
+        "en": "About 10 km return to Norway's highest peak, crossing the Styggebrean glacier, usually with a guide.",
+        "it": "Circa 10 km andata e ritorno sulla vetta più alta della Norvegia, con attraversamento del ghiacciaio Styggebrean, di solito con guida.",
+        "de": "Rund 10 km hin und zurück zum höchsten Gipfel Norwegens, über den Gletscher Styggebrean, meist mit Bergführer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#13",
+      "name": "Helvetestinden i Bunes",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Stroma wycieczka nad plażą Bunes, polecana jako jedna z najlepszych w Lofotach.",
+      "translations": {
+        "en": "A steep hike above Bunes beach, recommended as one of the best in the Lofoten.",
+        "it": "Un'escursione ripida sopra la spiaggia di Bunes, consigliata come una delle migliori delle Lofoten.",
+        "de": "Steile Wanderung über dem Strand von Bunes, empfohlen als eine der besten auf den Lofoten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#14",
+      "name": "Plaża Horseid",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Łatwy spacer na plażę na wyspie Moskenesøya.",
+      "translations": {
+        "en": "An easy walk to a beach on the island of Moskenesøya.",
+        "it": "Una facile passeggiata verso una spiaggia sull'isola di Moskenesøya.",
+        "de": "Leichter Spaziergang zu einem Strand auf der Insel Moskenesøya."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#15",
+      "name": "Håen (Værøy)",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Szlak na wyspie Værøy, osiągalny promem.",
+      "translations": {
+        "en": "A trail on the island of Værøy, reached by ferry.",
+        "it": "Un sentiero sull'isola di Værøy, raggiungibile in traghetto.",
+        "de": "Weg auf der Insel Værøy, per Fähre erreichbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#16",
+      "name": "Tindstinden",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Szczyt na wyspie Moskenesøya.",
+      "translations": {
+        "en": "A summit on the island of Moskenesøya.",
+        "it": "Una vetta sull'isola di Moskenesøya.",
+        "de": "Gipfel auf der Insel Moskenesøya."
+      }
     }
   ]
 }
