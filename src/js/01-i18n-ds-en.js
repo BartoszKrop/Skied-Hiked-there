@@ -860,5 +860,9 @@ const DS_EN = {
   "h-no-trollheimen": "A mountain region in central Norway with loops between DNT huts and open views of alpine peaks.",
   "h-no-lyngen": "The sharp, glaciated peaks of the Lyngen peninsula east of Tromsø, with narrow fjords and valleys by the sea.",
   "h-no-okstindan": "The Okstindan massif south of Mo i Rana with the highest mountain in northern Norway.",
-  "h-no-vesteralen": "The archipelago north of the Lofoten with a wild coastline, fjords and peaks above the sea."
+  "h-no-vesteralen": "The archipelago north of the Lofoten with a wild coastline, fjords and peaks above the sea.",
+  "h-is-borgarfjordur-eystri": "A small village in east Iceland, the centre of the Víknaslóðir trail network and a place to see puffins.",
+  "h-is-seydisfjordur": "An arty fjord town where Iceland's only passenger ferry from Europe arrives.",
+  "h-is-hraunfossar": "Waterfalls streaming from beneath a lava field into the Hvítá river in west Iceland.",
+  "h-is-thjorsardalur": "The Þjórsárdalur valley with one of Iceland's tallest waterfalls and the sheltered Gjáin ravine."
 };

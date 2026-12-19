@@ -31062,6 +31062,197 @@
         "it": "Una vetta con la base nel fiordo, considerata la montagna più alta che sale direttamente da un fiordo.",
         "de": "Gipfel mit Fuß im Fjord, gilt als höchster direkt aus einem Fjord aufsteigender Berg."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-is-borgarfjordur-eystri",
+      "name": "Borgarfjörður eystri i Víknaslóðir",
+      "language": "pl",
+      "source": "Mała osada na wschodzie Islandii, centrum sieci szlaków Víknaslóðir i miejsce do obserwacji maskonurów.",
+      "translations": {
+        "en": "A small village in east Iceland, the centre of the Víknaslóðir trail network and a place to see puffins.",
+        "it": "Un piccolo villaggio nell'Islanda orientale, centro della rete di sentieri Víknaslóðir e luogo per osservare le pulcinelle di mare.",
+        "de": "Ein kleines Dorf im Osten Islands, Zentrum des Wegenetzes Víknaslóðir und Ort zur Beobachtung von Papageitauchern."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-borgarfjordur-eystri#0",
+      "name": "Víknaslóðir – szlak Borgarfjörður – Seyðisfjörður",
+      "hub": "Borgarfjörður eystri i Víknaslóðir",
+      "language": "pl",
+      "source": "Sieć ok. 150 km szlaków o głównie łatwym i średnim stopniu trudności; klasyczny 3-dniowy wariant łączy Borgarfjörður z Seyðisfjörður.",
+      "translations": {
+        "en": "A network of about 150 km of mostly easy to medium trails; the classic three-day combination links Borgarfjörður with Seyðisfjörður.",
+        "it": "Una rete di circa 150 km di sentieri per lo più facili o medi; la classica combinazione di tre giorni collega Borgarfjörður a Seyðisfjörður.",
+        "de": "Netz von rund 150 km überwiegend leichter bis mittelschwerer Wege; die klassische dreitägige Kombination verbindet Borgarfjörður mit Seyðisfjörður."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-borgarfjordur-eystri#1",
+      "name": "Hafnarhólmi",
+      "hub": "Borgarfjörður eystri i Víknaslóðir",
+      "language": "pl",
+      "source": "Wyspa-klif przy porcie, z którego latem z bliska obserwuje się kolonię maskonurów.",
+      "translations": {
+        "en": "A small rocky islet by the harbour where a puffin colony can be watched up close in summer.",
+        "it": "Un piccolo isolotto roccioso vicino al porto dove d'estate si osserva da vicino una colonia di pulcinelle di mare.",
+        "de": "Kleiner Felsen am Hafen, an dem im Sommer eine Papageitaucherkolonie aus der Nähe zu beobachten ist."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-borgarfjordur-eystri#2",
+      "name": "Steinboginn",
+      "hub": "Borgarfjörður eystri i Víknaslóðir",
+      "language": "pl",
+      "source": "Naturalny skalny łuk nad fiordami i górami Borgarfjörður eystri.",
+      "translations": {
+        "en": "A natural rock arch overlooking the mountains and fjords of Borgarfjörður eystri.",
+        "it": "Un arco di roccia naturale con vista sulle montagne e sui fiordi di Borgarfjörður eystri.",
+        "de": "Natürlicher Felsbogen mit Blick auf die Berge und Fjorde von Borgarfjörður eystri."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-is-seydisfjordur",
+      "name": "Seyðisfjörður",
+      "language": "pl",
+      "source": "Artystyczne miasteczko u końca fiordu, do którego dopływa jedyny pasażerski prom z Europy.",
+      "translations": {
+        "en": "An arty fjord town where Iceland's only passenger ferry from Europe arrives.",
+        "it": "Una cittadina d'arte in fondo al fiordo dove arriva l'unico traghetto passeggeri dall'Europa.",
+        "de": "Ein künstlerisch geprägter Fjordort, in dem die einzige Passagierfähre aus Europa anlegt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-seydisfjordur#0",
+      "name": "Fardagafoss",
+      "hub": "Seyðisfjörður",
+      "language": "pl",
+      "source": "Krótki spacer do wodospadu przy drodze z Egilsstaðir przez przełęcz Fjarðarheiði.",
+      "translations": {
+        "en": "A short walk to a waterfall by the road from Egilsstaðir over the Fjarðarheiði pass.",
+        "it": "Una breve passeggiata fino a una cascata lungo la strada da Egilsstaðir sopra il passo Fjarðarheiði.",
+        "de": "Kurzer Spaziergang zu einem Wasserfall an der Straße von Egilsstaðir über den Pass Fjarðarheiði."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-seydisfjordur#1",
+      "name": "Pętla nad Seyðisfjörður",
+      "hub": "Seyðisfjörður",
+      "language": "pl",
+      "source": "Okrężna wycieczka z widokami na fiord i miasteczko.",
+      "translations": {
+        "en": "A circular hike with views of the fjord and the town.",
+        "it": "Un'escursione ad anello con vista sul fiordo e sulla cittadina.",
+        "de": "Rundwanderung mit Blick auf Fjord und Ort."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-is-hraunfossar",
+      "name": "Hraunfossar i Barnafoss",
+      "language": "pl",
+      "source": "Wodospady wypływające spod pola lawy do rzeki Hvítá w zachodniej Islandii.",
+      "translations": {
+        "en": "Waterfalls streaming from beneath a lava field into the Hvítá river in west Iceland.",
+        "it": "Cascate che sgorgano da sotto un campo di lava nel fiume Hvítá, nell'Islanda occidentale.",
+        "de": "Wasserfälle, die unter einem Lavafeld hervor in den Fluss Hvítá strömen, im Westen Islands."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-hraunfossar#0",
+      "name": "Hraunfossar",
+      "hub": "Hraunfossar i Barnafoss",
+      "language": "pl",
+      "source": "Szeroka kaskada wypływająca spod pola lawy, z krótką ścieżką wzdłuż brzegu rzeki.",
+      "translations": {
+        "en": "A broad cascade flowing out from under the lava field, with a short path along the riverbank.",
+        "it": "Un'ampia cascata che esce da sotto il campo di lava, con un breve sentiero lungo la riva del fiume.",
+        "de": "Breite Kaskade, die unter dem Lavafeld hervorfließt, mit kurzem Pfad am Flussufer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-hraunfossar#1",
+      "name": "Barnafoss",
+      "hub": "Hraunfossar i Barnafoss",
+      "language": "pl",
+      "source": "Wodospad w wąskim przesmyku rzeki Hvítá, tuż obok Hraunfossar.",
+      "translations": {
+        "en": "A waterfall in a narrow gorge of the Hvítá river, right next to Hraunfossar.",
+        "it": "Una cascata in una stretta gola del fiume Hvítá, accanto a Hraunfossar.",
+        "de": "Wasserfall in einer engen Schlucht der Hvítá, direkt neben Hraunfossar."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-is-thjorsardalur",
+      "name": "Háifoss i Þjórsárdalur",
+      "language": "pl",
+      "source": "Dolina Þjórsárdalur z jednym z najwyższych wodospadów Islandii i osłoniętym kanionem Gjáin.",
+      "translations": {
+        "en": "The Þjórsárdalur valley with one of Iceland's tallest waterfalls and the sheltered Gjáin ravine.",
+        "it": "La valle di Þjórsárdalur con una delle cascate più alte dell'Islanda e la riparata gola di Gjáin.",
+        "de": "Das Tal Þjórsárdalur mit einem der höchsten Wasserfälle Islands und der geschützten Schlucht Gjáin."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-thjorsardalur#0",
+      "name": "Háifoss",
+      "hub": "Háifoss i Þjórsárdalur",
+      "language": "pl",
+      "source": "Jeden z najwyższych wodospadów Islandii, z punktami widokowymi na krawędzi kanionu.",
+      "translations": {
+        "en": "One of Iceland's tallest waterfalls, with viewpoints on the canyon rim.",
+        "it": "Una delle cascate più alte dell'Islanda, con punti panoramici sul bordo del canyon.",
+        "de": "Einer der höchsten Wasserfälle Islands, mit Aussichtspunkten am Canyonrand."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-thjorsardalur#1",
+      "name": "Gjáin",
+      "hub": "Háifoss i Þjórsárdalur",
+      "language": "pl",
+      "source": "Osłonięty wąwóz z zielenią, małymi wodospadami i formacjami lawy.",
+      "translations": {
+        "en": "A sheltered ravine with greenery, small waterfalls and lava formations.",
+        "it": "Una gola riparata con vegetazione, piccole cascate e formazioni laviche.",
+        "de": "Geschützte Schlucht mit Grün, kleinen Wasserfällen und Lavaformationen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#6",
+      "name": "Laugavegur + Fimmvörðuháls",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Połączenie obu klasyków w pięciodniową trasę z Landmannalaugar do Skógafoss.",
+      "translations": {
+        "en": "A combination of both classics into a five-day route from Landmannalaugar to Skógafoss.",
+        "it": "La combinazione dei due classici in un percorso di cinque giorni da Landmannalaugar a Skógafoss.",
+        "de": "Kombination beider Klassiker zu einer fünftägigen Route von Landmannalaugar nach Skógafoss."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-east#2",
+      "name": "Fardagafoss",
+      "hub": "Wschodnia Islandia",
+      "language": "pl",
+      "source": "Krótki spacer do wodospadu przy drodze do Seyðisfjörður.",
+      "translations": {
+        "en": "A short walk to a waterfall by the road to Seyðisfjörður.",
+        "it": "Una breve passeggiata fino a una cascata lungo la strada per Seyðisfjörður.",
+        "de": "Kurzer Spaziergang zu einem Wasserfall an der Straße nach Seyðisfjörður."
+      }
     }
   ]
 }

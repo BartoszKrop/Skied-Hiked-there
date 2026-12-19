@@ -1073,6 +1073,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/brennisteinsalda/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/laugavegur-landmannalaugar-thorsmork/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/hekla/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/laugavegur-fimmvorduhals/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/stakkholtsgja/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/valahnukur/</loc></url>
@@ -3249,6 +3250,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/hengifoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/studlagil/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-east/fardagafoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/mahinepua-walk/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/te-whara-track/</loc></url>
@@ -3277,4 +3279,17 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-okstindan/oksskolten/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-vesteralen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-vesteralen/matind/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-borgarfjordur-eystri/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-borgarfjordur-eystri/hafnarholmi/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-borgarfjordur-eystri/viknaslodir-szlak-borgarfjordur-seydisfjordur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-borgarfjordur-eystri/steinboginn/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-seydisfjordur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-seydisfjordur/fardagafoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-seydisfjordur/petla-nad-seydisfjordur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-hraunfossar/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-hraunfossar/hraunfossar/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-hraunfossar/barnafoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-thjorsardalur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-thjorsardalur/haifoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-thjorsardalur/gjain/</loc></url>
 </urlset>
