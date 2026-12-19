@@ -851,5 +851,6 @@ const DS_EN = {
   "h-ca-fundy": "The Bay of Fundy with some of the world's largest tides, cliffs and forest.",
   "h-us-katahdin": "Maine's highest mountain and the northern end of the Appalachian Trail.",
   "h-us-timpanogos": "A peak above Utah Valley with a rock glacier and flower meadows.",
-  "h-is-east": "The Egilsstaðir region with a tall waterfall and a canyon of basalt columns."
+  "h-is-east": "The Egilsstaðir region with a tall waterfall and a canyon of basalt columns.",
+  "h-nz-northland-coast": "The Northland coast with ridge and cliff tracks above the Pacific, from Whangārei Heads to Cape Brett."
 };

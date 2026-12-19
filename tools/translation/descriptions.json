@@ -30174,6 +30174,447 @@
         "it": "Un sentiero lungo la cascata che attraversa il centro del paese.",
         "de": "Weg entlang des Wasserfalls, der mitten durch den Ort fließt."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-nz-northland-coast",
+      "name": "Whangārei i Bay of Islands",
+      "language": "pl",
+      "source": "Wybrzeże Northland z trasami grzbietowymi i klifowymi nad Pacyfikiem, od Whangārei Heads po Cape Brett.",
+      "translations": {
+        "en": "The Northland coast with ridge and cliff tracks above the Pacific, from Whangārei Heads to Cape Brett.",
+        "it": "La costa del Northland con sentieri di cresta e di scogliera sul Pacifico, da Whangārei Heads a Cape Brett.",
+        "de": "Die Küste von Northland mit Kamm- und Klippenwegen über dem Pazifik, von den Whangārei Heads bis Cape Brett."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-northland-coast#0",
+      "name": "Te Whara Track",
+      "hub": "Whangārei i Bay of Islands",
+      "language": "pl",
+      "source": "Szlak przez przybrzeżny las na grzbiet z widokiem 360° na zatokę, ok. 7,5 km w jedną stronę.",
+      "translations": {
+        "en": "A track through coastal forest to a ridge with a 360-degree view over the bay, about 7.5 km one way.",
+        "it": "Un sentiero nella foresta costiera fino a una cresta con vista a 360 gradi sulla baia, circa 7,5 km di sola andata.",
+        "de": "Weg durch Küstenwald auf einen Kamm mit 360-Grad-Aussicht über die Bucht, rund 7,5 km einfach."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-northland-coast#1",
+      "name": "Cape Brett Walkway",
+      "hub": "Whangārei i Bay of Islands",
+      "language": "pl",
+      "source": "Długi grzbietowy szlak do latarni na końcu półwyspu nad Bay of Islands.",
+      "translations": {
+        "en": "A long ridge walk to the lighthouse at the end of the peninsula above the Bay of Islands.",
+        "it": "Una lunga camminata di cresta fino al faro in fondo alla penisola sopra la Bay of Islands.",
+        "de": "Langer Kammweg zum Leuchtturm am Ende der Halbinsel über der Bay of Islands."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-northland-coast#2",
+      "name": "Mahinepua Walk",
+      "hub": "Whangārei i Bay of Islands",
+      "language": "pl",
+      "source": "Łatwy szlak wzdłuż klifów i zatoczek na wybrzeżu Northland.",
+      "translations": {
+        "en": "An easy coastal walk along cliffs and coves in Northland.",
+        "it": "Una facile passeggiata costiera lungo scogliere e calette nel Northland.",
+        "de": "Leichter Küstenweg entlang von Klippen und Buchten in Northland."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-naryn#2",
+      "name": "Terskey Ala-Too (Issyk-Kul – Naryn)",
+      "hub": "Naryn i Tasz Rabat",
+      "language": "pl",
+      "source": "Wielodniowa trasa przez grzbiet Terskey Ala-Too, od Issyk-Kul na południe w stronę Naryn.",
+      "translations": {
+        "en": "A multi-day route across the Terskey Ala-Too range, from Issyk-Kul south towards Naryn.",
+        "it": "Un percorso di più giorni attraverso il Terskey Ala-Too, dall'Issyk-Kul verso sud in direzione di Naryn.",
+        "de": "Mehrtägige Route über den Terskej-Alatau, vom Yssykköl nach Süden Richtung Naryn."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#10",
+      "name": "Wąwóz Karakol",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Dolina rzeki Karakol w parku przyrody nad miastem, początek tras do Ala-Köl.",
+      "translations": {
+        "en": "The Karakol river valley in the nature park above town, the start of the routes to Ala-Köl.",
+        "it": "La valle del fiume Karakol nel parco naturale sopra la città, punto di partenza dei percorsi verso l'Ala-Köl.",
+        "de": "Das Tal des Flusses Karakol im Naturpark über der Stadt, Ausgangspunkt der Wege zum Ala-Köl."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#6",
+      "name": "Fannaråken",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Stromy podejście z Turtagrø do schroniska DNT na 2068 m z widokiem na Hurrungane i Sognefjell.",
+      "translations": {
+        "en": "A steep climb from Turtagrø to a DNT hut at 2068 m with views of the Hurrungane and the Sognefjell.",
+        "it": "Una ripida salita da Turtagrø a un rifugio DNT a 2068 m con vista sugli Hurrungane e sul Sognefjell.",
+        "de": "Steiler Aufstieg von Turtagrø zu einer DNT-Hütte auf 2068 m mit Blick auf die Hurrungane und den Sognefjell."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jotunheimen#7",
+      "name": "Store Skagastølstind",
+      "hub": "Jotunheimen",
+      "language": "pl",
+      "source": "Jeden z najwyższych szczytów Norwegii (2405 m) w masywie Hurrungane, tylko dla doświadczonych alpinistów.",
+      "translations": {
+        "en": "One of Norway's highest peaks (2405 m) in the Hurrungane massif, for experienced mountaineers only.",
+        "it": "Una delle vette più alte della Norvegia (2405 m) nel massiccio degli Hurrungane, solo per alpinisti esperti.",
+        "de": "Einer der höchsten Gipfel Norwegens (2405 m) im Hurrungane-Massiv, nur für erfahrene Bergsteiger."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-senja#4",
+      "name": "Keipen",
+      "hub": "Senja",
+      "language": "pl",
+      "source": "Wymagający szczyt (938 m) górujący nad północną częścią wyspy.",
+      "translations": {
+        "en": "A demanding summit (938 m) towering over the northern part of the island.",
+        "it": "Una vetta impegnativa (938 m) che domina la parte settentrionale dell'isola.",
+        "de": "Anspruchsvoller Gipfel (938 m), der den Nordteil der Insel überragt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#12",
+      "name": "Svolvær Fløya",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Krótki, ale stromy szlak nad Svolvær z widokiem na miasto i okoliczne wyspy.",
+      "translations": {
+        "en": "A short but steep trail above Svolvær with views of the town and surrounding islands.",
+        "it": "Un sentiero breve ma ripido sopra Svolvær con vista sulla città e sulle isole circostanti.",
+        "de": "Kurzer, aber steiler Weg über Svolvær mit Blick auf Stadt und umliegende Inseln."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-naeroyfjord#4",
+      "name": "Flåmsdalen",
+      "hub": "Nærøyfjord",
+      "language": "pl",
+      "source": "Spacer doliną z Myrdal do Flåm z wodospadami i widokami na fiord.",
+      "translations": {
+        "en": "A walk down the valley from Myrdal to Flåm with waterfalls and fjord views.",
+        "it": "Una passeggiata lungo la valle da Myrdal a Flåm con cascate e viste sul fiordo.",
+        "de": "Wanderung durchs Tal von Myrdal nach Flåm mit Wasserfällen und Fjordblicken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-westfjords#5",
+      "name": "Dynjandi",
+      "hub": "Fiordy Zachodnie",
+      "language": "pl",
+      "source": "Największy wodospad Fiordów Zachodnich (ok. 100 m), z krótką ścieżką obok mniejszych kaskad.",
+      "translations": {
+        "en": "The largest waterfall of the Westfjords (about 100 m), with a short path past smaller cascades.",
+        "it": "La cascata più grande dei Fiordi Occidentali (circa 100 m), con un breve sentiero accanto a cascate minori.",
+        "de": "Der größte Wasserfall der Westfjorde (rund 100 m), mit kurzem Pfad an kleineren Kaskaden vorbei."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-westfjords#6",
+      "name": "Kubbi",
+      "hub": "Fiordy Zachodnie",
+      "language": "pl",
+      "source": "Krótka, stroma wycieczka na punkt widokowy nad fiordem, ok. 3,7 km w obie strony.",
+      "translations": {
+        "en": "A short, steep hike to a viewpoint above the fjord, about 3.7 km return.",
+        "it": "Una breve e ripida escursione fino a un punto panoramico sul fiordo, circa 3,7 km andata e ritorno.",
+        "de": "Kurze, steile Wanderung zu einem Aussichtspunkt über dem Fjord, rund 3,7 km hin und zurück."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-snaefellsnes#7",
+      "name": "Djúpalónssandur i Dritvík",
+      "hub": "Snæfellsnes",
+      "language": "pl",
+      "source": "Czarna plaża z formacjami lawy i dawnymi kamieniami do próby siły rybaków.",
+      "translations": {
+        "en": "A black beach with lava formations and the old stones fishermen used to test their strength.",
+        "it": "Una spiaggia nera con formazioni laviche e le antiche pietre con cui i pescatori misuravano la forza.",
+        "de": "Schwarzer Strand mit Lavaformationen und den alten Kraftproben-Steinen der Fischer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-snaefellsnes#8",
+      "name": "Bjarnarfoss",
+      "hub": "Snæfellsnes",
+      "language": "pl",
+      "source": "Łatwy spacer do wodospadu spadającego po bazaltowych kolumnach.",
+      "translations": {
+        "en": "An easy walk to a waterfall tumbling over basalt columns.",
+        "it": "Una facile passeggiata fino a una cascata che scende su colonne di basalto.",
+        "de": "Leichter Weg zu einem Wasserfall über Basaltsäulen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-snaefellsnes#9",
+      "name": "Grábrók",
+      "hub": "Snæfellsnes",
+      "language": "pl",
+      "source": "Krótkie wejście na krater tuż przy drodze Ring Road, z widokiem na pola lawy.",
+      "translations": {
+        "en": "A short climb up a crater right by the Ring Road, with views over the lava fields.",
+        "it": "Una breve salita su un cratere proprio accanto alla Ring Road, con vista sui campi di lava.",
+        "de": "Kurzer Aufstieg auf einen Krater direkt an der Ringstraße, mit Blick über die Lavafelder."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-myvatn#5",
+      "name": "Grjótagjá",
+      "hub": "Mývatn",
+      "language": "pl",
+      "source": "Jaskinia lawowa z gorącym źródłem tuż obok Mývatn.",
+      "translations": {
+        "en": "A lava cave with a hot spring right by Mývatn.",
+        "it": "Una grotta di lava con una sorgente calda proprio vicino al Mývatn.",
+        "de": "Lavahöhle mit heißer Quelle direkt am Mývatn."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-jezersko#5",
+      "name": "Goli Vrh",
+      "hub": "Jezersko",
+      "language": "pl",
+      "source": "Długie wejście lasem na trawiasty szczyt z szerokim widokiem na Alpy Kamnicko-Sawińskie, ok. 840 m przewyższenia.",
+      "translations": {
+        "en": "A long climb through forest to a grassy summit with a wide view of the Kamnik–Savinja Alps, about 840 m of ascent.",
+        "it": "Una lunga salita nel bosco fino a una cima erbosa con ampia vista sulle Alpi di Kamnik e della Savinja, circa 840 m di dislivello.",
+        "de": "Langer Aufstieg durch Wald auf einen grasigen Gipfel mit weitem Blick auf die Steiner Alpen, rund 840 Höhenmeter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-mojstrana#6",
+      "name": "Vrtaško Sleme",
+      "hub": "Mojstrana i dolina Vrata",
+      "language": "pl",
+      "source": "Panoramiczne wzgórze nad Mojstraną z widokiem na północne ściany Alp Julijskich.",
+      "translations": {
+        "en": "A panoramic hill above Mojstrana with a view of the northern walls of the Julian Alps.",
+        "it": "Una collina panoramica sopra Mojstrana con vista sulle pareti settentrionali delle Alpi Giulie.",
+        "de": "Aussichtshügel über Mojstrana mit Blick auf die Nordwände der Julischen Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kranjska-gora#10",
+      "name": "Dolina Krnica",
+      "hub": "Kranjska Gora i Vršič",
+      "language": "pl",
+      "source": "Łatwa, ok. 6-kilometrowa dolina alpejska od jeziora Jasna w stronę Alp Julijskich.",
+      "translations": {
+        "en": "An easy alpine valley walk of about 6 km from Lake Jasna into the Julian Alps.",
+        "it": "Una facile passeggiata di circa 6 km in una valle alpina dal lago Jasna verso le Alpi Giulie.",
+        "de": "Leichte Alpental-Wanderung von rund 6 km vom Jasna-See in die Julischen Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kobarid#8",
+      "name": "Koseška korita",
+      "hub": "Kobarid",
+      "language": "pl",
+      "source": "Spokojna pętla wąskimi wapiennymi korytarzami i leśnymi ścieżkami nad Kobaridem, z kościołem św. Justa.",
+      "translations": {
+        "en": "A quiet loop through narrow limestone corridors and forest paths above Kobarid, with the church of St. Just.",
+        "it": "Un anello tranquillo tra stretti corridoi calcarei e sentieri nel bosco sopra Kobarid, con la chiesa di San Giusto.",
+        "de": "Ruhige Runde durch enge Kalksteinkorridore und Waldpfade über Kobarid, mit der Kirche St. Just."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kobarid#9",
+      "name": "Jerebica",
+      "hub": "Kobarid",
+      "language": "pl",
+      "source": "Góra nad Bovcem uznawana za jeden z najpiękniejszych punktów widokowych w okolicy.",
+      "translations": {
+        "en": "A mountain above Bovec regarded as one of the most beautiful viewpoints in the area.",
+        "it": "Una montagna sopra Bovec considerata uno dei punti panoramici più belli della zona.",
+        "de": "Berg über Bovec, der als einer der schönsten Aussichtspunkte der Gegend gilt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kamnik#4",
+      "name": "Kamniško sedlo i Brana",
+      "hub": "Velika Planina i Kamniška Bistrica",
+      "language": "pl",
+      "source": "Długi dzień serpentynami do schroniska na siodle pod ścianami Brany i Planjavy.",
+      "translations": {
+        "en": "A long day up switchbacks to the hut on the saddle beneath the walls of Brana and Planjava.",
+        "it": "Una lunga giornata su tornanti fino al rifugio sulla sella sotto le pareti di Brana e Planjava.",
+        "de": "Langer Tag über Serpentinen zur Hütte auf dem Sattel unter den Wänden von Brana und Planjava."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-bled#6",
+      "name": "Jezioro Bled – pętla",
+      "hub": "Bled",
+      "language": "pl",
+      "source": "Ok. 9 km promenadą wokół jeziora z widokiem na wyspę z kościołem i zamek.",
+      "translations": {
+        "en": "About 9 km on a promenade around the lake with a view of the island church and the castle.",
+        "it": "Circa 9 km sulla passeggiata attorno al lago con vista sull'isola con la chiesa e sul castello.",
+        "de": "Rund 9 km auf der Uferpromenade um den See mit Blick auf die Kircheninsel und die Burg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-taupo#2",
+      "name": "Lake Rotopounamu",
+      "hub": "Taupō",
+      "language": "pl",
+      "source": "Łatwa pętla wokół leśnego jeziora w Tongariro National Park, ok. 1,5 h.",
+      "translations": {
+        "en": "An easy loop around a forest lake in Tongariro National Park, about 1.5 h.",
+        "it": "Un facile anello attorno a un lago nella foresta del Tongariro National Park, circa 1,5 h.",
+        "de": "Leichte Runde um einen Waldsee im Tongariro-Nationalpark, etwa 1,5 h."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-banff#6",
+      "name": "Healy Pass",
+      "hub": "Banff – Johnston Canyon",
+      "language": "pl",
+      "source": "Wejście przez lasy i łąki alpejskie na przełęcz z widokiem na Sunshine Meadows, szczególnie piękne w czasie kwitnienia.",
+      "translations": {
+        "en": "A climb through forest and alpine meadows to a pass overlooking Sunshine Meadows, especially lovely in wildflower season.",
+        "it": "Una salita tra boschi e prati alpini fino a un passo con vista sui Sunshine Meadows, particolarmente bello durante la fioritura.",
+        "de": "Aufstieg durch Wald und alpine Wiesen zu einem Pass mit Blick auf die Sunshine Meadows, besonders schön zur Blumenblüte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-banff#7",
+      "name": "Lake Minnewanka – szlak brzegiem",
+      "hub": "Banff – Johnston Canyon",
+      "language": "pl",
+      "source": "Długi szlak wzdłuż największego jeziora w Banff, z widokami na góry i szansą na zwierzynę.",
+      "translations": {
+        "en": "A long shoreline trail along Banff's largest lake with mountain views and a chance of wildlife.",
+        "it": "Un lungo sentiero lungo la riva del lago più grande di Banff con vista sulle montagne e possibilità di vedere animali.",
+        "de": "Langer Uferweg am größten See von Banff mit Bergblick und der Chance auf Wildtiere."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-banff#8",
+      "name": "Bow Glacier Falls",
+      "hub": "Banff – Johnston Canyon",
+      "language": "pl",
+      "source": "Szlak od Bow Lake do wodospadu spływającego z lodowca Bow, z moreną po drodze.",
+      "translations": {
+        "en": "A trail from Bow Lake to a waterfall draining the Bow Glacier, crossing a moraine on the way.",
+        "it": "Un sentiero dal Bow Lake a una cascata alimentata dal ghiacciaio Bow, con una morena lungo il percorso.",
+        "de": "Weg vom Bow Lake zu einem Wasserfall, der vom Bow-Gletscher gespeist wird, mit Moräne unterwegs."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-louise#7",
+      "name": "Lakeshore Trail",
+      "hub": "Jezioro Louise i Moraine",
+      "language": "pl",
+      "source": "Płaski spacer ok. 6 km wzdłuż jeziora Louise, z widokiem na lodowiec w głębi doliny.",
+      "translations": {
+        "en": "A flat walk of about 6 km along Lake Louise, with a view of the glacier at the head of the valley.",
+        "it": "Una passeggiata pianeggiante di circa 6 km lungo il Lake Louise, con vista sul ghiacciaio in fondo alla valle.",
+        "de": "Flacher Spaziergang von rund 6 km am Lake Louise entlang, mit Blick auf den Gletscher am Talende."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-jasper#10",
+      "name": "Old Fort Point",
+      "hub": "Jasper",
+      "language": "pl",
+      "source": "Krótka pętla na wzgórze nad miastem Jasper z widokiem na rzekę Athabasca i góry.",
+      "translations": {
+        "en": "A short loop up a hill above the town of Jasper with views of the Athabasca River and mountains.",
+        "it": "Un breve anello su una collina sopra il paese di Jasper con vista sul fiume Athabasca e sulle montagne.",
+        "de": "Kurze Runde auf einen Hügel über dem Ort Jasper mit Blick auf den Athabasca River und die Berge."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-jasper#11",
+      "name": "Mary Schäffer Loop",
+      "hub": "Jasper",
+      "language": "pl",
+      "source": "Krótka płaska pętla nad Maligne Lake, bez większych podejść.",
+      "translations": {
+        "en": "A short flat loop at Maligne Lake without any real climbing.",
+        "it": "Un breve anello pianeggiante al Maligne Lake senza vere salite.",
+        "de": "Kurze flache Runde am Maligne Lake ohne nennenswerte Anstiege."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-whistler#5",
+      "name": "Lost Lake",
+      "hub": "Whistler",
+      "language": "pl",
+      "source": "Krótkie ścieżki przez las wokół jeziora blisko wioski Whistler, dobre na rodzinny spacer.",
+      "translations": {
+        "en": "Short forest paths around a lake near Whistler Village, good for a family walk.",
+        "it": "Brevi sentieri nel bosco attorno a un lago vicino a Whistler Village, adatti a una passeggiata in famiglia.",
+        "de": "Kurze Waldwege um einen See nahe Whistler Village, gut für einen Familienspaziergang."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-st-johns#2",
+      "name": "Skerwink Trail",
+      "hub": "St. John's",
+      "language": "pl",
+      "source": "Pętla ok. 5 km klifowym wybrzeżem z widokiem na morze i skalne iglice.",
+      "translations": {
+        "en": "A loop of about 5 km along the cliff coast with views of the sea and rock stacks.",
+        "it": "Un anello di circa 5 km lungo la costa a scogliera con vista sul mare e sui faraglioni.",
+        "de": "Rundweg von rund 5 km an der Klippenküste mit Blick auf Meer und Felsnadeln."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-st-johns#3",
+      "name": "East Coast Trail",
+      "hub": "St. John's",
+      "language": "pl",
+      "source": "Długi szlak wzdłuż klifowego wybrzeża półwyspu Avalon, podzielony na odcinki jednodniowe.",
+      "translations": {
+        "en": "A long trail along the cliff coast of the Avalon Peninsula, split into day-sized sections.",
+        "it": "Un lungo sentiero lungo la costa a scogliera della penisola di Avalon, diviso in sezioni da una giornata.",
+        "de": "Langer Weg entlang der Klippenküste der Avalon-Halbinsel, in Tagesetappen unterteilt."
+      }
     }
   ]
 }

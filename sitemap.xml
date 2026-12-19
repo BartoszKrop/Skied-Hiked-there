@@ -648,6 +648,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/bled/pokljuka-jezioro-zeleni-rob/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/bled/ojstrica/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/bled/mala-osojnica/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/bled/jezioro-bled-petla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/bled/juliana-trail/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/bohinj/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/bohinj/wodospad-savica/</loc></url>
@@ -1107,6 +1108,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/myvatn/leirhnjukur-krafla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/myvatn/namafjall-i-hverir/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/myvatn/skutustadagigar/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/myvatn/grjotagja/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jokulsargljufur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jokulsargljufur/dettifoss-i-selfoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jokulsargljufur/asbyrgi-petla-w-kanionie/</loc></url>
@@ -1120,10 +1122,15 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/hellnar/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/kirkjufell/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/kirkjufellsfoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/djupalonssandur-i-dritvik/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/bjarnarfoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/grabrok/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/snaefellsnes/snaefellsjokull/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/latrabjarg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/raudasandur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/westfjords/dynjandi/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/westfjords/kubbi/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/hornstrandir-hornvik-i-hornbjarg/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/hornvik/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/westfjords/hornbjarg/</loc></url>
@@ -1151,6 +1158,8 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/jotunheimen/galdhopiggen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jotunheimen/besseggen-ridge/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jotunheimen/glittertind/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/jotunheimen/fannaraken/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/jotunheimen/store-skagastolstind/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/haukland-uttakleiv/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/haukland/</loc></url>
@@ -1162,6 +1171,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/ryten/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/festvagtind/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/munken/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/lofoten/svolvaer-floya/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/munkebu-hut/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/lofoten/hermannsdalstinden/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/andalsnes/</loc></url>
@@ -1505,6 +1515,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/wodospad-barskoon/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/wodospad-jeti-oguz/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/wawoz-karakol/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/altyn-arasan-gorace-zrodla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/wodospad-arashan/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-karakol/ala-kul-trek/</loc></url>
@@ -1654,6 +1665,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ec-cotopaxi/iliniza-norte/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/consolation-lakes/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/lakeshore-trail/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/lake-agnes-tea-house/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/plain-of-six-glaciers/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-louise/eiffel-lake/</loc></url>
@@ -1666,6 +1678,9 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/sulphur-mountain/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/johnston-canyon/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/ink-pots/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/healy-pass/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/lake-minnewanka-szlak-brzegiem/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/bow-glacier-falls/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-banff/cory-pass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/maligne-canyon/</loc></url>
@@ -1673,6 +1688,8 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/valley-of-the-five-lakes/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/maligne-lake/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/spirit-island/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/old-fort-point/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/mary-schaffer-loop/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/mount-edith-cavell-meadows/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/bald-hills/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-jasper/opal-hills/</loc></url>
@@ -1894,6 +1911,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-naryn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-naryn/naryn-tasz-rabat/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kg-naryn/tasz-rabat/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kg-naryn/terskey-ala-too-issyk-kul-naryn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/azory-flores/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/azory-flores/poco-da-alagoinha-i-wodospady-flores/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/azory-flores/caldeirao-corvo/</loc></url>
@@ -1914,6 +1932,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-senja/hesten/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-senja/husfjellet/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-senja/barden/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-senja/keipen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-romsdalen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-romsdalen/rampestreken/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-romsdalen/trollveggen-podejscie/</loc></url>
@@ -1976,6 +1995,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-sunshine/citadel-pass/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/cheakamus-lake/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/lost-lake/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/joffre-lakes/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/rainbow-lake/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-whistler/garibaldi-black-tusk/</loc></url>
@@ -2434,6 +2454,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-tarawera/tarawera-falls-track/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-taupo/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-taupo/huka-falls-walk/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/nz-taupo/lake-rotopounamu/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-taupo/mount-tauhara/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-te-mata/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/nz-te-mata/te-mata-peak-track/</loc></url>
@@ -2498,6 +2519,8 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-st-johns/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-st-johns/north-head-trail/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ca-st-johns/spout-path/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-st-johns/skerwink-trail/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/ca-st-johns/east-coast-trail/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/us-moab/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/us-moab/corona-arch/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/us-moab/morning-glory-natural-bridge/</loc></url>
@@ -2579,6 +2602,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/myrdal-flam/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/flam/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/flamsdalen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-naeroyfjord/breiskrednosi/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/no-loen/briksdalsbreen/</loc></url>
@@ -2951,6 +2975,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/planica-tamar/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/planica/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/tamar/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/dolina-krnica/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/slemenova-spica/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/wodospady-martuljek/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/mala-mojstrovka/</loc></url>
@@ -2958,6 +2983,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kranjska-gora/jalovec/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/wodospad-pericnik/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/vrtasko-sleme/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/dolina-vrata-aljazev-dom/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/aljazev-dom/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/mojstrana/triglav-z-vrat-tominskova-pot/</loc></url>
@@ -2976,14 +3002,17 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/wawoz-kosec/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/sciezka-historyczna-kobarid/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/tolminska-korita/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kobarid/koseska-korita/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/napoleonow-most-i-soca/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/krn-z-planiny-kuhinja/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kobarid/krn/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kobarid/jerebica/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kamnik/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kamnik/velika-planina-gradisce/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kamnik/velika-planina-pieszo-podvolovljek/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kamnik/wawoz-kamniska-bistrica-wysoki-most/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/kamnik/grintovec/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/kamnik/kamnisko-sedlo-i-brana/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/logarska/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/logarska/okreselj-i-frischaufov-dom/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/logarska/szlak-dolina-logarska/</loc></url>
@@ -3000,6 +3029,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/jezersko/stularjeva-planina/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jezersko/dolina-ravenska-kocna/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/jezersko/ceska-koca-na-spodnjih-ravneh/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/jezersko/goli-vrh/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ar-san-martin/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ar-san-martin/cascada-chachin/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/ar-san-martin/lago-queni/</loc></url>
@@ -3208,4 +3238,8 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/hengifoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-east/studlagil/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/mahinepua-walk/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/te-whara-track/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/nz-northland-coast/cape-brett-walkway/</loc></url>
 </urlset>
