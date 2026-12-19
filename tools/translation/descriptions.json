@@ -30615,6 +30615,211 @@
         "it": "Un lungo sentiero lungo la costa a scogliera della penisola di Avalon, diviso in sezioni da una giornata.",
         "de": "Langer Weg entlang der Klippenküste der Avalon-Halbinsel, in Tagesetappen unterteilt."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-kg-issyk-kul-north",
+      "name": "Czolpon-Ata i północny brzeg Issyk-Kul",
+      "language": "pl",
+      "source": "Północny brzeg Issyk-Kul z wąwozami Grigoriewskie i Siemionowskie oraz petroglifami przy Czolpon-Ata.",
+      "translations": {
+        "en": "The north shore of Issyk-Kul with the Grigorievskoe and Semenovskoe gorges and the petroglyphs at Cholpon-Ata.",
+        "it": "La riva settentrionale dell'Issyk-Kul con le gole Grigorievskoe e Semenovskoe e i petroglifi di Cholpon-Ata.",
+        "de": "Das Nordufer des Yssykköl mit den Schluchten Grigorjewka und Semjonowka und den Petroglyphen bei Tscholpon-Ata."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-issyk-kul-north#0",
+      "name": "Wąwóz Grigoriewskie (Czon Ak-Suu)",
+      "hub": "Czolpon-Ata i północny brzeg Issyk-Kul",
+      "language": "pl",
+      "source": "Najpopularniejszy wąwóz północnego brzegu jeziora, ok. 36 km na wschód od Czolpon-Ata, z wodospadem Łzy Dziewicy.",
+      "translations": {
+        "en": "The most popular gorge on the lake's north shore, about 36 km east of Cholpon-Ata, with the Maiden's Tears waterfall.",
+        "it": "La gola più frequentata della riva nord del lago, circa 36 km a est di Cholpon-Ata, con la cascata Lacrime della Fanciulla.",
+        "de": "Die beliebteste Schlucht am Nordufer des Sees, rund 36 km östlich von Tscholpon-Ata, mit dem Wasserfall Mädchentränen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-issyk-kul-north#1",
+      "name": "Wąwóz Siemionowskie",
+      "hub": "Czolpon-Ata i północny brzeg Issyk-Kul",
+      "language": "pl",
+      "source": "Sąsiednia dolina przez przełęcz z wąwozu Grigoriewskie, mniej uczęszczana, z widokiem na Tian-Szan.",
+      "translations": {
+        "en": "A neighbouring valley across a small pass from the Grigorievskoe gorge, less visited, with views of the Tian Shan.",
+        "it": "Una valle vicina, oltre un piccolo passo dalla gola Grigorievskoe, meno frequentata, con vista sul Tian Shan.",
+        "de": "Benachbartes Tal hinter einem kleinen Pass von der Grigorjewka-Schlucht, weniger besucht, mit Blick auf den Tian Shan."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-issyk-kul-north#2",
+      "name": "Petroglify Czolpon-Ata",
+      "hub": "Czolpon-Ata i północny brzeg Issyk-Kul",
+      "language": "pl",
+      "source": "Muzeum pod gołym niebem z prehistorycznymi rytami na głazach nad brzegiem jeziora.",
+      "translations": {
+        "en": "An open-air museum of prehistoric carvings on boulders above the lake shore.",
+        "it": "Un museo all'aperto con incisioni preistoriche su massi sopra la riva del lago.",
+        "de": "Freilichtmuseum mit vorgeschichtlichen Felsritzungen auf Findlingen über dem Seeufer."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-kg-kochkor",
+      "name": "Kochkor i kaniony Konorczok",
+      "language": "pl",
+      "source": "Wioska Kochkor jako baza do jezior, jailoo i czerwonych kanionów południowo-zachodniego Issyk-Kul.",
+      "translations": {
+        "en": "The village of Kochkor as a base for lakes, summer pastures and the red canyons southwest of Issyk-Kul.",
+        "it": "Il villaggio di Kochkor come base per laghi, pascoli estivi e i canyon rossi a sud-ovest dell'Issyk-Kul.",
+        "de": "Das Dorf Kotschkor als Basis für Seen, Sommerweiden und die roten Canyons südwestlich des Yssykköl."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-kochkor#0",
+      "name": "Kaniony Konorczok",
+      "hub": "Kochkor i kaniony Konorczok",
+      "language": "pl",
+      "source": "Czerwone piaskowcowe labirynty, łatwy spacer jako dzień wypadowy z Bishkeku lub Kochkoru.",
+      "translations": {
+        "en": "Red sandstone labyrinths, an easy walk as a day trip from Bishkek or Kochkor.",
+        "it": "Labirinti di arenaria rossa, facile passeggiata come gita in giornata da Bishkek o Kochkor.",
+        "de": "Rote Sandsteinlabyrinthe, leichter Spaziergang als Tagesausflug ab Bischkek oder Kotschkor."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-kochkor#1",
+      "name": "Kok-Moinok",
+      "hub": "Kochkor i kaniony Konorczok",
+      "language": "pl",
+      "source": "Czerwony kanion w regionie Kochkor, spokojniejszy niż Skazka.",
+      "translations": {
+        "en": "A red canyon in the Kochkor area, quieter than Skazka.",
+        "it": "Un canyon rosso nella zona di Kochkor, più tranquillo di Skazka.",
+        "de": "Roter Canyon bei Kotschkor, ruhiger als Skazka."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-kochkor#2",
+      "name": "Jezioro Kol-Ukok",
+      "hub": "Kochkor i kaniony Konorczok",
+      "language": "pl",
+      "source": "Jezioro w górach nad Kochkor, na jailoo, z pasterskimi jurtami i stadami latem.",
+      "translations": {
+        "en": "A mountain lake above Kochkor on the summer pastures, with yurts and grazing herds in summer.",
+        "it": "Un lago di montagna sopra Kochkor sui pascoli estivi, con yurte e greggi in estate.",
+        "de": "Bergsee über Kotschkor auf den Sommerweiden, im Sommer mit Jurten und weidenden Herden."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-kg-osh",
+      "name": "Osz i Sulejman-Too",
+      "language": "pl",
+      "source": "Południowa stolica Kirgistanu ze świętą górą Sulejman-Too wpisaną na listę UNESCO.",
+      "translations": {
+        "en": "Kyrgyzstan's southern capital with the sacred Sulayman-Too mountain, a UNESCO site.",
+        "it": "La capitale meridionale del Kirghizistan con la montagna sacra Sulayman-Too, sito UNESCO.",
+        "de": "Die südliche Hauptstadt Kirgisistans mit dem heiligen Berg Sulaiman-Too, UNESCO-Welterbe."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-osh#0",
+      "name": "Sulejman-Too",
+      "hub": "Osz i Sulejman-Too",
+      "language": "pl",
+      "source": "Święta góra wśród miasta, wpisana na listę UNESCO, z krótkim wejściem po schodach i szlakach pielgrzymów.",
+      "translations": {
+        "en": "A sacred mountain in the middle of the city, a UNESCO site, with a short climb on steps and pilgrim paths.",
+        "it": "Una montagna sacra in mezzo alla città, sito UNESCO, con una breve salita su gradini e sentieri dei pellegrini.",
+        "de": "Heiliger Berg mitten in der Stadt, UNESCO-Welterbe, mit kurzem Aufstieg über Stufen und Pilgerpfade."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-chon-kemin#1",
+      "name": "Jezioro Kol-Tor",
+      "hub": "Czon-Kemin",
+      "language": "pl",
+      "source": "Wycieczka łąkami i lasem do turkusowego jeziora w regionie Czuj, ok. 13 km pętli. Często łączona z doliną Czon-Kemin.",
+      "translations": {
+        "en": "A hike through meadows and forest to a turquoise lake in the Chuy region, about 13 km as a loop. Often combined with the Chon-Kemin valley.",
+        "it": "Un'escursione tra prati e boschi fino a un lago turchese nella regione di Chuy, circa 13 km ad anello. Spesso abbinata alla valle di Chon-Kemin.",
+        "de": "Wanderung über Wiesen und durch Wald zu einem türkisfarbenen See in der Region Tschüy, rund 13 km als Runde. Oft mit dem Tschong-Kemin-Tal kombiniert."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-ala-archa#5",
+      "name": "Chata Raciek",
+      "hub": "Ala-Archa",
+      "language": "pl",
+      "source": "Ok. 14–18 km tam i z powrotem na 3350 m, z widokami na lodowce i szczyty, jednodniowa z Bishkeku.",
+      "translations": {
+        "en": "About 14–18 km return to 3350 m, with views of glaciers and peaks, doable in a day from Bishkek.",
+        "it": "Circa 14–18 km andata e ritorno fino a 3350 m, con vista su ghiacciai e cime, fattibile in giornata da Bishkek.",
+        "de": "Rund 14–18 km hin und zurück auf 3350 m, mit Blick auf Gletscher und Gipfel, als Tagestour ab Bischkek machbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-sary-chelek#1",
+      "name": "Siedem jezior Sary-Czełek",
+      "hub": "Sary-Czełek",
+      "language": "pl",
+      "source": "Ok. 11 km szlakiem przez rezerwat biosfery do mniejszych jezior nad głównym Sary-Czełek.",
+      "translations": {
+        "en": "About 11 km through the biosphere reserve to smaller lakes above the main Sary-Chelek.",
+        "it": "Circa 11 km nella riserva della biosfera fino a laghi minori sopra il principale Sary-Chelek.",
+        "de": "Rund 11 km durchs Biosphärenreservat zu kleineren Seen oberhalb des Hauptsees Sary-Tschelek."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-lenin#1",
+      "name": "Przełęcz Podróżnika (Traveler's Pass)",
+      "hub": "Pik Lenina – Obóz Bazowy",
+      "language": "pl",
+      "source": "Ok. 20 km z obozu bazowego pod Pikiem Lenina na przełęcz na 4150 m z widokiem na lodowce.",
+      "translations": {
+        "en": "About 20 km from Lenin Peak base camp to a 4150 m pass with glacier views.",
+        "it": "Circa 20 km dal campo base del Pik Lenin a un passo a 4150 m con vista sui ghiacciai.",
+        "de": "Rund 20 km vom Basislager am Pik Lenin zu einem Pass auf 4150 m mit Gletscherblick."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-lenin#2",
+      "name": "Jeziora Tulpar-Kul (Achik-Tasz)",
+      "hub": "Pik Lenina – Obóz Bazowy",
+      "language": "pl",
+      "source": "Spacer po dolinie Achik-Tasz do jezior u stóp Piku Lenina.",
+      "translations": {
+        "en": "A walk through the Achik-Tash valley to lakes at the foot of Lenin Peak.",
+        "it": "Una passeggiata nella valle di Achik-Tash verso i laghi ai piedi del Pik Lenin.",
+        "de": "Spaziergang durchs Achik-Tasch-Tal zu Seen am Fuß des Pik Lenin."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-sary-mogul#1",
+      "name": "Wysokości Dolinę Ałaj (trek)",
+      "hub": "Sary-Mogul",
+      "language": "pl",
+      "source": "Ok. 74 km w pięć dni z Sary-Mogoł, z obozem pod Pikiem Lenina i przełęczą na 4150 m.",
+      "translations": {
+        "en": "About 74 km in five days from Sary-Mogol, with Lenin Peak base camp and a 4150 m pass.",
+        "it": "Circa 74 km in cinque giorni da Sary-Mogol, con il campo base del Pik Lenin e un passo a 4150 m.",
+        "de": "Rund 74 km in fünf Tagen ab Sary-Mogol, mit Basislager am Pik Lenin und einem Pass auf 4150 m."
+      }
     }
   ]
 }

@@ -852,5 +852,8 @@ const DS_EN = {
   "h-us-katahdin": "Maine's highest mountain and the northern end of the Appalachian Trail.",
   "h-us-timpanogos": "A peak above Utah Valley with a rock glacier and flower meadows.",
   "h-is-east": "The Egilsstaðir region with a tall waterfall and a canyon of basalt columns.",
-  "h-nz-northland-coast": "The Northland coast with ridge and cliff tracks above the Pacific, from Whangārei Heads to Cape Brett."
+  "h-nz-northland-coast": "The Northland coast with ridge and cliff tracks above the Pacific, from Whangārei Heads to Cape Brett.",
+  "h-kg-issyk-kul-north": "The north shore of Issyk-Kul with the Grigorievskoe and Semenovskoe gorges and the petroglyphs at Cholpon-Ata.",
+  "h-kg-kochkor": "The village of Kochkor as a base for lakes, summer pastures and the red canyons southwest of Issyk-Kul.",
+  "h-kg-osh": "Kyrgyzstan's southern capital with the sacred Sulayman-Too mountain, a UNESCO site."
 };
