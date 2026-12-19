@@ -1056,6 +1056,9 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/ulfarsfell/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/esja-thverfellshorn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/fagradalsfjall-pola-lawy/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/moskardshnukar/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/keilir/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/reykjavik/akrafjall/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thingvellir/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thingvellir/almannagja-i-oxararfoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thingvellir/geysir-haukadalur/</loc></url>
@@ -1071,9 +1074,13 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/blahnukur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/laugahraun/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/brennisteinsalda/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/ljotipollur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/sudurnamur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/jezioro-frostastadavatn/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/laugavegur-landmannalaugar-thorsmork/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/hekla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/laugavegur-fimmvorduhals/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/landmannalaugar/graenihryggur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/stakkholtsgja/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/thorsmork/valahnukur/</loc></url>
@@ -1093,11 +1100,14 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/vik/reynisfjall-grzbiet-nad-vik/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/skaftafellsjokull-czolo-lodowca/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/hundafoss-i-magnusarfoss/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/sjonarnipa-i-svartifoss-petla/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/sjonarnipa/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/svartifoss/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/skaftafellsheidi-s3/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/kristinartindar/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/hvannadalshnukur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/skaftafell/morsardalur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/fjadrargljufur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/fjadrargljufur/fjadrargljufur-sciezka-nad-kanionem/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/fjadrargljufur/systrafoss-i-systravatn/</loc></url>
@@ -2480,6 +2490,7 @@
 <url><loc>https://mountained.pl/miejsca/szlaki/at-traunsee/laudachsee/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/at-traunsee/traunstein/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-glymur/</loc></url>
+<url><loc>https://mountained.pl/miejsca/szlaki/is-glymur/thvottahellir/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-glymur/glymur/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-sturd/</loc></url>
 <url><loc>https://mountained.pl/miejsca/szlaki/is-sturd/storurd/</loc></url>

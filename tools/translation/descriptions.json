@@ -31695,6 +31695,149 @@
         "it": "Una vetta sull'isola di Moskenesøya.",
         "de": "Gipfel auf der Insel Moskenesøya."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-skaftafell#6",
+      "name": "Morsárdalur",
+      "hub": "Skaftafell",
+      "language": "pl",
+      "source": "Dolina z widokami na lodowce Vatnajökull; w dłuższej wersji łączy się z Kristínartindar.",
+      "translations": {
+        "en": "A valley with views of the Vatnajökull outlet glaciers; the longer version links with Kristínartindar.",
+        "it": "Una valle con vista sulle lingue glaciali del Vatnajökull; la versione più lunga si collega a Kristínartindar.",
+        "de": "Tal mit Blick auf die Gletscherzungen des Vatnajökull; die längere Variante verbindet sich mit Kristínartindar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-skaftafell#7",
+      "name": "Skaftafellsheiði (S3)",
+      "hub": "Skaftafell",
+      "language": "pl",
+      "source": "Pętla ok. 16,6 km po wrzosowisku nad Skaftafell.",
+      "translations": {
+        "en": "A loop of about 16.6 km over the heath above Skaftafell.",
+        "it": "Un anello di circa 16,6 km sulla brughiera sopra Skaftafell.",
+        "de": "Rundweg von rund 16,6 km über die Heide oberhalb von Skaftafell."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-skaftafell#8",
+      "name": "Hundafoss i Magnúsarfoss",
+      "hub": "Skaftafell",
+      "language": "pl",
+      "source": "Dwa wodospady po drodze do Svartifoss, na początku najkrótszej ścieżki z centrum turystycznego.",
+      "translations": {
+        "en": "Two waterfalls on the way to Svartifoss at the start of the shortest trail from the visitor centre.",
+        "it": "Due cascate lungo la strada per Svartifoss, all'inizio del sentiero più breve dal centro visitatori.",
+        "de": "Zwei Wasserfälle auf dem Weg zum Svartifoss, am Anfang des kürzesten Wegs vom Besucherzentrum."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#7",
+      "name": "Ljótipollur",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Krater eksplozyjny z jeziorem, ok. 13 km tam i z powrotem, krócej z przejazdem 4WD.",
+      "translations": {
+        "en": "An explosion crater lake, about 13 km return, shorter with a 4WD lift.",
+        "it": "Un lago di cratere esplosivo, circa 13 km andata e ritorno, più breve con un passaggio in 4x4.",
+        "de": "Explosionskratersee, rund 13 km hin und zurück, kürzer mit Geländewagen-Anfahrt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#8",
+      "name": "Suðurnámur",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Ok. 10 km i 510 m podejścia, mniej tłoczny punkt widokowy z szerokim widokiem.",
+      "translations": {
+        "en": "About 10 km and 510 m of ascent, a less crowded viewpoint with a wide view.",
+        "it": "Circa 10 km e 510 m di salita, un punto panoramico meno affollato con ampia vista.",
+        "de": "Rund 10 km und 510 Höhenmeter, weniger überlaufener Aussichtspunkt mit weitem Blick."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#9",
+      "name": "Grænihryggur",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Zielony grzbiet nad Landmannalaugar; w wersji z Bláhnúkur i Skalli ok. 24 km i 1500 m podejść.",
+      "translations": {
+        "en": "The green ridge above Landmannalaugar; combined with Bláhnúkur and Skalli it is about 24 km and 1500 m of ascent.",
+        "it": "La cresta verde sopra Landmannalaugar; in combinazione con Bláhnúkur e Skalli circa 24 km e 1500 m di dislivello.",
+        "de": "Der grüne Grat über Landmannalaugar; zusammen mit Bláhnúkur und Skalli rund 24 km und 1500 Höhenmeter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#10",
+      "name": "Jezioro Frostastaðavatn",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Pętla ok. 7 km wokół jeziora w kraterze.",
+      "translations": {
+        "en": "A circuit of about 7 km around a crater lake.",
+        "it": "Un giro di circa 7 km attorno a un lago di cratere.",
+        "de": "Rundweg von rund 7 km um einen Kratersee."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-reykjavik#4",
+      "name": "Móskarðshnúkar",
+      "hub": "Reykjavík i okolice",
+      "language": "pl",
+      "source": "Mniej znana trasa w Mosfellsdalur, ok. 20 minut od stolicy.",
+      "translations": {
+        "en": "A lesser-known hike in Mosfellsdalur, about 20 minutes from the capital.",
+        "it": "Un'escursione meno nota a Mosfellsdalur, a circa 20 minuti dalla capitale.",
+        "de": "Weniger bekannte Wanderung im Mosfellsdalur, rund 20 Minuten von der Hauptstadt entfernt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-reykjavik#5",
+      "name": "Keilir",
+      "hub": "Reykjavík i okolice",
+      "language": "pl",
+      "source": "Ok. 7 km na wyraźnie widoczny stożek na Reykjanesie, najlepiej od czerwca do sierpnia.",
+      "translations": {
+        "en": "About 7 km to a pointed cone that stands out on the Reykjanes peninsula, best from June to August.",
+        "it": "Circa 7 km fino a un cono appuntito che spicca sulla penisola di Reykjanes, meglio da giugno ad agosto.",
+        "de": "Rund 7 km zu einem markanten Kegel auf der Halbinsel Reykjanes, am besten von Juni bis August."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-reykjavik#6",
+      "name": "Akrafjall",
+      "hub": "Reykjavík i okolice",
+      "language": "pl",
+      "source": "Krótka, niezbyt długa wycieczka na górę blisko stolicy.",
+      "translations": {
+        "en": "A short hike up a mountain close to the capital.",
+        "it": "Una breve escursione su una montagna vicina alla capitale.",
+        "de": "Kurze Wanderung auf einen Berg nahe der Hauptstadt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-glymur#1",
+      "name": "Þvottahellir",
+      "hub": "Glymur",
+      "language": "pl",
+      "source": "Jaskinia Pralnia na szlaku do Glymur, jeden z punktów trasy.",
+      "translations": {
+        "en": "The \"Washing Cave\" on the trail to Glymur, one of the points along the route.",
+        "it": "La «Grotta del Bucato» lungo il sentiero per Glymur, uno dei punti del percorso.",
+        "de": "Die „Waschhöhle“ auf dem Weg zum Glymur, einer der Punkte der Route."
+      }
     }
   ]
 }
