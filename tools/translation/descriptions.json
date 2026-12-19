@@ -3268,19 +3268,6 @@
     },
     {
       "type": "trail",
-      "id": "h-seceda#0",
-      "name": "Seceda: granią",
-      "hub": "Ortisei i Seceda",
-      "language": "pl",
-      "source": "Grań w masywie Odle, znana z wielu zdjęć z charakterystyczną skalną ścianą opadającą ku dolinie. Idzie się wśród turni i łąk, można dojechać kolejką z Ortisei.",
-      "translations": {
-        "en": "A ridge in the Odle/Geisler range known for many photographs of its distinctive rock wall dropping into the valley. The path runs among peaks and meadows; it can be reached by cable car from Ortisei.",
-        "it": "Una cresta del gruppo delle Odle, nota per le fotografie della caratteristica parete rocciosa che precipita verso la valle. Si cammina tra guglie e prati; da Ortisei si può salire in funivia.",
-        "de": "Der Grat im Geisler-Massiv ist für viele Fotos der markanten, zum Tal abfallenden Felswand bekannt. Der Weg führt zwischen Felstürmen und Wiesen hindurch; von St. Ulrich kann man mit der Seilbahn hinauffahren."
-      }
-    },
-    {
-      "type": "trail",
       "id": "h-seceda#1",
       "name": "Seceda – Troier Hütte",
       "hub": "Ortisei i Seceda",
