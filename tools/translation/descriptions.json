@@ -31838,6 +31838,123 @@
         "it": "La «Grotta del Bucato» lungo il sentiero per Glymur, uno dei punti del percorso.",
         "de": "Die „Waschhöhle“ auf dem Weg zum Glymur, einer der Punkte der Route."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-queenstown#5",
+      "name": "Tiki Trail",
+      "hub": "Queenstown",
+      "language": "pl",
+      "source": "Stroma ścieżka z centrum miasta na Bob's Peak, alternatywa dla gondoli.",
+      "translations": {
+        "en": "A steep path from town up to Bob's Peak, an alternative to the gondola.",
+        "it": "Un sentiero ripido dal paese fino a Bob's Peak, alternativa alla gondola.",
+        "de": "Steiler Pfad vom Ort hinauf zum Bob's Peak, Alternative zur Gondel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-queenstown#6",
+      "name": "Moke Lake – pętla",
+      "hub": "Queenstown",
+      "language": "pl",
+      "source": "Spokojna pętla wokół jeziora w górach nad Queenstown.",
+      "translations": {
+        "en": "A calm loop around a lake in the hills above Queenstown.",
+        "it": "Un tranquillo anello attorno a un lago sulle alture sopra Queenstown.",
+        "de": "Ruhige Runde um einen See in den Bergen über Queenstown."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-queenstown#7",
+      "name": "Deer Park Heights",
+      "hub": "Queenstown",
+      "language": "pl",
+      "source": "Krótka wycieczka na punkt widokowy nad Queenstown i Kingston.",
+      "translations": {
+        "en": "A short walk to a viewpoint over Queenstown and Kingston.",
+        "it": "Una breve passeggiata fino a un punto panoramico su Queenstown e Kingston.",
+        "de": "Kurzer Weg zu einem Aussichtspunkt über Queenstown und Kingston."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-milford#8",
+      "name": "Rainbow Reach – Moturau Hut",
+      "hub": "Fiordland",
+      "language": "pl",
+      "source": "Łatwy odcinek Kepler Track wzdłuż jeziora Manapouri i przez mokradła.",
+      "translations": {
+        "en": "An easy section of the Kepler Track along Lake Manapouri and through wetlands.",
+        "it": "Un tratto facile del Kepler Track lungo il lago Manapouri e attraverso zone umide.",
+        "de": "Leichter Abschnitt des Kepler Track am Lake Manapouri entlang und durch Feuchtgebiete."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-milford#9",
+      "name": "Lake Gunn Nature Walk",
+      "hub": "Fiordland",
+      "language": "pl",
+      "source": "Krótka, łatwa pętla przy Milford Road, dobra jako szybki przystanek.",
+      "translations": {
+        "en": "A short, easy loop by the Milford Road, good as a quick stop.",
+        "it": "Un breve e facile anello lungo la Milford Road, ideale come sosta veloce.",
+        "de": "Kurze, leichte Runde an der Milford Road, gut als kurzer Stopp."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-milford#10",
+      "name": "Hidden Lakes (Te Anau)",
+      "hub": "Fiordland",
+      "language": "pl",
+      "source": "Spokojna ścieżka do małych jezior po drugiej stronie jeziora Te Anau.",
+      "translations": {
+        "en": "A quiet trail to small lakes across Lake Te Anau.",
+        "it": "Un tranquillo sentiero verso piccoli laghi dall'altra parte del lago Te Anau.",
+        "de": "Ruhiger Pfad zu kleinen Seen auf der anderen Seite des Lake Te Anau."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-taranaki#4",
+      "name": "Pouakai Tarns (Mangorei Track)",
+      "hub": "Góra Taranaki",
+      "language": "pl",
+      "source": "Szlak przez „goblinowy” las do górskiego stawu, w którym przy dobrej pogodzie odbija się góra Taranaki.",
+      "translations": {
+        "en": "A trail through goblin forest to an alpine tarn that reflects Mount Taranaki on a clear day.",
+        "it": "Un sentiero nella foresta dei folletti fino a un laghetto alpino che riflette il monte Taranaki nelle giornate limpide.",
+        "de": "Weg durch Kobold-Wald zu einem Bergsee, in dem sich der Mount Taranaki bei klarem Wetter spiegelt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-tarawera#1",
+      "name": "Tarawera Trail",
+      "hub": "Tarawera Falls",
+      "language": "pl",
+      "source": "Spacer brzegiem jeziora z parkingu Te Wairoa do naturalnych gorących basenów.",
+      "translations": {
+        "en": "A lakeside walk from the Te Wairoa car park to natural hot pools.",
+        "it": "Una passeggiata lungo il lago dal parcheggio di Te Wairoa fino a piscine termali naturali.",
+        "de": "Uferweg vom Parkplatz Te Wairoa zu natürlichen heißen Becken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-rotorua#3",
+      "name": "Kuirau Park",
+      "hub": "Rotorua i Waikite",
+      "language": "pl",
+      "source": "Park w centrum Rotorua z parującym jeziorem w kraterze, gorącymi źródłami i darmową kąpielą stóp.",
+      "translations": {
+        "en": "A park in the middle of Rotorua with a steaming crater lake, hot springs and a free foot bath.",
+        "it": "Un parco nel centro di Rotorua con un lago di cratere fumante, sorgenti calde e un bagno termale gratuito per i piedi.",
+        "de": "Park mitten in Rotorua mit dampfendem Kratersee, heißen Quellen und kostenlosem Fußbad."
+      }
     }
   ]
 }
