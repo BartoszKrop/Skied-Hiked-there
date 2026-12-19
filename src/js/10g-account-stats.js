@@ -409,7 +409,7 @@ function renderStats() {
         ["kmavg", "Najwyższa średnia km dziennie"],
         ["fast", "Najszybsze dni"],
         ["country", "Według kraju"],
-        ["year", "Wizyty według roku"],
+        ["year", W ? "Wyjazdy według roku" : "Wizyty według roku"],
         ["groups", "Grupy (domeny narciarskie)"],
         ["cprog", "Postęp w krajach"],
         ["plr", "Polskie ośrodki"]
@@ -475,13 +475,20 @@ function renderStats() {
       by[c].m += W ? r.k : hd(r);
     }
   });
-  const years = {};
+  const years = {},
+    tm = W ? tripMap(visits) : null /* wyjazd w kilku ośrodkach liczy się raz (10k) */,
+    ysT = {};
+  let tseq = 0;
+  const tkey = st => (tm.has(st) ? "t" + tm.get(st) : "s" + tseq++);
   vis.forEach(r => {
     const seen = new Set();
     visits[r.id].stays.forEach(st => {
       const k = st.y || "bez roku";
-      if (W) years[k] = (years[k] || 0) + 1;
-      else if (!seen.has(k)) {
+      if (W) {
+        const q = (ysT[k] = ysT[k] || new Set());
+        q.add(tkey(st));
+        years[k] = q.size;
+      } else if (!seen.has(k)) {
         seen.add(k);
         years[k] = (years[k] || 0) + 1;
       }
@@ -504,9 +511,10 @@ function renderStats() {
           seNoY++;
           return;
         }
-        const o = SE[s] || (SE[s] = { p: {}, n: 0, d: 0, km: 0 });
+        const o = SE[s] || (SE[s] = { p: {}, t: new Set(), n: 0, d: 0, km: 0 });
         (o.p[r.id] = o.p[r.id] || []).push(x);
-        o.n++;
+        o.t.add(tkey(x));
+        o.n = o.t.size;
         o.d += +x.d || 0;
         o.km += +x.km || 0;
       })
@@ -522,7 +530,7 @@ function renderStats() {
       anyK = all.some(k => SE[k].km > 0),
       nc = 3 + (anyD ? 1 : 0) + (anyK ? 1 : 0);
     if (!ks.length) return `<div class="sub">Brak danych. Dodaj wizyty z rokiem (i najlepiej miesiącem), a zobaczysz je pogrupowane w sezony.</div>`;
-    return `<table><tr><th>Sezon</th><th class="r">Ośrodki</th><th class="r">Wizyty</th>${anyD ? `<th class="r">Dni</th>` : ""}${anyK ? `<th class="r">Km</th>` : ""}</tr>${ks
+    return `<table><tr><th>Sezon</th><th class="r">Ośrodki</th><th class="r">Wyjazdy</th>${anyD ? `<th class="r">Dni</th>` : ""}${anyK ? `<th class="r">Km</th>` : ""}</tr>${ks
       .map(s => {
         const o = SE[s],
           ids = Object.keys(o.p),
@@ -697,13 +705,13 @@ function renderStats() {
     );
   else if (pick === "year")
     rankBody = tb(
-      ["Rok", W ? "Wizyty" : "Miejsca"],
+      ["Rok", W ? "Wyjazdy" : "Miejsca"],
       Object.keys(years)
         .sort()
         .reverse()
         .map(
           y =>
-            `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y], "wizyta", "wizyty", "wizyt") : plur(years[y], "miejsce", "miejsca", "miejsc")}</td></tr>`
+            `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y], "wyjazd", "wyjazdy", "wyjazdów") : plur(years[y], "miejsce", "miejsca", "miejsc")}</td></tr>`
         )
     );
   if (com) {

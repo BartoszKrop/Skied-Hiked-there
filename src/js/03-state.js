@@ -83,6 +83,8 @@ function stayKeep(x, o) {
     o.km = +x.km || 0;
     o.vm = x.vm == null ? null : +x.vm;
     if (x.pre) o.pre = x.pre; // wpis ręczny sprzed importu (do cofnięcia)
+    if (x.tj) o.tj = 1; // wyjazd: wymuszone połączenie z poprzednim (też z innego ośrodka)
+    if (x.tn) o.tn = 1; // wyjazd: wymuszony osobny wyjazd mimo dni z rzędu
   } else {
     if (+x.km > 0) o.km = Math.round(Math.min(99999, +x.km) * 10) / 10;
     if (+x.vm > 0) o.vm = Math.round(Math.min(250, +x.vm) * 10) / 10;
