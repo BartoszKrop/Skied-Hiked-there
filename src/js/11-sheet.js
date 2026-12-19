@@ -1502,39 +1502,44 @@ function trvPhotoList(key, ll, names, top) {
     [trvLead(en), 90],
     [trvCat(pl, en), 70],
     ...names.map(n => [trvFiles("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(`nearcoord:3km,${lat},${lon} "${n}"`)), 50]),
-    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0],
-    /* odludne miejsca: zdjęcia bywają oznaczone kilka km od szlaku (jezioro z brzegu, dolina z drogi); idą na koniec paska */
-    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=4000&ggslimit=40&ggscoord=${lat}%7C${lon}`), -40]
+    [trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=600&ggslimit=50&ggscoord=${lat}%7C${lon}`), 0]
   ];
   if (top.length) asks.push([trvFiles("titles=" + encodeURIComponent(top.join("|"))), 1000]);
-  const p = Promise.allSettled(asks.map(a => a[0])).then(res => {
-    const seen = new Map();
-    res.forEach((r, q) => {
-      if (r.status !== "fulfilled") return;
-      r.value.forEach((pg, k) => {
-        const x = (pg.imageinfo || [])[0];
-        if (!x || x.mime !== "image/jpeg" || !x.thumburl) return;
-        const m = x.extmetadata || {},
-          cats = (m.Categories && m.Categories.value) || "";
-        if (asks[q][1] < 1000 && TRVPH_JUNK.test(`${pg.title} ${cats}`.replace(/[_|]/g, " "))) return;
-        const score =
-          asks[q][1] +
-          (x.width > x.height ? 20 : 0) +
-          (/\b(views?|panoramas?|landscapes?|mountains?|lakes?|waterfalls?|valleys?|peaks?|summits?)\b/i.test(cats) ? 10 : 0) -
-          k / 10;
-        const old = seen.get(pg.title);
-        if (old && old.score >= score) return;
-        const author = plain(m.Artist && m.Artist.value);
-        seen.set(pg.title, {
-          t: pg.title,
-          score,
-          author,
-          src: x.thumburl,
-          page: x.descriptionurl,
-          by: [author, plain(m.LicenseShortName && m.LicenseShortName.value)].filter(Boolean).join(" · ")
-        });
+  const seen = new Map();
+  const put = (value, w) =>
+    value.forEach((pg, k) => {
+      const x = (pg.imageinfo || [])[0];
+      if (!x || x.mime !== "image/jpeg" || !x.thumburl) return;
+      const m = x.extmetadata || {},
+        cats = (m.Categories && m.Categories.value) || "";
+      if (w < 1000 && TRVPH_JUNK.test(`${pg.title} ${cats}`.replace(/[_|]/g, " "))) return;
+      const score =
+        w +
+        (x.width > x.height ? 20 : 0) +
+        (/\b(views?|panoramas?|landscapes?|mountains?|lakes?|waterfalls?|valleys?|peaks?|summits?)\b/i.test(cats) ? 10 : 0) -
+        k / 10;
+      const old = seen.get(pg.title);
+      if (old && old.score >= score) return;
+      const author = plain(m.Artist && m.Artist.value);
+      seen.set(pg.title, {
+        t: pg.title,
+        score,
+        author,
+        src: x.thumburl,
+        page: x.descriptionurl,
+        by: [author, plain(m.LicenseShortName && m.LicenseShortName.value)].filter(Boolean).join(" · ")
       });
     });
+  const p = Promise.allSettled(asks.map(a => a[0])).then(async res => {
+    res.forEach((r, q) => r.status === "fulfilled" && put(r.value, asks[q][1]));
+    /* odludne miejsca (Kirgistan, NZ): zdjęcia bywają oznaczone kilka km od szlaku; szersze szukanie (4 km) tylko gdy bliskich zdjęć jest mało, wyniki na koniec paska */
+    if (seen.size < 4) {
+      try {
+        put(await trvFiles(`generator=geosearch&ggsnamespace=6&ggsradius=4000&ggslimit=40&ggscoord=${lat}%7C${lon}`), -40);
+      } catch (e) {
+        res.push({ status: "rejected" });
+      }
+    }
     const full = res.every(r => r.status === "fulfilled");
     if (!full) TRVPH.delete(key);
     return { list: [...seen.values()].sort((a, b) => b.score - a.score), full };
