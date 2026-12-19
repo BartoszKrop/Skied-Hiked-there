@@ -835,5 +835,21 @@ const DS_EN = {
   "h-at-otscher": "A Lower Austrian icon: the Ötscher mountain, the Tormäuer gorges and alpine huts with views of the Hochschwab and the Dürrenstein.",
   "h-at-ramsau-dachstein": "A sunny terrace beneath the Dachstein south face with five huts in one day and the Spiegelsee.",
   "h-at-fieberbrunn": "The Pillerseetal valley with the Wildseeloder peak, the Wildsee lake and a hut on the ridge above Fieberbrunn.",
-  "h-at-schwaz-tuxer": "The green ridges of the Tux Alps above the Inn valley, with the classic hike up the Kellerjoch."
+  "h-at-schwaz-tuxer": "The green ridges of the Tux Alps above the Inn valley, with the classic hike up the Kellerjoch.",
+  "h-si-pohorje": "A forested range above Maribor with peat bogs, small lakes and the Šumik waterfall.",
+  "h-si-skocjan": "A karst region in western Slovenia with the UNESCO-listed Škocjan Caves.",
+  "h-no-bremanger": "The island of Bremangerlandet with Hornelen, one of Europe's highest sea cliffs.",
+  "h-no-gaustatoppen": "The highest summit in Telemark, visible from a large part of southern Norway.",
+  "h-no-stetind": "A granite peak above the Tysfjord, chosen as Norway's national mountain.",
+  "h-nz-heaphy": "Kahurangi National Park with the Heaphy Track, the longest Great Walk done on foot.",
+  "h-nz-waikaremoana": "A mountain lake in Te Urewera on the North Island with a Great Walk around its shore.",
+  "h-nz-marlborough": "A maze of sounds in the north of the South Island with the Queen Charlotte Track.",
+  "h-nz-hump-ridge": "The south coast of Fiordland with a track between the sea and the ridge.",
+  "h-ca-robson": "The highest peak of the Canadian Rockies and a lake where glaciers calve into the water.",
+  "h-ca-kootenay": "Kootenay National Park with the multi-day Rockwall Trail beneath a limestone wall.",
+  "h-ca-killarney": "A provincial park on Georgian Bay with white quartzite ridges and lakes.",
+  "h-ca-fundy": "The Bay of Fundy with some of the world's largest tides, cliffs and forest.",
+  "h-us-katahdin": "Maine's highest mountain and the northern end of the Appalachian Trail.",
+  "h-us-timpanogos": "A peak above Utah Valley with a rock glacier and flower meadows.",
+  "h-is-east": "The Egilsstaðir region with a tall waterfall and a canyon of basalt columns."
 };

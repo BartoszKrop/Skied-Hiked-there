@@ -27,7 +27,15 @@ function hkZoom() {
   }
   /* zoom, przy którym 80% punktów huba mieści się na szerokość ekranu, z zapasem */
   const z = Math.log2((40075 * Math.cos((r.y * Math.PI) / 180) * w) / (512 * 2 * Math.max(km, 1))) - 1.3;
-  return Math.min(9.4, Math.max(8, z));
+  /* gęstość: im dalej do najbliższego innego huba z szlakami (duże kraje: Kanada, USA, Norwegia, Nowa Zelandia, Kirgistan), tym wcześniej kropki rozchodzą się w szlaki; w gęstych Alpach dolny próg zostaje 8 */
+  let nn = 1e9;
+  const kx = Math.cos((r.y * Math.PI) / 180);
+  dots.forEach(d => {
+    if (d.r === r || !d.r.hikes || !d.r.hikes.length) return;
+    nn = Math.min(nn, Math.hypot((d.r.x - r.x) * kx, d.r.y - r.y) * 111);
+  });
+  const floor = nn >= 250 ? 6.5 : nn >= 120 ? 7.2 : nn >= 60 ? 7.7 : 8;
+  return Math.min(9.4, Math.max(floor, z));
 }
 /* Od progu szczegółowy podkład w kolorach sezonu; latem do tego pinezki szlaków, zimą na wierzchu własne trasy (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */

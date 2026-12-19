@@ -27850,6 +27850,900 @@
         "it": "Le tappe carinziane dell'Alpe-Adria-Trail partono sotto la Pasterze e scendono lungo la Mölltal fino a Gmünd.",
         "de": "Die Kärntner Etappen des Alpe-Adria-Trails beginnen unterhalb der Pasterze und führen durchs Mölltal nach Gmünd."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-si-pohorje",
+      "name": "Pohorje i Rogla",
+      "language": "pl",
+      "source": "Zalesione pasmo nad Mariborem z torfowiskami, jeziorkami i wodospadem Šumik.",
+      "translations": {
+        "en": "A forested range above Maribor with peat bogs, small lakes and the Šumik waterfall.",
+        "it": "Una catena boscosa sopra Maribor con torbiere, laghetti e la cascata Šumik.",
+        "de": "Bewaldetes Gebirge oberhalb von Maribor mit Mooren, kleinen Seen und dem Šumik-Wasserfall."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-si-pohorje#0",
+      "name": "Lovrenška jezera (Jeziora Lovrenc)",
+      "hub": "Pohorje i Rogla",
+      "language": "pl",
+      "source": "Pętla od Rogli do torfowiskowych jeziorek Lovrenc, ok. 8 km, z wieżą widokową.",
+      "translations": {
+        "en": "A loop from Rogla to the peat-bog Lovrenc Lakes, about 8 km, with a lookout tower.",
+        "it": "Un anello da Rogla ai laghetti di torbiera di Lovrenc, circa 8 km, con torre panoramica.",
+        "de": "Runde von Rogla zu den Moorseen Lovrenc, rund 8 km, mit Aussichtsturm."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-si-pohorje#1",
+      "name": "Wodospad Šumik",
+      "hub": "Pohorje i Rogla",
+      "language": "pl",
+      "source": "Krótki spacer leśną ścieżką do jednego z największych wodospadów Pohorja.",
+      "translations": {
+        "en": "A short forest walk to one of the largest waterfalls of the Pohorje.",
+        "it": "Una breve passeggiata nel bosco a una delle cascate più grandi del Pohorje.",
+        "de": "Kurzer Waldspaziergang zu einem der größten Wasserfälle des Pohorje."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-si-skocjan",
+      "name": "Škocjan i Kras",
+      "language": "pl",
+      "source": "Krasowy region na zachodzie Słowenii z jaskiniami Škocjan wpisanymi na listę UNESCO.",
+      "translations": {
+        "en": "A karst region in western Slovenia with the UNESCO-listed Škocjan Caves.",
+        "it": "Una regione carsica nella Slovenia occidentale con le grotte di Škocjan, patrimonio UNESCO.",
+        "de": "Karstregion im Westen Sloweniens mit den UNESCO-geschützten Höhlen von Škocjan."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-si-skocjan#0",
+      "name": "Jaskinie Škocjan",
+      "hub": "Škocjan i Kras",
+      "language": "pl",
+      "source": "Podziemny kanion rzeki Reka i jeden z najsłynniejszych systemów jaskiń w Europie, wpisany na listę UNESCO.",
+      "translations": {
+        "en": "The underground canyon of the Reka river and one of Europe's best-known cave systems, a UNESCO site.",
+        "it": "Il canyon sotterraneo del fiume Reka e uno dei sistemi di grotte più noti d'Europa, sito UNESCO.",
+        "de": "Der unterirdische Canyon der Reka und eines der bekanntesten Höhlensysteme Europas, UNESCO-Welterbe."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-bremanger",
+      "name": "Hornelen i Bremanger",
+      "language": "pl",
+      "source": "Wyspa Bremangerlandet z Hornelen, jednym z najwyższych klifów morskich w Europie.",
+      "translations": {
+        "en": "The island of Bremangerlandet with Hornelen, one of Europe's highest sea cliffs.",
+        "it": "L'isola di Bremangerlandet con Hornelen, una delle scogliere marine più alte d'Europa.",
+        "de": "Die Insel Bremangerlandet mit dem Hornelen, einer der höchsten Meeresklippen Europas."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-bremanger#0",
+      "name": "Hornelen",
+      "hub": "Hornelen i Bremanger",
+      "language": "pl",
+      "source": "Stroma ściana nad morzem uznawana za jeden z najwyższych klifów morskich Europy, z widokiem na wyspy i fiordy.",
+      "translations": {
+        "en": "A sheer wall above the sea regarded as one of Europe's highest sea cliffs, with views of islands and fjords.",
+        "it": "Una parete a picco sul mare, considerata una delle scogliere marine più alte d'Europa, con vista su isole e fiordi.",
+        "de": "Steile Wand über dem Meer, eine der höchsten Meeresklippen Europas, mit Blick auf Inseln und Fjorde."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-gaustatoppen",
+      "name": "Gaustatoppen",
+      "language": "pl",
+      "source": "Najwyższy szczyt Telemarku, widoczny z dużej części południowej Norwegii.",
+      "translations": {
+        "en": "The highest summit in Telemark, visible from a large part of southern Norway.",
+        "it": "La vetta più alta del Telemark, visibile da gran parte della Norvegia meridionale.",
+        "de": "Der höchste Gipfel Telemarks, von weiten Teilen Südnorwegens aus sichtbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-gaustatoppen#0",
+      "name": "Gaustatoppen (1883 m)",
+      "hub": "Gaustatoppen",
+      "language": "pl",
+      "source": "Klasyczne wejście na najwyższy szczyt Telemarku z panoramą sięgającą części południowej Norwegii.",
+      "translations": {
+        "en": "The classic climb to the highest summit in Telemark, with a panorama over much of southern Norway.",
+        "it": "La classica salita alla vetta più alta del Telemark, con panorama su gran parte della Norvegia meridionale.",
+        "de": "Der klassische Aufstieg auf den höchsten Gipfel Telemarks mit Rundblick über weite Teile Südnorwegens."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-no-stetind",
+      "name": "Stetind i Tysfjord",
+      "language": "pl",
+      "source": "Granitowy szczyt nad Tysfjordem, wybrany narodową górą Norwegii.",
+      "translations": {
+        "en": "A granite peak above the Tysfjord, chosen as Norway's national mountain.",
+        "it": "Una vetta granitica sopra il Tysfjord, scelta come montagna nazionale della Norvegia.",
+        "de": "Granitgipfel über dem Tysfjord, zum Nationalberg Norwegens gewählt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-stetind#0",
+      "name": "Stetind",
+      "hub": "Stetind i Tysfjord",
+      "language": "pl",
+      "source": "Obelisk z granitu o niemal pionowych ścianach, uznany za narodową górę Norwegii. Wejście wymaga doświadczenia.",
+      "translations": {
+        "en": "A granite obelisk with near-vertical walls, named Norway's national mountain. The ascent calls for experience.",
+        "it": "Un obelisco di granito con pareti quasi verticali, nominato montagna nazionale della Norvegia. La salita richiede esperienza.",
+        "de": "Granitobelisk mit fast senkrechten Wänden, zum Nationalberg Norwegens gewählt. Der Aufstieg verlangt Erfahrung."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-nz-heaphy",
+      "name": "Heaphy Track i Kahurangi",
+      "language": "pl",
+      "source": "Park Narodowy Kahurangi z najdłuższym Great Walk na nogach, Heaphy Track.",
+      "translations": {
+        "en": "Kahurangi National Park with the Heaphy Track, the longest Great Walk done on foot.",
+        "it": "Il Parco Nazionale Kahurangi con l'Heaphy Track, il più lungo dei Great Walk da fare a piedi.",
+        "de": "Kahurangi-Nationalpark mit dem Heaphy Track, dem längsten zu Fuß begehbaren Great Walk."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-heaphy#0",
+      "name": "Heaphy Track",
+      "hub": "Heaphy Track i Kahurangi",
+      "language": "pl",
+      "source": "Najdłuższy z Great Walks (ok. 78 km), od gór przez wysokie płaskowyże po dziką zachodnią plażę.",
+      "translations": {
+        "en": "The longest of the Great Walks (about 78 km), from the mountains over high tablelands to a wild west-coast beach.",
+        "it": "Il più lungo dei Great Walk (circa 78 km), dalle montagne agli altopiani fino a una selvaggia spiaggia della costa occidentale.",
+        "de": "Der längste der Great Walks (rund 78 km), von den Bergen über Hochebenen bis an den wilden Strand der Westküste."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-nz-waikaremoana",
+      "name": "Lake Waikaremoana",
+      "language": "pl",
+      "source": "Górskie jezioro w Te Urewera na Wyspie Północnej z Great Walk dookoła.",
+      "translations": {
+        "en": "A mountain lake in Te Urewera on the North Island with a Great Walk around its shore.",
+        "it": "Un lago di montagna nel Te Urewera, sull'Isola del Nord, con un Great Walk lungo le sue rive.",
+        "de": "Bergsee in Te Urewera auf der Nordinsel mit einem Great Walk rund um das Ufer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-waikaremoana#0",
+      "name": "Lake Waikaremoana Great Walk",
+      "hub": "Lake Waikaremoana",
+      "language": "pl",
+      "source": "Wielodniowy szlak brzegiem jeziora w lasach Te Urewera, z noclegami w schroniskach DOC.",
+      "translations": {
+        "en": "A multi-day track along the lake shore through the Te Urewera forests, with DOC huts for the night.",
+        "it": "Un cammino di più giorni lungo le rive del lago nelle foreste del Te Urewera, con rifugi DOC per la notte.",
+        "de": "Mehrtägiger Weg am Seeufer durch die Wälder von Te Urewera, mit DOC-Hütten zum Übernachten."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-nz-marlborough",
+      "name": "Marlborough Sounds",
+      "language": "pl",
+      "source": "Labirynt zatok na północy Wyspy Południowej z Queen Charlotte Track.",
+      "translations": {
+        "en": "A maze of sounds in the north of the South Island with the Queen Charlotte Track.",
+        "it": "Un labirinto di insenature a nord dell'Isola del Sud con il Queen Charlotte Track.",
+        "de": "Ein Labyrinth aus Meeresarmen im Norden der Südinsel mit dem Queen Charlotte Track."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-marlborough#0",
+      "name": "Queen Charlotte Track",
+      "hub": "Marlborough Sounds",
+      "language": "pl",
+      "source": "Ok. 70 km grzbietami i zatokami Marlborough Sounds, z transportem łodzią do początku i z noclegami po drodze.",
+      "translations": {
+        "en": "About 70 km along the ridges and bays of the Marlborough Sounds, with boat transport to the start and lodging on the way.",
+        "it": "Circa 70 km lungo i crinali e le baie dei Marlborough Sounds, con trasporto in barca all'inizio e alloggi lungo il percorso.",
+        "de": "Rund 70 km über Kämme und Buchten der Marlborough Sounds, mit Bootstransfer zum Start und Unterkünften unterwegs."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-nz-hump-ridge",
+      "name": "Humpridge Track",
+      "language": "pl",
+      "source": "Południowe wybrzeże Fiordlandu z całą trasą między morzem a grzbietem.",
+      "translations": {
+        "en": "The south coast of Fiordland with a track between the sea and the ridge.",
+        "it": "La costa meridionale del Fiordland con un percorso tra il mare e la cresta.",
+        "de": "Die Südküste von Fiordland mit einem Weg zwischen Meer und Bergrücken."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-hump-ridge#0",
+      "name": "Humpridge Track",
+      "hub": "Humpridge Track",
+      "language": "pl",
+      "source": "Trzydniowy szlak na południowym wybrzeżu Fiordlandu: plaże, lasy, wiadukty i grzbiet z widokami.",
+      "translations": {
+        "en": "A three-day track on Fiordland's south coast: beaches, forest, historic viaducts and a ridge with views.",
+        "it": "Un percorso di tre giorni sulla costa meridionale del Fiordland: spiagge, foreste, viadotti storici e una cresta panoramica.",
+        "de": "Dreitägiger Weg an der Südküste von Fiordland: Strände, Wald, historische Viadukte und ein Kamm mit Aussicht."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-ca-robson",
+      "name": "Mount Robson i Berg Lake",
+      "language": "pl",
+      "source": "Najwyższy szczyt Kanadyjskich Gór Skalistych i jezioro z lodowcami spadającymi do wody.",
+      "translations": {
+        "en": "The highest peak of the Canadian Rockies and a lake where glaciers calve into the water.",
+        "it": "La vetta più alta delle Montagne Rocciose canadesi e un lago dove i ghiacciai si staccano nell'acqua.",
+        "de": "Der höchste Gipfel der Kanadischen Rocky Mountains und ein See, in den Gletscher kalben."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-robson#0",
+      "name": "Berg Lake Trail",
+      "hub": "Mount Robson i Berg Lake",
+      "language": "pl",
+      "source": "Ok. 42 km tam i z powrotem do turkusowego Berg Lake pod Mount Robson, przez Kinney Lake i wodospady. Potrzebne rezerwacje na nocleg.",
+      "translations": {
+        "en": "About 42 km return to the turquoise Berg Lake beneath Mount Robson, past Kinney Lake and waterfalls. Overnight stays need a reservation.",
+        "it": "Circa 42 km andata e ritorno fino al turchese Berg Lake sotto il Mount Robson, oltre il Kinney Lake e le cascate. I pernottamenti richiedono prenotazione.",
+        "de": "Rund 42 km hin und zurück zum türkisfarbenen Berg Lake unter dem Mount Robson, vorbei am Kinney Lake und an Wasserfällen. Übernachtungen müssen reserviert werden."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-ca-kootenay",
+      "name": "Kootenay i Rockwall",
+      "language": "pl",
+      "source": "Park Narodowy Kootenay z kilkudniowym Rockwall Trail pod wapienną ścianą.",
+      "translations": {
+        "en": "Kootenay National Park with the multi-day Rockwall Trail beneath a limestone wall.",
+        "it": "Il Parco Nazionale Kootenay con il Rockwall Trail di più giorni sotto una parete calcarea.",
+        "de": "Kootenay-Nationalpark mit dem mehrtägigen Rockwall Trail unter einer Kalksteinwand."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-kootenay#0",
+      "name": "Rockwall Trail",
+      "hub": "Kootenay i Rockwall",
+      "language": "pl",
+      "source": "Wielodniowa trasa pod Rockwall, wapienną ścianą z wodospadami, łąkami i jeziorami. Uznawana za jedną z najlepszych w Górach Skalistych.",
+      "translations": {
+        "en": "A multi-day route beneath the Rockwall, a limestone cliff with waterfalls, meadows and lakes. Regarded as among the best in the Rockies.",
+        "it": "Un percorso di più giorni sotto la Rockwall, una parete calcarea con cascate, prati e laghi. Considerato tra i migliori delle Rocciose.",
+        "de": "Mehrtägige Route unter der Rockwall, einer Kalkwand mit Wasserfällen, Wiesen und Seen. Gilt als eine der besten in den Rockies."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-ca-killarney",
+      "name": "Killarney",
+      "language": "pl",
+      "source": "Park prowincjalny nad Zatoką Georgiańską z białymi kwarcytowymi grzbietami i jeziorami.",
+      "translations": {
+        "en": "A provincial park on Georgian Bay with white quartzite ridges and lakes.",
+        "it": "Un parco provinciale sulla Georgian Bay con creste di quarzite bianca e laghi.",
+        "de": "Provinzpark an der Georgian Bay mit weißen Quarzitkämmen und Seen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-killarney#0",
+      "name": "La Cloche Silhouette Trail",
+      "hub": "Killarney",
+      "language": "pl",
+      "source": "Pętla przez białe kwarcytowe grzbiety La Cloche i jeziora w parku Killarney.",
+      "translations": {
+        "en": "A loop over the white quartzite ridges of the La Cloche range and lakes in Killarney.",
+        "it": "Un anello sulle bianche creste di quarzite dei La Cloche e sui laghi nel parco di Killarney.",
+        "de": "Runde über die weißen Quarzitkämme der La Cloche Mountains und Seen im Killarney-Park."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-ca-fundy",
+      "name": "Fundy",
+      "language": "pl",
+      "source": "Zatoka Fundy z największymi pływami świata, klifami i lasami.",
+      "translations": {
+        "en": "The Bay of Fundy with some of the world's largest tides, cliffs and forest.",
+        "it": "La Baia di Fundy con le maree più alte del mondo, scogliere e foreste.",
+        "de": "Die Bay of Fundy mit den größten Gezeiten der Welt, Klippen und Wald."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-fundy#0",
+      "name": "Fundy Footpath",
+      "hub": "Fundy",
+      "language": "pl",
+      "source": "Trudny kilkudniowy szlak wybrzeżem Zatoki Fundy, z brodami przez potoki zależnymi od pływów.",
+      "translations": {
+        "en": "A demanding multi-day trail along the Bay of Fundy coast, with stream crossings that depend on the tide.",
+        "it": "Un impegnativo sentiero di più giorni lungo la costa della Baia di Fundy, con guadi di torrenti legati alla marea.",
+        "de": "Anspruchsvoller mehrtägiger Weg an der Küste der Bay of Fundy, mit gezeitenabhängigen Bachquerungen."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-us-katahdin",
+      "name": "Katahdin",
+      "language": "pl",
+      "source": "Najwyższa góra Maine i północny kraniec Appalachian Trail.",
+      "translations": {
+        "en": "Maine's highest mountain and the northern end of the Appalachian Trail.",
+        "it": "La montagna più alta del Maine e il capolinea settentrionale dell'Appalachian Trail.",
+        "de": "Der höchste Berg von Maine und das nördliche Ende des Appalachian Trail."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-katahdin#0",
+      "name": "Katahdin (Knife Edge)",
+      "hub": "Katahdin",
+      "language": "pl",
+      "source": "Wejście na najwyższą górę Maine, koniec Appalachian Trail, z wąskim skalnym grzbietem Knife Edge.",
+      "translations": {
+        "en": "The climb to Maine's highest mountain, the end of the Appalachian Trail, with the narrow Knife Edge ridge.",
+        "it": "La salita alla montagna più alta del Maine, termine dell'Appalachian Trail, con la stretta cresta Knife Edge.",
+        "de": "Aufstieg auf den höchsten Berg von Maine, das Ende des Appalachian Trail, mit dem schmalen Grat Knife Edge."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-us-timpanogos",
+      "name": "Mount Timpanogos",
+      "language": "pl",
+      "source": "Szczyt nad doliną Utah z lodowcem i łąkami pełnymi kwiatów.",
+      "translations": {
+        "en": "A peak above Utah Valley with a rock glacier and flower meadows.",
+        "it": "Una vetta sopra la Utah Valley con ghiacciaio di roccia e prati fioriti.",
+        "de": "Gipfel über dem Utah Valley mit Blockgletscher und Blumenwiesen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-timpanogos#0",
+      "name": "Mount Timpanogos",
+      "hub": "Mount Timpanogos",
+      "language": "pl",
+      "source": "Długa wycieczka na szczyt w paśmie Wasatch, z łąkami kwiatów i śnieżnymi polami.",
+      "translations": {
+        "en": "A long hike to the summit in the Wasatch Range, through wildflower meadows and snowfields.",
+        "it": "Una lunga escursione fino alla vetta nella catena dei Wasatch, tra prati fioriti e nevai.",
+        "de": "Lange Wanderung auf den Gipfel in der Wasatch Range durch Blumenwiesen und Schneefelder."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-is-east",
+      "name": "Wschodnia Islandia",
+      "language": "pl",
+      "source": "Region Egilsstaðir z wysokimi wodospadami i kanionem bazaltowych kolumn.",
+      "translations": {
+        "en": "The Egilsstaðir region with a tall waterfall and a canyon of basalt columns.",
+        "it": "La regione di Egilsstaðir con un'alta cascata e un canyon di colonne basaltiche.",
+        "de": "Die Region um Egilsstaðir mit einem hohen Wasserfall und einem Canyon aus Basaltsäulen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-east#0",
+      "name": "Hengifoss",
+      "hub": "Wschodnia Islandia",
+      "language": "pl",
+      "source": "Jeden z najwyższych wodospadów Islandii (128 m), z kolorowymi warstwami gliny i bazaltu w ścianach doliny.",
+      "translations": {
+        "en": "One of Iceland's tallest waterfalls (128 m), with coloured layers of clay and basalt in the canyon walls.",
+        "it": "Una delle cascate più alte dell'Islanda (128 m), con strati colorati di argilla e basalto nelle pareti della valle.",
+        "de": "Einer der höchsten Wasserfälle Islands (128 m), mit farbigen Lehm- und Basaltschichten in den Talwänden."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-east#1",
+      "name": "Stuðlagil",
+      "hub": "Wschodnia Islandia",
+      "language": "pl",
+      "source": "Kanion z kolumnami bazaltowymi i turkusową rzeką, ok. 9 km tam i z powrotem.",
+      "translations": {
+        "en": "A canyon of basalt columns and a turquoise river, about 9 km return.",
+        "it": "Un canyon di colonne basaltiche e un fiume turchese, circa 9 km andata e ritorno.",
+        "de": "Canyon aus Basaltsäulen mit türkisfarbenem Fluss, rund 9 km hin und zurück."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-trenta#5",
+      "name": "Soča Trail",
+      "hub": "Trenta i źródło Soczy",
+      "language": "pl",
+      "source": "Ok. 27–28 km wzdłuż szmaragdowej Soczy, od źródła w dolinie Trenta do Bovca, z możliwością podziału na etapy.",
+      "translations": {
+        "en": "About 27–28 km along the emerald Soča from its source in the Trenta valley to Bovec, easy to split into stages.",
+        "it": "Circa 27–28 km lungo lo smeraldino Soča, dalla sorgente nella valle di Trenta fino a Bovec, facile da dividere in tappe.",
+        "de": "Rund 27–28 km am smaragdgrünen Soča-Fluss entlang, von der Quelle im Trenta-Tal bis Bovec, leicht in Etappen teilbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-bled#5",
+      "name": "Juliana Trail",
+      "hub": "Bled",
+      "language": "pl",
+      "source": "Pętla ok. 270 km dookoła Alp Julijskich, od Kranjskiej Gory po Bled i Bohinj, w kilkunastu etapach.",
+      "translations": {
+        "en": "A loop of about 270 km around the Julian Alps, passing Kranjska Gora, Bled and Bohinj, in a couple of weeks of stages.",
+        "it": "Un anello di circa 270 km attorno alle Alpi Giulie, che tocca Kranjska Gora, Bled e Bohinj, in circa due settimane di tappe.",
+        "de": "Rundweg von etwa 270 km um die Julischen Alpen, an Kranjska Gora, Bled und Bohinj vorbei, in rund zwei Wochen Etappen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-logarska#2",
+      "name": "Szlak doliną Logarska",
+      "hub": "Dolina Logarska i Solčava",
+      "language": "pl",
+      "source": "Płaski, dobrze oznakowany spacer ok. 6 km przez Dolinę Logarską, dobry dla rodzin.",
+      "translations": {
+        "en": "A flat, well-marked walk of about 6 km through the Logar Valley, good for families.",
+        "it": "Una passeggiata pianeggiante e ben segnalata di circa 6 km nella Valle Logarska, adatta alle famiglie.",
+        "de": "Flacher, gut markierter Spaziergang von rund 6 km durchs Logartal, gut für Familien."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kamnik#3",
+      "name": "Grintovec (2558 m)",
+      "hub": "Velika Planina i Kamniška Bistrica",
+      "language": "pl",
+      "source": "Najwyższy szczyt Alp Kamnicko-Sawińskich, wysokogórska wycieczka z doliny Kamniška Bistrica.",
+      "translations": {
+        "en": "The highest summit of the Kamnik–Savinja Alps, a high-alpine hike from the Kamniška Bistrica valley.",
+        "it": "La vetta più alta delle Alpi di Kamnik e della Savinja, un'escursione d'alta quota dalla valle Kamniška Bistrica.",
+        "de": "Höchster Gipfel der Steiner Alpen, hochalpine Wanderung aus dem Tal Kamniška Bistrica."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-golica#4",
+      "name": "Stol (2236 m)",
+      "hub": "Golica i narcyzy",
+      "language": "pl",
+      "source": "Najwyższy szczyt słoweńskich Karawanków, klasyczna wycieczka z szerokim widokiem na Alpy Julijskie.",
+      "translations": {
+        "en": "The highest peak of the Slovenian Karawanks, a classic hike with wide views of the Julian Alps.",
+        "it": "La vetta più alta delle Caravanche slovene, un'escursione classica con ampia vista sulle Alpi Giulie.",
+        "de": "Höchster Gipfel der slowenischen Karawanken, klassische Wanderung mit weitem Blick auf die Julischen Alpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kranjska-gora#7",
+      "name": "Prisojnik (2547 m)",
+      "hub": "Kranjska Gora i Vršič",
+      "language": "pl",
+      "source": "Szczyt nad przełęczą Vršič z okazałym otworem skalnym Okno. Teren eksponowany, miejscami ubezpieczony.",
+      "translations": {
+        "en": "A peak above the Vršič pass with the striking rock window known as the Okno. Exposed terrain, partly secured.",
+        "it": "Una vetta sopra il passo Vršič con la spettacolare finestra rocciosa chiamata Okno. Terreno esposto, in parte attrezzato.",
+        "de": "Gipfel über dem Vršič-Pass mit dem markanten Felsfenster Okno. Ausgesetztes Gelände, teils versichert."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kranjska-gora#8",
+      "name": "Jalovec (2645 m)",
+      "hub": "Kranjska Gora i Vršič",
+      "language": "pl",
+      "source": "Szczyt zwany piramidą Alp Julijskich. Wymaga doświadczenia i dobrej kondycji.",
+      "translations": {
+        "en": "A peak known as the pyramid of the Julian Alps. It takes experience and good fitness.",
+        "it": "Una vetta nota come la piramide delle Alpi Giulie. Richiede esperienza e buona forma fisica.",
+        "de": "Gipfel, der als Pyramide der Julischen Alpen gilt. Verlangt Erfahrung und gute Kondition."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#10",
+      "name": "Festvågtind",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Krótkie, strome wejście nad Henningsvær z widokiem na jedną z najpiękniejszych wiosek rybackich Lofotów.",
+      "translations": {
+        "en": "A short, steep climb above Henningsvær with a view of one of Lofoten's prettiest fishing villages.",
+        "it": "Una breve e ripida salita sopra Henningsvær con vista su uno dei villaggi di pescatori più belli delle Lofoten.",
+        "de": "Kurzer, steiler Aufstieg über Henningsvær mit Blick auf eines der schönsten Fischerdörfer der Lofoten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-lofoten#11",
+      "name": "Munken",
+      "hub": "Lofoty",
+      "language": "pl",
+      "source": "Popularny szczyt na Lofotach z widokami na fiordy i ostre grzbiety.",
+      "translations": {
+        "en": "A popular summit in Lofoten with views of fjords and jagged ridges.",
+        "it": "Una vetta popolare alle Lofoten con vista su fiordi e creste frastagliate.",
+        "de": "Beliebter Gipfel auf den Lofoten mit Blick auf Fjorde und zackige Grate."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-bergen#1",
+      "name": "Fløyen",
+      "hub": "Bergen",
+      "language": "pl",
+      "source": "Szlak z centrum Bergen na wzgórze z widokiem na miasto i fiordy, kolejką linową można wrócić.",
+      "translations": {
+        "en": "A trail from central Bergen up a hill with views of the city and fjords, with a funicular for the way down.",
+        "it": "Un sentiero dal centro di Bergen su una collina con vista sulla città e sui fiordi, con la funicolare per tornare.",
+        "de": "Weg vom Zentrum Bergens auf einen Hügel mit Blick auf Stadt und Fjorde, zurück geht es mit der Standseilbahn."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-no-hardanger#1",
+      "name": "Hardangervidda",
+      "hub": "Hardanger i Folgefonna",
+      "language": "pl",
+      "source": "Największy płaskowyż górski Europy: rozległa tundra, jeziora i szlaki między schroniskami.",
+      "translations": {
+        "en": "Europe's largest mountain plateau: wide tundra, lakes and trails between huts.",
+        "it": "Il più grande altopiano montuoso d'Europa: ampia tundra, laghi e sentieri tra i rifugi.",
+        "de": "Die größte Gebirgshochfläche Europas: weite Tundra, Seen und Wege zwischen Hütten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-queenstown#4",
+      "name": "Rees–Dart Track",
+      "hub": "Queenstown",
+      "language": "pl",
+      "source": "Wielodniowa pętla przez doliny Rees i Dart pod Mount Aspiring, z przejściem przez przełęcz Rees Saddle.",
+      "translations": {
+        "en": "A multi-day circuit through the Rees and Dart valleys beneath Mount Aspiring, over Rees Saddle.",
+        "it": "Un anello di più giorni attraverso le valli Rees e Dart sotto il Mount Aspiring, oltre il Rees Saddle.",
+        "de": "Mehrtägige Runde durch das Rees- und das Dart-Tal unterhalb des Mount Aspiring, über den Rees Saddle."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-milford#5",
+      "name": "Hollyford Track",
+      "hub": "Fiordland",
+      "language": "pl",
+      "source": "Wielodniowa dolina Hollyford w Fiordlandzie, od lasów deszczowych po wybrzeże Morza Tasmana.",
+      "translations": {
+        "en": "A multi-day route through the Hollyford valley in Fiordland, from rainforest to the Tasman Sea coast.",
+        "it": "Un percorso di più giorni nella valle Hollyford nel Fiordland, dalla foresta pluviale alla costa del Mare di Tasmania.",
+        "de": "Mehrtägige Route durchs Hollyford-Tal in Fiordland, vom Regenwald bis zur Küste der Tasmansee."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-franz-josef#3",
+      "name": "Roberts Point Track",
+      "hub": "Franz Josef i Fox Glacier",
+      "language": "pl",
+      "source": "Szlak do punktu widokowego nad lodowcem Franz Josef, z mostami linowymi i stromymi odcinkami.",
+      "translations": {
+        "en": "A track to a viewpoint above Franz Josef Glacier, with swing bridges and steep sections.",
+        "it": "Un sentiero verso un punto panoramico sopra il ghiacciaio Franz Josef, con ponti sospesi e tratti ripidi.",
+        "de": "Weg zu einem Aussichtspunkt über dem Franz-Josef-Gletscher, mit Hängebrücken und steilen Abschnitten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-wanaka#6",
+      "name": "Blue Pools",
+      "hub": "Wanaka",
+      "language": "pl",
+      "source": "Krótki spacer ścieżką przez las do turkusowych basenów rzeki Makarora przy Haast Pass.",
+      "translations": {
+        "en": "A short forest walk to the turquoise pools of the Makarora River by Haast Pass.",
+        "it": "Una breve passeggiata nel bosco verso le pozze turchesi del fiume Makarora presso l'Haast Pass.",
+        "de": "Kurzer Waldspaziergang zu den türkisfarbenen Becken des Makarora River am Haast Pass."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-coromandel#2",
+      "name": "Pinnacles (Kauaeranga)",
+      "hub": "Coromandel",
+      "language": "pl",
+      "source": "Wędrówka doliną Kauaeranga na skalne iglice Pinnacles, ze schroniskiem przy szczycie.",
+      "translations": {
+        "en": "A hike up the Kauaeranga valley to the rocky Pinnacles, with a hut near the summit.",
+        "it": "Un'escursione nella valle Kauaeranga fino ai pinnacoli rocciosi dei Pinnacles, con un rifugio vicino alla cima.",
+        "de": "Wanderung durchs Kauaeranga-Tal zu den Felsnadeln der Pinnacles, mit einer Hütte nahe dem Gipfel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-kaikoura#1",
+      "name": "Mount Fyffe",
+      "hub": "Kaikōura",
+      "language": "pl",
+      "source": "Stroma wycieczka na górę nad Kaikōura z widokiem na morze i Alpy Południowe.",
+      "translations": {
+        "en": "A steep hike up the mountain above Kaikōura with views of the sea and the Southern Alps.",
+        "it": "Una ripida escursione sulla montagna sopra Kaikōura con vista sul mare e sulle Alpi Meridionali.",
+        "de": "Steile Wanderung auf den Berg über Kaikōura mit Blick auf Meer und Südalpen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-nz-te-mata#1",
+      "name": "Cape Kidnappers",
+      "hub": "Te Mata Peak",
+      "language": "pl",
+      "source": "Spacer plażą do kolonii głuptaków na przylądku. Trasę wyznacza przypływ.",
+      "translations": {
+        "en": "A beach walk to a gannet colony on the cape. The tide dictates the route.",
+        "it": "Una camminata sulla spiaggia fino a una colonia di sule sul capo. Il percorso dipende dalla marea.",
+        "de": "Strandwanderung zu einer Basstölpelkolonie auf dem Kap. Die Gezeiten bestimmen den Weg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-icefields#3",
+      "name": "Bow Summit i Peyto Lake",
+      "hub": "Icefields Parkway",
+      "language": "pl",
+      "source": "Krótkie wejście do punktu widokowego nad turkusowym Peyto Lake przy Icefields Parkway.",
+      "translations": {
+        "en": "A short climb to the viewpoint above the turquoise Peyto Lake on the Icefields Parkway.",
+        "it": "Una breve salita al punto panoramico sopra il turchese Peyto Lake lungo l'Icefields Parkway.",
+        "de": "Kurzer Aufstieg zum Aussichtspunkt über dem türkisfarbenen Peyto Lake am Icefields Parkway."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-jasper#9",
+      "name": "Opal Hills",
+      "hub": "Jasper",
+      "language": "pl",
+      "source": "Stroma pętla nad Maligne Lake z widokiem na jezioro i okoliczne szczyty.",
+      "translations": {
+        "en": "A steep loop above Maligne Lake with views of the lake and surrounding peaks.",
+        "it": "Un ripido anello sopra il Maligne Lake con vista sul lago e sulle cime circostanti.",
+        "de": "Steile Runde über dem Maligne Lake mit Blick auf den See und die Gipfel ringsum."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-kananaskis#4",
+      "name": "Yamnuska",
+      "hub": "Kananaskis",
+      "language": "pl",
+      "source": "Wymagające wejście na wapienną ścianę nad Bow Valley, z szerokimi widokami na prerię i góry.",
+      "translations": {
+        "en": "A demanding climb onto the limestone wall above the Bow Valley, with wide views of prairie and mountains.",
+        "it": "Una salita impegnativa sulla parete calcarea sopra la Bow Valley, con ampie viste su prateria e montagne.",
+        "de": "Anspruchsvoller Aufstieg auf die Kalkwand über dem Bow Valley, mit weiten Ausblicken auf Prärie und Berge."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-garibaldi#1",
+      "name": "Panorama Ridge",
+      "hub": "Garibaldi Lake",
+      "language": "pl",
+      "source": "Długa wycieczka nad Garibaldi Lake z jednym z najlepszych widoków w Kolumbii Brytyjskiej.",
+      "translations": {
+        "en": "A long hike above Garibaldi Lake with one of the best views in British Columbia.",
+        "it": "Una lunga escursione sopra il Garibaldi Lake con uno dei panorami più belli della Columbia Britannica.",
+        "de": "Lange Wanderung über dem Garibaldi Lake mit einer der besten Aussichten in British Columbia."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ca-sooke#1",
+      "name": "Juan de Fuca Marine Trail",
+      "hub": "Sooke",
+      "language": "pl",
+      "source": "Ok. 47 km wybrzeża Vancouver Island, z plażami, lasem deszczowym i drabinami na stromych odcinkach.",
+      "translations": {
+        "en": "About 47 km of Vancouver Island coast, with beaches, rainforest and ladders on steep sections.",
+        "it": "Circa 47 km di costa di Vancouver Island, con spiagge, foresta pluviale e scale nei tratti ripidi.",
+        "de": "Rund 47 km Küste auf Vancouver Island, mit Stränden, Regenwald und Leitern an steilen Abschnitten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-rocky#3",
+      "name": "Longs Peak",
+      "hub": "Rocky Mountain NP",
+      "language": "pl",
+      "source": "Czternastotysięcznik (4346 m) w Rocky Mountain NP. Bardzo długi dzień z kluczowym odcinkiem Keyhole Route.",
+      "translations": {
+        "en": "A fourteener (4346 m) in Rocky Mountain NP. A very long day with the Keyhole Route as the key section.",
+        "it": "Un fourteener (4346 m) nel Rocky Mountain NP. Una giornata molto lunga con la Keyhole Route come passaggio chiave.",
+        "de": "Ein Vierzehntausender (4346 m) im Rocky-Mountain-Nationalpark. Ein sehr langer Tag mit der Keyhole Route als Schlüsselstelle."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-rocky#4",
+      "name": "Bear Lake – Emerald Lake",
+      "hub": "Rocky Mountain NP",
+      "language": "pl",
+      "source": "Krótka trasa po trzech jeziorach w sercu parku, popularna latem i zimą.",
+      "translations": {
+        "en": "A short route past three lakes in the heart of the park, popular in summer and winter.",
+        "it": "Un breve percorso lungo tre laghi nel cuore del parco, frequentato in estate e in inverno.",
+        "de": "Kurze Route an drei Seen im Herzen des Parks, im Sommer wie im Winter beliebt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-grand-teton#5",
+      "name": "Teton Crest Trail",
+      "hub": "Grand Teton",
+      "language": "pl",
+      "source": "Wielodniowy grzbietowy szlak przez Tetony, z kwiatowymi łąkami i widokami z ponad 2400 m.",
+      "translations": {
+        "en": "A multi-day ridge trail through the Tetons, with wildflower meadows and views from above 2400 m.",
+        "it": "Un sentiero di cresta di più giorni attraverso i Teton, con prati fioriti e panorami da oltre 2400 m.",
+        "de": "Mehrtägiger Kammweg durch die Tetons, mit Blumenwiesen und Ausblicken von über 2400 m."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-olympic#3",
+      "name": "Hoh River Trail",
+      "hub": "Olympic NP",
+      "language": "pl",
+      "source": "Ok. 28 km w jedną stronę wzdłuż rzeki przez las deszczowy do Glacier Meadows, bazy wypraw na Mount Olympus.",
+      "translations": {
+        "en": "About 28 km one way along the river through rainforest to Glacier Meadows, base for Mount Olympus climbs.",
+        "it": "Circa 28 km di sola andata lungo il fiume nella foresta pluviale fino a Glacier Meadows, base per le salite al Mount Olympus.",
+        "de": "Rund 28 km einfach entlang des Flusses durch Regenwald nach Glacier Meadows, Basis für Besteigungen des Mount Olympus."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-mount-washington#1",
+      "name": "Presidential Traverse",
+      "hub": "Mount Washington",
+      "language": "pl",
+      "source": "Wielodniowa grań Presidential Range z wystawionymi odcinkami i szybko zmieniającą się pogodą.",
+      "translations": {
+        "en": "A multi-day traverse of the Presidential Range with exposed stretches and fast-changing weather.",
+        "it": "Una traversata di più giorni della Presidential Range con tratti esposti e meteo che cambia in fretta.",
+        "de": "Mehrtägige Überschreitung der Presidential Range mit ausgesetzten Abschnitten und schnell wechselndem Wetter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-us-whitney#1",
+      "name": "John Muir Trail",
+      "hub": "Mount Whitney",
+      "language": "pl",
+      "source": "Ok. 340 km z doliny Yosemite na szczyt Mount Whitney przez Sierra Nevada, zwykle w kilka tygodni.",
+      "translations": {
+        "en": "About 340 km from Yosemite Valley to the summit of Mount Whitney through the Sierra Nevada, usually in a few weeks.",
+        "it": "Circa 340 km dalla Yosemite Valley alla cima del Mount Whitney attraverso la Sierra Nevada, di solito in alcune settimane.",
+        "de": "Rund 340 km vom Yosemite Valley bis zum Gipfel des Mount Whitney durch die Sierra Nevada, meist in einigen Wochen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-usnp-north-cascades#2",
+      "name": "Sahale Arm",
+      "hub": "North Cascades",
+      "language": "pl",
+      "source": "Stroma trasa z Cascade Pass po grzbiecie z widokiem na lodowce, przy dobrej pogodzie jedna z najlepszych w stanie.",
+      "translations": {
+        "en": "A steep route from Cascade Pass along a ridge with glacier views, among the best in the state in good weather.",
+        "it": "Un ripido percorso dal Cascade Pass lungo una cresta con vista sui ghiacciai, con bel tempo uno dei migliori dello stato.",
+        "de": "Steile Route vom Cascade Pass über einen Kamm mit Gletscherblick, bei gutem Wetter eine der besten des Bundesstaats."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-skaftafell#5",
+      "name": "Hvannadalshnúkur",
+      "hub": "Skaftafell",
+      "language": "pl",
+      "source": "Najwyższy szczyt Islandii (2110 m), wejście przez lodowiec Vatnajökull, wymaga sprzętu lub przewodnika.",
+      "translations": {
+        "en": "Iceland's highest peak (2110 m), climbed across the Vatnajökull glacier; needs gear or a guide.",
+        "it": "La vetta più alta dell'Islanda (2110 m), salita attraverso il ghiacciaio Vatnajökull; servono attrezzatura o una guida.",
+        "de": "Islands höchster Gipfel (2110 m), Aufstieg über den Vatnajökull-Gletscher, erfordert Ausrüstung oder Bergführer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-landmannalaugar#5",
+      "name": "Hekla",
+      "hub": "Landmannalaugar",
+      "language": "pl",
+      "source": "Aktywny wulkan na południu Islandii, wejście po lawie i żwirze z widokiem na wyżyny.",
+      "translations": {
+        "en": "An active volcano in southern Iceland, climbed over lava and gravel with views of the highlands.",
+        "it": "Un vulcano attivo nell'Islanda meridionale, salito su lava e ghiaia con vista sugli altopiani.",
+        "de": "Aktiver Vulkan im Süden Islands, Aufstieg über Lava und Schotter mit Blick auf das Hochland."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-is-vestmannaeyjar#1",
+      "name": "Eldfell",
+      "hub": "Vestmannaeyjar",
+      "language": "pl",
+      "source": "Krater powstały podczas erupcji w 1973 r. na wyspie Heimaey, krótkie wejście z widokiem na miasto.",
+      "translations": {
+        "en": "The crater formed in the 1973 eruption on Heimaey, a short climb with a view of the town.",
+        "it": "Il cratere formatosi nell'eruzione del 1973 sull'isola di Heimaey, breve salita con vista sulla città.",
+        "de": "Der 1973 bei einem Ausbruch entstandene Krater auf Heimaey, kurzer Aufstieg mit Blick auf die Stadt."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#7",
+      "name": "Ak-Suu Transverse",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Tygodniowy trek łączący Jyrgalan z czerwonymi skałami Jeti-Ögüz, z Ala-Köl w środku.",
+      "translations": {
+        "en": "A week-long trek linking Jyrgalan with the red rocks of Jeti-Ögüz, with Ala-Köl in the middle.",
+        "it": "Un trekking di una settimana che collega Jyrgalan alle rocce rosse di Jeti-Ögüz, con l'Ala-Köl nel mezzo.",
+        "de": "Einwöchiger Trek, der Jyrgalan mit den roten Felsen von Jeti-Ögüz verbindet, mit Ala-Köl in der Mitte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#8",
+      "name": "Arabel Syrt (dolina Jukku)",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Ok. 100 km odludnym płaskowyżem nad Issyk-Kul, z możliwością zobaczenia koziorożców i sępów brodatych.",
+      "translations": {
+        "en": "About 100 km across a remote plateau above Issyk-Kul, where ibex and bearded vultures can be seen.",
+        "it": "Circa 100 km su un remoto altopiano sopra l'Issyk-Kul, dove si possono vedere stambecchi e gipeti.",
+        "de": "Rund 100 km über ein abgelegenes Hochplateau über dem Issyk-Kul, auf dem man Steinböcke und Bartgeier sehen kann."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-kg-karakol#9",
+      "name": "Khan Tengri – baza",
+      "hub": "Karakol",
+      "language": "pl",
+      "source": "Wyprawa do bazy pod Khan Tengri, najdalej na północ wysuniętym siedmiotysięcznikiem świata.",
+      "translations": {
+        "en": "A trek to the base of Khan Tengri, the world's most northerly 7000 m peak.",
+        "it": "Un trekking al campo base del Khan Tengri, la vetta di 7000 m più settentrionale del mondo.",
+        "de": "Trek zur Basis des Khan Tengri, des nördlichsten Siebentausenders der Welt."
+      }
     }
   ]
 }
