@@ -1389,8 +1389,11 @@ function trvOthers(r, v, i, L) {
 /* słowa „dookoła / pętla / loop…” przy nazwie miejsca psują szukanie: „Lago di Braies dookoła” to po prostu Lago di Braies */
 const TRV_LOOPW =
   /(^|\s)(pętla|petla|loop|rundweg|rundtour|rundwanderung|runde|kreis|dookoła|dookola|wokół|wokol|wokoło|okrążenie|okrazenie|around|rund um|circuit|circular|autour de|autour du|intorno a|intorno al|anello|trail|szlak)(?=\s|$)/gi;
+/* „Seceda: granią” → „Seceda” (krótki opis po dwukropku to nie nazwa; etapy „Etap 1: A → B” zostają) */
+const TRV_COLON = /^((?!Etap\b).+?):\s*[^–—→:]{1,25}$/;
 const trvCore = n => {
   const c = String(n || "")
+    .replace(TRV_COLON, "$1")
     .replace(/\([^)]*\)/g, " ")
     .replace(TRV_LOOPW, " ")
     .replace(/\s+/g, " ")
@@ -1415,6 +1418,7 @@ const trvPhotoBox = (h, i) => {
         .filter(Boolean)
         .flatMap(n =>
           n
+            .replace(TRV_COLON, "$1")
             .replace(/\([^)]*\)/g, " ")
             .replace(TRV_LOOPW, " ")
             .split(/\s[–—-]\s|:|,|\//)
