@@ -24,13 +24,13 @@ Strona statyczna, deploy z gałęzi `main`. Źródła w `src/`; `index.html`, `s
 Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funkcje globalne (też z `onclick`).
 - `00-boot` tryb, `APPV` · `02-core`, `04-logic` rdzeń · `03-state` stan, zapis, synchronizacja
 - `05-header`, `06-list` lista i filtry · `07`–`09` ranking, grupy, staty
-- `10-share-social`, `10b-social` znajomi, `10c-widgets`, `10d-settings-tour`, `10e-opinions`, `10f-places-admin`, `10g-account-stats` konto i `renderStats`, `10h-health-import`, `10i-person`
-- `11-sheet` karta miejsca, `11b-edit-dlg` · `12`–`14c` mapy · `15-tabs-mode`
-- `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` przycisk i skróty, `16e` wyjścia, `16f` kafelki · `17-app-init`
+- `10-share-social`, `10b-social` znajomi, `10c-widgets`, `10d-settings-tour`, `10e-opinions`, `10f-places-admin`, `10g-account-stats` konto i `renderStats`, `10h-health-import`, `10i-person`, `10j-db-import`, `10k-ai`/`10k-import-edit`, `10l-google`/`10l-merge`; `07b-recommend`, `09b-crowns`
+- `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass` · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie) · `15-tabs-mode`
+- `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` przycisk i skróty, `16e` wyjścia, `16f` kafelki, `16g` paragon · `17-app-init`
 - `src/app.css` style, `src/index.html` znaczniki, `src/sw.js` service worker.
 
 ## Dane i teksty
-- `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`).
+- `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`). **Zmieniając nazwę szlaku, ustaw `on` = stara nazwa** (klucz pinezek, edycji, list i wyjazdów); nie usuwaj wpisów (oceny po indeksie), ukrywaj `del:true`.
 - Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json` → `src/i18n/{en,de,it}.json` (nie czytaj; build robi z nich osobny plik na język, ładowany przed aplikacją tylko dla wybranego języka). Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
 - Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`.
 - Przed dodaniem miejsca sprawdź też dodane ręcznie w apce: `tools/extra.json` (kopia z bazy; odświeża ją Actions po zmianie `tools/extra.py`).
