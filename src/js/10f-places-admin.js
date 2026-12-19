@@ -402,7 +402,7 @@ function xyWire(name, r) {
             container: box,
             style: "https://tiles.openfreemap.org/styles/liberty",
             center: [r.x, r.y],
-            zoom: 11,
+            zoom: r.z || 11,
             attributionControl: { compact: true },
             dragRotate: false
           });
@@ -451,7 +451,16 @@ function xyWire(name, r) {
       res.textContent = "Nie udało się połączyć. Wpisz współrzędne ręcznie.";
     }
   };
-  return { show, auto: () => !!auto && $("xyy").value + $("xyx").value === auto };
+  return {
+    show,
+    auto: () => !!auto && $("xyy").value + $("xyx").value === auto,
+    goto: (y, x) => {
+      $("xyy").value = (+y).toFixed(5);
+      $("xyx").value = (+x).toFixed(5);
+      auto = $("xyy").value + $("xyx").value;
+      put({ x: +x, y: +y }, true);
+    }
+  };
 }
 function openEditPlace(r, pre) {
   const W = MODE === "w",
@@ -563,7 +572,8 @@ function openAddSummer(q, rr) {
     DF = ["łatwa", "średnia", "trudna"];
   let kind = "p",
     place = rr || null,
-    fresh = "";
+    fresh = "",
+    xyPick = null;
   const picked = new Set();
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
     <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="nwk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="nwkh" style="margin-top:4px"></div></div>
@@ -577,15 +587,23 @@ function openAddSummer(q, rr) {
   const points = () => (place ? place.hikes.filter(h => !h.del && !h.rt).map(h => h.on || h.n) : []);
   const drawPts = () => {
     $("nwkh").textContent = tr(kind === "p" ? "Szczyt, przełęcz, staw, schronisko, wodospad." : "Trasa przez kilka punktów.");
-    const L = kind === "r" ? points() : [];
+    const L = kind === "r" ? points() : [],
+      keep0 = $("xyy") ? [$("xyy").value, $("xyx").value] : null;
     $("nwpts").innerHTML = L.length
       ? `<div class="fld"><label>PUNKTY NA TRASIE (OPCJONALNIE)</label><div class="members" style="max-height:130px;overflow:auto">${L.map((n, i) => `<button type="button" class="m${picked.has(n) ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("")}</div></div>`
       : "";
-    if (kind === "p" && place) {
-      $("nwpts").innerHTML = `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML(place)}</div>`;
-      $("xyres").textContent = "";
-      xyWire(() => $("nwn").value.trim(), place).show();
+    /* współrzędne i mapka zawsze: punkt, szlak, istniejące i nowe miejsce */
+    const keep = keep0,
+      base = place ? { x: place.x, y: place.y } : { x: 10, y: 47, z: 4 };
+    $("nwpts").innerHTML +=
+      `<div class="fld"><label>${kind === "p" ? "MIEJSCE NA MAPIE (OPCJONALNIE)" : "START SZLAKU NA MAPIE (OPCJONALNIE)"}</label>${xyHTML(base)}</div>`;
+    $("xyres").textContent = "";
+    if (keep) {
+      $("xyy").value = keep[0];
+      $("xyx").value = keep[1];
     }
+    xyPick = xyWire(() => [$("nwn").value.trim(), place ? place.n : fresh].filter(Boolean).join(" "), base);
+    xyPick.show();
     $("nwpts")
       .querySelectorAll("[data-i]")
       .forEach(
@@ -671,7 +689,7 @@ function openAddSummer(q, rr) {
     }
     const o = $("nwo").value.trim().slice(0, 300),
       h = { n, d, t: "", o, s: "" };
-    const c = kind === "p" && $("xyy") ? xyRead() : null;
+    const c = $("xyy") ? xyRead() : null;
     if (c === false) {
       m.textContent = tr("Popraw współrzędne (np. 46.02 i 7.74).");
       return;
@@ -680,7 +698,13 @@ function openAddSummer(q, rr) {
     /* trasa w hubie z podziałem (albo z wybranymi punktami) trafia do zakładki Trasy */
     if (place && kind === "r" && (picked.size || place.hikes.some(x => x.rt))) h.rt = [...picked];
     if (h.rt && !/ – | - |→/.test(n)) h.own = 1; /* nazwa własna, nie „A – B” */
-    if (adm && !place) return openAddPlace({ name: fresh, mode: "s", note: "nowy " + what + ": " + n + "; " + d });
+    if (adm && !place)
+      return openAddPlace({
+        name: fresh,
+        mode: "s",
+        note:
+          (h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + (xyPick && xyPick.auto() ? " #src:auto " : " #src:manual ") : "") + "nowy " + what + ": " + n + "; " + d
+      });
     $("nws").disabled = true;
     m.textContent = tr("Wysyłam…");
     try {
@@ -703,7 +727,7 @@ function openAddSummer(q, rr) {
         const at = h.ll ? "#xy:" + h.ll[1] + "," + h.ll[0] + " " : "";
         let note = place
           ? "#id:" + place.id + " · " + at + rt + "(" + what + ") szlak: " + [n, d, o].filter(Boolean).join("; ")
-          : "nowy " + what + ": " + [n, d, o].filter(Boolean).join("; ");
+          : at + "nowy " + what + ": " + [n, d, o].filter(Boolean).join("; ");
         if (note.length > 500) note = note.replace(rt, "");
         const ins = await store.sb.from("suggestions").insert({
           user_id: store.uid,
@@ -732,8 +756,13 @@ function openSuggest(q, fix) {
     $("lclose").onclick = closeAccount;
     return;
   }
-  ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn pri" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div>${fix ? "" : `<button type="button" class="wpskip" id="sgman" style="margin:4px 0 0;text-align:left">Wpisz współrzędne ręcznie</button><div id="sgxy" style="display:none;gap:8px;margin-top:6px"><input id="sgy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1"><input id="sgx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1"></div>`}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
+  ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn pri" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div></div>${fix ? "" : `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML({ x: 10, y: 47, z: 4 })}</div>`}<div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
   let xyPick = null;
+  if (!fix) {
+    $("xyres").textContent = "";
+    xyPick = xyWire(() => $("sgn").value.trim(), { x: 10, y: 47, z: 4 });
+    xyPick.show();
+  }
   if (fix) {
     const f = document.createElement("div");
     f.className = "fld";
@@ -778,6 +807,7 @@ function openSuggest(q, fix) {
               a = p.address || {};
             xy = { lat: (+p.lat).toFixed(4), lon: (+p.lon).toFixed(4), cc: String(a.country_code || "").toUpperCase() };
             if (p.name) $("sgn").value = p.name;
+            xyPick.goto(+p.lat, +p.lon);
             $("sgc").value = [a.country, a.state || a.region || a.county].filter(Boolean).join(", ").slice(0, 120);
             res.textContent = "Wybrano: " + String(p.display_name).slice(0, 90) + " ✓";
           })
@@ -786,17 +816,11 @@ function openSuggest(q, fix) {
       res.textContent = "Nie udało się połączyć. Wpisz nazwę i kraj ręcznie.";
     }
   };
-  if ($("sgman"))
-    $("sgman").onclick = () => {
-      const b = $("sgxy");
-      b.style.display = b.style.display === "none" ? "flex" : "none";
-      if (b.style.display === "flex") $("sgy").focus();
-    };
   const manXY = () => {
-    if (!$("sgy")) return null;
-    const y = parseFloat($("sgy").value.replace(",", ".")),
-      x = parseFloat($("sgx").value.replace(",", "."));
-    return isFinite(y) && isFinite(x) && Math.abs(y) <= 90 && Math.abs(x) <= 180 ? { lat: y.toFixed(4), lon: x.toFixed(4), cc: "", man: 1 } : null;
+    const c = fix ? null : xyRead();
+    if (!c) return c;
+    const auto = xyPick.auto();
+    return { lat: c.y.toFixed(4), lon: c.x.toFixed(4), cc: auto && xy ? xy.cc : "", man: auto ? 0 : 1 };
   };
   if ($("sgfind")) {
     $("sgfind").onclick = sgFind;
@@ -814,8 +838,8 @@ function openSuggest(q, fix) {
       m.textContent = "Wpisz nazwę.";
       return;
     }
-    const fc = fix && $("xybox").style.display !== "none" ? xyRead() : null;
-    if (fc === false) {
+    const fc = fix ? ($("xybox").style.display !== "none" ? xyRead() : null) : null;
+    if (fc === false || (!fix && manXY() === false)) {
       m.textContent = "Popraw współrzędne (np. 46.02 i 7.74).";
       return;
     }
