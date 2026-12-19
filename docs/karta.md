@@ -50,3 +50,4 @@
 - Nazwy szlaków: bez dopisków w nawiasach; stara nazwa w `on` (klucz danych, porównuj `hkIs`), wysokość szczytu zostaje w nazwie.
 - Rundy v771–v774: dodatkowe szlaki i punkty w SI, NO, NZ, CA, IS, KG; nowe huby m.in. Northland (NZ), północny Issyk-Kul, Kochkor, Osz (KG), Hjørundfjord, Trollheimen, Lyngen, Okstindan, Vesterålen (NO), Borgarfjörður eystri, Seyðisfjörður, Hraunfossar, Háifoss (IS). Nowe punkty bez `ll`.
 - Trasy A – B (dwa punkty z myślnikiem) nie są punktami: mają `rt` (zakładka „Połączenia”); niepotrzebne warianty ukrywa `del:true` w danych (nie usuwać wpisów: oceny i wizyty są po indeksie).
+- Nazwy punktów bez ` – ` (to trasy A – B): punkt = jedno miejsce lub własna nazwa szlaku (Laugavegur, GR20, Mist Trail); ośrodki i huby bez wyjątku.
