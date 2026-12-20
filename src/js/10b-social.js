@@ -628,17 +628,21 @@ function friendsCard() {
     nw = socNew(),
     nN = nw.req.length + nw.fol.length;
   const nowe = nN
-    ? `<div class="sech" style="margin-top:0">Nowe · ${nN}</div><div class="nlist fnew">${nw.req.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`, "prosi o możliwość obserwowania Cię")).join("")}${nw.fol.map(u => fRow(u, F.includes(u) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj też</button>`, "zaczął(a) Cię obserwować", true)).join("")}</div>`
+    ? `<div class="sech" style="margin-top:0">Nowe · ${nN}</div><div class="nlist fnew fflw">${nw.req.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`, "prosi o możliwość obserwowania Cię")).join("")}${nw.fol.map(u => fRow(u, F.includes(u) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj też</button>`, "zaczął(a) Cię obserwować", true)).join("")}</div>`
     : "";
   const me = store.authed && store.prof && store.prof.username,
     mine = me
       ? (() => {
-          let dy = 0;
+          let np = 0,
+            nc = 0;
           try {
-            dy = pcCalc({ visits: wVisits, hvisits: sVisits }, MODE === "w").days || 0;
+            const S = pcCalc({ visits: wVisits, hvisits: sVisits }, MODE === "w");
+            np = S.places.length;
+            nc = S.ks.length;
           } catch (e) {}
-          const st = (n, l) => `<div><div class="fhsn">${n}</div><div class="fhsl">${l}</div></div>`;
-          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(dy, "dni")}${st(F.length, "obserwujesz")}${st(SOC.followers.length, "obserwujących")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
+          const st = (n, l, t) =>
+            `<${t ? "button" : "div"} class="fhs${t && tab === t ? " on" : ""}"${t ? ` data-t="${t}"` : ""}><div class="fhsn">${n}</div><div class="fhsl">${l}</div></${t ? "button" : "div"}>`;
+          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(np, tr(MODE === "w" ? "ośrodków" : "miejsc"))}${st(nc, tr("krajów"))}${st(F.length, "obserwujesz", "ing")}${st(SOC.followers.length, "obserwujący", "ers")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
         })()
       : "";
   const find = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
@@ -650,7 +654,7 @@ function friendsCard() {
     <div class="nlist fflw">
     ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
     ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
-  const ers = `<div class="sech" style="margin-top:4px">Obserwujący</div><div class="nlist">
+  const ers = `<div class="nlist fflw">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
   return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
     ${mine}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
@@ -663,7 +667,7 @@ function bindFriends() {
     const sh = $("fshare");
     if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
   }
-  document.querySelectorAll("#ftabs button").forEach(
+  document.querySelectorAll("#ftabs button, .fhero .fhs[data-t]").forEach(
     b =>
       (b.onclick = () => {
         SOC.ftab = b.dataset.t;
