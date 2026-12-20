@@ -28,7 +28,7 @@ window.addEventListener("popstate", () => {
   if (SOC.ov === "friends" || SOC.ov === "account") closeAccount();
 });
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
-/* zwijanie sekcji ustawień (.sh + następny element); na start zwinięte, otwarte pamiętane w localStorage skibeen.open, w poradniku wszystko rozwinięte */
+/* zwijanie sekcji ustawień (.sh + następny element); przy każdym wejściu wszystko zwinięte (widok ogólny), w poradniku rozwinięte */
 function setFold(ov) {
   let open = [];
   try {
@@ -37,22 +37,24 @@ function setFold(ov) {
   ov.querySelectorAll(".fbody .sh").forEach(h => {
     const box = h.nextElementSibling;
     if (!box) return;
-    const k = box.querySelector("#accsw")
-      ? "look"
-      : box.querySelector("#uname")
-        ? "acc"
-        : box.querySelector("#mlseg")
-          ? "map"
-          : box.querySelector("#tourbtn")
-            ? "tools"
-            : "app";
+    const k = box.querySelector("#lemail")
+      ? "acc"
+      : box.querySelector("#accsw")
+        ? "look"
+        : box.querySelector("#uname")
+          ? "acc"
+          : box.querySelector("#mlseg")
+            ? "map"
+            : box.querySelector("#tourbtn")
+              ? "tools"
+              : "app";
     const set = off => {
       box.hidden = off;
       h.setAttribute("aria-expanded", String(!off));
     };
     h.setAttribute("role", "button");
     h.tabIndex = 0;
-    set(!open.includes(k) && !document.querySelector(".tourcard"));
+    set(!document.querySelector(".tourcard"));
     h.onclick = () => {
       const off = !box.hidden;
       set(off);

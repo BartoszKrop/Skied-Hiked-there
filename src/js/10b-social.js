@@ -13,7 +13,7 @@ function accountCard() {
           const link = p.username && p.is_public !== false ? location.origin + location.pathname + "#u/" + p.username + "/" + MODE : "";
           return `<div id="accbox"><div class="sh">Konto i prywatność</div><div class="sbox"><div class="fld"><label>NAZWA UŻYTKOWNIKA (żeby inni Cię znaleźli)</label><div style="display:flex;gap:8px"><input id="uname" class="lin" value="${esc(p.username || "")}" placeholder="np. bartek_ski" autocapitalize="none" style="flex:1;min-width:0"><button class="btn pri" id="usave">Zapisz</button></div></div><button type="button" class="swrow" id="upriv" role="switch" aria-checked="${p.is_public === false}"><span><b>Konto prywatne</b><span class="small" id="uprivd">${p.is_public === false ? "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący." : "Każdy może Cię obserwować i zobaczyć Twoją mapę."}</span></span><i></i></button><div class="small" style="margin:6px 0">Twoje notatki i gwiazdki pokazują się jako opinie na kartach miejsc i pomagają innym.</div><div class="small" id="umsg" style="min-height:16px"></div>${link ? `<div class="ulink"><span class="small">Twój link: ${esc(link)}</span><button class="btn sm" id="ucopy">${navigator.share ? "Udostępnij" : "Kopiuj"}</button></div>` : ""}</div></div>`;
         })()}`
-      : `${langBar()}<div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
+      : `${langBar()}<div class="sh">Logowanie i konto</div><div class="sbox lgbox"><div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
        <div class="sub" style="margin-bottom:14px" id="lgs">Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze.</div></div>
        <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="margin-bottom:8px;display:none">
        <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">
@@ -22,7 +22,7 @@ function accountCard() {
        <button class="btn lcl" id="lsend" style="margin-top:8px;font-size:13px">Nie pamiętam hasła</button>
        <button class="btn lcl" id="lsw" type="button" style="margin-top:4px;font-size:13px">Nie masz konta? Załóż konto</button>
        <div class="small" id="ltos" style="display:none;margin-top:8px;text-align:center">Zakładając konto akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div><div class="small" id="lmsg" style="margin-top:10px;text-align:center;min-height:16px"></div>
-       <div class="small" style="margin-top:6px;text-align:center">Po nicku inni Cię znajdą. E-mail jest używany tylko awaryjnie, do resetu hasła. Jeśli konto jest puste, dołączą do niego dane wpisane w tej przeglądarce.</div>`) +
+       <div class="small" style="margin-top:6px;text-align:center">Po nicku inni Cię znajdą. E-mail jest używany tylko awaryjnie, do resetu hasła. Jeśli konto jest puste, dołączą do niego dane wpisane w tej przeglądarce.</div></div>`) +
     `</div>`
   );
 }
