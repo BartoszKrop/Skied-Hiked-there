@@ -624,7 +624,7 @@ function friendsCard() {
   if (!(SBC && window.supabase && store.sb))
     return `<div class="card"><h3>Obserwowani</h3><div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div><div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
   const F = SOC.friends,
-    tab = SOC.ftab === "ers" ? "ers" : "ing",
+    tab = SOC.ftab === "ers" || SOC.ftab === "find" ? SOC.ftab : "ing",
     nw = socNew(),
     nN = nw.req.length + nw.fol.length;
   const nowe = nN
@@ -632,24 +632,29 @@ function friendsCard() {
     : "";
   const me = store.authed && store.prof && store.prof.username,
     mine = me
-      ? `<div class="fhero"><div class="fhm go" data-go="${esc(me)}"><span class="nic na fav fhav">${esc(me.charAt(0).toUpperCase())}</span><div class="nbd"><div class="fhk">Twój profil</div><div class="fhn">@${esc(me)}</div><div class="fhc"><b>${F.length}</b> obserwujesz · <b>${SOC.followers.length}</b> obserwujących</div></div></div><div class="fhb"><button class="btn sm pri" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`
+      ? (() => {
+          let dy = 0;
+          try {
+            dy = pcCalc({ visits: wVisits, hvisits: sVisits }, MODE === "w").days || 0;
+          } catch (e) {}
+          const st = (n, l) => `<div><div class="fhsn">${n}</div><div class="fhsl">${l}</div></div>`;
+          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(dy, "dni")}${st(F.length, "obserwujesz")}${st(SOC.followers.length, "obserwujących")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
+        })()
       : "";
-  const ing = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
-    ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
-    <div class="sech fsh0">Znajdź osoby</div>
+  const find = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
     <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm pri" id="fsgo">Szukaj</button></div>
     <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji.</div>
     <div id="fsres" class="nlist"></div>
-    <div class="sech fsh1">Obserwujesz · ${F.length}</div>
+    ${sugHtml()}`;
+  const ing = `    ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
     <div class="nlist fflw">
     ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
-    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}
-    ${sugHtml()}`;
+    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
   const ers = `<div class="sech" style="margin-top:4px">Obserwujący</div><div class="nlist">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
   return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
-    ${mine}${nowe}<div class="seg big" id="ftabs" style="margin:0 0 10px"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button></div>
-    ${tab === "ing" ? ing : ers}</div></div>`;
+    ${mine}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
+    ${tab === "ing" ? ing : tab === "ers" ? ers : find}</div></div>`;
 }
 function bindFriends() {
   const cl = $("lclose");
@@ -665,7 +670,7 @@ function bindFriends() {
         openFriends(true);
       })
   );
-  document.querySelectorAll("#acctov .fhm[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
+  document.querySelectorAll("#acctov .fhav[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
   {
     const mp = $("fmine");
     if (mp) mp.onclick = () => openPerson(store.prof.username);
