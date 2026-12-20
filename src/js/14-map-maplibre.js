@@ -154,9 +154,8 @@ async function mlStyle() {
         source: "vis",
         maxzoom: 6.5,
         paint: {
-          "fill-color": sum ? (light ? "#a58a66" : "#cfb591") : light ? "#5b7394" : "#93b4e0",
-          "fill-antialias": false,
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3.5, light ? 0.17 : 0.1, 4.5, light ? 0.11 : 0.065, 5.5, light ? 0.045 : 0.027, 6.5, 0]
+          "fill-color": cmPaint(light, sum).color,
+          "fill-opacity": cmPaint(light, sum).opacity
         }
       },
       { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
@@ -982,7 +981,8 @@ function drawLand(geo) {
   }
   paintCountries();
 }
-let CPATH = {};
+let CPATH = {},
+  CMREV = null;
 function visCountries() {
   const on = new Set();
   (typeof R !== "undefined" ? R : []).forEach(r => {
@@ -1019,12 +1019,12 @@ function mlCountries() {
         .split(",")
         .forEach(c => on.add(c));
   });
-  const sig = [...on].sort().join();
+  const sig = cmMode() + [...on].sort().join();
   if (mlCountries._s === sig) return;
   mlCountries._s = sig;
   ML.getSource("vis").setData({
     type: "FeatureCollection",
-    features: [...on].filter(c => CTRY[c]).map(c => ({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: CTRY[c] } }))
+    features: cmFeatures(on, CTRY)
   });
 }
 const ECN = {
@@ -1106,6 +1106,7 @@ function paintCountries() {
       const p = CPATH[n],
         v = on.has(n);
       p.classList.toggle("vis", v);
+      cmPaintSvg(p, v ? (CMREV || (CMREV = cmRev()))[n] : "");
       if (v && !p._top) {
         p._top = 1;
         gLand.append(p);

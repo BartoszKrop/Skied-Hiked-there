@@ -1900,3 +1900,4 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 .fcard .fflw .frow.frc{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 2px}.fcard .fflw .frow.frc:last-child{border-bottom:0}
 .fcard .fflw .fempty{border:0}
 .fhs{border:0;background:none;color:inherit;font:inherit;padding:4px 0;border-radius:10px}button.fhs{cursor:pointer}button.fhs:active,button.fhs.on{background:var(--accentbg)}button.fhs.on .fhsn{color:var(--accent)}
+.ctry.vis.cmf{fill-opacity:.3}.ctry.vis.cmc{fill-opacity:.4}body.light .ctry.vis.cmf{fill-opacity:.38}body.light .ctry.vis.cmc{fill-opacity:.5}
