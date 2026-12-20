@@ -4,7 +4,7 @@
   Lista szlaków w karcie huba domyślnie pokazuje wszystkie (`hkMine` = użytkownik wybrał „Tylko moje”).
   Wizyty w karcie ośrodka są wyświetlane od najnowszej (kolejność danych bez zmian).
   Pigułka „Obecny wyjazd” nie pokazuje się na liście wyjazdów.
-  Pasek `#instbar` tylko na iOS/Android (na komputerze instrukcja jest w Ustawieniach).
+  Pasek `#instbar` tylko na iOS/Android (na komputerze instrukcja jest w Ustawieniach). Wyskakujący pasek chwilowo wyłączony (`scheduleInstBar` ma `return`); na stronie startowej mapa z klikanymi punktami ukryta (`hidden`), zostaje wybór lato/zima.
 - v514: chipy aktywnych filtrów na mapie (`#mapfc`) są ukryte;
   przełącznik nazw (`#znames`, ukryty) jest w „Filtry mapy”;
   status to wielokrotny wybór `.stch` (`fStat` może być listą „yes,plan”;

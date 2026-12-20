@@ -212,6 +212,7 @@ function showInstBar() {
 let instT = null,
   instReady = false;
 function scheduleInstBar() {
+  return; /* pasek chwilowo wyłączony (właściciel podpowiada znajomym sam); przywrócić: usunąć ten return. Instalacja nadal w Ustawieniach */
   if (instT || !instReady) return;
   instT = setTimeout(showInstBar, 40000);
 }
