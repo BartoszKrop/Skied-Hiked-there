@@ -9,14 +9,24 @@ function tnLayers() {
   ML.addSource("tn", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Szlaki: © OpenStreetMap" });
   const round = { "line-cap": "round", "line-join": "round" },
     w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.6, 11, a, 13, b, 16, c];
-  ML.addLayer({ id: "tn-c", type: "line", source: "tn", minzoom: TN_Z, layout: round, paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": w(3.4, 5.4, 9) } });
+  ML.addLayer({
+    id: "tn-c",
+    type: "line",
+    source: "tn",
+    minzoom: TN_Z,
+    layout: round,
+    paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": w(3.4, 5.4, 9) }
+  });
   ML.addLayer({
     id: "tn-r",
     type: "line",
     source: "tn",
     minzoom: TN_Z,
     layout: round,
-    paint: { "line-color": ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], "line-width": w(1.8, 3.2, 6) }
+    paint: {
+      "line-color": ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]],
+      "line-width": w(1.8, 3.2, 6)
+    }
   });
   TN.sig = null;
   tnLoad();
@@ -106,7 +116,13 @@ function tnTap(pt, ll) {
   };
   const nav = `<div class="tnr"><a class="btn sm pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking">${tr("Nawiguj tutaj")}</a><a class="btn sm" href="geo:${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}?q=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}">${tr("Otwórz w mapach")}</a></div>`;
   if (tnPop) tnPop.remove();
-  tnPop = new maplibregl.Popup({ offset: 8, closeButton: true, maxWidth: "290px", className: "hmpop" }).setLngLat(ll).setHTML(`<div class="tnpop">${L.map(row).join("")}${nav}</div>`).addTo(ML);
-  tnPop.getElement().querySelectorAll("[data-gpx]").forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
+  tnPop = new maplibregl.Popup({ offset: 8, closeButton: true, maxWidth: "290px", className: "hmpop" })
+    .setLngLat(ll)
+    .setHTML(`<div class="tnpop">${L.map(row).join("")}${nav}</div>`)
+    .addTo(ML);
+  tnPop
+    .getElement()
+    .querySelectorAll("[data-gpx]")
+    .forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
   return true;
 }
