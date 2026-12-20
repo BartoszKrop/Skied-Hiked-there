@@ -740,7 +740,7 @@ function renderStats() {
             (x, i) =>
               `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`
           ),
-        k === "v" ? "Jeszcze nikt z publicznych kont nie odhaczył tu szlaków." : "Jeszcze nikt z publicznych kont nie zaplanował tu szlaków."
+        k === "v" ? "Jeszcze nikt nie odhaczył tu szlaków." : "Jeszcze nikt nie zaplanował tu szlaków."
       );
     };
     if (!cm) rankBody = skel(6);
@@ -754,7 +754,7 @@ function renderStats() {
             .sort((a, b) => b.km - a.km)
             .slice(0, 50)
             .map((x, i) => `<tr><td>${i + 1}. ${nm(byId[x.pid])}</td><td class="r">${Math.round(x.km * 10) / 10} km</td></tr>`),
-          "Jeszcze nikt z publicznych kont nie ma zapisanych km z jednego dnia."
+          "Jeszcze nikt nie ma zapisanych km z jednego dnia."
         );
     } else if (pick === "cpl" && !cm.err) {
       const PL = R.filter(r => r.c.split(",")[0] === "PL");
@@ -770,7 +770,7 @@ function renderStats() {
               (r, i) =>
                 `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${q(r) ? `<span style="color:var(--warn)">★ ${fmtAvg(q(r))}</span>` : "–"}</td><td class="r">${p(r)}</td></tr>`
             ),
-          "Jeszcze nikt z publicznych kont nie zaznaczył polskich ośrodków."
+          "Jeszcze nikt nie zaznaczył polskich ośrodków."
         );
       } else {
         const L = [];
@@ -786,7 +786,7 @@ function renderStats() {
             (x, i) =>
               `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
           ),
-          "Jeszcze nikt z publicznych kont nie ocenił polskich szlaków."
+          "Jeszcze nikt nie ocenił polskich szlaków."
         );
       }
     } else if (cm.err) rankBody = `<div class="sub">Ranking społeczności nie jest jeszcze włączony. Właściciel apki musi uruchomić plik SQL w Supabase.</div>`;
@@ -799,7 +799,7 @@ function renderStats() {
       rankBody = ctb(
         ["#  " + (W ? "Ośrodek" : "Miejsce"), pick === "cv" ? "Byli" : "Planują"],
         rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${cm[r.id][k]} ${pl(cm[r.id][k])}</td></tr>`),
-        pick === "cv" ? "Jeszcze nikt z publicznych kont nie zaznaczył tu odwiedzin." : "Jeszcze nikt z publicznych kont nie dodał tu planów."
+        pick === "cv" ? "Jeszcze nikt nie zaznaczył tu odwiedzin." : "Jeszcze nikt nie dodał tu planów."
       );
     } else if (pick === "cn") {
       const rr = RATE[MODE] || {},
@@ -809,7 +809,7 @@ function renderStats() {
       rankBody = ctb(
         ["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocen"],
         rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${rr[r.id].n} <span class="small">(★ ${fmtAvg(rr[r.id].a)})</span></td></tr>`),
-        "Jeszcze nikt z publicznych kont nie ocenił miejsc."
+        "Jeszcze nikt nie ocenił miejsc."
       );
     } else if (pick === "chn") {
       const hr = [];
@@ -828,7 +828,7 @@ function renderStats() {
             (x, i) =>
               `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} <span class="small">(★ ${fmtAvg(x.a)})</span></td></tr>`
           ),
-        "Jeszcze nikt z publicznych kont nie ocenił szlaków."
+        "Jeszcze nikt nie ocenił szlaków."
       );
     } else if (pick === "cr") {
       const rr = RATE[MODE] || {},
@@ -841,7 +841,7 @@ function renderStats() {
           (r, i) =>
             `<tr><td>${i + 1}. ${nm(r)}</td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(rr[r.id].a)}</span> <span class="small">(${rr[r.id].n})</span></td></tr>`
         ),
-        "Jeszcze nikt z publicznych kont nie ocenił miejsc."
+        "Jeszcze nikt nie ocenił miejsc."
       );
     } else if (pick === "cs") {
       const cp = COMP;
@@ -857,7 +857,7 @@ function renderStats() {
               (x, i) =>
                 `<tr><td>${i + 1}. ${esc(x.n)}<div class="small">${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}jadło: ${x.ate}</div></td><td class="r">${x.a == null ? `<span class="small">bez ocen</span>` : `<span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.nr})</span>`}</td></tr>`
             ),
-          "Jeszcze nikt z publicznych kont nie zaznaczył szarlotki."
+          "Jeszcze nikt nie zaznaczył szarlotki."
         );
     } else {
       const hr = [];
@@ -876,12 +876,12 @@ function renderStats() {
             (x, i) =>
               `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
           ),
-        "Jeszcze nikt z publicznych kont nie ocenił szlaków."
+        "Jeszcze nikt nie ocenił szlaków."
       );
     }
   }
   let rankCard = com
-    ? `<div class="card">${rankBody}</div><div class="small" style="margin:-4px 4px 8px">Liczone tylko z publicznych kont, bez nazwisk.</div>`
+    ? `<div class="card">${rankBody}</div><div class="small" style="margin:-4px 4px 8px">Liczone ze wszystkich kont, także prywatnych, bez nazwisk.</div>`
     : pick === "sz"
       ? szCard()
       : pick === "kgp"

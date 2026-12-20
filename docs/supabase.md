@@ -31,3 +31,5 @@
 - Karta otwarta linkiem z czatu po zamknięciu wraca do czatu (`aiReturn`, wołane z `closeSheet`).
 - `social19.sql`: `place_root` – `get_place_ratings` i `get_place_opinions` liczą wpisy spod połączonych (starych) id razem z nowym ośrodkiem.
 - `social20.sql`: `get_place_comment_counts` – liczba komentarzy na miejsce (sortowanie „Najwięcej komentarzy”; bez SQL liczone są oceny).
+
+- Rankingi i oceny społeczności liczą się ze WSZYSTKICH kont, także prywatnych (bez nazwisk; w opiniach prywatne konto to „Anonim”). `get_community_km` też od `social21.sql` (wcześniej tylko publiczne).
