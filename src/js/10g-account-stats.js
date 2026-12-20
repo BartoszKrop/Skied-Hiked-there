@@ -881,7 +881,7 @@ function renderStats() {
     }
   }
   let rankCard = com
-    ? `<div class="card">${rankBody}</div><div class="small" style="margin:-4px 4px 8px">Liczone ze wszystkich kont, także prywatnych, bez nazwisk.</div>`
+    ? `<div class="card">${rankBody}</div>`
     : pick === "sz"
       ? szCard()
       : pick === "kgp"
