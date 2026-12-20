@@ -1881,3 +1881,20 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 .trvph{margin-top:12px}.trvphw{position:relative}.trvpn{position:absolute;top:44px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:1}.trvpn.l{left:4px}.trvpn.r{right:4px}.trvphw [hidden],.trvz [hidden]{display:none}.hike.trvb:hover,.hike.trvb:active{transform:none}.trvphr *{touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.trvphr{touch-action:pan-y;cursor:grab;overscroll-behavior-x:contain;display:flex;gap:8px;overflow-x:auto;margin-top:6px;padding-bottom:4px}.trvphc{flex:none;width:165px}.trvphi{display:block;padding:0;border:0;background:none;cursor:zoom-in}.trvphi img{display:block;width:165px;height:120px;object-fit:cover;border-radius:12px;background:var(--glass2)}.trvphc a{display:block;font-size:10px!important;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)!important;font-weight:400!important}.trvpha{display:flex;gap:4px;margin-top:4px}.trvpha button,.trvphu{font-size:10.5px;border:1px solid var(--line);background:var(--glass);color:var(--mute);border-radius:999px;padding:3px 7px;cursor:pointer}.trvpha button.on{color:var(--warn);border-color:var(--warn)}.trvz{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94)}.trvzt{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom}.trvzt::-webkit-scrollbar{display:none}.trvzs{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:52px 0;box-sizing:border-box;min-width:0;height:100%}.trvzs img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}.trvz button{position:absolute;border:0;border-radius:50%;width:42px;height:42px;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}.trvzx{top:calc(8px + env(safe-area-inset-top));right:10px}.trvzl{left:8px;top:50%;margin-top:-21px}.trvzr{right:8px;top:50%;margin-top:-21px}.trvz a{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center;color:#ddd;font-size:12px}
 
 @media (max-width:719px){#acctov .fbody .sh{min-height:44px;font-size:14px}#acctov .setf .prow .pav{width:44px;height:44px;font-size:19px}.setrow{padding:9px 12px;font-size:13.5px}}
+
+/* Znajomi (v-redesign): mój profil, szukanie i obserwowani to trzy wyraźnie różne bloki */
+.fhero{margin:0 0 14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,var(--bg2)),var(--bg2) 85%);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.fhm{display:flex;align-items:center;gap:12px;cursor:pointer}.fhm:active{opacity:.85}
+.fhav{width:56px;height:56px;font-size:24px;background:var(--accent);color:#fff}
+.fhk{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.fhn{font:700 21px/1.15 var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fhc{font-size:12.5px;color:var(--mute);margin-top:2px}.fhc b{color:var(--text)}
+.fhb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fhb .btn{width:100%}
+.fcard .fsh0,.fcard .fsh1{margin-top:6px}
+.fcard .fsrch{background:var(--bg);border-width:1.5px}
+#fsres:not(:empty){margin:8px 0 10px;padding:8px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.fresh{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:0 2px 2px}
+#fsres .frow.frc{background:var(--bg2)}
+.fcard .fflw{gap:0;margin-top:6px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);overflow:hidden}
+.fcard .fflw .frow.frc{border:0;border-radius:0;background:none;border-bottom:1px solid var(--line)}.fcard .fflw .frow.frc:last-child{border-bottom:0}
+.fcard .fflw .fempty{border:0}

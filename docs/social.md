@@ -2,7 +2,7 @@
 
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
   w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
-  Obserwowani to pełny ekran: klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”;
+  Obserwowani to pełny ekran (trzy różne bloki: karta „Twój profil” `.fhero` z Mój profil/Udostępnij, „Znajdź osoby” z wynikami w ramce `#fsres` z nagłówkiem, lista „Obserwujesz” jako jedna zgrupowana karta): klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”;
   na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
   „Obserwuj też”; `socNew`), czyszczona przy zamknięciu ekranu w `closeAccount`;
   sekcja „Możesz znać” (`sugHtml`, `SOC.sug`, RPC `suggest_friends` z `social17.sql`, max 8): tylko wspólny wyjazd, wspólne wyjście albo obserwowani przez obserwowanych (pośrednik obserwujący ponad 150 osób się nie liczy);
