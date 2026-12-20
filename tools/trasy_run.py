@@ -100,7 +100,7 @@ res = []
 for n, h in enumerate(hubs):
     dy = 0.3; dx = 0.3 / max(0.3, math.cos(math.radians(h["y"])))
     bb = "%f,%f,%f,%f" % (h["y"]-dy, h["x"]-dx, h["y"]+dy, h["x"]+dx)
-    rels = ov('[out:json][timeout:180];relation["route"~"^(hiking|foot)$"](%s);out tags geom;' % bb)
+    rels = ov('[out:json][timeout:180];relation["route"~"^(hiking|foot)$"](%s);out body geom;' % bb)
     print("  relacji OSM:", len(rels), "przykłady:", [(e.get("tags", {}).get("name") or e.get("tags", {}).get("ref") or "?") for e in rels[:12]])
     R = []
     for e in rels:

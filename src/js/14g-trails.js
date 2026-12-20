@@ -1,0 +1,112 @@
+/* ---------- lato, z bliska: sieć znakowanych szlaków pieszych (szlaki/*.json z tools/szlaki_siec.py, OSM), kolory jak na znakach ---------- */
+const TN_Z = 9.6,
+  TN_CELL = 0.25,
+  TN = { idx: null, cells: new Map(), sig: null },
+  TN_COL = ["#d62f2f", "#2b6fdc", "#2e9e57", "#f2b705", "#222222", "#8a93a3"],
+  TN_NAME = ["czerwony", "niebieski", "zielony", "żółty", "czarny", "inny"];
+function tnLayers() {
+  if (MODE !== "s" || ML.getSource("tn")) return;
+  ML.addSource("tn", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Szlaki: © OpenStreetMap" });
+  const round = { "line-cap": "round", "line-join": "round" },
+    w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.6, 11, a, 13, b, 16, c];
+  ML.addLayer({ id: "tn-c", type: "line", source: "tn", minzoom: TN_Z, layout: round, paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": w(3.4, 5.4, 9) } });
+  ML.addLayer({
+    id: "tn-r",
+    type: "line",
+    source: "tn",
+    minzoom: TN_Z,
+    layout: round,
+    paint: { "line-color": ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], "line-width": w(1.8, 3.2, 6) }
+  });
+  TN.sig = null;
+  tnLoad();
+}
+const tnDecode = a => {
+  const out = [];
+  for (let i = 0, x = 0, y = 0; i < a.length; i += 2) out.push([(x += a[i]) / 1e5, (y += a[i + 1]) / 1e5]);
+  return out;
+};
+function tnCell(k) {
+  let p = TN.cells.get(k);
+  if (!p) {
+    p = fetch("szlaki/" + k + ".json")
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(j => j.t.map(([c, a, n, i]) => ({ type: "Feature", properties: { c, n, i }, geometry: { type: "LineString", coordinates: tnDecode(a) } })))
+      .catch(() => {
+        TN.cells.delete(k);
+        return [];
+      });
+    TN.cells.set(k, p);
+  }
+  return p;
+}
+async function tnLoad() {
+  if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
+  if (!TN.idx)
+    TN.idx = fetch("szlaki/index.json")
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(a => new Set(a))
+      .catch(() => {
+        TN.idx = null;
+        return new Set();
+      });
+  const idx = await TN.idx,
+    b = ML.getBounds(),
+    keys = [],
+    cell = v => Math.floor(v / TN_CELL);
+  for (let i = cell(b.getWest()) - 1; i <= cell(b.getEast()) + 1; i++)
+    for (let j = cell(b.getSouth()) - 1; j <= cell(b.getNorth()) + 1; j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+  const sig = keys.join();
+  if (sig === TN.sig) return;
+  TN.sig = sig;
+  const parts = await Promise.all(keys.map(tnCell));
+  if (sig !== TN.sig || !ML || !ML.getSource("tn")) return;
+  ML.getSource("tn").setData({ type: "FeatureCollection", features: parts.flat() });
+}
+/* GPX całego szlaku (odcinki z wczytanych kafelków) do aplikacji nawigacyjnych: OsmAnd, Komoot, Mapy.com, Garmin… */
+function tnGpx(id, name) {
+  const segs = ML.querySourceFeatures("tn", { filter: ["==", ["get", "i"], id] }),
+    seen = new Set(),
+    X = s => String(s).replace(/[<>&"]/g, "");
+  let body = "";
+  segs.forEach(f => {
+    const g = f.geometry;
+    (g.type === "MultiLineString" ? g.coordinates : [g.coordinates]).forEach(l => {
+      const k = l[0].join() + ">" + l[l.length - 1].join();
+      if (seen.has(k)) return;
+      seen.add(k);
+      body += "<trkseg>" + l.map(p => `<trkpt lat="${p[1].toFixed(5)}" lon="${p[0].toFixed(5)}"/>`).join("") + "</trkseg>";
+    });
+  });
+  if (!body) return toast(tr("Brak danych szlaku"));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mountained" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${X(name)}</name>${body}</trk></gpx>`,
+    a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+  a.download = (name || "szlak").replace(/[^\p{L}\p{N} ._-]/gu, "") + ".gpx";
+  document.body.append(a);
+  a.click();
+  setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 1500);
+}
+let tnPop = null;
+/* true = stuknięcie zużyte (szlak bez pinezki obok) */
+function tnTap(pt, ll) {
+  if (MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return false;
+  const box = d => [
+    [pt.x - d, pt.y - d],
+    [pt.x + d, pt.y + d]
+  ];
+  if (ML.getLayer("pm-p") && ML.queryRenderedFeatures(box(22), { layers: ["pm-p", "pu-p"].filter(l => ML.getLayer(l)) }).length) return false;
+  const f = ML.queryRenderedFeatures(box(10), { layers: ["tn-r"] });
+  if (!f.length) return false;
+  const seen = new Set(),
+    L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
+  const row = x => {
+    const p = x.properties;
+    return `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(p.n || tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"))}</b><button type="button" class="btn sm" data-gpx="${p.i}" data-n="${esc(p.n || "szlak")}">GPX</button></div>`;
+  };
+  const nav = `<div class="tnr"><a class="btn sm pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking">${tr("Nawiguj tutaj")}</a><a class="btn sm" href="geo:${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}?q=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}">${tr("Otwórz w mapach")}</a></div>`;
+  if (tnPop) tnPop.remove();
+  tnPop = new maplibregl.Popup({ offset: 8, closeButton: true, maxWidth: "290px", className: "hmpop" }).setLngLat(ll).setHTML(`<div class="tnpop">${L.map(row).join("")}${nav}</div>`).addTo(ML);
+  tnPop.getElement().querySelectorAll("[data-gpx]").forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
+  return true;
+}

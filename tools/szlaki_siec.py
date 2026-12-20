@@ -55,7 +55,7 @@ def main():
     cells, seen, nrel = {}, set(), 0
     for rg in regs:
         s, w, n, e = REGIONS[rg]
-        rels = ov('[out:json][timeout:280];relation["route"~"^(hiking|foot)$"](%f,%f,%f,%f);out tags geom;' % (s, w, n, e))
+        rels = ov('[out:json][timeout:280];relation["route"~"^(hiking|foot)$"](%f,%f,%f,%f);out body geom;' % (s, w, n, e))
         print(rg, "relacji:", len(rels))
         for r in rels:
             tg = r.get("tags", {}); name = (tg.get("name") or tg.get("ref") or "")[:70]; c = colour(tg)
