@@ -3,14 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       hub:
-        description: "Id miejsca (np. h-zakopane); puste = wszystkie"
+        description: "Id miejsc po przecinku (np. h-zakopane,h-zermatt); puste = wszystkie"
         default: "h-zakopane"
 permissions:
   contents: write
+concurrency:
+  group: trasy
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,21 +22,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: HUB="${{ github.event.inputs.hub }}" python tools/trasy_run.py
-      - run: python tools/trasy_import.py szlaki_trasy.json
-      - run: |
-          npm ci
-          python - <<'PY'
+      - run: npm ci
+      - name: Miejsca po kolei, po każdym zapis i publikacja
+        env:
+          HUBS: ${{ github.event.inputs.hub }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for H in $(echo "$HUBS" | tr ',' ' '); do
+            echo "=== $H"
+            HUB="$H" python tools/trasy_run.py || { echo "pominięto $H"; continue; }
+            for TRY in 1 2 3 4 5; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python tools/trasy_import.py szlaki_trasy.json
+              python - <<'PY'
           import re
           p = "src/js/00-boot.js"; s = open(p, encoding="utf-8").read()
           s, n = re.subn(r'(APPV = "v)(\d+)', lambda m: m[1] + str(int(m[2]) + 1), s); assert n == 1
           open(p, "w", encoding="utf-8").write(s)
           PY
-          npm run build
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- . ':!szlaki_trasy.json'
-          git diff --cached --quiet || git commit -m "Trasy szlaków: ${{ github.event.inputs.hub }} (OSM)"
-          git pull --rebase
-          git push
+              npm run build
+              git add -A -- . ':!szlaki_trasy.json'
+              git diff --cached --quiet && break
+              git commit -q -m "Trasy szlaków: $H (OSM)"
+              git push -q origin HEAD:main && break
+              sleep 10
+            done
+          done

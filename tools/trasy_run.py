@@ -77,7 +77,7 @@ UA = {"User-Agent": "Mountained-routes/1.0 (mountained.pl)"}
 OV = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 src = open("src/js/data.js", encoding="utf-8").read()
 D = json.loads(src[src.index("{"):src.rindex("}")+1])
-hubs = [h for h in D["hubs"] if not h.get("fo") and h["id"] != "h-scranton" and (not KRAJE or h["c"].split(",")[0] in KRAJE) and any(not k.get("del") for k in h["hikes"]) and (not os.environ.get("HUB") or h["id"] == os.environ["HUB"])]
+hubs = [h for h in D["hubs"] if not h.get("fo") and h["id"] != "h-scranton" and (not KRAJE or h["c"].split(",")[0] in KRAJE) and any(not k.get("del") for k in h["hikes"]) and (not os.environ.get("HUB") or h["id"] in os.environ["HUB"].split(","))]
 print("miejsc:", len(hubs), "szlaków:", sum(1 for h in hubs for k in h["hikes"] if not k.get("del")))
 def ov(q):
     for t in range(4):
