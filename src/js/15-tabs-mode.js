@@ -176,13 +176,47 @@ function toast(msg) {
     t = document.createElement("div");
     t.id = "toast";
     document.body.appendChild(t);
+    toastSwipe(t);
   }
+  t.style.transform = "";
+  t.style.transition = "";
   t.textContent = msg;
   t.classList.remove("on");
   void t.offsetWidth;
   t.classList.add("on");
   clearTimeout(toast._t);
   toast._t = setTimeout(() => t.classList.remove("on"), 2200);
+}
+/* dymek znika po przesunięciu w dół (palcem lub myszą) */
+function toastSwipe(t) {
+  let y0 = null;
+  const end = e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0;
+    y0 = null;
+    t.style.transition = "";
+    if (dy > 24) {
+      clearTimeout(toast._t);
+      t.style.transform = "translate(-50%,70px)";
+      t.classList.remove("on", "u");
+      setTimeout(() => {
+        if (!t.classList.contains("on")) t.style.transform = "";
+      }, 400);
+    } else t.style.transform = "";
+  };
+  t.addEventListener("pointerdown", e => {
+    y0 = e.clientY;
+    try {
+      t.setPointerCapture(e.pointerId);
+    } catch (x) {}
+  });
+  t.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    t.style.transition = "none";
+    t.style.transform = `translate(-50%,${Math.max(0, e.clientY - y0)}px)`;
+  });
+  t.addEventListener("pointerup", end);
+  t.addEventListener("pointercancel", end);
 }
 function toastUndo(msg, fn) {
   toast(msg);
