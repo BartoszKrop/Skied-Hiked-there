@@ -101,6 +101,7 @@ for n, h in enumerate(hubs):
     dy = 0.3; dx = 0.3 / max(0.3, math.cos(math.radians(h["y"])))
     bb = "%f,%f,%f,%f" % (h["y"]-dy, h["x"]-dx, h["y"]+dy, h["x"]+dx)
     rels = ov('[out:json][timeout:180];relation["route"~"^(hiking|foot)$"](%s);out tags geom;' % bb)
+    print("  relacji OSM:", len(rels), "przykłady:", [(e.get("tags", {}).get("name") or e.get("tags", {}).get("ref") or "?") for e in rels[:12]])
     R = []
     for e in rels:
         ways = [m["geometry"] for m in e.get("members", []) if m.get("type") == "way" and m.get("geometry")]
@@ -109,6 +110,7 @@ for n, h in enumerate(hubs):
         L = length(line)
         if L < 0.3 or L > 80 or jump > 0.2 * L + 0.3: continue
         R.append((e.get("tags", {}), line, L))
+    print("  relacji po złożeniu:", len(R), "przykłady:", [((tg.get("name") or tg.get("ref") or "?"), round(L, 1)) for tg, line, L in R[:12]])
     aux = None
     for i, k in enumerate(h["hikes"]):
         if k.get("del"): continue
@@ -117,7 +119,9 @@ for n, h in enumerate(hubs):
             s = score(k["n"], tg)
             if k.get("ll") and near(line, k["ll"], 0.4): s += 0.3
             if s >= 0.62 and (not best or (s, L) > (best[0], best[3])): best = (s, tg, line, L)
-        if not best: continue
+        if not best:
+            print("  brak:", k["n"], "najlepszy wynik", round(max([score(k["n"], tg) for tg, line, L in R] or [0]), 2))
+            continue
         s, tg, line, L = best
         if hav(line[0], [h["x"], h["y"]]) > hav(line[-1], [h["x"], h["y"]]): line = line[::-1]
         rs = resample(line, 0.12); el = elev(rs)
