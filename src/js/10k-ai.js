@@ -110,7 +110,7 @@ async function aiContext() {
               r.n,
               r.c,
               isFinite(r.y) && isFinite(r.x) ? `${(+r.y).toFixed(1)},${(+r.x).toFixed(1)}` : "",
-              W ? r.k || "" : (r.hikes || []).map(h => h.n).join("; "),
+              W ? r.k || "" : (r.hikes || []).map(h => h.n).join("; ") + (RT_STARTS[r.id] ? " /STARTY: " + RT_STARTS[r.id].map(x => x[0]).join("; ") : ""),
               W && r.e ? r.e + " m" : "",
               q && q.n ? `ocena ${(+q.a).toFixed(1)} z ${q.n}` : "",
               c && c.v ? `byli ${c.v}` : "",
@@ -212,6 +212,53 @@ function aiParseVisit(text) {
     items.push({ id: r.id, hi, date, days: num(x.days, 99), km: num(x.km, 9999), vm: num(x.vmax, 250), rating: num(x.rating, 5) });
   });
   return { text: (text.slice(0, i) + tail.slice(end + 1)).trim(), visit: items.length || skipped.length ? { mode: W ? "w" : "s", items, skipped } : null };
+}
+/* TRASA: model układa kolejność punktów w jednym miejscu (linia ROUTE: {json}); aplikacja zapisuje ją dopiero po „Pokaż trasę na mapie” */
+function aiParseRoute(text) {
+  const i = text.indexOf("ROUTE:");
+  if (i < 0) return { text, route: null };
+  const tail = text.slice(i + 6),
+    end = tail.lastIndexOf("}");
+  let j;
+  try {
+    j = JSON.parse(tail.slice(tail.indexOf("{"), end + 1));
+  } catch (e) {
+    return { text: text.slice(0, i).trim() || "Nie udało się odczytać trasy, poproś jeszcze raz.", route: null };
+  }
+  const head = (text.slice(0, i) + tail.slice(end + 1)).trim(),
+    r = SUMMER.R.find(p => norm(p.n) === norm(String(j.place || "")));
+  if (!r || !r.hikes) return { text: head, route: null };
+  const pool = rtPool(r),
+    clean = v => norm(String(v || "").replace(/\s*\([^)]*\)/g, "")),
+    keys = [],
+    skipped = [];
+  (Array.isArray(j.points) ? j.points : []).slice(0, RT_MAX).forEach(n => {
+    const x = pool.find(p => p.ll && clean(p.n) === clean(n));
+    if (x) keys.push(x.k);
+    else skipped.push(String(n));
+  });
+  const h = Math.max(0, Math.min(24, +j.hours || 0));
+  return { text: head, route: keys.length > 1 ? { rid: r.id, keys, skipped, hours: h, name: String(j.name || "Trasa").slice(0, 60) } : null };
+}
+const aiHours = h => (h ? (Math.floor(h) ? Math.floor(h) + " h " : "") + (Math.round((h % 1) * 60) ? Math.round((h % 1) * 60) + " min" : "") : "");
+function aiRouteHtml(R, k) {
+  const r = byIdS[R.rid],
+    rows = R.keys.map((key, i) => `<div style="padding:2px 0">${i + 1}. ${esc(((rtFind(r, key) || {}).n || "").replace(/\s*\([^)]*\)/g, ""))}</div>`).join("");
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(R.name)}</b><div class="small">${esc(r.n)}${R.hours ? " · ok. " + esc(aiHours(R.hours)) : ""}</div>${rows}${R.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(R.skipped.join(", "))}</div>` : ""}<button class="btn pri airv" data-k="${k}" style="width:100%;margin-top:8px">Pokaż trasę na mapie</button></div>`;
+}
+function aiShowRoute(R) {
+  const r = byIdS[R.rid];
+  if (!r || RO) return;
+  if (!R.tid) {
+    const t = { id: "t" + Date.now().toString(36), p: R.keys.slice(), name: R.name };
+    rtList(r.id).push(t);
+    R.tid = t.id;
+    scheduleSave();
+  }
+  closeAccount();
+  if (MODE !== "s") setMode("s");
+  openSheet(r.id);
+  rtView(r, R.tid);
 }
 function aiVisitHtml(V, k) {
   const W = V.mode === "w",
@@ -317,8 +364,15 @@ function aiDraw() {
   const bubble = (t, me) =>
     `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${me ? esc(t) : aiRich(t)}</div>`;
   box.innerHTML =
-    AI.chat.map((m, k) => (m.t ? bubble(m.t, m.me) : "") + (m.plan ? aiPlanHtml(m.plan, k) : "") + (m.visit ? aiVisitHtml(m.visit, k) : "")).join("") +
-    (AI.busy ? `<div class="aidots" role="status" aria-label="Odpowiada"><i></i><i></i><i></i></div>` : "");
+    AI.chat
+      .map(
+        (m, k) =>
+          (m.t ? bubble(m.t, m.me) : "") +
+          (m.plan ? aiPlanHtml(m.plan, k) : "") +
+          (m.visit ? aiVisitHtml(m.visit, k) : "") +
+          (m.route ? aiRouteHtml(m.route, k) : "")
+      )
+      .join("") + (AI.busy ? `<div class="aidots" role="status" aria-label="Odpowiada"><i></i><i></i><i></i></div>` : "");
   box.querySelectorAll(".aivis").forEach(
     b =>
       (b.onclick = () => {
@@ -326,6 +380,7 @@ function aiDraw() {
         aiDraw();
       })
   );
+  box.querySelectorAll(".airv").forEach(b => (b.onclick = () => aiShowRoute(AI.chat[b.dataset.k].route)));
   box.querySelectorAll(".aiplace").forEach(
     b =>
       (b.onclick = () => {
@@ -383,8 +438,9 @@ async function aiSend() {
     text = "Błąd połączenia.";
   }
   const v = aiParseVisit(String(text || "")),
-    a = aiParsePlan(v.text);
-  AI.chat.push({ me: false, t: a.text, raw: text, plan: a.plan, visit: v.visit });
+    a = aiParsePlan(v.text),
+    ro = aiParseRoute(a.text);
+  AI.chat.push({ me: false, t: ro.text, raw: text, plan: a.plan, visit: v.visit, route: ro.route });
   if (a.plan && a.plan.add) aiAddTrip(a.plan);
   AI.busy = false;
   aiDraw();

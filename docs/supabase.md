@@ -33,3 +33,4 @@
 - `social20.sql`: `get_place_comment_counts` – liczba komentarzy na miejsce (sortowanie „Najwięcej komentarzy”; bez SQL liczone są oceny).
 
 - Rankingi i oceny społeczności liczą się ze WSZYSTKICH kont, także prywatnych (bez nazwisk; w opiniach prywatne konto to „Anonim”). `get_community_km` też od `social21.sql` (wcześniej tylko publiczne).
+- Czat układa trasę w jednym miejscu: linia `ROUTE: {json}` (miejsce, nazwa, godziny, punkty z BAZA, starty po `/STARTY:`) → karta z kolejnością i czasem + „Pokaż trasę na mapie” (`aiParseRoute`/`aiShowRoute` w `10k-ai.js`: zapis do `ROUTES` i `rtView`). **Po zmianie promptu trzeba ponownie wdrożyć funkcję `ai-polecaj`.**
