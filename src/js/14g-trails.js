@@ -5,6 +5,7 @@ const TN_Z = 9.6,
   TN_COL = ["#d62f2f", "#2b6fdc", "#2e9e57", "#f2b705", "#222222", "#8a93a3"],
   TN_NAME = ["czerwony", "niebieski", "zielony", "żółty", "czarny", "inny"];
 function tnLayers() {
+  tnStSig = "";
   if (MODE !== "s" || ML.getSource("tn")) return;
   ML.addSource("tn", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Szlaki: © OpenStreetMap" });
   const round = { "line-cap": "round", "line-join": "round" },
@@ -351,7 +352,8 @@ function trTap(pt, ll) {
 let tnStSig = "";
 function tnStarts() {
   if (!ML || !ML.getLayer("st-p")) return;
-  const ids = ML.getLayer("hk-p") && MODE === "s" ? [...new Set(ML.queryRenderedFeatures({ layers: ["hk-p"] }).map(f => f.properties.r))].sort() : [],
+  /* punkty startowe widać dokładnie wtedy, gdy zniknęły duże kropki (widok szczegółowy latem) */
+  const ids = MODE === "s" && mlDet.on ? Object.keys(RT_STARTS).sort() : [],
     sig = ids.join("|");
   if (sig === tnStSig) return;
   tnStSig = sig;
