@@ -106,7 +106,7 @@ function mlVeil(swap) {
     let img = null;
     try {
       img = new Image();
-      img.src = ML.getCanvas().toDataURL();
+      img.src = ML.getCanvas().toDataURL("image/jpeg", 0.55); /* JPEG koduje się kilka razy szybciej niż PNG: mniej zacięć przy przełączaniu */
       img.alt = "";
       img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
     } catch (e) {
@@ -158,7 +158,8 @@ function hkFly(dir, done) {
       hubs.push({ from, col: d._col || col[""] });
       list.forEach(([h, k]) => pts.push({ from, to: h.ll, col: col[hkState(d.r.id, k)] }));
     });
-    if (!pts.length) return end();
+    /* dużo punktów = ciężka animacja (każda klatka przebudowuje źródło): wtedy bez lotu, od razu na miejscu */
+    if (!pts.length || pts.length > 120) return end();
     const dur = dir > 0 ? 650 : 380,
       stag = dir > 0 ? 0.3 : 0,
       frame = t => {
@@ -196,7 +197,8 @@ function hkFly(dir, done) {
       try {
         const t = Math.min(1, (now - t0) / dur),
           hubOp = dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1);
-        ML.getSource("hka").setData(frame(t));
+        if (!hkFly.skip) ML.getSource("hka").setData(frame(t));
+        hkFly.skip = !hkFly.skip && t < 1; /* co druga klatka: ok. 30 fps zamiast 60, połowa pracy */
         ML.setPaintProperty("hk-ah", "circle-opacity", hubOp);
         ML.setPaintProperty("hk-ah", "circle-stroke-opacity", hubOp);
         if (t < 1) hkFly.raf = requestAnimationFrame(step);
