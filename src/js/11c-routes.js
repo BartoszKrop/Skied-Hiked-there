@@ -1,5 +1,5 @@
 /* === „Moja trasa” (dla wszystkich, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
-const RT_C = /^(PL|CH|IS|KG|NO|GB|CA|NZ)/;
+const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ)/;
 const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && RT_C.test(r.c));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */

@@ -15,6 +15,25 @@ REGIONS = {  # nazwa: (południe, zachód, północ, wschód)
     "alpstein": (47.20, 9.25, 47.42, 9.55),
     "liechtenstein": (46.90, 9.25, 47.35, 9.75),
 }
+
+
+def auto_regions(codes, only=None):
+    """regiony z huba: prostokąt wokół jego punktów szlaków (data.js); kody krajów po przecinku, np. IT,AT; PLB = Bieszczady"""
+    sys.path.insert(0, "tools")
+    from data import load
+    out = {}
+    for h in load()["hubs"]:
+        if not ((h.get("c") in codes) or (h["id"] in codes)) or not h.get("hikes"): continue
+        pts = [(x["ll"][0], x["ll"][1]) for x in h["hikes"] if x.get("ll")] + [(h["x"], h["y"])]
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        m = 0.04
+        w, e = max(min(xs) - m, h["x"] - 0.3), min(max(xs) + m, h["x"] + 0.3)
+        so, n = max(min(ys) - m, h["y"] - 0.2), min(max(ys) + m, h["y"] + 0.2)
+        w, e = min(w, h["x"] - 0.06), max(e, h["x"] + 0.06); so, n = min(so, h["y"] - 0.05), max(n, h["y"] + 0.05)
+        out[h["id"]] = (round(so, 3), round(w, 3), round(n, 3), round(e, 3))
+    return out
+
+
 UA = {"User-Agent": "Mountained-trails/1.0 (mountained.pl)"}
 OV = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 CNAMES = {"red": 0, "blue": 1, "green": 2, "yellow": 3, "black": 4}
@@ -58,7 +77,12 @@ def pack(P):
 
 
 def main():
-    regs = sys.argv[1:] or list(REGIONS)
+    args = sys.argv[1:]
+    if args and args[0].startswith("@"):  # @IT,AT  albo  @h-bieszczady
+        REGIONS.update(auto_regions(args[0][1:].split(",")))
+        regs = [r for r in REGIONS if r not in ("tatry",) and r in auto_regions(args[0][1:].split(","))]
+    else:
+        regs = args or list(REGIONS)
     cells, seen, nrel = {}, set(), 0
     for rg in regs:
         s, w, n, e = REGIONS[rg]
@@ -82,7 +106,12 @@ def main():
     tot = sum(len(v) for v in cells.values())
     if tot < 50: sys.exit(f"Za mało odcinków ({tot}) – nie nadpisuję danych.")
     os.makedirs("szlaki", exist_ok=True)
-    for k, v in cells.items(): json.dump({"t": v}, open(f"szlaki/{k}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    for k, v in cells.items():
+        fp = f"szlaki/{k}.json"
+        if os.path.exists(fp):  # kolejne uruchomienia dokładają do istniejących kafelków (bez duplikatów)
+            old = json.load(open(fp, encoding="utf-8"))["t"]; have = {(r[3], tuple(r[1])) for r in old}
+            v = old + [r for r in v if (r[3], tuple(r[1])) not in have]
+        json.dump({"t": v}, open(fp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(sorted(f[:-5] for f in os.listdir("szlaki") if f != "index.json"), open("szlaki/index.json", "w"), separators=(",", ":"))
     print(f"kafelków: {len(cells)}, relacji: {nrel}, odcinków: {tot}")
 
