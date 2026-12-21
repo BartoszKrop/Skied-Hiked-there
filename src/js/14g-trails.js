@@ -44,7 +44,7 @@ function tnLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
-      "text-size": 12,
+      "text-size": 10,
       "text-offset": [0, 0.9],
       "text-anchor": "top",
       "text-allow-overlap": true,
