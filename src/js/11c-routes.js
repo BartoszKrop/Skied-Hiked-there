@@ -185,7 +185,7 @@ async function rtMap(r, getSel, onPick, edit) {
       container: box,
       style: await rtStyle(),
       bounds: B,
-      fitBoundsOptions: { padding: 36, maxZoom: 13 },
+      fitBoundsOptions: { padding: box.classList.contains("rtvmap") ? { top: 90, bottom: 250, left: 40, right: 40 } : 36, maxZoom: 13 },
       attributionControl: { compact: true },
       dragRotate: false,
       pitchWithRotate: false
@@ -355,22 +355,37 @@ function rtView(r, id) {
   const t = rtList(r.id).find(x => x.id === id);
   if (!t) return;
   const url = rtUrl(r, t.p);
-  rtFrame(
-    t.name,
-    r.n + " · " + tr("moja trasa"),
-    `<div id="rtmap" class="rtmap"></div>${t.p
-      .map((k, i) => {
-        const x = rtFind(r, k),
-          v = visits[r.id];
-        return x
-          ? `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.start ? "start" : v && v.done && v.done[x.i] ? "✓ byłem" : "punkt"}</small></span></div>`
-          : "";
-      })
-      .join("")}
-${url ? `<a class="btn" style="display:block;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="${url}">Otwórz w Mapy.com ↗</a><div class="small" style="margin-top:6px">Przebieg po szlakach, czas i przewyższenie sprawdzisz w Mapy.com.</div>` : ""}
-<div class="rtbtns"><button type="button" class="btn" id="rtplan">Planuję</button><button type="button" class="btn pri" id="rtwas">✓ Przeszedłem</button></div>
-<div class="rtlinks"><button type="button" id="rted">Edytuj</button><button type="button" id="rtren">Zmień nazwę</button><button type="button" id="rtrm">Usuń</button></div>`
-  );
+  const ov = ovBox(),
+    pl = t.p.map(k => ({ k, x: rtFind(r, k) })).filter(q => q.x),
+    v = visits[r.id],
+    was = x => v && v.done && v.done[x.i],
+    nDone = pl.filter(q => !q.x.start && was(q.x)).length,
+    chip = (q, i) =>
+      `<div class="rtvc"><b class="rtn${q.x.start ? " st" : was(q.x) ? " ok" : ""}">${rtNum(q.k, i, r)}</b><span>${esc(q.x.n.replace(/\s*\([^)]*\)/g, ""))}</span></div>`;
+  ov.innerHTML = `<div class="card hmc rtv"><div id="rtmap" class="rtmap rtvmap"></div>
+<div class="rtvtop"><div class="rtvname"><button type="button" id="rtren" aria-label="${tr("Zmień nazwę")}"><span>${esc(t.name)}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button></div>
+<div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
+<div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
+<div class="rtvl">${pl.map(chip).join("")}</div>
+<div class="rtvbtns">${url ? `<a class="btn pri" target="_blank" rel="noopener" href="${url}">Otwórz w Mapy.com ↗</a>` : ""}<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button></div>
+<div class="rtlinks rtvlinks" hidden><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
+  $("rtcx").onclick = rtDone;
+  const sh = $("rtsh"),
+    flip = () => sh.classList.toggle("open");
+  $("rtvh").onclick = flip;
+  let y0 = null;
+  sh.addEventListener("pointerdown", e => (y0 = e.target.closest("button,a") && !e.target.closest(".rtvh") ? null : e.clientY));
+  sh.addEventListener("pointerup", e => {
+    if (y0 === null) return;
+    const d = e.clientY - y0;
+    y0 = null;
+    if (d < -30) sh.classList.add("open");
+    else if (d > 30) sh.classList.remove("open");
+  });
+  $("rtmore").onclick = () => {
+    const L = sh.querySelector(".rtvlinks");
+    L.hidden = !L.hidden;
+  };
   rtMap(
     r,
     () => t.p,
@@ -392,13 +407,29 @@ ${url ? `<a class="btn" style="display:block;text-align:center;margin-top:10px" 
   $("rtwas").onclick = () => rtWent(r, t, pts());
   $("rted").onclick = () => rtBuild(r, t.p, t.id);
   $("rtren").onclick = () => {
-    const n = (prompt(tr("Nazwa trasy"), t.name) || "").trim().slice(0, 60);
-    if (!n) return;
-    t.name = n;
-    t.own = 1;
-    scheduleSave();
-    renderSheet();
-    rtView(r, id);
+    const w = $("rtren").parentNode,
+      inp = document.createElement("input");
+    inp.value = t.name;
+    inp.maxLength = 60;
+    inp.setAttribute("aria-label", tr("Nazwa trasy"));
+    w.replaceChildren(inp);
+    inp.focus();
+    inp.select();
+    let fin = false;
+    const save = () => {
+      if (fin) return;
+      fin = true;
+      const n = inp.value.trim().slice(0, 60);
+      if (n && n !== t.name) {
+        t.name = n;
+        t.own = 1;
+        scheduleSave();
+        renderSheet();
+      }
+      rtView(r, id);
+    };
+    inp.onblur = save;
+    inp.onkeydown = e => e.key === "Enter" && inp.blur();
   };
   $("rtrm").onclick = () => {
     if (!confirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."))) return;
