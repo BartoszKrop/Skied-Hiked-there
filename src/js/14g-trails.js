@@ -215,11 +215,19 @@ function trDraw() {
       id: "tr-p",
       type: "circle",
       source: "tr",
-      paint: { "circle-radius": 7, "circle-color": "#ff4d2e", "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 }
+      paint: { "circle-radius": 11, "circle-color": "#ff4d2e", "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 }
+    });
+    ML.addLayer({
+      id: "tr-n",
+      type: "symbol",
+      source: "tr",
+      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true },
+      paint: { "text-color": "#fff" }
     });
   }
   const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
-    F = C.map(c => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }));
+    F = C.map((c, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: c } }));
+  ["tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
   ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
 function trBar() {
