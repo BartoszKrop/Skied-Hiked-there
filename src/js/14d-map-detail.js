@@ -752,7 +752,7 @@ function hkLayers() {
       "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
-      "text-size": 12.5,
+      "text-size": 10.5,
       "text-variable-anchor": ["top", "bottom", "left", "right"],
       "text-radial-offset": 0.8,
       "text-padding": 1,
