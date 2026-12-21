@@ -214,8 +214,10 @@ function trBar() {
       t.p = TR.p.slice();
       t.name = rtName(TR.r, t.p);
       scheduleSave();
-      toast(tr("Trasa dodana ✓"));
+      const r = TR.r;
       trEnd();
+      openSheet(r.id);
+      rtView(r, t.id);
     };
   }
   b.querySelector("#rtadd").textContent = tr("Dodaj trasę");
