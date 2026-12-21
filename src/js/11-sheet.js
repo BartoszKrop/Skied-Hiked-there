@@ -526,7 +526,7 @@ function renderSheet0() {
           if (trvOn && !RO) {
             const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
             const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c)}</div></div>`;
+            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
           }
           return (
             sh +
@@ -1408,8 +1408,12 @@ const trvCore = n => {
 const TRVPH = new Map(),
   TRVPH_OK = new Map(),
   TRVPH_X = new Map();
-const trvPhotoBox = (h, i, c) => {
-  if (!(h.ll && h.ll.length === 2)) return "";
+const trvPhotoBox = (h, i, c, r) => {
+  /* bez współrzędnych: w małym hubie (do 4 szlaków) szukamy przy środku huba, np. Pamukkale */
+  if (!(h.ll && h.ll.length === 2)) {
+    if (!(r && r.hikes.length <= 4 && r.x != null && r.y != null)) return "";
+    h = { ...h, ll: [r.x, r.y] };
+  }
   /* nazwy do szukania: bez wysokości w nawiasie i słów typu „pętla”; „A – B” to dwie nazwy */
   const names = [
     ...new Set(
