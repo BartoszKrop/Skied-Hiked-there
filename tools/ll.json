@@ -5511,5 +5511,100 @@
 8.4369,
 47.86777
 ]
+},
+"h-it-merano": {
+"Tappeinerweg": [
+11.16651,
+46.67198
+],
+"Algunder Waalweg": [
+11.09542,
+46.683
+],
+"Marlinger Waalweg": [
+11.09558,
+46.68025
+],
+"Meraner Höhenweg": [
+11.08898,
+46.79636
+]
+},
+"h-it-giau": {
+"Mondeval z Passo Giau": null,
+"Rifugio Nuvolau": [
+12.04573,
+46.49525
+],
+"Lago di Federa": [
+12.10574,
+46.48651
+],
+"Croda da Lago": [
+12.10579,
+46.48629
+]
+},
+"h-it-plose": {
+"Plose": [
+11.69937,
+46.68816
+],
+"Abbazia di Novacella": [
+11.64838,
+46.7437
+]
+},
+"h-it-friuli": {
+"Campanile di Val Montanaia": [
+12.48116,
+46.39521
+],
+"Forcella Cimoliana": [
+12.48445,
+46.40072
+],
+"Rifugio Pordenone": [
+12.48994,
+46.38145
+]
+},
+"h-it-valmalenco": {
+"Rifugio Marinelli Bombardieri": [
+9.90512,
+46.34455
+],
+"Lago Palù": [
+9.86829,
+46.30013
+],
+"Sentiero Roma": [
+9.78684,
+46.02591
+]
+},
+"h-it-pasubio": {
+"Strada delle 52 Gallerie": [
+11.22783,
+45.77869
+],
+"Ponte di Veja": [
+10.97008,
+45.60824
+]
+},
+"h-it-ayas": {
+"Lago Blu": [
+7.7436,
+45.89107
+],
+"Rifugio Grand Tournalin": [
+7.6938,
+45.85851
+],
+"Tour Monte Rosa": [
+7.93427,
+45.84692
+]
 }
 }
