@@ -864,5 +864,12 @@ const DS_EN = {
   "h-is-borgarfjordur-eystri": "A small village in east Iceland, the centre of the Víknaslóðir trail network and a place to see puffins.",
   "h-is-seydisfjordur": "An arty fjord town where Iceland's only passenger ferry from Europe arrives.",
   "h-is-hraunfossar": "Waterfalls streaming from beneath a lava field into the Hvítá river in west Iceland.",
-  "h-is-thjorsardalur": "The Þjórsárdalur valley with one of Iceland's tallest waterfalls and the sheltered Gjáin ravine."
+  "h-is-thjorsardalur": "The Þjórsárdalur valley with one of Iceland's tallest waterfalls and the sheltered Gjáin ravine.",
+  "h-it-merano": "A spa town with a palm-lined promenade, old irrigation channels (Waalwege) above it, and the Dolomites and Ötztal Alps beyond.",
+  "h-it-giau": "One of the most beautiful passes in the Dolomites, with a view of Ra Gusela and the open Mondeval plateau.",
+  "h-it-plose": "A town with a large monastery and the panoramic Plose massif, with views of the Dolomites and Zillertal Alps.",
+  "h-it-friuli": "The wild, quiet part of the Dolomites inside a regional park, with raw walls and lonely valleys.",
+  "h-it-valmalenco": "An alpine valley with the Bernina glaciers, where high-mountain tours begin, plus the narrow Orobie valleys.",
+  "h-it-pasubio": "The mountains around Pasubio, with First World War tunnels, and the Lessinia plateau with its natural rock bridge.",
+  "h-it-ayas": "A high valley below Monte Rosa with Walser timber villages and trails between lakes."
 };
