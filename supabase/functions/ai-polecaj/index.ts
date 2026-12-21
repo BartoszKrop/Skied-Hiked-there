@@ -58,11 +58,19 @@ ${cut(b.places, 150000)}`;
   // dwie rundy po wszystkich modelach: 503 (przeciążenie) zwykle mija po chwili
   for (const [i, model] of [...MODELS, ...MODELS].entries()) {
     if (i === MODELS.length) await new Promise((ok) => setTimeout(ok, 2000));
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents: chat }),
-    });
+    // krótkie „myślenie” przyspiesza odpowiedź; gdy model nie zna tego ustawienia (400), ten sam model bez niego
+    const ask = (fast: boolean) =>
+      fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents: chat,
+          ...(fast ? { generationConfig: { thinkingConfig: { thinkingLevel: "low" }, maxOutputTokens: 3000 } } : {}),
+        }),
+      });
+    let r = await ask(true);
+    if (r.status === 400) r = await ask(false);
     status = r.status;
     const j = await r.json().catch(() => ({}));
     const text = (j.candidates?.[0]?.content?.parts || []).map((p: { text?: string; thought?: boolean }) => (p.thought ? "" : p.text || "")).join("").trim();
