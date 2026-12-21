@@ -351,8 +351,10 @@ function rtBuild(r, p, id) {
     redraw();
   });
 }
-function rtView(r, id) {
-  const t = rtList(r.id).find(x => x.id === id);
+/* o.map: otwarte z mapy (✕ wraca na mapę, nie do karty miejsca); o.draft: {p}: trasa jeszcze niezapisana */
+function rtView(r, id, o) {
+  o = o || {};
+  const t = o.draft ? { id: "", p: o.draft.p.slice(), name: rtName(r, o.draft.p) } : rtList(r.id).find(x => x.id === id);
   if (!t) return;
   const url = rtUrl(r, t.p);
   const ov = ovBox(),
@@ -367,9 +369,9 @@ function rtView(r, id) {
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
-<div class="rtvbtns">${url ? `<a class="btn pri" target="_blank" rel="noopener" href="${url}">Otwórz w Mapy.com ↗</a>` : ""}<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button></div>
-<div class="rtlinks rtvlinks" hidden><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
-  $("rtcx").onclick = rtDone;
+<div class="rtvbtns">${o.draft ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${o.draft ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${o.draft ? "Mapy.com ↗" : "Otwórz w Mapy.com ↗"}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<div class="rtlinks rtvlinks" hidden${o.draft ? ' style="display:none"' : ""}><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
+  $("rtcx").onclick = o.map ? closeAccount : rtDone;
   const sh = $("rtsh"),
     flip = () => sh.classList.toggle("open");
   $("rtvh").onclick = flip;
@@ -392,6 +394,21 @@ function rtView(r, id) {
     () => {}
   );
   const pts = () => [...new Set(t.p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
+  if (o.draft) {
+    const nm0 = $("rtren");
+    nm0.onkeydown = e => e.key === "Enter" && nm0.blur();
+    nm0.onblur = () => (nm0.value.trim() ? (t.name = nm0.value.trim().slice(0, 60)) : (nm0.value = t.name));
+    $("rtsave2").onclick = () => {
+      t.id = "t" + Date.now().toString(36);
+      if (t.name !== rtName(r, t.p)) t.own = 1;
+      rtList(r.id).push(t);
+      scheduleSave();
+      if (typeof trEnd === "function") trEnd();
+      toast(tr("Trasa zapisana ✓"));
+      rtView(r, t.id, { map: true });
+    };
+    return;
+  }
   $("rtplan").onclick = () => {
     if (!visits[r.id]) visits[r.id] = newEntry("p");
     const v = visits[r.id];

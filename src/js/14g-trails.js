@@ -240,43 +240,15 @@ function trBar() {
           key: "tr",
           cancel: trEnd,
           undo: TR.h.length ? trUndo : null,
-          ok: "Zapisz trasę",
+          ok: "Zobacz trasę",
           okFn: () => {
             if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
-            const L = rtList(TR.r.id),
-              t = { id: "t" + Date.now().toString(36) };
-            L.push(t);
-            t.p = TR.p.slice();
-            t.name = rtName(TR.r, t.p);
-            scheduleSave();
-            const r = TR.r;
-            TR = null;
-            trDraw();
-            trSaved(r, t.id);
+            rtView(TR.r, "", { map: true, draft: { p: TR.p.slice() } });
           }
         }
       : null,
     "tr"
   );
-}
-/* po zapisie zostajemy na mapie; „Zobacz trasę” otwiera widok trasy */
-function trSaved(r, id) {
-  const close = () => modeBar(null, "tr");
-  modeBar(
-    {
-      key: "trs",
-      cancel: close,
-      undo: false,
-      ok: "Zobacz trasę",
-      okFn: () => {
-        close();
-        openSheet(r.id);
-        rtView(r, id);
-      }
-    },
-    "trs"
-  );
-  toast(tr("Trasa zapisana ✓"));
 }
 function trUndo() {
   if (!TR || !TR.h.length) return;
