@@ -392,7 +392,16 @@
 "Croda da Lago": [
 12.10579,
 46.48629
-]
+],
+"Lago d'Ajal": [
+12.11392,
+46.51733
+],
+"Rifugio Dibona": [
+12.06991,
+46.5324
+],
+"Cinque Torri – Rifugio Scoiattoli": null
 },
 "h-tre-cime": {
 "Tre Cime dookoła": null,
@@ -408,6 +417,12 @@
 "Forcella Lavaredo": [
 12.31145,
 46.6225
+],
+"Lago di Antorno": null,
+"Laghi dei Piani": null,
+"Val Fiscalina – Rifugio Fondovalle": [
+12.35387,
+46.65138
 ]
 },
 "h-braies": {
@@ -435,7 +450,12 @@
 "Schlern": [
 11.56075,
 46.51084
-]
+],
+"Puflatsch – Bullaccia": [
+11.61718,
+46.55184
+],
+"Malga Tschapit": null
 },
 "h-seceda": {
 "Seceda: granią": null,
@@ -450,6 +470,18 @@
 "Troier Hütte": [
 11.73954,
 46.59803
+],
+"Rifugio Firenze": [
+11.75833,
+46.58753
+],
+"Resciesa": [
+11.67247,
+46.5777
+],
+"Rifugio Puez": [
+11.82924,
+46.59012
 ]
 },
 "h-val-di-funes": {
@@ -465,6 +497,11 @@
 "Santa Maddalena": [
 11.71932,
 46.64472
+],
+"Chiesa di San Giovanni in Ranui": null,
+"Zannes (Zanser Alm)": [
+11.76567,
+46.63566
 ]
 },
 "h-courmayeur": {
@@ -476,6 +513,15 @@
 "Rifugio Bertone": [
 6.97886,
 45.80924
+],
+"Lago di Checrouit": null,
+"Ghiacciaio del Miage": [
+6.84531,
+45.79969
+],
+"Rifugio Boccalatte-Piolti": [
+6.97736,
+45.85309
 ]
 },
 "h-cinque-terre": {
@@ -494,6 +540,18 @@
 "Corniglia": [
 9.70869,
 44.11996
+],
+"Manarola – Riomaggiore (Via dell'Amore)": [
+9.72748,
+44.10633
+],
+"Corniglia – Manarola": [
+9.72697,
+44.10705
+],
+"Santuario di Soviore": [
+9.66459,
+44.15948
 ]
 },
 "h-bled": {
@@ -1532,6 +1590,14 @@
 "Rifugio Vajolet": [
 11.63276,
 46.4586
+],
+"Lago di Carezza": [
+11.57587,
+46.40931
+],
+"Rifugio Paolina": [
+11.61459,
+46.41546
 ]
 },
 "h-marmolada": {
@@ -1540,7 +1606,15 @@
 11.8698,
 46.45901
 ],
-"Rifugio Pian dei Fiacconi": null
+"Rifugio Pian dei Fiacconi": null,
+"Rifugio Contrin": [
+11.81589,
+46.42976
+],
+"Passo San Pellegrino": [
+11.79172,
+46.37836
+]
 },
 "h-como": {
 "Sentiero del Viandante": [
@@ -1554,6 +1628,14 @@
 "Rifugio Menaggio": [
 9.21867,
 46.06025
+],
+"Greenway del Lago di Como": [
+9.15011,
+45.95604
+],
+"Monte Barro": [
+9.38021,
+45.83079
 ]
 },
 "h-gran-paradiso": {
@@ -1562,7 +1644,12 @@
 "Alta Via 2": [
 7.6409,
 45.4554
-]
+],
+"Lago di Loie": [
+7.41123,
+45.58623
+],
+"Valnontey – Pian della Ceresa": null
 },
 "h-amalfi": {
 "Sentiero degli Dei": [
@@ -1572,6 +1659,14 @@
 "Valle delle Ferriere": [
 14.58944,
 40.64753
+],
+"Sentiero dei Limoni": [
+14.63766,
+40.65109
+],
+"Positano – Nocelle": [
+14.48873,
+40.62881
 ]
 },
 "h-garda": {
@@ -1582,6 +1677,14 @@
 "Punta Larici": [
 10.81632,
 45.83526
+],
+"Sentiero del Ponale": [
+10.8371,
+45.87257
+],
+"Cascata del Varone": [
+10.83386,
+45.91137
 ]
 },
 "h-cervinia": {
@@ -1592,6 +1695,14 @@
 "Lago Blu": [
 7.7436,
 45.89107
+],
+"Lago di Cignana": [
+7.59386,
+45.8904
+],
+"Colle Superiore delle Cime Bianche": [
+7.69069,
+45.91895
 ]
 },
 "h-krimml": {
@@ -3262,7 +3373,16 @@
 "Laghi di Colbricon": [
 11.76531,
 46.2817
-]
+],
+"Val Venegia": [
+11.79992,
+46.31907
+],
+"Rifugio Pradidali": [
+11.8543,
+46.24431
+],
+"Altopiano delle Pale": null
 },
 "h-it-dobbiaco": {
 "Lago di Dobbiaco dookoła": null,
@@ -3273,6 +3393,10 @@
 "Strudelkopf": [
 12.21268,
 46.6445
+],
+"Lago di Landro": [
+12.23102,
+46.6302
 ]
 },
 "h-it-ortler": {
@@ -3287,6 +3411,10 @@
 "Tabarettahütte": [
 10.55077,
 46.53009
+],
+"Rifugio Città di Milano": [
+10.59733,
+46.49052
 ]
 },
 "h-it-nivolet": {
@@ -3297,6 +3425,10 @@
 "Lago Serrù": [
 7.12605,
 45.45934
+],
+"Rifugio Savoia": [
+7.14345,
+45.4859
 ]
 },
 "h-it-portofino": {
@@ -3315,14 +3447,16 @@
 "Punta Chiappa": [
 9.14568,
 44.32267
-]
+],
+"Monte di Portofino – Pietre Strette": null
 },
 "h-it-stromboli": {
 "Vulcano – La Fossa": null,
 "La Fossa (Vulcano)": [
 15.21403,
 38.79264
-]
+],
+"Fossa delle Felci (Salina)": null
 },
 "h-it-brenta": {
 "Cascate di Vallesinella": [
@@ -3340,6 +3474,15 @@
 "Lago di Tovel": [
 10.95044,
 46.26021
+],
+"Rifugio Tosa Pedrotti": null,
+"Rifugio XII Apostoli": [
+10.84743,
+46.15064
+],
+"Bocca di Brenta": [
+10.89528,
+46.15673
 ]
 },
 "h-it-fusine": {
@@ -4645,6 +4788,14 @@
 "Valle del Bove": [
 15.0483,
 37.72997
+],
+"Monti Sartorius": [
+15.05659,
+37.7753
+],
+"Grotta del Gelo": [
+14.98409,
+37.80441
 ]
 },
 "h-schafberg": {
@@ -4673,6 +4824,18 @@
 "Rocca Calascio": [
 13.69077,
 42.32803
+],
+"Calderone": [
+13.61406,
+42.49642
+],
+"Rifugio Duca degli Abruzzi": [
+13.5521,
+42.44811
+],
+"Rifugio Garibaldi": [
+13.55036,
+42.46074
 ]
 },
 "h-at-kitzbuhel": {
@@ -4786,6 +4949,14 @@
 "Rifugio Gianetti": [
 9.58419,
 46.28058
+],
+"Rifugio Allievi-Bonacossa": [
+9.66362,
+46.28744
+],
+"Sasso Remenno": [
+9.63517,
+46.23
 ]
 },
 "h-it-monviso": {
@@ -4800,6 +4971,15 @@
 "Rifugio Quintino Sella": [
 7.10972,
 44.66567
+],
+"Giro di Viso": null,
+"Lago Grande di Viso": [
+7.10741,
+44.66457
+],
+"Buco di Viso": [
+7.06596,
+44.71214
 ]
 },
 "h-ch-schnebelhorn": {
@@ -5605,6 +5785,159 @@
 "Tour Monte Rosa": [
 7.93427,
 45.84692
+]
+},
+"h-sardynia": {
+"Tiscali": [
+9.4916,
+40.24137
+],
+"Cala Luna – Cala Fuili": null,
+"Selvaggio Blu": [
+9.7307,
+40.08518
+]
+},
+"h-it-mottarone": {
+"Lago d'Orta – Isola San Giulio": [
+8.40428,
+45.80503
+],
+"Lago di Mergozzo": [
+8.46756,
+45.95452
+]
+},
+"h-it-capri": {
+"Villa Jovis": [
+14.26263,
+40.55811
+],
+"Sentiero dei Fortini": [
+14.19927,
+40.5557
+],
+"Via Krupp": [
+14.2408,
+40.54628
+]
+},
+"h-it-altabadia": {
+"Rifugio Fanes": [
+12.01416,
+46.61219
+],
+"Fodara Vedla": [
+12.05998,
+46.63612
+],
+"Santa Croce": [
+11.912,
+46.78631
+],
+"Lago di Limides": [
+12.02299,
+46.51169
+]
+},
+"h-it-renon": {
+"Piramidi di terra": [
+11.40706,
+46.52155
+],
+"Rittner Horn": [
+11.46135,
+46.61504
+],
+"Spacer po Renon": null
+},
+"h-it-venosta": {
+"Sonnenberg Waalweg": null,
+"Rifugio Similaun": [
+10.85463,
+46.77244
+],
+"Lago di Resia": [
+10.53048,
+46.80173
+]
+},
+"h-it-bormio": {
+"Laghi di Cancano": null,
+"Rifugio Pizzini": [
+10.5786,
+46.45282
+],
+"Passo dello Stelvio": [
+10.45321,
+46.52862
+]
+},
+"h-it-rhemes": {
+"Rifugio Benevolo": [
+7.08432,
+45.51571
+],
+"Lago di Goletta": [
+7.06148,
+45.50898
+]
+},
+"h-it-valgrande": {
+"Pian Cavallone": [
+8.53524,
+46.00933
+],
+"Cima Corte Lorenzo": [
+8.42766,
+45.9989
+],
+"Orrido di Sant'Anna": [
+8.66808,
+46.06117
+]
+},
+"h-it-majella": {
+"Eremo di San Bartolomeo in Legio": [
+14.03897,
+42.18174
+],
+"Monte Amaro": [
+14.08591,
+42.08633
+],
+"Valle Giumentina": [
+14.02377,
+42.18312
+]
+},
+"h-it-sibillini": {
+"Piano Grande": [
+13.2093,
+42.81325
+],
+"Monte Vettore": [
+13.27497,
+42.82441
+],
+"Lago di Pilato": [
+13.26443,
+42.82543
+],
+"Gola dell'Infernaccio": null
+},
+"h-it-apuane": {
+"Monte Procinto": [
+10.33458,
+43.99664
+],
+"Pania della Croce": [
+10.32411,
+44.03446
+],
+"Monte Forato": [
+10.33503,
+44.0143
 ]
 }
 }
