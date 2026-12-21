@@ -24,3 +24,5 @@
 - Współrzędne szlaków (`ll`): `tools/szlaki_wspolrzedne.ipynb` (Colab, Nominatim) → `szlaki_ll.json` → `python3 tools/szlaki_ll_import.py szlaki_ll.json`; zasilają mapy na stronach i mapę huba w aplikacji (`openHubMap`).
 - Źródło wejścia: `skibeen.src` w localStorage (utm_source, `?src=`, domena odsyłająca; ten sam fragment w `03-state.js`, `start/index.html`, `tools/seo.mjs`), po zalogowaniu raz do `signup_src` (`attachUser`, tylko konta założone w ostatnich 3 dniach). Link z bio: `mountained.pl/start/?src=tiktok`.
 - Strony `miejsca/` (tools/seo.mjs): jasne domyślnie; ciemne tylko przy `skibeen.theme` = dark/auto (`THEME_SNIP`), układ jak karta w aplikacji.
+
+- Współrzędne szlaków bez `ll` (`tools/geocode.py`, workflow `geocode.yml`): codziennie ok. 1500 zapytań do Nominatim, kolejność wg liczby szlaków w kraju (reszta świata na końcu); wynik w `tools/ll.json`, do `data.js` przez `python3 tools/geocode.py --apply` + ship.

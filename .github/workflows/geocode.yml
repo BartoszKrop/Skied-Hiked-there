@@ -1,20 +1,22 @@
 name: Współrzędne szlaków
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [tools/geocode.py, .github/workflows/geocode.yml]
+  schedule:
+    - cron: "17 2 * * *"
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python tools/geocode.py
+        env:
+          LIMIT: "1500"
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
