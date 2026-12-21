@@ -197,7 +197,7 @@ function hkFly(dir, done) {
       try {
         const t = Math.min(1, (now - t0) / dur),
           hubOp = dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1);
-        if (!hkFly.skip) ML.getSource("hka").setData(frame(t));
+        if (!hkFly.skip || t >= 1) ML.getSource("hka").setData(frame(t));
         hkFly.skip = !hkFly.skip && t < 1; /* co druga klatka: ok. 30 fps zamiast 60, połowa pracy */
         ML.setPaintProperty("hk-ah", "circle-opacity", hubOp);
         ML.setPaintProperty("hk-ah", "circle-stroke-opacity", hubOp);
