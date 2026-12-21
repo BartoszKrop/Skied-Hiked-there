@@ -354,7 +354,7 @@ function mlLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 7, 10, 11, 11.5],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 7, 9, 11, 10.5],
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 0.9,
       "text-padding": 3,
@@ -371,7 +371,7 @@ function mlLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 10.5, 10, 12.5],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 9.5, 10, 11],
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 1,
       "text-padding": 3,

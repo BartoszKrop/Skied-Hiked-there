@@ -45,19 +45,45 @@ function tnLayers() {
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
       "text-size": 10,
-      "text-offset": [0, 0.9],
+      "text-offset": [0, 1.2],
       "text-anchor": "top",
       "text-allow-overlap": true,
       "icon-allow-overlap": true
     },
     paint: { "text-color": "#1a3a6b", "text-halo-color": "#fff", "text-halo-width": 1.6 }
   });
+  if (!ML.hasImage("st-ic")) {
+    const c = document.createElement("canvas"),
+      g = c.getContext("2d");
+    c.width = 40;
+    c.height = 40;
+    g.beginPath();
+    g.arc(20, 20, 17, 0, 7);
+    g.fillStyle = "#fff";
+    g.fill();
+    g.save();
+    g.clip();
+    g.fillStyle = "#111";
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) g.fillRect(3 + i * 5.67, 3 + j * 5.67, 5.67, 5.67);
+    g.restore();
+    g.beginPath();
+    g.arc(20, 20, 17, 0, 7);
+    g.lineWidth = 3;
+    g.strokeStyle = "#fff";
+    g.stroke();
+    g.beginPath();
+    g.arc(20, 20, 18.8, 0, 7);
+    g.lineWidth = 1.2;
+    g.strokeStyle = "#111";
+    g.stroke();
+    ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
+  }
   ML.addLayer({
     id: "st-p",
-    type: "circle",
+    type: "symbol",
     source: "st",
     minzoom: 10.5,
-    paint: { "circle-radius": 4.5, "circle-color": "#1a3a6b", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 }
+    layout: { "icon-image": "st-ic", "icon-allow-overlap": true }
   });
 }
 const tnDecode = a => {
