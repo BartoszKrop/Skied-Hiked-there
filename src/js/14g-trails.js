@@ -186,24 +186,14 @@ function trDraw() {
   if (!ML.getSource("tr")) {
     ML.addSource("tr", { type: "geojson", data: mlEmpty() });
     ML.addLayer({
-      id: "tr-l",
-      type: "line",
-      source: "tr",
-      filter: ["==", ["geometry-type"], "LineString"],
-      layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#ff4d2e", "line-width": 4, "line-dasharray": [1.6, 1.2] }
-    });
-    ML.addLayer({
       id: "tr-p",
       type: "circle",
       source: "tr",
-      filter: ["==", ["geometry-type"], "Point"],
       paint: { "circle-radius": 7, "circle-color": "#ff4d2e", "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 }
     });
   }
   const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
     F = C.map(c => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }));
-  if (C.length > 1) F.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: C } });
   ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
 function trBar() {
@@ -243,11 +233,22 @@ function trHoldBind() {
   const stop = () => clearTimeout(t),
     down = e => {
       stop();
-      if (TR || psPaint || RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
+      if (psPaint || RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
       if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
       at = e.point;
       ll = e.lngLat;
       t = setTimeout(() => {
+        if (TR) {
+          /* przytrzymanie na istniejącym punkcie trasy usuwa go */
+          const k = trKey(TR.r, at, ll),
+            n = TR.p.filter(x => x !== k);
+          if (n.length === TR.p.length) return;
+          trHeld = Date.now();
+          TR.p = n;
+          if (!n.length) return trEnd();
+          trDraw();
+          return;
+        }
         const r = trHub(ll);
         if (!r) return;
         TR = { r, p: [trKey(r, at, ll)] };
