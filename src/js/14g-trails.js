@@ -292,7 +292,9 @@ function modeBar(c, who) {
   const sig = [c.key, !!c.cancel, !!c.undo, c.ok, LANG].join("|");
   if (b.dataset.sig === sig) return;
   b.dataset.sig = sig;
-  b.innerHTML = `<span>${c.cancel ? `<button type="button" data-a="x" aria-label="${tr("Anuluj")}">✕</button>` : ""}<button type="button" data-a="u"${c.undo ? "" : " disabled"}>↶ ${tr("Cofnij")}</button></span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
+  const ic = d =>
+    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  b.innerHTML = `<span>${c.cancel ? `<button type="button" class="mbi" data-a="x" aria-label="${tr("Anuluj")}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>` : ""}<button type="button" data-a="u"${c.undo ? "" : " disabled"}>${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>')}${tr("Cofnij")}</button></span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
   b.querySelectorAll("button").forEach(x => (x.onclick = e => (e.stopPropagation(), b._f[x.dataset.a] && b._f[x.dataset.a]())));
 }
 function trEnd() {
