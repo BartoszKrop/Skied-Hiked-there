@@ -49,13 +49,48 @@ function rtPanel(r) {
   const mine = ROUTES[r.id] || [],
     sug = r.hikes.map((h, i) => ({ h, i })).filter(x => !x.h.del && isLink(x.h));
   return `<button type="button" class="btn pri rtnew" style="width:100%">＋ Ułóż trasę</button>
-${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)).join("")}` : ""}
+${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => `<div class="rtsw"><button type="button" class="rtdel" data-rd="${esc(t.id)}" aria-label="Usuń">✕</button>${row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)}</div>`).join("")}` : ""}
 ${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`)).join("")}<div class="small">Sugerowana trasa otwiera się w kreatorze jako kopia.</div>` : ""}`;
 }
 function rtBind(r) {
   const n = document.querySelector("#sheet .rtnew");
   if (n) n.onclick = () => rtBuild(r, []);
-  document.querySelectorAll("#sheet [data-rt]").forEach(b => (b.onclick = () => rtView(r, b.dataset.rt)));
+  document.querySelectorAll("#sheet [data-rt]").forEach(b => (b.onclick = () => (b.style.transform ? (b.style.transform = "") : rtView(r, b.dataset.rt))));
+  /* przesunięcie wiersza w lewo odsłania ✕ (usuń trasę) */
+  document.querySelectorAll("#sheet .rtsw").forEach(w => {
+    const b = w.querySelector(".rtrow");
+    let x0 = null,
+      y0 = 0,
+      dx = 0,
+      moved = false;
+    b.addEventListener("pointerdown", e => ((x0 = e.clientX), (y0 = e.clientY), (dx = 0), (moved = false)));
+    b.addEventListener("pointermove", e => {
+      if (x0 === null) return;
+      const mx = e.clientX - x0;
+      if (!moved && Math.abs(mx) < 8) return;
+      if (!moved && Math.abs(e.clientY - y0) > Math.abs(mx)) return (x0 = null);
+      moved = true;
+      dx = Math.max(-72, Math.min(0, mx + (b.style.transform ? -72 : 0)));
+      b.style.transition = "none";
+      b.style.transform = "translateX(" + dx + "px)";
+    });
+    const end = () => {
+      if (x0 === null) return;
+      x0 = null;
+      b.style.transition = "";
+      b.style.transform = moved && dx < -36 ? "translateX(-72px)" : "";
+      if (moved) b.addEventListener("click", e => e.stopImmediatePropagation(), { capture: true, once: true });
+    };
+    b.addEventListener("pointerup", end);
+    b.addEventListener("pointercancel", end);
+    w.querySelector(".rtdel").onclick = () => {
+      const id = w.querySelector(".rtdel").dataset.rd;
+      ROUTES[r.id] = rtList(r.id).filter(x => x.id !== id);
+      scheduleSave();
+      renderSheet();
+      toast(tr("Trasa usunięta"));
+    };
+  });
   document.querySelectorAll("#sheet [data-sug]").forEach(
     b =>
       (b.onclick = () => {
