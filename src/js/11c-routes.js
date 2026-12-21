@@ -11,6 +11,13 @@ const RT_STARTS = {
     ["Siwa Polana (Chochołowska)", 19.8456, 49.2767]
   ],
   "h-zermatt": [["Zermatt (dworzec)", 7.7481, 46.0244]],
+  "h-interlaken": [["Interlaken Ost (dworzec)", 7.869, 46.6908]],
+  "h-engelberg": [["Engelberg (dworzec)", 8.4054, 46.8196]],
+  "h-kandersteg": [["Kandersteg (dworzec)", 7.6747, 46.4955]],
+  "h-alpstein": [
+    ["Wasserauen (stacja kolejki)", 9.4094, 47.2831],
+    ["Schwägalp (parking)", 9.2976, 47.2381]
+  ],
   "h-grindelwald": [["Grindelwald (dworzec)", 8.0342, 46.6242]],
   "h-lauterbrunnen": [["Lauterbrunnen (dworzec)", 7.9085, 46.5985]]
 };

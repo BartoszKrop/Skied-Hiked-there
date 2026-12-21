@@ -45,7 +45,7 @@ function tnLayers() {
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
       "text-size": 10,
-      "text-offset": [0, 1.2],
+      "text-offset": [0, 0.9],
       "text-anchor": "top",
       "text-allow-overlap": true,
       "icon-allow-overlap": true
@@ -76,14 +76,14 @@ function tnLayers() {
     g.lineWidth = 1.2;
     g.strokeStyle = "#111";
     g.stroke();
-    ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
+    ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 3.6 });
   }
   ML.addLayer({
     id: "st-p",
     type: "symbol",
     source: "st",
-    minzoom: 10.5,
-    layout: { "icon-image": "st-ic", "icon-allow-overlap": true }
+    minzoom: 8,
+    layout: { "icon-image": "st-ic" }
   });
 }
 const tnDecode = a => {
