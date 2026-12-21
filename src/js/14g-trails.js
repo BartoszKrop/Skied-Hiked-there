@@ -32,8 +32,10 @@ function tnLayers() {
   tnLoad();
   /* punkty startowe (parkingi, stacje): sama etykieta, nie są miejscami */
   const SF = [];
-  Object.entries(RT_STARTS).forEach(([, L]) =>
-    L.forEach(([n, x, y]) => SF.push({ type: "Feature", properties: { n: n.replace(/\s*\([^)]*\)/g, "") }, geometry: { type: "Point", coordinates: [x, y] } }))
+  Object.entries(RT_STARTS).forEach(([hid, L]) =>
+    L.forEach(([n, x, y]) =>
+      SF.push({ type: "Feature", properties: { h: hid, n: n.replace(/\s*\([^)]*\)/g, "") }, geometry: { type: "Point", coordinates: [x, y] } })
+    )
   );
   ML.addSource("st", { type: "geojson", data: { type: "FeatureCollection", features: SF } });
   ML.addLayer({
@@ -83,6 +85,7 @@ function tnLayers() {
     type: "symbol",
     source: "st",
     minzoom: 8,
+    filter: ["in", ["get", "h"], ["literal", []]],
     layout: { "icon-image": "st-ic" }
   });
 }
@@ -346,4 +349,16 @@ function trTap(pt, ll) {
   if (TR.p.length >= RT_MAX) return (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), true);
   trSet(TR.p.concat(k));
   return true;
+}
+
+/* start widać dopiero, gdy widać jakikolwiek punkt szlaku z tego samego miejsca */
+let tnStSig = "";
+function tnStarts() {
+  if (!ML || !ML.getLayer("st-p")) return;
+  const ids = ML.getLayer("hk-p") && MODE === "s" ? [...new Set(ML.queryRenderedFeatures({ layers: ["hk-p"] }).map(f => f.properties.r))].sort() : [],
+    sig = ids.join("|");
+  if (sig === tnStSig) return;
+  tnStSig = sig;
+  const f = ["in", ["get", "h"], ["literal", ids]];
+  ["st-p", "st-l"].forEach(l => ML.setFilter(l, f));
 }
