@@ -62,10 +62,24 @@ ${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(
 function rtBind(r) {
   const n = document.querySelector("#sheet .rtnew");
   if (n) n.onclick = () => rtBuild(r, []);
-  document.querySelectorAll("#sheet [data-rt]").forEach(b => (b.onclick = () => (b.style.transform ? (b.style.transform = "") : rtView(r, b.dataset.rt))));
+  document
+    .querySelectorAll("#sheet [data-rt]")
+    .forEach(
+      b =>
+        (b.onclick = () =>
+          b.style.transform
+            ? w.querySelector(".rtdel").style.setProperty("transform", "translateX(72px)") || (b.style.transform = "")
+            : rtView(r, b.dataset.rt))
+    );
   /* przesunięcie wiersza w lewo odsłania ✕ (usuń trasę) */
   document.querySelectorAll("#sheet .rtsw").forEach(w => {
-    const b = w.querySelector(".rtrow");
+    const b = w.querySelector(".rtrow"),
+      del = w.querySelector(".rtdel"),
+      put = (d, anim) => {
+        b.style.transition = del.style.transition = anim ? "" : "none";
+        b.style.transform = d ? "translateX(" + d + "px)" : "";
+        del.style.transform = "translateX(" + (72 + d) + "px)";
+      };
     let x0 = null,
       y0 = 0,
       dx = 0,
@@ -78,14 +92,12 @@ function rtBind(r) {
       if (!moved && Math.abs(e.clientY - y0) > Math.abs(mx)) return (x0 = null);
       moved = true;
       dx = Math.max(-72, Math.min(0, mx + (b.style.transform ? -72 : 0)));
-      b.style.transition = "none";
-      b.style.transform = "translateX(" + dx + "px)";
+      put(dx, false);
     });
     const end = () => {
       if (x0 === null) return;
       x0 = null;
-      b.style.transition = "";
-      b.style.transform = moved && dx < -36 ? "translateX(-72px)" : "";
+      put(moved && dx < -36 ? -72 : 0, true);
       if (moved) b.addEventListener("click", e => e.stopImmediatePropagation(), { capture: true, once: true });
     };
     b.addEventListener("pointerup", end);
