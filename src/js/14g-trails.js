@@ -1,5 +1,5 @@
 /* ---------- lato, z bliska: sieć znakowanych szlaków pieszych (szlaki/*.json z tools/szlaki_siec.py, OSM), kolory jak na znakach ---------- */
-const TN_Z = 9.6,
+const TN_Z = 10.2,
   TN_CELL = 0.25,
   TN = { idx: null, cells: new Map(), sig: null },
   TN_COL = ["#d62f2f", "#2b6fdc", "#2e9e57", "#f2b705", "#222222", "#8a93a3"],
@@ -30,7 +30,7 @@ function tnLayers() {
     }
   });
   TN.sig = null;
-  tnLoad();
+  tnLoad(900);
   /* punkty startowe (parkingi, stacje): sama etykieta, nie są miejscami */
   const SF = [];
   Object.entries(RT_STARTS).forEach(([hid, L]) =>
@@ -106,8 +106,14 @@ function tnCell(k) {
   }
   return p;
 }
-async function tnLoad() {
+/* wczytywanie z opóźnieniem i dopiero gdy mapa stoi: przy przybliżaniu (hub → punkty) nie dokładamy pracy */
+function tnLoad(wait) {
+  clearTimeout(tnLoad._t);
+  tnLoad._t = setTimeout(tnLoad1, typeof wait === "number" ? wait : 450);
+}
+async function tnLoad1() {
   if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
+  if (ML.isMoving() || mlDet.busy) return tnLoad(500);
   if (!TN.idx)
     TN.idx = fetch("szlaki/index.json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -120,8 +126,16 @@ async function tnLoad() {
     b = ML.getBounds(),
     keys = [],
     cell = v => Math.floor(v / TN_CELL);
-  for (let i = cell(b.getWest()) - 1; i <= cell(b.getEast()) + 1; i++)
-    for (let j = cell(b.getSouth()) - 1; j <= cell(b.getNorth()) + 1; j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+  for (let i = cell(b.getWest()); i <= cell(b.getEast()); i++)
+    for (let j = cell(b.getSouth()); j <= cell(b.getNorth()); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+  const c = ML.getCenter(); /* najwyżej 12 kafelków, najbliższe środka */
+  keys.sort((p, q) => d2(p) - d2(q));
+  keys.length = Math.min(keys.length, 12);
+  keys.sort();
+  function d2(k) {
+    const [i, j] = k.split("_").map(Number);
+    return ((i + 0.5) * TN_CELL - c.lng) ** 2 + ((j + 0.5) * TN_CELL - c.lat) ** 2;
+  }
   const sig = keys.join();
   if (sig === TN.sig) return;
   TN.sig = sig;
