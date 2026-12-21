@@ -231,31 +231,63 @@ function trDraw() {
   ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
 function trBar() {
-  let b = document.getElementById("rtbar");
-  if (!TR) return b && (b.hidden = true);
+  modeBar(
+    TR
+      ? {
+          key: "tr",
+          cancel: trEnd,
+          undo: TR.h.length ? trUndo : null,
+          ok: "Dodaj trasę",
+          okFn: () => {
+            if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
+            const L = rtList(TR.r.id),
+              t = { id: "t" + Date.now().toString(36) };
+            L.push(t);
+            t.p = TR.p.slice();
+            t.name = rtName(TR.r, t.p);
+            scheduleSave();
+            const r = TR.r;
+            trEnd();
+            openSheet(r.id);
+            rtView(r, t.id);
+          }
+        }
+      : null,
+    "tr"
+  );
+}
+function trUndo() {
+  if (!TR || !TR.h.length) return;
+  TR.p = TR.h.pop();
+  if (!TR.p.length) return trEnd();
+  trDraw();
+  trBar();
+}
+const trSet = p => {
+  TR.h.push(TR.p.slice());
+  TR.p = p;
+  trDraw();
+  trBar();
+};
+/* wspólny pasek trybu: w trakcie układania/odznaczania zastępuje przyciski filtrów, listy i szukania */
+function modeBar(c) {
+  const w = document.getElementById("mapwrap");
+  if (!w) return;
+  let b = document.getElementById("modebar");
+  w.classList.toggle("modeon", !!c);
+  if (!c) return b && (b.hidden = true);
   if (!b) {
     b = document.createElement("div");
-    b.id = "rtbar";
-    b.innerHTML = `<button type="button" id="rtcan" aria-label="Anuluj">✕</button><button type="button" id="rtadd"></button>`;
-    ML.getContainer().appendChild(b);
-    b.querySelector("#rtcan").onclick = e => (e.stopPropagation(), trEnd());
-    b.querySelector("#rtadd").onclick = e => {
-      e.stopPropagation();
-      if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
-      const L = rtList(TR.r.id),
-        t = { id: "t" + Date.now().toString(36) };
-      L.push(t);
-      t.p = TR.p.slice();
-      t.name = rtName(TR.r, t.p);
-      scheduleSave();
-      const r = TR.r;
-      trEnd();
-      openSheet(r.id);
-      rtView(r, t.id);
-    };
+    b.id = "modebar";
+    w.appendChild(b);
   }
-  b.querySelector("#rtadd").textContent = tr("Dodaj trasę");
   b.hidden = false;
+  b._f = { x: c.cancel, u: c.undo, ok: c.okFn };
+  const sig = [c.key, !!c.cancel, !!c.undo, c.ok, LANG].join("|");
+  if (b.dataset.sig === sig) return;
+  b.dataset.sig = sig;
+  b.innerHTML = `<span>${c.cancel ? `<button type="button" data-a="x" aria-label="${tr("Anuluj")}">✕</button>` : ""}<button type="button" data-a="u"${c.undo ? "" : " disabled"}>↶ ${tr("Cofnij")}</button></span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
+  b.querySelectorAll("button").forEach(x => (x.onclick = e => (e.stopPropagation(), b._f[x.dataset.a] && b._f[x.dataset.a]())));
 }
 function trEnd() {
   TR = null;
@@ -277,7 +309,7 @@ function trHoldBind() {
         if (TR) return;
         const r = trHub(ll);
         if (!r) return;
-        TR = { r, p: [trKey(r, at, ll)] };
+        TR = { r, p: [trKey(r, at, ll)], h: [] };
         trHeld = Date.now();
         if (tnPop) tnPop.remove();
         trDraw();
@@ -304,14 +336,14 @@ function trTap(pt, ll) {
     return sp && Math.hypot(sp.x - pt.x, sp.y - pt.y) < 20;
   });
   if (hit >= 0) {
-    TR.p.splice(hit, 1);
-    if (!TR.p.length) trEnd();
-    else trDraw();
+    const n = TR.p.slice();
+    n.splice(hit, 1);
+    if (!n.length) trEnd();
+    else trSet(n);
     return true;
   }
   const k = trKey(TR.r, pt, ll);
   if (TR.p.length >= RT_MAX) return (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), true);
-  TR.p.push(k);
-  trDraw();
+  trSet(TR.p.concat(k));
   return true;
 }

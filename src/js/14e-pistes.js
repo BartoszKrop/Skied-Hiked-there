@@ -125,6 +125,16 @@ async function psLoad() {
 }
 /* „odhaczone trasy” (dla zabawy, nic się nie liczy): włączane z menu ⋮ ośrodka, odhaczone mają lekką poświatę */
 let psPaint = false;
+const psUndo = []; /* klucze przełączone w tym trybie, do cofania */
+function psUndoDo() {
+  const k = psUndo.pop();
+  if (k === undefined) return;
+  if (RUNS[k]) delete RUNS[k];
+  else RUNS[k] = 1;
+  scheduleSave();
+  ML.setFilter("ps-d", psDoneFilter());
+  psBrush();
+}
 const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"]; /* jak ALPS w tools/pistes.py */
 const psCan = r =>
   !!ML &&
@@ -136,6 +146,7 @@ const psCan = r =>
 const psDoneFilter = () => ["in", ["coalesce", ["get", "k"], ""], ["literal", Object.keys(RUNS)]];
 function psStart(r) {
   psPaint = true;
+  psUndo.length = 0;
   psBrush();
   ML.flyTo({ center: [r.x, r.y], zoom: Math.max(ML.getZoom(), 12.3), duration: 900 });
   toast(tr("Stukaj w trasy, którymi już jechałeś"));
@@ -145,21 +156,20 @@ function psBrush() {
   if (MODE !== "w") psPaint = false;
   if (ML.getLayer("ps-d") && ML.getLayoutProperty("ps-d", "visibility") !== (psPaint ? "visible" : "none"))
     ML.setLayoutProperty("ps-d", "visibility", psPaint ? "visible" : "none");
-  let b = document.getElementById("psdone");
-  if (!b) {
-    if (!psPaint) return;
-    b = document.createElement("button");
-    b.id = "psdone";
-    b.type = "button";
-    b.onclick = e => {
-      e.stopPropagation();
-      psPaint = false;
-      psBrush();
-    };
-    ML.getContainer().appendChild(b);
-  }
-  b.textContent = "✓ " + tr("Gotowe");
-  b.hidden = !psPaint;
+  modeBar(
+    psPaint
+      ? {
+          key: "ps",
+          undo: psUndo.length ? psUndoDo : null,
+          ok: "Gotowe",
+          okFn: () => {
+            psPaint = false;
+            psBrush();
+          }
+        }
+      : null,
+    "ps"
+  );
 }
 const psRunAt = pt =>
   ML.queryRenderedFeatures(
@@ -183,6 +193,7 @@ function psHoldBind() {
       t = setTimeout(() => {
         if (!psRunAt(at)) return;
         psPaint = true;
+        psUndo.length = 0;
         psHeld = Date.now();
         psBrush();
         toast(tr("Stukaj w trasy, którymi już jechałeś"));
@@ -204,8 +215,10 @@ function psTap(pt) {
     const k = f.properties.k;
     if (RUNS[k]) delete RUNS[k];
     else RUNS[k] = 1;
+    psUndo.push(k);
     scheduleSave();
     ML.setFilter("ps-d", psDoneFilter());
+    psBrush();
   }
   return true;
 }
