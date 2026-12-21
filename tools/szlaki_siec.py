@@ -7,6 +7,13 @@ import json, math, os, re, shutil, sys, time, urllib.parse, urllib.request
 CELL = 0.25
 REGIONS = {  # nazwa: (południe, zachód, północ, wschód)
     "tatry": (49.08, 19.65, 49.33, 20.40),
+    "zermatt": (45.90, 7.55, 46.30, 7.92),
+    "grindelwald": (46.50, 7.85, 46.82, 8.32),
+    "kandersteg": (46.35, 7.55, 46.56, 7.82),
+    "melchsee": (46.72, 8.18, 46.84, 8.45),
+    "engelberg": (46.72, 8.30, 47.08, 8.75),
+    "alpstein": (47.20, 9.25, 47.42, 9.55),
+    "liechtenstein": (46.90, 9.25, 47.35, 9.75),
 }
 UA = {"User-Agent": "Mountained-trails/1.0 (mountained.pl)"}
 OV = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
