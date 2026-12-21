@@ -384,10 +384,11 @@ function rtView(r, id, o) {
     if (d < -30) sh.classList.add("open");
     else if (d > 30) sh.classList.remove("open");
   });
-  $("rtmore").onclick = () => {
-    const L = sh.querySelector(".rtvlinks");
-    L.hidden = !L.hidden;
-  };
+  if ($("rtmore"))
+    $("rtmore").onclick = () => {
+      const L = sh.querySelector(".rtvlinks");
+      L.hidden = !L.hidden;
+    };
   rtMap(
     r,
     () => t.p,
