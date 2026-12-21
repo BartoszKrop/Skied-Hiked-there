@@ -170,13 +170,13 @@ function tnTap(pt, ll) {
     L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
   const row = x => {
     const p = x.properties;
-    return `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(p.n || tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"))}</b><button type="button" class="btn sm" data-gpx="${p.i}" data-n="${esc(p.n || "szlak")}">GPX</button></div>`;
+    return `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(p.n || tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"))}</b><button type="button" class="tnb" data-gpx="${p.i}" data-n="${esc(p.n || "szlak")}" aria-label="GPX"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>GPX</button></div>`;
   };
-  const nav = `<div class="tnr"><a class="btn sm pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking">${tr("Nawiguj tutaj")}</a><a class="btn sm" href="geo:${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}?q=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}">${tr("Otwórz w mapach")}</a></div>`;
+  const nav = `<a class="tnb tngo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>${tr("Nawiguj tutaj")}</a>`;
   if (tnPop) tnPop.remove();
-  tnPop = new maplibregl.Popup({ offset: 8, closeButton: true, maxWidth: "290px", className: "hmpop" })
+  tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "250px", className: "hmpop tnp" })
     .setLngLat(ll)
-    .setHTML(`<div class="tnpop">${L.map(row).join("")}${nav}</div>`)
+    .setHTML(`<div class="tnpop">${L.slice(0, 2).map(row).join("")}${nav}</div>`)
     .addTo(ML);
   tnPop
     .getElement()
