@@ -266,17 +266,7 @@ function trHoldBind() {
       at = e.point;
       ll = e.lngLat;
       t = setTimeout(() => {
-        if (TR) {
-          /* przytrzymanie na istniejącym punkcie trasy usuwa go */
-          const k = trKey(TR.r, at, ll),
-            n = TR.p.filter(x => x !== k);
-          if (n.length === TR.p.length) return;
-          trHeld = Date.now();
-          TR.p = n;
-          if (!n.length) return trEnd();
-          trDraw();
-          return;
-        }
+        if (TR) return;
         const r = trHub(ll);
         if (!r) return;
         TR = { r, p: [trKey(r, at, ll)] };
@@ -299,8 +289,19 @@ function trTap(pt, ll) {
   if (Date.now() - trHeld < 900) return true;
   if (!TR) return false;
   if (MODE !== "s") return (trEnd(), false);
+  /* stuknięcie w już zaznaczony punkt usuwa go */
+  const hit = TR.p.findIndex(k => {
+    const q = rtFind(TR.r, k),
+      sp = q && q.ll && ML.project(q.ll);
+    return sp && Math.hypot(sp.x - pt.x, sp.y - pt.y) < 20;
+  });
+  if (hit >= 0) {
+    TR.p.splice(hit, 1);
+    if (!TR.p.length) trEnd();
+    else trDraw();
+    return true;
+  }
   const k = trKey(TR.r, pt, ll);
-  if (TR.p[TR.p.length - 1] === k) return true;
   if (TR.p.length >= RT_MAX) return (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), true);
   TR.p.push(k);
   trDraw();
