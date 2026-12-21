@@ -57,3 +57,5 @@
 - v548: pełnoekranowe Obserwowani i „Profil i ustawienia” (`#acctov.full`) kończą się nad dolnym menu (`bottom:var(--navh)`); klik w menu zamyka ekran (`closeAccount` w handlerze `#nav`) i przełącza zakładkę.
 
 - Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.
+
+- Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).

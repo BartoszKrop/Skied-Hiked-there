@@ -1,13 +1,6 @@
 /* Wygląd odwiedzonych krajów (Ustawienia → Mapa): jednolite / barwa flagi / flaga (pasy), ledwo widoczne i znikające po przybliżeniu (MapLibre) */
 const CMK = "skibeen.cm";
-const cmMode = () => {
-  try {
-    const v = localStorage.getItem(CMK);
-    return v === "col" || v === "flag" ? v : "solid";
-  } catch (e) {
-    return "solid";
-  }
-};
+const cmMode = () => "solid"; /* opcje „barwa flagi” i „flaga” usunięte (zostaje jednolite) */
 /* flagi jako pasy: d = h (poziome) / v (pionowe), b = [kolor, waga] */
 const CFLG = {
   PL: ["h", ["#ffffff", 1], ["#dc143c", 1]],

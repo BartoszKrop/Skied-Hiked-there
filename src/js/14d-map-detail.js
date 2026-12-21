@@ -41,13 +41,7 @@ function hkZoom() {
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
 const mlDetWant = () => ML.getZoom() >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
 /* ustawienie „Szczegółowa mapa: cały czas” */
-const detAlways = () => {
-  try {
-    return localStorage.getItem("skibeen.mapdet") === "1";
-  } catch (e) {
-    return false;
-  }
-};
+const detAlways = () => false; /* opcja „cały czas” usunięta: szczegóły dopiero po przybliżeniu */
 const detBase = () => !!mlDet.on || detAlways();
 function mlDet() {
   if (ML && ML.getZoom() > 7) {
