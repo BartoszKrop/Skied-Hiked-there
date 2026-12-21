@@ -21,14 +21,14 @@ CNAMES = {"red": 0, "blue": 1, "green": 2, "yellow": 3, "black": 4}
 
 
 def ov(q):
-    for t in range(5):
+    for t in range(8):
         try:
             time.sleep(2)
             req = urllib.request.Request(OV[t % 2], data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
             return json.loads(urllib.request.urlopen(req, timeout=300).read())["elements"]
         except Exception as e:
-            print("  overpass:", str(e)[:80]); time.sleep(20)
-    sys.exit("Overpass nie odpowiada")
+            print("  overpass:", str(e)[:80]); time.sleep(45)
+    return None
 
 
 def colour(tags):
@@ -63,6 +63,8 @@ def main():
     for rg in regs:
         s, w, n, e = REGIONS[rg]
         rels = ov('[out:json][timeout:280];relation["route"~"^(hiking|foot)$"](%f,%f,%f,%f);out body geom;' % (s, w, n, e))
+        if rels is None:
+            print(rg, "– Overpass nie odpowiada, pomijam"); continue
         print(rg, "relacji:", len(rels))
         for r in rels:
             tg = r.get("tags", {}); name = (tg.get("name") or tg.get("ref") or "")[:70]; c = colour(tg)
@@ -79,9 +81,9 @@ def main():
                 cells.setdefault(k, []).append([c, pack(P), name, r["id"]])
     tot = sum(len(v) for v in cells.values())
     if tot < 50: sys.exit(f"Za mało odcinków ({tot}) – nie nadpisuję danych.")
-    shutil.rmtree("szlaki", ignore_errors=True); os.makedirs("szlaki")
+    os.makedirs("szlaki", exist_ok=True)
     for k, v in cells.items(): json.dump({"t": v}, open(f"szlaki/{k}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    json.dump(sorted(cells), open("szlaki/index.json", "w"), separators=(",", ":"))
+    json.dump(sorted(f[:-5] for f in os.listdir("szlaki") if f != "index.json"), open("szlaki/index.json", "w"), separators=(",", ":"))
     print(f"kafelków: {len(cells)}, relacji: {nrel}, odcinków: {tot}")
 
 

@@ -30,6 +30,35 @@ function tnLayers() {
   });
   TN.sig = null;
   tnLoad();
+  /* punkty startowe (parkingi, stacje): sama etykieta, nie są miejscami */
+  const SF = [];
+  Object.entries(RT_STARTS).forEach(([, L]) =>
+    L.forEach(([n, x, y]) => SF.push({ type: "Feature", properties: { n: n.replace(/\s*\([^)]*\)/g, "") }, geometry: { type: "Point", coordinates: [x, y] } }))
+  );
+  ML.addSource("st", { type: "geojson", data: { type: "FeatureCollection", features: SF } });
+  ML.addLayer({
+    id: "st-l",
+    type: "symbol",
+    source: "st",
+    minzoom: 10.5,
+    layout: {
+      "text-field": ["get", "n"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 12,
+      "text-offset": [0, 0.9],
+      "text-anchor": "top",
+      "text-allow-overlap": true,
+      "icon-allow-overlap": true
+    },
+    paint: { "text-color": "#1a3a6b", "text-halo-color": "#fff", "text-halo-width": 1.6 }
+  });
+  ML.addLayer({
+    id: "st-p",
+    type: "circle",
+    source: "st",
+    minzoom: 10.5,
+    paint: { "circle-radius": 4.5, "circle-color": "#1a3a6b", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 }
+  });
 }
 const tnDecode = a => {
   const out = [];
