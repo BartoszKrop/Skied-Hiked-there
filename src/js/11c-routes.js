@@ -363,7 +363,7 @@ function rtView(r, id) {
     chip = (q, i) =>
       `<div class="rtvc"><b class="rtn${q.x.start ? " st" : was(q.x) ? " ok" : ""}">${rtNum(q.k, i, r)}</b><span>${esc(q.x.n.replace(/\s*\([^)]*\)/g, ""))}</span></div>`;
   ov.innerHTML = `<div class="card hmc rtv"><div id="rtmap" class="rtmap rtvmap"></div>
-<div class="rtvtop"><div class="rtvname"><button type="button" id="rtren" aria-label="${tr("Zmień nazwę")}"><span>${esc(t.name)}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button></div>
+<div class="rtvtop"><label class="rtvname"><input id="rtren" maxlength="60" value="${esc(t.name)}" aria-label="${tr("Nazwa trasy")}" enterkeyhint="done"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></label><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button></div>
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
@@ -406,30 +406,16 @@ function rtView(r, id) {
   };
   $("rtwas").onclick = () => rtWent(r, t, pts());
   $("rted").onclick = () => rtBuild(r, t.p, t.id);
-  $("rtren").onclick = () => {
-    const w = $("rtren").parentNode,
-      inp = document.createElement("input");
-    inp.value = t.name;
-    inp.maxLength = 60;
-    inp.setAttribute("aria-label", tr("Nazwa trasy"));
-    w.replaceChildren(inp);
-    inp.focus();
-    inp.select();
-    let fin = false;
-    const save = () => {
-      if (fin) return;
-      fin = true;
-      const n = inp.value.trim().slice(0, 60);
-      if (n && n !== t.name) {
-        t.name = n;
-        t.own = 1;
-        scheduleSave();
-        renderSheet();
-      }
-      rtView(r, id);
-    };
-    inp.onblur = save;
-    inp.onkeydown = e => e.key === "Enter" && inp.blur();
+  const nm = $("rtren");
+  nm.onkeydown = e => e.key === "Enter" && nm.blur();
+  nm.onblur = () => {
+    const n = nm.value.trim().slice(0, 60);
+    if (!n) return (nm.value = t.name);
+    if (n === t.name) return;
+    t.name = n;
+    t.own = 1;
+    scheduleSave();
+    if (curId) renderSheet();
   };
   $("rtrm").onclick = () => {
     if (!confirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."))) return;
