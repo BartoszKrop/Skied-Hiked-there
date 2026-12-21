@@ -351,6 +351,17 @@ function rtBuild(r, p, id) {
     redraw();
   });
 }
+/* zmiana nazwy: stuknięcie otwiera systemowe okno (na iPhonie pole w nakładce nie przyjmowało tekstu) */
+function rtRen(t, done) {
+  const nm = $("rtren");
+  nm.readOnly = true;
+  nm.onclick = () => {
+    const n = (prompt(tr("Nazwa trasy"), t.name) || "").trim().slice(0, 60);
+    if (!n || n === t.name) return;
+    t.name = nm.value = n;
+    done();
+  };
+}
 /* o.map: otwarte z mapy (✕ wraca na mapę, nie do karty miejsca); o.draft: {p}: trasa jeszcze niezapisana */
 function rtView(r, id, o) {
   o = o || {};
@@ -397,8 +408,7 @@ function rtView(r, id, o) {
   const pts = () => [...new Set(t.p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
   if (o.draft) {
     const nm0 = $("rtren");
-    nm0.onkeydown = e => e.key === "Enter" && nm0.blur();
-    nm0.onblur = () => (nm0.value.trim() ? (t.name = nm0.value.trim().slice(0, 60)) : (nm0.value = t.name));
+    rtRen(t, () => {});
     $("rtsave2").onclick = () => {
       t.id = "t" + Date.now().toString(36);
       if (t.name !== rtName(r, t.p)) t.own = 1;
@@ -424,17 +434,11 @@ function rtView(r, id, o) {
   };
   $("rtwas").onclick = () => rtWent(r, t, pts());
   $("rted").onclick = () => rtBuild(r, t.p, t.id);
-  const nm = $("rtren");
-  nm.onkeydown = e => e.key === "Enter" && nm.blur();
-  nm.onblur = () => {
-    const n = nm.value.trim().slice(0, 60);
-    if (!n) return (nm.value = t.name);
-    if (n === t.name) return;
-    t.name = n;
+  rtRen(t, () => {
     t.own = 1;
     scheduleSave();
     if (curId) renderSheet();
-  };
+  });
   $("rtrm").onclick = () => {
     if (!confirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."))) return;
     ROUTES[r.id] = rtList(r.id).filter(x => x !== t);
