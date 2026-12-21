@@ -240,7 +240,7 @@ function trBar() {
           key: "tr",
           cancel: trEnd,
           undo: TR.h.length ? trUndo : null,
-          ok: "Dodaj trasę",
+          ok: "Zapisz trasę",
           okFn: () => {
             if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
             const L = rtList(TR.r.id),
@@ -250,14 +250,33 @@ function trBar() {
             t.name = rtName(TR.r, t.p);
             scheduleSave();
             const r = TR.r;
-            trEnd();
-            openSheet(r.id);
-            rtView(r, t.id);
+            TR = null;
+            trDraw();
+            trSaved(r, t.id);
           }
         }
       : null,
     "tr"
   );
+}
+/* po zapisie zostajemy na mapie; „Zobacz trasę” otwiera widok trasy */
+function trSaved(r, id) {
+  const close = () => modeBar(null, "tr");
+  modeBar(
+    {
+      key: "trs",
+      cancel: close,
+      undo: false,
+      ok: "Zobacz trasę",
+      okFn: () => {
+        close();
+        openSheet(r.id);
+        rtView(r, id);
+      }
+    },
+    "trs"
+  );
+  toast(tr("Trasa zapisana ✓"));
 }
 function trUndo() {
   if (!TR || !TR.h.length) return;
@@ -294,7 +313,7 @@ function modeBar(c, who) {
   b.dataset.sig = sig;
   const ic = d =>
     `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  b.innerHTML = `<span>${c.cancel ? `<button type="button" class="mbi" data-a="x" aria-label="${tr("Anuluj")}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>` : ""}<button type="button" data-a="u"${c.undo ? "" : " disabled"}>${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>')}${tr("Cofnij")}</button></span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
+  b.innerHTML = `<span>${c.cancel ? `<button type="button" class="mbi" data-a="x" aria-label="${tr("Anuluj")}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>` : ""}${c.undo === false ? "" : `<button type="button" data-a="u"${c.undo ? "" : " disabled"}>${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>')}${tr("Cofnij")}</button>`}</span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
   b.querySelectorAll("button").forEach(x => (x.onclick = e => (e.stopPropagation(), b._f[x.dataset.a] && b._f[x.dataset.a]())));
 }
 function trEnd() {
