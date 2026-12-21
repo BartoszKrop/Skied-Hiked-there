@@ -871,5 +871,14 @@ const DS_EN = {
   "h-it-friuli": "The wild, quiet part of the Dolomites inside a regional park, with raw walls and lonely valleys.",
   "h-it-valmalenco": "An alpine valley with the Bernina glaciers, where high-mountain tours begin, plus the narrow Orobie valleys.",
   "h-it-pasubio": "The mountains around Pasubio, with First World War tunnels, and the Lessinia plateau with its natural rock bridge.",
-  "h-it-ayas": "A high valley below Monte Rosa with Walser timber villages and trails between lakes."
+  "h-it-ayas": "A high valley below Monte Rosa with Walser timber villages and trails between lakes.",
+  "h-it-altabadia": "A Ladin valley with villages below the Sella group and, above them, the wide Fanes-Sennes-Braies plateau with herders' huts.",
+  "h-it-renon": "A plateau above Bolzano with the Earth Pyramids, views of the Dolomites and an old narrow-gauge tram.",
+  "h-it-venosta": "A dry sunny valley with old Waalwege irrigation paths and the glacial Val Senales, where Ötzi was found.",
+  "h-it-bormio": "The high Rhaetian Alps in Stelvio National Park, from the Cancano lakes to the Stelvio Pass.",
+  "h-it-rhemes": "A quiet valley on the western edge of Gran Paradiso, with glaciers behind and herds of ibex.",
+  "h-it-valgrande": "Italy's largest wilderness, roadless, with deep forested valleys and abandoned alpine villages.",
+  "h-it-majella": "A high limestone massif in Abruzzo, with hermitages in the rock, canyons and wild valleys.",
+  "h-it-sibillini": "A national park in the Apennines, with the barren Piano Grande plateau that blooms in every colour in June.",
+  "h-it-apuane": "Marble mountains in Tuscany, sharp as the Dolomites, just above the sea, with iron ladders and old quarries."
 };
