@@ -126,3 +126,125 @@ function tnTap(pt, ll) {
     .forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
   return true;
 }
+
+/* ---------- lato: układanie „mojej trasy” prosto na mapie (przytrzymanie → kolejne stuknięcia → „Dodaj trasę”) ---------- */
+let TR = null; /* {r, p: [klucze jak w kreatorze: nazwa punktu albo „!lon,lat”]} */
+let trHeld = 0;
+const trHub = ll => {
+  let b = null,
+    bd = 0.6;
+  Object.values(byIdS || {}).forEach(r => {
+    if (!r || !r.hikes || !rtOn(r)) return;
+    const d = Math.hypot((r.x - ll.lng) * 0.7, r.y - ll.lat);
+    if (d < bd) ((bd = d), (b = r));
+  });
+  return b;
+};
+/* punkt huba blisko palca, a gdy go nie ma: osobna pinezka */
+function trKey(r, pt, ll) {
+  let best = null,
+    bd = 22;
+  rtPool(r).forEach(x => {
+    if (!x.ll) return;
+    const s = ML.project(x.ll),
+      d = Math.hypot(s.x - pt.x, s.y - pt.y);
+    if (d < bd) ((bd = d), (best = x.k));
+  });
+  return best || "!" + ll.lng.toFixed(5) + "," + ll.lat.toFixed(5);
+}
+function trDraw() {
+  if (!ML || !ML.getStyle()) return;
+  if (!ML.getSource("tr")) {
+    ML.addSource("tr", { type: "geojson", data: mlEmpty() });
+    ML.addLayer({
+      id: "tr-l",
+      type: "line",
+      source: "tr",
+      filter: ["==", ["geometry-type"], "LineString"],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ff4d2e", "line-width": 4, "line-dasharray": [1.6, 1.2] }
+    });
+    ML.addLayer({
+      id: "tr-p",
+      type: "circle",
+      source: "tr",
+      filter: ["==", ["geometry-type"], "Point"],
+      paint: { "circle-radius": 7, "circle-color": "#ff4d2e", "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 }
+    });
+  }
+  const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
+    F = C.map(c => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }));
+  if (C.length > 1) F.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: C } });
+  ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
+}
+function trBar() {
+  let b = document.getElementById("rtbar");
+  if (!TR) return b && (b.hidden = true);
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "rtbar";
+    b.innerHTML = `<button type="button" id="rtcan" aria-label="Anuluj">✕</button><button type="button" id="rtadd"></button>`;
+    ML.getContainer().appendChild(b);
+    b.querySelector("#rtcan").onclick = e => (e.stopPropagation(), trEnd());
+    b.querySelector("#rtadd").onclick = e => {
+      e.stopPropagation();
+      if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
+      const L = rtList(TR.r.id),
+        t = { id: "t" + Date.now().toString(36) };
+      L.push(t);
+      t.p = TR.p.slice();
+      t.name = rtName(TR.r, t.p);
+      scheduleSave();
+      toast(tr("Trasa dodana ✓"));
+      trEnd();
+    };
+  }
+  b.querySelector("#rtadd").textContent = tr("Dodaj trasę");
+  b.hidden = false;
+}
+function trEnd() {
+  TR = null;
+  trBar();
+  trDraw();
+}
+function trHoldBind() {
+  let t = null,
+    at = null,
+    ll = null;
+  const stop = () => clearTimeout(t),
+    down = e => {
+      stop();
+      if (TR || psPaint || RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
+      if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
+      at = e.point;
+      ll = e.lngLat;
+      t = setTimeout(() => {
+        const r = trHub(ll);
+        if (!r) return;
+        TR = { r, p: [trKey(r, at, ll)] };
+        trHeld = Date.now();
+        if (tnPop) tnPop.remove();
+        trDraw();
+        trBar();
+        toast(tr("Stukaj kolejne punkty trasy"));
+      }, 550);
+    },
+    move = e => at && Math.hypot(e.point.x - at.x, e.point.y - at.y) > 8 && stop();
+  ML.on("mousedown", down);
+  ML.on("touchstart", down);
+  ML.on("mousemove", move);
+  ML.on("touchmove", move);
+  ["mouseup", "touchend", "touchcancel", "movestart", "zoomstart"].forEach(n => ML.on(n, stop));
+}
+/* true = stuknięcie zużyte przez układanie trasy */
+function trTap(pt, ll) {
+  if (Date.now() - trHeld < 900) return true;
+  if (!TR) return false;
+  if (MODE !== "s") return (trEnd(), false);
+  const k = trKey(TR.r, pt, ll);
+  if (TR.p[TR.p.length - 1] === k) return true;
+  if (TR.p.length >= RT_MAX) return (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), true);
+  TR.p.push(k);
+  trDraw();
+  return true;
+}
