@@ -273,10 +273,12 @@ const trSet = p => {
   trBar();
 };
 /* wspólny pasek trybu: w trakcie układania/odznaczania zastępuje przyciski filtrów, listy i szukania */
-function modeBar(c) {
+function modeBar(c, who) {
   const w = document.getElementById("mapwrap");
   if (!w) return;
   let b = document.getElementById("modebar");
+  /* wyłączyć pasek może tylko ten tryb, który go włączył (zima i lato wołają go niezależnie) */
+  if (!c && b && !b.hidden && b.dataset.key && b.dataset.key !== who) return;
   w.classList.toggle("modeon", !!c);
   if (!c) return b && (b.hidden = true);
   if (!b) {
@@ -284,6 +286,7 @@ function modeBar(c) {
     b.id = "modebar";
     w.appendChild(b);
   }
+  b.dataset.key = c.key;
   b.hidden = false;
   b._f = { x: c.cancel, u: c.undo, ok: c.okFn };
   const sig = [c.key, !!c.cancel, !!c.undo, c.ok, LANG].join("|");
