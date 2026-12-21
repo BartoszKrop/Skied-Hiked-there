@@ -71,13 +71,8 @@ function tnLayers() {
     g.restore();
     g.beginPath();
     g.arc(20, 20, 17, 0, 7);
-    g.lineWidth = 3;
+    g.lineWidth = 4;
     g.strokeStyle = "#fff";
-    g.stroke();
-    g.beginPath();
-    g.arc(20, 20, 18.8, 0, 7);
-    g.lineWidth = 1.2;
-    g.strokeStyle = "#111";
     g.stroke();
     ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 3.6 });
   }
