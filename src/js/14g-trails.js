@@ -60,20 +60,22 @@ function tnLayers() {
       g = c.getContext("2d");
     c.width = 40;
     c.height = 40;
+    g.shadowColor = "rgba(0,0,0,.45)";
+    g.shadowBlur = 3;
     g.beginPath();
     g.arc(20, 20, 17, 0, 7);
     g.fillStyle = "#fff";
     g.fill();
+    g.shadowColor = "transparent";
     g.save();
-    g.clip();
-    g.fillStyle = "#111";
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) g.fillRect(3 + i * 5.67, 3 + j * 5.67, 5.67, 5.67);
-    g.restore();
     g.beginPath();
-    g.arc(20, 20, 17, 0, 7);
-    g.lineWidth = 4;
-    g.strokeStyle = "#fff";
-    g.stroke();
+    g.arc(20, 20, 13.5, 0, 7);
+    g.clip();
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, 40, 40);
+    g.fillStyle = "#111";
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2) g.fillRect(6.5 + i * 5.4, 6.5 + j * 5.4, 5.4, 5.4);
+    g.restore();
     ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 3.6 });
   }
   ML.addLayer({
