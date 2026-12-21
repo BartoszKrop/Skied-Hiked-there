@@ -350,11 +350,11 @@ function mlLayers() {
     id: "pu-l",
     type: "symbol",
     source: "pu",
-    minzoom: 7,
+    minzoom: 6.6,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 7, 9, 11, 10.5],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 6.6, 9, 11, 10.5],
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 0.9,
       "text-padding": 3,
@@ -367,7 +367,7 @@ function mlLayers() {
     id: "pm-l",
     type: "symbol",
     source: "pm",
-    minzoom: 6.5,
+    minzoom: 6.1,
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
