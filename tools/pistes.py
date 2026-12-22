@@ -69,9 +69,10 @@ def add(kind, col, line, label="", name=""):
     P = simplify(P)
     mid = P[len(P) // 2]
     key = f"{math.floor(mid[0] / CELL)}_{math.floor(mid[1] / CELL)}"
-    cell = CELLS.setdefault(key, {"r": [], "l": []})
+    cell = CELLS.setdefault(key, {"r": [], "l": [], "n": []})
     if kind == "l":
         cell["l"].append(pack(P))
+        cell["n"].append(label)  # nazwy wyciągów w tej samej kolejności co "l"
         return
     near_r = [(math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111, i, km) for i, x, y, km in MARKED if abs(mid[1] - y) < 0.3]
     rid = min(((d, i) for d, i, km in near_r if d <= km), default=(0, None))[1]
@@ -110,7 +111,7 @@ def main():
         p, g = f.get("properties") or {}, f.get("geometry") or {}
         if p.get("status") not in (None, "operating") or g.get("type") != "LineString":
             continue
-        add("l", 0, g["coordinates"])
+        add("l", 0, g["coordinates"], str(p.get("name") or p.get("ref") or "")[:60])
     n = sum(len(c["r"]) for c in CELLS.values())
     if n < 1000 and not a:
         sys.exit(f"Za mało tras ({n}) – nie nadpisuję danych.")

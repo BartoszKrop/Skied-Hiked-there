@@ -90,7 +90,7 @@ function psCell(k) {
   if (!p) {
     p = fetch("pistes/" + k + ".json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(j => j.r.map(([c, a, n, p, m]) => psFeature("r", c, a, n, p, m)).concat(j.l.map(a => psFeature("l", 0, a))))
+      .then(j => j.r.map(([c, a, n, p, m]) => psFeature("r", c, a, n, p, m)).concat(j.l.map((a, i) => psFeature("l", 0, a, (j.n || [])[i]))))
       .catch(() => {
         PS.cells.delete(k);
         return [];
@@ -316,8 +316,18 @@ function psTap(pt, ll) {
     ],
     dotL = ["pm-p", "pu-p"].filter(l => ML.getLayer(l));
   if (dotL.length && ML.queryRenderedFeatures(box(22), { layers: dotL }).length) return false; // kropka ośrodka ma pierwszeństwo
-  const F = ML.queryRenderedFeatures(box(10), { layers: ["ps-r"] }),
-    f = F.find(x => x.properties.n) || F[0];
+  const lift = d => ML.getLayer("ps-l") && ML.queryRenderedFeatures(box(d), { layers: ["ps-l"] })[0],
+    F = ML.queryRenderedFeatures(box(10), { layers: ["ps-r"] }),
+    f = F.find(x => x.properties.n) || F[0],
+    l = lift(5) || (!f && lift(11)); // wyciąg wygrywa tylko, gdy stuknięto prosto w niego albo obok nie ma trasy
+  if (l) {
+    if (psPop) psPop.remove();
+    psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
+      .setLngLat(ll)
+      .setHTML(`<div class="tnpop"><div class="tnr">🚡<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
+      .addTo(ML);
+    return true;
+  }
   if (!f) return false;
   const p = f.properties,
     heart = () => `${FAVR[p.k] ? "♥" : "♡"}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
