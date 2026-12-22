@@ -35,21 +35,6 @@ function psLayers() {
     layout: round,
     paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
   });
-  /* poświata pod linią: złota = polecane przez innych, różowa = moje ulubione */
-  [
-    ["ps-top", "#ffc02e"],
-    ["ps-fav", "#ff3d8b"]
-  ].forEach(([id, col]) =>
-    ML.addLayer({
-      id,
-      type: "line",
-      source: "ps",
-      minzoom: PS_Z,
-      filter: psKeyFilter([]),
-      layout: round,
-      paint: { "line-color": col, "line-opacity": 0.7, "line-width": w(4.5, 10, 20) }
-    })
-  );
   ML.addLayer({
     id: "ps-r",
     type: "line",
@@ -59,6 +44,14 @@ function psLayers() {
     layout: round,
     paint: { "line-color": ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"], "line-width": w(1.3, 3.6, 8) }
   });
+  /* ulubione i najczęściej polecane: ta sama trasa, tylko grubsza, z białym brzegiem */
+  const col = ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"];
+  [
+    ["ps-fc", "#ffffff", w(4.6, 10.5, 20)],
+    ["ps-fav", col, w(2.6, 6.8, 13.5)]
+  ].forEach(([id, color, width]) =>
+    ML.addLayer({ id, type: "line", source: "ps", minzoom: PS_Z, filter: psKeyFilter([]), layout: round, paint: { "line-color": color, "line-width": width } })
+  );
   ML.addLayer({
     id: "ps-l",
     type: "line",
@@ -170,8 +163,8 @@ function psTop() {
 }
 function psMarks() {
   if (!ML || !ML.getLayer("ps-fav")) return;
-  ML.setFilter("ps-fav", psKeyFilter(Object.keys(FAVR)));
-  ML.setFilter("ps-top", psKeyFilter(psTop().filter(k => !FAVR[k])));
+  const f = psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])]);
+  ["ps-fc", "ps-fav"].forEach(l => ML.setFilter(l, f));
 }
 async function psCounts() {
   if (!SBC || !store.sb || Date.now() - PSF.at < 300000) return;

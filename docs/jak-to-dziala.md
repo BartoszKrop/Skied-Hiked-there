@@ -33,7 +33,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 ## Trasy narciarskie i ulubione (zima)
 - Po przybliżeniu widać trasy z OpenStreetMap/OpenSkiMap. Stuknięcie pokazuje „Nazwę (numer)”; nazw brakuje tam, gdzie nikt ich nie wpisał w danych (ręczne dopiski: `PS_NAMES`).
 - Ulubione: przytrzymanie trasy albo serce, jeden klik zamiast ocen 1–5. Tylko w ośrodku z „byłem”, żeby głos miał podstawę.
-- Karta ośrodka → „Zobacz trasy”: czarne, czerwone, niebieskie od najczęściej polecanych (zielonych nie ma). Na mapie różowe = moje, złote = 3 najczęstsze w kolorze.
+- Karta ośrodka → „Zobacz trasy”: czarne, czerwone, niebieskie od najczęściej polecanych (zielonych nie ma). Na mapie moje i 3 najczęstsze w kolorze są po prostu grubsze (bez dodatkowych kolorów).
 - Liczby są anonimowe i wspólne dla wszystkich; wymagają `social22.sql` w Supabase.
 
 ## Sieć szlaków (lato)
