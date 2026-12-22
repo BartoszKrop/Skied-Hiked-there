@@ -11,7 +11,7 @@ from data import load
 CELL = 0.25  # rozmiar kafelka w stopniach (ten sam w src/js/14e-pistes.js)
 COL = {"novice": 0, "easy": 1, "intermediate": 2, "advanced": 3, "expert": 3, "extreme": 3}
 # ośrodki z data.js i dodane w apce (tools/extra.json)
-ALL = load()["resorts"] + [dict(z["data"], id=z["id"]) for z in (json.load(open("tools/extra.json", encoding="utf-8")) if os.path.exists("tools/extra.json") else []) if z.get("mode") == "w" and not str(z["id"]).startswith("ovr:")]
+ALL = load()["resorts"] + [z for z in (json.load(open("tools/extra.json", encoding="utf-8")) if os.path.exists("tools/extra.json") else []) if z.get("mode") == "w" and not str(z["id"]).startswith("ovr:")]
 RES = [(r["x"], r["y"], 10 + min(12, (r.get("k") or 0) / 40)) for r in ALL if r.get("x") is not None]
 # kraje, w których trasy można kolorować jako przejechane: ich odcinki dostają numer/nazwę i skrót id najbliższego ośrodka
 ALPS = {"AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"}
