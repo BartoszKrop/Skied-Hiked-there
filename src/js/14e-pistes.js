@@ -155,10 +155,13 @@ const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"]; /* jak ALPS w to
 const PSF = { n: {}, at: 0 };
 const psKeyFilter = L => ["in", ["coalesce", ["get", "k"], ""], ["literal", L]];
 const PS_COL = ["#2fae66", "#2b72e0", "#e0392f", "#1c2430"];
-/* 3 najczęściej wybierane trasy każdego ośrodka */
+/* po 3 najczęściej wybierane trasy każdego ośrodka w każdym kolorze (bez zielonych) */
 function psTop() {
   const G = {};
-  Object.entries(PSF.n).forEach(([k, n]) => n > 0 && (G[k.split("|")[0]] ||= []).push([k, n]));
+  Object.entries(PSF.n).forEach(([k, n]) => {
+    const [p, , c] = k.split("|");
+    if (n > 0 && c !== "0") (G[p + "|" + (c || "")] ||= []).push([k, n]);
+  });
   return Object.values(G).flatMap(L =>
     L.sort((a, b) => b[1] - a[1])
       .slice(0, 3)
@@ -176,7 +179,7 @@ async function psCounts() {
   try {
     const r = await store.sb.rpc("get_run_favs");
     if (r.error) throw r.error;
-    PSF.n = Object.fromEntries((r.data || []).map(x => [x.k, +x.n]));
+    PSF.n = r.data || {};
   } catch (e) {}
   psMarks();
 }
@@ -185,24 +188,20 @@ function psToggle(k) {
   const on = !FAVR[k];
   if (on) FAVR[k] = 1;
   else delete FAVR[k];
-  if (store.sb) PSF.n[k] = Math.max(0, (PSF.n[k] || 0) + (on ? 1 : -1));
+  if (store.mode === "sb") PSF.n[k] = Math.max(0, (PSF.n[k] || 0) + (on ? 1 : -1));
   scheduleSave();
   psMarks();
-  toast(tr(on ? "Dodano do ulubionych ♥" : "Usunięto z ulubionych"));
+  toast(tr(!on ? "Usunięto z ulubionych" : store.mode === "sb" ? "Dodano do ulubionych ♥" : "Zapisane. Zaloguj się, żeby liczyło się w rankingu"));
 }
 const psTitle = p => {
   const name = psName(p),
     num = p.n && psIsNum(p.n) ? p.n : "";
   return name ? name + (num ? ` (${num})` : "") : num || tr("Trasa bez numeru i nazwy");
 };
-/* sekcja na karcie ośrodka: polecane i moje, z nazwami z kafelków tras wokół ośrodka */
-async function psCard(r) {
-  const box = $("favruns");
-  if (!box) return;
-  await psCounts();
-  const pre = r.id.slice(0, 8) + "|",
-    keys = [...new Set([...Object.keys(PSF.n).filter(k => PSF.n[k] > 0), ...Object.keys(FAVR)])].filter(k => k.startsWith(pre));
-  if (!keys.length) return;
+/* karta ośrodka: „Zobacz trasy” → czarne, czerwone, niebieskie, od najczęściej polecanych */
+const PS_OPEN = new Set(),
+  PS_ALL = new Set();
+async function psRuns(r) {
   if (!PS.idx)
     PS.idx = fetch("pistes/index.json")
       .then(x => (x.ok ? x.json() : Promise.reject(x.status)))
@@ -216,19 +215,64 @@ async function psCard(r) {
     cells = [];
   for (let i = cell(r.x) - 1; i <= cell(r.x) + 1; i++) for (let j = cell(r.y) - 1; j <= cell(r.y) + 1; j++) if (idx.has(i + "_" + j)) cells.push(i + "_" + j);
   const F = psShare((await Promise.all(cells.map(psCell))).flat()),
+    pre = r.id.slice(0, 8) + "|",
     M = new Map();
-  F.forEach(x => {
-    const p = x.properties;
-    if (p.k && (!M.has(p.k) || psName(p))) M.set(p.k, p);
+  F.forEach(({ properties: p }) => {
+    if (p.k && p.k.startsWith(pre) && (p.n || psName(p)) && (!M.has(p.k) || psName(p))) M.set(p.k, p);
   });
-  const L = keys.filter(k => M.has(k)).sort((a, b) => (PSF.n[b] || 0) - (PSF.n[a] || 0) || !!FAVR[b] - !!FAVR[a]);
-  if (!L.length || $("favruns") !== box) return;
-  box.innerHTML = `<div class="sect"><div class="sh"><b>${tr("Polecane trasy")}</b></div>${L.slice(0, 8)
-    .map(k => {
-      const p = M.get(k);
-      return `<div class="favr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b><span class="small">${FAVR[k] ? "♥" : "♡"} ${PSF.n[k] || ""}</span></div>`;
-    })
-    .join("")}</div>`;
+  return [...M.values()];
+}
+async function psCard(r) {
+  const box = $("favruns");
+  if (!box) return;
+  const open = PS_OPEN.has(r.id),
+    head = `<button type="button" class="btn favbtn" aria-expanded="${open}">${tr(open ? "Ukryj trasy" : "Zobacz trasy")}</button>`;
+  const draw = body => {
+    if ($("favruns") !== box) return;
+    box.innerHTML = head + body;
+    box.querySelector(".favbtn").onclick = () => {
+      if (!PS_OPEN.delete(r.id)) PS_OPEN.add(r.id);
+      psCard(r);
+    };
+    box.querySelectorAll("[data-fav]").forEach(
+      b =>
+        (b.onclick = () => {
+          psToggle(b.dataset.fav);
+          psCard(r);
+        })
+    );
+    box.querySelectorAll("[data-all]").forEach(
+      b =>
+        (b.onclick = () => {
+          PS_ALL.add(b.dataset.all);
+          psCard(r);
+        })
+    );
+  };
+  if (!open) return draw("");
+  if (!box.querySelector(".favr")) draw("");
+  await psCounts();
+  const all = await psRuns(r),
+    n = p => PSF.n[p.k] || 0;
+  const groups = [
+    [3, "Czarne"],
+    [2, "Czerwone"],
+    [1, "Niebieskie"]
+  ].map(([c, label]) => {
+    const L = all
+      .filter(p => p.c === c)
+      .sort((a, b) => n(b) - n(a) || !!FAVR[b.k] - !!FAVR[a.k] || !!psName(b) - !!psName(a) || psTitle(a).localeCompare(psTitle(b), "pl", { numeric: true }));
+    if (!L.length) return "";
+    const key = r.id + "|" + c,
+      shown = PS_ALL.has(key) ? L : L.slice(0, 5);
+    return `<div class="favg"><span class="tnd" style="background:${PS_COL[c]}"></span>${tr(label)}</div>${shown
+      .map(
+        p =>
+          `<div class="favr"><b>${esc(psTitle(p))}</b>${RO ? "" : `<button type="button" class="psh" data-fav="${esc(p.k)}" aria-pressed="${!!FAVR[p.k]}" aria-label="${esc(tr("Ulubione"))}">${FAVR[p.k] ? "♥" : "♡"}${n(p) ? " " + n(p) : ""}</button>`}</div>`
+      )
+      .join("")}${L.length > shown.length ? `<button type="button" class="favmore" data-all="${key}">${tr("Pokaż wszystkie")} (${L.length})</button>` : ""}`;
+  });
+  draw(groups.join("") || `<div class="small" style="margin:8px 2px">${tr("Brak danych o trasach")}</div>`);
 }
 const psRunAt = pt =>
   ML.queryRenderedFeatures(
