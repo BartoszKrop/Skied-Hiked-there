@@ -30,6 +30,15 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 - Kolory: kropki pokazują stan (byłem / planuję / nie), przebiegi szlaków (gdy zaimportowane) trudność.
 - W Ustawieniach można włączyć szczegółowy podkład na stałe (`mapa.md`).
 
+## Trasy narciarskie i ulubione (zima)
+- Po przybliżeniu widać trasy z OpenStreetMap/OpenSkiMap. Stuknięcie pokazuje „Nazwę (numer)”; nazw brakuje tam, gdzie nikt ich nie wpisał w danych (ręczne dopiski: `PS_NAMES`).
+- Ulubione: przytrzymanie trasy albo serce, jeden klik zamiast ocen 1–5. Tylko w ośrodku z „byłem”, żeby głos miał podstawę.
+- Karta ośrodka → „Zobacz trasy”: czarne, czerwone, niebieskie od najczęściej polecanych (zielonych nie ma). Na mapie różowe = moje, złote = 3 najczęstsze w kolorze.
+- Liczby są anonimowe i wspólne dla wszystkich; wymagają `social22.sql` w Supabase.
+
+## Sieć szlaków (lato)
+Kolorowe linie szlaków wczytują się tylko przy miejscach z „byłem”/„planuję” i przy układanej trasie, żeby mapa się nie zacinała.
+
 ## Informacje o szlaku
 Trudność, czas i ocena w jednym rzędzie, żeby były widoczne od razu. Zachód słońca liczy sam telefon (bez internetu) i pokazuje według swojego zegara. Pogoda pochodzi z Open-Meteo. „Mapy.com” i „Dojazd” oddają nawigację aplikacjom, które robią ją lepiej. „Więcej informacji” to zwykłe wyszukiwanie.
 
