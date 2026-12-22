@@ -131,12 +131,12 @@ function outForm(pre) {
   let pid = pre.pid || "",
     hk = pre.hike || "";
   const today = isoDay(new Date());
-  ov.innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
+  ov.innerHTML = `<div class="card outf" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
     <div class="fld"><label>${MODE === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${MODE === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (outPlace(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="lin"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
-    <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="3" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
-    <div style="display:flex;gap:8px"><div class="fld" style="width:132px;flex:none"><label>GODZINA ZBIÓRKI</label><input id="outt" type="time" class="lin" step="300"></div><div class="fld" style="flex:1;min-width:0"><label>PUNKT ZBIÓRKI</label><input id="outm" class="lin" maxlength="180"></div></div><div class="small" style="margin:-4px 0 12px">Godzina i miejsce są widoczne po przyjęciu.</div>
+    <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="2" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>GODZINA ZBIÓRKI</label><input id="outt" type="time" class="lin" step="300"></div><div class="fld" style="flex:1;min-width:0"><label>PUNKT ZBIÓRKI</label><input id="outm" class="lin" maxlength="180"></div></div><div class="small" style="margin:-4px 0 12px">Godzina i miejsce są widoczne po przyjęciu.</div>
     <div style="display:flex;gap:8px"><button class="btn" id="outc" style="flex:1">Anuluj</button><button class="btn pri" id="outs2" style="flex:1">Stwórz</button></div></div>`;
   const inp = $("outp"),
     res = $("outpr");

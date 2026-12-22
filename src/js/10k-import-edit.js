@@ -49,7 +49,8 @@ const hiPrev = (id, st) => wVisits[id].stays.filter(s => s !== st && s.dl && s.d
 /* rozwinięte dni w edycji importu (domyślnie lista zwinięta) */
 const HIOPEN = new WeakSet(),
   HIY = new Set(),
-  HIT = new Set();
+  HIT = new Set(),
+  HIDAYS = new Set();
 let HIYINIT = false;
 /* WYJAZDY (kilka ośrodków naraz): wizyty z dniami (dl) ze wszystkich ośrodków wg pierwszego dnia; kolejna należy do tego samego wyjazdu,
    gdy zaczyna się najpóźniej TRIPGAP dni po końcu poprzedniej (1 = dzień po dniu, 2 = jeden dzień przerwy), chyba że `tn` (osobny) albo `tj` (połączony mimo przerwy).
@@ -125,7 +126,8 @@ function hiEdit(b) {
     return `<div class="hiun"><div><b>${esc((byIdW[id] || {}).n || id)}</b> <span class="small">${hiRange(st)}</span></div>${days}</div>`;
   };
   const tripHtml = ({ t, ti, L }) => {
-    const open = HIT.has(t.key),
+    const open = HIT.has(t.from),
+      shown = HIDAYS.has(t.from),
       names = [...new Set(t.L.map(z => (byIdW[z.id] || {}).n || z.id))],
       ctl = [];
     if (ti > 0) ctl.push(`<button type="button" class="hiopt" data-act="${acts.push({ k: "j", st: t.L[0].st }) - 1}">Połącz z poprzednim wyjazdem</button>`);
@@ -135,8 +137,11 @@ function hiEdit(b) {
           `<button type="button" class="hiopt" data-act="${acts.push({ k: "s", st: z.st }) - 1}">Od ośrodka ${esc((byIdW[z.id] || {}).n || z.id)} osobny wyjazd</button>`
         );
     });
+    ctl.push(
+      `<button type="button" class="hiopt${shown ? " on" : ""}" data-days="${t.from}" aria-expanded="${shown}">${shown ? "Ukryj dni" : "Edytuj poszczególne dni"}</button>`
+    );
     const rng = t.from === t.to ? hiDm(t.from) : hiDm(t.from) + "–" + hiDm(t.to);
-    return `<div class="hied hitr${open ? " op" : ""}" data-k="${esc(t.key)}"><button type="button" class="hidh" aria-expanded="${open}"><b>${rng}</b><span class="small">${esc(names.join(" + "))} · ${t.d} ${plur(t.d, "dzień", "dni", "dni")}${t.km ? " · " + hiF(t.km) + " km" : ""}</span></button><div class="hidb hitb">${ctl.length ? `<div class="hictl">${ctl.join("")}</div>` : ""}${L.map(stayHtml).join("")}</div></div>`;
+    return `<div class="hied hitr${open ? " op" : ""}" data-k="${t.from}"><button type="button" class="hidh" aria-expanded="${open}"><b>${rng}</b><span class="small">${esc(names.join(" + "))} · ${t.d} ${plur(t.d, "dzień", "dni", "dni")}${t.km ? " · " + hiF(t.km) + " km" : ""}</span></button><div class="hidb hitb"><div class="hictl">${ctl.join("")}</div>${shown ? L.map(stayHtml).join("") : ""}</div></div>`;
   };
   const yrs = [...new Set(TL.map(z => z.t.y))].sort().reverse();
   if (!HIYINIT) {
@@ -167,6 +172,14 @@ function hiEdit(b) {
       else S.delete(k);
     };
   });
+  box.querySelectorAll("[data-days]").forEach(
+    btn =>
+      (btn.onclick = () => {
+        const k = btn.dataset.days;
+        if (!HIDAYS.delete(k)) HIDAYS.add(k);
+        hiEdit(b);
+      })
+  );
   box.querySelectorAll("[data-act]").forEach(
     btn =>
       (btn.onclick = () => {

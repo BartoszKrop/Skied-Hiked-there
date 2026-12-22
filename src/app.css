@@ -1925,3 +1925,21 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 .rtvname{gap:8px}.rtvname input{flex:1;min-width:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1.1;cursor:pointer;color:var(--text);background:none;border:0;outline:0;padding:0;height:100%;-webkit-user-select:text;user-select:text;text-overflow:ellipsis}.rtvname svg{flex:none;color:var(--mute)}
 
 .rtvbtns .pri+a.rtvmore{width:auto;padding:0 16px;font-size:15px;font-weight:600}
+
+/* formularz wyjścia: równe, niższe pola */
+.outf .fld{margin:10px 0;min-width:0}
+.outf>div[style*="flex"]{margin:10px 0}.outf>div>.fld{margin:0}.outf #outpr:empty{margin:0!important}
+.outf input.lin,.outf select.lin{display:block;width:100%;box-sizing:border-box;height:40px;min-height:40px;margin:0;padding-top:0;padding-bottom:0}
+.outf textarea.lin{box-sizing:border-box;min-height:64px;margin:0}
+.outf .btn{min-height:42px;padding-top:8px;padding-bottom:8px}
+@media (max-width:719px){
+/* mniej miejsca między nagłówkiem a profilem */
+#acctov .setf .fbody{padding-top:2px}
+#acctov .setf .prow{margin-top:0;padding-top:6px}
+#acctov .setf .acard>.slang{margin-top:0}
+/* mniejsze pola w nagłówku wyjazdu */
+.thead .tfields .fld,.thead .tfields>div[style*="flex"] .fld{margin:0 0 9px}
+.thead .tfields input.lin{box-sizing:border-box;height:38px;min-height:38px;padding-top:0;padding-bottom:0}
+.thead .tfields textarea.lin{min-height:64px;height:64px;padding-top:8px;padding-bottom:8px}
+.thead .tfields .fld button{min-height:38px;padding-top:6px;padding-bottom:6px}
+}
