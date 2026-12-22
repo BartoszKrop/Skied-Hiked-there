@@ -183,9 +183,13 @@ async function psCounts() {
   } catch (e) {}
   psMarks();
 }
+/* serce można dać tylko w ośrodku z „byłem” (to samo sprawdza `get_run_favs`) */
+const psResort = k => R.find(r => r.id.slice(0, 8) === k.split("|")[0]);
 function psToggle(k) {
   if (RO) return;
-  const on = !FAVR[k];
+  const on = !FAVR[k],
+    r = psResort(k);
+  if (on && !(r && visits[r.id] && visits[r.id].s === "v")) return toast(tr("Najpierw zaznacz „Byłem”") + (r ? ": " + r.n : ""));
   if (on) FAVR[k] = 1;
   else delete FAVR[k];
   if (store.mode === "sb") PSF.n[k] = Math.max(0, (PSF.n[k] || 0) + (on ? 1 : -1));
