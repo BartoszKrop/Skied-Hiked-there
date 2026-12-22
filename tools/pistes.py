@@ -62,7 +62,7 @@ def pack(P):
 CELLS = {}
 
 
-def add(kind, col, line, label=""):
+def add(kind, col, line, label="", name=""):
     P = [(float(c[0]), float(c[1])) for c in line]
     if len(P) < 2 or not (near(P[0]) or near(P[-1]) or near(P[len(P) // 2])):
         return
@@ -75,7 +75,10 @@ def add(kind, col, line, label=""):
         return
     near_r = [(math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111, i, km) for i, x, y, km in MARKED if abs(mid[1] - y) < 0.3]
     rid = min(((d, i) for d, i, km in near_r if d <= km), default=(0, None))[1]
-    cell["r"].append([col, pack(P), label, rid] if rid else [col, pack(P)])
+    row = [col, pack(P), label, rid or "", name if name != label else ""]
+    while len(row) > 2 and not row[-1]:
+        row.pop()
+    cell["r"].append(row)
 
 
 def features(src):
@@ -97,11 +100,12 @@ def main():
             continue
         col = COL.get(p.get("difficulty"), 4)
         label = str(p.get("ref") or p.get("name") or "")[:60]
+        name = str(p.get("name") or "")[:60]
         if g.get("type") == "LineString":
-            add("r", col, g["coordinates"], label)
+            add("r", col, g["coordinates"], label, name)
         elif g.get("type") == "MultiLineString":
             for l in g["coordinates"]:
-                add("r", col, l, label)
+                add("r", col, l, label, name)
     for f in features(lifts):
         p, g = f.get("properties") or {}, f.get("geometry") or {}
         if p.get("status") not in (None, "operating") or g.get("type") != "LineString":

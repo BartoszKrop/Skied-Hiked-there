@@ -1940,6 +1940,5 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 /* mniejsze pola w nagłówku wyjazdu */
 .thead .tfields .fld,.thead .tfields>div[style*="flex"] .fld{margin:0 0 9px}
 .thead .tfields input.lin{box-sizing:border-box;height:38px;min-height:38px;padding-top:0;padding-bottom:0}
-.thead .tfields textarea.lin{min-height:64px;height:64px;padding-top:8px;padding-bottom:8px}
 .thead .tfields .fld button{min-height:38px;padding-top:6px;padding-bottom:6px}
 }

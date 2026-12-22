@@ -525,7 +525,7 @@ async function mlStart() {
     } catch (e) {}
   });
   ML.on("click", e => {
-    if (trTap(e.point, e.lngLat) || psTap(e.point) || hkTap(e.point) || tnTap(e.point, e.lngLat)) return;
+    if (trTap(e.point, e.lngLat) || psTap(e.point, e.lngLat) || hkTap(e.point) || tnTap(e.point, e.lngLat)) return;
     const p = e.point,
       f = ML.queryRenderedFeatures(
         [

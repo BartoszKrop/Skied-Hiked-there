@@ -79,9 +79,9 @@ function psDecode(a) {
   return out;
 }
 /* p = skrót id ośrodka (tylko kraje alpejskie), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
-function psFeature(t, c, a, n, p) {
+function psFeature(t, c, a, n, p, m) {
   const xy = psDecode(a),
-    props = { t, c };
+    props = { t, c, n: n || "", m: m || "" };
   if (p) props.k = p + "|" + (n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join());
   return { type: "Feature", properties: props, geometry: { type: "LineString", coordinates: xy } };
 }
@@ -90,7 +90,7 @@ function psCell(k) {
   if (!p) {
     p = fetch("pistes/" + k + ".json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(j => j.r.map(([c, a, n, p]) => psFeature("r", c, a, n, p)).concat(j.l.map(a => psFeature("l", 0, a))))
+      .then(j => j.r.map(([c, a, n, p, m]) => psFeature("r", c, a, n, p, m)).concat(j.l.map(a => psFeature("l", 0, a))))
       .catch(() => {
         PS.cells.delete(k);
         return [];
@@ -206,10 +206,37 @@ function psHoldBind() {
   ML.on("touchmove", move);
   ["mouseup", "touchend", "touchcancel", "movestart", "zoomstart"].forEach(n => ML.on(n, stop));
 }
-/* true = stuknięcie zużyte przez tryb odhaczania */
-function psTap(pt) {
+/* dymek trasy: numer i nazwa z danych (OpenSkiMap) */
+let psPop = null;
+function psInfo(pt, ll) {
+  if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
+  const box = d => [
+      [pt.x - d, pt.y - d],
+      [pt.x + d, pt.y + d]
+    ],
+    dotL = ["pm-p", "pu-p"].filter(l => ML.getLayer(l));
+  if (dotL.length && ML.queryRenderedFeatures(box(22), { layers: dotL }).length) return false; // kropka ośrodka ma pierwszeństwo
+  const F = ML.queryRenderedFeatures(box(10), { layers: ["ps-r"] }),
+    f = F.find(x => x.properties.n) || F[0];
+  if (!f) return false;
+  const { c, n, m } = f.properties,
+    num = /^\d{1,3}\s?[a-z]?$/i.test(n),
+    title = n ? (num ? tr("Trasa") + " " + n : n) : tr("Trasa bez numeru i nazwy"),
+    sub = m && m !== n ? `<div class="small">${esc(m)}</div>` : "";
+  if (psPop) psPop.remove();
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "250px", className: "hmpop tnp" })
+    .setLngLat(ll)
+    .setHTML(
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${["#2fae66", "#2b72e0", "#e0392f", "#1c2430"][c] || "#8a93a3"}"></span><b>${esc(title)}</b></div>${sub}</div>`
+    )
+    .addTo(ML);
+  return true;
+}
+/* true = stuknięcie zużyte (tryb odhaczania albo dymek trasy) */
+function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
-  if (!psPaint || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
+  if (!psPaint) return psInfo(pt, ll);
+  if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
   const f = psRunAt(pt);
   if (f) {
     const k = f.properties.k;
