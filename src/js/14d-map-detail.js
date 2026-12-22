@@ -644,14 +644,14 @@ function hkClean(st) {
   st.layers.forEach(l => {
     if (l.type === "fill-extrusion") l.minzoom = 15.5;
   });
-  /* bez nazw państw i regionów, bez nazw i numerów dróg i bez białych plam lodowców; miejscowości z bliska i przygaszone, żeby nie udawały szlaków: miasta i miasteczka od 10.5, wsie od 11.5 i tylko przy którymś z miejsc, przysiółki wcale */
+  /* bez nazw państw i regionów, bez nazw i numerów dróg i bez białych plam lodowców; miejscowości z bliska i przygaszone, żeby nie udawały szlaków: miasta i miasteczka od 10.5, wsie od 10.5 i latem tylko przy którymś z miejsc, przysiółki wcale */
   st.layers = st.layers.filter(
     l => !/^(poi_r|label_other|label_country|label_state|road_shield|highway-shield|highway-name-(major|minor))|(^|_)(ice|glacier)($|_)/.test(l.id)
   );
   st.layers.forEach(l => {
     if (l.type !== "symbol" || !/^label_(city|town|village)/.test(l.id)) return;
     const village = l.id === "label_village";
-    l.minzoom = village ? 11.5 : 10.5;
+    l.minzoom = village ? 10.5 : 10; /* latem wsie tylko przy punktach (filtr niżej), przygaszone */
     if (village && MODE === "s") l.filter = ["all", ["==", ["get", "class"], "village"], ["within", hkAround()]];
     else if (village) l.minzoom = 10; /* zimą miejscowości przy ośrodku od razu: wiadomo, po której stronie jest która */
     if (MODE === "w" && !village) l.minzoom = 9;
