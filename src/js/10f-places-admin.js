@@ -1287,6 +1287,22 @@ async function openAdmin() {
     $("nwl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0, 80);
   }
 }
+/* spis ośrodków z OpenSkiMap (skiareas.json, tools/skiareas.py): km, kolory i wysokość bez ręcznego szukania */
+let skiAreasP = null;
+function skiAreas() {
+  return (skiAreasP ||= fetch("skiareas.json")
+    .then(r => (r.ok ? r.json() : []))
+    .catch(() => ((skiAreasP = null), [])));
+}
+/* ośrodki do 12 km od punktu; najpierw ten o pasującej nazwie, potem najbliższy */
+function skiAreasNear(L, name, y, x) {
+  const q = norm(name),
+    k = Math.cos((y * Math.PI) / 180);
+  return L.map(a => ({ a, km: Math.hypot((a[1] - x) * k, a[2] - y) * 111, m: q.length > 2 && (norm(a[0]).includes(q) || q.includes(norm(a[0]))) }))
+    .filter(z => z.km <= 12)
+    .sort((p, r) => r.m - p.m || p.km - r.km)
+    .slice(0, 4);
+}
 function openAddPlace(sg) {
   const w0 = !(sg && sg.mode === "s");
   ovBox().innerHTML = `<div class="card"><h3>Dodaj miejsce</h3>
@@ -1295,7 +1311,7 @@ function openAddPlace(sg) {
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KRAJ (KOD)</label><input id="apc" class="lin" maxlength="2" placeholder="IT" value=""></div><div class="fld" style="flex:2"><label>REGION</label><input id="apr" class="lin"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>SZEROKOŚĆ (LAT)</label><input id="apy" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>DŁUGOŚĆ (LON)</label><input id="apx" class="lin" inputmode="decimal"></div></div>
     <div id="apprev" style="margin:0 0 10px"><div id="apmap" style="height:220px;border-radius:12px;overflow:hidden;background:#8883"></div><div class="small" style="margin-top:4px">Kliknij na mapie albo przeciągnij pinezkę, żeby ją ustawić.</div><div class="small" id="apsrc" style="margin-top:4px"></div></div>
-    <div id="apw"><div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="apk" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ (M)</label><input id="ape" class="lin" inputmode="numeric"></div></div><div class="fld"><label>STRONA WWW</label><input id="apu" class="lin" placeholder="https://"></div></div>
+    <div id="apw"><div class="small" id="apauto"></div><div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="apk" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ (M)</label><input id="ape" class="lin" inputmode="numeric"></div></div><div class="fld"><label>STRONA WWW</label><input id="apu" class="lin" placeholder="https://"></div></div>
     <div id="aps" style="display:none"><div class="fld"><label>SZLAKI (JEDEN W LINII: nazwa; łatwa/średnia/trudna; czas; opis)</label><textarea id="aph" class="lin" rows="5" placeholder="Five Lakes Walk; średnia; 3–4 h; Pięć jezior z widokiem na Matterhorn"></textarea></div></div>
     <div class="small" id="apst" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="apsave" style="flex:1">Zapisz</button><button class="btn" id="apback" style="flex:1">Wstecz</button></div></div>`;
@@ -1327,6 +1343,43 @@ function openAddPlace(sg) {
     if (me) $("ape").value = me[1];
   }
   $("apback").onclick = openAdmin;
+  let split = null, // km wg kolorów wybranego ośrodka
+    autoAt = "";
+  const fill = (a, force) => {
+    const set = (id, v) => {
+      const e = $(id);
+      if (v && (force || !e.value || e.dataset.auto)) {
+        e.value = v;
+        e.dataset.auto = "1";
+      }
+    };
+    set("apk", a[5]);
+    set("ape", a[7]);
+    set("apu", a[8]);
+    if (!$("apc").value) $("apc").value = a[3];
+    if (!$("apr").value) $("apr").value = a[4];
+    if (!$("apn").value.trim()) $("apn").value = a[0];
+    split = a[6];
+  };
+  ["apk", "ape", "apu"].forEach(id => ($(id).oninput = () => delete $(id).dataset.auto));
+  const suggest = async (y, x) => {
+    const at = y + "," + x + "," + $("apn").value;
+    if (at === autoAt || $("apm").value === "s") return;
+    autoAt = at;
+    const near = skiAreasNear(await skiAreas(), $("apn").value.trim(), y, x),
+      box = $("apauto");
+    if (!box) return;
+    box.innerHTML = near
+      .map(
+        (z, i) =>
+          `<div class="frow"><span style="min-width:0"><b>${esc(z.a[0])}</b> · ${Math.round(z.a[5])} km · ${z.a[7] || "?"} m</span><button type="button" class="btn sm${i ? "" : " pri"}" data-i="${i}">Użyj</button></div>`
+      )
+      .join("");
+    split = null;
+    ["apk", "ape", "apu"].forEach(id => $(id).dataset.auto && ($(id).value = ""));
+    if (near.length && (near[0].m || near[0].km < 4)) fill(near[0].a);
+    box.querySelectorAll("button").forEach(b => (b.onclick = () => fill(near[+b.dataset.i].a, true)));
+  };
   {
     let tm = 0;
     const prev = () => {
@@ -1337,6 +1390,7 @@ function openAddPlace(sg) {
           b = $("apprev");
         if (!isFinite(y) || !isFinite(x)) return;
         apMap.put(y, x);
+        suggest(y, x);
       }, 350);
     };
     const apMap = pinMapWire("apmap", "apy", "apx", { x: 10, y: 47, z: 4 });
@@ -1429,6 +1483,7 @@ function openAddPlace(sg) {
       d.k = parseFloat($("apk").value) || 0;
       d.e = parseInt($("ape").value) || 0;
       d.w = $("apu").value.trim();
+      if (split && $("apk").dataset.auto) d.d = split;
     } else {
       d.hikes = $("aph")
         .value.split("\n")

@@ -591,7 +591,8 @@ function mapSearch() {
   const add = () => {
     const q = inp.value.trim();
     close();
-    if (SBC) openSuggest(q);
+    if (SBC && store.admin) openAddPlace({ name: q, mode: MODE === "w" ? "w" : "s" });
+    else if (SBC) openSuggest(q);
     else openQuickVisit();
   };
   inp.oninput = draw;
