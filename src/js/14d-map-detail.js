@@ -133,6 +133,7 @@ function hkReveal() {
 }
 function hkFlyEnd() {
   cancelAnimationFrame(hkFly.raf);
+  hkFly.on = false;
   clearTimeout(hkFly.off);
   ["hk-ah", "hk-a"].forEach(l => ML.getLayer(l) && ML.removeLayer(l));
   if (ML.getSource("hka")) ML.removeSource("hka");
@@ -159,7 +160,7 @@ function hkFly(dir, done) {
       list.forEach(([h, k]) => pts.push({ from, to: h.ll, col: col[hkState(d.r.id, k)] }));
     });
     /* dużo punktów = ciężka animacja (każda klatka przebudowuje źródło): wtedy bez lotu, od razu na miejscu */
-    if (!pts.length || pts.length > 120) return end();
+    if (!pts.length || pts.length > 300) return end();
     const dur = dir > 0 ? 650 : 380,
       stag = dir > 0 ? 0.3 : 0,
       frame = t => {
@@ -192,13 +193,13 @@ function hkFly(dir, done) {
     dot("hk-ah", 1);
     dot("hk-a", 0);
     hkShow(0);
+    hkFly.on = true;
     const t0 = performance.now();
     const step = now => {
       try {
         const t = Math.min(1, (now - t0) / dur),
           hubOp = dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1);
-        if (!hkFly.skip || t >= 1) ML.getSource("hka").setData(frame(t));
-        hkFly.skip = !hkFly.skip && t < 1; /* co druga klatka: ok. 30 fps zamiast 60, połowa pracy */
+        ML.getSource("hka").setData(frame(t));
         ML.setPaintProperty("hk-ah", "circle-opacity", hubOp);
         ML.setPaintProperty("hk-ah", "circle-stroke-opacity", hubOp);
         if (t < 1) hkFly.raf = requestAnimationFrame(step);
@@ -794,6 +795,7 @@ function hkData() {
   const sig = F.map(f => f.properties.r + ":" + f.properties.k + f.properties.s).join("|") + "~" + L.length;
   if (sig === hkData._sig) return;
   hkData._sig = sig;
+  tnLoad(); /* zmiana „byłem/planuję” odświeża też linie szlaków */
   ML.getSource("hk").setData({ type: "FeatureCollection", features: F });
   if (ML.getSource("hk-tr")) ML.getSource("hk-tr").setData({ type: "FeatureCollection", features: L });
 }

@@ -106,6 +106,23 @@ function tnCell(k) {
   }
   return p;
 }
+/* kafelki linii tylko tam, gdzie się było albo planuje (miejsce lub któryś jego punkt), plus miejsce właśnie układanej trasy */
+function tnWanted() {
+  const out = new Set(),
+    cell = v => Math.floor(v / TN_CELL),
+    pad = 0.02;
+  R.forEach(r => {
+    const v = visits[r.id] || {},
+      mine = v.s === "v" || v.s === "p" || [v.done, v.hp].some(o => o && Object.values(o).some(Boolean));
+    if (!mine && !(TR && TR.r.id === r.id)) return;
+    const P = [[r.x, r.y], ...(r.hikes || []).filter(h => h.ll && !h.del).map(h => h.ll)],
+      X = P.map(p => p[0]),
+      Y = P.map(p => p[1]);
+    for (let i = cell(Math.min(...X) - pad); i <= cell(Math.max(...X) + pad); i++)
+      for (let j = cell(Math.min(...Y) - pad); j <= cell(Math.max(...Y) + pad); j++) out.add(i + "_" + j);
+  });
+  return out;
+}
 /* wczytywanie z opóźnieniem i dopiero gdy mapa stoi: przy przybliżaniu (hub → punkty) nie dokładamy pracy */
 function tnLoad(wait) {
   clearTimeout(tnLoad._t);
@@ -113,7 +130,7 @@ function tnLoad(wait) {
 }
 async function tnLoad1() {
   if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
-  if (ML.isMoving() || mlDet.busy) return tnLoad(500);
+  if (ML.isMoving() || mlDet.busy || mlVeil.drop || hkFly.on) return tnLoad(500);
   if (!TN.idx)
     TN.idx = fetch("szlaki/index.json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -123,11 +140,12 @@ async function tnLoad1() {
         return new Set();
       });
   const idx = await TN.idx,
+    want = tnWanted(),
     b = ML.getBounds(),
     keys = [],
     cell = v => Math.floor(v / TN_CELL);
   for (let i = cell(b.getWest()); i <= cell(b.getEast()); i++)
-    for (let j = cell(b.getSouth()); j <= cell(b.getNorth()); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+    for (let j = cell(b.getSouth()); j <= cell(b.getNorth()); j++) if (idx.has(i + "_" + j) && want.has(i + "_" + j)) keys.push(i + "_" + j);
   const c = ML.getCenter(); /* najwyżej 12 kafelków, najbliższe środka */
   keys.sort((p, q) => d2(p) - d2(q));
   keys.length = Math.min(keys.length, 12);
@@ -243,6 +261,7 @@ function trDraw() {
   const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
     F = C.map((c, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: c } }));
   ["tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
+  tnLoad();
   ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
 function trBar() {
