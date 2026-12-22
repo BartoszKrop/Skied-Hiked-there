@@ -52,23 +52,6 @@ function psLayers() {
   ].forEach(([id, color, width]) =>
     ML.addLayer({ id, type: "line", source: "ps", minzoom: PS_Z, filter: psKeyFilter([]), layout: round, paint: { "line-color": color, "line-width": width } })
   );
-  /* mały numer wpasowany w linię: białe cyfry z otoczką w kolorze trasy */
-  ML.addLayer({
-    id: "ps-num",
-    type: "symbol",
-    source: "ps",
-    minzoom: 11.8,
-    filter: ["!=", ["coalesce", ["get", "num"], ""], ""],
-    layout: {
-      "symbol-placement": "line-center",
-      "text-field": ["get", "num"],
-      "text-font": ["Noto Sans Regular"],
-      "text-size": ["interpolate", ["linear"], ["zoom"], 11.8, 8.5, 14, 11],
-      "text-rotation-alignment": "viewport",
-      "text-padding": 6
-    },
-    paint: { "text-color": "#ffffff", "text-halo-color": col, "text-halo-width": 2.6 }
-  });
   ML.addLayer({
     id: "ps-l",
     type: "line",
@@ -84,6 +67,38 @@ function psLayers() {
     minzoom: 11.5,
     filter: ["==", ["get", "t"], "l"],
     paint: { "line-color": "#4a5568", "line-width": w(3, 5, 8), "line-dasharray": [0.15, 2.2] }
+  });
+  /* numer trasy w małym kółeczku w kolorze trasy, nad liniami tras i wyciągów */
+  ["#2fae66", "#2b72e0", "#e0392f", "#1c2430", "#8a93a3"].forEach((c, i) => {
+    if (ML.hasImage("ps-o" + i)) return;
+    const g = document.createElement("canvas").getContext("2d");
+    g.canvas.width = g.canvas.height = 54;
+    g.arc(27, 27, 24, 0, 2 * Math.PI);
+    g.fillStyle = c;
+    g.fill();
+    g.lineWidth = 4;
+    g.strokeStyle = "#ffffff";
+    g.stroke();
+    ML.addImage("ps-o" + i, g.getImageData(0, 0, 54, 54), { pixelRatio: 3 });
+  });
+  ML.addLayer({
+    id: "ps-num",
+    type: "symbol",
+    source: "ps",
+    minzoom: 11.8,
+    filter: ["!=", ["coalesce", ["get", "num"], ""], ""],
+    layout: {
+      "symbol-placement": "line-center",
+      "icon-image": ["match", ["get", "c"], 0, "ps-o0", 1, "ps-o1", 2, "ps-o2", 3, "ps-o3", "ps-o4"],
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.85, 14, 1.1],
+      "icon-rotation-alignment": "viewport",
+      "icon-padding": 5,
+      "text-field": ["get", "num"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 11.8, 8, 14, 10.5],
+      "text-rotation-alignment": "viewport"
+    },
+    paint: { "text-color": "#ffffff" }
   });
   /* nazwy miejscowości nad trasami i wyciągami, ale pod kropkami ośrodków */
   const top = ["pm-l", "pu-l", "pm-p", "pu-p"].find(l => ML.getLayer(l));
@@ -101,7 +116,7 @@ function psDecode(a) {
 /* p = skrót id ośrodka (tylko kraje alpejskie), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
 function psFeature(t, c, a, n, p, m) {
   const xy = psDecode(a),
-    props = { t, c, n: n || "", m: m || "", num: n && n.length <= 4 && psIsNum(n) ? n : "" };
+    props = { t, c, n: n || "", m: m || "", num: n && n.length <= 3 && psIsNum(n) ? n : "" };
   if (p) props.k = p + "|" + (n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join());
   return { type: "Feature", properties: props, geometry: { type: "LineString", coordinates: xy } };
 }
