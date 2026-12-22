@@ -54,4 +54,4 @@
 - Nazwy punktów bez ` – ` (to trasy A – B): punkt = jedno miejsce lub własna nazwa szlaku (Laugavegur, GR20, Mist Trail); ośrodki i huby bez wyjątku.
 
 ## Dodawanie ośrodka
-- `openAddPlace` sam podpowiada km, kolory (`d`), wysokość i www z `skiareas.json` (OpenSkiMap; `tools/skiareas.py`, Actions `skiareas.yml` co miesiąc) wg współrzędnych i nazwy. Admin z lupki na mapie (brak wyników) trafia prosto do tego formularza.
+- `openAddPlace` sam podpowiada kolory (`d`), wysokość i www (km zawsze ręcznie, ze sprawdzonego źródła) z `skiareas.json` (OpenSkiMap; `tools/skiareas.py`, Actions `skiareas.yml` co miesiąc) wg współrzędnych i nazwy. Admin z lupki na mapie (brak wyników) trafia prosto do tego formularza.

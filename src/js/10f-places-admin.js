@@ -1287,7 +1287,7 @@ async function openAdmin() {
     $("nwl").textContent = "Nie udało się wczytać: " + String((e && e.message) || e).slice(0, 80);
   }
 }
-/* spis ośrodków z OpenSkiMap (skiareas.json, tools/skiareas.py): km, kolory i wysokość bez ręcznego szukania */
+/* spis ośrodków z OpenSkiMap (skiareas.json, tools/skiareas.py): kolory, wysokość i www; km wpisywane ręcznie z oficjalnej strony (OSM bywa niedokładne) */
 let skiAreasP = null;
 function skiAreas() {
   return (skiAreasP ||= fetch("skiareas.json")
@@ -1353,7 +1353,6 @@ function openAddPlace(sg) {
         e.dataset.auto = "1";
       }
     };
-    set("apk", a[5]);
     set("ape", a[7]);
     set("apu", a[8]);
     if (!$("apc").value) $("apc").value = a[3];
@@ -1361,7 +1360,7 @@ function openAddPlace(sg) {
     if (!$("apn").value.trim()) $("apn").value = a[0];
     split = a[6];
   };
-  ["apk", "ape", "apu"].forEach(id => ($(id).oninput = () => delete $(id).dataset.auto));
+  ["ape", "apu"].forEach(id => ($(id).oninput = () => delete $(id).dataset.auto));
   const suggest = async (y, x) => {
     const at = y + "," + x + "," + $("apn").value;
     if (at === autoAt || $("apm").value === "s") return;
@@ -1372,11 +1371,11 @@ function openAddPlace(sg) {
     box.innerHTML = near
       .map(
         (z, i) =>
-          `<div class="frow"><span style="min-width:0"><b>${esc(z.a[0])}</b> · ${Math.round(z.a[5])} km · ${z.a[7] || "?"} m</span><button type="button" class="btn sm${i ? "" : " pri"}" data-i="${i}">Użyj</button></div>`
+          `<div class="frow"><span style="min-width:0"><b>${esc(z.a[0])}</b> · ${z.a[7] || "?"} m</span><button type="button" class="btn sm${i ? "" : " pri"}" data-i="${i}">Użyj</button></div>`
       )
       .join("");
     split = null;
-    ["apk", "ape", "apu"].forEach(id => $(id).dataset.auto && ($(id).value = ""));
+    ["ape", "apu"].forEach(id => $(id).dataset.auto && ($(id).value = ""));
     if (near.length && (near[0].m || near[0].km < 4)) fill(near[0].a);
     box.querySelectorAll("button").forEach(b => (b.onclick = () => fill(near[+b.dataset.i].a, true)));
   };
@@ -1483,7 +1482,7 @@ function openAddPlace(sg) {
       d.k = parseFloat($("apk").value) || 0;
       d.e = parseInt($("ape").value) || 0;
       d.w = $("apu").value.trim();
-      if (split && $("apk").dataset.auto) d.d = split;
+      if (split) d.d = split;
     } else {
       d.hikes = $("aph")
         .value.split("\n")
