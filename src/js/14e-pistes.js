@@ -126,8 +126,13 @@ async function psLoad() {
 /* w polu numer|nazwa bywa sam numer („12”, „3a”, „19, 13”) */
 const psIsNum = s => /^\d[\d ,/]*[a-z]?$/i.test(s);
 const psName = p => [p.m, p.n].find(s => s && !psIsNum(s)) || "";
+/* nazwy dopisane ręcznie (brak w OSM): klucz = ośrodek|numer|kolor */
+const PS_NAMES = { "78e5f98d|31|3": "Schwarze Schneide" };
 /* nazwa bywa wpisana tylko na części odcinków: przenosimy ją na resztę o tym samym numerze i kolorze w tym ośrodku, ale tylko gdy jest jedna */
 function psShare(F) {
+  F.forEach(({ properties: p }) => {
+    if (PS_NAMES[p.k]) p.m = PS_NAMES[p.k];
+  });
   const M = new Map();
   F.forEach(({ properties: p }) => {
     const s = p.k && psIsNum(p.n) && psName(p);
