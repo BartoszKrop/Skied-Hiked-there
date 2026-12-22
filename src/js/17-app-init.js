@@ -584,7 +584,15 @@ function mapSearch() {
       H.slice(0, Math.max(3, 8 - L.length))
         .map(hrow)
         .join("");
-    res.innerHTML = out || `<div class="mse">${tr("Nic nie znaleziono")}</div>`;
+    res.innerHTML =
+      out || `<div class="mse">${tr("Nic nie znaleziono")}${RO ? "" : `<button class="btn sm pri" data-add>${tr("Dodaj to miejsce")}</button>`}</div>`;
+  };
+  /* nic nie ma: Enter albo przycisk prowadzi prosto do dodawania tego miejsca */
+  const add = () => {
+    const q = inp.value.trim();
+    close();
+    if (SBC) openSuggest(q);
+    else openQuickVisit();
   };
   inp.oninput = draw;
   inp.onkeydown = e => {
@@ -592,9 +600,11 @@ function mapSearch() {
     if (e.key === "Enter") {
       const b = res.querySelector("button");
       if (b) pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
+      else if (res.querySelector("[data-add]")) add();
     }
   };
   res.onclick = e => {
+    if (e.target.closest("[data-add]")) return add();
     const b = e.target.closest("button[data-id]");
     if (b) pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
   };

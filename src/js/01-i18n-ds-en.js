@@ -880,5 +880,7 @@ const DS_EN = {
   "h-it-valgrande": "Italy's largest wilderness, roadless, with deep forested valleys and abandoned alpine villages.",
   "h-it-majella": "A high limestone massif in Abruzzo, with hermitages in the rock, canyons and wild valleys.",
   "h-it-sibillini": "A national park in the Apennines, with the barren Piano Grande plateau that blooms in every colour in June.",
-  "h-it-apuane": "Marble mountains in Tuscany, sharp as the Dolomites, just above the sea, with iron ladders and old quarries."
+  "h-it-apuane": "Marble mountains in Tuscany, sharp as the Dolomites, just above the sea, with iron ladders and old quarries.",
+  "a07cfcee51366ca6c4afed4cfa202038894c14e2":
+    "Pinzolo in Val Rendena, on the slopes of Doss del Sabion, with views of the Brenta Dolomites and the Adamello glacier. Linked by pistes with Madonna di Campiglio."
 };
