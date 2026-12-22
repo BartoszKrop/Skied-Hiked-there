@@ -68,6 +68,9 @@ function psLayers() {
     filter: ["==", ["get", "t"], "l"],
     paint: { "line-color": "#4a5568", "line-width": w(3, 5, 8), "line-dasharray": [0.15, 2.2] }
   });
+  /* nazwy miejscowości nad trasami i wyciągami, ale pod kropkami ośrodków */
+  const top = ["pm-l", "pu-l", "pm-p", "pu-p"].find(l => ML.getLayer(l));
+  ["label_village", "label_town", "label_city", "label_city_capital"].forEach(l => ML.getLayer(l) && ML.moveLayer(l, top));
   PS.sig = null;
   psLoad();
   psMarks();

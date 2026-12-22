@@ -361,7 +361,7 @@ function detColors(st, light) {
                       ? C.main
                       : C.road;
     } else if (l.type === "symbol") {
-      p["text-color"] = /water/.test(sl) ? C.wlab : /transportation|^poi|^place/.test(sl) ? C.dim : C.txt;
+      p["text-color"] = /water/.test(sl) ? C.wlab : /transportation|^poi/.test(sl) || (/^place/.test(sl) && MODE !== "w") ? C.dim : C.txt;
       p["text-halo-color"] = C.halo;
       p["text-halo-width"] = 1.4;
     }
@@ -653,9 +653,10 @@ function hkClean(st) {
     const village = l.id === "label_village";
     l.minzoom = village ? 11.5 : 10.5;
     if (village && MODE === "s") l.filter = ["all", ["==", ["get", "class"], "village"], ["within", hkAround()]];
-    else if (village) l.minzoom = 12.5;
+    else if (village) l.minzoom = 10; /* zimą miejscowości przy ośrodku od razu: wiadomo, po której stronie jest która */
+    if (MODE === "w" && !village) l.minzoom = 9;
     l.paint = { ...l.paint, "text-color": "#8a8578", "text-opacity": 0.85 };
-    l.layout = { ...l.layout, "text-size": 11 };
+    l.layout = { ...l.layout, "text-size": MODE === "w" ? 12 : 11 };
     delete l.layout["icon-image"];
   });
   /* ścieżki w terenie o ok. dwa stopnie wcześniej niż w gotowym stylu (tam od 14) */
