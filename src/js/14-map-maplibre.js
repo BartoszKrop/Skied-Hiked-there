@@ -636,7 +636,7 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-d", "ps-c"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu", "hk", "ps"].forEach(x => {
@@ -645,7 +645,7 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-r", "ps-d", "ps-c"].forEach(l => {
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
       ["pm", "pu", "hk", "ps"].forEach(x => {

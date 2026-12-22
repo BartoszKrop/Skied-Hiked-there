@@ -52,6 +52,23 @@ function psLayers() {
   ].forEach(([id, color, width]) =>
     ML.addLayer({ id, type: "line", source: "ps", minzoom: PS_Z, filter: psKeyFilter([]), layout: round, paint: { "line-color": color, "line-width": width } })
   );
+  /* mały numer wpasowany w linię: białe cyfry z otoczką w kolorze trasy */
+  ML.addLayer({
+    id: "ps-num",
+    type: "symbol",
+    source: "ps",
+    minzoom: 11.8,
+    filter: ["!=", ["coalesce", ["get", "num"], ""], ""],
+    layout: {
+      "symbol-placement": "line-center",
+      "text-field": ["get", "num"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 11.8, 8.5, 14, 11],
+      "text-rotation-alignment": "viewport",
+      "text-padding": 6
+    },
+    paint: { "text-color": "#ffffff", "text-halo-color": col, "text-halo-width": 2.6 }
+  });
   ML.addLayer({
     id: "ps-l",
     type: "line",
@@ -84,7 +101,7 @@ function psDecode(a) {
 /* p = skrót id ośrodka (tylko kraje alpejskie), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
 function psFeature(t, c, a, n, p, m) {
   const xy = psDecode(a),
-    props = { t, c, n: n || "", m: m || "" };
+    props = { t, c, n: n || "", m: m || "", num: n && n.length <= 4 && psIsNum(n) ? n : "" };
   if (p) props.k = p + "|" + (n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join());
   return { type: "Feature", properties: props, geometry: { type: "LineString", coordinates: xy } };
 }
