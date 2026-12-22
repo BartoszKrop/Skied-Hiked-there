@@ -242,6 +242,7 @@ async function pcOpenList(kind) {
   if (PC.u !== u || !PC.lst || PC.lst.kind !== kind) return;
   PC.lst.rows = rows;
   pcRender();
+  if (rows) pcMiniLoad(rows, () => PC.u === u && PC.lst && PC.lst.kind === kind && pcRender(true));
 }
 
 function pcTiles(S, W) {
@@ -336,7 +337,7 @@ function pcList() {
     h += L.rows
       .map(
         n =>
-          `<div class="pcr" data-u="${esc(n)}">${fAv(n)}<div class="nbd"><div class="fnm">@${esc(n)}</div></div>${n === me ? `<span class="tm">${pT("To Ty")}</span>` : fol.includes(n) ? `<span class="tm">${pT("obserwujesz")} ✓</span>` : ""}<span class="pcg">›</span></div>`
+          `<div class="pcr" data-u="${esc(n)}">${fAv(n)}<div class="nbd"><div class="fnm">@${esc(n)}</div>${pcCounts(n) ? `<div class="tm">${esc(pcCounts(n))}</div>` : ""}</div>${n === me ? `<span class="tm">${pT("To Ty")}</span>` : fol.includes(n) ? `<span class="tm">${pT("obserwujesz")} ✓</span>` : ""}<span class="pcg">›</span></div>`
       )
       .join("");
   return h;
@@ -497,16 +498,40 @@ function pcLandLoad() {
   return PCLP;
 }
 
-/* jednolinijkowe podsumowanie osoby w wierszach Obserwowani/Obserwujący (z wczytanych `FRD`; back = dopisz „obserwuje Cię”) */
-function pcMini(u, back) {
+/* podsumowanie osoby w listach Obserwowani/Obserwujący: zawsze „X szlaków · Y ośrodków” (oba tryby).
+   Dane z `FRD` (obserwowani), a dla reszty z `FOL` (pcMiniLoad); konta, których nie widać, bez liczb. */
+const FOL = {};
+const pcNo = (n, a, b, c) => n + " " + (LANG === "pl" ? plur(n, a, b, c) : tr(c));
+function pcCounts(u) {
   const l = pLow(u),
-    f = FRD[l],
-    W = MODE === "w",
-    p = [];
-  if (back && (SOC.followers || []).map(pLow).includes(l)) p.push(tr("obserwuje Cię"));
-  if (f) {
-    const S = pcCalc(f, W);
-    if (S.places.length) p.push(S.places.length + " " + tr(W ? "ośrodków" : "miejsc") + (S.ks.length ? " · " + S.ks.length + " " + tr("krajów") : ""));
+    f = FRD[l] || FOL[l];
+  if (!f) return "";
+  return pcNo(pcCalc(f, false).hikes, "szlak", "szlaki", "szlaków") + " · " + pcNo(pcCalc(f, true).places.length, "ośrodek", "ośrodki", "ośrodków");
+}
+async function pcMiniLoad(names, done) {
+  const need = [...new Set((names || []).map(pLow))].filter(n => !FRD[n] && FOL[n] === undefined);
+  if (!need.length || RO || !store.sb) return;
+  need.forEach(n => (FOL[n] = null));
+  const have = {};
+  need.forEach(n => (have[n] = ""));
+  const r = await Promise.resolve(store.sb.rpc("get_friend_profiles", { have })).catch(error => ({ error }));
+  if (r.error || !r.data) {
+    need.forEach(n => delete FOL[n]);
+    return;
   }
+  let got = false;
+  need.forEach(n => {
+    const d = r.data[n] && r.data[n].d;
+    if (!d) return;
+    FOL[n] = { visits: migrate(cloneJ(d.visits || {})), hvisits: migrate(cloneJ(d.hvisits || {})) };
+    got = true;
+  });
+  if (got) done();
+}
+function pcMini(u, back) {
+  const p = [];
+  if (back && (SOC.followers || []).map(pLow).includes(pLow(u))) p.push(tr("obserwuje Cię"));
+  const c = pcCounts(u);
+  if (c) p.push(c);
   return esc(p.join(" · "));
 }

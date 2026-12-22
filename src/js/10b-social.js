@@ -633,16 +633,16 @@ function friendsCard() {
   const me = store.authed && store.prof && store.prof.username,
     mine = me
       ? (() => {
-          let np = 0,
-            nc = 0;
+          let nh = 0,
+            np = 0;
           try {
-            const S = pcCalc({ visits: wVisits, hvisits: sVisits }, MODE === "w");
-            np = S.places.length;
-            nc = S.ks.length;
+            const d = { visits: wVisits, hvisits: sVisits };
+            nh = pcCalc(d, false).hikes;
+            np = pcCalc(d, true).places.length;
           } catch (e) {}
           const st = (n, l, t) =>
             `<${t ? "button" : "div"} class="fhs${t && tab === t ? " on" : ""}"${t ? ` data-t="${t}"` : ""}><div class="fhsn">${n}</div><div class="fhsl">${l}</div></${t ? "button" : "div"}>`;
-          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(np, tr(MODE === "w" ? "ośrodków" : "miejsc"))}${st(nc, tr("krajów"))}${st(F.length, "obserwujesz", "ing")}${st(SOC.followers.length, "obserwujący", "ers")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
+          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(nh, tr("szlaków"))}${st(np, tr("ośrodków"))}${st(F.length, "obserwujesz", "ing")}${st(SOC.followers.length, "obserwujący", "ers")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
         })()
       : "";
   const find = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
@@ -663,6 +663,7 @@ function friendsCard() {
 function bindFriends() {
   const cl = $("lclose");
   if (cl) cl.onclick = closeAccount;
+  if (SOC.ftab !== "find") pcMiniLoad(SOC.ftab === "ers" ? SOC.followers : SOC.friends, () => SOC.ov === "friends" && SOC.ftab !== "find" && openFriends());
   {
     const sh = $("fshare");
     if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
