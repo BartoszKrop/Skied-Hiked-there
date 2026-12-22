@@ -121,7 +121,22 @@ async function psLoad() {
   PS.sig = sig;
   const parts = await Promise.all(keys.map(psCell));
   if (sig !== PS.sig || !ML || !ML.getSource("ps")) return;
-  ML.getSource("ps").setData({ type: "FeatureCollection", features: parts.flat() });
+  ML.getSource("ps").setData({ type: "FeatureCollection", features: psShare(parts.flat()) });
+}
+/* w polu numer|nazwa bywa sam numer („12”, „3a”, „19, 13”) */
+const psIsNum = s => /^\d[\d ,/]*[a-z]?$/i.test(s);
+const psName = p => [p.m, p.n].find(s => s && !psIsNum(s)) || "";
+/* nazwa bywa wpisana tylko na części odcinków: przenosimy ją na resztę o tym samym numerze i kolorze w tym ośrodku, ale tylko gdy jest jedna */
+function psShare(F) {
+  const M = new Map();
+  F.forEach(({ properties: p }) => {
+    const s = p.k && psIsNum(p.n) && psName(p);
+    if (s) M.set(p.k, M.has(p.k) && M.get(p.k) !== s ? "" : s);
+  });
+  F.forEach(({ properties: p }) => {
+    if (p.k && !psName(p) && M.get(p.k)) p.m = M.get(p.k);
+  });
+  return F;
 }
 /* „odhaczone trasy” (dla zabawy, nic się nie liczy): włączane z menu ⋮ ośrodka, odhaczone mają lekką poświatę */
 let psPaint = false;
@@ -219,15 +234,15 @@ function psInfo(pt, ll) {
   const F = ML.queryRenderedFeatures(box(10), { layers: ["ps-r"] }),
     f = F.find(x => x.properties.n) || F[0];
   if (!f) return false;
-  const { c, n, m } = f.properties,
-    num = /^\d{1,3}\s?[a-z]?$/i.test(n),
-    title = n ? (num ? tr("Trasa") + " " + n : n) : tr("Trasa bez numeru i nazwy"),
-    sub = m && m !== n ? `<div class="small">${esc(m)}</div>` : "";
+  const { c, n } = f.properties,
+    name = psName(f.properties),
+    num = psIsNum(n) ? n : "",
+    title = name ? name + (num ? ` (${num})` : "") : num || tr("Trasa bez numeru i nazwy");
   if (psPop) psPop.remove();
-  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "250px", className: "hmpop tnp" })
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "200px", className: "hmpop tnp psp" })
     .setLngLat(ll)
     .setHTML(
-      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${["#2fae66", "#2b72e0", "#e0392f", "#1c2430"][c] || "#8a93a3"}"></span><b>${esc(title)}</b></div>${sub}</div>`
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${["#2fae66", "#2b72e0", "#e0392f", "#1c2430"][c] || "#8a93a3"}"></span><b>${esc(title)}</b></div></div>`
     )
     .addTo(ML);
   return true;

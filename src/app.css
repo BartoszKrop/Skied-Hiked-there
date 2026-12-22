@@ -1942,3 +1942,9 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 .thead .tfields input.lin{box-sizing:border-box;height:38px;min-height:38px;padding-top:0;padding-bottom:0}
 .thead .tfields .fld button{min-height:38px;padding-top:6px;padding-bottom:6px}
 }
+
+/* mały dymek trasy narciarskiej */
+.hmpop.psp .maplibregl-popup-content{padding:5px 9px;border-radius:10px}
+.hmpop.psp .tnpop,.hmpop.psp .tnr{margin:0;padding:0;gap:6px}
+.hmpop.psp .tnr b{font-size:12px}
+.hmpop.psp .tnd{width:8px;height:8px}
