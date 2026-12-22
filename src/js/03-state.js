@@ -546,19 +546,36 @@ try {
 } catch (e) {}
 let frMode = false;
 const frOff = new Set(),
-  FRC = { A: "#2dd4bf", B: "#e6f46a", C: "#c58bff", D: "#ff7eb6" };
-function frCat(id) {
-  /* tryb znajomych jest niezależny od zwykłego: to, czy Ty tu byłeś, nie ukrywa miejsca (liczy się tylko, gdzie byli/planują znajomi) */
-  const pl = isPlan(id),
-    fp = friendsPlan(id).length > 0,
-    fv = friendsAt(id).length > 0;
-  /* kategorie się nakładają: miejsce pasuje do każdej, do której należy; pokazuje się w kolorze najbardziej szczegółowej WŁĄCZONEJ (D, B, C, A), a jeśli żadna nie jest włączona, zwraca pierwszą pasującą (wyłączoną) */
+  FRC = { A: "#b56bff", E: "#ff4fa3", B: "#e6f46a", C: "#22d3ee", D: "#ff6b4a" };
+/* wspólne dla miejsc i punktów: ja byłem / planuję, znajomi planują / byli.
+   Kategorie się nakładają: pasuje do każdej, do której należy; pokazuje się w kolorze najbardziej szczegółowej WŁĄCZONEJ
+   (D, B, E, C, A), a jeśli żadna nie jest włączona, zwraca pierwszą pasującą (wyłączoną). */
+function frPick(mv, pl, fp, fv) {
   const m = [];
   if (pl && fp) m.push("D");
   if (pl && fv) m.push("B");
+  if (mv && fv) m.push("E");
   if (fp) m.push("C");
   if (fv) m.push("A");
   return m.find(c => !frOff.has(c)) || m[0] || null;
+}
+function frCat(id) {
+  /* tryb znajomych jest niezależny od zwykłego: to, czy Ty tu byłeś, nie ukrywa miejsca */
+  return frPick(!!(visits[id] && visits[id].s === "v"), isPlan(id), friendsPlan(id).length > 0, friendsAt(id).length > 0);
+}
+/* kategoria punktu (szlaku `k` w hubie `rid`) */
+function frPt(rid, k) {
+  const v = visits[rid] || {},
+    mv = !!(v.done && v.done[k]);
+  let fv = false,
+    fp = false;
+  Object.keys(FRD).forEach(f => {
+    const e = frEntry(f, rid);
+    if (!e) return;
+    if (e.done && e.done[k]) fv = true;
+    else if (e.hp && e.hp[k]) fp = true;
+  });
+  return frPick(mv, !mv && !!(v.hp && v.hp[k]), fp, fv);
 }
 let frPrevAll = null;
 function setFrMode(v) {

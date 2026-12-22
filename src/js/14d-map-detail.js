@@ -148,16 +148,16 @@ function hkFly(dir, done) {
     hkFlyEnd();
     if (hkStill() || MODE !== "s") return end();
     const b = ML.getBounds(),
-      col = { v: "#38e0a0", p: "#ffc65c", "": "#7aa8ff" },
+      col = { v: "#38e0a0", p: "#ffc65c", "": "#7aa8ff", ...FRC },
       hubs = [],
       pts = [];
     dots.forEach(d => {
-      if (!d._show) return;
-      const list = hkList(d.r);
+      if (!hkDot(d)) return;
+      const list = hkList(d.r).filter(([, k]) => hkCat(d.r.id, k) !== null);
       if (!list.some(([h]) => b.contains(h.ll))) return;
       const from = [d.r.x, d.r.y];
       hubs.push({ from, col: d._col || col[""] });
-      list.forEach(([h, k]) => pts.push({ from, to: h.ll, col: col[hkState(d.r.id, k)] }));
+      list.forEach(([h, k]) => pts.push({ from, to: h.ll, col: col[hkCat(d.r.id, k)] }));
     });
     /* dużo punktów = ciężka animacja (każda klatka przebudowuje źródło): wtedy bez lotu, od razu na miejscu */
     if (!pts.length || pts.length > 300) return end();
@@ -595,11 +595,7 @@ async function mlDetailStyle() {
 const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]));
 /* kropki jak u hubów: kolor mówi tylko o statusie (legenda) */
 function hkImages() {
-  [
-    ["hk-n", "#7aa8ff"],
-    ["hk-v", "#38e0a0"],
-    ["hk-p", "#ffc65c"]
-  ].forEach(([id, col]) => {
+  [["hk-n", "#7aa8ff"], ["hk-v", "#38e0a0"], ["hk-p", "#ffc65c"], ...Object.entries(FRC).map(([c, col]) => ["hk-" + c, col])].forEach(([id, col]) => {
     if (ML.hasImage(id)) return;
     const c = document.createElement("canvas");
     c.width = c.height = 40;
@@ -714,11 +710,19 @@ function hkToggle() {
   if (on) hkReveal();
 }
 /* z bliska kropka huba znika, gdy ma choć jeden własny punkt na mapie (hub to tylko zgrupowanie) */
-const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).length > 0;
+const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).some(([, k]) => hkCat(r.id, k) !== null);
 const hkState = (rid, k) => {
   const v = visits[rid] || {};
   return v.done && v.done[k] ? "v" : v.hp && v.hp[k] ? "p" : "";
 };
+/* status punktu do pokazania; w trybie znajomych kategoria z `FRC`, null = punkt ukryty */
+const hkCat = (rid, k) => {
+  if (!frMode) return hkState(rid, k);
+  const c = frPt(rid, k);
+  return c && !frOff.has(c) ? c : null;
+};
+/* czy hub bierze udział w punktach: w trybie znajomych decydują punkty, nie sama kropka huba */
+const hkDot = d => (frMode ? !filtN() || passF(d.r) : d._show);
 function hkLayers() {
   if (!mlDet.on) return;
   ML.addSource("hk", { type: "geojson", data: mlEmpty() });
@@ -745,9 +749,9 @@ function hkLayers() {
     type: "symbol",
     source: "hk",
     layout: {
-      "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "hk-n"],
+      "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "A", "hk-A", "B", "hk-B", "C", "hk-C", "D", "hk-D", "E", "hk-E", "hk-n"],
       "icon-padding": 1,
-      "symbol-sort-key": ["match", ["get", "s"], "v", 0, "p", 1, 2],
+      "symbol-sort-key": ["match", ["get", "s"], "", 2, "p", 1, 0],
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
       "text-size": 10.5,
@@ -776,8 +780,10 @@ function hkData() {
   if (MODE === "s") {
     trasyLoad();
     dots.forEach(d => {
-      if (!d._show) return;
+      if (!hkDot(d)) return;
       hkList(d.r).forEach(([h, k]) => {
+        const s = hkCat(d.r.id, k);
+        if (s === null) return;
         const t = trasa(d.r, h);
         if (t && t.line && t.line.length > 1)
           L.push({
@@ -788,7 +794,7 @@ function hkData() {
         F.push({
           type: "Feature",
           geometry: { type: "Point", coordinates: h.ll },
-          properties: { r: d.r.id, k, n: h.n, d: Math.max(0, DIFF.indexOf(h.d)), s: hkState(d.r.id, k) }
+          properties: { r: d.r.id, k, n: h.n, d: Math.max(0, DIFF.indexOf(h.d)), s }
         });
       });
     });
