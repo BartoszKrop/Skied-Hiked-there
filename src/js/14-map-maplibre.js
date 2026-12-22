@@ -514,7 +514,7 @@ async function mlStart() {
   ML.on("moveend", mlEnsure);
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
-  (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", psBrush), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
+  (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
   ML.on("moveend", () => {
     const b = ML.getBounds();
     try {

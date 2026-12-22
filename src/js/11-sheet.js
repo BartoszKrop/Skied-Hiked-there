@@ -413,6 +413,7 @@ function renderSheet() {
 function renderSheet0() {
   const r = byId[curId];
   if (!r) return;
+  if (MODE === "w" && PS_CC.some(c => String(r.c).split(",").includes(c))) queueMicrotask(() => psCard(r));
   const v = visits[curId],
     W = MODE === "w";
   const tags = W ? r.g.map(g => `<span>${esc(g)}</span>`).join("") : "";
@@ -636,7 +637,7 @@ function renderSheet0() {
             })()
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" style="margin:8px 2px 0;min-height:16px"><span id="wxn"></span>${sunTag(r.y, r.x, "sunt")}</div>
     ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
-    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : ""}${friendWant(r.id)}${opblock}${frsec}${hikes}${szsec}${body}
+    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns"></div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
     ${trvOn ? trvFoot(r, TRV.i) : ""}${
       trvOn
         ? trvOthers(
@@ -709,7 +710,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${psCan(r) ? `<button data-a="t">✓ ${tr("Odhaczone trasy")}</button>` : ""}${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
+        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect(),
           w = p.offsetWidth;
@@ -720,11 +721,7 @@ function renderSheet0() {
           if (!bt) return;
           hideNickPop();
           if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
-          else if (bt.dataset.a === "t") {
-            closeSheet();
-            show("mapa");
-            psStart(r);
-          } else if (bt.dataset.a === "m") {
+          else if (bt.dataset.a === "m") {
             closeSheet();
             show("mapa");
             try {

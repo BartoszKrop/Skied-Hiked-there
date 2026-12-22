@@ -30,6 +30,10 @@ let RUNS = {}; /* pokolorowane trasy zjazdowe: { ośrodek|numer|kolor: 1 } (14e-
 try {
   RUNS = JSON.parse(localStorage.getItem("skibeen.runs") || "{}") || {};
 } catch (e) {}
+let FAVR = {}; /* ulubione trasy zjazdowe: { ośrodek|numer|kolor: 1 } (14e-pistes.js) */
+try {
+  FAVR = JSON.parse(localStorage.getItem("skibeen.favr") || "{}") || {};
+} catch (e) {}
 let ROUTES = {}; /* własne trasy: {idHuba: [{id,name,p}]} (11c-routes.js) */
 try {
   ROUTES = JSON.parse(localStorage.getItem("skibeen.routes") || "{}") || {};
@@ -155,6 +159,7 @@ function saveLocal() {
     localStorage.setItem("skibeen.packs", JSON.stringify(PACKS));
     localStorage.setItem("skibeen.tcov", JSON.stringify(TCOV));
     localStorage.setItem("skibeen.runs", JSON.stringify(RUNS));
+    localStorage.setItem("skibeen.favr", JSON.stringify(FAVR));
     localStorage.setItem("skibeen.routes", JSON.stringify(ROUTES));
   } catch (e) {}
 }
@@ -213,7 +218,17 @@ async function flush() {
         .from("profiles")
         .upsert({
           user_id: store.uid,
-          data: { visits: wVisits, hvisits: sVisits, friends: store.friends || [], trips: TRIPS, packs: PACKS, tcov: TCOV, routes: ROUTES, runs: RUNS },
+          data: {
+            visits: wVisits,
+            hvisits: sVisits,
+            friends: store.friends || [],
+            trips: TRIPS,
+            packs: PACKS,
+            tcov: TCOV,
+            routes: ROUTES,
+            runs: RUNS,
+            favr: FAVR
+          },
           updated_at: new Date().toISOString()
         })
         .select("updated_at")
@@ -300,6 +315,7 @@ async function attachUser(user) {
     if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
     if (rd.routes) ROUTES = Object.assign({}, ROUTES, rd.routes);
     if (rd.runs) RUNS = Object.assign({}, RUNS, rd.runs);
+    if (rd.favr) FAVR = Object.assign({}, FAVR, rd.favr);
     syncVisits();
     store.mode = "sb";
     authPending = false;
@@ -361,6 +377,7 @@ async function refreshSb() {
       if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov;
       if (rd.routes) ROUTES = rd.routes;
       if (rd.runs) RUNS = rd.runs;
+      if (rd.favr) FAVR = rd.favr;
       syncVisits();
       store.rev = r.data.updated_at;
       closeSheet();
@@ -387,6 +404,7 @@ async function pullSb() {
     if (rd.tcov && typeof rd.tcov === "object") TCOV = rd.tcov;
     if (rd.routes) ROUTES = rd.routes;
     if (rd.runs) RUNS = rd.runs;
+    if (rd.favr) FAVR = rd.favr;
     syncVisits();
     store.rev = r.data.updated_at;
     renderAll();

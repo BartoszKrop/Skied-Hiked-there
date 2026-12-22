@@ -331,7 +331,7 @@ function trHoldBind() {
   const stop = () => clearTimeout(t),
     down = e => {
       stop();
-      if (psPaint || RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
+      if (RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
       if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
       at = e.point;
       ll = e.lngLat;

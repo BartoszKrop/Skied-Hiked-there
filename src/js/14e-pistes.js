@@ -35,16 +35,21 @@ function psLayers() {
     layout: round,
     paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
   });
-  /* odhaczone: lekka błękitna poświata pod linią trasy */
-  ML.addLayer({
-    id: "ps-d",
-    type: "line",
-    source: "ps",
-    minzoom: PS_FULL,
-    filter: psDoneFilter(),
-    layout: Object.assign({ visibility: psPaint ? "visible" : "none" }, round),
-    paint: { "line-color": "#7cc4ff", "line-opacity": 0.55, "line-width": w(6, 12, 22) }
-  });
+  /* poświata pod linią: złota = polecane przez innych, różowa = moje ulubione */
+  [
+    ["ps-top", "#ffc02e"],
+    ["ps-fav", "#ff3d8b"]
+  ].forEach(([id, col]) =>
+    ML.addLayer({
+      id,
+      type: "line",
+      source: "ps",
+      minzoom: PS_Z,
+      filter: psKeyFilter([]),
+      layout: round,
+      paint: { "line-color": col, "line-opacity": 0.7, "line-width": w(4.5, 10, 20) }
+    })
+  );
   ML.addLayer({
     id: "ps-r",
     type: "line",
@@ -72,6 +77,8 @@ function psLayers() {
   });
   PS.sig = null;
   psLoad();
+  psMarks();
+  psCounts();
 }
 function psDecode(a) {
   const out = [];
@@ -143,53 +150,85 @@ function psShare(F) {
   });
   return F;
 }
-/* „odhaczone trasy” (dla zabawy, nic się nie liczy): włączane z menu ⋮ ośrodka, odhaczone mają lekką poświatę */
-let psPaint = false;
-const psUndo = []; /* klucze przełączone w tym trybie, do cofania */
-function psUndoDo() {
-  const k = psUndo.pop();
-  if (k === undefined) return;
-  if (RUNS[k]) delete RUNS[k];
-  else RUNS[k] = 1;
-  scheduleSave();
-  ML.setFilter("ps-d", psDoneFilter());
-  psBrush();
-}
+/* ulubione trasy (przytrzymanie albo serce w dymku) i polecane: ile kont ma daną trasę w ulubionych (`social22.sql`) */
 const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"]; /* jak ALPS w tools/pistes.py */
-const psCan = r =>
-  !!ML &&
-  !RO &&
-  MODE === "w" &&
-  String(r.c)
-    .split(",")
-    .some(c => PS_CC.includes(c));
-const psDoneFilter = () => ["in", ["coalesce", ["get", "k"], ""], ["literal", Object.keys(RUNS)]];
-function psStart(r) {
-  psPaint = true;
-  psUndo.length = 0;
-  psBrush();
-  ML.flyTo({ center: [r.x, r.y], zoom: Math.max(ML.getZoom(), 12.3), duration: 900 });
-  toast(tr("Stukaj w trasy, którymi już jechałeś"));
-}
-function psBrush() {
-  if (!ML) return;
-  if (MODE !== "w") psPaint = false;
-  if (ML.getLayer("ps-d") && ML.getLayoutProperty("ps-d", "visibility") !== (psPaint ? "visible" : "none"))
-    ML.setLayoutProperty("ps-d", "visibility", psPaint ? "visible" : "none");
-  modeBar(
-    psPaint
-      ? {
-          key: "ps",
-          undo: psUndo.length ? psUndoDo : null,
-          ok: "Gotowe",
-          okFn: () => {
-            psPaint = false;
-            psBrush();
-          }
-        }
-      : null,
-    "ps"
+const PSF = { n: {}, at: 0 };
+const psKeyFilter = L => ["in", ["coalesce", ["get", "k"], ""], ["literal", L]];
+const PS_COL = ["#2fae66", "#2b72e0", "#e0392f", "#1c2430"];
+/* 3 najczęściej wybierane trasy każdego ośrodka */
+function psTop() {
+  const G = {};
+  Object.entries(PSF.n).forEach(([k, n]) => n > 0 && (G[k.split("|")[0]] ||= []).push([k, n]));
+  return Object.values(G).flatMap(L =>
+    L.sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(x => x[0])
   );
+}
+function psMarks() {
+  if (!ML || !ML.getLayer("ps-fav")) return;
+  ML.setFilter("ps-fav", psKeyFilter(Object.keys(FAVR)));
+  ML.setFilter("ps-top", psKeyFilter(psTop().filter(k => !FAVR[k])));
+}
+async function psCounts() {
+  if (!SBC || !store.sb || Date.now() - PSF.at < 300000) return;
+  PSF.at = Date.now();
+  try {
+    const r = await store.sb.rpc("get_run_favs");
+    if (r.error) throw r.error;
+    PSF.n = Object.fromEntries((r.data || []).map(x => [x.k, +x.n]));
+  } catch (e) {}
+  psMarks();
+}
+function psToggle(k) {
+  if (RO) return;
+  const on = !FAVR[k];
+  if (on) FAVR[k] = 1;
+  else delete FAVR[k];
+  if (store.sb) PSF.n[k] = Math.max(0, (PSF.n[k] || 0) + (on ? 1 : -1));
+  scheduleSave();
+  psMarks();
+  toast(tr(on ? "Dodano do ulubionych ♥" : "Usunięto z ulubionych"));
+}
+const psTitle = p => {
+  const name = psName(p),
+    num = p.n && psIsNum(p.n) ? p.n : "";
+  return name ? name + (num ? ` (${num})` : "") : num || tr("Trasa bez numeru i nazwy");
+};
+/* sekcja na karcie ośrodka: polecane i moje, z nazwami z kafelków tras wokół ośrodka */
+async function psCard(r) {
+  const box = $("favruns");
+  if (!box) return;
+  await psCounts();
+  const pre = r.id.slice(0, 8) + "|",
+    keys = [...new Set([...Object.keys(PSF.n).filter(k => PSF.n[k] > 0), ...Object.keys(FAVR)])].filter(k => k.startsWith(pre));
+  if (!keys.length) return;
+  if (!PS.idx)
+    PS.idx = fetch("pistes/index.json")
+      .then(x => (x.ok ? x.json() : Promise.reject(x.status)))
+      .then(a => new Set(a))
+      .catch(() => {
+        PS.idx = null;
+        return new Set();
+      });
+  const idx = await PS.idx,
+    cell = v => Math.floor(v / PS_CELL),
+    cells = [];
+  for (let i = cell(r.x) - 1; i <= cell(r.x) + 1; i++) for (let j = cell(r.y) - 1; j <= cell(r.y) + 1; j++) if (idx.has(i + "_" + j)) cells.push(i + "_" + j);
+  const F = psShare((await Promise.all(cells.map(psCell))).flat()),
+    M = new Map();
+  F.forEach(x => {
+    const p = x.properties;
+    if (p.k && (!M.has(p.k) || psName(p))) M.set(p.k, p);
+  });
+  const L = keys.filter(k => M.has(k)).sort((a, b) => (PSF.n[b] || 0) - (PSF.n[a] || 0) || !!FAVR[b] - !!FAVR[a]);
+  if (!L.length || $("favruns") !== box) return;
+  box.innerHTML = `<div class="sect"><div class="sh"><b>${tr("Polecane trasy")}</b></div>${L.slice(0, 8)
+    .map(k => {
+      const p = M.get(k);
+      return `<div class="favr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b><span class="small">${FAVR[k] ? "♥" : "♡"} ${PSF.n[k] || ""}</span></div>`;
+    })
+    .join("")}</div>`;
 }
 const psRunAt = pt =>
   ML.queryRenderedFeatures(
@@ -199,7 +238,7 @@ const psRunAt = pt =>
     ],
     { layers: ["ps-r"] }
   ).find(x => x.properties.k);
-/* przytrzymanie palca na trasie włącza tryb */
+/* przytrzymanie palca na trasie: do ulubionych / z ulubionych */
 let psHeld = 0;
 function psHoldBind() {
   let t = null,
@@ -207,16 +246,15 @@ function psHoldBind() {
   const stop = () => clearTimeout(t),
     down = e => {
       stop();
-      if (psPaint || RO || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return;
+      if (RO || MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return;
       if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
       at = e.point;
       t = setTimeout(() => {
-        if (!psRunAt(at)) return;
-        psPaint = true;
-        psUndo.length = 0;
+        const f = psRunAt(at);
+        if (!f) return;
         psHeld = Date.now();
-        psBrush();
-        toast(tr("Stukaj w trasy, którymi już jechałeś"));
+        if (psPop) psPop.remove();
+        psToggle(f.properties.k);
       }, 550);
     },
     move = e => at && Math.hypot(e.point.x - at.x, e.point.y - at.y) > 8 && stop();
@@ -226,9 +264,10 @@ function psHoldBind() {
   ML.on("touchmove", move);
   ["mouseup", "touchend", "touchcancel", "movestart", "zoomstart"].forEach(n => ML.on(n, stop));
 }
-/* dymek trasy: numer i nazwa z danych (OpenSkiMap) */
+/* dymek trasy: nazwa (numer) i serce z liczbą polubień */
 let psPop = null;
-function psInfo(pt, ll) {
+function psTap(pt, ll) {
+  if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
   if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
   const box = d => [
       [pt.x - d, pt.y - d],
@@ -239,33 +278,20 @@ function psInfo(pt, ll) {
   const F = ML.queryRenderedFeatures(box(10), { layers: ["ps-r"] }),
     f = F.find(x => x.properties.n) || F[0];
   if (!f) return false;
-  const { c, n } = f.properties,
-    name = psName(f.properties),
-    num = psIsNum(n) ? n : "",
-    title = name ? name + (num ? ` (${num})` : "") : num || tr("Trasa bez numeru i nazwy");
+  const p = f.properties,
+    heart = () => `${FAVR[p.k] ? "♥" : "♡"}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
   if (psPop) psPop.remove();
-  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "200px", className: "hmpop tnp psp" })
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
     .setLngLat(ll)
     .setHTML(
-      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${["#2fae66", "#2b72e0", "#e0392f", "#1c2430"][c] || "#8a93a3"}"></span><b>${esc(title)}</b></div></div>`
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`
     )
     .addTo(ML);
-  return true;
-}
-/* true = stuknięcie zużyte (tryb odhaczania albo dymek trasy) */
-function psTap(pt, ll) {
-  if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
-  if (!psPaint) return psInfo(pt, ll);
-  if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
-  const f = psRunAt(pt);
-  if (f) {
-    const k = f.properties.k;
-    if (RUNS[k]) delete RUNS[k];
-    else RUNS[k] = 1;
-    psUndo.push(k);
-    scheduleSave();
-    ML.setFilter("ps-d", psDoneFilter());
-    psBrush();
-  }
+  const b = psPop.getElement().querySelector(".psh");
+  if (b)
+    b.onclick = () => {
+      psToggle(p.k);
+      b.textContent = heart();
+    };
   return true;
 }
