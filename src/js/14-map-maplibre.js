@@ -599,10 +599,12 @@ function mlSet(v) {
 /* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
 const ML_TOP = [
   "ps-c",
-  "ps-d",
   "ps-r",
+  "ps-fc",
+  "ps-fav",
   "ps-l",
   "ps-s",
+  "ps-num" /* numery w kółeczkach nad wszystkimi liniami */,
   "pu-l",
   "pm-l",
   "pu-p",
