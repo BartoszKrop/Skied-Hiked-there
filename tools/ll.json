@@ -131,6 +131,15 @@
 "Grosse Scheidegg": [
 8.10187,
 46.65588
+],
+"Gletscherschlucht Grindelwald": [
+8.05029,
+46.611
+],
+"Schynige Platte – First (Faulhornweg)": null,
+"Oberer Grindelwaldgletscher": [
+8.12964,
+46.61413
 ]
 },
 "h-lauterbrunnen": {
@@ -163,7 +172,19 @@
 7.87322,
 46.50359
 ],
-"Dolina wodospadów": null
+"Dolina wodospadów": null,
+"Staubbachfall": [
+7.90543,
+46.58978
+],
+"Sefinenfall": [
+7.89813,
+46.54316
+],
+"Allmendhubel": [
+7.8891,
+46.56372
+]
 },
 "h-kandersteg": {
 "Sunnbüel": [
@@ -173,6 +194,14 @@
 "Gemmipass": [
 7.61147,
 46.39628
+],
+"Blausee": [
+7.66485,
+46.53242
+],
+"Allmenalp": [
+7.64256,
+46.4921
 ]
 },
 "h-pontresina": {
@@ -211,7 +240,16 @@
 "Lago Bianco": [
 10.02113,
 46.40369
-]
+],
+"Chamanna Boval": [
+9.92505,
+46.41517
+],
+"Lej da Staz": [
+9.86885,
+46.49635
+],
+"Val Roseg – Chamanna Coaz": null
 },
 "h-hallstatt": {
 "Soleweg do Rudolfsturm": null,
@@ -247,6 +285,14 @@
 "Welterbeblick": [
 13.64353,
 47.5612
+],
+"Soleleitungsweg": [
+13.72018,
+47.7704
+],
+"Hinterer Gosausee": [
+13.54981,
+47.50253
 ]
 },
 "h-mayrhofen": {
@@ -260,7 +306,16 @@
 11.68837,
 47.04201
 ],
-"Szlak przemytników Ahrntal, etap 1 (Kasseler Hütte)": null
+"Szlak przemytników Ahrntal, etap 1 (Kasseler Hütte)": null,
+"Edelhütte": [
+11.89748,
+47.13051
+],
+"Furtschaglhaus": [
+11.74733,
+47.001
+],
+"Penkenjoch – Gerlosstein": null
 },
 "h-heiligenblut": {
 "Gamsgrubenweg (Pasterze)": [
@@ -995,6 +1050,14 @@
 "Giessbachfälle": [
 8.02382,
 46.73355
+],
+"Beatushöhlen": [
+7.78219,
+46.68355
+],
+"Heimwehfluh": [
+7.8499,
+46.67551
 ]
 },
 "h-aletsch": {
@@ -1048,6 +1111,14 @@
 "Mattmarksee": [
 7.95999,
 46.03545
+],
+"Weissmieshütte": [
+7.97788,
+46.14376
+],
+"Hohsaas – Kreuzboden": [
+7.97771,
+46.13925
 ]
 },
 "h-verbier": {
@@ -1067,6 +1138,14 @@
 "Fenêtre d'Arpette": [
 7.03989,
 46.0191
+],
+"Cabane de Louvie": [
+7.30642,
+46.04684
+],
+"Lac de Louvie": [
+7.30846,
+46.04939
 ]
 },
 "h-lotschental": {
@@ -1096,6 +1175,14 @@
 "Cimetta": [
 8.96949,
 46.24062
+],
+"Sentiero Verzasca": [
+8.7933,
+46.29201
+],
+"Corippo": [
+8.84102,
+46.23585
 ]
 },
 "h-flims": {
@@ -1154,6 +1241,11 @@
 "Winterlücke": [
 9.96129,
 46.76778
+],
+"Sertigtal": null,
+"Jakobshorn": [
+9.84934,
+46.7724
 ]
 },
 "h-pizol": {
@@ -1176,6 +1268,14 @@
 "Arnensee": [
 7.21735,
 46.38895
+],
+"Lac Retaud": [
+7.19934,
+46.36005
+],
+"Hornberg": [
+7.31314,
+46.51696
 ]
 },
 "h-elm": {
@@ -1769,7 +1869,12 @@
 11.28818,
 47.30812
 ],
-"Sellraintaler Höhenweg": null
+"Sellraintaler Höhenweg": null,
+"Arzler Alm": [
+11.40277,
+47.29642
+],
+"Nordkette Höhenweg": null
 },
 "h-stubai": {
 "Elferhütte": [
@@ -1823,6 +1928,18 @@
 "Mooserboden": [
 12.71579,
 47.15959
+],
+"Sigmund-Thun-Klamm": [
+12.73713,
+47.25806
+],
+"Pinzgauer Spaziergang": [
+12.64742,
+47.32562
+],
+"Zeller See": [
+12.80777,
+47.32236
 ]
 },
 "h-achensee": {
@@ -3504,6 +3621,14 @@
 "Langtalereckhütte": [
 10.9919,
 46.82867
+],
+"Ramolhaus": [
+10.9698,
+46.8296
+],
+"Gaisbergtal": [
+11.04422,
+46.84277
 ]
 },
 "h-at-lech": {
@@ -3522,10 +3647,26 @@
 "Körbersee": [
 10.10899,
 47.25261
+],
+"Spullersee": [
+10.07766,
+47.15725
+],
+"Zürser See": [
+10.13893,
+47.17529
 ]
 },
 "h-at-silvretta": {
-"Silvretta-Stausee dookoła": null
+"Silvretta-Stausee dookoła": null,
+"Piz Buin": [
+10.11888,
+46.84412
+],
+"Radsattel": [
+10.11935,
+46.88363
+]
 },
 "h-at-ausseerland": {
 "Toplitzsee": [
@@ -3543,6 +3684,15 @@
 "Dürnstein": [
 15.52031,
 48.39539
+],
+"Welterbesteig Wachau": null,
+"Burg Aggstein": [
+15.42245,
+48.31419
+],
+"Rotes Tor (Spitz)": [
+15.41453,
+48.37194
 ]
 },
 "h-at-karwendel": {
@@ -4343,6 +4493,14 @@
 "Müstair": [
 10.44662,
 46.62709
+],
+"Burg Tarasp": [
+10.26173,
+46.77894
+],
+"Lai Nair (Lej Nair)": [
+10.27764,
+46.77618
 ]
 },
 "h-at-paznaun": {
@@ -4395,7 +4553,12 @@
 "Tomasee": [
 8.67289,
 46.63243
-]
+],
+"Rhonegletscher": [
+8.40006,
+46.61885
+],
+"Steingletscher – Steinsee": null
 },
 "h-ch-bergell": {
 "Sentiero Panoramico (Casaccia – Soglio)": [
@@ -4892,6 +5055,18 @@
 "Johnsbach": [
 14.58434,
 47.53982
+],
+"Planspitze": [
+14.64009,
+47.57358
+],
+"Haindlkarhütte": [
+14.61187,
+47.56705
+],
+"Ennstaler Hütte": [
+14.67625,
+47.61932
 ]
 },
 "h-at-rax": {
@@ -4906,6 +5081,14 @@
 "Klosterwappen": [
 15.8045,
 47.76706
+],
+"Heukuppe": [
+15.68947,
+47.68899
+],
+"Schneeberg – Fadensteig": [
+15.81133,
+47.78821
 ]
 },
 "h-at-nockberge": {
