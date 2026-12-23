@@ -1965,3 +1965,14 @@ button.rkrow{cursor:pointer}
 .rkv{flex:none;min-width:62px;text-align:right;font-size:var(--t15);font-weight:700;white-space:nowrap}.rkv small{font-size:var(--t13);font-weight:500;color:var(--mute)}.rkv .ic{width:16px;height:16px;vertical-align:-3px}
 .rkps{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--mute)}.rkps.ps0{background:var(--ps0)}.rkps.ps1{background:var(--ps1)}.rkps.ps2{background:var(--ps2)}.rkps.ps3{background:var(--text)}
 .rkav{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--white);font:700 var(--t15) var(--fb);font-style:normal}
+/* Znajomi: niski wiersz zaproszenia, strzałka w wierszu osoby, przycisk mapy */
+.finvl{margin:0 0 10px;padding:0 8px;border-radius:var(--r2);background:color-mix(in srgb,var(--accent) 11%,var(--bg2))}
+.fhero+.finvl{margin-top:10px}
+.finvl .frow.frc{min-height:52px;padding:4px 0;border:0;background:none}
+.finv .nbd{flex:1;min-width:0;font-size:var(--t15);line-height:1.25;overflow-wrap:anywhere}
+.finv .fbt .btn{width:44px;height:44px;padding:0;display:grid;place-items:center}.finv .fbt .frd{background:none;border-color:transparent;color:var(--mute)}
+.finv .ic{width:22px;height:22px}
+.finvs{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 6px;border:0;background:none;color:var(--text);font:700 var(--t15) var(--fb);cursor:pointer}
+.finvs .ic{width:20px;height:20px;transition:transform .2s}.finvs[aria-expanded=true] .ic{transform:rotate(180deg)}
+.frc.go .nbd{flex:1;min-width:0}.frc.go>.fbt>.ic{width:20px;height:20px;transform:rotate(-90deg);color:var(--mute)}
+.fmap{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px}.fmap .ic{width:20px;height:20px}

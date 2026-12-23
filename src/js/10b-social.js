@@ -609,6 +609,7 @@ const fAv = u =>
   )}</span>`;
 const fRow = (u, btns, sub, go) =>
   `<div class="frow frc${go ? " go" : ""}"${go ? ` data-go="${esc(u)}"` : ""}>${fAv(u)}<div class="nbd"><div class="fnm">@${esc(u)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div><span class="fbt">${btns}</span></div>`;
+const FX = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const fEmpty = (ic, t) => `<div class="fempty">${IC[ic] || ""}<div>${t}</div></div>`;
 /* „Możesz znać”: powód i przycisk; obserwowani i zaproszeni znikają od razu, bez czekania na serwer */
 function sugHtml() {
@@ -627,10 +628,18 @@ function friendsCard() {
   if (!(SBC && window.supabase && store.sb)) return `<div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div>`;
   const F = SOC.friends,
     tab = SOC.ftab === "ers" || SOC.ftab === "find" ? SOC.ftab : "ing",
-    nw = socNew(),
-    nN = nw.req.length + nw.fol.length;
-  const nowe = nN
-    ? `<div class="sech" style="margin-top:0">Nowe · ${nN}</div><div class="nlist fnew fflw">${nw.req.map(r => fRow(r.from_name, `<button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button>`, "prosi o możliwość obserwowania Cię")).join("")}${nw.fol.map(u => fRow(u, F.includes(u) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj też</button>`, "zaczął(a) Cię obserwować", true)).join("")}</div>`
+    nw = socNew();
+  /* zaproszenie = jeden niski wiersz; kilka = „3 nowe zaproszenia”, rozwijane */
+  const inv = r =>
+    `<div class="frow frc finv">${fAv(r.from_name)}<div class="nbd"><b>@${esc(r.from_name)}</b> <span>${tr("chce Cię obserwować")}</span></div><span class="fbt"><button class="btn sm pri fra" data-id="${esc(r.id)}" aria-label="${esc(tr("Akceptuj"))}">${IC.check}</button><button class="btn sm frd" data-id="${esc(r.id)}" aria-label="${esc(tr("Odrzuć"))}">${FX}</button></span></div>`;
+  const nq = nw.req.length,
+    invs = !nq
+      ? ""
+      : nq === 1
+        ? `<div class="finvl">${inv(nw.req[0])}</div>`
+        : `<div class="finvl"><button type="button" class="finvs" id="finvs" aria-expanded="${!!SOC.invOpen}"><span>${nq} ${tr(plur(nq, "nowe zaproszenie", "nowe zaproszenia", "nowych zaproszeń"))}</span>${IC.chev}</button>${SOC.invOpen ? nw.req.map(inv).join("") : ""}</div>`;
+  const nowe = nw.fol.length
+    ? `<div class="sech" style="margin-top:0">Nowe · ${nw.fol.length}</div><div class="nlist fnew fflw">${nw.fol.map(u => fRow(u, F.includes(u) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj też</button>`, "zaczął(a) Cię obserwować", true)).join("")}</div>`
     : "";
   const me = store.authed && store.prof && store.prof.username,
     mine = me
@@ -648,17 +657,18 @@ function friendsCard() {
         })()
       : "";
   const find = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}
-    <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm pri" id="fsgo">Szukaj</button></div>
+    <div class="fsrch">${IC.srch}<input id="fsq" placeholder="Szukaj po nicku" autocapitalize="none" autocomplete="off" enterkeyhint="search"><button class="btn sm" id="fsgo">Szukaj</button></div>
     <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji.</div>
     <div id="fsres" class="nlist"></div>
     ${sugHtml()}`;
   const ing = `    ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
     <div class="nlist fflw">
-    ${F.length ? F.map(u => fRow(u, `<button class="btn sm ffr" data-u="${esc(u)}">Przestań</button>`, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
-    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
+    ${F.length ? F.map(u => fRow(u, IC.chev, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
+    ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}
+    ${F.length ? `<button type="button" class="btn fmap" id="fmap">${IC.map}<span>${tr("Pokaż na mapie, gdzie byli")}</span></button>` : ""}`;
   const ers = `<div class="nlist fflw">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
-  return `${mine}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
+  return `${mine}${invs}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
     ${tab === "ing" ? ing : tab === "ers" ? ers : find}`;
 }
 function bindFriends() {
@@ -732,6 +742,24 @@ function bindFriends() {
         reopen(q);
       })
   );
+  const iv = $("finvs");
+  if (iv)
+    iv.onclick = () => {
+      SOC.invOpen = !SOC.invOpen;
+      renderFriends();
+    };
+  const fm = $("fmap");
+  if (fm)
+    fm.onclick = async () => {
+      fm.disabled = true;
+      if (!Object.keys(FRD).length)
+        try {
+          await loadFriendsData();
+        } catch (e) {}
+      fm.disabled = false;
+      if (Object.keys(FRD).length) show("mapa");
+      setView("f");
+    };
   const fg = $("fsgo");
   if (fg) {
     const go = async () => {
@@ -753,7 +781,7 @@ function bindFriends() {
                   isF = SOC.friends.includes(u),
                   out = SOC.outReq.find(y => String(y.to_name).toLowerCase() === u);
                 const act = isF
-                  ? `<button class="btn sm ffr2" data-u="${esc(u)}">Obserwujesz ✓</button>`
+                  ? `<span class="tm">Obserwujesz</span>`
                   : out
                     ? `<button class="btn sm ffr2" data-u="${esc(u)}">Wysłano · anuluj</button>`
                     : store.authed

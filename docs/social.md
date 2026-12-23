@@ -3,6 +3,7 @@
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
   w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
   Znajomi to zakładka dolnego paska (`#v-znajomi`, `renderFriends` w `10g`; `openFriends()` przełącza na nią) (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj);
+  Zaproszenie to jeden niski wiersz `.finv` z ✓/✕ (kilka: „N nowych zaproszeń”, `SOC.invOpen`); wiersze obserwowanych bez przycisków (przestaje się obserwować w karcie osoby, `pcFollow`); pod listą `#fmap` włącza tryb znajomi (`setView("f")`) i przechodzi na mapę.
   na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
   „Obserwuj też”; `socNew`), czyszczona przy wyjściu z zakładki w `show`;
   sekcja „Możesz znać” (`sugHtml`, `SOC.sug`, RPC `suggest_friends` z `social17.sql`, max 8): tylko wspólny wyjazd, wspólne wyjście albo obserwowani przez obserwowanych (pośrednik obserwujący ponad 150 osób się nie liczy);
