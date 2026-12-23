@@ -133,14 +133,23 @@ function show(t) {
       if (mapFitted) applyVB();
       else fit();
     });
-  if (t === "wyjazdy") loadShared(false);
-  if (t === "wyjscia") loadOutings();
+  if (t === "wyjazdy") {
+    if (!tripOpen) plArt(); // rysunki znają szerokość dopiero na widocznym ekranie
+    loadShared(false);
+  }
+  if (t === "wyjazdy" || t === "wyjscia") loadOutings();
   if (t === "znajomi") renderFriends();
 }
 document.querySelectorAll(".mtabs").forEach(m =>
   m.addEventListener("click", e => {
     const b = e.target.closest("button");
-    if (b) show(b.dataset.v);
+    if (!b) return;
+    if (b.dataset.v === "wyjazdy" && tripsTab === "packs") {
+      tripsTab = "trips";
+      packOpen = null;
+      renderTrips();
+    }
+    show(b.dataset.v);
   })
 );
 $("nav").addEventListener("click", e => {
@@ -527,7 +536,8 @@ function setMode(m) {
   } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   OUTF = null;
-  if ($("v-wyjscia").classList.contains("on")) loadOutings();
+  if ($("v-wyjscia").classList.contains("on") || $("v-wyjazdy").classList.contains("on")) loadOutings();
+  else outCount();
   requestAnimationFrame(() => navPill(true));
   if (tripOpen) {
     const tt = allTrips().find(x => x.id === tripOpen);

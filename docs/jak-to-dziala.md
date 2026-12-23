@@ -20,7 +20,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 | Zamknięcie karty | przesunięcie w dół lub ✕ | wraca się tam, gdzie się było |
 | Data, ocena, notatka | na karcie, po „Byłem” | z nich powstają sezony i rankingi (`karta.md`, `statystyki.md`) |
 | Własna trasa | zakładka „Trasy” w hubie | punkty po kolei, „📍” stawia własny punkt (np. parking), potem Mapy.com (`karta.md`) |
-| Wyjazd | zakładka „Wyjazdy” | plan dni, koszty i rozliczenie ze znajomymi (`wyjazdy.md`) |
+| Wyjazd | Plany → „Wyjazdy” (okładki) | plan dni, koszty i rozliczenie ze znajomymi (`wyjazdy.md`) |
 
 ## Mapa
 - **Z daleka** widać miejsca (ośrodki lub huby), żeby nie było tłoku.

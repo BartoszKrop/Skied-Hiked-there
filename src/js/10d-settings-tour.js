@@ -266,19 +266,20 @@ const TOUR = [
     v: "wyjazdy",
     s: '#nav button[data-t="plany"]',
     t: "Wyjazdy",
-    x: "Planer wyjazdów. Nowy wyjazd dodajesz przyciskiem na dole listy, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
+    x: "Planer wyjazdów. Nowy wyjazd dodajesz okrągłym plusem, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
   },
   {
     v: "wyjazdy",
     pre: () => {
       tripOpen = null;
-      tripsTab = "packs";
+      tripsTab = "trips";
       renderTrips();
-      $("v-wyjazdy").scrollTop = 0;
+      const e = $("plpk");
+      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
     },
-    s: '#trips #tseg button[data-s="packs"]',
-    t: "Pakowanie",
-    x: "Zakładka Pakowanie to stała checklista rzeczy do zabrania. Przygotowujesz ją raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."
+    s: "#plpk",
+    t: "Listy pakowania",
+    x: "Stałe listy rzeczy do zabrania. Przygotowujesz je raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."
   },
   {
     v: "wyjazdy",

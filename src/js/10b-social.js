@@ -298,8 +298,7 @@ function socRealtime() {
     }, 600);
     const onSoc = db(() => socLoad(), 400);
     const onOut = db(() => {
-      const el = $("outs");
-      if (document.hidden || !(el && el.offsetParent)) {
+      if (document.hidden || !outSeen()) {
         OUT.stale = true;
         return;
       }
@@ -341,8 +340,7 @@ function liveSoft() {
     if (SOC.friends.length || (store.friends || []).length) loadFriendsData();
   } catch (e) {}
   try {
-    const el = $("outs");
-    if (OUT.stale && el && el.offsetParent) {
+    if (OUT.stale && outSeen()) {
       OUT.stale = false;
       loadOutings();
     }

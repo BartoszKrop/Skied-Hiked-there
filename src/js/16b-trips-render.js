@@ -58,40 +58,46 @@ function renderTrips() {
   }
   const t = allTrips().find(x => x.id === tripOpen);
   const me = meName();
-  const segH = `<div class="seg" id="tseg" style="margin-bottom:12px"><button data-s="trips" class="${tripsTab === "trips" ? "on" : ""}">Wyjazdy</button><button data-s="packs" class="${tripsTab === "packs" ? "on" : ""}">Pakowanie</button></div>`;
-  const bindSeg = () => {
-    const sg = $("tseg");
-    if (sg)
-      sg.onclick = e => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        tripsTab = b.dataset.s;
-        packOpen = null;
-        renderTrips();
-      };
+  const back = y => {
+    renderTrips();
+    $("v-wyjazdy").scrollTop = y;
   };
   if (!t && tripsTab === "packs") {
-    renderPacks(box, segH);
-    bindSeg();
+    renderPacks(
+      box,
+      `<div class="plhd"><button type="button" class="pic" id="plback" title="Wszystkie wyjazdy" aria-label="Wszystkie wyjazdy">${IC.chev}</button><h2>Listy pakowania</h2></div>`
+    );
+    if ($("plback"))
+      $("plback").onclick = () => {
+        tripsTab = "trips";
+        PKNEW = false;
+        back(plY);
+      };
     return;
   }
   if (!t) {
-    box.innerHTML =
-      segH +
-      `<div class="hint">${MODE === "w" ? "Planer wyjazdów narciarskich: rozłóż ośrodki na dni, dodaj notatki, koszty i pakowanie, a znajomi planują razem z Tobą." : "Planer górskich wyjazdów: zbierz szlaki, rozłóż je na dni, a znajomi mogą planować razem z Tobą."}</div>` +
-      tripListHtml() +
-      `<button class="btn" id="tnew" style="width:100%;margin-top:6px">＋ Nowy wyjazd</button>`;
+    box.innerHTML = tripListHtml();
     $("tnew").onclick = newTrip;
-    box.querySelectorAll(".tripc").forEach(c => {
-      c.onclick = () => openTrip(c.dataset.id);
-      c.onkeydown = e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+    box.querySelectorAll(".plt").forEach(
+      c =>
+        (c.onclick = () => {
+          plY = $("v-wyjazdy").scrollTop;
           openTrip(c.dataset.id);
-        }
+        })
+    );
+    if ($("plall"))
+      $("plall").onclick = () => {
+        plAll = true;
+        back($("v-wyjazdy").scrollTop);
       };
-    });
-    bindSeg();
+    $("plpk").onclick = () => {
+      plY = $("v-wyjazdy").scrollTop;
+      tripsTab = "packs";
+      packOpen = null;
+      back(0);
+    };
+    plOut();
+    plArt();
     return;
   }
   t.items = t.items || [];
@@ -454,7 +460,7 @@ function renderTrips() {
   }
   $("tback").onclick = () => {
     tripOpen = null;
-    renderTrips();
+    back(plY);
   };
   box.querySelectorAll(".tkt button").forEach(b => (b.onclick = () => tripTabSet(b.dataset.k)));
   $("tedit").onclick = () => openTripEdit(t);
@@ -1075,7 +1081,6 @@ function renderPacks(box, segH) {
     };
     box.innerHTML =
       segH +
-      `<div class="hint">Listy rzeczy do zabrania ${MODE === "w" ? "na narty" : "w góry"}. Działają osobno od wyjazdów, więc możesz odhaczać to, co już spakowałeś, bez planowania trasy.</div>` +
       (lists.length ? lists.map(card).join("") : `<div class="empty">Nie masz jeszcze żadnej listy.</div>`) +
       (PKNEW
         ? `<div class="card pkpick"><div class="pkph"><b>Nowa lista</b><button type="button" class="pkpx" id="pkpx" aria-label="Zamknij">✕</button></div>

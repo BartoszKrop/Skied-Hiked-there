@@ -25,6 +25,31 @@ const outWhere = o => {
   const p = outPlace(o.place_id);
   return o.hike && p ? p.n : "";
 };
+const outMine = o => o.mine || o.my_status === "joined"; // moje: założone przeze mnie albo już w nim jestem
+/* „sob. / 12 / cze” na tabliczce, bez dnia tygodnia w wierszu na Wyjazdach (CSS) */
+const outDay = o => {
+  const d = new Date(o.day + "T12:00:00"),
+    f = x => d.toLocaleDateString(LOC(), x);
+  return `<i>${f({ weekday: "short" })}</i><b>${d.getDate()}</b><i>${f({ month: "short" })}</i>`;
+};
+const outGoing = o =>
+  tr(plur(o.cnt, "Idzie {a} z {b}", "Idą {a} z {b}", "Idzie {a} z {b}"))
+    .toLowerCase()
+    .replace("{a}", o.cnt)
+    .replace("{b}", o.lim);
+const outFree = o => {
+  const n = Math.max(0, o.lim - o.cnt);
+  return n ? tr(plur(n, "{n} wolne miejsce", "{n} wolne miejsca", "{n} wolnych miejsc")).replace("{n}", n) : tr("Komplet");
+};
+const outSeen = () => ["outs", "plout"].some(i => $(i) && $(i).offsetParent);
+/* liczba wyjść przy zakładce „Wyjścia” */
+function outCount() {
+  const n = outOn() && OUT.mode === MODE ? OUT.list.length : 0;
+  document.querySelectorAll('.mtabs [data-v="wyjscia"]').forEach(b => {
+    const i = b.querySelector("i") || b.appendChild(document.createElement("i"));
+    i.textContent = n ? " " + n : "";
+  });
+}
 const outJoinable = o => !o.mine && !o.my_status && !(o.join_mode === "open" && o.cnt >= o.lim);
 
 async function loadOutings() {
@@ -34,12 +59,14 @@ async function loadOutings() {
     renderOutings();
     return;
   }
-  const tk = ++OUT.tk;
+  const tk = ++OUT.tk,
+    m = MODE;
   try {
-    const r = await store.sb.rpc("list_outings", { pmode: MODE });
+    const r = await store.sb.rpc("list_outings", { pmode: m });
     if (r.error) throw r.error;
     if (tk !== OUT.tk) return;
     OUT.list = r.data || [];
+    OUT.mode = m;
     OUT.err = "";
   } catch (e) {
     OUT.err = String((e && e.message) || e);
@@ -47,48 +74,66 @@ async function loadOutings() {
   OUT.loaded = true;
   renderOutings();
 }
+/* tabliczka drogowskazu: pełna data = idę, jasna = można dołączyć; dotknięcie mojej otwiera wyjście, cudzej rozwija opis */
+const sgOpen = new Set();
 function outCard(o) {
-  const p = outPlace(o.place_id),
-    nm = outTitle(o),
-    fl = p && p.c ? flag(p.c.split(",")[0]) : "";
-  let act;
-  if (o.mine) act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Zarządzaj</button>`;
-  else if (o.my_status === "joined") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Czat i szczegóły</button>`;
-  else if (o.my_status === "requested") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Prośba wysłana</button>`;
-  else if (o.join_mode === "open" && o.cnt >= o.lim) act = `<span class="small">Komplet</span>`;
-  else act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="join">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>`;
-  return `<div class="card"><h3>${fl} ${esc(nm)}</h3><div class="sub">${esc(outWhere(o) ? outWhere(o) + " · " : "")}${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim} osób · ${o.join_mode === "open" ? "otwarte" : "na zatwierdzenie"}</div>${o.descr ? `<div style="margin-bottom:10px">${esc(o.descr)}</div>` : ""}<div style="display:flex;gap:8px;align-items:center">${act}</div></div>`;
+  const my = outMine(o),
+    req = o.my_status === "requested",
+    join = outJoinable(o),
+    wh = outWhere(o),
+    more = !my && !req && o.descr,
+    lines = my
+      ? [[o.mine ? tr("Twoje") : "@" + o.owner_name, outGoing(o)].join(", "), wh]
+      : ["@" + o.owner_name + (wh ? ", " + wh : ""), req ? tr("Prośba wysłana") : outFree(o)];
+  return `<div class="sgp${my ? " my" : ""}${sgOpen.has(o.id) ? " on" : ""}"><div class="sga"><div class="sgi"><${my || req || more ? `button type="button" data-a="${my || req ? "open" : "more"}" data-o="${esc(o.id)}"${more ? ` aria-expanded="${sgOpen.has(o.id)}"` : ""}` : "div"} class="sgb"><span class="sgd">${outDay(o)}</span><span class="sgt"><b>${esc(outTitle(o))}</b>${lines
+    .filter(Boolean)
+    .map(x => `<small>${esc(x)}</small>`)
+    .join(
+      ""
+    )}${o.descr ? `<small class="sgx">${esc(o.descr)}</small>` : ""}</span></${my || req || more ? "button" : "div"}>${join ? `<button type="button" class="btn sgj" data-a="join" data-o="${esc(o.id)}">${o.join_mode === "open" ? "Dołącz" : "Poproś"}</button>` : ""}</div></div></div>`;
 }
 function renderOutings() {
   const el = $("outs");
   if (!el) return;
+  outCount();
+  plOut();
   if (!outOn()) {
-    el.innerHTML = `<div class="card"><h3>Wyjścia</h3><div class="sub">Zaloguj się, żeby tworzyć wyjścia i dołączać do cudzych.</div></div>`;
+    el.innerHTML = `<button type="button" class="pladd e" id="outlog0">${IC.users}<span>Zaloguj się</span></button>`;
+    $("outlog0").onclick = openAccount;
     return;
   }
-  const l = OUT.list,
-    j = new Set(l.map(o => o.place_id)).size;
-  el.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="outnew" style="flex:1">Stwórz wyjście</button><button class="btn" id="outmap" style="flex:1"${j ? "" : " disabled"}>Pokaż na mapie (${j})</button></div>
-    ${OUT.err ? `<div class="small" style="color:#ff8a8a;margin-bottom:8px">Wyjścia nie działają: ${esc(OUT.err.slice(0, 90))}. Uruchom w Supabase plik social7.sql.</div>` : ""}
-    <div class="sech" style="margin-top:0">Znajdź wyjście</div>
-    ${!OUT.loaded ? `<div class="small">Ładowanie…</div>` : l.length ? l.map(outCard).join("") : `<div class="small">Nie ma jeszcze żadnych wyjść. Stwórz pierwsze.</div>`}`;
-  $("outnew").onclick = () => outForm();
-  $("outmap").onclick = () => {
-    OUTF = new Set(OUT.list.map(o => o.place_id));
-    OUTF.out = true;
-    show("mapa");
-    try {
-      renderAll();
-    } catch (e) {}
-    toast("Mapa: tylko miejsca z wyjściami");
-  };
+  const l = OUT.mode === MODE ? OUT.list : [],
+    wait = !OUT.loaded || (OUT.mode !== MODE && !OUT.err);
+  el.innerHTML = `${OUT.err ? `<div class="small" style="color:var(--bad);margin-bottom:8px">Wyjścia nie działają: ${esc(OUT.err.slice(0, 90))}. Uruchom w Supabase plik social7.sql.</div>` : ""}${
+    wait
+      ? `<div class="small">Ładowanie…</div>`
+      : l.length
+        ? `<div class="sgl">${l.map(outCard).join("")}</div><div class="sgf"><button type="button" class="btn" id="outnew">${IC.plus}<span>Nowe wyjście</span></button><button type="button" class="btn" id="outmap">${IC.map}<span>Na mapie</span></button></div>`
+        : `<button type="button" class="pladd e" id="outnew">${IC.plus}<span>Nowe wyjście</span></button>`
+  }`;
+  if ($("outnew")) $("outnew").onclick = () => outForm();
+  if ($("outmap"))
+    $("outmap").onclick = () => {
+      OUTF = new Set(OUT.list.map(o => o.place_id));
+      OUTF.out = true;
+      show("mapa");
+      try {
+        renderAll();
+      } catch (e) {}
+      toast("Mapa: tylko miejsca z wyjściami");
+    };
   el.querySelectorAll("[data-a]").forEach(
     b =>
       (b.onclick = () => {
         const o = OUT.list.find(x => x.id === b.dataset.o);
         if (!o) return;
         if (b.dataset.a === "join") outJoin(o);
-        else outOpen(o);
+        else if (b.dataset.a === "open") outOpen(o);
+        else {
+          const on = b.closest(".sgp").classList.toggle("on");
+          sgOpen[on ? "add" : "delete"](o.id);
+          b.setAttribute("aria-expanded", on);
+        }
       })
   );
 }

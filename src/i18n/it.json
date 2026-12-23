@@ -1588,4 +1588,17 @@
 "Pokaż sumy w walucie":"Mostra i totali in",
 "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz pod listą.":"Puoi dividere le spese in valute diverse e i cambi si scaricano da internet. Per ognuna vedi chi ha pagato e tra chi si divide. Le tue spese le modifichi o elimini, una nuova la aggiungi sotto la lista.",
 "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Oddane i dług znika z listy.":"L'app calcola chi deve quanto a chi. Quando qualcuno restituisce i soldi, tocca Restituito e il debito sparisce.",
-"Dodajesz rzeczy do kupienia w sklepie. Po odhaczeniu przycisk Do wydatków dopisuje kwotę do wydatków i rozliczenia.":"Aggiungi le cose da comprare. Dopo averle spuntate, il pulsante Tra le spese porta l'importo nelle spese e nei conti."}
+"Dodajesz rzeczy do kupienia w sklepie. Po odhaczeniu przycisk Do wydatków dopisuje kwotę do wydatków i rozliczenia.":"Aggiungi le cose da comprare. Dopo averle spuntate, il pulsante Tra le spese porta l'importo nelle spese e nei conti.",
+"Za {n} dni":"Tra {n} giorni",
+"Zakończone":"Conclusi",
+"Listy pakowania":"Liste bagagli",
+"Twoje wyjście":"La tua uscita",
+"Wyjście":"Uscita",
+"Twoje":"Tua",
+"Idzie {a} z {b}":"{a} su {b} partecipano",
+"Idą {a} z {b}":"{a} su {b} partecipano",
+"{n} wolne miejsce":"{n} posto libero",
+"{n} wolne miejsca":"{n} posti liberi",
+"{n} wolnych miejsc":"{n} posti liberi",
+"Planer wyjazdów. Nowy wyjazd dodajesz okrągłym plusem, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe.":"Pianificatore di viaggi. Aggiungi un nuovo viaggio con il pulsante tondo più, poi distribuisci le mete nei giorni, calcola i costi e prepara la lista della spesa. Te lo mostro su un viaggio di esempio.",
+"Stałe listy rzeczy do zabrania. Przygotowujesz je raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem.":"Liste fisse delle cose da portare. Le prepari una volta e spunti quello che hai già, invece di prendere appunti ogni volta."}

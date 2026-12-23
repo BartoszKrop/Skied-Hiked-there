@@ -28,7 +28,7 @@ function tripSpan(t) {
     return tripRange(t);
   }
 }
-/* rysunek okładki: wybrany (myCover().o), a bez wyboru zimą z miejsca, latem grań z dni; nie ma go w kafelkach listy */
+/* rysunek okładki: wybrany (myCover().o), a bez wyboru zimą z miejsca, latem grań z dni (ten sam na liście wyjazdów) */
 const OKL_JASNE = ["bieszczady", "jezioro", "laki", "tatry"]; // jasne niebo = ciemny napis
 function tripArt(t, el) {
   const a = el.querySelector(".tpca"),
@@ -36,14 +36,16 @@ function tripArt(t, el) {
     W = t.mode === "w",
     auto = !OKL[o];
   if (auto && !W) {
-    const H = a.clientHeight || 220,
+    const h = a.clientHeight || 220,
+      z = 220 / h, // mała okładka to ten sam rysunek w pomniejszeniu
+      H = h * z,
       dni = Array.from({ length: tripDays(t) }, (_, k) =>
-        t.items
+        (t.items || [])
           .filter(i => i.day === k + 1 && i.m !== "w")
           .map(tripHike)
           .filter(x => x.r && x.h)
       );
-    a.innerHTML = granDni(dni, { W: a.clientWidth || innerWidth, H, top: H - 102, seed: 7 + [...String(t.id)].reduce((s, c) => s + c.charCodeAt(0), 0) });
+    a.innerHTML = granDni(dni, { W: (a.clientWidth || innerWidth) * z, H, top: H - 102, seed: 7 + [...String(t.id)].reduce((s, c) => s + c.charCodeAt(0), 0) });
     el.classList.add("dk");
     return;
   }
@@ -55,6 +57,7 @@ addEventListener("resize", () => {
   const e = $("tpc"),
     t = e && allTrips().find(x => x.id === tripOpen);
   if (t && e.offsetWidth) tripArt(t, e);
+  if (!e && $("trips").offsetWidth) plArt();
 });
 /* pogoda dnia: w planie tylko prawdziwa prognoza, w oknie dnia (est) także dane sprzed roku */
 async function tripWx(el, t, est) {

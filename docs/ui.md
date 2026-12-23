@@ -75,7 +75,7 @@
 - Mapa: w jednym rzędzie Szukaj, Lista, Filtry (`.mapchips`); „Usuń filtry” jest w oknie filtrów („Wyczyść” = `mapInit.all`). Legenda znika pod kartą miejsca.
 - Pod liczbami w nagłówku pasek postępu ma kształt grani (maska `.prog`).
 
-## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; grań i okładki w otwartym wyjeździe, odcisk przy ośrodku wyjazdu)
+## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; grań i okładki na liście wyjazdów i w otwartym wyjeździe, odcisk przy ośrodku wyjazdu)
 - Grań: `granSvg(wartości, {m,W,H,top,seed,las})`: szczyt na wartość, tło w warstwach, schronisko zawsze w siodle, podpisy na wierzchu; ten sam `seed` = ten sam rysunek. Letni wyjazd: `granDni(dni)` (najwyższy punkt dnia, `ct:"j"` = niższa góra z jeziorem, brak wysokości = 700 bez liczby; przy wielu dniach podpis tylko nad najwyższym).
 - Okładki: `okladki/*.svg` (8 rysunków właściciela), `okladka(miejsce, tryb)` wybiera z kraju i położenia, `okladkaTrip(wyjazd)` → `{k, v}` (kolejny wyjazd w to samo miejsce = inna pora: `v` 0–3, klasy `.okv1`–`.okv3`), `okladkaHtml(k, v)`.
 - Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek).

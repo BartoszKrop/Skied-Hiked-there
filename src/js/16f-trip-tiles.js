@@ -1,4 +1,4 @@
-/* === kafelki listy wyjazdów: tekst biały/ciemny zależnie od jasności koloru, chipy (odliczanie, liczba miejsc, osoby), grupy Nadchodzące/Bez daty/Minione === */
+/* === Plany → Wyjazdy: okładki wyjazdów (najbliższy duży, dalsze i zakończone małe), najbliższe wyjście, listy pakowania === */
 const lumHex = hex => {
   const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -17,56 +17,78 @@ function tripWhen(x) {
   if (td > d1) return { t: tr("Zakończony"), s: "past" };
   if (td >= d0) return { t: tr("Trwa teraz"), s: "now" };
   if (n === 1) return { t: tr("Jutro"), s: "soon" };
-  const dw =
-    typeof LANG !== "undefined" && LANG === "en"
-      ? n === 1
-        ? "day"
-        : "days"
-      : typeof LANG !== "undefined" && LANG === "de"
-        ? n === 1
-          ? "Tag"
-          : "Tagen"
-        : plur(n, "dzień", "dni", "dni");
-  return { t: `${tr("Za")} ${n} ${dw}`, s: n <= 7 ? "soon" : "" };
+  return { t: tr("Za {n} dni").replace("{n}", n), s: n <= 7 ? "soon" : "" };
 }
-function tripTileHtml(x, past) {
+/* znaczek w kolorze i z ikoną z „Kolor i ikona na liście”, tylko gdy ktoś je wybrał */
+function tripMark(x) {
+  const c = TCOV[x.id] || x.cover || {};
+  if (c.c == null && !c.k && !c.e) return "";
   const cv = tripCover(x),
-    its = x.items || [],
-    n = its.length,
-    hh = its.reduce((s, i) => s + hrs(tripHike(i).h && tripHike(i).h.t), 0),
-    w = tripWhen(x),
-    ppl = x.shared ? 1 + (x.members || []).length : 0,
-    rng = tripRange(x);
-  const places = [
-    ...new Set([x.mode === "w" && x.base && byIdW[x.base] ? byIdW[x.base].n : null, ...its.map(i => tripHike(i).r && tripHike(i).r.n)].filter(Boolean))
-  ]
-    .slice(0, 3)
-    .join(", ");
-  const dark = 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + 0.05) < 2.3; // ciemny tekst tylko na jasnych kolorach (kontrast z bielą < 2,3:1); nasycone błękity/fiolety zostają z białym na najjaśniejszym kolorze kafelka
-  return `<div class="card tripc tcl${dark ? " tdk" : ""}${past ? " past" : ""}" role="button" tabindex="0" data-id="${esc(x.id)}" aria-label="${esc(x.name || "Wyjazd")}" style="background:${cv.bg}!important"><div class="tcv">${cv.e}</div><div class="tlbody"><h3><span class="tlname">${esc(x.name || "Wyjazd")}</span>${tripIsNew(x) ? `<span class="tlnew">${tr("nowe")}</span>` : ""}</h3><div class="tlsub">${rng ? esc(rng) : `<span class="tlnd">${tr("Bez daty")}</span>`}</div></div></div>`;
+    dark = 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + 0.05) < 2.3; // ciemna ikona tylko na jasnych kolorach
+  return `<span class="plk${dark ? " d" : ""}" style="background:${cv.bg}">${cv.e}</span>`;
 }
+/* kind: "" duża okładka, "m" mała, "p" mała zakończona */
+function tripTileHtml(x, kind) {
+  const w = tripWhen(x),
+    n = x.name || tr("Wyjazd"),
+    ppl = x.shared ? tripPeople(x) : [],
+    mx = kind ? 3 : 5,
+    when = !x.from
+      ? kind === "p"
+        ? ""
+        : tr("Bez daty")
+      : kind === "p"
+        ? new Date(x.from + "T12:00:00").toLocaleDateString(LOC(), { month: "long", year: "numeric" })
+        : tripSpan(x);
+  if (ppl.length > 1) pcAssign(ppl);
+  const low = (kind || !w.t ? "" : `<span class="plw">${esc(w.t)}</span>`) + (tripIsNew(x) ? `<span class="pln">${tr("nowe")}</span>` : "") + tripMark(x);
+  return `<button type="button" class="tpc plt${kind ? " plm" : ""}" data-id="${esc(x.id)}"><span class="tpca"></span><span class="tpct"><b${n.length > (kind ? 15 : 26) ? ' class="lg"' : ""}>${esc(n)}</b><small>${esc(when)}</small></span>${low ? `<span class="plx">${low}</span>` : ""}${
+    ppl.length > 1
+      ? `<span class="tpcp">${ppl
+          .slice(0, ppl.length > mx ? mx - 1 : mx)
+          .map(
+            u =>
+              `<span class="av" style="background:${pc(u)}">${esc(
+                String(u || "?")
+                  .slice(0, 1)
+                  .toUpperCase()
+              )}</span>`
+          )
+          .join("")}${ppl.length > mx ? `<span class="av">+${ppl.length - mx + 1}</span>` : ""}</span>`
+      : ""
+  }</button>`;
+}
+let plAll = false, // wszystkie zakończone wyjazdy zamiast czterech ostatnich
+  plY = 0; // przewinięcie listy, do którego wraca się z wyjazdu i z pakowania
 function tripListHtml() {
-  const all = allTrips().filter(x => (x.mode || "s") === MODE);
-  if (!all.length) return `<div class="empty">Nie masz jeszcze żadnego wyjazdu.</div>`;
-  const g = { now: [], up: [], nd: [], past: [] };
-  const cur = curTrip();
-  all.forEach(x => {
-    const s = cur && cur.id === x.id ? "now" : tripWhen(x).s;
-    (s === "past" ? g.past : s === "now" ? g.now : x.from ? g.up : g.nd).push(x);
+  const all = allTrips().filter(x => (x.mode || "s") === MODE),
+    cur = curTrip(),
+    rank = x => (cur && cur.id === x.id ? 0 : tripWhen(x).s === "now" ? 1 : x.from ? 2 : 3),
+    past = all.filter(x => rank(x) > 0 && tripWhen(x).s === "past").sort((a, b) => String(b.from || "").localeCompare(String(a.from || ""))),
+    next = all.filter(x => !past.includes(x)).sort((a, b) => rank(a) - rank(b) || String(a.from || "").localeCompare(String(b.from || ""))),
+    rest = next.slice(1),
+    show = plAll || past.length < 5 ? past : past.slice(0, 4),
+    np = PACKS.filter(x => (x.mode || "s") === MODE && !x.tpl).length;
+  return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}<button type="button" class="pladd${next.length ? (rest.length % 2 ? "" : " w") : " e"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button></div><div id="plout"></div>${
+    past.length
+      ? `<h2 class="plh">Zakończone</h2><div class="plg">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
+      : ""
+  }<button type="button" class="plr" id="plpk"><b>Listy pakowania</b><span>${np || ""}</span>${IC.chev}</button></div>`;
+}
+/* rysunki okładek: te same co w otwartym wyjeździe */
+function plArt() {
+  document.querySelectorAll("#trips .plt").forEach(b => {
+    const t = allTrips().find(x => x.id === b.dataset.id);
+    if (t) tripArt(t, b);
   });
-  g.now.sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
-  g.up.sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
-  g.past.sort((a, b) => String(b.from || "").localeCompare(String(a.from || "")));
-  const parts = [
-    ["now", "Obecne"],
-    ["up", "Zbliżające się"],
-    ["nd", "Bez daty"],
-    ["past", "Minione"]
-  ].filter(p => g[p[0]].length);
-  return parts
-    .map(
-      ([k, l]) =>
-        (parts.length > 1 ? `<div class="tlgh">${tr(l)}<span>${g[k].length}</span></div>` : "") + g[k].map(x => tripTileHtml(x, k === "past")).join("")
-    )
-    .join("");
+}
+/* najbliższe wyjście, w którym jestem */
+function plOut() {
+  const el = $("plout");
+  if (!el) return;
+  const o = OUT.mode === MODE && OUT.list.filter(o => outMine(o) && outPlace(o.place_id)).sort((a, b) => a.day.localeCompare(b.day))[0];
+  el.innerHTML = o
+    ? `<button type="button" class="plo"><span class="pld">${outDay(o)}</span><span class="plot"><b>${esc(outTitle(o))}</b><small>${tr(o.mine ? "Twoje wyjście" : "Wyjście")}, ${outGoing(o)}</small></span>${IC.chev}</button>`
+    : "";
+  if (o) el.firstChild.onclick = () => outOpen(o);
 }
