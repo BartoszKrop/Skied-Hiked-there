@@ -11,7 +11,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Panel „Profil i ustawienia”, sekcje, zwijanie | `10g`: `openAccount`, `setFold` · `10d-settings-tour`: `settingsCard`, `instSettingsHtml`, `bindSettings` |
 | Przełącznik języka (PL/EN/DE/IT) | `10d`: `langBar` (klasa `.slang`) |
 | Kolor przycisków, motyw | `10d`: `applyAccent`, `accSwatches` · `16-trips`: `applyTheme`, `syncBars` |
-| Znajomi: lista, zaproszenia, powiadomienia | `10b-social`: `friendsCard`, `bindFriends`, `inboxCard`, `bindInbox`, `socLoad`, `nFmt` · `10g`: `openFriends` |
+| Znajomi: lista, zaproszenia, powiadomienia | `10b-social`: `friendsCard`, `bindFriends`, `inboxCard`, `bindInbox`, `socLoad`, `nFmt` · `10g`: `openFriends`, `renderFriends` |
 | Karta osoby (mapa, statystyki, listy) | `10i-person`: `openPerson`, `pcLoad`, `pcCalc` (dane), `pcBody` (treść), `pcRender` (ramka, zdarzenia, mapa), `pcList`, `pcMini` |
 | Mapa na canvasie (karta osoby, obrazy do udostępnienia) | `10-share-social`: `drawMapPanel`, `loadGeo` · `10i`: `pcLandLoad` |
 | Karta miejsca, szlaki, oceny | `11-sheet`: `openSheet`, `renderSheet0`, `hikeOps`, `catHtml` · edycja wizyt: `11b-edit-dlg` |
@@ -20,7 +20,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Statystyki | `10g`: `renderStats` · rankingi `07`–`09` |
 | Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
-| Zakładki, tryb zima/lato | `15-tabs-mode`: `show`, `setMode` |
+| Dolny pasek, zakładki, tryb zima/lato | `15-tabs-mode`: `NAVG`, `show`, `setMode` · plus: `16d` `fabActs` |
 | Start aplikacji, instalacja, powitanie | `17-app-init`, `00-boot` (`APPV`) |
 | Tłumaczenia UI | teksty `src/i18n/*.json` (dopisuj przez `tools/add_translations.py`), logika `01-i18n.js` (`tr`, `I18P`, `I18C`) |
 | Import Apple Health/GPX | `10h-health-import` |

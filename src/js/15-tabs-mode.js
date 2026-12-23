@@ -42,8 +42,6 @@
   const sz = () => {
     document.body.style.setProperty("--hh", hd.offsetHeight + "px");
     if (nv) document.body.style.setProperty("--navh", nv.offsetHeight + "px");
-    const zn = document.querySelector(".mapchips2");
-    if (zn) document.body.style.setProperty("--m2w", zn.offsetWidth + 6 + "px");
   };
   const sync = () => {
     const was = document.body.classList.contains("wide");
@@ -58,12 +56,12 @@
       sz();
       navPill(false);
     }).observe(nv);
-  {
-    const zn = document.querySelector(".mapchips2");
-    if (zn) new ResizeObserver(sz).observe(zn);
-  }
   sync();
 }
+/* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
+const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia"], znajomi: ["znajomi"], staty: ["statystyki", "ranking"] };
+const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "mapa";
+/* górka zaznaczająca wybraną zakładkę */
 function navPill(anim) {
   const nv = $("nav");
   if (!nv) return;
@@ -81,8 +79,6 @@ function navPill(anim) {
   if (!anim) pl.style.transition = "none";
   pl.style.transform = `translateX(${b.offsetLeft}px)`;
   pl.style.width = b.offsetWidth + "px";
-  pl.style.height = b.offsetHeight + "px";
-  pl.style.top = b.offsetTop + "px";
   pl.style.opacity = "1";
   if (!anim) {
     void pl.offsetWidth;
@@ -96,13 +92,20 @@ function show(t) {
     t = "statystyki";
     if (MODE === "w") renderStats();
   }
-  if (!["mapa", "lista", "ranking", "grupy", "statystyki", "wyjazdy", "wyjscia"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
+  if (NAVG[t]) t = NAVG[t][0];
+  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "znajomi"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
   {
-    const ord = ["mapa", "lista", "ranking", "statystyki", "wyjscia", "wyjazdy"],
+    const ord = Object.values(NAVG).flat(),
       np = ord.indexOf(t),
       pp = ord.indexOf(show._t);
-    if (show._t && show._t !== t && np >= 0 && pp >= 0) show._dir = np > pp ? "sl-r" : "sl-l";
+    const same = !!show._t && show._t !== t && navOf(t) === navOf(show._t) && t !== "lista" && t !== "mapa";
+    if (show._t && show._t !== t && !same) show._dir = np > pp ? "sl-r" : "sl-l";
     else show._dir = "";
+    $("v-" + t).classList.toggle("sg", same); // zakładki w obrębie ekranu: pasek stoi, zmienia się tylko treść
+    if (show._t === "znajomi" && t !== "znajomi") {
+      SOC.newFol.clear();
+      updFbdg();
+    }
     show._t = t;
   }
   if (t !== "mapa") document.body.classList.remove("mfull");
@@ -120,7 +123,7 @@ function show(t) {
       setTimeout(() => vw.classList.remove("sl-l", "sl-r"), 420);
     }
   }
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === (t === "lista" ? "mapa" : t)));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === navOf(t)));
   navPill(true);
   try {
     if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash)) history.replaceState(null, "", "#" + t);
@@ -132,13 +135,20 @@ function show(t) {
     });
   if (t === "wyjazdy") loadShared(false);
   if (t === "wyjscia") loadOutings();
+  if (t === "znajomi") renderFriends();
 }
+document.querySelectorAll(".mtabs").forEach(m =>
+  m.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) show(b.dataset.v);
+  })
+);
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (SETBK || SOC.ov === "friends" || SOC.ov === "account") leaveAccount(); // Obserwowani i ustawienia zostawiają dolne menu, klik w nie zamyka ekran
-  const t = b.dataset.t,
-    same = show._t === t || (t === "mapa" && show._t === "lista");
+  if (SETBK || SOC.ov === "account") leaveAccount(); // ustawienia zostawiają dolne menu, klik w nie zamyka ekran
+  const same = navOf(show._t) === b.dataset.t,
+    t = same && b.dataset.t !== "mapa" ? show._t : NAVG[b.dataset.t][0]; // ponowny klik zostaje na otwartej zakładce ekranu
   if (t === "mapa" && (filmMode || frMode)) setView("n");
   if (same) {
     try {
@@ -152,8 +162,6 @@ $("nav").addEventListener("click", e => {
         /* z listy wraca na mapę */
       } else if (t === "mapa" && show._t === "mapa") {
         fit();
-      } else if (t === "statystyki") {
-        statRank.w = statRank.w;
       }
       const vw = $("v-" + show._t);
       if (vw) vw.scrollTo ? vw.scrollTo({ top: 0, behavior: "smooth" }) : (vw.scrollTop = 0);
@@ -518,8 +526,6 @@ function setMode(m) {
     if (ML) setTimeout(mlTheme, 0);
   } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : "";
-  document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : "";
   OUTF = null;
   if ($("v-wyjscia").classList.contains("on")) loadOutings();
   requestAnimationFrame(() => navPill(true));

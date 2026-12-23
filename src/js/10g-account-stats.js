@@ -1,24 +1,16 @@
 /* === konto, znajomi (overlay), podsumowania/statystyki, zgłoszenie błędu, analityka === */
-function openFriends(top) {
-  /* top === true: od góry (zmiana zakładki); inaczej zachowaj przewinięcie, gdy ekran już jest otwarty */
-  const ov = ovBox(),
-    fr = SOC.ov === "friends",
-    old = fr && top !== true ? ov.querySelector(".fbody") : null,
-    st = old ? old.scrollTop : 0,
-    h = friendsCard();
-  SETBK = null;
-  SOC.ov = "friends";
-  ov.innerHTML = h;
-  ov.classList.toggle("full", h.includes("fcard"));
+/* zakładka „Znajomi”; top === true: od góry (zmiana zakładki), inaczej zachowaj przewinięcie */
+function renderFriends(top) {
+  const v = $("v-znajomi"),
+    st = v.scrollTop;
+  $("friends").innerHTML = friendsCard();
   bindFriends();
-  if (st) {
-    const nb = ov.querySelector(".fbody");
-    if (nb) nb.scrollTop = st;
-  }
-  if (!fr)
-    try {
-      history.pushState({ fov: 1 }, "");
-    } catch (e) {} // systemowe „wstecz" zamyka pełnoekranowych Obserwowanych
+  v.scrollTop = top === true ? 0 : st;
+}
+function openFriends() {
+  leaveAccount();
+  show("znajomi");
+  $("v-znajomi").scrollTop = 0;
 }
 window.addEventListener("popstate", () => {
   if (closeAccount.pop) {
@@ -28,7 +20,7 @@ window.addEventListener("popstate", () => {
     return;
   }
   if (PC.open || PC.pop) return;
-  if (SETBK || SOC.ov === "friends" || SOC.ov === "account") closeAccount();
+  if (SETBK || SOC.ov === "account") closeAccount();
 });
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
 /* zwijanie sekcji ustawień (.sh + następny element); przy każdym wejściu wszystko zwinięte (widok ogólny), w poradniku rozwinięte */
@@ -116,13 +108,7 @@ function leaveAccount() {
 }
 function closeAccount() {
   if (SETBK) return openAccount(); // zamknięte okno otwarte z ustawień: z powrotem do ustawień
-  if (SOC.ov === "friends") {
-    SOC.newFol.clear();
-    try {
-      updFbdg();
-    } catch (e) {}
-  }
-  if ((SOC.ov === "friends" || SOC.ov === "account") && history.state && history.state.fov) {
+  if (SOC.ov === "account" && history.state && history.state.fov) {
     SOC.ov = "";
     closeAccount.pop = 1;
     try {

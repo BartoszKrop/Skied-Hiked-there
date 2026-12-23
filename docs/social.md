@@ -2,19 +2,19 @@
 
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
   w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
-  Obserwowani to pełny ekran (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj): klasa `#acctov.full`, wpis w historii `{fov:1}` zamykany systemowym „wstecz”;
+  Znajomi to zakładka dolnego paska (`#v-znajomi`, `renderFriends` w `10g`; `openFriends()` przełącza na nią) (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj);
   na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
-  „Obserwuj też”; `socNew`), czyszczona przy zamknięciu ekranu w `closeAccount`;
+  „Obserwuj też”; `socNew`), czyszczona przy wyjściu z zakładki w `show`;
   sekcja „Możesz znać” (`sugHtml`, `SOC.sug`, RPC `suggest_friends` z `social17.sql`, max 8): tylko wspólny wyjazd, wspólne wyjście albo obserwowani przez obserwowanych (pośrednik obserwujący ponad 150 osób się nie liczy);
   celowo bez „te same ośrodki” i bez samych obserwujących mnie, żeby nie polecać obcych;
-  plakietka z liczbą `#fbdg` na przycisku `#frbtn` (`updFbdg`, wołana z `updateBell`);
+  plakietka z liczbą `#fbdg` na przycisku Znajomi dolnego paska (`updFbdg`, wołana z `updateBell`);
   powiadomienie `follow`/`friend_ok` otwiera ten ekran od góry;
   `frLow()` w `03-state.js` = wszyscy obserwowani, używane do rozdzielania opinii znajomych od reszty), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu).
   `10i-person` (karta osoby `openPerson(nick)`: okno `#pcbg/#pc`: jeden przewijany widok bez zakładek, na górze mapa (`drawMapPanel` na canvasie, ciemny podkład, ląd z własnego `countries.json` przez `pcLandLoad`, więc działa bez CDN; klik w mapę lub „Pełny profil” = `openProfile`), pod nią pasek statystyk i lista (zimą „Ośrodki” wg oceny osoby, latem „Miejsca” z rozwijanymi szlakami; bez flag, krajów i „Najwięcej…”) (`pcCalc` liczy z cudzych wizyt bez ruszania globalnych `visits`/`R`), licznikami i listami Obserwujący/Obserwowani oraz przyciskiem obserwowania;
   wchodzą w nią wszystkie kliknięcia w `.nick` (handler w `10e-opinions`, także nicki w powiadomieniach przez `nFmt`), wiersze listy Obserwowani/wyników szukania i chipy znajomych w karcie miejsca;
   nagłówek karty ma w jednej linii nick i przycisk Obserwuj/Obserwujesz ✓ (odobserwowanie przez potwierdzenie `dlgBox`), przełącznik Zima/Lato `.pcmw` jest poza przewijaną treścią, pasek statystyk to równa siatka 3 kolumn bez ramek, wiersze list płaskie (km i max km/h pokazują się, gdy osoba je wpisała lub zaimportowała);
   karta nie przeładowuje strony, a „Pełna mapa” woła `openProfile` (przeładowanie z `#u/nick`);
-  jeden wpis w historii `{pc:1}` zamykany systemowym „wstecz”, `PC.pop` chroni przed zamknięciem Obserwowanych w `popstate`;
+  jeden wpis w historii `{pc:1}` zamykany systemowym „wstecz”, `PC.pop` chroni przed zamknięciem ustawień w `popstate`;
   nawigacja osoba→lista→osoba ma stos `PC.stack`; latem huby w karcie są rozwijane do odhaczonych szlaków z ocenami (`pcHub`, `PC.exp`;
   sam hub nie ma oceny, tylko „w N szlakach”), mapa pokazuje tylko huby z odhaczonymi szlakami, „Najwyżej oceniane” to szlaki (`topT`), a sekcja „Opinie” (`pcOpns`, `PC.opn`) zbiera notatki do odhaczonych szlaków (zimą notatki ośrodków), posortowane oceną i długością;
   `pcMini` daje podsumowanie osoby („X szlaków · Y ośrodków”, `pcCounts`; dane nieobserwowanych dociąga `pcMiniLoad` do `FOL`, ukrytych kont bez liczb; te same liczby w listach na karcie osoby) w wierszach ekranu Obserwowani, który ma też wiersz „Mój profil” i przycisk „Obserwuj” przy obserwujących, których jeszcze nie obserwujesz).

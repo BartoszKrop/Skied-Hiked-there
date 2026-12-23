@@ -1,18 +1,4 @@
-/* === wyjazdy: przycisk Obecny wyjazd, szybkie akcje, wybór szlaku, udostępnianie === */
-function qaTrip() {
-  const L = allTrips();
-  if (!L.length) return null;
-  let last = "";
-  try {
-    last = localStorage.getItem("sht_qt") || "";
-  } catch (e) {}
-  const vw = $("v-wyjazdy");
-  if (vw && vw.classList.contains("on") && tripOpen) {
-    const o = L.find(x => x.id === tripOpen);
-    if (o) return o;
-  }
-  return curTrip() || L.find(x => x.id === tripOpen) || L.find(x => x.id === last) || L[0];
-}
+/* === okrągły plus z menu, obecny wyjazd, szybkie dodawanie, wybór szlaku, udostępnianie === */
 const actGet = () => {
   try {
     return localStorage.getItem("sht_act") || "";
@@ -91,18 +77,35 @@ const fabRound = () => {
   const v = $("v-wyjazdy");
   return !!(v && v.classList.contains("on") && tripOpen && allTrips().some(x => x.id === tripOpen));
 };
-function fabLabel() {
-  return fabRound() ? "＋" : "Obecny wyjazd";
-}
 function fabClose() {
   const w = $("fabw");
-  if (w) w.classList.remove("open");
-  const f = $("fabx");
-  if (f) {
-    f.textContent = fabLabel();
-    f.classList.toggle("fabround", fabRound());
-    f.setAttribute("aria-expanded", "false");
+  if (!w) return;
+  w.classList.remove("open");
+  $("fabx").setAttribute("aria-expanded", "false");
+}
+/* gdzie jest plus: "trip" w otwartym wyjeździe, "main" na Mapie, w Planach i Znajomych, "" nigdzie indziej (kartę miejsca i pełny ekran chowa CSS) */
+function fabKind() {
+  if (RO) return "";
+  if (show._t === "wyjazdy" && fabRound()) return "trip";
+  if (show._t === "wyjazdy" && tripsTab === "packs") return "";
+  return ["mapa", "lista", "wyjazdy", "wyjscia", "znajomi"].includes(show._t) ? "main" : "";
+}
+function fabActs() {
+  if (fabKind() === "trip") {
+    const t = allTrips().find(x => x.id === tripOpen);
+    return [
+      [IC.wallet, "Wydatek", () => openQuickCost({ id: 1, tid: t.id })],
+      [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => openTripPicker(t, "", 0)],
+      [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)]
+    ];
   }
+  return [
+    [IC.check, "Byłem", () => openQuickVisit(null, "v")],
+    [IC.cal, "Planuję", () => openQuickVisit(null, "p")],
+    [IC.map, "Nowy wyjazd", () => (show("wyjazdy"), newTrip())],
+    [IC.users, "Nowe wyjście", () => (outOn() ? outForm() : show("wyjscia"))],
+    ...(store.admin ? [[IC.chat, "Co polecasz?", openAi]] : []) // czat testowy: tylko admin
+  ];
 }
 const tripClosed = t => !!(t.closed || (!t.shared && t.fin));
 const tripEnded = t => !!t.from && (t.to && t.to > t.from ? t.to : t.from) < isoDay(new Date());
@@ -204,81 +207,42 @@ function updateFab() {
   if (!w) {
     w = document.createElement("div");
     w.id = "fabw";
-    w.innerHTML = `<div id="fabbg"></div><div id="fabm"></div><button id="fabx" aria-label="Szybkie akcje wyjazdu" aria-expanded="false">${fabLabel()}</button>`;
+    w.innerHTML = `<div id="fabbg"></div><div id="fabm"></div><button id="fabx" aria-label="Dodaj" aria-expanded="false">${IC.plus}</button>`;
     document.body.append(w);
     $("fabbg").onclick = fabClose;
     $("fabx").onclick = () => {
-      if ($("fabx").classList.contains("fabchat")) {
-        openAi();
-        return;
-      }
-      if (w.classList.contains("open")) {
-        fabClose();
-        return;
-      }
-      const t = qaTrip();
-      if (!t) return;
-      const W = t.mode === "w",
-        can = !!(SBC && store.authed);
-      const acts = [
-        ...(tripOpen === t.id && $("v-wyjazdy").classList.contains("on") ? [] : [["fg", IC.compass, "Wejdź na wyjazd"]]),
-        ["fc", IC.wallet, "Dodaj wydatek"],
-        ["fs", IC.cart, "Dodaj rzecz do sklepu"],
-        ["fh", W ? IC.mtn : IC.foot, W ? "Dodaj ośrodek do wyjazdu" : "Dodaj szlak do wyjazdu"]
-      ];
-      $("fabm").innerHTML =
-        `<div class="fabt">${curTrip() && curTrip().id === t.id ? "Obecny wyjazd · " : ""}${esc(t.name || "Wyjazd")}</div>` +
-        acts.map(a => `<button class="fabi" data-a="${a[0]}"><i>${a[1]}</i><span>${a[2]}</span></button>`).join("");
+      if (w.classList.contains("open")) return fabClose();
+      const A = fabActs();
+      $("fabm").innerHTML = A.map((a, i) => `<button type="button" class="fabi" data-i="${i}"><i>${a[0]}</i><span>${a[1]}</span></button>`).join("");
       $("fabm")
         .querySelectorAll(".fabi")
         .forEach(
           b =>
             (b.onclick = () => {
-              const k = b.dataset.a;
               fabClose();
-              if (tripOpen !== t.id) {
-                try {
-                  localStorage.setItem("sht_qt", t.id);
-                } catch (e) {}
-              }
-              if (k === "fg") goTrip(t);
-              else if (k === "fs") openQuickShop(t);
-              else if (k === "fc") openQuickCost({ id: 1, tid: t.id });
-              else {
-                if (MODE !== (t.mode || "s")) setMode(t.mode || "s");
-                openTripPicker(t, "", 0);
-              }
+              A[+b.dataset.i][2]();
             })
         );
       w.classList.add("open");
-      $("fabx").textContent = fabRound() ? "✕" : "Obecny wyjazd";
       $("fabx").setAttribute("aria-expanded", "true");
     };
+    addEventListener("keydown", e => {
+      if (e.key === "Escape") fabClose();
+    });
   }
-  const v = $("v-wyjazdy"),
-    has = !!curTrip() || fabRound(),
-    chat = !RO && !has && !!store.admin, // bez obecnego wyjazdu w tym miejscu jest ikona czatu (admin)
-    on = chat || (!RO && has && !(v && v.classList.contains("on") && (tripsTab === "packs" || !fabRound())));
-  w.style.display = on ? "block" : "none";
-  if (!w.classList.contains("open")) {
-    const f = $("fabx");
-    if (f) {
-      if (chat) f.innerHTML = IC.chat;
-      else f.textContent = fabLabel();
-      f.classList.toggle("fabround", fabRound());
-      f.classList.toggle("fabchat", chat);
-      f.setAttribute("aria-label", chat ? "Co polecasz? (czat)" : "Szybkie akcje wyjazdu");
-    }
-  }
-  if (!on) fabClose();
+  $("v-wyjazdy").classList.toggle("intrip", fabRound()); // w otwartym wyjeździe bez zakładek Wyjazdy/Wyjścia
+  const k = fabKind();
+  w.style.display = k ? "block" : "none";
+  if (w.dataset.k !== k) fabClose();
+  w.dataset.k = k;
 }
-function openQuickVisit(pre) {
+function openQuickVisit(pre, st0) {
   if (RO) return;
   const W = MODE === "w",
     cy = new Date().getFullYear(),
     cm = String(new Date().getMonth() + 1).padStart(2, "0");
   let sel = pre ? R.find(x => x.id === pre) : null,
-    st = "v";
+    st = st0 || "v";
   const box = ovBox();
   box.innerHTML = `<div class="card" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>MIEJSCE</label><div id="qvch"></div><input id="qvq" class="lin" placeholder="Szukaj ośrodka lub miejscowości…" autocomplete="off"><div id="qvr" style="margin-top:6px;display:grid;gap:4px"></div></div>
@@ -338,6 +302,7 @@ function openQuickVisit(pre) {
     $("qvyp").style.display = st === "p" ? "" : "none";
     if ($("qvd")) $("qvd").style.display = st === "v" ? "" : "none";
   };
+  if (st === "p") $("qvs").querySelector('[data-s="p"]').click();
   $("qvx").onclick = closeAccount;
   $("qvok").onclick = () => {
     if (!sel) {

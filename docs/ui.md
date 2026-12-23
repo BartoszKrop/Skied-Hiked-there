@@ -11,7 +11,6 @@
 - Domyślny motyw to jasny (`skibeen.theme` brak = `light`; „auto” trzeba wybrać).
   Lista szlaków w karcie huba domyślnie pokazuje wszystkie (`hkMine` = użytkownik wybrał „Tylko moje”).
   Wizyty w karcie ośrodka są wyświetlane od najnowszej (kolejność danych bez zmian).
-  Pigułka „Obecny wyjazd” nie pokazuje się na liście wyjazdów.
   Pasek `#instbar` tylko na iOS/Android (na komputerze instrukcja jest w Ustawieniach). Wyskakujący pasek chwilowo wyłączony (`scheduleInstBar` ma `return`); na stronie startowej mapa z klikanymi punktami ukryta (`hidden`), zostaje wybór lato/zima.
 - v514: chipy aktywnych filtrów na mapie (`#mapfc`) są ukryte;
   przełącznik nazw (`#znames`, ukryty) jest w „Filtry mapy”;
@@ -49,7 +48,7 @@
 - v521: tłumaczenie opinii na żądanie: `tlBtn(tekst)` (koniec `10e-opinions.js`) dodaje „Przetłumacz”, gdy `tlLang` rozpozna inny język (PL/EN/DE/IT) niż ustawiony;
   usługa MyMemory (darmowy limit dzienny na IP), opisana w `prawne/index.html`.
   Nowe miejsca z tekstem opinii powinny wołać `tlBtn`.
-- v524: nagłówek ma tryb zima/lato po lewej i okrągłe przyciski po prawej (`#bell`, `#frbtn`, zębatka `#acct` z `GEAR`);
+- v524: nagłówek ma tryb zima/lato po lewej i okrągłe przyciski po prawej (`#bell`, zębatka `#acct` z `GEAR`);
   jeden wspólny pasek z v522 właściciel odrzucił, nie wracaj do niego.
   „Profil i ustawienia” to jedna spójna pełnoekranowa strona bez osobnych kart i nagłówków „Konto”/„Ustawienia” (`.fcard.setf`: stały `.fhd`, przewija się `.fbody`;
   po zalogowaniu na górze profil `.prow`, na dole wylogowanie;
@@ -62,11 +61,19 @@
   Sekcje się zwijają (`setFold` w `10g`, zawsze zwinięte przy wejściu (widok ogólny; logowanie też w sekcji „Logowanie i konto”)).
 - Profil i ustawienia: język to przełącznik PL/EN/DE/IT (`langBar` w `10d`, jak na `start/`) w karcie profilu `.prow` (bez konta nad logowaniem), nie w „Wyglądzie”;
   po przeładowaniu `reopenSettings` wraca do ustawień. Nagłówki sekcji to wiersze-karty; opisu o zapisie danych na koncie nie dodawaj.
-- v548: pełnoekranowe Obserwowani i „Profil i ustawienia” (`#acctov.full`) kończą się nad dolnym menu (`bottom:var(--navh)`); klik w menu zamyka ekran (`closeAccount` w handlerze `#nav`) i przełącza zakładkę.
+- v548: pełnoekranowe „Profil i ustawienia” (`#acctov.full`) kończą się nad dolnym menu (`bottom:var(--navh)`); klik w menu zamyka ekran (`closeAccount` w handlerze `#nav`) i przełącza zakładkę.
 
 - Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.
 
 - Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).
+
+## Dolny pasek, zakładki, plus (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
+- Pasek: Mapa, Plany, Znajomi, Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.
+- Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
+- Znak wybranej zakładki to górka (`--gorka`): `#navpill`, `.mtabs .on`, `.ftabs .on`. Na mapie żadnych rysunków gór.
+- Plus (`#fabx`, `16d`: `fabKind`, `fabActs`): Mapa, Lista, Plany, Znajomi: Byłem, Planuję, Nowy wyjazd, Nowe wyjście (admin też „Co polecasz?”); w otwartym wyjeździe: Wydatek, Propozycja, Rzecz do kupienia. Nie ma go w Statach, Pakowaniu, cudzej mapie, przy otwartej karcie i trybie trasy. To jedyny pełny przycisk na tych ekranach, więc „Nowy wyjazd”, „Stwórz wyjście” i „Dodaj cel” są zwykłe.
+- Mapa: w jednym rzędzie Szukaj, Lista, Filtry (`.mapchips`); „Usuń filtry” jest w oknie filtrów („Wyczyść” = `mapInit.all`). Legenda znika pod kartą miejsca.
+- Pod liczbami w nagłówku pasek postępu ma kształt grani (maska `.prog`).
 
 ## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; na razie nigdzie nie pokazywane)
 - Grań: `granSvg(wartości, {m,W,H,top,seed,las})`: szczyt na wartość, tło w warstwach, schronisko zawsze w siodle, podpisy na wierzchu; ten sam `seed` = ten sam rysunek. Letni wyjazd: `granDni(dni)` (najwyższy punkt dnia, `ct:"j"` = niższa góra z jeziorem, brak wysokości = 700 bez liczby).

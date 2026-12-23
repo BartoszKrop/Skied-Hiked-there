@@ -73,7 +73,7 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("edycja", f"openEditPlace({PLACE})"), ("dodaj", "MODE=='w'?openSuggest(''):openAddSummer('')"),
     ("dialog", "void appConfirm('Usunąć ten wyjazd?')"),
     ("ustawienia", "openAccount()"), ("ustawienia2", "openAccount();setTimeout(()=>{document.querySelectorAll('#acctov .sh').forEach(e=>e.click());},300)"),
-    ("znajomi", "openFriends()"), ("osoba", "openPerson('ania')"), ("skrzynka", "closePerson();openInbox()"),
+    ("znajomi", "openFriends()"), ("plus", "show('mapa');$('fabx').click()"), ("plus-wyjazd", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips();$('fabx').click()"), ("osoba", "openPerson('ania')"), ("skrzynka", "closePerson();openInbox()"),
     ("szybko", "openQuickVisit()"), ("import", "openHealthImport()"), ("ai", "openAi()"), ("blad", "openBugReport()"),
     ("skipass", f"localStorage.setItem('skibeen.sheetview','skipass');openSheet({PLACE}.id);localStorage.removeItem('skibeen.sheetview')"), ("koszt", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips();setTimeout(()=>{const b=document.querySelector('.tcplus');b&&b.click()},200)"),
     ("trasa", "rtBuild(byId['h-zakopane'],[0,1,2])", "s"), ("trasa-widok", "rtView(byId['h-zakopane'],'',{draft:{p:rtPool(byId['h-zakopane']).slice(0,4).map(x=>x.k)}})", "s"), ("mapa-szlakow", "openHubMap(byId['h-zakopane'])", "s"),

@@ -829,7 +829,7 @@ async function loadFriendsData() {
   renderList();
   const ae = document.activeElement;
   if (curId && !(ae && ae.tagName === "TEXTAREA")) renderSheet();
-  if (SOC.ov === "friends")
+  if (show._t === "znajomi")
     try {
       redrawSoc();
     } catch (e) {}

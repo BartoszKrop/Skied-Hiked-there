@@ -252,7 +252,6 @@ function offerTour(fresh) {
   b.querySelector(".tan").onclick = () => close(false);
   b.querySelector(".tax").onclick = () => close(false);
 }
-$("frbtn").onclick = openFriends;
 $("bell").onclick = openInbox;
 $("acct").onclick = openAccount;
 updateAcct();
@@ -288,8 +287,7 @@ if (PLINK) {
 try {
   if (localStorage.getItem(LSM) !== "w") setMode("s");
 } catch (e) {}
-document.querySelector('#nav button[data-t="wyjazdy"]').style.display = RO ? "none" : "";
-document.querySelector('#nav button[data-t="wyjscia"]').style.display = RO ? "none" : "";
+document.querySelector('#nav button[data-t="plany"]').style.display = RO ? "none" : "";
 initStore();
 startI18n();
 loadDesc();

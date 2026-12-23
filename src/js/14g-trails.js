@@ -302,6 +302,7 @@ function modeBar(c, who) {
   /* wyłączyć pasek może tylko ten tryb, który go włączył (zima i lato wołają go niezależnie) */
   if (!c && b && !b.hidden && b.dataset.key && b.dataset.key !== who) return;
   w.classList.toggle("modeon", !!c);
+  document.body.classList.toggle("modeon", !!c);
   if (!c) return b && (b.hidden = true);
   if (!b) {
     b = document.createElement("div");

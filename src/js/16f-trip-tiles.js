@@ -49,8 +49,9 @@ function tripListHtml() {
   const all = allTrips().filter(x => (x.mode || "s") === MODE);
   if (!all.length) return `<div class="empty">Nie masz jeszcze żadnego wyjazdu.</div>`;
   const g = { now: [], up: [], nd: [], past: [] };
+  const cur = curTrip();
   all.forEach(x => {
-    const s = tripWhen(x).s;
+    const s = cur && cur.id === x.id ? "now" : tripWhen(x).s;
     (s === "past" ? g.past : s === "now" ? g.now : x.from ? g.up : g.nd).push(x);
   });
   g.now.sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));

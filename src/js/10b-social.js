@@ -41,6 +41,7 @@ function updateAcct() {
   b.setAttribute("aria-label", b.title);
   b.classList.toggle("on", on);
   updateBell();
+  if (show._t === "znajomi") renderFriends();
   {
     const rb = $("rfsh");
     if (rb) rb.style.display = store.mode === "sb" ? "" : "none";
@@ -228,20 +229,22 @@ async function socLoad() {
   }
 }
 function redrawSoc() {
+  if (show._t === "znajomi") {
+    const ae = document.activeElement;
+    if (!(ae && ae.id === "fsq")) {
+      const q = ($("fsq") && $("fsq").value) || "";
+      renderFriends();
+      if (q && $("fsq")) {
+        $("fsq").value = q;
+        $("fsgo").click();
+      }
+    }
+  }
   const ov = $("acctov");
   if (!ov || ov.style.display === "none") return;
   if (SOC.ov === "inbox") {
     ov.innerHTML = inboxCard();
     bindInbox();
-  } else if (SOC.ov === "friends") {
-    const ae = document.activeElement;
-    if (ae && ae.id === "fsq") return;
-    const q = ($("fsq") && $("fsq").value) || "";
-    openFriends();
-    if (q) {
-      $("fsq").value = q;
-      $("fsgo").click();
-    }
   } else if (SOC.ov === "share") {
     const m = $("tmm");
     if (m && !SOC.shareRedraw) return;
@@ -568,7 +571,7 @@ function bindInbox() {
           }, 0);
         } else if (k === "friend_ok" || k === "follow") {
           if (k === "follow" && id) SOC.newFol.add(String(id).toLowerCase());
-          openFriends(true);
+          openFriends();
         } else if (/^outing_/.test(k)) {
           closeAccount();
           show("wyjscia");
@@ -622,8 +625,7 @@ function sugHtml() {
   return `<div class="sech">Możesz znać</div><div class="nlist">${L.map(x => fRow(pLow(x.username), `<button class="btn sm pri fiv2" data-u="${esc(pLow(x.username))}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>`, why(x), x.is_public !== false)).join("")}</div>`;
 }
 function friendsCard() {
-  if (!(SBC && window.supabase && store.sb))
-    return `<div class="card"><h3>Obserwowani</h3><div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div><div style="margin-top:10px"><button class="btn" id="lclose" style="width:100%">Zamknij</button></div></div>`;
+  if (!(SBC && window.supabase && store.sb)) return `<div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div>`;
   const F = SOC.friends,
     tab = SOC.ftab === "ers" || SOC.ftab === "find" ? SOC.ftab : "ing",
     nw = socNew(),
@@ -657,14 +659,11 @@ function friendsCard() {
     ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}`;
   const ers = `<div class="nlist fflw">
     ${SOC.followers.length ? SOC.followers.map(u => fRow(u, `${F.map(pLow).includes(pLow(u)) ? "" : `<button class="btn sm pri fiv2" data-u="${esc(u)}">Obserwuj</button>`}<button class="btn sm bad ffl" data-u="${esc(u)}">Usuń</button>`, pcMini(u, false), true)).join("") : fEmpty("user", "Nikt Cię jeszcze nie obserwuje. Wyślij komuś link do swojej mapy.")}</div>`;
-  return `<div class="card fcard"><div class="fhd"><button class="fback" id="lclose" aria-label="Wróć"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Obserwowani</h3></div><div class="fbody">
-    ${mine}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
-    ${tab === "ing" ? ing : tab === "ers" ? ers : find}</div></div>`;
+  return `${mine}${nowe}<div class="ftabs" id="ftabs"><button data-t="ing" class="${tab === "ing" ? "on" : ""}">Obserwujesz · ${F.length}</button><button data-t="ers" class="${tab === "ers" ? "on" : ""}">Obserwujący · ${SOC.followers.length}</button><button data-t="find" class="${tab === "find" ? "on" : ""}">Szukaj</button></div>
+    ${tab === "ing" ? ing : tab === "ers" ? ers : find}`;
 }
 function bindFriends() {
-  const cl = $("lclose");
-  if (cl) cl.onclick = closeAccount;
-  if (SOC.ftab !== "find") pcMiniLoad(SOC.ftab === "ers" ? SOC.followers : SOC.friends, () => SOC.ov === "friends" && SOC.ftab !== "find" && openFriends());
+  if (SOC.ftab !== "find") pcMiniLoad(SOC.ftab === "ers" ? SOC.followers : SOC.friends, () => show._t === "znajomi" && SOC.ftab !== "find" && renderFriends());
   {
     const sh = $("fshare");
     if (sh) sh.onclick = () => shareLink("Moja mapa", "Zobacz moją mapę:", location.origin + location.pathname + "#u/" + store.prof.username + "/" + MODE);
@@ -673,25 +672,25 @@ function bindFriends() {
     b =>
       (b.onclick = () => {
         SOC.ftab = b.dataset.t;
-        openFriends(true);
+        renderFriends(true);
       })
   );
-  document.querySelectorAll("#acctov .fhav[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
+  document.querySelectorAll("#friends .fhav[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
   {
     const mp = $("fmine");
     if (mp) mp.onclick = () => openPerson(store.prof.username);
   }
-  document.querySelectorAll("#acctov .frc[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
-  document.querySelectorAll("#acctov .frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
+  document.querySelectorAll("#friends .frc[data-go]").forEach(b => (b.onclick = () => openPerson(b.dataset.go)));
+  document.querySelectorAll("#friends .frc button").forEach(b => b.addEventListener("click", e => e.stopPropagation()));
   const reopen = q => {
-      openFriends();
+      renderFriends();
       if (q) {
         $("fsq").value = q;
         $("fsgo").click();
       }
     },
     curq = () => ($("fsq") && $("fsq").value) || "";
-  document.querySelectorAll("#acctov .fiv2").forEach(
+  document.querySelectorAll("#friends .fiv2").forEach(
     b =>
       (b.onclick = async () => {
         b.disabled = true;
@@ -700,10 +699,10 @@ function bindFriends() {
         try {
           loadFriendsData();
         } catch (e) {}
-        openFriends();
+        renderFriends();
       })
   );
-  document.querySelectorAll("#acctov .ffl").forEach(
+  document.querySelectorAll("#friends .ffl").forEach(
     b =>
       (b.onclick = async () => {
         const q = curq();
@@ -713,7 +712,7 @@ function bindFriends() {
         reopen(q);
       })
   );
-  document.querySelectorAll("#acctov .ffr").forEach(
+  document.querySelectorAll("#friends .ffr").forEach(
     b =>
       (b.onclick = async () => {
         const q = curq();
@@ -723,7 +722,7 @@ function bindFriends() {
         reopen(q);
       })
   );
-  document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(
+  document.querySelectorAll("#friends .fra,#friends .frd").forEach(
     b =>
       (b.onclick = async () => {
         const q = curq(),

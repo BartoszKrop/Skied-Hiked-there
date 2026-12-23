@@ -1,4 +1,12 @@
 /* === wyjazdy: renderTrips, renderPacks === */
+function newTrip() {
+  const x = { id: newTripId(), name: "Nowy wyjazd", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE };
+  TRIPS.unshift(x);
+  tripOpen = x.id;
+  tripSave();
+  renderTrips();
+  if (MODE === "w") pickTripBase(x);
+}
 function renderTrips() {
   const box = $("trips");
   if (!box) return;
@@ -31,15 +39,8 @@ function renderTrips() {
       segH +
       `<div class="hint">${MODE === "w" ? "Planer wyjazdów narciarskich: rozłóż ośrodki na dni, dodaj notatki, koszty i pakowanie, a znajomi planują razem z Tobą." : "Planer górskich wyjazdów: zbierz szlaki, rozłóż je na dni, a znajomi mogą planować razem z Tobą."}</div>` +
       tripListHtml() +
-      `<button class="btn pri" id="tnew" style="width:100%;margin-top:6px">＋ Nowy wyjazd</button>`;
-    $("tnew").onclick = () => {
-      const x = { id: newTripId(), name: "Nowy wyjazd", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE };
-      TRIPS.unshift(x);
-      tripOpen = x.id;
-      tripSave();
-      renderTrips();
-      if (MODE === "w") pickTripBase(x);
-    };
+      `<button class="btn" id="tnew" style="width:100%;margin-top:6px">＋ Nowy wyjazd</button>`;
+    $("tnew").onclick = newTrip;
     box.querySelectorAll(".tripc").forEach(c => {
       c.onclick = () => openTrip(c.dataset.id);
       c.onkeydown = e => {
@@ -352,7 +353,7 @@ function renderTrips() {
     <div class="tact"><button class="btn sm" id="tics">${IC.cal} Kalendarz</button>${SBC && store.authed ? `<button class="btn sm" id="tshare">${IC.users} Uczestnicy${t.shared ? " (" + ppl.length + ")" : ""}</button>` : ""}</div></div></div>
     ${(() => {
       const tb =
-        (t.mode === "w" && D >= 1 ? "" : `<button class="btn pri" id="tadd">＋ Dodaj cel</button>`) +
+        (t.mode === "w" && D >= 1 ? "" : `<button class="btn" id="tadd">＋ Dodaj cel</button>`) +
         (D >= (t.mode === "w" ? 2 : 3) && body ? `<button type="button" class="btn" id="dcall"></button>` : "");
       return tb ? `<div class="tbar">${tb}</div>` : "";
     })()}

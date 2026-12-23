@@ -216,7 +216,7 @@ function mapInit() {
     }
   }).observe(svg);
 
-  const toggleAll = () => {
+  mapInit.all = () => {
     OUTF = null;
     fCountry = "";
     fGroup = "";
@@ -264,7 +264,6 @@ function mapInit() {
     mapRefresh();
     stPaint();
   };
-  $("mall").onclick = toggleAll;
   const goAdd = () => {
     show("lista");
     setTimeout(() => $("q").focus(), 60);
@@ -684,11 +683,8 @@ function updateMapUI() {
   try {
     fChips();
   } catch (e) {}
-  const n = R.filter(r => marked(r.id)).length;
-  $("mall").textContent = tr("Usuń filtry");
-  $("mall").style.display = !showAll || lgOff.size || filtN() || fStat !== "all" ? "" : "none";
   $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
-  $("mfilt").classList.toggle("pri", !!filtN());
+  $("mfilt").classList.toggle("on", !!filtN());
 }
 function chipify(sl, lab) {
   const f = sl.closest(".fld");
@@ -829,32 +825,8 @@ function openMapFilters() {
       };
     }
     $("mfclr").onclick = () => {
-      OUTF = null;
       setView("n");
-      fCountry = "";
-      fGroup = "";
-      fMinKm = 0;
-      fMinEl = 0;
-      $("fcountry").value = "";
-      $("fgroup").value = "";
-      $("fminkm").value = "0";
-      $("fminel").value = "0";
-      fMinR = 0;
-      fMinN = 0;
-      fMinC = 0;
-      $("fminc").value = "0";
-      $("fminn").value = "0";
-      $("fminr").value = "0";
-      fCat = "";
-      $("fcat").value = "";
-      fWx = "";
-      $("fwx").value = "";
-      fWd = 0;
-      $("fwd").value = "0";
-      fWc = 0;
-      $("fwc").value = "0";
-      setFStat("all");
-      upd();
+      mapInit.all();
       draw();
     };
     $("mfok").onclick = closeAccount;

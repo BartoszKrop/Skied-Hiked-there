@@ -4,7 +4,7 @@
   `ar` jest ignorowane); „Dodaj cel” i „Zwiń dni” są w jednym wierszu `.tbar`, który jest przyklejony (`position:sticky`) podczas przewijania dni;
   przycisk udostępniania ma napis „Uczestnicy” (`#tshare`); „Zakończ wyjazd” to `finishTrip` (`#tfin`);
   `rr(selektor)` w `16b-trips-render.js` odświeża widok wyjazdu, zachowuje otwarte `details` (po pierwszej klasie i numerze) oraz pozycję elementu `selektor` na ekranie (używane przy zmianie waluty).
-  Poradnik (`TOUR` w `10d-settings-tour.js`): kolejność jak w dolnym menu (… wyjazdy, wyjścia), krok „Karta miejsca” otwiera prawdziwą kartę (`sh:1`, `tourDot`), przyciski Wstecz/Dalej, „Pomiń” w rogu karty;
+  Poradnik (`TOUR` w `10d-settings-tour.js`): kolejność jak w dolnym menu (mapa, plany, znajomi, staty), krok „Karta miejsca” otwiera prawdziwą kartę (`sh:1`, `tourDot`), przyciski Wstecz/Dalej, „Pomiń” w rogu karty;
   animację prowadzi jedna pętla rAF w `startTour` (`setHole`/`apply`: stan `cur`, 260 ms, bez przejść CSS;
   ramka rusza od razu na miejsce docelowe: `probe` czeka, aż element przestanie się przesuwać (2 stabilne klatki, max 450 ms), potem jedno `place(true)`;
   jedyna późniejsza korekta (900 ms) działa tylko przy różnicy ≥ 4 px, żeby ramka nie „dryfowała”;
@@ -29,11 +29,7 @@
   usunięcie wydatku ma „Cofnij” (`toastUndo`); pole kursu w edycji pokazuje się tylko dla waluty innej niż rozliczeniowa;
   formularz edycji `cfEdit` ma w nagłówku „✕”, a zamyka go też Esc (`window.__cedEsc`).
   Okno „Dodaj wydatek” (`openQuickCost` w `16d-trips-fab.js`): kwota pierwsza z podglądem przeliczenia (wybór „dla kogo” w podziale `splitBlock` i chipy `.qsf`/`.tsfb` w zakupach mają kolor nicka z wyjazdu przez zmienną CSS `--pc`, ustawianą z `pc(nick)`), szybkie podpowiedzi nazw (`.qcc`), wybór wyjazdu tylko gdy jest ich więcej niż jeden, Enter zatwierdza), `16c-trips-tools` (ICS, podział kosztów;
-  mapy wyjazdu już nie ma), `16d-trips-fab` (przycisk `#fabx` (poza widokiem wyjazdu stonowana pigułka „Obecny wyjazd” z kropką w kolorze akcentu, tła jak panele, wysokość 34 px;
-  w widoku każdego otwartego wyjazdu, także nieobecnego (`fabRound()`;
-  skróty dotyczą wtedy otwartego wyjazdu, `qaTrip`), okrągły „＋” w kolorze akcentu w prawym dolnym rogu, po otwarciu menu „✕”;
-  otwarte menu zaznacza przycisk ramką w kolorze akcentu) z menu skrótów: wejdź na wyjazd, wydatek, zakupy, cel;
-  bez dodawania znajomych; `.tcur` w widoku wyjazdu to sam przycisk „Ustaw obecny wyjazd” (po ustawieniu „✓ Obecny wyjazd · Wyłącz”), bez opisów;
+  mapy wyjazdu już nie ma), `16d-trips-fab` (okrągły plus `#fabx` z menu, opis w `docs/ui.md`; obecny wyjazd `curTrip` jest pierwszy na liście w grupie „Obecne”); `.tcur` w widoku wyjazdu to sam przycisk „Ustaw obecny wyjazd” (po ustawieniu „✓ Obecny wyjazd · Wyłącz”), bez opisów;
   rzecz z listy zakupów znika po dodaniu do kosztów, a wydatek dodany oknem „Dodaj wydatek” usuwa rzecz o tej samej nazwie z listy;
   wybór szlaku), `16e-outings` (wyjścia: `loadOutings`, `outForm`, `outOpen`, czat odpytywany co 7 s tylko przy otwartym oknie;
   filtr mapy/listy `OUTF` w `passF0`), `17-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).

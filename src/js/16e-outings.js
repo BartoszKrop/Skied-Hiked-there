@@ -68,7 +68,7 @@ function renderOutings() {
   }
   const l = OUT.list,
     j = new Set(l.map(o => o.place_id)).size;
-  el.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn pri" id="outnew" style="flex:1">Stwórz wyjście</button><button class="btn" id="outmap" style="flex:1"${j ? "" : " disabled"}>Pokaż na mapie (${j})</button></div>
+  el.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="outnew" style="flex:1">Stwórz wyjście</button><button class="btn" id="outmap" style="flex:1"${j ? "" : " disabled"}>Pokaż na mapie (${j})</button></div>
     ${OUT.err ? `<div class="small" style="color:#ff8a8a;margin-bottom:8px">Wyjścia nie działają: ${esc(OUT.err.slice(0, 90))}. Uruchom w Supabase plik social7.sql.</div>` : ""}
     <div class="sech" style="margin-top:0">Znajdź wyjście</div>
     ${!OUT.loaded ? `<div class="small">Ładowanie…</div>` : l.length ? l.map(outCard).join("") : `<div class="small">Nie ma jeszcze żadnych wyjść. Stwórz pierwsze.</div>`}`;
@@ -80,7 +80,7 @@ function renderOutings() {
     try {
       renderAll();
     } catch (e) {}
-    toast("Mapa: tylko miejsca z wyjściami (Pokaż wszystko = reset)");
+    toast("Mapa: tylko miejsca z wyjściami");
   };
   el.querySelectorAll("[data-a]").forEach(
     b =>

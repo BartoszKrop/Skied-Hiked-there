@@ -261,24 +261,9 @@ const TOUR = [
     t: "Filtry mapy",
     x: "Kraj, ocena, wielkość, pogoda i inne. Pole <b>Tryb</b> przełącza widok: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."
   },
-  { v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi." },
-  { v: "statystyki", s: '#nav button[data-t="statystyki"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś." },
-  {
-    v: "statystyki",
-    cond: () => SBC && store && store.sb && !RO,
-    s: "#v-statystyki #rkscope",
-    pre: () => {
-      const e = document.querySelector("#v-statystyki #rkscope");
-      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
-    },
-    t: "Ranking społeczności",
-    x: () =>
-      "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." +
-      (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")
-  },
   {
     v: "wyjazdy",
-    s: '#nav button[data-t="wyjazdy"]',
+    s: '#nav button[data-t="plany"]',
     t: "Wyjazdy",
     x: "Planer wyjazdów. Nowy wyjazd dodajesz przyciskiem na dole listy, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
   },
@@ -352,24 +337,44 @@ const TOUR = [
     demo: 1,
     s: ".tcur",
     t: "Obecny wyjazd",
-    x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd ma w rogu ekranu własny przycisk ze skrótami."
+    x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd jest pierwszy na liście."
   },
   {
     v: "wyjazdy",
     demo: 1,
     s: "#fabx",
-    t: "Skróty obecnego wyjazdu",
-    x: "Przycisk w rogu ekranu otwiera skróty: dodaj wydatek, rzecz do sklepu albo cel. Poza wyjazdem ma napis „Obecny wyjazd”, a w samym wyjeździe jest okrągłym „＋”. Ten skrót wyświetla się w całej aplikacji."
+    t: "Plus",
+    x: "Plus w rogu ekranu dodaje wydatek, propozycję albo rzecz do kupienia. Poza wyjazdem dodasz nim odwiedzone miejsce, plan, nowy wyjazd i nowe wyjście."
   },
   {
     v: "wyjscia",
     cond: () => !RO && typeof outOn === "function" && outOn(),
-    s: '#nav button[data-t="wyjscia"]',
+    s: "#v-wyjscia .mtabs .on",
     t: "Wyjścia",
     x: () =>
       MODE === "s"
         ? "Wyjście to jednodniowa wyprawa na <b>konkretny szlak</b>. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."
         : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."
+  },
+  {
+    v: "znajomi",
+    s: '#nav button[data-t="znajomi"]',
+    t: "Znajomi",
+    x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi."
+  },
+  { v: "statystyki", s: '#nav button[data-t="staty"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś." },
+  {
+    v: "statystyki",
+    cond: () => SBC && store && store.sb && !RO,
+    s: "#v-statystyki #rkscope",
+    pre: () => {
+      const e = document.querySelector("#v-statystyki #rkscope");
+      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
+    },
+    t: "Ranking społeczności",
+    x: () =>
+      "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." +
+      (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")
   },
   {
     only: "w",
