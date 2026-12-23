@@ -685,6 +685,7 @@ function updateMapUI() {
   } catch (e) {}
   $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
   $("mfilt").classList.toggle("on", !!filtN());
+  $("mall").style.display = !showAll || lgOff.size || filtN() || fStat !== "all" ? "" : "none";
 }
 function chipify(sl, lab) {
   const f = sl.closest(".fld");

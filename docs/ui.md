@@ -73,8 +73,8 @@
 - Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
 - Znak wybranej zakładki to górka (`--gorka`): `#navpill`, `.mtabs .on`, `.ftabs .on`. Na mapie żadnych rysunków gór.
 - Plus (`#fabx`, `16d`: `fabKind`, `fabActs`): Mapa, Lista, Plany, Znajomi: Byłem, Planuję, Nowy wyjazd, Nowe wyjście (admin też „Co polecasz?”); w otwartym wyjeździe: Wydatek, Propozycja, Rzecz do kupienia. Nie ma go w Statach, Pakowaniu, cudzej mapie, przy otwartej karcie i trybie trasy. To jedyny pełny przycisk na tych ekranach, więc „Nowy wyjazd”, „Stwórz wyjście” i „Dodaj cel” są zwykłe.
-- Mapa: w jednym rzędzie Szukaj, Lista, Filtry (`.mapchips`); „Usuń filtry” jest w oknie filtrów („Wyczyść” = `mapInit.all`). Legenda znika pod kartą miejsca.
-- Pod liczbami w nagłówku pasek postępu ma kształt grani (maska `.prog`).
+- Mapa (układ sprzed v886, na życzenie właściciela): rząd Lista, Filtry i „Usuń filtry” (`#mall`, tylko gdy coś filtruje; `mapInit.all`), pod nim sama lupka (`.mapchips2`). Legenda znika pod kartą miejsca.
+- Pod liczbami w nagłówku pasek postępu ma kształt grani (maska `.prog`), od krawędzi do krawędzi, i stoi wprost na treści pod spodem (nagłówek bez dolnego odstępu i linii).
 
 ## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; grań i okładki na liście wyjazdów i w otwartym wyjeździe, odcisk przy ośrodku wyjazdu)
 - Grań: `granSvg(wartości, {m,W,H,top,seed,las})`: szczyt na wartość, tło w warstwach, schronisko zawsze w siodle, podpisy na wierzchu; ten sam `seed` = ten sam rysunek. Letni wyjazd: `granDni(dni)` (najwyższy punkt dnia, `ct:"j"` = niższa góra z jeziorem, brak wysokości = 700 bez liczby; przy wielu dniach podpis tylko nad najwyższym).
