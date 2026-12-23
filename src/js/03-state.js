@@ -787,14 +787,14 @@ function frdKeep(p) {
 async function fetchFriends(names) {
   const old = frdCached(),
     have = {};
-  names.forEach(n => (have[n] = old[n] ? old[n].h : ""));
+  names.forEach(n => (have[n] = old[n] && old[n].d && old[n].d.favr ? old[n].h : "")); /* kopia sprzed favr: pobierz jeszcze raz */
   const r = await Promise.resolve(store.sb.rpc("get_friend_profiles", { have })).catch(error => ({ error }));
   if (!r.error && r.data) {
     const keep = {};
     names.forEach(n => {
       const x = r.data[n],
         d = x && (x.d || (old[n] && old[n].d));
-      if (d) keep[n] = { h: x.h, d: { visits: d.visits, hvisits: d.hvisits } };
+      if (d) keep[n] = { h: x.h, d: { visits: d.visits, hvisits: d.hvisits, favr: d.favr } };
     });
     frdKeep(keep);
     return names.map(n => [n, keep[n] && keep[n].d]);
@@ -820,7 +820,7 @@ async function loadFriendsData() {
   const res = await fetchFriends(names);
   const nf = {};
   res.forEach(([f, d]) => {
-    if (d) nf[f] = { visits: migrate(cloneJ(d.visits)), hvisits: migrate(cloneJ(d.hvisits)) };
+    if (d) nf[f] = { visits: migrate(cloneJ(d.visits)), hvisits: migrate(cloneJ(d.hvisits)), favr: d.favr || {} };
   });
   FRD = nf;
   renderRank();

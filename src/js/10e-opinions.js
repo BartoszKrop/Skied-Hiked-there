@@ -152,10 +152,22 @@ function opinionsHtml(id) {
   if (OPS.sort !== "new") mix.sort((a, b) => b.l - a.l);
   return `<div>${head}${mix.map(x => x.h).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
 }
-function frWho(r, e) {
+/* do dwóch ulubionych tras znajomego w tym ośrodku; klucz to „ośrodek|nazwa lub numer|kolor”, trasy bez nazwy pomijamy */
+function frFav(r, u) {
+  const pre = r.id.slice(0, 8) + "|";
+  const names = Object.keys((FRD[u] || {}).favr || {})
+    .filter(k => k.startsWith(pre) && k.split("|").length === 3)
+    .map(k => k.split("|")[1])
+    .filter(Boolean)
+    .sort((a, b) => psIsNum(a) - psIsNum(b))
+    .slice(0, 2)
+    .map(n => (psIsNum(n) ? tr("trasę {n}").replace("{n}", n) : n));
+  return names.length ? tr("lubi") + " " + names.join(", ") : "";
+}
+function frWho(r, e, u) {
   /* kto tu był: zimą ile razy, latem w ilu punktach i co ocenia najwyżej; bez danych = nic */
   const n = (e.stays || []).length;
-  if (MODE === "w") return n ? n + " " + tr(n === 1 ? "raz" : "razy") : "";
+  if (MODE === "w") return [n ? n + " " + tr(n === 1 ? "raz" : "razy") : "", frFav(r, u)].filter(Boolean).join(", ");
   const ids = Object.keys(e.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del);
   if (!ids.length) return "";
   const st = i => (e.hr && +e.hr[i]) || 0,
@@ -194,7 +206,7 @@ function friendRows(id) {
               return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? stars(st) : ""}${hn ? note(hn) : ""}</div>`;
             })
             .join("");
-    const who = [frWho(r, x.e), ys].filter(Boolean).join(" · ");
+    const who = [frWho(r, x.e, x.u), ys].filter(Boolean).join(" · ");
     const h = `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${who ? ` <span class="small">${esc(who)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
     return { l: opOrd(lk), h };
   });
@@ -215,7 +227,7 @@ function friendsHtml(id) {
     .map(x => {
       const lk = lkOf(x.u),
         ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
-        who = [frWho(r, x.e), ys].filter(Boolean).join(" · "),
+        who = [frWho(r, x.e, x.u), ys].filter(Boolean).join(" · "),
         nt = (x.e.n || "").trim();
       return `<div class="frp"><div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(who)}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
         W

@@ -1864,4 +1864,6 @@
 "Utwórz wyjście":"Create outing",
 "✓ Utworzono":"✓ Created",
 "Wiadomość":"Message",
-"Nie udało się odczytać wyjścia, napisz jeszcze raz.":"Couldn't read the outing, please write it again."}
+"Nie udało się odczytać wyjścia, napisz jeszcze raz.":"Couldn't read the outing, please write it again.",
+"lubi":"likes",
+"trasę {n}":"run {n}"}
