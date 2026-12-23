@@ -1957,3 +1957,10 @@ body.light #sheet.trv .trvbar .tick.on{background:#38d99a;border-color:transpare
 .favg{display:flex;align-items:center;gap:7px;margin:12px 2px 2px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}.favg .tnd{width:10px;height:10px;border-radius:50%}
 .favr .psh{border:0;background:none;color:#ff3d8b;font:700 15px var(--fb);padding:4px 2px 4px 10px;cursor:pointer;white-space:nowrap}
 .favmore{border:0;background:none;color:var(--accent);font:600 13px var(--fb);padding:8px 2px;cursor:pointer}
+/* poprawki czytelności (przegląd wyglądu) */
+.view .rkhead,body.light .view .rkhead{background:var(--bg)}
+body.light{--nkm:46%}
+body.light .tday .dnum,body.light .tday .dnum small,body.light .tday .dnum b{color:#fff!important}
+.odav{color:#1b2430}
+body.light .tdel.tdx{color:#c22f42}
+.fhero+.sech{margin-top:16px!important}

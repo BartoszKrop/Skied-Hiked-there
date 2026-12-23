@@ -77,7 +77,7 @@ function openAccount() {
     st = was ? was.scrollTop : 0;
   const ov = ovBox();
   SOC.ov = "account";
-  ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij">${IC.back || "←"}</button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
+  ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
   {
     const pr = ov.querySelector(".fbody .prow"),
       lk = ov.querySelector("#lookbox");

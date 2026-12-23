@@ -247,7 +247,7 @@ async function pcOpenList(kind) {
 
 function pcTiles(S, W) {
   const t = (n, l) => `<div><b>${n}</b><span>${pT(l)}</span></div>`;
-  return `<div class="pcst">${t(S.places.length, W ? "ośrodków" : "miejsc")}${t(S.ks.length, "krajów")}${W ? (S.days > 0 ? t(S.days, "dni na nartach") : t(S.stays, "wizyt")) + (S.km > 0 ? t(Math.round(S.km), "km przejechane") : "") + (S.vm > 0 ? t(Math.round(S.vm), "km/h max") : "") : t(S.hikes, "szlaków")}${S.plans ? t(S.plans, "w planach") : ""}</div>`;
+  return `<div class="pcst">${t(S.places.length, W ? plur(S.places.length, "ośrodek", "ośrodki", "ośrodków") : plur(S.places.length, "miejsce", "miejsca", "miejsc"))}${t(S.ks.length, plur(S.ks.length, "kraj", "kraje", "krajów"))}${W ? (S.days > 0 ? t(S.days, plur(S.days, "dzień na nartach", "dni na nartach", "dni na nartach")) : t(S.stays, plur(S.stays, "wizyta", "wizyty", "wizyt"))) + (S.km > 0 ? t(Math.round(S.km), "km przejechane") : "") + (S.vm > 0 ? t(Math.round(S.vm), "km/h max") : "") : t(S.hikes, plur(S.hikes, "szlak", "szlaki", "szlaków"))}${S.plans ? t(S.plans, "w planach") : ""}</div>`;
 }
 const pcRow = (r, sub, e) =>
   `<div class="pcl"><span class="pcf">${flag(r.c.split(",")[0])}</span><div class="nbd"><div class="fnm">${pcNm(r)}</div>${sub ? `<div class="tm">${sub}</div>` : ""}</div>${e && e.r ? `<span class="pcs">${pStars(e.r)}</span>` : ""}</div>`;
@@ -458,7 +458,7 @@ function pcRender(keep) {
         const g = cx.getContext("2d");
         g.fillStyle = W2 ? "#0d2236" : "#1b2a1c"; // ciemny podkład w obu motywach, kontury lądu są jasne
         g.fillRect(0, 0, 720, 520);
-        drawMapPanel(g, pts, 0, 0, 720, 520, 7, { land: PCL });
+        drawMapPanel(g, pts, 0, 0, 720, 520, 7, { land: PCL, pad: 3.5 });
       };
     cv.onclick = () => openProfile(PC.u);
     draw();

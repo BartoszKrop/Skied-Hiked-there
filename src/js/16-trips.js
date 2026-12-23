@@ -589,7 +589,9 @@ const pcHash = n => {
   return h % PCOL.length;
 };
 const pc = n => PCM[n] || PCOL[pcHash(n)];
-const pn = n => `<b style="color:${pc(n)}">@${esc(n)}</b>`;
+/* kolor nicku jako tekst: na jasnym tle przyciemniony (--nkm w app.css) */
+const pct = n => `color-mix(in srgb, ${pc(n)} var(--nkm, 100%), #0b1526)`;
+const pn = n => `<b style="color:${pct(n)}">@${esc(n)}</b>`;
 const pcAssign = ppl => {
   PCM = {};
   const used = new Set();

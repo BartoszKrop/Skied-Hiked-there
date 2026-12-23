@@ -466,6 +466,7 @@ function initListControls() {
     mapRefresh();
   });
   $("lview").style.display = MODE === "s" ? "" : "none";
+  $("q").placeholder = tr(MODE === "s" ? "Szukaj szlaku, miejscowości, regionu…" : "Szukaj ośrodka, miejscowości, regionu…");
   $("lview").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;

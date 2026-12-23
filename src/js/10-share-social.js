@@ -213,7 +213,7 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
     x1 = Math.max(...xs),
     y0 = Math.min(...ys),
     y1 = Math.max(...ys);
-  const pad = Math.max(0.9, (x1 - x0) * 0.12, (y1 - y0) * 0.12);
+  const pad = Math.max(opt.pad || 0.9, (x1 - x0) * 0.12, (y1 - y0) * 0.12);
   x0 -= pad;
   x1 += pad;
   y0 -= pad * 0.9;

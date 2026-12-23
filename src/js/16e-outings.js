@@ -295,7 +295,7 @@ function outDetail(o, mem, meet, msgs, joined) {
         .join("")
     : "";
   const chat = joined
-    ? `<div class="odh">Czat</div><div id="outlog" class="odlog">${msgs.length ? msgs.map(m => `<div class="odm${m.user_id === store.uid ? " me" : ""}">${m.user_id === store.uid ? "" : `<b style="color:${pc(m.username)}">@${esc(m.username)}</b>`}<span>${esc(m.txt)}</span></div>`).join("") : `<div class="small odempty">Czat jest do głównych spraw (np. gdzie się spotykamy).</div>`}</div><div class="odsend"><input id="outmsg" class="lin" maxlength="500" placeholder="Wiadomość…"><button class="btn pri" id="outsend">Wyślij</button></div>`
+    ? `<div class="odh">Czat</div><div id="outlog" class="odlog">${msgs.length ? msgs.map(m => `<div class="odm${m.user_id === store.uid ? " me" : ""}">${m.user_id === store.uid ? "" : `<b style="color:${pct(m.username)}">@${esc(m.username)}</b>`}<span>${esc(m.txt)}</span></div>`).join("") : `<div class="small odempty">Czat jest do głównych spraw (np. gdzie się spotykamy).</div>`}</div><div class="odsend"><input id="outmsg" class="lin" maxlength="500" placeholder="Wiadomość…"><button class="btn pri" id="outsend">Wyślij</button></div>`
     : `<div class="small" style="margin-top:12px">Czat i punkt zbiórki będą widoczne po przyjęciu.</div>`;
   return `<div class="card odc"><div class="odtop"><span class="odfl">${p ? flag(p.c.split(",")[0]) : "📍"}</span><div class="odtt"><h3>${esc(outTitle(o))}</h3><div class="sub">${esc(outWhere(o) || "")}</div></div><button type="button" class="odx" id="outclose" aria-label="Zamknij">✕</button></div>
     <div class="odchips"><span>📅 ${esc(outDate(o.day))}</span>${mt ? `<span>⏰ ${esc(mt)}</span>` : ""}<span>👥 ${joinedM.length}/${o.lim}</span></div>
