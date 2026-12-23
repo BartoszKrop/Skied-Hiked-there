@@ -820,7 +820,7 @@ function renderList() {
           return (
             head +
             `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
-      <div class="flg">${flag(r.c.split(",")[0])}</div>
+      ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : `<div class="flg">${flag(rc)}</div>`}
       <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
@@ -833,6 +833,7 @@ function renderList() {
         })
         .join("")
     : `<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`;
+  odcLazy($("list"));
   if (!RO && SBC)
     $("list").insertAdjacentHTML(
       "beforeend",

@@ -269,3 +269,21 @@ function odcFill(el) {
     if (L) e.innerHTML = odcSvg(L);
   });
 }
+/* długa lista: rysunek dopiero, gdy wiersz (.oi) zbliża się do ekranu; już pobrane od razu, żeby przy przerysowaniu nie mrugały flagą */
+let odcIO = null;
+function odcLazy(el) {
+  odcIO?.disconnect();
+  odcIO = new IntersectionObserver(
+    (es, o) =>
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        o.unobserve(e.target);
+        odcFill(e.target);
+      }),
+    { rootMargin: "200px" }
+  );
+  el.querySelectorAll(".oi").forEach(x => {
+    if (ODC.has(x.firstElementChild.dataset.odc.slice(0, 8))) odcFill(x);
+    else odcIO.observe(x);
+  });
+}
