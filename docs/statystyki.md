@@ -10,7 +10,7 @@
 - Góry na górze (`stMountain`, `granSvg`): zimą szczyt = sezon, wysokość = dni na nartach; gdy nikt dni nie wpisał – liczba ośrodków (sezon bez dni wśród sezonów z dniami: wysokość = ośrodki, podpis „3 ośr.”). Latem szczyt = rok, wysokość = odhaczone szlaki (bez żadnych szlaków: miejsca). Liczba zawsze nad szczytem; przy wielu sezonach góry przewija się w bok (min. 58 px na szczyt). Stuknięcie wybiera sezon (`STSEL`).
   Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.
   Szlak liczy się w roku z daty (`hd`), bez daty tylko gdy wszystkie pobyty w miejscu są z jednego roku (inaczej „Szlaki bez daty · N”).
-- Pod górami: liczby sezonu (ośrodki, wyjazdy, km, km dziennie; latem miejsca, szlaki, km), miejsca sezonu (zimą odcisk i pobyty, latem rysunek ze szlaków), „Pokaż na mapie” (zima), „Udostępnij” na górach (obraz sezonu / roku).
+- Pod górami: liczby sezonu (ośrodki, wyjazdy, km, km dziennie; latem miejsca, szlaki, km), miejsca sezonu (zimą odcisk i pobyty, latem rysunek ze szlaków), „Pokaż na mapie” (zima), „Udostępnij” na górach (tylko zimą: obraz sezonu; lato ukryte do przerobienia).
 - „Od początku” (dawne kafelki), zwinięte „Moje rankingi” (`RKOPEN.mine`), tier lista (zwinięta, „Ułóż” = `stTierEdit`; cudzy profil zawsze w pełnym widoku), lista życzeń, „Gdzie jechać dalej”, źródła danych (`#statfoot` w `src/index.html`).
 
 ## Staty → Rankingi (`#comrank`, `09c-staty.js`, `renderRank`)

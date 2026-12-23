@@ -817,7 +817,7 @@ function renderStats() {
   }
   const sel = list.some(x => x.k === STSEL[MODE]) ? STSEL[MODE] : list.length ? list[list.length - 1].k : null,
     cur = list.find(x => x.k === sel),
-    per = cur ? periodOptions().find(x => x.v === (W ? "s" : "y") + sel) : null;
+    per = cur && W ? periodOptions().find(x => x.v === "s" + sel) : null;
   STM = { list, sel, SE, per };
   let season = "";
   if (cur && W) {
