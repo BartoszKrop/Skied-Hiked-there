@@ -20,6 +20,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Statystyki | `10g`: `renderStats` (Staty → Moje) · `09c-staty`: góry `stMountain`, Staty → Rankingi `renderRank`/`rkData` · zakładka Tier lista `07-ranking` (`renderTiers`) |
 | Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
+| Pakowanie | `16i-packs`: `renderPacks` |
 | Dolny pasek, zakładki, tryb zima/lato | `15-tabs-mode`: `NAVG`, `show`, `setMode` · plus: `16d` `fabActs` |
 | Start aplikacji, instalacja, powitanie | `17-app-init`, `00-boot` (`APPV`) |
 | Tłumaczenia UI | teksty `src/i18n/*.json` (dopisuj przez `tools/add_translations.py`), logika `01-i18n.js` (`tr`, `I18P`, `I18C`) |

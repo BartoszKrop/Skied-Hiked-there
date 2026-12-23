@@ -1,4 +1,4 @@
-/* === wyjazdy: renderTrips, renderPacks === */
+/* === wyjazdy: renderTrips === */
 function newTrip() {
   const x = { id: newTripId(), name: "Nowy wyjazd", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE };
   TRIPS.unshift(x);
@@ -62,19 +62,6 @@ function renderTrips() {
     renderTrips();
     $("v-wyjazdy").scrollTop = y;
   };
-  if (!t && tripsTab === "packs") {
-    renderPacks(
-      box,
-      `<div class="plhd"><button type="button" class="pic" id="plback" title="Wszystkie wyjazdy" aria-label="Wszystkie wyjazdy">${IC.chev}</button><h2>Listy pakowania</h2></div>`
-    );
-    if ($("plback"))
-      $("plback").onclick = () => {
-        tripsTab = "trips";
-        PKNEW = false;
-        back(plY);
-      };
-    return;
-  }
   if (!t) {
     box.innerHTML = tripListHtml();
     $("tnew").onclick = newTrip;
@@ -90,12 +77,6 @@ function renderTrips() {
         plAll = true;
         back($("v-wyjazdy").scrollTop);
       };
-    $("plpk").onclick = () => {
-      plY = $("v-wyjazdy").scrollTop;
-      tripsTab = "packs";
-      packOpen = null;
-      back(0);
-    };
     plOut();
     plArt();
     return;
@@ -594,6 +575,7 @@ function renderTrips() {
       if (e.key === "Enter") addShop();
     };
   }
+  const shopCost = x => openQuickCost({ id: 1, tid: t.id, w: x.n, by: ppl.includes(x.okby) ? x.okby : me, sp: x.fo && x.fo.length ? x.fo : null, shop: x.id });
   box.querySelectorAll(".tsk").forEach(
     b =>
       (b.onchange = () => {
@@ -603,13 +585,14 @@ function renderTrips() {
         x.okby = b.checked ? me || "ja" : undefined;
         tripSave();
         rr();
+        if (x.ok && !t.costs.some(z => z.id === x.cid)) shopCost(x); // od razu pytanie, ile kosztowało; „Pomiń” zostawia odhaczoną rzecz bez wydatku
       })
   );
   box.querySelectorAll(".tshc").forEach(
     b =>
       (b.onclick = () => {
         const x = t.shop.find(z => z.id === b.dataset.id);
-        if (x) openQuickCost({ id: 1, tid: t.id, w: x.n, by: ppl.includes(x.okby) ? x.okby : me, sp: x.fo && x.fo.length ? x.fo : null, shop: x.id });
+        if (x) shopCost(x);
       })
   );
   box.querySelectorAll(".tskdl").forEach(
@@ -1045,197 +1028,4 @@ function renderTrips() {
     }
     el.innerHTML = fmt(w) + note;
   });
-}
-let PKNEW = false;
-const PACK_ORDER = () => (MODE === "w" ? ["ski", "zima", "lato"] : ["lato", "zima", "ski"]);
-function renderPacks(box, segH) {
-  const save = () => scheduleSave(),
-    p = PACKS.find(x => x.id === packOpen),
-    rr = () => {
-      const st = $("v-wyjazdy").scrollTop;
-      renderTrips();
-      $("v-wyjazdy").scrollTop = st;
-    };
-  const fresh = (name, items, kind) => {
-    const x = { id: newTripId(), mode: MODE, name, items };
-    if (kind) x.kind = kind;
-    PACKS.unshift(x);
-    packOpen = x.id;
-    PKNEW = false;
-    save();
-    renderTrips();
-    $("v-wyjazdy").scrollTop = 0;
-  };
-  const copyItems = src => (src || []).map(i => ({ id: newTripId(), n: i.n, ok: false }));
-  const defName = () => tr(MODE === "w" ? "Pakowanie na narty" : "Pakowanie w góry");
-  if (!p) {
-    const mine = PACKS.filter(x => (x.mode || "s") === MODE),
-      lists = mine.filter(x => !x.tpl),
-      tpls = mine.filter(x => x.tpl);
-    const card = x => {
-      const n = (x.items || []).length,
-        k = (x.items || []).filter(i => i.ok).length;
-      return x.tpl
-        ? `<div class="card pkc pktpl" data-id="${esc(x.id)}"><h3>${esc(x.name || "Szablon")}</h3><div class="small">${n} ${tr(plur(n, "rzecz", "rzeczy", "rzeczy"))}</div></div>`
-        : `<div class="card pkc" data-id="${esc(x.id)}"><h3>${esc(x.name || "Lista")}</h3><div class="small">${k} / ${n} ${tr("spakowane")}${n && k === n ? " ✓" : ""}</div><div class="bar" style="margin-top:6px"><i class="${n && k === n ? "full" : ""}" style="width:${n ? (100 * k) / n : 0}%"></i></div></div>`;
-    };
-    box.innerHTML =
-      segH +
-      (lists.length ? lists.map(card).join("") : `<div class="empty">Nie masz jeszcze żadnej listy.</div>`) +
-      (PKNEW
-        ? `<div class="card pkpick"><div class="pkph"><b>Nowa lista</b><button type="button" class="pkpx" id="pkpx" aria-label="Zamknij">✕</button></div>
-        ${tpls.map(x => `<button type="button" class="pkopt" data-tpl="${esc(x.id)}"><b>${esc(x.name || "Szablon")}</b><span>z szablonu · ${(x.items || []).length} ${tr(plur((x.items || []).length, "rzecz", "rzeczy", "rzeczy"))}</span></button>`).join("")}
-        <button type="button" class="pkopt" id="pkone"><b>Jednorazowa, pusta</b><span>nie zapisuje się jako szablon</span></button>
-        ${PACK_ORDER()
-          .map(
-            k =>
-              `<button type="button" class="pkopt" data-pre="${k}"><b>${tr(PACK_PRESETS[k].name)}</b><span>gotowa lista · ${PACK_PRESETS[k].items.length} ${tr(plur(PACK_PRESETS[k].items.length, "rzecz", "rzeczy", "rzeczy"))}</span></button>`
-          )
-          .join("")}</div>`
-        : `<button class="btn pri" id="pknew0" style="width:100%;margin-top:6px">＋ Nowa lista</button>`) +
-      `<div class="pksec">Moje szablony</div>` +
-      (tpls.length ? tpls.map(card).join("") : `<div class="small pkhint">Szablon to gotowy zestaw rzeczy, który wybierzesz przy każdej nowej liście.</div>`) +
-      `<button class="btn" id="pktnew" style="width:100%;margin-top:6px">＋ Nowy szablon</button>`;
-    if ($("pknew0"))
-      $("pknew0").onclick = () => {
-        PKNEW = true;
-        rr();
-      };
-    if ($("pkpx"))
-      $("pkpx").onclick = () => {
-        PKNEW = false;
-        rr();
-      };
-    if ($("pkone")) $("pkone").onclick = () => fresh(defName(), []);
-    box.querySelectorAll(".pkopt[data-pre]").forEach(
-      b =>
-        (b.onclick = () => {
-          const k = b.dataset.pre;
-          fresh(
-            tr(PACK_PRESETS[k].name),
-            PACK_PRESETS[k].items.map(n => ({ id: newTripId(), n, ok: false })),
-            k
-          );
-        })
-    );
-    box.querySelectorAll(".pkopt[data-tpl]").forEach(
-      b =>
-        (b.onclick = () => {
-          const x = PACKS.find(z => z.id === b.dataset.tpl);
-          if (x) fresh(x.name, copyItems(x.items));
-        })
-    );
-    $("pktnew").onclick = () => {
-      const x = { id: newTripId(), mode: MODE, name: tr("Mój szablon"), items: [], tpl: true };
-      PACKS.unshift(x);
-      packOpen = x.id;
-      PKNEW = false;
-      save();
-      renderTrips();
-      $("v-wyjazdy").scrollTop = 0;
-    };
-    box.querySelectorAll(".pkc").forEach(
-      c =>
-        (c.onclick = () => {
-          packOpen = c.dataset.id;
-          PKNEW = false;
-          renderTrips();
-          $("v-wyjazdy").scrollTop = 0;
-        })
-    );
-    return;
-  }
-  p.items = p.items || [];
-  const n = p.items.length,
-    k = p.items.filter(i => i.ok).length;
-  box.innerHTML = `<button class="btn sm" id="pkback" style="margin-bottom:10px">← Wszystkie listy</button>
-    <div class="card"><div class="fld"><label>${p.tpl ? "NAZWA SZABLONU" : "NAZWA LISTY"}</label><input id="pkname" class="lin" value="${esc(p.name || "")}"></div>${p.tpl ? `<div class="small">Szablon: dodaj rzeczy, które zwykle zabierasz.</div>` : `<div class="small">${k} / ${n} ${tr("spakowane")}${n && k === n ? " ✓" : ""}</div><div class="bar" style="margin-top:6px"><i class="${n && k === n ? "full" : ""}" style="width:${n ? (100 * k) / n : 0}%"></i></div>`}</div>
-    ${p.items.map(x => (p.tpl ? `<div class="frow"><span style="flex:1;min-width:0;padding:6px 0">${esc(x.n)}</span><button class="tdel pkdl" data-id="${esc(x.id)}" title="Usuń">${IC.trash}</button></div>` : `<div class="frow"><label style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;padding:4px 0"><input type="checkbox" class="pki" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""} style="width:20px;height:20px"> <span style="${x.ok ? "text-decoration:line-through;opacity:.55" : ""}">${esc(x.n)}</span></label><button class="tdel pkdl" data-id="${esc(x.id)}" title="Usuń">${IC.trash}</button></div>`)).join("") || `<div class="small" style="margin:8px 0">Lista jest pusta. Dodaj rzeczy poniżej.</div>`}
-    <div style="display:flex;gap:6px;margin:12px 0"><input id="pkn" class="lin" placeholder="Dodaj własną rzecz…" style="flex:1"><button class="btn pri" id="pkadd">Dodaj</button></div>
-    ${
-      packDef(p.kind || p.mode).some(d => !p.items.some(x => x.n === d))
-        ? `<div class="small" style="margin:4px 0">Podpowiedzi:</div><div style="display:flex;gap:6px;flex-wrap:wrap">${packDef(p.kind || p.mode)
-            .filter(d => !p.items.some(x => x.n === d))
-            .map(d => `<button class="btn sm pkq" data-n="${esc(d)}">+ ${esc(d)}</button>`)
-            .join("")}</div>`
-        : ""
-    }
-    ${p.tpl ? `<button class="btn pri" id="pkuse" style="width:100%;margin-top:16px">＋ Utwórz listę z tego szablonu</button>` : `<div style="display:flex;gap:8px;margin-top:16px"><button class="btn sm" id="pkreset" style="flex:1">↺ Odznacz wszystko</button><button class="btn sm" id="pktpls" style="flex:1" ${p.items.length ? "" : "disabled"}>☆ Zapisz jako szablon</button></div>`}
-    <button class="btn sm" id="pkdel" style="width:100%;margin-top:10px;color:#ff8a8a">${p.tpl ? "Usuń szablon" : "Usuń listę"}</button>`;
-  $("pkback").onclick = () => {
-    packOpen = null;
-    renderTrips();
-  };
-  $("pkname").onchange = e => {
-    p.name = e.target.value.trim().slice(0, 60);
-    save();
-  };
-  const add = nm => {
-    nm = String(nm || "")
-      .trim()
-      .slice(0, 60);
-    if (!nm || p.items.some(x => x.n === nm)) return;
-    p.items.push({ id: newTripId(), n: nm, ok: false });
-    save();
-    rr();
-  };
-  $("pkadd").onclick = () => add($("pkn").value);
-  $("pkn").onkeydown = e => {
-    if (e.key === "Enter") add(e.target.value);
-  };
-  box.querySelectorAll(".pkq").forEach(b => (b.onclick = () => add(b.dataset.n)));
-  box.querySelectorAll(".pki").forEach(
-    b =>
-      (b.onchange = () => {
-        const x = p.items.find(z => z.id === b.dataset.id);
-        if (x) {
-          x.ok = b.checked;
-          save();
-          rr();
-        }
-      })
-  );
-  box.querySelectorAll(".pkdl").forEach(
-    b =>
-      (b.onclick = () => {
-        p.items = p.items.filter(z => z.id !== b.dataset.id);
-        save();
-        rr();
-      })
-  );
-  if ($("pkreset"))
-    $("pkreset").onclick = () => {
-      p.items.forEach(x => (x.ok = false));
-      save();
-      rr();
-    };
-  if ($("pktpls"))
-    $("pktpls").onclick = () => {
-      PACKS.unshift({ id: newTripId(), mode: p.mode || MODE, name: p.name || tr("Mój szablon"), items: copyItems(p.items), tpl: true });
-      save();
-      const b = $("pktpls");
-      b.textContent = "✓ " + tr("Zapisano szablon");
-      b.disabled = true;
-    };
-  if ($("pkuse")) $("pkuse").onclick = () => fresh(p.name, copyItems(p.items));
-  $("pkdel").onclick = async () => {
-    if (!(await appConfirm((p.tpl ? "Usunąć szablon „" : "Usunąć listę „") + (p.name || "") + "”?"))) return;
-    PACKS = PACKS.filter(x => x !== p);
-    packOpen = null;
-    save();
-    renderTrips();
-  };
-}
-
-/* klasy układu listy wyjazdów zamiast :has() (Safari nie zawsze je odświeża) */
-{
-  const el = $("trips");
-  if (el) {
-    const f = () => {
-      el.classList.toggle("tlist", !el.querySelector(".tcols") && !el.querySelector("#pkname"));
-      el.classList.toggle("tpk", !!el.querySelector("#pkname"));
-    };
-    new MutationObserver(f).observe(el, { childList: true });
-    f();
-  }
 }

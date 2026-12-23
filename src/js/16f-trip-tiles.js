@@ -1,4 +1,4 @@
-/* === Plany → Wyjazdy: okładki wyjazdów (najbliższy duży, dalsze i zakończone małe), najbliższe wyjście, listy pakowania === */
+/* === Plany → Wyjazdy: okładki wyjazdów (najbliższy duży, dalsze i zakończone małe), najbliższe wyjście === */
 const lumHex = hex => {
   const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -59,7 +59,7 @@ function tripTileHtml(x, kind) {
   }</button>`;
 }
 let plAll = false, // wszystkie zakończone wyjazdy zamiast czterech ostatnich
-  plY = 0; // przewinięcie listy, do którego wraca się z wyjazdu i z pakowania
+  plY = 0; // przewinięcie listy, do którego wraca się z wyjazdu
 function tripListHtml() {
   const all = allTrips().filter(x => (x.mode || "s") === MODE),
     cur = curTrip(),
@@ -67,13 +67,12 @@ function tripListHtml() {
     past = all.filter(x => rank(x) > 0 && tripWhen(x).s === "past").sort((a, b) => String(b.from || "").localeCompare(String(a.from || ""))),
     next = all.filter(x => !past.includes(x)).sort((a, b) => rank(a) - rank(b) || String(a.from || "").localeCompare(String(b.from || ""))),
     rest = next.slice(1),
-    show = plAll || past.length < 5 ? past : past.slice(0, 4),
-    np = PACKS.filter(x => (x.mode || "s") === MODE && !x.tpl).length;
+    show = plAll || past.length < 5 ? past : past.slice(0, 4);
   return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}<button type="button" class="pladd${next.length ? (rest.length % 2 ? "" : " w") : " e"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button></div><div id="plout"></div>${
     past.length
       ? `<h2 class="plh">Zakończone</h2><div class="plg">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
       : ""
-  }<button type="button" class="plr" id="plpk"><b>Listy pakowania</b><span>${np || ""}</span>${IC.chev}</button></div>`;
+  }</div>`;
 }
 /* rysunki okładek: te same co w otwartym wyjeździe */
 function plArt() {

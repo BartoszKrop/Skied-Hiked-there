@@ -16,6 +16,7 @@ function renderAll() {
   renderTiers();
   renderStats();
   renderTrips();
+  renderPacks();
   mapRefresh();
   updateFab();
 }

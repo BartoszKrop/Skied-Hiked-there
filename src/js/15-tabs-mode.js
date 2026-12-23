@@ -60,7 +60,7 @@
 }
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
 /* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
-const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia"], tier: ["tier"], staty: ["statystyki", "ranking"] };
+const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["statystyki", "ranking"] };
 const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "";
 /* górka zaznaczająca wybraną zakładkę */
 function navPill(anim) {
@@ -95,8 +95,7 @@ function show(t) {
     if (MODE === "w") renderStats();
   }
   if (NAVG[t]) t = NAVG[t][0];
-  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "tier", "znajomi"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO))
-    t = "mapa";
+  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "pakowanie", "tier", "znajomi"].includes(t) || (navOf(t) === "plany" && RO)) t = "mapa";
   {
     const ord = [...Object.values(NAVG).flat(), "znajomi"],
       np = ord.indexOf(t),
@@ -115,7 +114,7 @@ function show(t) {
     document.body.classList.remove("mfull");
     if (LOW) closeSheet();
   }
-  document.body.classList.toggle("wtr", t === "wyjazdy" || t === "wyjscia");
+  document.body.classList.toggle("wtr", navOf(t) === "plany");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
@@ -148,18 +147,13 @@ function show(t) {
     loadShared(false);
   }
   if (t === "wyjazdy" || t === "wyjscia") loadOutings();
+  if (t === "pakowanie") renderPacks();
   if (t === "znajomi") renderFriends();
 }
 document.querySelectorAll(".mtabs").forEach(m =>
   m.addEventListener("click", e => {
     const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.v === "wyjazdy" && tripsTab === "packs") {
-      tripsTab = "trips";
-      packOpen = null;
-      renderTrips();
-    }
-    show(b.dataset.v);
+    if (b) show(b.dataset.v);
   })
 );
 $("nav").addEventListener("click", e => {
@@ -173,10 +167,11 @@ $("nav").addEventListener("click", e => {
     try {
       if (t === "wyjazdy") {
         tripOpen = null;
-        packOpen = null;
-        tripsTab = "trips";
         costEditId = null;
         renderTrips();
+      } else if (t === "pakowanie") {
+        packOpen = null;
+        renderPacks();
       } else if (t === "mapa" && show._t === "lista") {
         /* z listy wraca na mapę */
       } else if (t === "mapa" && show._t === "mapa") {
@@ -555,6 +550,7 @@ function setMode(m) {
   }
   packOpen = null;
   if ($("v-wyjazdy").classList.contains("on")) renderTrips();
+  renderPacks();
   try {
     localStorage.setItem(LSM, m);
   } catch (e) {}

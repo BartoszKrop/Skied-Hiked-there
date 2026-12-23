@@ -13,8 +13,7 @@ let TOURME = "",
 let TRIPS = [],
   tripOpen = null,
   PACKS = [],
-  packOpen = null,
-  tripsTab = "trips";
+  packOpen = null;
 try {
   PACKS = JSON.parse(localStorage.getItem("skibeen.packs") || "[]") || [];
 } catch (e) {

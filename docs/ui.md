@@ -39,7 +39,7 @@
   Zimą szczegółowe oceny `visits[id].rc` (`RCATS`, `catHtml` w `11-sheet.js`). Tymczasowo ukryte flagą `RCAT_ON = false` (11-sheet.js), dane nietknięte.
   Wymaga `social13.sql` (`trips_notify`, `get_community_km`, `get_place_cat_ratings`).
 - Pułapka: nie nazywaj lokalnych zmiennych `tr` – zasłaniają globalne tłumaczenie `tr()` (w v515–v517 wywalało to widok wyjazdu z rozliczeniem).
-- v519: Pakowanie (`renderPacks`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
+- v519: Pakowanie (`renderPacks`, dziś `16i-packs.js`): `PACKS` z flagą `tpl` to szablony (sekcja „Moje szablony”), zwykłe listy to reszta;
   „＋ Nowa lista” pokazuje wybór (`PKNEW`): z szablonu, jednorazowa pusta lub gotowa lista z `PACK_PRESETS` (`ski`, `lato`, `zima`; `16-trips.js`; lista ma `kind`, podpowiedzi „+” dobierane wg niego).
   Mapa MapLibre: odwiedzone kraje mają lekki kolor trybu (warstwa `vis` pod wodą, stonowany kolor, `mlCountries`, szybko zanika przy przybliżaniu, od zoomu 6.5 brak różnicy;
   obrysy w `src/countries.json` (Natural Earth 10m, klucz = kod kraju, generuje `tools/countries.py`, build upraszcza je (`tools/ctry_simplify.mjs`, tolerancja 0,05°) i robi `assets/countries.<hash>.json`, ładowany leniwie z `CTRY_URL`;
@@ -70,7 +70,7 @@
 ## Dolny pasek, zakładki, plus (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
 - Nagłówek jest taki sam na wszystkich zakładkach: Skied/Hiked there, powiadomienia `#bell`, Znajomi `#frbtn`, zębatka `#acct`. Znajomi otwierają się z własnym wpisem w historii (`openFriends`): „wstecz” i drugie stuknięcie wracają na poprzedni ekran, w dolnym pasku nic nie jest wtedy zaznaczone.
 - Pasek: Mapa, Plany, Tier lista (`tier`), Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.
-- Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
+- Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia/Pakowanie, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
 - Znak wybranej zakładki to górka (`--gorka`): `#navpill`, `.mtabs .on`, `.ftabs .on`. Na mapie żadnych rysunków gór.
 - Plus (`#fabx`, `16d`: `fabKind`, `fabActs`): Mapa, Lista, Plany, Znajomi: Byłem, Planuję, Nowy wyjazd, Nowe wyjście (admin też „Co polecasz?”); w otwartym wyjeździe: Wydatek, Propozycja, Rzecz do kupienia. Nie ma go w Statach, Pakowaniu, cudzej mapie, przy otwartej karcie i trybie trasy. To jedyny pełny przycisk na tych ekranach, więc „Nowy wyjazd”, „Stwórz wyjście” i „Dodaj cel” są zwykłe.
 - Mapa (układ sprzed v886, na życzenie właściciela): rząd Lista, Filtry i „Usuń filtry” (`#mall`, tylko gdy coś filtruje; `mapInit.all`), pod nim sama lupka (`.mapchips2`). Legenda znika pod kartą miejsca.

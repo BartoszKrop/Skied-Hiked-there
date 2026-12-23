@@ -130,7 +130,6 @@ function ovBox() {
 }
 const tripsPre = () => {
   tripOpen = null;
-  tripsTab = "trips";
   renderTrips();
 };
 function tourDemo() {
@@ -269,15 +268,8 @@ const TOUR = [
     x: "Planer wyjazdów. Nowy wyjazd dodajesz okrągłym plusem, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
   },
   {
-    v: "wyjazdy",
-    pre: () => {
-      tripOpen = null;
-      tripsTab = "trips";
-      renderTrips();
-      const e = $("plpk");
-      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
-    },
-    s: "#plpk",
+    v: "pakowanie",
+    s: "#v-pakowanie .mtabs .on",
     t: "Listy pakowania",
     x: "Stałe listy rzeczy do zabrania. Przygotowujesz je raz i odhaczasz, co już masz, zamiast robić notatki za każdym razem."
   },
@@ -317,7 +309,7 @@ const TOUR = [
     k: 1,
     s: ".kzb",
     t: "Do kupienia",
-    x: "Dodajesz rzeczy do kupienia w sklepie. Po odhaczeniu przycisk Do wydatków dopisuje kwotę do wydatków i rozliczenia."
+    x: "Dodajesz rzeczy do kupienia w sklepie. Po odhaczeniu wpisujesz, ile kosztowały, i od razu trafiają do wydatków i rozliczenia."
   },
   {
     v: "wyjazdy",
@@ -477,7 +469,6 @@ function startTour(force) {
     TOURDEMO = null;
     TOURME = "";
     tripOpen = null;
-    tripsTab = "trips";
     try {
       renderTrips();
     } catch (e) {}
@@ -525,7 +516,6 @@ function startTour(force) {
         if (t.demo) {
           tripOpen = "tour-demo";
           tripTab = t.k ? "k" : "p";
-          tripsTab = "trips";
           renderTrips();
         } else tripsPre();
       } catch (e) {}

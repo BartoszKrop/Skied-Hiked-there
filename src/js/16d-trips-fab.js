@@ -75,7 +75,6 @@ function fabClose() {
 function fabKind() {
   if (RO) return "";
   if (show._t === "wyjazdy" && fabRound()) return "trip";
-  if (show._t === "wyjazdy" && tripsTab === "packs") return "";
   return ["mapa", "lista", "wyjazdy", "wyjscia", "znajomi"].includes(show._t) ? "main" : "";
 }
 function fabActs() {
@@ -356,12 +355,12 @@ function openQuickCost(st) {
   } catch (e) {}
   const cu0 = st.cu && allC(t).includes(st.cu) ? st.cu : lc && allC(t).includes(lc) ? lc : cur;
   const opts = (arr, f) => arr.map(f).join("");
-  const multi = L.length > 1,
+  const multi = L.length > 1 && !st.shop /* rzecz z „Do kupienia” należy do tego wyjazdu */,
     chips = ["Jedzenie", "Paliwo", "Nocleg", "Parking", t.mode === "w" ? "Karnet" : "Bilety", "Zakupy"];
-  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj wydatek</h3>${multi ? "" : `<div class="sub">${esc(t.name || "Wyjazd")}</div>`}
+  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>${multi || st.shop ? "" : `<div class="sub">${esc(t.name || "Wyjazd")}</div>`}
     ${rcptOn() ? `<button type="button" class="btn" id="rcbtn" style="width:100%;margin-bottom:10px">${IC.cam} Skanuj paragon</button><input type="file" id="rcfile" accept="image/*" hidden>` : ""}
     <div class="fld"><label>Kwota</label><div class="qcrow"><input id="qca" class="lin qcbig" inputmode="decimal" placeholder="0" value="${esc(st.a || "")}"><select id="qccu" class="sel">${opts(allC(t), k => `<option value="${esc(k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div><div class="small qcconv" id="qcconv"></div></div>
-    <div class="fld"><label>Co</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" maxlength="80" value="${esc(st.w || "")}"><div class="qcchips">${chips.map(c => `<button type="button" class="qcc">${c}</button>`).join("")}</div></div>
+    <div class="fld"><label>Co</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" maxlength="80" value="${esc(st.w || "")}"><div class="qcchips"${st.shop ? " hidden" : ""}>${chips.map(c => `<button type="button" class="qcc">${c}</button>`).join("")}</div></div>
     ${multi ? `<div class="fld"><label>Wyjazd</label><select id="qct" class="sel">${opts(L, x => `<option value="${esc(x.id)}" ${x.id === t.id ? "selected" : ""}>${esc((x.name || "Wyjazd") + (tripRange(x) ? " · " + tripRange(x) : ""))}</option>`)}</select></div>` : ""}
     ${
       shared
@@ -370,7 +369,7 @@ function openQuickCost(st) {
     ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}`
         : `<div id="rclist"></div>`
     }
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="qcx" style="flex:1">Anuluj</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="qcx" style="flex:1">${st.shop ? "Pomiń" : "Anuluj"}</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
   const cur_ = () => ({
     w: $("qcw").value,
     a: $("qca").value,
@@ -487,12 +486,14 @@ function openQuickCost(st) {
     const row = document.querySelector('#trips .kzx[data-id="' + nid + '"]');
     if (row) row.classList.add("nw");
   };
-  setTimeout(() => {
+  const foc = () => {
     const i = $("qca"),
       w = $("qcw");
     if (i && !i.value) i.focus();
     else if (w && !w.value) w.focus();
-  }, 60);
+  };
+  foc(); // od razu, w tym samym stuknięciu: inaczej iPhone nie pokaże klawiatury
+  setTimeout(foc, 60);
 }
 function openTripAdd(t, day0) {
   const W = t.mode === "w",
