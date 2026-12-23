@@ -1,5 +1,13 @@
 # Wygląd i decyzje UI (v514+)
 
+- **Skala i wzorce (v882)**: wszystkie rozmiary pisma, rogi i kolory są zmiennymi na początku `src/app.css`; wygląd przycisku, pola, wiersza, karty i okna ustala blok `WZORCE` na końcu pliku.
+  - Pismo: `--t11 --t13 --t15 --t17 --t22 --t30 --t38` (11 tylko drobne podpisy, plakietki i nazwy na mapie). Rogi: `--r1` 8, `--r2` 12 (przyciski, pola), `--r3` 18 (karty, okna, arkusze); pigułki 999px i koła 50% poza skalą. Nie wpisuj innych wartości, także w `style=""` w `src/js`.
+  - Nazwy i wielkie liczby: `var(--fd)` 800; reszta `var(--fb)`.
+  - Kolory: bez `#…`/`rgba(1,2,3,…)` w regułach, tylko zmienne (składowe `--rw`, `--rk`… do `rgba(var(--rk),.3)`). Tło akcentu `--accent`, **napis w kolorze akcentu `--acctx`** (czytelny też na `--accentbg`). Poziomy trudności jako napis: `--lt0/1/2`, jako plama: `--lv0/1/2`.
+  - Jeden pełny przycisk (`.btn.pri`) na ekran; działania w wierszach list są zwykłe albo w bladym kolorze (`.fbt`/`.nbt`/`.opl`).
+  - Pole dotyku 44 px dodaje niewidoczne `::after` każdego `button` (reguła `:where(button…)`); przycisk z własnym `::after` wyłącz tam i daj mu `min-height:44px`.
+  - Wyjątek: numer trasy zjazdowej na linii (`14e`) i podpisy starej mapy SVG skalują się z przybliżeniem.
+
 - Domyślny motyw to jasny (`skibeen.theme` brak = `light`; „auto” trzeba wybrać).
   Lista szlaków w karcie huba domyślnie pokazuje wszystkie (`hkMine` = użytkownik wybrał „Tylko moje”).
   Wizyty w karcie ośrodka są wyświetlane od najnowszej (kolejność danych bez zmian).

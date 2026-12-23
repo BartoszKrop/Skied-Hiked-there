@@ -59,7 +59,7 @@ function openQuickShop(t) {
   const qppl = tripPeople(t),
     qshared = t.shared && qppl.length > 1;
   ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Dodaj rzecz do sklepu</h3><div class="sub">${esc(t.name || "Wyjazd")}</div>
-    <div class="fld"><label>CO KUPIĆ</label><input id="qsn" class="lin" maxlength="60" placeholder="np. makaron, woda, kremy"></div>${qshared ? `<div class="fld"><label>DLA KOGO? (PUSTE = DLA WSZYSTKICH)</label><div style="display:flex;gap:6px;flex-wrap:wrap">${qppl.map(q => `<button type="button" class="btn sm qsf" data-p="${esc(q)}" style="padding:4px 10px;--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>` : ""}
+    <div class="fld"><label>CO KUPIĆ</label><input id="qsn" class="lin" maxlength="60" placeholder="np. makaron, woda, kremy"></div>${qshared ? `<div class="fld"><label>DLA KOGO? (PUSTE = DLA WSZYSTKICH)</label><div style="display:flex;gap:6px;flex-wrap:wrap">${qppl.map(q => `<button type="button" class="btn sm qsf" data-p="${esc(q)}" style="--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>` : ""}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="qsx" style="flex:1">Anuluj</button><button class="btn pri" id="qsa" style="flex:2">Dodaj</button></div></div>`;
   const go = () => {
     const n = $("qsn").value.trim().slice(0, 60);
@@ -718,9 +718,9 @@ function openTripPicker(t, pid0, day0) {
         : `<div class="frow tpp tpsel" data-id="${esc(r0.id)}" style="cursor:pointer"><span>${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${(r0.hikes || []).filter(h => !h.del).length} szlaków</span></span><span>Szlaki ›</span></div>`;
     }
     const bs =
-      "position:absolute;right:8px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:20px;line-height:1;cursor:pointer;padding:0";
+      "position:absolute;right:8px;width:34px;height:34px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:var(--t22);line-height:1;cursor:pointer;padding:0";
     return (
-      `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:12px;border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:15px">⤢</button>${bm ? `<div style="position:absolute;left:8px;bottom:6px;font-size:9px;color:#222;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:6px;pointer-events:none">© OpenStreetMap · OpenTopoMap</div>` : ""}</div>` +
+      `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:var(--r2);border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:var(--t15)">⤢</button>${bm ? `<div style="position:absolute;left:8px;bottom:6px;font-size:var(--t11);color:#222;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:var(--r1);pointer-events:none">© OpenStreetMap · OpenTopoMap</div>` : ""}</div>` +
       info
     );
   };
@@ -873,7 +873,7 @@ function openTripPicker(t, pid0, day0) {
             : !SUMMER.R.some(r => norm(r.n + " " + (r.c || "")).includes(norm(q))));
     const miss =
       qn.length >= 2 && (none || (!W && !pid))
-        ? `<div class="card" style="margin:10px 0;padding:10px 12px"><div style="font-size:14px;margin-bottom:6px">${none ? "Nie ma „" + esc(qn) + "” w bazie." : "Nie znalazłeś tego, czego szukasz?"}</div><button class="btn pri" id="tcxadd" style="width:100%">＋ Dodaj „${esc(qn)}” jako własne</button><div class="small" style="margin-top:4px;opacity:.7">Trafi do planu jako tekst, bez mapy i pogody. Wyślę je też adminowi jako propozycję nowego miejsca.</div></div>`
+        ? `<div class="card" style="margin:10px 0;padding:10px 12px"><div style="font-size:var(--t15);margin-bottom:6px">${none ? "Nie ma „" + esc(qn) + "” w bazie." : "Nie znalazłeś tego, czego szukasz?"}</div><button class="btn pri" id="tcxadd" style="width:100%">＋ Dodaj „${esc(qn)}” jako własne</button><div class="small" style="margin-top:4px;opacity:.7">Trafi do planu jako tekst, bez mapy i pogody. Wyślę je też adminowi jako propozycję nowego miejsca.</div></div>`
         : "";
     ovBox().innerHTML = `<div class="card" style="max-height:85vh;overflow:auto;width:min(560px,94vw)"><h3>Dodaj ${W ? "ośrodki" : "szlaki"} do: ${esc(t.name || "wyjazdu")}</h3><div class="fld"><label>DODAWAJ DO</label><select id="tpday" class="sel"><option value="0">Do rozplanowania (bez dnia)</option>${Array.from({ length: tripDays(t) }, (_, k) => `<option value="${k + 1}" ${day === k + 1 ? "selected" : ""}>Dzień ${k + 1}${dayDate(t.from, k + 1) ? " · " + dayDate(t.from, k + 1) : ""}</option>`).join("")}</select></div>${inner}${miss}<button class="btn" id="lclose" style="width:100%;margin-top:10px">Gotowe</button></div>`;
     $("lclose").onclick = () => {

@@ -47,7 +47,7 @@ function tnLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
-      "text-size": 10,
+      "text-size": 11,
       "text-offset": [0, 0.9],
       "text-anchor": "top",
       "text-allow-overlap": true,
@@ -254,7 +254,7 @@ function trDraw() {
       id: "tr-n",
       type: "symbol",
       source: "tr",
-      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true },
+      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-allow-overlap": true },
       paint: { "text-color": "#fff" }
     });
   }

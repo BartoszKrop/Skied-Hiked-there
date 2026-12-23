@@ -19,8 +19,8 @@ function accountCard() {
        <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">
        <input id="lpass" class="lin" type="password" autocomplete="current-password" placeholder="hasło (min. 6 znaków)" style="margin-top:8px">
        <div style="display:flex;gap:8px"><button class="btn pri lbtn" id="lin" style="flex:1">Zaloguj</button><button class="btn pri lbtn" id="lup" style="flex:1;display:none">Załóż konto</button></div>
-       <button class="btn lcl" id="lsend" style="margin-top:8px;font-size:13px">Nie pamiętam hasła</button>
-       <button class="btn lcl" id="lsw" type="button" style="margin-top:4px;font-size:13px">Nie masz konta? Załóż konto</button>
+       <button class="btn lcl" id="lsend" style="margin-top:8px;">Nie pamiętam hasła</button>
+       <button class="btn lcl" id="lsw" type="button" style="margin-top:4px;">Nie masz konta? Załóż konto</button>
        <div class="small" id="ltos" style="display:none;margin-top:8px;text-align:center">Zakładając konto akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div><div class="small" id="lmsg" style="margin-top:10px;text-align:center;min-height:16px"></div>
        <div class="small" style="margin-top:6px;text-align:center">Po nicku inni Cię znajdą. E-mail jest używany tylko awaryjnie, do resetu hasła. Jeśli konto jest puste, dołączą do niego dane wpisane w tej przeglądarce.</div></div>`) +
     `</div>`

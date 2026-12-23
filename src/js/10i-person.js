@@ -384,7 +384,7 @@ function pcRender(keep) {
         ? `<div class="pcmw"><div class="seg pcm"><button data-m="w" class="${Wm ? "on" : ""}">${pT("Zima")}</button><button data-m="s" class="${Wm ? "" : "on"}">${pT("Lato")}</button></div></div>`
         : ""; // Zima/Lato zawsze widoczne, poza przewijaną treścią
   const cn = (k, n, l) => `<button class="pcn" data-l="${k}"><b>${n == null ? "–" : n}</b><span>${pT(l)}</span></button>`;
-  el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:17px">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div>${act}</div>
+  el.innerHTML = `<div class="pch"><button class="pcx" id="pcx" aria-label="${esc(tr(PC.stack.length ? "Wróć" : "Zamknij"))}">${PC.stack.length ? "‹" : "✕"}</button>${fAv(u).replace('class="nic na fav"', 'class="nic na fav pcav"')}<div class="nbd"><div class="fnm" style="font-size:var(--t17)">@${esc(u)}${priv ? " " + (IC.lock || "") : ""}</div><div class="tm">${mine ? pT("To Ty") : fm ? pT("obserwuje Cię") : priv ? pT("konto prywatne") : ""}</div></div>${act}</div>
     ${c || mine ? `<div class="pcnt">${cn("followers", nf, "Obserwujący")}${cn("following", ng, "Obserwowani")}</div>` : ""}
     ${seg}<div class="pcb">${body}</div>`;
   if (st0) {

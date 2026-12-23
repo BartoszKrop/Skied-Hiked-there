@@ -72,7 +72,7 @@ function mlRoute() {
       layout: {
         "text-field": ["get", "t"],
         "text-font": ["Noto Sans Regular"],
-        "text-size": 12.5,
+        "text-size": 13,
         "text-offset": [0.9, 0.9],
         "text-anchor": "top-left",
         "text-allow-overlap": true,

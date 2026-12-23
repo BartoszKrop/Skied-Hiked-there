@@ -174,7 +174,7 @@ function aiPlanHtml(P, k) {
       return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${P.mode === "w" ? aiLink("w", r, i.n) : esc(i.n)}${P.mode === "s" ? ` <span class="small">${aiLink(P.mode, r, r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
     })
     .join("");
-  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}${rtFromPlan(P) ? `<button class="btn airt" data-k="${k}" style="width:100%;margin-top:8px">Otwórz w kreatorze trasy</button>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}${rtFromPlan(P) ? `<button class="btn airt" data-k="${k}" style="width:100%;margin-top:8px">Otwórz w kreatorze trasy</button>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;
 }
 function aiAddTrip(P) {
   if (P.tid) return;
@@ -244,7 +244,7 @@ const aiHours = h => (h ? (Math.floor(h) ? Math.floor(h) + " h " : "") + (Math.r
 function aiRouteHtml(R, k) {
   const r = byIdS[R.rid],
     rows = R.keys.map((key, i) => `<div style="padding:2px 0">${i + 1}. ${esc(((rtFind(r, key) || {}).n || "").replace(/\s*\([^)]*\)/g, ""))}</div>`).join("");
-  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${esc(R.name)}</b><div class="small">${esc(r.n)}${R.hours ? " · ok. " + esc(aiHours(R.hours)) : ""}</div>${rows}${R.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(R.skipped.join(", "))}</div>` : ""}<button class="btn pri airv" data-k="${k}" style="width:100%;margin-top:8px">Pokaż trasę na mapie</button></div>`;
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2)"><b>${esc(R.name)}</b><div class="small">${esc(r.n)}${R.hours ? " · ok. " + esc(aiHours(R.hours)) : ""}</div>${rows}${R.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(R.skipped.join(", "))}</div>` : ""}<button class="btn pri airv" data-k="${k}" style="width:100%;margin-top:8px">Pokaż trasę na mapie</button></div>`;
 }
 function aiShowRoute(R) {
   const r = byIdS[R.rid];
@@ -277,7 +277,7 @@ function aiVisitHtml(V, k) {
         return `<div style="padding:3px 0">${aiLink(V.mode, r, r.n)}${x.hi >= 0 ? ` – ${esc(r.hikes[x.hi].n)}` : ""}<div class="small">${esc(info)}</div></div>`;
       })
       .join("");
-  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)"><b>${W ? "Wizyta na nartach" : "Wizyta w górach"}</b>${rows}${V.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(V.skipped.join(", "))}</div>` : ""}${V.items.length ? `<button class="btn pri aivis" data-k="${k}" style="width:100%;margin-top:8px"${V.done ? " disabled" : ""}>${V.done ? "✓ Zapisano" : "Zapisz wizytę"}</button>` : ""}</div>`;
+  return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2)"><b>${W ? "Wizyta na nartach" : "Wizyta w górach"}</b>${rows}${V.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(V.skipped.join(", "))}</div>` : ""}${V.items.length ? `<button class="btn pri aivis" data-k="${k}" style="width:100%;margin-top:8px"${V.done ? " disabled" : ""}>${V.done ? "✓ Zapisano" : "Zapisz wizytę"}</button>` : ""}</div>`;
 }
 function aiSaveVisit(V) {
   if (V.done || RO) return;
@@ -313,7 +313,7 @@ function aiSaveVisit(V) {
 }
 // nazwy miejsc w odpowiedzi: model pisze [[n:Nazwa|tekst]] (narty) lub [[s:Nazwa|tekst]] (szlaki)
 const aiLink = (m, r, t) =>
-  `<button type="button" class="aiplace" data-m="${m}" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;color:var(--accent);text-decoration:underline">${esc(t)}</button>`;
+  `<button type="button" class="aiplace" data-m="${m}" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;color:var(--acctx);text-decoration:underline">${esc(t)}</button>`;
 function aiRich(t) {
   return esc(t).replace(/\[\[(?:([ns]):)?([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, m, name, shown) => {
     const un = x =>
@@ -362,7 +362,7 @@ function aiDraw() {
   const box = $("ailog");
   if (!box) return;
   const bubble = (t, me) =>
-    `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${me ? esc(t) : aiRich(t)}</div>`;
+    `<div style="align-self:${me ? "flex-end" : "flex-start"};max-width:85%;padding:8px 12px;border-radius:var(--r2);border:1px solid var(--line);background:${me ? "var(--accentbg)" : "var(--bg2)"};white-space:pre-wrap">${me ? esc(t) : aiRich(t)}</div>`;
   box.innerHTML =
     AI.chat
       .map(

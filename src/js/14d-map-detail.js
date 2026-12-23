@@ -652,7 +652,7 @@ function hkClean(st) {
     else if (village) l.minzoom = 10; /* zimą miejscowości przy ośrodku od razu: wiadomo, po której stronie jest która */
     if (MODE === "w" && !village) l.minzoom = 9;
     l.paint = { ...l.paint, "text-color": "#8a8578", "text-opacity": 0.85 };
-    l.layout = { ...l.layout, "text-size": MODE === "w" ? 12 : 11 };
+    l.layout = { ...l.layout, "text-size": 11 };
     delete l.layout["icon-image"];
   });
   /* ścieżki w terenie o ok. dwa stopnie wcześniej niż w gotowym stylu (tam od 14) */
@@ -754,7 +754,7 @@ function hkLayers() {
       "symbol-sort-key": ["match", ["get", "s"], "", 2, "p", 1, 0],
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
-      "text-size": 10.5,
+      "text-size": 11,
       "text-variable-anchor": ["top", "bottom", "left", "right"],
       "text-radial-offset": 0.8,
       "text-padding": 1,

@@ -207,7 +207,7 @@ async function mlStyle() {
         layout: {
           "text-field": ["coalesce", ["get", "name:" + (LANG === "pl" ? "pl" : LANG)], ["get", "name:latin"], ["get", "name"]],
           "text-font": F,
-          "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 10, 12],
+          "text-size": 11,
           "text-max-width": 8
         },
         paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2, "text-opacity": 0.8 }
@@ -222,7 +222,7 @@ async function mlStyle() {
         layout: {
           "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
           "text-font": ["Noto Sans Italic"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 2.5, 9.5, 5, 10.5, 8, 12, 12, 13.5],
+          "text-size": ["step", ["zoom"], 11, 8, 13],
           "text-letter-spacing": 0.04,
           "text-max-width": 7,
           "text-padding": 1,
@@ -241,7 +241,7 @@ async function mlStyle() {
           "symbol-placement": "line-center",
           "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
           "text-font": ["Noto Sans Italic"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 2.5, 9.5, 5, 10.5, 8, 12, 12, 13.5],
+          "text-size": ["step", ["zoom"], 11, 8, 13],
           "text-letter-spacing": 0.04,
           "text-max-width": 7,
           "text-padding": 1,
@@ -255,7 +255,7 @@ async function mlStyle() {
         source: "omt",
         "source-layer": "mountain_peak",
         minzoom: 12.5,
-        layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]], "text-font": F, "text-size": 10.5, "text-offset": [0, 0.6] },
+        layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]], "text-font": F, "text-size": 11, "text-offset": [0, 0.6] },
         paint: { "text-color": C.lab, "text-halo-color": C.halo, "text-halo-width": 1.2 }
       },
       {
@@ -354,7 +354,7 @@ function mlLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 6.6, 9, 11, 10.5],
+      "text-size": 11,
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 0.9,
       "text-padding": 3,
@@ -371,7 +371,7 @@ function mlLayers() {
     layout: {
       "text-field": ["get", "n"],
       "text-font": F,
-      "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 9.5, 10, 11],
+      "text-size": 11,
       "text-variable-anchor": ["bottom", "top", "right", "left"],
       "text-radial-offset": 1,
       "text-padding": 3,

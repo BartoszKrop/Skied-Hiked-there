@@ -546,7 +546,7 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" style="padding:4px 10px;font-size:12px">${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" style="padding:4px 10px;font-size:12px">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
+      : `<div class="sect${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" >${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" >${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
@@ -615,7 +615,7 @@ function renderSheet0() {
       )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
     ${(() => {
       const t = (LANG === "en" && DS_EN[r.id]) || descTr(r.ds);
-      return t ? `<div style="margin:10px 2px 2px;font-size:13px;line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
+      return t ? `<div style="margin:10px 2px 2px;font-size:var(--t13);line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
     })()}
     <div class="tiles${W && pisteTile(r) ? " hasd" : ""}">${t1}${t2}${
       W && r.e
@@ -1953,6 +1953,6 @@ function fitTitle() {
       max = h.getBoundingClientRect().right + 1;
     return [...g.getClientRects()].some(x => x.right > max || (br && x.right > br.left - 6 && x.left < br.right && x.bottom > br.top && x.top < br.bottom));
   };
-  while (size > 22 && bad()) h.style.fontSize = (size -= 1) + "px";
+  for (const t of [30, 22, 17]) if (t < size && bad()) h.style.fontSize = (size = t) + "px"; // tylko rozmiary ze skali
 }
 new MutationObserver(() => requestAnimationFrame(fitTitle)).observe(document.getElementById("sheet"), { childList: true });

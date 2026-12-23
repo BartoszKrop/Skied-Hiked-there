@@ -160,17 +160,17 @@ function classicCard(r) {
   const stars = q("#sstars");
   if (stars) stars.closest(".fld").classList.add("clrate");
 }
-/* nazwa zajmuje zawsze podobne miejsce: jedna linia (do 44px), bardzo długa — dwie mniejsze */
+/* nazwa zajmuje zawsze podobne miejsce: jedna linia (38, 30 albo 22 px ze skali), bardzo długa — dwie mniejsze */
 function fitName(h) {
   const fit = () => {
     if (!h.clientWidth) return;
     h.style.whiteSpace = "nowrap";
-    h.style.fontSize = "44px";
-    let px = Math.floor((44 * h.clientWidth) / Math.max(h.scrollWidth, h.clientWidth));
-    if (px < 28) {
+    h.style.fontSize = "38px";
+    let px = Math.floor((38 * h.clientWidth) / Math.max(h.scrollWidth, h.clientWidth));
+    if (px < 30) {
       h.style.whiteSpace = "normal";
-      px = 24;
-    }
+      px = 22;
+    } else px = px < 38 ? 30 : 38;
     h.style.fontSize = px + "px";
   };
   fit();

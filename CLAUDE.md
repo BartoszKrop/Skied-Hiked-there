@@ -8,7 +8,7 @@ Strona statyczna, deploy z gałęzi `main`. Źródła w `src/`; `index.html`, `s
 3. Edytuj tylko `src/`. Zmiany hurtowe jednym skryptem pythona.
 4. Opublikuj jednym poleceniem: `tools/ship.sh "opis zmiany"` (format, podbicie `APPV`, build, test zima+lato, commit, push). Nie buduj i nie testuj po każdej edycji.
 5. Po `ship.sh` nie czytaj diffów ani nie sprawdzaj ponownie. Odpowiedź dla właściciela: 1–3 zdania.
-6. Bez subagentów, zrzutów ekranu tylko gdy zmienia się wygląd (jeden, wycięty fragment).
+6. Bez subagentów, zrzutów ekranu tylko gdy zmienia się wygląd (`tools/ekrany.py`, tylko zmienione ekrany).
 
 ## Zasady
 - Zmieniaj tylko to, o co poproszono; wyglądu i zachowania innych miejsc nie ruszaj.
@@ -27,7 +27,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - `10-share-social`, `10b-social` znajomi, `10c-widgets`, `10d-settings-tour`, `10e-opinions`, `10f-places-admin`, `10g-account-stats` konto i `renderStats`, `10h-health-import`, `10i-person`, `10j-db-import`, `10k-ai`/`10k-import-edit`, `10l-google`/`10l-merge`; `07b-recommend`, `09b-crowns`
 - `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass` · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie) · `15-tabs-mode`
 - `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` przycisk i skróty, `16e` wyjścia, `16f` kafelki, `16g` paragon · `17-app-init`
-- `src/app.css` style, `src/index.html` znaczniki, `src/sw.js` service worker.
+- `src/app.css` style (rozmiary, rogi i kolory tylko ze zmiennych, wzorce na końcu pliku: `docs/ui.md`), `src/index.html` znaczniki, `src/sw.js` service worker.
 
 ## Dane i teksty
 - `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`). **Zmieniając nazwę szlaku, ustaw `on` = stara nazwa** (klucz pinezek, edycji, list i wyjazdów); nie usuwaj wpisów (oceny po indeksie), ukrywaj `del:true`.

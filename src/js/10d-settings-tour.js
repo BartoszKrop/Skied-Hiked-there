@@ -14,20 +14,20 @@ function instSettingsHtml() {
 /* kolor przycisków do wyboru: osobne palety zimy i lata, każdy kolor ma własny odcień dla trybu jasnego i ciemnego [klucz, nazwa, jasny, ciemny] (localStorage skibeen.acc.w/s) */
 const ACCM = {
   w: [
-    ["", "Błękit", ["#2f93ea", "#2b63c4"], ["#6fd0ff", "#4f8ef7"]],
-    ["ice", "Lodowiec", ["#0f8fb3", "#0b6f93"], ["#7fe3ee", "#39b8d2"]],
+    ["", "Błękit", ["#1a73cf", "#2457b8"], ["#6fd0ff", "#4f8ef7"]],
+    ["ice", "Lodowiec", ["#097d9b", "#0b6f93"], ["#7fe3ee", "#39b8d2"]],
     ["pine", "Świerk", ["#23806b", "#176253"], ["#7adbbd", "#42ad92"]],
     ["navy", "Granat", ["#3a55a8", "#283d82"], ["#9db1ff", "#6c85e4"]],
-    ["dawn", "Zorza", ["#c2527a", "#9d3a61"], ["#ffa3c0", "#e07795"]],
+    ["dawn", "Zorza", ["#ba4e74", "#9d3a61"], ["#ffa3c0", "#e07795"]],
     ["plum", "Fiolet", ["#7559b6", "#584197"], ["#bda8ff", "#9179e4"]]
   ],
   s: [
-    ["", "Ziemia", ["#c59a6e", "#a8774d"], ["#dcb48a", "#ab7a52"]],
-    ["green", "Las", ["#528459", "#3b6643"], ["#a3d29c", "#71a971"]],
-    ["moss", "Mech", ["#858541", "#676731"], ["#cccc80", "#a3a358"]],
-    ["clay", "Terakota", ["#bd6c4d", "#9e5238"], ["#eda78a", "#c9775b"]],
-    ["honey", "Miód", ["#bb8c31", "#9a7121"], ["#eec76f", "#c99d41"]],
-    ["lake", "Jezioro", ["#3f838a", "#2e666d"], ["#92d0d3", "#5fa5ab"]]
+    ["", "Ziemia", ["#94623a", "#7d5130"], ["#dcb48a", "#ab7a52"]],
+    ["green", "Las", ["#4e7e55", "#3b6643"], ["#a3d29c", "#71a971"]],
+    ["moss", "Mech", ["#767637", "#676731"], ["#cccc80", "#a3a358"]],
+    ["clay", "Terakota", ["#a95f43", "#9e5238"], ["#eda78a", "#c9775b"]],
+    ["honey", "Miód", ["#906b26", "#9a7121"], ["#eec76f", "#c99d41"]],
+    ["lake", "Jezioro", ["#3b7d84", "#2e666d"], ["#92d0d3", "#5fa5ab"]]
   ]
 };
 const accKey = () => {
@@ -554,7 +554,7 @@ function startTour(force) {
       if (card._t !== t) {
         card._t = t;
         card._sig = null;
-        card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${typeof t.t === "function" ? t.t() : t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:14px">${tr(typeof t.x === "function" ? t.x() : t.x)}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? t.btn || "Zaczynamy" : "Dalej"}</button></div><div class="tarrow"></div>`;
+        card.innerHTML = `<div class="small" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center"><span>${i + 1} / ${STEPS.length}</span>${last ? "" : '<button id="tskip" style="background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:0 0 0 12px">Pomiń</button>'}</div><h3 style="margin:0 0 6px">${typeof t.t === "function" ? t.t() : t.t}</h3><p style="color:var(--mute);margin:0 0 14px;line-height:1.45;font-size:var(--t15)">${tr(typeof t.x === "function" ? t.x() : t.x)}</p><div style="display:flex;gap:8px">${i ? '<button class="btn" id="tourback" style="flex:1">Wstecz</button>' : ""}<button class="btn pri" id="tnext" style="flex:2">${last ? t.btn || "Zaczynamy" : "Dalej"}</button></div><div class="tarrow"></div>`;
         {
           const sk = $("tskip");
           if (sk) sk.onclick = end;

@@ -52,11 +52,11 @@ function outCard(o) {
     nm = outTitle(o),
     fl = p && p.c ? flag(p.c.split(",")[0]) : "";
   let act;
-  if (o.mine) act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Zarządzaj</button>`;
-  else if (o.my_status === "joined") act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="open">Czat i szczegóły</button>`;
+  if (o.mine) act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Zarządzaj</button>`;
+  else if (o.my_status === "joined") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Czat i szczegóły</button>`;
   else if (o.my_status === "requested") act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="open">Prośba wysłana</button>`;
   else if (o.join_mode === "open" && o.cnt >= o.lim) act = `<span class="small">Komplet</span>`;
-  else act = `<button class="btn sm pri" data-o="${esc(o.id)}" data-a="join">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>`;
+  else act = `<button class="btn sm" data-o="${esc(o.id)}" data-a="join">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>`;
   return `<div class="card"><h3>${fl} ${esc(nm)}</h3><div class="sub">${esc(outWhere(o) ? outWhere(o) + " · " : "")}${esc(outDate(o.day))} · @${esc(o.owner_name)} · ${o.cnt}/${o.lim} osób · ${o.join_mode === "open" ? "otwarte" : "na zatwierdzenie"}</div>${o.descr ? `<div style="margin-bottom:10px">${esc(o.descr)}</div>` : ""}<div style="display:flex;gap:8px;align-items:center">${act}</div></div>`;
 }
 function renderOutings() {
