@@ -17,7 +17,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Karta miejsca, szlaki, oceny | `11-sheet`: `openSheet`, `renderSheet0`, `hikeOps`, `catHtml` · edycja wizyt: `11b-edit-dlg` |
 | Lista, filtry, sortowanie | `06-list`: `renderList`, `initListControls`, `matchR` |
 | Mapy | `12-map` (SVG), `13-map-terrain`, `14-map-maplibre` (MapLibre), `14b` trasy, `14c` ślad |
-| Statystyki | `10g`: `renderStats` (Staty → Moje) · `09c-staty`: góry `stMountain`, Staty → Rankingi `renderRank`/`rkData` · tier lista `07-ranking` |
+| Statystyki | `10g`: `renderStats` (Staty → Moje) · `09c-staty`: góry `stMountain`, Staty → Rankingi `renderRank`/`rkData` · zakładka Tier lista `07-ranking` (`renderTiers`) |
 | Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
 | Dolny pasek, zakładki, tryb zima/lato | `15-tabs-mode`: `NAVG`, `show`, `setMode` · plus: `16d` `fabActs` |

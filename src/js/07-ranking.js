@@ -23,7 +23,7 @@ function tierItems() {
   if (MODE === "w")
     return R.filter(r => isVis(r.id) && inReg(r))
       .sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)
-      .map(r => ({ id: r.id, t: visits[r.id].t, name: esc(r.n), html: esc(r.n) }));
+      .map(r => ({ id: r.id, t: visits[r.id].t, html: esc(r.n) }));
   const L = [];
   R.forEach(r => {
     const v = visits[r.id];
@@ -35,7 +35,6 @@ function tierItems() {
         hi: i,
         t: (v.ht && v.ht[i]) || "",
         s: (v.hr && v.hr[i]) || 0,
-        name: esc(h.n),
         html: `${esc(h.n)} <span class="small">${esc(r.n)}</span>`
       });
     });
@@ -69,30 +68,17 @@ function renderTiers() {
     .join("")}</div><div class="tierhome"><select class="sel" data-az id="tierhome" aria-label="${tr("Twój kraj")}">${ccs
     .map(c => `<option value="${c}" data-short="${flag(c)}"${c === home ? " selected" : ""}>${flag(c)} ${esc(tr(cname(c)))}</option>`)
     .join("")}</select></div></div>`;
-  /* zwinięta: same wiersze z nazwami; „Ułóż” otwiera układanie. Cudzy ranking zawsze w pełnym widoku, tylko do czytania */
-  const any = R.some(r => {
-      const v = visits[r.id];
-      return W ? isVis(r.id) : !!(v && v.done && (r.hikes || []).some((h, i) => !h.del && !isLink(h) && v.done[i]));
-    }),
-    edit = RO || stTierEdit;
-  const mini =
-    TIERS.map(([t, c]) => {
-      const a = vis.filter(x => x.t === t);
-      return a.length ? `<div class="tmini"><b style="background:${c}">${t}</b><span>${a.map(x => x.name).join(", ")}</span></div>` : "";
-    }).join("") +
-    (none.length ? `<div class="tmini"><span>Do ułożenia · ${none.length}</span></div>` : vis.length ? "" : `<div class="tmini"><span>–</span></div>`);
-  const list =
-    any || RO
-      ? `<div class="st-h"><h2 class="st-t">${RO ? "Tier lista" : "Moja tier lista"}</h2>${RO ? "" : `<button type="button" class="btn" data-tedit aria-expanded="${stTierEdit}">${stTierEdit ? "Gotowe" : "Ułóż"}</button>`}</div>` +
-        reg +
-        (edit
-          ? rows +
-            (vis.length && !RO /* cudzy ranking: tylko to, co właściciel sam ułożył */
-              ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
-              : "")
-          : mini)
-      : "";
-  $("tiers").innerHTML = list + wish + recHtml();
+  $("tiers").innerHTML =
+    reg +
+    (RO || vis.length
+      ? ""
+      : `<div class="empty">${W ? 'Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.' : 'Oznacz kilka szlaków jako "Byłem", a potem ułożysz je tutaj w tier listę.'}</div>`) +
+    rows +
+    (vis.length && !RO /* cudzy ranking: tylko to, co właściciel sam ułożył */
+      ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
+      : "") +
+    wish +
+    recHtml();
   bindRec();
 }
 (function () {
@@ -219,14 +205,6 @@ function renderTiers() {
     e => {
       if (host._swallow) {
         e.stopPropagation();
-        return;
-      }
-      if (e.target.closest("[data-tedit]")) {
-        stTierEdit = !stTierEdit;
-        const v = $("v-statystyki"),
-          y = v.scrollTop;
-        renderTiers();
-        v.scrollTop = y;
         return;
       }
       const g = e.target.closest("[data-reg]");

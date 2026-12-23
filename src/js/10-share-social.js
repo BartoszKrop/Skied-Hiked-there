@@ -489,7 +489,7 @@ function shareCanvasBase(kind, per) {
     if (!any) {
       c.fillStyle = "#cdd8ee";
       c.font = `500 30px ${F}`;
-      c.fillText(tr("Ułóż miejsca w zakładce Ranking, a pojawią się tutaj."), 60, 420);
+      c.fillText(tr("Ułóż miejsca w zakładce Tier lista, a pojawią się tutaj."), 60, 420);
     } else
       rows.forEach((row, i) => {
         const y0 = 350 + i * 190;

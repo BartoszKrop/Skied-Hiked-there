@@ -59,8 +59,9 @@
   sync();
 }
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
-const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia"], znajomi: ["znajomi"], staty: ["statystyki", "ranking"] };
-const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "mapa";
+/* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
+const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia"], tier: ["tier"], staty: ["statystyki", "ranking"] };
+const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "";
 /* górka zaznaczająca wybraną zakładkę */
 function navPill(anim) {
   const nv = $("nav");
@@ -94,9 +95,10 @@ function show(t) {
     if (MODE === "w") renderStats();
   }
   if (NAVG[t]) t = NAVG[t][0];
-  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "znajomi"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO)) t = "mapa";
+  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "tier", "znajomi"].includes(t) || ((t === "wyjazdy" || t === "wyjscia") && RO))
+    t = "mapa";
   {
-    const ord = Object.values(NAVG).flat(),
+    const ord = [...Object.values(NAVG).flat(), "znajomi"],
       np = ord.indexOf(t),
       pp = ord.indexOf(show._t);
     const same = !!show._t && show._t !== t && navOf(t) === navOf(show._t) && t !== "lista" && t !== "mapa";
@@ -130,6 +132,8 @@ function show(t) {
     }
   }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === navOf(t)));
+  $("frbtn").classList.toggle("on", t === "znajomi");
+  $("frbtn").setAttribute("aria-pressed", t === "znajomi");
   navPill(true);
   try {
     if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash)) history.replaceState(null, "", "#" + t);

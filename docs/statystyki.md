@@ -6,16 +6,19 @@
   `stats()` (`04-logic.js`) zwraca `km` = suma km z wizyt (`kmSki`), a bez nich suma km tras ośrodków;
   ten sam wybór w kafelku nagłówka i na obrazkach (`periodData`); tłumaczenia: `tr()`, `I18N`, `I18P`.
 
-## Staty → Moje (`#v-statystyki`: `#stats`, `#tiers`, `#statfoot`)
+## Tier lista (dolny pasek, `#v-tier`: `#tiers`)
+- Zawsze rozłożona do układania (cudzy profil tylko do czytania), pod nią lista życzeń i „Gdzie jechać dalej”.
+
+## Staty → Moje (`#v-statystyki`: `#stats`, `#statfoot`)
 - Góry na górze (`stMountain`, `granSvg`): zimą szczyt = sezon, wysokość = dni na nartach; gdy nikt dni nie wpisał – liczba ośrodków (sezon bez dni wśród sezonów z dniami: wysokość = ośrodki, podpis „3 ośr.”). Latem szczyt = rok, wysokość = odhaczone szlaki (bez żadnych szlaków: miejsca). Liczba zawsze nad szczytem; przy wielu sezonach góry przewija się w bok (min. 58 px na szczyt). Stuknięcie wybiera sezon (`STSEL`).
   Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.
   Szlak liczy się w roku z daty (`hd`), bez daty tylko gdy wszystkie pobyty w miejscu są z jednego roku (inaczej „Szlaki bez daty · N”).
 - Pod górami: liczby sezonu (ośrodki, wyjazdy, km, km dziennie; latem miejsca, szlaki, km), miejsca sezonu (zimą odcisk i pobyty, latem rysunek ze szlaków), „Pokaż na mapie” (zima), „Udostępnij” na górach (tylko zimą: obraz sezonu; lato ukryte do przerobienia).
-- „Od początku” (dawne kafelki), zwinięte „Moje rankingi” (`RKOPEN.mine`), tier lista (zwinięta, „Ułóż” = `stTierEdit`; cudzy profil zawsze w pełnym widoku), lista życzeń, „Gdzie jechać dalej”, źródła danych (`#statfoot` w `src/index.html`).
+- „Od początku” (dawne kafelki), zwinięte „Moje rankingi” (`RKOPEN.mine`), źródła danych (`#statfoot` w `src/index.html`).
 
 ## Staty → Rankingi (`#comrank`, `09c-staty.js`, `renderRank`)
 - Podium = trzy szczyty; przełącznik Najlepsze / Popularne / Planowane / Trasy (tylko zima: ulubione trasy `get_run_favs`), pozostałe rankingi pod strzałką (`#rkx`): najwięcej ocen, km jednego dnia, polskie, a latem też ocen szlaków i szarlotki (`rkKinds`).
   Latem „Popularne” i „Planowane” mają przełącznik Szlaki (domyślnie) / Miejsca (`comKind`). Ptaszek = tu byłeś. Pod spodem „Wśród znajomych” (zimą ośrodki, latem szlaki, z `FRD`).
   Na cudzym profilu bez ptaszków i porównania.
 - Kolekcje lato (`09b-crowns.js`, w „Moich rankingach”, wspólne `crownCard`): `kbpCard` – Korona Beskidów Polskich PTT (`KBP`, 9 szczytów z `KGP`), `kttCard` – Turystyczna Korona Tatr PTT (`KTT`, 60 pozycji PL+SK, pusta lista szlaków = „brak szlaku w bazie”, Orla Perć i pętle Czerwonych Wierchów zaliczają swoje szczyty), `kgpCard` – Korona Gór Polski (lista `KGP`: szczyt → szlaki `[hub, nazwa]`, zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw `KGP`); `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.
-- „Gdzie jechać dalej” (`07b-recommend.js`, dół zakładki Ranking, pod tierami i listą życzeń, tylko zima, kraje `REC_CC`): przewidywana ocena = 3,5 + wagi wszystkich×cechy i efekt ośrodka z ocen społeczności (`recBase`) + własne wagi×cechy i podobieństwo (`REC_W`) z tierów (najmocniej)/gwiazdek/„Byłem” (najsłabiej) (jedna regresja grzbietowa; cechy `recFeat`: km, wysokość, udział łatwych i czarnych tras; siła `REC_P`, `REC_L`, `recNoise`; plus `REC_CT` za kraj, w którym ktoś był), pod nazwą kraj, km, wysokość, trasy wg trudności (gdy jest `d`) i ocena użytkowników; prognozy nie pokazujemy; siły wag z ocen ważności właściciela, bez limitu na region; przy <3 lubianych pole dodawania ulubionych jako „Byłem”.
+- „Gdzie jechać dalej” (`07b-recommend.js`, dół zakładki Tier lista, pod tierami i listą życzeń, tylko zima, kraje `REC_CC`): przewidywana ocena = 3,5 + wagi wszystkich×cechy i efekt ośrodka z ocen społeczności (`recBase`) + własne wagi×cechy i podobieństwo (`REC_W`) z tierów (najmocniej)/gwiazdek/„Byłem” (najsłabiej) (jedna regresja grzbietowa; cechy `recFeat`: km, wysokość, udział łatwych i czarnych tras; siła `REC_P`, `REC_L`, `recNoise`; plus `REC_CT` za kraj, w którym ktoś był), pod nazwą kraj, km, wysokość, trasy wg trudności (gdy jest `d`) i ocena użytkowników; prognozy nie pokazujemy; siły wag z ocen ważności właściciela, bez limitu na region; przy <3 lubianych pole dodawania ulubionych jako „Byłem”.

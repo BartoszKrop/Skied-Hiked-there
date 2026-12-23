@@ -2,13 +2,13 @@
 
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
   w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
-  Znajomi to zakładka dolnego paska (`#v-znajomi`, `renderFriends` w `10g`; `openFriends()` przełącza na nią) (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj);
+  Znajomi otwiera przycisk w nagłówku (`#frbtn`; ekran `#v-znajomi`, `renderFriends` w `10g`; `openFriends()` przełącza na nią) (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj);
   Zaproszenie to jeden niski wiersz `.finv` z ✓/✕ (kilka: „N nowych zaproszeń”, `SOC.invOpen`); wiersze obserwowanych bez przycisków (przestaje się obserwować w karcie osoby, `pcFollow`); pod listą `#fmap` włącza tryb znajomi (`setView("f")`) i przechodzi na mapę.
   na górze sekcja „Nowe” z prośbami o obserwowanie (Akceptuj/Odrzuć) i nowymi obserwującymi (`SOC.newFol` z nieprzeczytanych powiadomień `follow` i kliknięcia powiadomienia;
   „Obserwuj też”; `socNew`), czyszczona przy wyjściu z zakładki w `show`;
   sekcja „Możesz znać” (`sugHtml`, `SOC.sug`, RPC `suggest_friends` z `social17.sql`, max 8): tylko wspólny wyjazd, wspólne wyjście albo obserwowani przez obserwowanych (pośrednik obserwujący ponad 150 osób się nie liczy);
   celowo bez „te same ośrodki” i bez samych obserwujących mnie, żeby nie polecać obcych;
-  plakietka z liczbą `#fbdg` na przycisku Znajomi dolnego paska (`updFbdg`, wołana z `updateBell`);
+  plakietka z liczbą `#fbdg` na przycisku Znajomi w nagłówku (`updFbdg`, wołana z `updateBell`);
   powiadomienie `follow`/`friend_ok` otwiera ten ekran od góry;
   `frLow()` w `03-state.js` = wszyscy obserwowani, używane do rozdzielania opinii znajomych od reszty), `10c-widgets` (dropdowny, `dlgBox`, wybór daty), `10d-settings-tour` (Ustawienia, wycieczka), `10e-opinions` (`RATE`, `RATEH`, opinie), `10f-places-admin` (zgłoszenia, edycja miejsc, panel admina), `10g-account-stats` (konto, `renderStats`, zgłoszenie błędu).
   `10i-person` (karta osoby `openPerson(nick)`: okno `#pcbg/#pc`: jeden przewijany widok bez zakładek, na górze mapa (`drawMapPanel` na canvasie, ciemny podkład, ląd z własnego `countries.json` przez `pcLandLoad`, więc działa bez CDN; klik w mapę lub „Pełny profil” = `openProfile`), pod nią pasek statystyk i lista (zimą „Ośrodki” wg oceny osoby, latem „Miejsca” z rozwijanymi szlakami; bez flag, krajów i „Najwięcej…”) (`pcCalc` liczy z cudzych wizyt bez ruszania globalnych `visits`/`R`), licznikami i listami Obserwujący/Obserwowani oraz przyciskiem obserwowania;

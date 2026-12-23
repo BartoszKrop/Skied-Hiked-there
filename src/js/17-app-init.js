@@ -293,6 +293,11 @@ if (PLINK) {
 try {
   if (localStorage.getItem(LSM) !== "w") setMode("s");
 } catch (e) {}
+$("frbtn").onclick = () => {
+  if (show._t !== "znajomi" || SOC.ov || SETBK) return openFriends();
+  if (history.state && history.state.fr) history.back();
+  else show(openFriends.from || "mapa");
+};
 document.querySelector('#nav button[data-t="plany"]').style.display = RO ? "none" : "";
 initStore();
 if (!authPending) markApply();

@@ -1,5 +1,5 @@
 /* === konto, znajomi (overlay), podsumowania/statystyki, zgłoszenie błędu, analityka === */
-/* zakładka „Znajomi”; top === true: od góry (zmiana zakładki), inaczej zachowaj przewinięcie */
+/* ekran „Znajomi” (przycisk #frbtn w nagłówku); top === true: od góry (zmiana zakładki), inaczej zachowaj przewinięcie */
 function renderFriends(top) {
   const v = $("v-znajomi"),
     st = v.scrollTop;
@@ -7,8 +7,16 @@ function renderFriends(top) {
   bindFriends();
   v.scrollTop = top === true ? 0 : st;
 }
+/* osobny wpis w historii: „wstecz” i drugie stuknięcie w przycisk wracają na poprzedni ekran (hashchange w 15) */
 function openFriends() {
+  const from = show._t;
   leaveAccount();
+  if (from !== "znajomi") {
+    openFriends.from = from;
+    try {
+      if (!RO) history.pushState({ fr: 1 }, "", "#znajomi");
+    } catch (e) {}
+  }
   show("znajomi");
   $("v-znajomi").scrollTop = 0;
 }

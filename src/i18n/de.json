@@ -236,7 +236,7 @@
 "Brak wizyt w tym okresie.":"Keine Besuche in diesem Zeitraum.",
 "Brak miejsc w tym okresie.":"Keine Orte in diesem Zeitraum.",
 "Oznacz miejsca, a pojawią się tutaj na mapie.":"Markiere Orte, dann erscheinen sie hier auf der Karte.",
-"Ułóż miejsca w zakładce Ranking, a pojawią się tutaj.":"Ordne Orte im Tab Rangliste ein, dann erscheinen sie hier.",
+"Ułóż miejsca w zakładce Tier lista, a pojawią się tutaj.":"Ordne Orte im Tab Tier-Liste ein, dann erscheinen sie hier.",
 "więcej":"weitere",
 "bez roku":"ohne Jahr",
 "To nie wygląda na poprawne dane.":"Das sieht nicht nach gültigen Daten aus.",
@@ -1784,4 +1784,6 @@
 "Zimą":"Winter",
 "Latem":"Sommer",
 "na nartach":"auf Skiern",
-"na szlaku":"beim Wandern"}
+"na szlaku":"beim Wandern",
+"Przeciągnij przebyte szlaki do poziomów od S do D.":"Ziehe deine gegangenen Wege in die Stufen S bis D.",
+"Przeciągnij odwiedzone ośrodki do poziomów od S do D.":"Ziehe deine besuchten Skigebiete in die Stufen S bis D."}

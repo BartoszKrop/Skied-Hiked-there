@@ -1,7 +1,6 @@
 /* ===== Staty: „Moje” – góry sezonów (dane składa renderStats w 10g), „Rankingi” – podium i ranking społeczności ===== */
 const STSEL = { w: null, s: null }; /* wybrany sezon (zima) / rok (lato); null = najnowszy */
 let STM = null; /* dane gór i przycisków z ostatniego renderStats */
-let stTierEdit = false; /* tier lista rozwinięta do układania */
 const STX = {}; /* przewinięcie gór w bok, osobno zima i lato */
 const RKSEL = { w: "cr", s: "ch" }; /* wybrany ranking społeczności */
 let comKind = { cv: "h", cp: "h" }; /* lato, „Popularne” i „Planowane”: h = szlaki (domyślnie), p = miejsca */

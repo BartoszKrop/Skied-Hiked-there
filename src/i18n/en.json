@@ -236,7 +236,7 @@
 "Brak wizyt w tym okresie.":"No visits in this period.",
 "Brak miejsc w tym okresie.":"No places in this period.",
 "Oznacz miejsca, a pojawią się tutaj na mapie.":"Mark places and they will appear here on the map.",
-"Ułóż miejsca w zakładce Ranking, a pojawią się tutaj.":"Rank places in the Ranking tab and they will appear here.",
+"Ułóż miejsca w zakładce Tier lista, a pojawią się tutaj.":"Rank places in the Tier list tab and they will appear here.",
 "więcej":"more",
 "bez roku":"no year",
 "To nie wygląda na poprawne dane.":"That doesn't look like valid data.",
@@ -1792,4 +1792,6 @@
 "Zimą":"Winter",
 "Latem":"Summer",
 "na nartach":"on skis",
-"na szlaku":"on the trail"}
+"na szlaku":"on the trail",
+"Przeciągnij przebyte szlaki do poziomów od S do D.":"Drag the trails you have done into tiers S to D.",
+"Przeciągnij odwiedzone ośrodki do poziomów od S do D.":"Drag the resorts you have visited into tiers S to D."}

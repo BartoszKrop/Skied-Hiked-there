@@ -344,11 +344,12 @@ const TOUR = [
         : "Wyjście to jednodniowy wypad w wybrane miejsce. Tworzysz własne albo znajdujesz cudze i dołączasz od razu lub po akceptacji organizatora. Jest czat i punkt zbiórki."
   },
   {
-    v: "znajomi",
-    s: '#nav button[data-t="znajomi"]',
-    t: "Znajomi",
-    x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi."
+    v: "tier",
+    s: '#nav button[data-t="tier"]',
+    t: "Tier lista",
+    x: () => (MODE === "s" ? "Przeciągnij przebyte szlaki do poziomów od S do D." : "Przeciągnij odwiedzone ośrodki do poziomów od S do D.")
   },
+  { v: "mapa", s: "#frbtn", t: "Znajomi", x: "Dodaj znajomych po nicku. Dzięki temu działa tryb znajomi, a w wyjazdach możesz planować razem z nimi." },
   { v: "statystyki", s: '#nav button[data-t="staty"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś." },
   {
     v: "ranking",

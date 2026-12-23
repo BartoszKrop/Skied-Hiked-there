@@ -68,7 +68,8 @@
 - Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).
 
 ## Dolny pasek, zakładki, plus (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
-- Pasek: Mapa, Plany, Znajomi, Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.
+- Nagłówek jest taki sam na wszystkich zakładkach: Skied/Hiked there, powiadomienia `#bell`, Znajomi `#frbtn`, zębatka `#acct`. Znajomi otwierają się z własnym wpisem w historii (`openFriends`): „wstecz” i drugie stuknięcie wracają na poprzedni ekran, w dolnym pasku nic nie jest wtedy zaznaczone.
+- Pasek: Mapa, Plany, Tier lista (`tier`), Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.
 - Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
 - Znak wybranej zakładki to górka (`--gorka`): `#navpill`, `.mtabs .on`, `.ftabs .on`. Na mapie żadnych rysunków gór.
 - Plus (`#fabx`, `16d`: `fabKind`, `fabActs`): Mapa, Lista, Plany, Znajomi: Byłem, Planuję, Nowy wyjazd, Nowe wyjście (admin też „Co polecasz?”); w otwartym wyjeździe: Wydatek, Propozycja, Rzecz do kupienia. Nie ma go w Statach, Pakowaniu, cudzej mapie, przy otwartej karcie i trybie trasy. To jedyny pełny przycisk na tych ekranach, więc „Nowy wyjazd”, „Stwórz wyjście” i „Dodaj cel” są zwykłe.
