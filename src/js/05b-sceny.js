@@ -167,15 +167,18 @@ const hgtLoad = () =>
         .catch(() => ((hgtP = null), {}))
         .then(j => (HGT = j))
     : Promise.resolve((HGT = {})));
-function hikeHgt(r, h) {
+/* wysokość z nazwy miejsca: jedyna, którą wolno pokazać jako liczbę */
+function hikeNameHgt(h) {
   const m = String(h.n).match(/\((\d{3,4})\s?m\)/) || String(h.n).match(/(?:^|\s)(\d{3,4})\s?m(?![a-zń²])/);
-  return m ? +m[1] : (HGT && HGT[r.id] && HGT[r.id][h.on || h.n]) || 0;
+  return m ? +m[1] : 0;
 }
+/* do kształtu rysunku także wysokości z pliku; bywają błędne (niedokładne pinezki), więc nigdy ich nie wypisuj */
+const hikeHgt = (r, h) => hikeNameHgt(h) || (HGT && HGT[r.id] && HGT[r.id][h.on || h.n]) || 0;
 /* Letni wyjazd: dni = lista tablic [{r, h}] (punkty dnia); szczyt dnia = najwyższy punkt. Bez wysokości: niska górka 700 bez liczby. */
 const granDni = (dni, o) => {
   const L = dni.map(L => {
-      const b = L.map(x => ({ v: hikeHgt(x.r, x.h), j: x.h.ct === "j" })).sort((a, b) => b.v - a.v)[0];
-      return !b || !b.v ? { v: 700, j: !!(b && b.j) } : { v: b.v, j: b.j, t: b.v + " m" };
+      const b = L.map(x => ({ v: hikeHgt(x.r, x.h), n: hikeNameHgt(x.h), j: x.h.ct === "j" })).sort((a, b) => b.v - a.v)[0];
+      return !b || !b.v ? { v: 700, j: !!(b && b.j) } : { v: b.v, j: b.j, t: b.n ? b.n + " m" : "" };
     }),
     mx = Math.max(...L.map(d => (d.t ? d.v : 0)));
   if (((o && o.W) || 390) / L.length < 50) L.forEach(d => d.v < mx && delete d.t); // dużo dni: podpis tylko przy najwyższym

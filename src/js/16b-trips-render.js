@@ -129,7 +129,7 @@ function renderTrips() {
         .filter(Boolean)
         .join(", ");
     if (!h) return tr("szlak nie jest już dostępny");
-    const v = hikeHgt(r, h);
+    const v = hikeNameHgt(h);
     return [v && !String(it.n).includes(v) ? v + " m" : "", h.d ? tr(h.d) : "", r.n].filter(Boolean).join(", ");
   };
   /* cel w dniu albo propozycja: dotknięcie rozwija resztę (pogoda, komentarze, zmiana dnia, usunięcie) */
