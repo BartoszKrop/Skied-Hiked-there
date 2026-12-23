@@ -280,3 +280,51 @@ function wpPlaces() {
       top(false);
     });
 }
+
+/* „Też tu byłem” / „Planuję” ze strony miejsca (src/miejsca/strona.js zostawia skibeen.mark = {p, h, s}).
+   Bez konta zapis od razu przy starcie; z kontem dopiero po wczytaniu jego danych (attachUser), do tego czasu czeka w przeglądarce.
+   Niczego nie kasuje: „byłem” zostaje „byłem”, z planu robi „byłem” z zachowaniem reszty wpisu. */
+function markRead() {
+  try {
+    const m = JSON.parse(localStorage.getItem("skibeen.mark") || "null"),
+      r = m && (byIdW[m.p] || byIdS[m.p]);
+    return r && (m.s === "v" || m.s === "p") ? { r, W: !!byIdW[m.p], s: m.s, i: m.h && r.hikes ? r.hikes.findIndex(h => !h.del && hkIs(h, m.h)) : -1 } : null;
+  } catch (e) {
+    return null;
+  }
+}
+function markApply() {
+  if (RO) return;
+  const m = markRead();
+  try {
+    if (!m) return localStorage.removeItem("skibeen.mark");
+  } catch (e) {
+    return;
+  }
+  const { r, s, i } = m,
+    V = m.W ? wVisits : sVisits,
+    first = !R.some(x => isVis(x.id)),
+    was = JSON.stringify(V[r.id]);
+  if (!V[r.id]) V[r.id] = newEntry(s);
+  const v = V[r.id];
+  if (s === "v") v.s = "v";
+  if (i >= 0) {
+    v.hp = v.hp || {};
+    v.done = v.done || {};
+    if (s === "v") {
+      v.done[i] = 1;
+      delete v.hp[i];
+    } else if (!v.done[i]) v.hp[i] = 1;
+  }
+  if (JSON.stringify(v) !== was) {
+    scheduleSave();
+    showAll = autoAll();
+    renderAll();
+    mapRefresh();
+    if (curId === r.id) renderSheet();
+    if (s === "v") track(first ? "pierwsze-bylem" : "bylem");
+    const say = () => ($("splash") ? setTimeout(say, 250) : toast(s === "v" ? "Zapisano na mapie ✓" : "Dodano do planów"));
+    setTimeout(say, 500);
+  }
+  localStorage.removeItem("skibeen.mark");
+}

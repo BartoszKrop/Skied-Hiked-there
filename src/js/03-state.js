@@ -337,6 +337,7 @@ async function attachUser(user) {
     renderAll();
     updateAcct();
     attachDone();
+    markApply();
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
     loadExtra().then(loadMine).then(hiRedirects);
@@ -941,6 +942,7 @@ async function initSb() {
       renderAll();
       updateAcct();
     }
+    if (!ses) markApply();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") pullSb();

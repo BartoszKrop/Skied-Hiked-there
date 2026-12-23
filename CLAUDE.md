@@ -32,7 +32,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 ## Dane i teksty
 - `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`). **Zmieniając nazwę szlaku, ustaw `on` = stara nazwa** (klucz pinezek, edycji, list i wyjazdów); nie usuwaj wpisów (oceny po indeksie), ukrywaj `del:true`.
 - Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json` → `src/i18n/{en,de,it}.json` (nie czytaj; build robi z nich osobny plik na język, ładowany przed aplikacją tylko dla wybranego języka). Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
-- Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`.
+- Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`; strony miejsc: `tools/podglady.py` (po dodaniu miejsca, `docs/strona.md`).
 - Przed dodaniem miejsca sprawdź też dodane ręcznie w apce: `tools/extra.json` (kopia z bazy; odświeża ją Actions po zmianie `tools/extra.py`).
 
 ## Dokumentacja (czytaj tylko potrzebny plik)

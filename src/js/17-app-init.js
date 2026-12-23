@@ -281,7 +281,13 @@ const PLINK = (() => {
   }
 })();
 if (PLINK) {
-  const go = () => (document.getElementById("splash") ? setTimeout(go, 250) : (show("mapa"), openSheet(PLINK)));
+  const mk = markRead(),
+    go = () => {
+      if (document.getElementById("splash")) return setTimeout(go, 250);
+      show("mapa");
+      openSheet(PLINK);
+      if (mk && mk.r.id === PLINK && mk.i >= 0) trvOpen(PLINK, mk.i);
+    };
   setTimeout(go, 400);
 }
 try {
@@ -289,6 +295,7 @@ try {
 } catch (e) {}
 document.querySelector('#nav button[data-t="plany"]').style.display = RO ? "none" : "";
 initStore();
+if (!authPending) markApply();
 startI18n();
 loadDesc();
 try {
