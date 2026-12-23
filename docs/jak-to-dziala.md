@@ -23,7 +23,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 | Wyjazd | Plany → „Wyjazdy” (okładki) | plan dni, koszty i rozliczenie ze znajomymi (`wyjazdy.md`) |
 
 ## Pierwsze wejście (`src/js/16h-wejscie.js`)
-- Tylko nowa osoba (`wpFresh`: bez konta, miejsc, wyjazdów, flag `skibeen.picked`/`skibeen.tour`). Ekran startowy nie znika, tylko zamienia się w wybór zima/lato (`__spl.first` → `wpChoice`); wybrana połowa zajmuje ekran i wchodzi `wpPlaces()`: popularne miejsca, kraje, szukanie.
+- Tylko nowa osoba (`wpFresh`: bez konta, miejsc, wyjazdów, flag `skibeen.picked`/`skibeen.tour`). Ekran startowy nie znika, tylko zamienia się w wybór zima/lato (`__spl.first` → `wpChoice`); podział jest ukośny (60% u góry → 36% na dole, te same liczby w `src/index.html`, `start/index.html` i przy `.wch` w `src/app.css`); wybrana połowa zajmuje ekran i wchodzi `wpPlaces()`: popularne miejsca, kraje, szukanie.
 - Zaznaczenie zapisuje się od razu jak zwykłe „Byłem” (lato: punkt w `done`), a w grani u góry rośnie szczyt. „Pomiń” zostawia to, co już zaznaczono. Potem mapa i propozycja poradnika.
 - Linki (`#trip/…`, `#u/…`, `?p=…`, zakładki) omijają ten ekran (`WP_DEEP`); pokaże się przy następnym zwykłym wejściu.
 - Obrazki: ręcznie narysowanych jest tylko sześć polskich (`PKT_R` w `05b-sceny`), nie dodajemy kolejnych. Reszta sama: jezioro po nazwie (`jezioroSvg`), góra (`goraSvg`, wysokość tylko dla kształtu), ośrodek = odcisk tras, a bez tras góra.

@@ -1909,11 +1909,11 @@ button.rkrow{cursor:pointer}
 /* Pierwsze wejście: wybór na ekranie startowym (#splash.pick), potem miejsca (#wpick) */
 #splash.pick .sx{opacity:0;transition:opacity .35s}
 #splash.pick .su{transition:clip-path .38s ease-in-out}#splash.pick .cut{transition:opacity .2s}
-#splash[data-go=s] .su{clip-path:inset(0)}#splash[data-go=w] .su{clip-path:inset(0 0 0 100%)}#splash[data-go] .cut{opacity:0}
-.wcs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;animation:bgin .45s ease-out .1s both}
+#splash[data-go=s] .su{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}#splash[data-go=w] .su{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}#splash[data-go] .cut{opacity:0}
+.wcs{position:absolute;inset:0;animation:bgin .45s ease-out .1s both}
 #splash[data-go] .wcs{opacity:0;animation:none;transition:opacity .25s}
 .wcs h1{position:absolute;left:0;right:0;top:44%;margin:0;padding:18px 12px;transform:translateY(-50%);text-align:center;color:var(--white);font:800 clamp(38px,11.8vw,64px)/1 var(--fd);text-shadow:0 0 3px rgba(20,25,50,.55),0 1px 12px rgba(20,25,50,.75),0 0 28px rgba(20,25,50,.6);pointer-events:none}
-.wch{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-end;padding:0 7px calc(env(safe-area-inset-bottom,0px) + 30px) 16px;-webkit-tap-highlight-color:transparent}.wch.s{padding-left:7px;padding-right:16px}
+.wch{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 calc(63% + 7px) calc(env(safe-area-inset-bottom,0px) + 30px) 14px;clip-path:polygon(0 0,60% 0,36% 100%,0 100%);-webkit-tap-highlight-color:transparent}.wch.s{padding-left:calc(39% + 7px);padding-right:16px;clip-path:polygon(60% 0,100% 0,100% 100%,36% 100%)}
 .wcb{flex:1;max-width:320px;margin:0 auto;min-height:66px;border-radius:var(--r3);display:flex;align-items:center;justify-content:center;gap:10px;background:var(--white);color:#155aa8;box-shadow:0 6px 20px rgba(20,25,50,.25);transition:transform .15s}.wch.s .wcb{color:#85552f}
 .wch:active .wcb{transform:scale(.97)}.wch:focus-visible .wcb{outline:3px solid #ffb020;outline-offset:2px}
 .wcb svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -1941,6 +1941,7 @@ body.summer .wpt{color:#2a1408}
 #wpick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (min-width:700px){.wpl{grid-template-columns:repeat(4,minmax(0,1fr))}.wpc{box-shadow:0 0 60px rgba(var(--rk),.25)}}
 @media (max-height:480px){.wpt{height:104px}.wcs h1{top:36%}}
+@media (max-width:480px){.wcb{gap:6px}.wcb svg{width:18px;height:18px}} /* zimowe pole jest węższe (ukośny podział) */
 @media (prefers-reduced-motion:reduce){.wcs,.wpg .in,#wpick.out{animation:none}#splash.pick *{transition:none!important}}
 
 /* ===== wyjazd: rozwinięty cel dnia (.pitx): panel na szerokość dnia, fakty, głosy, komentarze, działania ===== */
