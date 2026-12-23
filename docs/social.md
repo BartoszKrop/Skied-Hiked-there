@@ -1,5 +1,8 @@
 # Znajomi, konto, import, eksport (10*)
 
+- „Rok temu” w skrzynce (`rokTemu` w `10b-social`): tylko w rocznicę dnia z datą (`stays[].dl`, czyli z importu; dni wpisane liczbą nie mają daty), wiersz z ośrodkiem i km, liczy się w plakietce dzwonka do otwarcia (`skibeen.rok`); bez pusha i bazy.
+- Kto tu był (`10e-opinions`, `frWho`): zimą „N razy”, latem „w N miejscach, najwyżej ocenia …”, z wizyt znajomych. Ulubionych tras znajomych nie ma (`get_friend_profile` ich nie zwraca).
+- Opinie: najbardziej polubiona pierwsza, znajomi i reszta razem (szlaki też); kolejność z chwili pobrania (`ord`), polubienie nie przestawia listy.
 - Pliki `10*` (eksport i social): `10-share-social` (GPX/KML, obraz do udostępnienia `shareCanvasBase`/`drawMapPanel`, `accountCard`), `10b-social` (znajomi `FRD`, `SOC`, skrzynka;
   w skrzynce przeczytane tylko 5 ostatnich; filtr kategorii Znajomi/Wyjazdy/Wyjścia (`NCAT`, `SOC.cat`);
   Znajomi otwiera przycisk w nagłówku (`#frbtn`; ekran `#v-znajomi`, `renderFriends` w `10g`; `openFriends()` przełącza na nią) (profil `.fhero` z licznikami (ośrodki/miejsca, kraje, obserwujesz, obserwujący; dwa ostatnie przełączają zakładki), zakładki `.ftabs` Obserwujesz/Obserwujący/Szukaj; szukanie, wyniki `#fsres` i „Możesz znać” tylko w zakładce Szukaj);

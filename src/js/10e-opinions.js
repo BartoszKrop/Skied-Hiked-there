@@ -138,17 +138,39 @@ function opinionsHtml(id) {
     .sort(
       OPS.sort === "new"
         ? (a, b) => String(b.last_visit || "").localeCompare(String(a.last_visit || "")) || b.likes - a.likes
-        : (a, b) => b.likes - a.likes || String(b.last_visit || "").localeCompare(String(a.last_visit || ""))
+        : (a, b) => opOrd(b) - opOrd(a) || String(b.last_visit || "").localeCompare(String(a.last_visit || ""))
     );
   const n = o.shown || 3,
     V = L.slice(0, n);
-  return `<div>${head}${frs.join("")}${V.map(x => {
+  const rows = V.map(x => {
     const lv = String(x.last_visit || ""),
       ym = /^(\d{4})-(\d{2})$/.exec(lv);
     return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : ""}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">${IC.heart} ${x.likes}</button></div>`;
-  }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
+  });
+  /* „Najpopularniejsze”: znajomi i reszta razem, najbardziej polubiona pierwsza (remis: znajomy) */
+  const mix = [...frs, ...rows.map((h, i) => ({ l: opOrd(V[i]), h }))];
+  if (OPS.sort !== "new") mix.sort((a, b) => b.l - a.l);
+  return `<div>${head}${mix.map(x => x.h).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
 }
-/* znajomi w zwykłej liście opinii: te same wiersze, zawsze na początku */
+function frWho(r, e) {
+  /* kto tu był: zimą ile razy, latem w ilu punktach i co ocenia najwyżej; bez danych = nic */
+  const n = (e.stays || []).length;
+  if (MODE === "w") return n ? n + " " + tr(n === 1 ? "raz" : "razy") : "";
+  const ids = Object.keys(e.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del);
+  if (!ids.length) return "";
+  const st = i => (e.hr && +e.hr[i]) || 0,
+    max = Math.max(...ids.map(st)),
+    top = ids
+      .filter(i => max && st(i) === max)
+      .slice(0, 2)
+      .map(i => r.hikes[i].n);
+  return (
+    tr(ids.length === 1 ? "w {n} miejscu" : "w {n} miejscach").replace("{n}", ids.length) +
+    (top.length ? ", " + tr("najwyżej ocenia") + " " + top.join(", ") : "")
+  );
+}
+const opOrd = x => (x ? (x.ord ?? (+x.likes || 0)) : 0); /* kolejność z chwili pobrania: polubienie nie przestawia listy */
+/* znajomi w zwykłej liście opinii: te same wiersze, { l: polubienia, h } */
 function friendRows(id) {
   const r = byId[id],
     W = MODE === "w";
@@ -172,7 +194,9 @@ function friendRows(id) {
               return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? stars(st) : ""}${hn ? note(hn) : ""}</div>`;
             })
             .join("");
-    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${ys ? ` <span class="small">${esc(ys)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
+    const who = [frWho(r, x.e), ys].filter(Boolean).join(" · ");
+    const h = `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${who ? ` <span class="small">${esc(who)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
+    return { l: opOrd(lk), h };
   });
 }
 function friendsHtml(id) {
@@ -184,16 +208,16 @@ function friendsHtml(id) {
   if (!fa.length) return "";
   const meV = !!(v && v.s === "v"),
     n = fa.length;
-  const av = (u, c) => `<span class="av" style="--c:${c}">${esc(String(u).charAt(0).toUpperCase())}</span>`;
-  const nk = x => `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.pd ? ` <span class="small">${esc(fmtPd(x.e.pd))}</span>` : ""}`;
-  const col = meV ? "#9aa6b2" : "#38e0a0";
+  const lkOf = u => ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(u).toLowerCase());
   const rows = fa
+    .slice()
+    .sort((a, b) => opOrd(lkOf(b.u)) - opOrd(lkOf(a.u)))
     .map(x => {
-      const lk = ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(x.u).toLowerCase()),
+      const lk = lkOf(x.u),
         ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
-        hd = x.e.done ? Object.keys(x.e.done).length : 0,
+        who = [frWho(r, x.e), ys].filter(Boolean).join(" · "),
         nt = (x.e.n || "").trim();
-      return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${(x.e.stays || []).length > 1 ? x.e.stays.length + " " + tr("razy") + (ys ? ", " : "") : ""}${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
+      return `<div class="frp"><div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(who)}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
         W
           ? ""
           : Object.keys(x.e.done || {})
@@ -250,7 +274,7 @@ async function loadOpinions(id) {
   try {
     const r = await store.sb.rpc("get_place_opinions", { pid: id, md: MODE });
     if (r.error) throw r.error;
-    OPN[k] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { likes: +x.likes || 0 })), shown: o ? o.shown : 3 };
+    OPN[k] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { likes: +x.likes || 0, ord: +x.likes || 0 })), shown: o ? o.shown : 3 };
   } catch (e) {
     return;
   }

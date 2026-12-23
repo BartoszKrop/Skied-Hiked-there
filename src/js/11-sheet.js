@@ -208,7 +208,7 @@ async function loadHikeOps(pid) {
   try {
     const r = await store.sb.rpc("get_hike_opinions", { pid });
     if (r.error) throw r.error;
-    HOP[pid] = { t: Date.now(), list: r.data || [] };
+    HOP[pid] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { ord: +x.likes || 0 })) };
     if (curId === pid) renderSheet();
   } catch (e) {}
 }
@@ -225,7 +225,7 @@ function hikeOps(r, i) {
   });
   const lk = u => {
     const x = by[String(u).toLowerCase()];
-    return x ? { a: x.author, lk: +x.likes || 0, ld: !!x.liked } : { a: "", lk: 0, ld: false };
+    return x ? { a: x.author, lk: +x.likes || 0, ld: !!x.liked, ord: opOrd(x) } : { a: "", lk: 0, ld: false, ord: 0 };
   };
   Object.keys(FRD).forEach(f => {
     const e = frEntry(f, r.id);
@@ -252,15 +252,15 @@ function hikeOps(r, i) {
       st = +x.rating || 0;
     if (!hn) return;
     seen.add(key);
-    ot.push({ u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked });
+    ot.push({ u: x.username || "", st, hn, a: x.author, lk: +x.likes || 0, ld: !!x.liked, ord: opOrd(x) });
   });
-  fr.sort((a, b) => b.lk - a.lk);
-  ot.sort((a, b) => b.lk - a.lk || (b.hn ? 1 : 0) - (a.hn ? 1 : 0));
+  fr.sort((a, b) => b.ord - a.ord);
+  ot.sort((a, b) => b.ord - a.ord);
   return { fr, ot };
 }
 function hikeOpsHtml(r, i, k) {
   const o = hikeOps(r, i),
-    all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])];
+    all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])].sort((a, b) => b[0].ord - a[0].ord); /* najpolubieńsza pierwsza */
   if (!all.length) return "";
   const n = hkN[k] || 4,
     mine = a => a[0].a && store.uid && a[0].a === store.uid;

@@ -121,6 +121,29 @@ function updFbdg() {
   g.style.display = n ? "flex" : "none";
   g.textContent = n > 9 ? "9+" : String(n);
 }
+function rokTemu() {
+  /* rocznica dnia na nartach: tylko dni z datą (z importu), nic nie zgadujemy */
+  if (RO) return null;
+  const d = new Date(),
+    p = n => String(n).padStart(2, "0"),
+    t = `${d.getFullYear() - 1}-${p(d.getMonth() + 1)}-${p(d.getDate())}`,
+    names = new Set();
+  let km = 0;
+  Object.entries(wVisits).forEach(([id, v]) => {
+    if (!v || v.s !== "v" || !byId[id]) return;
+    (v.stays || []).forEach(s =>
+      (s.dl || []).forEach(x => {
+        if (x.t !== t) return;
+        names.add(byId[id].n);
+        km += +x.km || 0;
+      })
+    );
+  });
+  if (!names.size) return null;
+  const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return { t, today, names: [...names].join(", "), km: Math.round(km * 10) / 10 };
+}
+const rokNew = r => !!r && localStorage.getItem("skibeen.rok") !== r.today;
 function updateBell() {
   try {
     updFbdg();
@@ -129,7 +152,11 @@ function updateBell() {
   if (!b) return;
   const on = !!(SBC && window.supabase && store && store.authed && !RO);
   b.style.display = on ? "" : "none";
-  const n = SOC.inReq.length + SOC.inInv.length + SOC.notes.filter(x => !x.read && x.kind !== "friend_req" && x.kind !== "trip_inv").length,
+  const n =
+      SOC.inReq.length +
+      SOC.inInv.length +
+      SOC.notes.filter(x => !x.read && x.kind !== "friend_req" && x.kind !== "trip_inv").length +
+      (rokNew(rokTemu()) ? 1 : 0),
     g = $("bdg");
   if (g) {
     g.style.display = n ? "flex" : "none";
@@ -427,7 +454,8 @@ function nIcon(k, ref) {
     trip_edit: ["plane", "t"],
     outing_req: ["users", "a"],
     outing_ok: ["check", "o"],
-    outing_join: ["users", "t"]
+    outing_join: ["users", "t"],
+    rok: ["cal", "t"]
   }[k] || ["note", "t"];
   return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
 }
@@ -456,11 +484,15 @@ function inboxCard() {
   ];
   const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
     nw = notes.filter(n => !n.read),
-    old = notes.filter(n => n.read);
+    old = notes.filter(n => n.read),
+    rok = cat ? null : rokTemu(),
+    rokRow = rok
+      ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok">${nIcon("rok")}<div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
+      : "";
   return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
-    <div class="sech">Aktywność</div><div class="nlist">
+    <div class="sech">Aktywność</div><div class="nlist">${rokRow}
     ${
       notes.length
         ? (() => {
@@ -471,7 +503,9 @@ function inboxCard() {
               (old.length ? `<div class="nsub old">Wcześniej</div>` + old.slice(0, 5).map(row).join("") : "")
             );
           })()
-        : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`
+        : rok
+          ? ""
+          : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`
     }</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
@@ -567,10 +601,14 @@ async function openInbox() {
   SOC.ov = "inbox";
   SOC.ex = null;
   SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
+  const rok = rokTemu();
+  SOC.rokNew = rokNew(rok);
+  if (SOC.rokNew) localStorage.setItem("skibeen.rok", rok.today);
   const ov = ovBox();
   ov.innerHTML = inboxCard();
   ov.scrollTop = 0;
   bindInbox();
+  if (SOC.rokNew) updateBell();
   const ids = SOC.notes.filter(n => !n.read).map(n => n.id);
   if (ids.length) {
     SOC.notes.forEach(n => {
