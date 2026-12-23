@@ -164,7 +164,7 @@ const norm = s =>
   r.s = norm([r.full, r.n, r.l, r.r, r.c.split(",").map(cname).join(" ")].join(" "));
 });
 /* miejsca dodane z panelu admina (Supabase: extra_places) */
-const liveN = r => (r.hikes || []).filter(h => !h.del).length;
+const liveN = r => (r.hikes || []).filter(h => !h.del && !(h.rt && !h.own)).length; /* bez połączeń „A – B” (isLink) */
 const MERGED = {}; /* połączone ośrodki (nakładka ovr z `merge`): stare id → {to, n}; dane kont przenosi 10l-merge */
 function applyExtra(rows) {
   let n = 0;
@@ -219,7 +219,7 @@ function applyExtra(rows) {
           r.hikes.forEach(h => {
             if (d.delHikes.includes(h.on || h.n) || d.delHikes.includes(h.n)) h.del = true;
           });
-          r.k = r.hikes.filter(h => !h.del).length;
+          r.k = liveN(r);
         }
         if (!w && d.ll && r.hikes) {
           r.hikes.forEach(h => {

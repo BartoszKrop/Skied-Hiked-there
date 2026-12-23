@@ -856,7 +856,7 @@ async function initSb() {
       sessionStorage.removeItem("skibeen.openlogin");
       sessionStorage.setItem("skibeen.haveacct", "1");
       setTimeout(() => {
-        if (!store.authed) openAccount();
+        if (!store.authed) openLogin();
       }, 700);
     }
   } catch (e) {}

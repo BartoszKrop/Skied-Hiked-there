@@ -736,12 +736,13 @@ function openHealthImport() {
   const an = hiAndroid();
   ovBox().innerHTML = `<div class="card"><h3>Import danych</h3>
     <div class="small">${an ? "Wybierz pliki GPX z dni na nartach (Ski Tracks, Slopes, zegarek lub Strava: opcja eksportu GPX), możesz zaznaczyć wiele naraz albo wskazać ZIP z nimi. Działa też plik bazy .db z trackera. Pliki są czytane tylko na tym urządzeniu. Aplikacja liczy ośrodek, dni, kilometry zjazdów i maksymalną prędkość." : "Wybierz plik export.zip (Zdrowie → zdjęcie profilu → „Eksportuj wszystkie dane zdrowotne”) albo wypakowany export.xml. Możesz też wybrać pliki GPX albo plik bazy .db z trackera. Plik jest czytany tylko na tym urządzeniu i nigdzie nie jest wysyłany (poza nazwami ośrodków, których nie rozpozna: te wyszuka w OpenStreetMap). Aplikacja bierze tylko treningi narciarskie: gdzie byłeś, ile dni i kilometrów oraz maksymalną prędkość."}</div>
-    <div class="fld" style="margin-top:10px"><input type="file" id="hifile" multiple></div>
+    <label class="btn pri hifb"><input type="file" id="hifile" multiple>${tr("Wybierz plik")}</label>
     <div class="small" id="histat"></div><div id="hires"></div><div id="hilog"></div>
     <div style="margin-top:10px"><button class="btn" id="hiclose" style="width:100%">Zamknij</button></div></div>`;
   $("hiclose").onclick = closeAccount;
   hiLog();
   $("hifile").onchange = e => {
+    $("hifile").parentNode.classList.remove("pri"); // dalej głównym przyciskiem jest „Dodaj”
     const f = [...(e.target.files || [])];
     if (f.length) hiRun(f);
   };

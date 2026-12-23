@@ -30,7 +30,7 @@ function pcCalc(d, W) {
     }
     if (e.s !== "v") continue;
     const st = e.stays || [],
-      dn = Object.keys(e.done || {}).length;
+      dn = W ? 0 : doneIx(r, e).length;
     let last = 0,
       dd = 0;
     st.forEach(x => {
@@ -47,9 +47,8 @@ function pcCalc(d, W) {
     });
     const tl = []; // latem: konkretne odhaczone szlaki huba (z oceną i notatką), huby same nie mają ocen
     if (!W)
-      Object.keys(e.done || {}).forEach(i => {
-        const h = r.hikes && r.hikes[+i];
-        if (!e.done[i] || !h || h.del) return;
+      doneIx(r, e).forEach(i => {
+        const h = r.hikes[+i];
         const t = { nm: h.n, hub: r.n, r: +(e.hr || {})[i] || 0, n: String((e.hn || {})[i] || "").trim() };
         tl.push(t);
         T.push(t);

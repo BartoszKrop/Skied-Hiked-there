@@ -605,7 +605,7 @@ function renderSheet0() {
     ? `<div class="tile"><b>${Math.round(r.k * 10) / 10}<i class="tu"> km</i></b><span>tras zjazdowych</span></div>`
     : `<div class="tile"><b>${liveN(r)}</b><span>szlaków poniżej</span></div>`;
   const gpill = W && r.g.length ? `<span class="gpill">${esc(r.g[r.g.length - 1])}</span>` : "",
-    t2 = W ? "" : `<div class="tile"><b>${v ? Object.keys(v.done).length : 0}/${liveN(r)}</b><span>zrobionych</span></div>`;
+    t2 = W ? "" : `<div class="tile"><b>${doneIx(r, v).length}/${liveN(r)}</b><span>zrobionych</span></div>`;
   $("sheet").classList.toggle("trv", trvOn);
   $("sheet").innerHTML = `<div class="grab"></div>${trvOn ? trvHead(r, v, TRV.i) : ""}
     ${sheetNav()}<div class="hero hsil"><svg class="hsv" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 80 L50 24 L74 52 L104 8 L150 62 L170 40 L200 80 Z"/></svg><div class="flg">${flag(r.c.split(",")[0])}</div><div><h2 class="${r.n.length > 26 ? "hl2" : r.n.length > 16 ? "hl1" : ""}" style="--tl:${r.n.length}">${esc(r.n)}${gpill}</h2><div class="meta">${r.c

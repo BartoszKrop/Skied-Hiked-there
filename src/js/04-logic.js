@@ -36,6 +36,8 @@ const isLink = h => !!(h.rt && !h.own); /* połączenie „A – B”; szlak z w
 const MAP_LINKS = false;
 const onMap = h => !!(h && !h.del && h.ll && h.ll.length === 2 && (MAP_LINKS || !isLink(h)));
 const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && isLink(r.hikes[i]));
+/* odhaczone punkty wpisu e w hubie r: bez usuniętych i bez połączeń „A – B”; ta sama liczba wszędzie */
+const doneIx = (r, e) => Object.keys((e && e.done) || {}).filter(i => e.done[i] && r.hikes && r.hikes[i] && !r.hikes[i].del && !isLink(r.hikes[i]));
 function splitSync() {
   if (MODE !== "s") return;
   let changed = false;
@@ -85,7 +87,7 @@ function stats() {
       days += +x.d || 0;
       skied += +x.km || 0;
     });
-    hikes += Object.keys(visits[r.id].done).filter(i => !isRoute(r, i)).length;
+    hikes += doneIx(r, visits[r.id]).length;
   });
   const gdone = G.filter(g => g.m.length >= 2 && g.m.every(isVis)).length;
   const kmSki = skied > 0,

@@ -168,7 +168,7 @@ function frWho(r, e, u) {
   /* kto tu był: zimą ile razy, latem w ilu punktach i co ocenia najwyżej; bez danych = nic */
   const n = (e.stays || []).length;
   if (MODE === "w") return [n ? n + " " + tr(n === 1 ? "raz" : "razy") : "", frFav(r, u)].filter(Boolean).join(", ");
-  const ids = Object.keys(e.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del);
+  const ids = doneIx(r, e);
   if (!ids.length) return "";
   const st = i => (e.hr && +e.hr[i]) || 0,
     max = Math.max(...ids.map(st)),
@@ -320,6 +320,9 @@ function hideNickPop() {
   const p = $("nickpop");
   if (p) p.style.display = "none";
 }
+/* menu ⋮ wisi nad ekranem: znika, gdy treść pod nim się przewija albo zmienia się ekran („wstecz”) */
+document.addEventListener("scroll", hideNickPop, { capture: true, passive: true });
+window.addEventListener("popstate", hideNickPop);
 document.addEventListener(
   "click",
   e => {

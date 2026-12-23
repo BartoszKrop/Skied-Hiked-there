@@ -834,7 +834,7 @@ function listDraw(a) {
             (dd ? " · " + dd + " " + plur(dd, "dzień", "dni", "dni") : "") +
             (v.t ? " · tier " + v.t : "");
           if (!W) {
-            const dn = Object.keys(v.done).length;
+            const dn = doneIx(r, v).length;
             if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków";
           }
         } else if (v && v.s === "p")

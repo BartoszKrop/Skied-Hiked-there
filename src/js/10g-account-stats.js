@@ -75,6 +75,13 @@ function setFold(ov) {
     };
   });
 }
+/* „Zaloguj się”: ustawienia od razu z rozwiniętym formularzem */
+function openLogin() {
+  openAccount();
+  const e = $("lemail"),
+    b = e && e.closest(".sbox");
+  if (b && b.hidden) b.previousElementSibling.click();
+}
 function openAccount() {
   const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null,
     bk = was ? setSnap(was) : SETBK,
@@ -406,7 +413,7 @@ function renderStats() {
   const vis = R.filter(r => isVis(r.id));
   const nv = r => visits[r.id].stays.length,
     rt = r => visits[r.id].r || 0,
-    hd = r => Object.keys(visits[r.id].done).length;
+    hd = r => doneIx(r, visits[r.id]).length;
   const tb = (h, rows) => {
     if (!rows.length) return `<div class="sub">Brak danych. Zaznacz miejsca, w których byłeś.</div>`;
     const key = "m" + MODE + statRank[MODE],
@@ -614,9 +621,7 @@ function renderStats() {
       PL.forEach(r => {
         const v = visits[r.id];
         if (!v) return;
-        Object.keys(v.done || {}).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del) L.push({ r, i, h: r.hikes[i], s: (v.hr && v.hr[i]) || 0 });
-        });
+        doneIx(r, v).forEach(i => L.push({ r, i, h: r.hikes[i], s: (v.hr && v.hr[i]) || 0 }));
       });
       rankBody = L.length
         ? tb(
@@ -699,11 +704,7 @@ function renderStats() {
             const v = visits[r.id];
             if (!v) return q;
             const only = v.stays.length && v.stays.every(x => x.y === yr);
-            return (
-              q +
-              Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del && (v.hd && v.hd[i] ? hikeDates(v.hd[i]).some(x => x.startsWith(yr)) : only))
-                .length
-            );
+            return q + doneIx(r, v).filter(i => (v.hd && v.hd[i] ? hikeDates(v.hd[i]).some(x => x.startsWith(yr)) : only)).length;
           }, 0),
           "szlaków w tym roku"
         ],
@@ -712,7 +713,7 @@ function renderStats() {
           /* tylko w miejscach, w których byłeś albo które planujesz (wcześniej: cała baza) */
           R.reduce((a, r) => {
             const v = visits[r.id];
-            return v ? a + (r.hikes || []).filter((h, i) => !h.del && !(v.done && v.done[i])).length : a;
+            return v ? a + liveN(r) - doneIx(r, v).length : a;
           }, 0),
           "szlaków do zrobienia"
         ],
@@ -782,8 +783,7 @@ function renderStats() {
           o.p[r.id] = o.p[r.id] || 0;
           o.km += +x.km || 0;
         });
-      Object.keys(v.done || {}).forEach(i => {
-        if (!r.hikes[i] || r.hikes[i].del) return;
+      doneIx(r, v).forEach(i => {
         const d = v.hd && v.hd[i] ? [...new Set(hikeDates(v.hd[i]).map(x => x.slice(0, 4)))].filter(x => +x) : [],
           at = d.length ? d : ys.length === 1 && v.stays.every(x => x.y === ys[0]) ? ys : [];
         if (!at.length) noDate++;

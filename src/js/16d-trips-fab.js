@@ -694,8 +694,8 @@ function openTripPicker(t, pid0, day0) {
     if (r0) {
       const on = W && sel.has(r0.id + "|" + r0.n);
       info = W
-        ? `<div class="frow tpsel"><span style="min-width:0">${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${r0.k} km</span></span><button class="btn sm tpa ${on ? "" : "pri"}" data-p="${esc(r0.id)}" data-n="${esc(r0.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`
-        : `<div class="frow tpp tpsel" data-id="${esc(r0.id)}" style="cursor:pointer"><span>${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${(r0.hikes || []).filter(h => !h.del).length} szlaków</span></span><span>Szlaki ›</span></div>`;
+        ? `<div class="frow tpsel"><span style="min-width:0">${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${r0.k} km</span></span><button class="btn sm tpa${on ? " on" : ""}" data-p="${esc(r0.id)}" data-n="${esc(r0.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`
+        : `<div class="frow tpp tpsel" data-id="${esc(r0.id)}" style="cursor:pointer"><span>${flag((r0.c || "").split(",")[0])} <b>${esc(r0.n)}</b> <span class="small">${liveN(r0)} szlaków</span></span><span>Szlaki ›</span></div>`;
     }
     const bs =
       "position:absolute;right:8px;width:34px;height:34px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:var(--t22);line-height:1;cursor:pointer;padding:0";
@@ -802,7 +802,7 @@ function openTripPicker(t, pid0, day0) {
         `<div class="fld"><input id="tpq" class="lin" type="search" placeholder="Szukaj ośrodka (np. Les 3 Vallées)…" value="${esc(q)}"></div>` +
         L.map(r => {
           const on = sel.has(r.id + "|" + r.n);
-          return `<div class="frow"><span style="min-width:0">${flag((r.c || "").split(",")[0])} <b>${esc(r.n)}</b> <span class="small">${r.k} km</span></span><button class="btn sm tpa ${on ? "" : "pri"}" data-p="${esc(r.id)}" data-n="${esc(r.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
+          return `<div class="frow"><span style="min-width:0">${flag((r.c || "").split(",")[0])} <b>${esc(r.n)}</b> <span class="small">${r.k} km</span></span><button class="btn sm tpa${on ? " on" : ""}" data-p="${esc(r.id)}" data-n="${esc(r.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
         }).join("");
     } else if (!pid && sm === "h") {
       const qq = norm(q),
@@ -819,7 +819,7 @@ function openTripPicker(t, pid0, day0) {
         (HL.length
           ? HL.map(({ r, h }) => {
               const on = sel.has(r.id + "|" + h.n);
-              return `<div class="frow"><span style="min-width:0"><b>${esc(h.n)}</b><div class="small">${flag((r.c || "").split(",")[0])} ${esc(r.n)} · <span class="d${DIFF.indexOf(h.d)}">${esc(h.d)}</span></div></span><button class="btn sm tpa ${on ? "" : "pri"}" data-p="${esc(r.id)}" data-n="${esc(h.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
+              return `<div class="frow"><span style="min-width:0"><b>${esc(h.n)}</b><div class="small">${flag((r.c || "").split(",")[0])} ${esc(r.n)} · <span class="d${DIFF.indexOf(h.d)}">${esc(h.d)}</span></div></span><button class="btn sm tpa${on ? " on" : ""}" data-p="${esc(r.id)}" data-n="${esc(h.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
             }).join("")
           : `<div class="small" style="padding:6px 0">${qq.length < 2 ? "Wpisz nazwę szlaku." : "Brak takiego szlaku w bazie."}</div>`);
     } else if (!pid) {
@@ -830,7 +830,7 @@ function openTripPicker(t, pid0, day0) {
         `<div class="fld"><input id="tpq" class="lin" type="search" placeholder="Szukaj miejsca (np. Interlaken)…" value="${esc(q)}"></div>` +
         L.map(
           r =>
-            `<div class="frow tpp" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} ${esc(r.n)} <span class="small">${(r.hikes || []).filter(h => !h.del).length} szlaków</span></span><span>›</span></div>`
+            `<div class="frow tpp" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} ${esc(r.n)} <span class="small">${liveN(r)} szlaków</span></span><span>›</span></div>`
         ).join("");
     } else {
       const r = byIdS[pid];
@@ -840,7 +840,7 @@ function openTripPicker(t, pid0, day0) {
           .filter(h => !h.del)
           .map(h => {
             const on = sel.has(pid + "|" + h.n);
-            return `<div class="frow"><span style="min-width:0"><b>${esc(h.n)}</b><div class="small"><span class="d${DIFF.indexOf(h.d)}">${esc(h.d)}</span></div></span><button class="btn sm tpa ${on ? "" : "pri"}" data-n="${esc(h.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
+            return `<div class="frow"><span style="min-width:0"><b>${esc(h.n)}</b><div class="small"><span class="d${DIFF.indexOf(h.d)}">${esc(h.d)}</span></div></span><button class="btn sm tpa${on ? " on" : ""}" data-n="${esc(h.n)}">${on ? "✓ dodany" : "＋ Dodaj"}</button></div>`;
           })
           .join("");
     }

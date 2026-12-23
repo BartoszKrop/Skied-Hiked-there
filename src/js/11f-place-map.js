@@ -92,7 +92,7 @@ function placeSum(r, ctry) {
   } else {
     const n = liveN(r),
       v = visits[r.id],
-      d = v ? Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del).length : 0;
+      d = doneIx(r, v).length;
     L.push(tr(n + " " + plur(n, "miejsce", "miejsca", "miejsc")));
     if (d && !RO) L.push(tr("byłeś w") + " " + d);
   }
@@ -567,10 +567,11 @@ function placeCard(r, v) {
   back.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
   back.title = tr("Wróć");
   back.setAttribute("aria-label", tr("Wróć"));
-  bar.append(back, q(".snav") || document.createElement("span"), $("hgear"));
+  bar.append(back, $("hgear"));
   hero.querySelector(".hbtns").remove();
-  top.append(placeMap(r), bar);
-  sh.prepend(top);
+  top.append(placeMap(r));
+  if (q(".snav")) top.append(q(".snav"));
+  sh.prepend(bar, top); // pasek „wstecz” i menu zostaje u góry przy przewijaniu
   /* nazwa, jedna linia faktów i ocena */
   meta.innerHTML = `<span>${placeSum(r, true)}</span>${placeRate(r)}`;
   if (pill) meta.append(pill);

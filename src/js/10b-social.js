@@ -645,7 +645,8 @@ function sugHtml() {
   return `<div class="sech">Możesz znać</div><div class="nlist">${L.map(x => fRow(pLow(x.username), `<button class="btn sm pri fiv2" data-u="${esc(pLow(x.username))}">${x.is_public === false ? "Poproś" : "Obserwuj"}</button>`, why(x), x.is_public !== false)).join("")}</div>`;
 }
 function friendsCard() {
-  if (!(SBC && window.supabase && store.sb)) return `<div class="small">Obserwowanie działa po zalogowaniu na stronie z kontami.</div>`;
+  if (!(SBC && window.supabase && store.sb)) return fEmpty("users", "Brak połączenia");
+  if (!store.authed && !authPending) return `<button type="button" class="pladd e" id="flog">${IC.users}<span>Zaloguj się</span></button>`;
   const F = SOC.friends,
     tab = SOC.ftab === "ers" || SOC.ftab === "find" ? SOC.ftab : "ing",
     nw = socNew();
@@ -692,6 +693,7 @@ function friendsCard() {
     ${tab === "ing" ? ing : tab === "ers" ? ers : find}`;
 }
 function bindFriends() {
+  if ($("flog")) return void ($("flog").onclick = openLogin);
   if (SOC.ftab !== "find") pcMiniLoad(SOC.ftab === "ers" ? SOC.followers : SOC.friends, () => show._t === "znajomi" && SOC.ftab !== "find" && renderFriends());
   {
     const sh = $("fshare");

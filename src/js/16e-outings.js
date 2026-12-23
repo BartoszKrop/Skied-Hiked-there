@@ -99,7 +99,7 @@ function renderOutings() {
   plOut();
   if (!outOn()) {
     el.innerHTML = `<button type="button" class="pladd e" id="outlog0">${IC.users}<span>Zaloguj się</span></button>`;
-    $("outlog0").onclick = openAccount;
+    $("outlog0").onclick = openLogin;
     return;
   }
   const l = OUT.mode === MODE ? OUT.list : [],
