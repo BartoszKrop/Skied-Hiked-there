@@ -89,6 +89,11 @@
 - Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek). Zimowa lista ośrodków ma odcisk zamiast flagi (`.flg.oi`; przy sortowaniu innym niż krajami mała flaga przed opisem w wierszu), długie listy przez `odcLazy(kontener)` (tylko widoczne wiersze).
 - Wysokości punktów letnich: `hikeNameHgt(h)` = liczba z nazwy miejsca, **jedyna, którą wolno pokazać jako tekst**. `hikeHgt(r, h)` = ta sama, a gdy jej nie ma, `src/wysokosci.json` (z Colaba `tools/wysokosci.ipynb` → `tools/wysokosci.py`; `hgtLoad()` pobiera przy pierwszym użyciu), brak = 0. Wartości z pliku służą tylko do kształtu rysowanych gór: część jest bardzo błędna (niedokładne pinezki), więc nigdy ich nie wypisuj. Nigdy nie szacujemy.
 
+## Obrazy 9:16 (`10m-obrazy.js`, tylko zima)
+- `openShare("gory", okres)` z „Udostępnij” na górach sezonów (Staty → Moje; druga zakładka okna = dawna mapa, `"period"`) i `openShare("odcisk", ośrodek)` z „Udostępnij” przy „Wizyty” na karcie ośrodka (`obrBtn`: tylko „Byłem”, własny profil i ośrodek z odciskiem).
+- Treść w polu x 64–940, y 170–1510, reszta to miejsce na opis i przyciski TikToka (tam tylko las). Adres `mountained.pl` na stałe.
+- Liczby tylko z wizyt; niewpisane dni, km i prędkość znikają (bez dni: liczba wizyt). Najwyżej 10 sezonów, zawsze z wybranym. Góry przez `granSvg` z `pw` (szczyty tylko w tej szerokości).
+
 ## Powrót do ustawień (v885)
 - Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie, rozwinięte sekcje), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
 - Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (popstate w `10g`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.

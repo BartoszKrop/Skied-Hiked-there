@@ -622,6 +622,7 @@ function placeCard(r, v) {
   order.filter(Boolean).forEach(e => close.before(e));
   if (link) close.before(link);
   if (row && row !== link) row.remove();
+  obrBtn(r, v);
 }
 /* zima: pasek trudności z procentami (km tras z OpenSkiMap) */
 function pisteBar(r) {

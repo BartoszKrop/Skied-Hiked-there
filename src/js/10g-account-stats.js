@@ -863,7 +863,7 @@ $("stats").addEventListener("click", e => {
     renderStats();
     return;
   }
-  if (hit(".smt-share")) return void openShare("period", STM.per);
+  if (hit(".smt-share")) return void openShare("gory", STM.per);
   if (hit(".smt-add")) return void openQuickVisit();
   if (hit(".st-fold")) {
     RKOPEN.mine = !RKOPEN.mine;

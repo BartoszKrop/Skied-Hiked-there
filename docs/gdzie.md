@@ -13,6 +13,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Kolor przycisków, motyw | `10d`: `applyAccent`, `accSwatches` · `16-trips`: `applyTheme`, `syncBars` |
 | Znajomi: lista, zaproszenia, powiadomienia | `10b-social`: `friendsCard`, `bindFriends`, `inboxCard`, `bindInbox`, `socLoad`, `nFmt` · `10g`: `openFriends`, `renderFriends` |
 | Karta osoby (mapa, statystyki, listy) | `10i-person`: `openPerson`, `pcLoad`, `pcCalc` (dane), `pcBody` (treść), `pcRender` (ramka, zdarzenia, mapa), `pcList`, `pcMini` |
+| Obrazy 9:16 na TikToka (sezon jako góry, odcisk ośrodka) | `10m-obrazy`: `obrGory`, `obrOdcisk`, `obrBtn` · okno `openShare` w `10-share-social` |
 | Mapa na canvasie (karta osoby, obrazy do udostępnienia) | `10-share-social`: `drawMapPanel`, `loadGeo` · `10i`: `pcLandLoad` |
 | Karta miejsca, szlaki, oceny | `11-sheet`: `openSheet`, `renderSheet0`, `hikeOps`, `catHtml` · edycja wizyt: `11b-edit-dlg` |
 | Lista, filtry, sortowanie | `06-list`: `renderList`, `initListControls`, `matchR` |

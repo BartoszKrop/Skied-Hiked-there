@@ -65,7 +65,8 @@ function granSvg(vals, o = {}) {
     hs = D.map(d => Math.max(0, d.v || 0) * (d.j ? 0.6 : 1)),
     n = hs.length,
     mx = Math.max(...hs) || 1,
-    w = W / n,
+    pw = o.pw || W /* szczyty tylko w tej części szerokości, dalej sam stok (obrazy 9:16) */,
+    w = pw / n,
     id = "gr" + ++grN,
     f = v => Math.round(v * 10) / 10,
     P = p => p.map(c => f(c[0]) + " " + f(c[1])).join("L"),
@@ -103,7 +104,7 @@ function granSvg(vals, o = {}) {
   };
   const far = C.far.map(([c, op], i) => `<path d="${ridge(H * (i ? 0.63 : 0.51), H * (i ? 0.1 : 0.1), i ? 15 : 18)}" fill="${c}" opacity="${op}"/>`).join("");
   /* główna grań */
-  const X = hs.map((_, i) => (W * (i + 0.5 + (rnd() - 0.5) * 0.14)) / n),
+  const X = hs.map((_, i) => (pw * (i + 0.5 + (rnd() - 0.5) * 0.14)) / n),
     Y = hs.map(yOf),
     V = [[-4, H - (H - Y[0]) * (n > 1 ? 0.55 : 0.42)]];
   for (let i = 0; i < n - 1; i++) V.push([(X[i] + X[i + 1]) / 2 + (rnd() - 0.5) * w * 0.16, H - Math.min(H - Y[i], H - Y[i + 1]) * (0.5 + rnd() * 0.12)]);
@@ -181,7 +182,9 @@ function granSvg(vals, o = {}) {
       return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(l)}" ry="8" fill="${o.pora ? poraKol(NIEBO.s[o.pora])("#3f97ad") : "#5fb4c4"}"/><path d="M${f(x - l * 0.6)} ${f(y - 3)}h${f(l * 0.5)}M${f(x + l * 0.05)} ${f(y - 1)}h${f(l * 0.5)}" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>`;
     }).join("");
   /* podpisy zawsze na wierzchu */
-  const txt = D.map((d, i) => (d.t ? `<text x="${f(Math.max(26, Math.min(W - 26, X[i])))}" y="${f(Y[i] - 7)}">${esc(String(d.t))}</text>` : "")).join("");
+  const txt = D.map((d, i) =>
+    d.t ? `<text x="${f(o.pw ? X[i] : Math.max(26, Math.min(W - 26, X[i])))}" y="${f(Y[i] - 7)}">${esc(String(d.t))}</text>` : ""
+  ).join("");
   return `<svg class="gran" aria-hidden="true" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs>${grad("k", C.sky, 0, H * 0.82)}${grad("l", C.land, top, H)}${grad("d", C.shade, top, H)}${clip}</defs><rect width="${W}" height="${H}" fill="url(#${id}k)"/>${sky}${m === "w" ? "" : slonce()}${far}<path d="${land}" fill="url(#${id}l)"/><path d="${shade}" fill="url(#${id}d)"/>${rock}<path d="${gully}" fill="${C.gully}" opacity=".45"/><path d="${glint}" fill="${C.glint}" opacity=".45"/>${lakes}<path d="M-4 ${H}L${P(hp)}V${H}z" fill="${C.front}"/><path d="${trees}" fill="${C.tree}"/>${hut}${txt && `<g class="grt">${txt}</g>`}</svg>`;
 }
 

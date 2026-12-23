@@ -677,13 +677,16 @@ function shareCanvas(kind, per, tall) {
   c.textAlign = "left";
   return cv;
 }
+/* kind: "gory" i "period" (Staty, ten sam sezon jako góry albo mapa), "odcisk" (per = ośrodek) */
 async function openShare(kind, per) {
+  const no = (openShare.no = (openShare.no || 0) + 1);
   try {
     await Promise.all([
-      document.fonts.load('800 40px "Barlow Condensed"'),
-      document.fonts.load('700 30px "Barlow Condensed"'),
-      document.fonts.load("600 26px Barlow"),
-      document.fonts.load("500 22px Barlow")
+      document.fonts.load('800 40px "Barlow Condensed"', "aąłśż0"),
+      document.fonts.load('700 30px "Barlow Condensed"', "aąłśż0"),
+      document.fonts.load("700 26px Barlow", "aąłśż0"),
+      document.fonts.load("600 26px Barlow", "aąłśż0"),
+      document.fonts.load("500 22px Barlow", "aąłśż0")
     ]);
   } catch (e) {}
   let ov = $("shareov");
@@ -697,20 +700,36 @@ async function openShare(kind, per) {
     ov.style.display = "flex";
     await loadGeo();
   }
-  const cv = shareCanvas(kind, per, true);
+  const own = { gory: obrGory, odcisk: obrOdcisk }[kind],
+    cv = own ? await own(per) : shareCanvas(kind, per, true);
+  if (!cv || no !== openShare.no) return;
   ov.innerHTML = "";
+  if (kind === "gory" || kind === "period") {
+    const sg = document.createElement("div");
+    sg.className = "seg big";
+    sg.innerHTML = [
+      ["gory", "Góry"],
+      ["period", "Mapa"]
+    ]
+      .map(([k, l]) => `<button type="button" class="${k === kind ? "on" : ""}" aria-pressed="${k === kind}">${l}</button>`)
+      .join("");
+    [...sg.children].forEach((b, i) => (b.onclick = () => (i ? kind !== "period" : kind !== "gory") && openShare(i ? "period" : "gory", per)));
+    ov.append(sg);
+  }
   ov.append(cv);
   const row = document.createElement("div");
-  row.style.cssText = "display:flex;gap:8px";
+  row.className = "shrow";
   const sv = Object.assign(document.createElement("button"), { className: "btn pri", textContent: "Pobierz 9:16 (TikTok)" }),
     sq = Object.assign(document.createElement("button"), { className: "btn", textContent: "Pobierz 4:5" }),
     cl = Object.assign(document.createElement("button"), { className: "btn", textContent: "Zamknij" });
   const msg = document.createElement("div");
   msg.className = "small";
-  sv.onclick = () => cv.toBlob(b => saveBlob("ski-been-" + kind + "-9x16.png", b, msg), "image/png");
-  sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("ski-been-" + kind + "-4x5.png", b, msg), "image/png");
+  sv.onclick = () =>
+    cv.toBlob(b => saveBlob("mountained-" + (kind === "odcisk" ? "osrodek" : kind === "gory" ? "sezon" : kind) + "-9x16.png", b, msg), "image/png");
+  sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("mountained-" + kind + "-4x5.png", b, msg), "image/png");
   const shut = () => {
       ov.style.display = "none";
+      openShare.no++;
       document.removeEventListener("keydown", esc2);
     },
     esc2 = e => {
@@ -720,11 +739,12 @@ async function openShare(kind, per) {
   ov.onclick = e => {
     if (e.target === ov) shut();
   };
-  document.addEventListener("keydown", esc2);
+  document.removeEventListener("keydown", ov._esc);
+  document.addEventListener("keydown", (ov._esc = esc2));
   const x = Object.assign(document.createElement("button"), { className: "btn", id: "shx", textContent: "✕", title: "Zamknij" });
   x.setAttribute("aria-label", "Zamknij");
   x.onclick = shut;
-  row.append(sv, sq, cl);
+  row.append(sv, ...(own ? [] : [sq]), cl);
   ov.append(row, msg, x);
   ov.style.display = "flex";
 }
