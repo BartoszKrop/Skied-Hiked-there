@@ -735,37 +735,6 @@ function bindSettings() {
   }
   document.querySelectorAll("#acctov .ovx").forEach(b => (b.onclick = closeAccount));
   {
-    const ds = $("detseg");
-    if (ds) {
-      const mark = () => ds.querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === detAlways()));
-      ds.querySelectorAll("button").forEach(
-        b =>
-          (b.onclick = () => {
-            try {
-              localStorage.setItem("skibeen.mapdet", b.dataset.v);
-            } catch (e) {}
-            mark();
-            if (ML) mlTheme();
-          })
-      );
-      mark();
-    }
-    const cs = $("cmseg");
-    if (cs) {
-      const mark = () => cs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cmMode()));
-      cs.querySelectorAll("button").forEach(
-        b =>
-          (b.onclick = () => {
-            try {
-              localStorage.setItem(CMK, b.dataset.v);
-            } catch (e) {}
-            mark();
-            paintCountries();
-            if (ML) mlTheme();
-          })
-      );
-      mark();
-    }
     const sg = $("mlseg");
     if (sg) {
       const mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === (mlOn ? "1" : "0")));

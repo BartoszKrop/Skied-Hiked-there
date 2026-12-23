@@ -200,7 +200,6 @@ const hrs = t => {
   const a = nums.reduce((p, q) => p + q, 0) / nums.length;
   return /min/i.test(s) && !/h/i.test(s) ? a / 60 : a;
 };
-const fmtH = h => (h ? "≈ " + (Math.round(h * 2) / 2).toString().replace(".", ",") + " h" : "");
 const dayISO = (from, k) => {
   if (!from) return "";
   const d = new Date(from + "T12:00:00");
@@ -232,7 +231,6 @@ const tripHike = it => {
   const h = r && (r.hikes || []).find(z => hkIs(z, it.n) && !z.del);
   return { r, h };
 };
-const unitT = (t, n) => (t && t.mode === "w" ? plur(n, "ośrodek", "ośrodki", "ośrodków") : plur(n, "szlak", "szlaki", "szlaków"));
 const CSYM = { PLN: "zł", EUR: "€", USD: "$", CHF: "CHF", GBP: "£", NOK: "NOK", NZD: "NZ$", ISK: "ISK", KGS: "KGS" },
   CBUILT = ["PLN", "EUR", "USD", "CHF", "GBP", "NOK", "NZD", "ISK"],
   CMAN = ["KGS"];
@@ -260,12 +258,6 @@ const dtNow = () => {
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 16);
 };
-const dtShow = dt => {
-  const d = new Date(dt);
-  return isNaN(d) ? "" : d.toLocaleString(LOC(), { day: "numeric", month: "numeric", year: "2-digit", hour: "2-digit", minute: "2-digit" });
-};
-const dtField = (id, val) =>
-  `<div class="fld" style="margin-top:6px"><label>DATA I GODZINA ZAKUPU</label><input id="${id}" type="datetime-local" class="lin" value="${esc(val || dtNow())}" max="${dtNow()}"><div class="small" style="margin-top:3px">Zmiana dnia przelicza kurs waluty obcej na kurs z tego dnia.</div></div>`;
 async function fxAt(t, cu, dt) {
   const b = baseC(t),
     day = String(dt || "").slice(0, 10),
@@ -590,7 +582,6 @@ function syncBars() {
 let shPend = false,
   costEditId = null,
   cmOpen = new Set(),
-  pkOpen = new Set(),
   tripPrev = 0;
 const PCOL = ["#ff7b8a", "#5ad1ff", "#ffd35a", "#38e0a0", "#c792ff", "#ff9f5a", "#7ab8ff", "#b6e35a"];
 let PCM = {};

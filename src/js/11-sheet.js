@@ -193,7 +193,6 @@ function stageApply(el, mode) {
   renderAll();
   renderSheet();
 }
-let szOpenSk = null;
 const hkOpen = new Set(),
   hkN = {},
   hkMine = new Set(),
@@ -331,14 +330,6 @@ function setSzRating(sk, n) {
   scheduleSave();
   renderAll();
   renderSheet();
-}
-function hsh(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
 }
 function sheetNav() {
   const L = LISTIDS,
@@ -624,7 +615,7 @@ function renderSheet0() {
         ", "
       )}${W ? " " + pbadge(r) : ""}${SBC && rateOn() && ratingLine(r.id) ? " · " + ratingLine(r.id) : ""}</div></div><div class="hbtns">${true ? '<button class="hgear" id="hgear" title="Opcje" aria-label="Opcje"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg></button>' : ""}<button class="hclose" id="hclose" title="Zamknij" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
     ${(() => {
-      const t = (LANG === "en" && DS_EN[r.id]) || descTr(r.ds);
+      const t = (LANG === "en" && DESC && DESC["#" + r.id]) || descTr(r.ds);
       return t ? `<div style="margin:10px 2px 2px;font-size:var(--t13);line-height:1.5;color:var(--mute)">${esc(t)}</div>` : "";
     })()}
     <div class="tiles${W && pisteTile(r) ? " hasd" : ""}">${t1}${t2}${

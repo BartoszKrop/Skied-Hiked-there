@@ -36,7 +36,7 @@ if (mlOn) {
   } catch (e) {}
 } else mlRdy();
 async function mlStyle() {
-  if (detBase()) {
+  if (mlDet.on) {
     try {
       return await mlDetailStyle();
     } catch (e) {
@@ -681,7 +681,6 @@ function mlEnsure() {
 }
 const mlSig = () =>
   (mlDet.on ? "P" : "") +
-  (detBase() ? "D" : "") +
   (document.body.classList.contains("light") ? "l" : "d") +
   (document.body.classList.contains("summer") ? "s" : "w") +
   (typeof LANG !== "undefined" ? LANG : "");
@@ -692,14 +691,6 @@ function mlTheme() {
   if (mlDet.on && !was) mlDet.z = hkZoom();
   /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
   if (mlSig() === mlTheme._ap) return;
-  if (was !== mlDet.on && detAlways() && mlTheme._ap && mlTheme._ap.replace("P", "") === mlSig().replace("P", "")) {
-    mlTheme._ap = mlSig();
-    try {
-      return hkToggle();
-    } catch (e) {
-      mlTheme._ap = "";
-    }
-  }
   mlTheme._ap = mlSig();
   const t = (mlTheme._t = (mlTheme._t || 0) + 1);
   mlStyle().then(st => {
@@ -834,27 +825,6 @@ function tapAt(cx, cy) {
   const rc = svg.getBoundingClientRect(),
     s = scale(),
     c = [];
-  {
-    let best = null;
-    CLU.forEach(q => {
-      const sx = rc.left + (q.x - vb.x) * s,
-        sy = rc.top + (q.y - vb.y) * s,
-        dd = Math.hypot(sx - cx, sy - cy);
-      if (dd < q.r * s + 6 && (!best || dd < best.dd)) best = { dd, sx, sy };
-    });
-    if (best) {
-      const fr = 0.35,
-        steps = 10;
-      let i = 0;
-      const st = () => {
-        i++;
-        zoomAt(Math.pow(fr, 1 / steps), { x: best.sx, y: best.sy });
-        if (i < steps) requestAnimationFrame(st);
-      };
-      st();
-      return;
-    }
-  }
   dots.forEach(d => {
     if (d.c.style.display === "none") return;
     const sx = rc.left + (px(d.r.x) + (d._k || 0) * WW - vb.x) * s,
@@ -1008,8 +978,7 @@ function drawLand(geo) {
   }
   paintCountries();
 }
-let CPATH = {},
-  CMREV = null;
+let CPATH = {};
 function visCountries() {
   const on = new Set();
   (typeof R !== "undefined" ? R : []).forEach(r => {
@@ -1046,13 +1015,13 @@ function mlCountries() {
         .split(",")
         .forEach(c => on.add(c));
   });
-  const sig = cmMode() + [...on].sort().join();
+  const sig = [...on].sort().join();
   if (mlCountries._s === sig && mlCountries._src === ML.getSource("vis")) return;
   mlCountries._s = sig;
   mlCountries._src = ML.getSource("vis");
   ML.getSource("vis").setData({
     type: "FeatureCollection",
-    features: cmFeatures(on, CTRY)
+    features: [...on].filter(c => CTRY[c]).map(c => ({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: CTRY[c] } }))
   });
 }
 const ECN = {
@@ -1134,7 +1103,6 @@ function paintCountries() {
       const p = CPATH[n],
         v = on.has(n);
       p.classList.toggle("vis", v);
-      cmPaintSvg(p, v ? (CMREV || (CMREV = cmRev()))[n] : "");
       if (v && !p._top) {
         p._top = 1;
         gLand.append(p);

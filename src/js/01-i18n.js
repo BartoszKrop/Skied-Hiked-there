@@ -49,11 +49,6 @@ const I18PIT = {
   "największy: ": "più grande: ",
   "najczęściej: ": "più spesso: "
 };
-const I18S = [
-  [" · tylko do odczytu", " · read only", " · nur lesen"],
-  [" (albo jest prywatny)", " (or it is private)", " (oder es ist privat)"],
-  ["…", "…", "…"]
-];
 const I18C = [
   "Kolumbia",
   "Brazylia",
@@ -498,7 +493,6 @@ function startI18n() {
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TRATTR });
   trTree(document.body);
 }
-const shortM = i => I18M[LANG][i] || I18M.pl[i];
 /*I18N-END*/
 
 I18P.push(["Nie udało się wczytać: ", "Couldn't load: ", "Laden fehlgeschlagen: "], ["Uczestnicy: ", "Participants: ", "Teilnehmer: "]);

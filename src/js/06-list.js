@@ -493,12 +493,6 @@ function initListControls() {
   fixWxOpts(MODE);
   document.querySelectorAll(".legend [data-c]").forEach(sp => (sp.onclick = () => legToggle(sp.dataset.c)));
   {
-    const fb = $("mfrm");
-    if (fb)
-      fb.onclick = () => {
-        const o = ["n"].concat(Object.keys(FRD).length ? ["f"] : [], ["m"]);
-        setView(o[(o.indexOf(viewVal()) + 1) % o.length]);
-      };
     document.querySelectorAll(".legend span.lgf[data-f]").forEach(
       c =>
         (c.onclick = () => {

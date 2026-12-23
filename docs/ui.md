@@ -65,7 +65,7 @@
 
 - Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.
 
-- Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).
+- Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (v916: kod też) i „Odwiedzone kraje: barwa flagi / flaga” (v916: kod też).
 
 ## Rozwijane panele, menu i listy wyboru (v907)
 - **Lista działań `.acl` / `.aci`**: wiersz min. 50 px z ikoną z lewej, napisem i ewentualnie `small`/strzałką; groźne na końcu i czerwone (`.bad`). Tak wyglądają: działania w rozwiniętym celu dnia, pod planem wyjazdu, „Dzień N”, Pakowanie, menu ⋮ karty miejsca i szlaku (`#nickpop`). Nowe menu rób z tych klas, bez samotnych ikon i stosu przycisków.

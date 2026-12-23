@@ -1,179 +1,8 @@
-/* ---------- kontury gór (grzbiety, szczyty, rzeki, jeziora) – tylko przy mocnym przybliżeniu ---------- */
-const TERR_ON = false; /* kontury gór wyłączone (obciążały mapę); włącz ustawiając true */
-const TERR_REG = TERR_ON ? [{ id: "tatry", b: [49.0, 19.6, 49.4, 20.5] }] : [];
-const TERR = {};
-let gTer = null;
-function dpSimp(pts, tol) {
-  if (pts.length < 3) return pts;
-  const d2 = (p, a, b) => {
-    const dx = b[0] - a[0],
-      dy = b[1] - a[1],
-      l = dx * dx + dy * dy;
-    let t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0;
-    t = Math.max(0, Math.min(1, t));
-    const x = a[0] + t * dx - p[0],
-      y = a[1] + t * dy - p[1];
-    return x * x + y * y;
-  };
-  const keep = new Uint8Array(pts.length);
-  keep[0] = keep[pts.length - 1] = 1;
-  const st = [[0, pts.length - 1]];
-  while (st.length) {
-    const [a, b] = st.pop();
-    let m = -1,
-      mi = 0;
-    for (let i = a + 1; i < b; i++) {
-      const d = d2(pts[i], pts[a], pts[b]);
-      if (d > m) {
-        m = d;
-        mi = i;
-      }
-    }
-    if (m > tol * tol) {
-      keep[mi] = 1;
-      st.push([a, mi], [mi, b]);
-    }
-  }
-  return pts.filter((_, i) => keep[i]);
-}
-function terrParse(j) {
-  const out = { r: [], l: [], g: [], p: [], t: Date.now() },
-    rd = v => Math.round(v * 1e4) / 1e4;
-  const geo = e =>
-    dpSimp(
-      (e.geometry || []).map(q => [rd(q.lon), rd(q.lat)]),
-      0.00018
-    );
-  (j.elements || []).forEach(e => {
-    const tg = e.tags || {};
-    if (e.type === "node" && tg.natural === "peak" && tg.name) out.p.push([rd(e.lon), rd(e.lat), parseInt(tg.ele) || 0, tg.name]);
-    else if (e.type === "way" && e.geometry) {
-      const g = geo(e);
-      if (g.length < 2) return;
-      if (tg.natural === "water") out.l.push(g);
-      else if (tg.natural === "ridge" || tg.natural === "arete") out.g.push(g);
-      else if (tg.waterway) out.r.push([tg.waterway === "river" ? 1 : 0, g]);
-    }
-  });
-  out.p.sort((a, b) => b[2] - a[2]);
-  return out;
-}
-async function terrLoad(reg) {
-  const T = TERR[reg.id] || (TERR[reg.id] = { state: 0 });
-  if (T.state) return;
-  T.state = 1;
-  const key = "sht-terr-" + reg.id + "-1";
-  try {
-    const c = JSON.parse(localStorage.getItem(key) || "null");
-    if (c && Date.now() - c.t < 90 * 864e5) {
-      T.d = c;
-      T.state = 2;
-      terrBuild(reg);
-      terrUpd();
-      return;
-    }
-  } catch (e) {}
-  const [s, w, n, e] = reg.b,
-    bb = `${s},${w},${n},${e}`;
-  const q = `[out:json][timeout:60];(way["waterway"~"^(river|stream)$"]["name"](${bb});way["natural"="water"](${bb});way["natural"~"^(ridge|arete)$"](${bb});node["natural"="peak"]["name"](${bb}););out geom qt;`;
-  for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
-    try {
-      const r = await fetch(u, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
-      if (!r.ok) continue;
-      T.d = terrParse(await r.json());
-      T.state = 2;
-      try {
-        localStorage.setItem(key, JSON.stringify(T.d));
-      } catch (e2) {}
-      terrBuild(reg);
-      terrUpd();
-      return;
-    } catch (e3) {}
-  }
-  T.state = 0;
-  T.fail = Date.now();
-}
-function terrBuild(reg) {
-  const T = TERR[reg.id];
-  if (!T || !T.d || T.g) return;
-  const d = T.d,
-    g = mk("g", { "pointer-events": "none" });
-  T.g = g;
-  gTer.append(g);
-  const path = (pts, close) => "M" + pts.map(q => px(q[0]).toFixed(3) + " " + py(q[1]).toFixed(3)).join("L") + (close ? "Z" : "");
-  const mkp = (dd, st, w, extra) =>
-    mk(
-      "path",
-      Object.assign(
-        { d: dd, style: st, "stroke-width": w, "vector-effect": "non-scaling-stroke", fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" },
-        extra || {}
-      )
-    );
-  d.g.forEach(l => g.append(mkp(path(l), "stroke:var(--ridge)", 1.6, { "stroke-dasharray": "5 3" })));
-  d.r.forEach(([k, l]) => g.append(mkp(path(l), "stroke:var(--water)", k ? 1.4 : 0.9)));
-  d.l.forEach(l => {
-    const e = mkp(path(l, 1), "stroke:var(--water);fill:var(--waterf)", 1);
-    g.append(e);
-  });
-  T.pk = d.p.map((q, i) => {
-    const tri = mk("path", { d: "M0 -1.1 L1 .8 L-1 .8Z", style: "fill:var(--ridge);stroke:var(--bg2)", "stroke-width": 0.25 }),
-      tx = mk("text", {
-        "text-anchor": "middle",
-        style: "fill:var(--lblf);stroke:var(--lbls)",
-        "paint-order": "stroke",
-        "stroke-linejoin": "round",
-        "font-family": "Barlow, 'Segoe UI', Roboto, Arial, sans-serif",
-        "font-weight": "600",
-        "letter-spacing": "0.01em"
-      });
-    tx.textContent = q[3] + (q[2] ? " " + q[2] : "");
-    g.append(tri, tx);
-    return { tri, tx, x: px(q[0]), y: py(q[1]), i };
-  });
-}
-function terrUpd() {
-  if (!TERR_ON || !gTer) return;
-  const lonSpan = vb.w / COS,
-    cx = (vb.x + vb.w / 2) / COS,
-    cy = -(vb.y + vb.h / 2);
-  let any = false;
-  TERR_REG.forEach(reg => {
-    const [s, w, n, e] = reg.b,
-      near = cx > w - 0.3 && cx < e + 0.3 && cy > s - 0.3 && cy < n + 0.3,
-      on = lonSpan < 1.1 && near,
-      T = TERR[reg.id] || (TERR[reg.id] = { state: 0 });
-    if (on && !T.state && Date.now() - (T.fail || 0) > 6e4) terrLoad(reg);
-    if (T.g) {
-      T.g.style.display = on ? "" : "none";
-      if (on) {
-        any = true;
-        const sc = scale(),
-          K = lonSpan < 0.12 ? 999 : lonSpan < 0.3 ? 45 : 14;
-        T.pk.forEach(p => {
-          const sh = p.i < K;
-          p.tri.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${5 / sc})`);
-          p.tri.style.display = sh ? "" : "none";
-          p.tx.style.display = sh ? "" : "none";
-          if (sh) {
-            p.tx.setAttribute("x", p.x);
-            p.tx.setAttribute("y", p.y - 9 / sc);
-            p.tx.setAttribute("font-size", 10 / sc);
-            p.tx.setAttribute("stroke-width", 3 / sc);
-          }
-        });
-      }
-    }
-  });
-  svg.classList.toggle("terr", any);
-}
 let showAll = false;
 function mapInit() {
   gGrat = mk("g", {});
   gLand = mk("g", {});
-  gTile = mk("g", { "pointer-events": "none" });
-  gTer = mk("g", { "pointer-events": "none" });
   gDots = mk("g", {});
-  gClu = mk("g", { "pointer-events": "none" });
   gLbl = mk("g", { "pointer-events": "none" });
   gGrat.id = "gGrat";
   gLand.id = "gLand";
@@ -188,7 +17,7 @@ function mapInit() {
       });
     })
   );
-  svg.append(gGrat, gLand, gGh, gTile, gTer, gClu, gDots, gLbl);
+  svg.append(gGrat, gLand, gGh, gDots, gLbl);
   for (let lon = -180; lon <= 180; lon += 10)
     gGrat.append(
       mk("line", { x1: px(lon), y1: py(-90), x2: px(lon), y2: py(90), style: "stroke:var(--grat)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" })
@@ -493,9 +322,6 @@ function applyVB(light) {
 }
 function vbHeavy(full) {
   try {
-    terrUpd();
-  } catch (e) {}
-  try {
     rtSvg();
   } catch (e) {}
   try {
@@ -627,33 +453,6 @@ function vbHeavy(full) {
   });
 }
 let LISTIDS = [];
-let emptyShown = false,
-  hintDone = false;
-function hintSeen() {
-  try {
-    return localStorage.getItem("skibeen.emptyseen") === "1";
-  } catch (e) {
-    return hintDone;
-  }
-}
-function hintDismiss() {
-  if (hintDone) return;
-  hintDone = true;
-  try {
-    localStorage.setItem("skibeen.emptyseen", "1");
-  } catch (e) {}
-  setTimeout(() => {
-    const m = $("mapempty");
-    if (m) m.style.display = "none";
-  }, 700);
-}
-addEventListener(
-  "pointerdown",
-  () => {
-    if ($("mapempty") && $("mapempty").style.display === "flex") hintDismiss();
-  },
-  true
-);
 function fChips() {
   const bx = $("mapfc");
   if (!bx) return;
@@ -739,23 +538,6 @@ function openMapFilters() {
       <div class="mfg2">
       ${F("mfc", "KRAJ", $("fcountry").innerHTML)}<div class="fld"><label>NAZWY NA MAPIE</label><button type="button" class="fc2 on mfnm" id="mfnm">Pokazuj nazwy</button></div>
       <div class="fld mfst"><label>STATUS</label><div class="stch"></div></div>
-      ${
-        false
-          ? F(
-              "mfs",
-              "ZNAJOMI",
-              [
-                ["all", "Wszyscy"],
-                ["fp", "Znajomi planują"],
-                ["tog", "Planujemy razem"],
-                ["pfv", "Chcę, byli znajomi"],
-                ["fv", "Znajomi byli"]
-              ]
-                .map(([v, l]) => `<option value="${v}">${l}</option>`)
-                .join("")
-            )
-          : ""
-      }
       ${W ? F("mfg", "GRUPA", $("fgroup").innerHTML) : ""}
       ${F("mfr", "OCENA", $("fminr").innerHTML)}
       ${W ? F("mfk", "WIELKOŚĆ", $("fminkm").innerHTML) + F("mfe", "WYSOKOŚĆ", $("fminel").innerHTML) : ""}${F("mfv", "TRYB", `<option value="n">Tryb zwykły</option><option value="f">Tryb znajomi</option><option value="m">Tryb filmowy</option>`)}
@@ -763,9 +545,7 @@ function openMapFilters() {
       </div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="mfclr" style="flex:1">Wyczyść</button><button class="btn pri" id="mfok" style="flex:2">Pokaż (${cnt()})</button></div></div>`;
     $("mfv").value = viewVal();
-    if ($("mfs")) $("mfs").value = fStat;
     $("mfr").value = String(fMinR);
-    if ($("mfct")) $("mfct").value = fCat;
     $("mfwd").value = String(fWd);
     $("mfwx").value = fWx;
     $("mfwc").value = String(fWc);
@@ -780,22 +560,11 @@ function openMapFilters() {
       mapRefresh();
       $("mfok").textContent = "Pokaż (" + cnt() + ")";
     };
-    if ($("mfs"))
-      $("mfs").onchange = e => {
-        setFStat(e.target.value);
-        upd();
-      };
     $("mfr").onchange = e => {
       fMinR = +e.target.value;
       $("fminr").value = e.target.value;
       upd();
     };
-    if ($("mfct"))
-      $("mfct").onchange = e => {
-        fCat = e.target.value;
-        $("fcat").value = fCat;
-        upd();
-      };
     $("mfv").onchange = e => {
       const v = e.target.value;
       setView(v);

@@ -28,6 +28,8 @@ try{var l=location,k=Object.keys(localStorage),nw=!localStorage.getItem("skibeen
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<script>/* biblioteka mapy pobiera się od razu, równolegle z aplikacją (ten sam adres co ML_SRC w 14-map-maplibre.js) */
+try{if(localStorage.getItem("skibeen.ml")!=="0"){var mp=document.createElement("link");mp.rel="preload";mp.as="script";mp.href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js";document.head.appendChild(mp)}}catch(e){}</script>
 <style id="spcss">html.spl{background:#08111f}html.spl body>*:not(#splash):not(script):not(link):not(style){visibility:hidden}
 #splash{position:fixed;inset:0;z-index:99999;display:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#12284a 0,#08111f 62%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #splash{display:block;will-change:opacity}#splash.out{opacity:0;transform:scale(1.04);pointer-events:none;transition:opacity .7s ease,transform .7s ease}

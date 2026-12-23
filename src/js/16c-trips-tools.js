@@ -287,39 +287,6 @@ function tripICS(t) {
 }
 /* mapa wyjazdu */
 /* zrobione szlaki do mojego profilu */
-async function tripToProfile(t) {
-  const done = (t.items || []).filter(i => i.ok);
-  if (!done.length) {
-    alert("Najpierw odhacz ✓ szlaki, które zrobiłeś.");
-    return;
-  }
-  if (!(await appConfirm("Oznaczyć " + done.length + " " + plur(done.length, "szlak", "szlaki", "szlaków") + " jako zrobione w Twoim profilu (lato)?"))) return;
-  const dt = t.from ? new Date(t.from + "T12:00:00") : new Date();
-  let n = 0;
-  done.forEach(i => {
-    const r = byIdS[i.p];
-    if (!r) return;
-    const idx = (r.hikes || []).findIndex(h => hkIs(h, i.n));
-    if (idx < 0) return;
-    let v = sVisits[i.p];
-    if (!v) {
-      v = sVisits[i.p] = newEntry("v");
-      v.stays = [{ y: String(dt.getFullYear()), m: String(dt.getMonth() + 1) }];
-    }
-    v.s = "v";
-    v.done = v.done || {};
-    v.hp = v.hp || {};
-    if (!v.done[idx]) {
-      v.done[idx] = 1;
-      n++;
-    }
-    delete v.hp[idx];
-  });
-  syncVisits();
-  scheduleSave();
-  renderAll();
-  alert("Gotowe: " + n + " " + plur(n, "nowy szlak", "nowe szlaki", "nowych szlaków") + " dodano do profilu ✓");
-}
 function pickTripBase(t) {
   let q = "";
   const draw = () => {

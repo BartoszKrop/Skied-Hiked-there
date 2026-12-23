@@ -562,8 +562,7 @@ function openTripPicker(t, pid0, day0) {
     cf = "",
     mv = false,
     ms = "",
-    po = false,
-    bm = false;
+    po = false;
   const inC = r => (!cf || (r.c || "").split(",").includes(cf)) && (!po || isPlan(r.id));
   const cSel = list => {
     const cs = {};
@@ -593,7 +592,6 @@ function openTripPicker(t, pid0, day0) {
     MC = null;
   const RW = 520,
     RH = 300;
-  const mapTiles = vb => tileG(vb, 340);
   const mapInner = () => {
     const { P, W, sel, full } = MC,
       vb = mvb,
@@ -702,7 +700,7 @@ function openTripPicker(t, pid0, day0) {
     const bs =
       "position:absolute;right:8px;width:34px;height:34px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:var(--t22);line-height:1;cursor:pointer;padding:0";
     return (
-      `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:var(--r2);border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:var(--t15)">⤢</button>${bm ? `<div style="position:absolute;left:8px;bottom:6px;font-size:var(--t11);color:#222;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:var(--r1);pointer-events:none">© OpenStreetMap · OpenTopoMap</div>` : ""}</div>` +
+      `<div style="position:relative;margin:4px 0 6px"><svg id="tpsvg" viewBox="${mvb.x} ${mvb.y} ${mvb.w} ${mvb.h}" style="width:100%;height:auto;max-height:46vh;background:rgba(var(--pn),.55);border-radius:var(--r2);border:1px solid var(--line);display:block;touch-action:none;user-select:none">${mapInner()}</svg><button type="button" id="tpzi" aria-label="Przybliż" style="${bs};top:8px">+</button><button type="button" id="tpzo" aria-label="Oddal" style="${bs};top:48px">−</button><button type="button" id="tpzr" aria-label="Pokaż wszystko" style="${bs};top:88px;font-size:var(--t15)">⤢</button></div>` +
       info
     );
   };
@@ -720,11 +718,6 @@ function openTripPicker(t, pid0, day0) {
       mvb = Object.assign({}, MC.full);
       mapPaint();
     };
-    if ($("tpbm"))
-      $("tpbm").onclick = () => {
-        bm = !bm;
-        draw();
-      };
     const ptr = new Map();
     let moved = 0,
       tapId = "",

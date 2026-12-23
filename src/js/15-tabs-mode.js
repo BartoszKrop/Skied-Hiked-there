@@ -360,16 +360,6 @@ function fxHold(on) {
   if (on) set(true);
   else fxHold.t = setTimeout(set, 250, false);
 }
-function modeFx() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const o = $("modefx");
-  if (o) o.remove();
-  const e = document.createElement("div");
-  e.id = "modefx";
-  e.style.background = MODE === "w" ? "radial-gradient(circle at 50% 0%, #2a6ab0, #0b1b34 70%)" : "radial-gradient(circle at 50% 0%, #e0944a, #2b1d12 70%)";
-  document.body.appendChild(e);
-  setTimeout(() => e.remove(), 800);
-}
 function skel(n) {
   return Array.from({ length: n || 4 }, (_, i) => `<span class="sk${i % 3 === 0 ? " l" : ""}" style="width:${88 - ((i * 11) % 40)}%"></span>`).join("");
 }

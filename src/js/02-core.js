@@ -145,7 +145,6 @@ const CN = {
   KE: "Kenia"
 };
 const flag = cc => (cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(ch => 127397 + ch.charCodeAt(0))) : "");
-const CATN = { g: "Góry", j: "Jeziora", w: "Wodospady", k: "Kaniony i formacje", p: "Parki narodowe" };
 const HUBRATE = false; /* true = pokaż oceny miejsc-hubów (tryb letni); szlaki mają własne oceny */
 const rateOn = () => MODE === "w" || HUBRATE;
 const cname = cc => CN[cc] || cc;
@@ -284,10 +283,6 @@ async function loadExtra() {
     }
   } catch (e) {}
 }
-const todayISO = () => {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-};
 const $ = id => document.getElementById(id);
 const useCap = n => (window.claude && claude.use ? claude.use(n) : Promise.resolve(null));
 const DIFF = ["łatwa", "średnia", "trudna"];

@@ -46,9 +46,6 @@ const mlDetWant = () => {
   if (z < (mlDet.on ? 6.5 - HK_HYS : 6.5)) return false; /* najniższy możliwy próg: bez liczenia hubów */
   return z >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
 };
-/* ustawienie „Szczegółowa mapa: cały czas” */
-const detAlways = () => false; /* opcja „cały czas” usunięta: szczegóły dopiero po przybliżeniu */
-const detBase = () => !!mlDet.on || detAlways();
 function mlDet() {
   if (ML && ML.getZoom() > 7) {
     hkStyleLoad().catch(() => {});
@@ -683,32 +680,6 @@ function hkNames() {
   return names;
 }
 const hkNoName = (t, names) => ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
-/* „szczegółowa mapa cały czas”: podkład już jest, więc bez podmiany stylu – tylko dochodzą lub znikają punkty */
-function hkToggle() {
-  const on = mlDet.on,
-    names = on ? hkNames() : [],
-    orig = (hkToggle.o ||= new WeakMap());
-  ML.getStyle().layers.forEach(l => {
-    if (l.type !== "symbol" || l.source !== "omt") return;
-    const lay = ML.getLayer(l.id),
-      t = orig.has(lay) ? orig.get(lay) : ML.getLayoutProperty(l.id, "text-field");
-    if (!Array.isArray(t)) return;
-    orig.set(lay, t);
-    ML.setLayoutProperty(l.id, "text-field", names.length ? hkNoName(t, names) : t);
-  });
-  if (on) {
-    mlDet.fly = true;
-    if (!ML.getSource("hk")) hkLayers();
-  } else {
-    ["hk-p", "hk-l", "hk-c"].forEach(l => ML.getLayer(l) && ML.removeLayer(l));
-    ["hk", "hk-tr"].forEach(x => ML.getSource(x) && ML.removeSource(x));
-    hkFly.off = setTimeout(hkFlyEnd, 150);
-  }
-  mlData._sig = "";
-  mlData();
-  mlRaise();
-  if (on) hkReveal();
-}
 /* z bliska kropka huba znika, gdy ma choć jeden własny punkt na mapie (hub to tylko zgrupowanie) */
 const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).some(([, k]) => hkCat(r.id, k) !== null);
 const hkState = (rid, k) => {

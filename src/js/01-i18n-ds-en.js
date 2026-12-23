@@ -1,4 +1,4 @@
-// Angielskie opisy miejsc (pole ds) dla krajów głównych; klucz = id miejsca.
+// Angielskie opisy miejsc (pole ds) dla krajów głównych; klucz = id miejsca. Build dokłada je do assets/desc-en (klucz „#id”), nie do kodu aplikacji.
 const DS_EN = {
   "fc76f378a2f19efc5228c60d97c895dde82ac2c5":
     "A large resort on the Swiss-Italian border with skiing beneath the Matterhorn. One of the highest ski areas in the Alps, with summer skiing on the glacier too.",

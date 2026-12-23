@@ -9,7 +9,8 @@ import { simplifyCountries } from "./tools/ctry_simplify.mjs";
 const rd = p => readFileSync(p, "utf8");
 const hash = s => createHash("sha256").update(s).digest("hex").slice(0, 10);
 
-const jsFiles = readdirSync("src/js").filter(f => /^\d\d[a-z]?-.*\.js$/.test(f)).sort();
+const DSEN = "01-i18n-ds-en.js"; // angielskie opisy miejsc: tylko do pliku desc-en
+const jsFiles = readdirSync("src/js").filter(f => /^\d\d[a-z]?-.*\.js$/.test(f) && f !== DSEN).sort();
 const appSrc = jsFiles.map(f => rd("src/js/" + f)).join("");
 const appVer = (appSrc.match(/const APPV = "(v\d+)"/) || [])[1];
 if (!appVer) throw new Error("Brak const APPV w src/js");
@@ -23,7 +24,8 @@ DOBJ.hubs.forEach(h => {
   if (h.hikes.some(k => k.o)) HD[h.id] = h.hikes.map(k => (k.o === undefined ? null : k.o));
   h.hikes.forEach(k => delete k.o);
 });
-const data = "const DATA = " + JSON.stringify(DOBJ) + ";";
+// JSON.parse z napisu przeglądarka wczytuje wyraźnie szybciej niż wielki obiekt w kodzie
+const data = "const DATA=JSON.parse('" + JSON.stringify(DOBJ).replace(/[\\']/g, "\\$&").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029") + "');";
 const hdesc = JSON.stringify(HD);
 const trasy = existsSync("src/trasy.json") ? rd("src/trasy.json") : "{}"; // trasy szlaków (tools/trasy_import.py), doczytywane dopiero przy otwarciu strony szlaku
 const css = (await transform(rd("src/app.css"), { loader: "css", minify: true, target: ["safari14", "chrome90", "firefox90"], charset: "utf8" })).code;
@@ -39,7 +41,9 @@ for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app
 // Opisy miejsc i szlaków w innych językach: poza SHELL, aplikacja pobiera tylko plik swojego języka.
 const desc = {};
 for (const L of ["en", "it", "de"]) {
-  const body = JSON.stringify(JSON.parse(rd(`src/desc/${L}.json`)));
+  const D = JSON.parse(rd(`src/desc/${L}.json`));
+  if (L === "en") for (const [k, v] of Object.entries(new Function(rd("src/js/" + DSEN) + ";return DS_EN")())) D["#" + k] = v;
+  const body = JSON.stringify(D);
   desc[L] = `assets/desc-${L}.${hash(body)}.json`; writeFileSync(desc[L], body);
 }
 

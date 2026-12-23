@@ -162,7 +162,6 @@ function saveLocal() {
     localStorage.setItem("skibeen.routes", JSON.stringify(ROUTES));
   } catch (e) {}
 }
-const exportJSON = pretty => JSON.stringify({ visits: wVisits, hvisits: sVisits }, null, pretty ? 1 : 0);
 function wipeLocal() {
   try {
     localStorage.removeItem(LS);
@@ -511,26 +510,6 @@ let FRD = {};
 try {
   ["skibeen.vb", "sht-lgoff", "sht-showfr"].forEach(k => localStorage.removeItem(k));
 } catch (e) {}
-let showFr = false;
-try {
-  showFr = localStorage.getItem("sht-showfr") === "1";
-} catch (e) {}
-function frIds() {
-  if (frIds._k !== FRD || frIds._m !== MODE) {
-    const st = new Set();
-    Object.keys(FRD).forEach(f => {
-      const m = MODE === "w" ? FRD[f].visits : FRD[f].hvisits;
-      m &&
-        Object.keys(m).forEach(id => {
-          if (m[id] && m[id].s === "v") st.add(id);
-        });
-    });
-    frIds._k = FRD;
-    frIds._m = MODE;
-    frIds._s = st;
-  }
-  return frIds._s;
-}
 /* Przy starcie z zapisaną sesją konta dane przychodzą z opóźnieniem: do tego czasu (authPending) nie wolno uznać, że „nic nie jest odznaczone”, bo mapa pokazałaby wszystkie miejsca. showAll włącza się samo tylko gdy dane są wczytane i naprawdę nic nie odznaczono (autoAll). */
 let authPending = false;
 try {
@@ -620,14 +599,6 @@ function legSync() {
     document.querySelectorAll(".legend .lgn").forEach(e => {
       e.style.display = fm ? "none" : "";
     });
-    {
-      const fb = $("mfrm");
-      if (fb) {
-        fb.style.display = RO ? "none" : "";
-        fb.classList.toggle("on", viewVal() !== "n");
-        fb.textContent = { n: "Zwykły", f: "Znajomi", m: "Film" }[viewVal()];
-      }
-    }
     document.querySelectorAll(".legend .lgf").forEach(e => {
       e.style.display = fm ? "" : "none";
     });
@@ -655,14 +626,6 @@ function legToggle(c) {
   legSync();
   applyVB();
   stFromLegend();
-}
-function setShowFr(v) {
-  showFr = !!v;
-  try {
-    localStorage.setItem("sht-showfr", v ? "1" : "0");
-  } catch (e) {}
-  legSync();
-  applyVB();
 }
 function friendsAt(id) {
   const out = [];
