@@ -1,7 +1,7 @@
 # Testy (Playwright)
 
 - `tools/smoke.py` sam uruchamia serwer wewnątrz procesu (wolny port); kod wyjścia 1 przy błędach strony.
-- Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, `#wpick`, błędy strony).
+- Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, pierwsze wejście, błędy strony).
 - Zrzuty ekranów na sztucznych danych (atrapa Supabase, bez sieci): `python3 tools/ekrany.py /tmp/x -m w,s -t light,dark -e lista,karta -l de` → stykówki `arkusz-*.png`; `--audyt` zamiast zrzutów sprawdza rozmiary pisma, rogi, pola dotyku, kontrast, wystający tekst i liczbę pełnych przycisków; `--ml` = mapa interaktywna z lokalnej paczki `maplibre-gl`. Listę ekranów (`S`) uzupełniaj przy nowych widokach. Kontrast „obraz w tle” i `color()` bywa fałszywym alarmem.
 - Przeglądarka testowa ma język angielski: przed `goto` ustaw `localStorage skibeen.lang = "pl"` (`add_init_script`), a `skibeen.tour = "1"` wyłącza poradnik przy starcie.
   Poradnik uruchom przez `startTour()`; karta kroku pojawia się po ok.
@@ -11,6 +11,6 @@
 - Splash (ekran startowy 3 s) pokazuje się tylko przy wejściu do aplikacji;
   przeładowania własne (`openProfile`, „Wróć” z cudzej mapy) wołają przed `location.reload()` funkcję `noSplash()` (flaga `sessionStorage skibeen.nosplash`, zużywana na początku `src/index.html`), więc ich nie pokazują.
   Nowe celowe przeładowania strony też powinny ją wołać.
-- Strona ma splash 3 s: po `goto` czekaj ~5,5 s. Nakładka pierwszego uruchomienia `#wpick` blokuje kliknięcia – usuń ją w teście (`document.getElementById('wpick').remove()`).
+- Strona ma splash 3 s: po `goto` czekaj ~5,5 s. Pierwsze wejście (wybór w `#splash.pick`, potem `#wpick`) blokuje kliknięcia: w teście ustaw przed `goto` `skibeen.picked` albo `skibeen.tour` = "1", ewentualnie usuń `#splash`, `#wpick` i klasę `spl` z `<html>`.
   Nowa mapa (`ML`) w teście bywa niewłączona (CDN) – funkcje testuj bezpośrednio przez `page.evaluate`.
 - Przycisk `#fabw` jest tworzony przez aplikację; stan sprawdzaj po `updateFab()`.

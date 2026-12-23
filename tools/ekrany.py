@@ -81,7 +81,7 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("skipass", f"localStorage.setItem('skibeen.sheetview','skipass');openSheet({PLACE}.id);localStorage.removeItem('skibeen.sheetview')"), ("koszty", KOSZTY), ("koszty2", "document.querySelectorAll('.kzd').forEach(e=>e.open=true);document.querySelector('.kzx .kzm').click();$('tsn').value='Kawa';$('tsn').oninput();$('v-wyjazdy').scrollTop=600"), ("koszty3", "$('v-wyjazdy').scrollTop=1500"),
     ("koszty-edycja", KOSZTY + "document.querySelector('.kzx .kzm').click();document.querySelector('.kzo .tced')?.click()"), ("koszt", KOSZTY + "$('kadd').click()"), ("kupic", KOSZTY + "openQuickShop(TRIPS.find(t=>t.id==tripOpen))"),
     ("trasa", "rtBuild(byId['h-zakopane'],[0,1,2])", "s"), ("trasa-widok", "rtView(byId['h-zakopane'],'',{draft:{p:rtPool(byId['h-zakopane']).slice(0,4).map(x=>x.k)}})", "s"), ("mapa-szlakow", "openHubMap(byId['h-zakopane'])", "s"),
-    ("poradnik", "startTour(true)"),
+    ("poradnik", "startTour(true)"), ("pierwsze", "wpPlaces()"), ("pierwsze-3", "wpPlaces();document.querySelectorAll('.wpi').forEach((b,i)=>i<3&&b.click())"),
 ]
 AUD = r"""()=>{const o={fs:{},br:{},tap:{},con:{},over:{},pri:[]};
 const P=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return[+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]]},L=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};

@@ -287,3 +287,133 @@ function odcLazy(el) {
     else odcIO.observe(x);
   });
 }
+
+/* Obrazki punktów 72×72 (pierwsze wejście). Ręcznie narysowane tylko te sześć i więcej nie dodajemy; reszta rysuje się sama: jezioro albo góra. */
+const PKT_R = {
+  "h-zakopane|Morskie Oko": [
+    ["#3f94ab", "#8cc9d2", "#e3f1e6"],
+    '<path d="M-1 48.0L-1 26.0L8 20.0L16 28.0L25 12.0L32 22.0L40 8.0L47 20.0L54 14.0L64 28.0L73 22.0L73 48.0z" fill="#8fa3a0"/><path d="M40 8.0L47 20.0L54 14.0L64 28.0L73 22.0L73 48.0L44 48.0L46 32.0z" fill="#647c7c"/><path d="M-1 50.0L-1 40.0L14 37.0L30 44.0L48 40.0L73 38.0L73 50.0z" fill="#2f6f4d"/><rect y="48" width="72" height="24" fill="#2e8a9c"/><path d="M12 55.0h18.0M38 60.0h22.0M20 66.0h12" stroke="#a9dde4" stroke-width="1.4" stroke-linecap="round"/>'
+  ],
+  "h-zakopane|Wielki Giewont (1895 m)": [
+    ["#5fa9d6", "#a9d6ea", "#eaf4ee"],
+    '<path d="M41.1 16.0a2.9 2.9 0 0 1 2.1 -5.5a4.6 4.6 0 0 1 8.4 -1.7a3.8 3.8 0 0 1 6.3 2.1a2.7 2.7 0 0 1 3.4 5.0z" fill="#ffffff" opacity="0.9"/><path d="M-1 72.0L-1 46.0L9 40.0L15 31.0L20 33.0L27 22.0L33 19.0L38 24.0L44 22.0L50 30.0L57 35.0L62 43.0L73 49.0L73 72.0z" fill="#b9b3a4"/><path d="M33 19.0L38 24.0L44 22.0L50 30.0L57 35.0L62 43.0L73 49.0L73 72.0L40 72.0L37 50.0L40 38.0z" fill="#87857c"/><path d="M33 19.0v-8.0M30.4 14.0h5.2" stroke="#3a3f45" stroke-width="1.3"/><path d="M-1 72.0L-1 54.0L14 47.0L30 55.0L46 50.0L60 57.0L73 53.0L73 72.0z" fill="#4f9a55"/><path d="M-1 72.0L-1 64.0L24 60.0L50 66.0L73 61.0L73 72.0z" fill="#2c6a42"/>'
+  ],
+  "h-zakopane|Rysy": [
+    ["#4a4a86", "#a3708f", "#f2ad8c"],
+    '<path d="M-1 72.0L-1 44.0L8 34.0L13 37.0L22 20.0L26 24.0L35 10.0L41 19.0L45 17.0L55 31.0L60 29.0L73 46.0L73 72.0z" fill="#c9a5a4"/><path d="M35 10.0L41 19.0L45 17.0L55 31.0L60 29.0L73 46.0L73 72.0L38 72.0L41 48.0L35 34.0z" fill="#76597f"/><path d="M22 20.0L26 24.0L24 38.0L30 52.0L18 44.0z" fill="#8f6d8c"/><path d="M-1 72.0L-1 58.0L18 52.0L40 60.0L58 54.0L73 60.0L73 72.0z" fill="#3d3a63"/>'
+  ],
+  "h-karpacz|Śnieżka": [
+    ["#7d86bd", "#c3b3d2", "#f6dcd2"],
+    '<path d="M-1 72.0L-1 54.0L16 48.0L36 22.0L39 22.0L58 47.0L73 52.0L73 72.0z" fill="#8f86a8"/><path d="M39 22.0L58 47.0L73 52.0L73 72.0L42 72.0L45 50.0L38 38.0z" fill="#665f85"/><ellipse cx="36" cy="20.5" rx="4.6" ry="2" fill="#ffffff"/><ellipse cx="41" cy="18.4" rx="3.4" ry="1.7" fill="#ffffff"/><path d="M-1 72.0L-1 62.0L20 57.0L46 63.0L73 58.0L73 72.0z" fill="#3f5a4a"/>'
+  ],
+  "h-zakopane|Kasprowy Wierch (1987 m)": [
+    ["#f39a57", "#fbcf97", "#ffeccb"],
+    '<path d="M-1 72.0L-1 50.0L14 40.0L26 30.0L40 24.0L50 31.0L62 38.0L73 48.0L73 72.0z" fill="#6fae5c"/><path d="M40 24.0L50 31.0L62 38.0L73 48.0L73 72.0L44 72.0L47 50.0L41 40.0z" fill="#3d7a4d"/><path d="M36 26.0L36 20.0L45 20.0L45 27.0z" fill="#6b4a33"/><path d="M-1 62.0L38 21" stroke="#4a3524" stroke-width="1"/><rect x="13" y="47" width="8" height="6" rx="1.6" fill="#c4452f"/><path d="M-1 72.0L-1 66.0L30 60.0L73 64.0L73 72.0z" fill="#235a3c"/>'
+  ],
+  "h-zawoja|Babia Góra": [
+    ["#e8743f", "#f7ab56", "#ffe1a0"],
+    '<circle cx="24" cy="33" r="9" fill="#fff3cf"/><path d="M-1 72V46.0Q20 40 40 29.0T73 44.0V72z" fill="#8a4a3a"/><path d="M-1 72V58.0Q24 48 44 56.0T73 54.0V72z" fill="#5a2f33"/>'
+  ]
+};
+const JEZ_RE =
+  /jezior|jezero|(^|\s)staw(\s|$)|morskie oko|pleso|see($|[ (])|^(lago|laghi|lac|lacs|lej|lai|lacul|laguna|lagoa|lagos|loch|lake|estany|llyn)\s|\s(lake|lakes|tarn)($|[ (])|vatn$|[- ]k[oö]l($|[ (])/i;
+const jezioroNazwa = n => JEZ_RE.test(n);
+const pktSeed = s => [...String(s)].reduce((q, c) => (q * 31 + c.charCodeAt(0)) % 2147483646, 7) + 1;
+const PKT_SKY = [
+  ["#5fa9d6", "#a9d6ea", "#eaf4ee"],
+  ["#7d86bd", "#c3b3d2", "#f6dcd2"],
+  ["#f39a57", "#fbcf97", "#ffeccb"],
+  ["#3f94ab", "#8cc9d2", "#e3f1e6"]
+];
+function pktRama(sky, body) {
+  const id = "pk" + ++grN;
+  return `<svg class="pkt" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2=".75">${sky.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect width="72" height="72" fill="url(#${id})"/>${body}</svg>`;
+}
+/* góra: wysokość (m) tylko dla kształtu, wyższa = strzelistsza i skalista */
+function goraSvg(hgt, seed, m = "s") {
+  let q = pktSeed(seed);
+  const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647,
+    f = v => Math.round(v * 10) / 10,
+    P = p => p.map(c => f(c[0]) + " " + f(c[1])).join("L");
+  for (let i = 0; i < 4; i++) rnd();
+  const w = m === "w",
+    k = Math.max(0, Math.min(1, ((hgt || 1300) - 600) / 2600)),
+    sky = w ? ["#33508a", "#a493b6", "#f2bfa4"] : PKT_SKY[Math.floor(rnd() * 4)],
+    [lit, dark] = w ? ["#e4eefc", "#a9c3ea"] : k > 0.55 ? ["#c4b8a6", "#857f78"] : ["#7db565", "#478253"],
+    y = 32 - 21 * k,
+    x = 26 + rnd() * 20,
+    n = [];
+  /* boki łamane w trzech miejscach, u wyższych gór ostrzej */
+  const side = (d, e) => {
+    for (const t of [0.22, 0.48, 0.74])
+      n.push([x + (e - x) * (t + (rnd() - 0.5) * 0.1), y + (56 - y) * (Math.pow(t, k > 0.4 ? 0.85 : 1.25) + (rnd() - 0.5) * 0.12)]);
+    n.push([e, 54 + rnd() * 5]);
+    const r = n.splice(0);
+    return d < 0 ? r.reverse() : r;
+  };
+  const l = side(-1, -2),
+    r = side(1, 74),
+    far = [
+      [-1, 44 - rnd() * 8],
+      [12, 36 - rnd() * 8],
+      [24, 44 - rnd() * 5],
+      [46, 43 - rnd() * 5],
+      [60, 33 - rnd() * 8],
+      [73, 42 - rnd() * 8]
+    ],
+    rib = [
+      [x + 3, 72],
+      [x + 5 - rnd() * 3, y + (72 - y) * 0.62],
+      [x - 2 + rnd() * 3, y + (72 - y) * 0.34]
+    ],
+    hill = [
+      [-1, 60 + rnd() * 4],
+      [18, 57 + rnd() * 3],
+      [44, 62 + rnd() * 3],
+      [73, 57 + rnd() * 4]
+    ];
+  return pktRama(
+    sky,
+    `<path d="M-1 72L${P(far)}V72z" fill="${w ? "#7389b8" : dark}" opacity=".4"/><path d="M${P([...l, [x, y], ...r])}V72H-1z" fill="${lit}"/><path d="M${P([[x, y], ...r])}V72L${P(rib)}z" fill="${dark}"/><path d="M-1 72L${P(hill)}V72z" fill="${w ? "#2f5f9f" : "#2c6a42"}"/>`
+  );
+}
+function jezioroSvg(seed) {
+  let q = pktSeed(seed);
+  const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647,
+    f = v => Math.round(v * 10) / 10,
+    P = p => p.map(c => f(c[0]) + " " + f(c[1])).join("L");
+  for (let i = 0; i < 4; i++) rnd();
+  const sky = PKT_SKY[Math.floor(rnd() * 4)],
+    x = 22 + rnd() * 26,
+    y = 11 + rnd() * 8,
+    l = [
+      [-1, 26 + rnd() * 10],
+      [x * 0.45, 24 + rnd() * 8],
+      [x * 0.7, 28 + rnd() * 5]
+    ],
+    r = [
+      [x + (73 - x) * 0.3, y + 13 + rnd() * 5],
+      [x + (73 - x) * 0.6, y + 9 + rnd() * 9],
+      [73, 28 + rnd() * 8]
+    ],
+    s = 44 + rnd() * 4;
+  return pktRama(
+    sky,
+    `<path d="M${P([...l, [x, y], ...r])}V52H-1z" fill="#9fb0ab"/><path d="M${P([[x, y], ...r])}V52H${f(x + 4)}L${f(x + 1)} ${f(y + 18)}z" fill="#6d8583"/><path d="M-1 52V${f(s - 5 - rnd() * 4)}L${P(
+      [
+        [16, s - 8 + rnd() * 5],
+        [34, s],
+        [54, s - 2 - rnd() * 4],
+        [73, s - 7]
+      ]
+    )}V52z" fill="#2f6f4d"/><rect y="${f(s + 3)}" width="72" height="30" fill="#2e8a9c"/><path d="M${f(8 + rnd() * 8)} 56h18M${f(34 + rnd() * 8)} 61h20M${f(16 + rnd() * 8)} 66h12" stroke="#a9dde4" stroke-width="1.4" stroke-linecap="round"/>`
+  );
+}
+/* punkt letni (h) albo całe miejsce (bez h) */
+function punktSvg(r, h) {
+  const n = h ? h.n : r.n,
+    p = h && PKT_R[r.id + "|" + n];
+  if (p) return pktRama(p[0], p[1]);
+  if (jezioroNazwa(n)) return jezioroSvg(r.id + n);
+  return goraSvg(h ? hikeHgt(r, h) : Math.max(0, ...(r.hikes || []).filter(x => !x.del).map(x => hikeHgt(r, x))), r.id + n);
+}

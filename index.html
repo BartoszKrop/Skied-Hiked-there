@@ -54,17 +54,17 @@ try{var l=location,k=Object.keys(localStorage),nw=!localStorage.getItem("skibeen
 </head>
 <body>
 <div id="splash"><div class="st"></div><svg class="rw" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 170V92l38-34 26 22 46-62 40 50 30-24 58 70 36-40 44 36 38-30 44 42v68z"/><path class="sh" d="M38.0 58.0L64.0 80.0L49.7 92.0L38.0 71.2zM110.0 18.0L150.0 68.0L128.0 80.0L110.0 48.0zM180.0 44.0L238.0 114.0L206.1 126.0L180.0 86.0zM274.0 74.0L318.0 110.0L293.8 122.0L274.0 95.6zM356.0 80.0L400.0 122.0L375.8 134.0L356.0 105.2z"/><path class="r2" d="M0 170v-52l50-30 34 26 56-40 52 52 44-30 62 46 48-32 54 34v26z"/></svg><div class="su" aria-hidden="true"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><svg viewBox="0 0 400 170" preserveAspectRatio="none"><path class="g1" d="M0 170V92l38-34 26 22 46-62 40 50 30-24 58 70 36-40 44 36 38-30 44 42v68z"/><path class="sh" d="M38.0 58.0L64.0 80.0L49.7 92.0L38.0 71.2zM110.0 18.0L150.0 68.0L128.0 80.0L110.0 48.0zM180.0 44.0L238.0 114.0L206.1 126.0L180.0 86.0zM274.0 74.0L318.0 110.0L293.8 122.0L274.0 95.6zM356.0 80.0L400.0 122.0L375.8 134.0L356.0 105.2z"/><path class="g2" d="M0 170v-52l50-30 34 26 56-40 52 52 44-30 62 46 48-32 54 34v26z"/></svg></div><svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100" vector-effect="non-scaling-stroke"/></svg><div class="sw"><div class="sx"><div class="sn">MOUNTAINED</div><div class="sg">Gdzie już byłeś?</div><div class="sb"><i></i></div></div></div></div>
-<script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;if(!h.classList.contains("spl")){sp.remove();return}
+<script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;window.__sph=sp.outerHTML;if(!h.classList.contains("spl")){sp.remove();return}
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
-function hide(){if(done)return;done=1;sp.classList.add("fin");setTimeout(function(){h.classList.remove("spl");sp.classList.add("out");setTimeout(function(){sp.remove()},800)},260)}
+function hide(){if(done)return;done=1;sp.classList.add("fin");setTimeout(function(){/* nowa osoba: ekran startowy zamienia się w wybór zima/lato (16h-wejscie.js) */try{if(__spl.first&&__spl.first(sp))return}catch(e){}h.classList.remove("spl");sp.classList.add("out");setTimeout(function(){sp.remove()},800)},260)}
 function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,3000-(Date.now()-t0));setTimeout(hide,w)}
 window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
 setTimeout(function(){app=1;sw=1;mp=1;chk()},6000);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
 if(!("serviceWorker" in navigator))sw=1;})()</script>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.3b70cf1ec6.css">
+<link rel="stylesheet" href="assets/app.aa82d179a6.css">
 <header>
   <div class="brand">
 
@@ -129,9 +129,9 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.CTRY_URL="assets/countries.cd4cc9ef9b.json",window.HDESC_URL="assets/hdesc.87b360782e.json",window.TRASY_URL="assets/trasy.ca3d163bab.json",window.HGT_URL="assets/wysokosci.52ba06d4e3.json",window.DESC_URL={"en":"assets/desc-en.822e8a7ef4.json","it":"assets/desc-it.badb0c398b.json","de":"assets/desc-de.0d52df86cd.json"}</script>
-<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.67bf11eb37.js","de":"assets/i18n-de.b23fa958bf.js","it":"assets/i18n-it.c30b18cd33.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
+<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.5199539522.js","de":"assets/i18n-de.73f49ae002.js","it":"assets/i18n-it.5191e4fdef.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
 <script src="assets/data.0984124d4b.js"></script>
-<script src="assets/app.e61701016f.js"></script>
+<script src="assets/app.2dc68fb8cf.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;S.keep();location.reload();}});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>

@@ -13,7 +13,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 800}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/'); pg.wait_for_timeout(6500)   # splash 4 s
-    pg.evaluate("document.getElementById('wpick')&&document.getElementById('wpick').remove()")
+    pg.evaluate("document.documentElement.classList.remove('spl');document.querySelectorAll('#splash,#wpick').forEach(e=>e.remove())")
     pg.evaluate("m=>setMode(m)", mode); pg.wait_for_timeout(500)
     print(pg.evaluate(js)); print("błędy:", errs); b.close()
 if errs: sys.exit(1)
