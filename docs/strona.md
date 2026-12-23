@@ -2,9 +2,11 @@
 
 - Adresy `miejsca/`: `tools/adresy.json` (generuje build, commitować) pamięta opublikowane adresy; po zmianie nazwy powstaje przekierowanie. Id huba/ośrodka i kolejność `hikes` nie mogą się zmieniać.
 
-- `start/` – strona startowa pod link z bio; trzy wejścia: „Zacznij bez konta”, „Zaloguj się” i „Załóż konto” (jeden dialog `#lg` w dwóch trybach, `setReg`;
+- `start/` – strona startowa pod link z bio (wygląd v901). Pierwszy ekran: ten sam obraz zima/lato co ekran startowy aplikacji (kopia CSS/SVG z `src/index.html`, przy zmianie tam popraw i tu), jeden pełny przycisk „Zaznacz pierwsze miejsce” (→ `../`, nowa osoba dostaje pierwsze wejście z `16h-wejscie.js`; kliknięcie zdejmuje `skibeen.haveacct`, żeby porzucone „Zaloguj z…” go nie pominęło) i „Mam już konto”.
+  Niżej mapa, wyjazd i sezon jako góry: lekkie `mapa.svg`, `wyjazd.svg`, `sezon.svg` (ładowane leniwie, napisy w HTML; przykładowe dane). Teksty PL/EN/DE/IT w `T`, język w `#lang`. Czcionki Barlow z `../fonts/` (`start/fonts/` zostaje dla `tools/og.py`).
+  Logowanie, rejestracja i Google/Discord są w jednym dialogu `#lg` w dwóch trybach (`setReg`;
   bezpośrednio do Supabase Auth REST: `/auth/v1/token`, `/auth/v1/signup` z `data.nick`, RPC `nick_free`;
-  teksty PL/EN/DE/IT w `T`/`PLX`). Logowanie przyjmuje e-mail albo nick (bez „@” → funkcja Edge `login-nick`, kod w `supabase/functions/login-nick/index.ts`, wdrażana ręcznie przez właściciela: `supabase functions deploy login-nick --no-verify-jwt`;
+  teksty w `T`). Logowanie przyjmuje e-mail albo nick (bez „@” → funkcja Edge `login-nick`, kod w `supabase/functions/login-nick/index.ts`, wdrażana ręcznie przez właściciela: `supabase functions deploy login-nick --no-verify-jwt`;
   to samo w `pw` w `10g-account-stats.js`, sesja przez `setSession`;
   unikalny indeks nicków: `social11.sql`, uzupełnienie nicków starych kont: `social12.sql`;
   w tym samym dialogu przyciski Google i Discord (tylko włączone w `/auth/v1/settings`; przejście na `/auth/v1/authorize` z `redirect_to` = katalog główny, aplikacja odbiera sesję i prosi nowe konto o nick – `oauthNick` w `10l-google.js`);
