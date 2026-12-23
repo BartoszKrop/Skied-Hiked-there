@@ -57,6 +57,7 @@ window.supabase={createClient(){
 """
 PLACE = "(MODE=='w'?R.find(r=>r.n.includes('Madonna')):byId['h-zakopane'])"
 CLOSE = "try{closeSheet()}catch(e){}try{closeAccount()}catch(e){}document.querySelectorAll('#appdlg,.ghost,#wpick').forEach(e=>e.remove());"
+KOSZTY = "show('wyjazdy');tripOpen='t-'+MODE;TRIPS.find(t=>t.id==tripOpen).shared=true;tripTab='k';costEditId=null;renderTrips();$('v-wyjazdy').scrollTop=0;"
 S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("mapa", "show('mapa')"), ("filtry", "show('mapa');openMapFilters()"),
     ("lista", "show('lista')"), ("lista-filtry", "show('lista');$('fextra').style.display=='none'&&$('fmore').click()"),
@@ -76,7 +77,8 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("ustawienia", "openAccount()"), ("ustawienia2", "openAccount();setTimeout(()=>{document.querySelectorAll('#acctov .sh').forEach(e=>e.click());},300)"),
     ("znajomi", "openFriends()"), ("plus", "show('mapa');$('fabx').click()"), ("plus-wyjazd", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips();$('fabx').click()"), ("osoba", "openPerson('ania')"), ("skrzynka", "closePerson();openInbox()"),
     ("szybko", "openQuickVisit()"), ("import", "openHealthImport()"), ("ai", "openAi()"), ("blad", "openBugReport()"),
-    ("skipass", f"localStorage.setItem('skibeen.sheetview','skipass');openSheet({PLACE}.id);localStorage.removeItem('skibeen.sheetview')"), ("koszt", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips();setTimeout(()=>{const b=document.querySelector('.tcplus');b&&b.click()},200)"),
+    ("skipass", f"localStorage.setItem('skibeen.sheetview','skipass');openSheet({PLACE}.id);localStorage.removeItem('skibeen.sheetview')"), ("koszty", KOSZTY), ("koszty2", "document.querySelectorAll('.kzd').forEach(e=>e.open=true);document.querySelector('.kzx .kzm').click();$('tsn').value='Kawa';$('tsn').oninput();$('v-wyjazdy').scrollTop=600"), ("koszty3", "$('v-wyjazdy').scrollTop=1500"),
+    ("koszty-edycja", KOSZTY + "document.querySelector('.kzx .kzm').click();document.querySelector('.kzo .tced')?.click()"), ("koszt", KOSZTY + "$('kadd').click()"), ("kupic", KOSZTY + "openQuickShop(TRIPS.find(t=>t.id==tripOpen))"),
     ("trasa", "rtBuild(byId['h-zakopane'],[0,1,2])", "s"), ("trasa-widok", "rtView(byId['h-zakopane'],'',{draft:{p:rtPool(byId['h-zakopane']).slice(0,4).map(x=>x.k)}})", "s"), ("mapa-szlakow", "openHubMap(byId['h-zakopane'])", "s"),
     ("poradnik", "startTour(true)"),
 ]

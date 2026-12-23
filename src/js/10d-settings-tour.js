@@ -297,41 +297,26 @@ const TOUR = [
   {
     v: "wyjazdy",
     demo: 1,
-    el: () => {
-      const rows = [];
-      (TOURDEMO ? TOURDEMO.costs : []).forEach(c => {
-        const card = [...document.querySelectorAll(".tcd .card")].find(x => x.textContent.includes(c.w) && !x.style.cssText.includes("--acc"));
-        if (card) rows.push(card.closest(".swr") || card);
-      });
-      if (!rows.length) return null;
-      return {
-        getBoundingClientRect: () => {
-          const q = rows.map(x => x.getBoundingClientRect()),
-            l = Math.min(...q.map(x => x.left)),
-            tp = Math.min(...q.map(x => x.top)),
-            rt = Math.max(...q.map(x => x.right)),
-            bt = Math.max(...q.map(x => x.bottom));
-          return { left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp };
-        },
-        scrollRef: rows[0]
-      };
-    },
+    k: 1,
+    s: ".kze",
     t: "Wydatki",
-    x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz plusem przy nagłówku."
+    x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz pod listą."
   },
   {
     v: "wyjazdy",
     demo: 1,
-    s: ".tcd > .card",
+    k: 1,
+    s: ".kzr",
     t: "Rozliczenie",
-    x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Rozliczone i dług znika z listy."
+    x: "Aplikacja sama liczy, kto komu ile oddaje. Gdy ktoś odda pieniądze, klika Oddane i dług znika z listy."
   },
   {
     v: "wyjazdy",
     demo: 1,
-    s: ".tsd > summary",
-    t: "Lista zakupów",
-    x: "Dodajesz rzeczy do kupienia w sklepie. Kto je kupi, wpisuje, ile to kosztowało, a kwota sama trafia do wydatków i rozliczenia."
+    k: 1,
+    s: ".kzb",
+    t: "Do kupienia",
+    x: "Dodajesz rzeczy do kupienia w sklepie. Po odhaczeniu przycisk Do wydatków dopisuje kwotę do wydatków i rozliczenia."
   },
   {
     v: "wyjazdy",
@@ -540,6 +525,7 @@ function startTour(force) {
       try {
         if (t.demo) {
           tripOpen = "tour-demo";
+          tripTab = t.k ? "k" : "p";
           tripsTab = "trips";
           renderTrips();
         } else tripsPre();

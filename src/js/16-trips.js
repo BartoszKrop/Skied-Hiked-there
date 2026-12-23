@@ -94,12 +94,7 @@ async function loadShared(force) {
     if (sig(SHT) !== prev || shPend) {
       const ae = document.activeElement,
         vw = $("v-wyjazdy"),
-        typing = !!(
-          shopEd ||
-          costEditId ||
-          (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && vw && vw.contains(ae)) ||
-          document.querySelector("#v-wyjazdy .spblk")
-        );
+        typing = !!(costEditId || (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && vw && vw.contains(ae)) || document.querySelector("#v-wyjazdy .spblk"));
       if (typing) shPend = true;
       else {
         shPend = false;
@@ -172,6 +167,7 @@ async function tryJoin() {
     sessionStorage.removeItem("skibeen.join");
     await loadShared(true);
     tripOpen = tid;
+    tripTab = "p";
     {
       const tj = SHT.find(x => x.id === tid),
         mm = (tj && tj.mode) || "s";
@@ -591,9 +587,7 @@ function syncBars() {
     document.documentElement.style.backgroundColor = c;
   } catch (e) {}
 }
-let shopFor = new Set(),
-  shPend = false,
-  shopEd = null,
+let shPend = false,
   costEditId = null,
   cmOpen = new Set(),
   pkOpen = new Set(),

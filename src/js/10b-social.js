@@ -565,6 +565,7 @@ function bindInbox() {
             if (tj) {
               if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s");
               tripOpen = id;
+              tripTab = "p";
             }
             show("wyjazdy");
             renderTrips();

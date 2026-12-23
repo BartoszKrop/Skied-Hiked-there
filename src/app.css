@@ -437,16 +437,7 @@ body.light #fx.sun::before{background:radial-gradient(ellipse 60% 120% at 100% 0
 .hero.hsil .hsv{position:absolute;right:34px;top:50%;transform:translateY(-50%);height:58px;width:auto;fill:var(--accent);opacity:.07;pointer-events:none}.hero.hsil>*:not(.hsv){position:relative;z-index:1}.hero.hsil .hgear{position:absolute}
 
 /* wyjazdy: porządki */
-.tfold .tdel{opacity:.85!important;font-size:var(--t15);padding:4px 6px;cursor:pointer}
 
-.tfold{margin-top:14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--glass);overflow:hidden}
-.tfold>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 14px;font-weight:700;font-size:var(--t15);cursor:pointer}
-.tfold>summary::-webkit-details-marker{display:none}
-.tfold>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.tfold[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
-.tfold[open]>summary{border-bottom:1px solid var(--line)}
-.tfold .small{line-height:1.4}.tfold>*:not(summary){margin-left:12px!important;margin-right:12px!important}.tfold>summary+*{margin-top:10px}.tfold>*:last-child{margin-bottom:14px}
-.sbadge{font-size:var(--t13);font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accentbg);color:var(--acctx)}
 .tform{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .tform .tft .tfs{text-transform:none;letter-spacing:0;font-weight:500;font-size:var(--t13)}.tform .tft{font-weight:700;font-size:var(--t13);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .tflab{font-size:var(--t13);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px}
@@ -488,11 +479,7 @@ body.summer.light{--soft:rgba(80,50,10,.045);--softb:rgba(80,50,10,.09)}
 #trips .tripc,#trips .pkc{background:var(--soft)!important;border:1px solid var(--softb)!important;border-radius:var(--r2)!important;padding:14px!important;margin-bottom:8px!important}
 #trips>.card:not(.tripc):not(.pkc),#trips .tcol1>.card{background:var(--soft);border:1px solid var(--softb);border-radius:var(--r2);padding:14px;margin-bottom:12px}
 
-.tcd>summary::after{margin-left:6px!important}.tcplus{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--acctx);font-size:var(--t22);font-weight:400;line-height:1;padding:0 0 2px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .12s,color .12s,transform .1s}.tcplus:hover{background:var(--accent);color:var(--white)}.tcplus:active{transform:scale(.92)}
 
-.tfold{background:var(--soft);border:1px solid var(--softb);border-radius:var(--r2);margin-top:14px}
-.tfold>summary{padding:13px 14px}.tfold[open]>summary{border-bottom:1px solid var(--softb)}
-.tfold>*:not(summary){margin-left:12px!important;margin-right:12px!important}
 body.light .view .card,body.light .item{background:none}
 body.light .view .big .card,body.light #trips>.card:not(.tripc):not(.pkc),body.light #trips .tcol1>.card{background:var(--soft)}
 .fld label{text-transform:lowercase;font-family:var(--fb);font-weight:600;font-size:var(--t13);letter-spacing:0;color:var(--mute)}
@@ -817,7 +804,6 @@ body.mlon .maplibregl-ctrl-attrib{display:none!important}
 #mapwrap:fullscreen{background:var(--bg)}
 body.mfs header,body.mfs nav,body.mfs #robar{display:none!important}body.mfs .view:not(#v-mapa){display:none!important}body.wide.mfs #v-mapa{left:0}body.wide.mfs #sheet{top:0}
 .legend span[data-c],.legend span[data-f]{padding:7px 3px;margin:-7px -3px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#sheet .tshc,.tsd .tshc{min-height:34px}
 
 /* pola tekstowe w arkuszu: rosną z tekstem, potem przewijają się w środku (bez przewijania całego okna) */
 #sheet textarea{max-height:40vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -977,31 +963,6 @@ body.mfs header,body.mfs nav,body.mfs #robar{display:none!important}body.mfs .vi
 .edc .edf{flex-wrap:nowrap;align-items:center}.edc .edf .btn{min-width:0}.edc .edel{margin-right:auto;background:transparent;border-color:transparent;box-shadow:none;color:var(--bad);padding:0 10px}.edc .edel.arm{font-weight:700;background:rgba(var(--rx48),.12)}.edc .ddb.bad,.edc .sel.bad{border-color:var(--bad)}
 body>.ddm{z-index:20001}
 /* koszty wyjazdu: suma, rozliczenie, lista po dniach, formularze */
-.ctot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 2px 0}
-.ctot .ctv{font-size:var(--t30);font-weight:800;line-height:1.15;letter-spacing:-.01em}
-.ctot .ctr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:var(--t13);color:var(--mute)}
-.ctot .ctr b{color:var(--text)}
-.ctot .ctr select.sel{display:inline-block;width:auto;padding:4px 8px;font-size:var(--t13)}
-.cadd{width:calc(100% - 24px);margin:12px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:700}
-.cempty{text-align:center;padding:12px 8px 2px}.cempty .cemt{font-weight:700;font-size:var(--t15);margin-bottom:4px}
-.csett{margin:12px 0 4px;padding:12px 12px 10px}
-.csett .cseth{font-weight:700;font-size:var(--t13);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.csr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.csr .csl{font-size:var(--t15);min-width:0;overflow-wrap:anywhere}
-.csr .csv{font-weight:800;font-size:var(--t17);text-align:right;white-space:nowrap}
-.csr .tset{grid-column:1/-1;width:100%;margin-top:6px}
-.csok{padding:8px 0 4px;font-weight:600;color:var(--up)}
-.cbal{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:6px}
-.cbr{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:var(--t13)}
-.cbr i{display:block;font-style:normal;font-size:var(--t13);color:var(--mute);margin-top:1px}
-.cbr b{font-size:var(--t13);white-space:nowrap}
-.cday{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 4px;font-size:var(--t13);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.cday:first-child{margin-top:4px}.cday span+span{text-transform:none;letter-spacing:0;font-size:var(--t13);color:var(--text)}
-.card.cx{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:5px 0;padding:10px 12px}
-.cx .cxm{min-width:0;flex:1}.cx .cxw{font-weight:600;font-size:var(--t15);overflow-wrap:anywhere}
-.cx .cxs{font-size:var(--t13);color:var(--mute);margin-top:2px;line-height:1.35}
-.cx .cxa{text-align:right;flex:none;max-width:48%}.cx .cxv{font-weight:700;font-size:var(--t15);white-space:nowrap}
-.cx .cxi{display:flex;gap:2px;justify-content:flex-end;margin-top:4px}
 .cedit{margin:8px 0;padding:12px;border:1px solid var(--accent)}
 .cedit .cedh{font-weight:700;margin-bottom:10px}
 .cedit .fld{margin:0 0 10px}
@@ -1027,172 +988,36 @@ body>.ddm{z-index:20001}
 .qcd .qcc{background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;font-size:var(--t13);cursor:pointer;font:inherit;font-size:var(--t13)}.qcd .qcc:active{transform:scale(.96)}
 
 /* kolumna kosztów: wyższa specyficzność niż ".view .card" (płaskie karty) */
-.view .card.csett{border:1px solid var(--accent)!important;border-radius:var(--r2);background:var(--glass);padding:12px 14px 10px;margin:12px 0 4px}
 .view .card.cedit{border:1px solid var(--accent);border-radius:var(--r2);background:var(--glass);padding:12px 14px;margin:8px 0}
 /* wyjazdy na komputerze: szeroki układ, nagłówek wyjazdu w poziomie, trzy kolumny na bardzo szerokich ekranach */
 
-body.wide .tc2a>.tfold:first-child{margin-top:0}
 body.wide #tseg{max-width:420px}
 body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-height:42px}
-@media(min-width:1560px){body.wide .tcols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr);gap:0 24px}body.wide .tcol2{display:contents}body.wide .tc2b>.tfold:first-child{margin-top:0}}
+@media(min-width:1560px){body.wide .tcols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr);gap:0 24px}}
 @media(min-width:760px) and (max-width:1099px){#trips{max-width:820px;margin-left:auto;margin-right:auto}}
 
-/* v416: dni wyjazdu, wyjście publiczne jako ikonka, wydatki, mapka */
 
-.tfor{margin:-2px 0 10px}.tfor .tfl{font-size:var(--t13);font-weight:700;color:var(--text)}.tfor .tfl span{font-weight:400;color:var(--mute)}
-.tfor .tfc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tfor .tsfb{padding:4px 11px;font-size:var(--t13)}
 .av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:var(--ink);font-size:var(--t13);font-weight:800;line-height:1}
-.cpb{margin:12px 0 4px}.cpbar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;background:var(--glass2)}.cpbar i{display:block;min-width:6px}
-.cpl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:var(--t13);color:var(--mute)}.cpl span{display:inline-flex;align-items:center;gap:6px}.cpl i{width:9px;height:9px;border-radius:50%;display:inline-block}.cpl b{color:var(--text)}
-.card.cx{align-items:center;gap:12px;border-radius:var(--r2)}
-.card.cx .av{width:34px;height:34px;font-size:var(--t15)}
-.cx .cxf{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:var(--t13);color:var(--mute)}
-.cx .cxc{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:var(--glass2);font-size:var(--t13)}.cx .cxc b{font-weight:700}.cx .cxall{color:var(--mute)}
-.csr .csl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.csr .csar{color:var(--mute);font-weight:700}.csr .cst{flex-basis:100%;font-size:var(--t13);color:var(--mute)}
-.csr .csv{background:var(--glass2);padding:4px 11px;border-radius:999px}
-.cbr .cbn{display:flex;align-items:center;gap:10px}.cbr{align-items:center}
 
-/* v416b: wydatki i rozliczenie */
-.tcplus{width:auto!important;padding:0 12px 0 9px!important;border-radius:999px!important;height:30px;font-size:var(--t13)!important;font-weight:700!important;display:inline-flex;align-items:center;gap:4px}.tcplus span{font-size:var(--t17);line-height:1}
-.ctot{align-items:flex-end}.ctot .ctl{font-size:var(--t13);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.ctot .ctc{display:flex;align-items:center;gap:8px;font-size:var(--t13);color:var(--mute)}
-.cempty .cadd{width:100%;margin-top:12px}
-.cwh{display:flex;align-items:center;gap:8px;margin:22px 2px 6px;font-size:var(--t17);font-weight:800;color:var(--text);letter-spacing:-.01em}
-.cwh i{font-style:normal;font-size:var(--t13);font-weight:700;color:var(--mute);background:var(--glass2);border-radius:999px;padding:2px 9px}
-.cday{margin-top:12px;font-size:var(--t13)}
-.cx .cxc em{font-style:normal;margin-left:7px;color:var(--text);font-weight:600}.cx .cxc b{margin-right:0}
-.cx .cxf>span:first-child{margin-right:2px}
-.csett .cseth{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.csett .cseth span:first-child{font-size:var(--t17);font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--text)}
-.csett .cstn{font-size:var(--t13);color:var(--mute);font-weight:600}
-.csr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 0}
-.csr .csp{display:flex;align-items:center;gap:8px;min-width:0}.csr .csp:last-of-type{justify-content:flex-end;flex-direction:row-reverse}
-.csr .csn{font-size:var(--t13);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.csr .csm{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.1}.csr .csm b{font-size:var(--t17);white-space:nowrap}.csr .csarr{color:var(--acctx);font-size:var(--t17);font-weight:700}
-.csr .tset{grid-column:1/-1;justify-self:end;width:auto;margin-top:2px}
-.csok{padding:10px 0 4px;font-weight:700;color:var(--ok)}
-.cbh{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--t13);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.cbal{border-top:0;margin-top:6px;padding-top:0;gap:10px}
-.cbr .cbv{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.cbr .cbv b{font-size:var(--t15)}.cbr .cbv i{font-size:var(--t11);margin:0}
-.cbr .cbv.pos b{color:var(--ok)}.cbr .cbv.neg b{color:var(--bad)}
 
-/* v418: rozliczenie jako kafelki */
-.csett .csr{background:var(--glass);border:1px solid var(--line);border-radius:var(--r2);padding:14px 12px 12px;margin:8px 0;display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:6px 8px}
-.csett .csp,.csett .csp:last-of-type{flex-direction:column;justify-content:flex-start;align-items:center;gap:4px;text-align:center}
-.csett .csp .av{width:42px;height:42px;font-size:var(--t17)}
-.csett .csp .csn{font-size:var(--t13);max-width:100%}.csett .csp small{font-size:var(--t11);color:var(--mute)}
-.csett .csm{display:flex;flex-direction:column;align-items:center;gap:6px}
-.csett .csm b{font-size:var(--t17);white-space:nowrap}
-.csett .csline{position:relative;display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 10px)}
-.csett .csline::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.csett .csr .tset{grid-column:1/-1;justify-self:stretch;width:100%;margin-top:6px;min-height:38px;border-color:var(--accent);color:var(--acctx);font-weight:700}
-.cbr{display:grid!important;grid-template-columns:1fr auto;gap:6px 10px}
-.cbr .cbbar{grid-column:1/-1;grid-row:2;height:5px;border-radius:999px;background:var(--glass2);overflow:hidden}
-.cbr .cbbar i{display:block;height:100%;border-radius:999px}.cbbar i.pos{background:var(--ok)}.cbbar i.neg{background:var(--bad)}
 
-/* v419: rozliczenie – prosta lista */
-.view .card.csett{border:1px solid var(--line)!important;background:var(--glass);padding:14px 14px 8px}
-.csett .csr,.csett .csr:last-child{display:flex;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;margin:0}
-.csett .cseth+.csr{border-top:0}
-.csett .csav{display:inline-flex;flex:none}.csett .csav .av{width:34px;height:34px;font-size:var(--t15);border:2px solid var(--bg2,var(--white))}.csett .csav .av+.av{margin-left:-10px}
-.csett .cstx{flex:1;min-width:0}.csett .csw{font-size:var(--t15);line-height:1.3;overflow-wrap:anywhere}.csett .csw span{color:var(--mute)}
-.csett .csl2{font-size:var(--t15);font-weight:800;margin-top:1px}
-.csett .csr .tset{flex:none;grid-column:auto;width:auto;margin:0;min-height:34px;padding:0 12px;border-color:var(--line);color:var(--text);font-weight:600;background:var(--glass2)}
-.csett .cbd{border-top:1px solid var(--line);margin-top:4px;padding:10px 0 4px}.csett .cbd>summary{cursor:pointer;font-size:var(--t13);font-weight:700;color:var(--mute);list-style:none}
-.csett .cbd>summary::-webkit-details-marker{display:none}.csett .cbd>summary::before{content:"▸ ";}.csett .cbd[open]>summary::before{content:"▾ "}
-.csett .cbal{margin-top:10px;gap:12px}
 
-/* v421: minimalistyczne koszty */
-.cwh{margin-top:6px}.cwh select.sel{margin-left:auto;width:auto;padding:3px 8px;font-size:var(--t13)}
-.csett{margin-top:4px}
-.cwh>:last-child:not(i){margin-left:auto}
 
-/* v423: waluta w nagłówku kosztów, mniejsze rozliczenie */
-.tcd>summary .dd,.tcd>summary select.tcsel{width:auto;flex:none;margin-left:auto}
-.tcd>summary .dd+.tcplus{margin-left:8px}
-.tcd>summary .dd .ddb,.tcd>summary select.tcsel{min-height:30px!important;padding:3px 8px!important;font-size:var(--t13)!important}
-.view .card.csett{padding:10px 12px 4px}
-.csett .cseth{margin-bottom:2px}.csett .cseth span:first-child{font-size:var(--t15)}.csett .cstn{font-size:var(--t11)}
-.csett .csr,.csett .csr:last-child{padding:8px 0;gap:10px}
-.csett .csav .av{width:26px;height:26px;font-size:var(--t13)}.csett .csav .av+.av{margin-left:-8px}
-.csett .csw{font-size:var(--t13)}.csett .csl2{font-size:var(--t13)}
-.csett .csr .tset{min-height:28px;padding:0 10px;font-size:var(--t13)}
-.csett .cbd{padding:8px 0 2px}.csett .cbd>summary{font-size:var(--t13)}
 
-/* v424: wiersze wydatków jako płaska lista */
-.view .card.cx,.card.cx{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none;margin:0;padding:11px 2px;align-items:center;gap:12px}
-.cday+.swr .card.cx,.cday+.card.cx{border-top:0!important}
-.swr:first-child .card.cx{border-top:0!important}
-.card.cx .av{width:32px;height:32px;font-size:var(--t15);align-self:center}
-.cx .cxw{font-size:var(--t15);font-weight:700;line-height:1.25}
-.cx .cxf{margin-top:3px;font-size:var(--t13);gap:5px;flex-wrap:wrap}.cx .cxf b{font-weight:700}
-.cx .cxar{color:var(--mute);margin:0 1px}.cx .cxt{margin-left:4px;color:var(--faint);font-size:var(--t13)}
-.cx .cxc{background:none;padding:0;border-radius:0;font-size:var(--t13)}.cx .cxc em{margin-left:5px}.cx .cxall{color:var(--mute)}
-.cx .cxa{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-.cx .cxv{font-size:var(--t17)}.cx .cxa .cxs{font-size:var(--t13);color:var(--mute);line-height:1.25}
-.cx .cxi{margin-top:2px;gap:0;opacity:.55}.cx .cxi .tdel{padding:5px 7px;min-height:0}.cx .cxi svg{width:15px;height:15px}
-.cday{margin:16px 2px 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.clist .swr{border:0}
-.clist .swr{border-radius:0;margin:0}
-@media (hover:none){.cx .cxi{display:none}}
 
-/* v426: waluta jako miękka pigułka w kolorach motywu, wyrównanie wydatków */
-.tcsel,.tcsel+.dd .ddb{background:var(--glass2)!important;border:1px solid var(--line)!important;color:var(--acctx)!important;font-weight:700!important;border-radius:999px!important;min-height:28px!important;padding:2px 10px!important;font-size:var(--t13)!important;box-shadow:none!important}
-.csett .cseth{align-items:center}.csett .cseth .dd,.csett .cseth select.tcsel{width:auto;flex:none;margin-left:auto}
-.tcd>summary .dd{margin-left:auto}
-.tcd .cwh,.tcd .clist,.tcd .csett{margin-left:12px;margin-right:12px}
-.view .card.csett{margin-left:12px!important;margin-right:12px!important}
-.card.cx{padding:10px 0}.cx .cxa{min-width:84px}
-.cday{margin-left:0;margin-right:0}
-/* v428: Wydatki w ramce spójnej z Rozliczeniem */
-.tcd .cexp{margin:10px 12px 8px;padding:10px 14px 4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass)}
-.tcd .cexp .cwh{margin:0 0 2px}
-.tcd .cexp .clist{margin:0}
-.tcd .cexp .cday:first-child{margin-top:4px}
-.tcd .cexp .cwh+.clist .cday:first-child{border-top:0}
-.cx .cxf{gap:2px 6px}
-.tcd .cexp{padding:10px 10px 2px;margin-left:12px;margin-right:12px}.tcd .cexp .card.cx{gap:10px}.tcd .cexp .cx .cxa{min-width:0}
 
-/* v445: spójne nagłówki Rozliczenie/Wydatki, mniejsze wydatki, pasek celu */
 
-.tcd .csett .cseth span:first-child,.tcd .cexp .cwh>span:first-child{font-size:var(--t15);font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--text)}
-.tcd .csett .cseth,.tcd .cexp .cwh{min-height:32px;margin:0 0 2px;align-items:center}
-.view .tcd .card.csett,.tcd .cexp{padding:10px 12px 4px;margin:10px 12px 8px!important;border:1px solid var(--line)!important;border-radius:var(--r2);background:var(--glass)}
-.tcd .cwh .tcplus{margin-left:auto;height:28px;font-size:var(--t13)!important}
-.tcd .cexp .card.cx{padding:7px 0;gap:8px}
-.tcd .cexp .card.cx .av{width:24px;height:24px;font-size:var(--t11)}
-.tcd .cexp .cx .cxw{font-size:var(--t13);font-weight:600;line-height:1.2}
-.tcd .cexp .cx .cxv{font-size:var(--t15)}
-.tcd .cexp .cx .cxa .cxs{font-size:var(--t11)}
-.tcd .cexp .cx .cxf{margin-top:2px;font-size:var(--t13);gap:2px 6px}
-.tcd .cexp .cx .cxc{font-size:var(--t13)}
-.cx .cxl{color:var(--faint);margin-right:4px}
-.tcd .cexp .cday{margin-top:10px;font-size:var(--t11)}
 
 /* v446 */
 .tourcard.tfade>*:not(.tarrow){animation:tfade .32s ease both}
 @keyframes tfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.csett .cseth .dd,.csett .cseth select.tcsel{font-size:var(--t13)}
-.csett .cseth .dd .ddb,.csett .cseth select.tcsel{min-height:24px!important;padding:2px 8px!important;font-size:var(--t13)!important;border-radius:999px}
-.tcd .cexp .cx .cxf{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;margin-top:2px;font-size:var(--t13)}
-.cx .cxl{color:var(--faint);margin:0}.cx .cxl svg{width:11px;height:11px;vertical-align:-1px}
-.cx .cxch{width:6px;height:6px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);margin:-2px 0 0 2px;transition:transform .2s}
-.cx.open .cxch{transform:rotate(-135deg);margin-top:3px}
-.cx .cxd{display:none;margin-top:7px}.cx.open .cxd{display:block}
-.cx .cxp{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:var(--t13);margin-bottom:7px}
-.cx .cxb{display:flex;gap:8px}.cx .cxb .btn.bad{color:var(--red);border-color:rgba(var(--rred),.5)}
 
 .cedh{display:flex;align-items:center;justify-content:space-between}
 .cedx{width:32px;height:32px;border-radius:50%;border:0;background:var(--glass2);color:var(--mute);font-size:var(--t15);cursor:pointer;flex:none}
 
-.cx .cxa .cxs{display:none}.cx.open .cxa .cxs{display:block}
 
 /* v451 */
 
-.tcd .csett .csw{font-size:var(--t13)}.tcd .csett .csl2{font-size:var(--t13)}
-.tcd .csett .csr .tset{font-size:var(--t11);min-height:26px;padding:0 9px}
-.tcd .csett .cbd>summary{font-size:var(--t11)}.tcd .csett .cbal{font-size:var(--t13)}
-.tcd .csett .csav .av{width:22px;height:22px;font-size:var(--t11)}
-.tcd .csett .cbr .cbn{font-size:var(--t13)}.tcd .csett .cbr i{font-size:var(--t11)}.tcd .csett .cbv b{font-size:var(--t13)}.tcd .csett .cbv i{font-size:var(--t11)}
 
 /* v452: płynny poradnik (transform), przycisk obecnego wyjazdu */
 .tourdim{position:fixed;left:0;top:0;width:1px;height:1px;background:rgba(var(--rx49),.78);transform-origin:0 0;will-change:transform;pointer-events:none;transition:transform .42s cubic-bezier(.4,0,.2,1)}
@@ -1219,9 +1044,7 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 .tspl label{--pc:var(--accent)}
 .tspl label:has(input:checked){border-color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent)}
 .tspl input[type=checkbox]:checked{background:var(--pc,var(--accent));border-color:var(--pc,var(--accent))}
-.qsf.pri,.tsfb.pri{background:color-mix(in srgb,var(--pc,var(--accent)) 20%,transparent)!important;border:1px solid var(--pc,var(--accent))!important;color:var(--pc,var(--accent))!important;font-weight:700}
 /* v467: stały znaczek płacącego; obecny wyjazd jako sam przycisk */
-.card.cx .av,.view .card.cx .av{align-self:flex-start;margin-top:1px}
 .tcur{display:block;margin:10px 0 0;padding:0;border:0;background:none}
 .tcur .tcurb{width:100%;justify-content:center}
 .tcur .tcurb.on{border-color:var(--accent);color:var(--acctx);background:var(--accentbg)}
@@ -1296,37 +1119,19 @@ body.wide #tnew{width:auto!important;justify-self:start;padding:0 26px;min-heigh
 #trips .tripc.tcl h3{font-size:var(--t17);font-weight:800;letter-spacing:-.01em}
 #trips .tripc.tcl .tlsub{font-size:var(--t13);font-weight:600;min-height:0;display:block}
 #trips .tripc.tcl .tlby{font-weight:500;opacity:.9}
-/* Koszty: kwota i strzałka zwijania po prawej stronie nagłówka */
-.tcd>summary .sbadge{margin-left:auto}
-.tcd>summary .sbadge~.dd,.tcd>summary .sbadge~select{margin-left:8px!important}
-.tcd>summary::after{margin-left:10px!important}
-.tcd>summary:not(:has(.sbadge,.dd,select))::after{margin-left:auto!important}
-/* kwota wydatku stoi w miejscu po rozwinięciu wiersza */
-.card.cx .cxa{align-self:flex-start}
 /* „Zwiń dni” i „Rozwiń dni” tej samej szerokości */
 
 /* zwinięty dzień z jednym miejscem: zamiast „1 szlak” nazwa tego miejsca */
 
-/* Koszty i inne zwijane sekcje: nagłówek (ze zwijaniem) zostaje na górze podczas przewijania sekcji */
-#trips .tfold{overflow:clip!important}
-#trips .tfold[open]>summary{position:sticky;top:0;z-index:5;background:linear-gradient(var(--glass),var(--glass)),var(--bg);border-radius:var(--r2) var(--r2) 0 0}
 /* v503: nagłówek, dolna nawigacja i paski przeglądarki w jednym kolorze (--bg = theme-color) */
 header,body.light header,body.summer.light header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 nav,body.light nav,body.summer.light nav{background:var(--bg)!important}
 
 /* v512 */
-.tcd .cwh .tcplus{height:25px!important;font-size:var(--t13)!important;padding:0 9px 0 7px!important}
-.cxp>.cxl{align-self:center;margin-right:2px}
 
 /* v513 */
-body.wide .tcols>*,body.wide .tcol2>*{min-width:0}
-.tfx>.card{padding:7px 10px!important;font-size:var(--t13)}
-.tfx .card span,.tfx .card .small{font-size:var(--t13)!important}
-.tfx .card .lin,.tfx .card .sel,.tfx .card .dd{font-size:var(--t13)!important;min-height:28px!important;padding:3px 8px!important}
+body.wide .tcols>*{min-width:0}
 
-.tfx .card>div[style*="border-top"]{padding:3px 0!important}
-.tfx .card .fld label,.tfx .card .tflab{font-size:var(--t11)}
-.tfx>summary{font-size:var(--t13)}
 
 .tcin{font-size:var(--t13)!important;min-height:34px!important;padding:5px 10px!important}
 div:has(>.tcdel),div:has(>div>.tcin){font-size:var(--t13)}
@@ -1889,7 +1694,7 @@ body.light #sheet.trv .tick.on{color:var(--inkok)}
 .tdel{color:var(--mute);opacity:.8}
 .odx{font-size:var(--t15)}
 
-.hwx.small span,.tfold .small,.cwh i{opacity:1!important}
+.hwx.small span{opacity:1!important}
 
 .slang button:last-child::after{left:auto;right:0;transform:translateY(-50%)}
 #acctov{overflow-x:hidden}
@@ -1926,6 +1731,50 @@ body{--gorka:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .mtabs button.on{color:var(--text);font-weight:700}
 .ftabs button{padding:10px 2px 15px;min-height:48px}
 #v-wyjazdy.intrip>.mtabs{display:none}
+/* ===== wyjazd: zakładki Plan i Koszty (telefon); od 1100 px plan i koszty stoją obok siebie ===== */
+body.wide .tkt{display:none}
+body:not(.wide) .tcol1{display:contents}
+body:not(.wide) .tcols:not(.kz)>.tcol2,body:not(.wide) .tcols.kz>.tacts,body:not(.wide) .tcols.kz .tplan{display:none}
+body:not(.wide) .tkt{position:sticky;top:var(--safe-t);z-index:6;margin:0 -14px;background:var(--bg);box-shadow:0 calc(-1*var(--safe-t)) 0 var(--bg)}
+body:not(.wide) .tcols.kz .tcol2{min-height:calc(100dvh - var(--navh,64px) - 48px - 84px)}
+body.wide .tcols{grid-template-rows:auto 1fr}
+body.wide .tcol1{grid-row:1/3}body.wide .tcol2{grid-column:2}body.wide .tacts{grid-column:2}
+@media(min-width:1560px){body.wide .tcols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr)}body.wide .tcol2{display:contents}body.wide .tc2a{grid-row:1/3;grid-column:2}body.wide .tc2b,body.wide .tacts{grid-column:3}}
+/* koszty i zakupy: sekcje .kzs (.kzr rozliczenie, .kze wydatki, .kzb do kupienia), wiersz .kzi, kwota .kzv zawsze t17 */
+.kzs{padding:8px 0 12px}
+.tc2a .kzs+.kzs,.tc2b .kzs{border-top:8px solid var(--glass2)}
+body:not(.wide) .kzs{margin:0 -14px;padding-left:14px;padding-right:14px}
+@media(min-width:1560px){body.wide .tc2b .kzs{border-top:0}}
+.kzh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.kzh h2{margin:0;font-size:var(--t17);font-weight:700}.kzh>span:not(.kzv){font-size:var(--t15);color:var(--mute)}
+.kzi{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;min-height:50px;border-top:1px solid var(--line)}
+.kzh+.kzi,.kzh+.swr>.kzi,.kzday+.kzi,.kzday+.swr>.kzi{border-top:0}
+.kzi .av{width:34px;height:34px;font-size:var(--t15)}
+.kzm{flex:1;min-width:0;padding:4px 0;border:0;background:none;color:var(--text);font:500 var(--t15)/1.3 var(--fb);text-align:left}
+button.kzm{min-height:44px;cursor:pointer}
+.kzm b{font-weight:600;overflow-wrap:anywhere}.kzm small{display:block;font-size:var(--t13);color:var(--mute);overflow-wrap:anywhere}
+.kzv{flex:none;font-size:var(--t17);font-weight:700;white-space:nowrap}.kzv.pos{color:var(--ok)}.kzv.neg{color:var(--bad)}
+.kzday{padding:8px 0 2px;font-size:var(--t13);font-weight:600;color:var(--mute)}
+.kze .swr{margin:0;border-radius:0}
+.kzx{flex-wrap:wrap}.kzx .kzm{flex-basis:0}.kzx[data-ex]{cursor:pointer}
+.kzo{display:none;flex-basis:100%;padding:0 0 4px 44px;font-size:var(--t13);color:var(--mute)}.kzx.open .kzo{display:block}
+.kzw{display:flex;flex-wrap:wrap;gap:2px 12px}.kzb2{display:flex;gap:20px}.plnk.bad{color:var(--redt)}
+.cxch{display:inline-block;width:6px;height:6px;margin:0 0 2px 7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg)}
+.kzx.open .cxch{transform:rotate(-135deg);margin-bottom:-1px}
+.kzx.nw{animation:ringpulse .9s ease-out 1}
+.kzd{border-top:1px solid var(--line)}.kzd>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t15);font-weight:600;color:var(--mute);cursor:pointer;list-style:none}
+.kzd>summary::-webkit-details-marker{display:none}.kzd>summary::after{content:"";width:7px;height:7px;margin:-4px 4px 0 auto;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}.kzd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.kzwarn{padding:4px 0;font-size:var(--t13);color:var(--warn)}
+.fxr{font-size:var(--t15)}.fxr>span:first-child{min-width:64px}.fxr .lin{width:88px;flex:none;min-height:44px}.fxr small{flex:1;font-size:var(--t13);color:var(--mute)}.fxr small.no{color:var(--warn)}
+.kzn{display:flex;gap:8px;align-items:center}.kzn .lin{flex:1;min-width:0;min-height:44px}.kzn .btn{flex:none;min-height:44px}
+.kzb .kzn{margin-top:10px}
+.kzb label.kzm{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.kzb .tsk{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0;appearance:none;-webkit-appearance:none;border:2px solid var(--mute);border-radius:var(--r1);background:none;cursor:pointer}.kzb .tsk:checked{border-color:var(--acctx);background:var(--acctx)}.kzb .tsk:checked::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.kzb .tsk:checked+span b{font-weight:500;color:var(--mute);text-decoration:line-through}
+.fchs>div{display:flex;flex-wrap:wrap;gap:6px}.fch{min-height:44px}
+.fch.pri{background:color-mix(in srgb,var(--pc,var(--accent)) 20%,transparent)!important;border:1px solid var(--pc,var(--accent))!important;color:var(--text)!important;font-weight:700}
+.kzb .fchs{display:none;margin-top:10px}.kzb.ty .fchs{display:block}
+/* otwarta edycja wydatku ma własny „Zapisz”, więc plus znika */
+body:has(#trips .kze .cedit) #fabx{display:none}
+body:not(.wide):has(#trips .tcols:not(.kz)) #fabx{display:grid}
 body.wide.wtr .mtabs{max-width:420px}
 .view.sg{animation:none}.view.sg>.pad{animation:fade .25s ease}
 /* plus: miejsce na dole list, żeby nic nie zasłaniał */

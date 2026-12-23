@@ -34,8 +34,8 @@ function openQuickShop(t) {
   t.shop = t.shop || [];
   const qppl = tripPeople(t),
     qshared = t.shared && qppl.length > 1;
-  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Dodaj rzecz do sklepu</h3><div class="sub">${esc(t.name || "Wyjazd")}</div>
-    <div class="fld"><label>CO KUPIĆ</label><input id="qsn" class="lin" maxlength="60" placeholder="np. makaron, woda, kremy"></div>${qshared ? `<div class="fld"><label>DLA KOGO? (PUSTE = DLA WSZYSTKICH)</label><div style="display:flex;gap:6px;flex-wrap:wrap">${qppl.map(q => `<button type="button" class="btn sm qsf" data-p="${esc(q)}" style="--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>` : ""}
+  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Do kupienia</h3>
+    <div class="fld"><label>CO KUPIĆ</label><input id="qsn" class="lin" maxlength="60" placeholder="np. makaron"></div>${qshared ? forChips(qppl) : ""}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="qsx" style="flex:1">Anuluj</button><button class="btn pri" id="qsa" style="flex:2">Dodaj</button></div></div>`;
   const go = () => {
     const n = $("qsn").value.trim().slice(0, 60);
@@ -47,14 +47,13 @@ function openQuickShop(t) {
       toast("Już jest na liście");
       return;
     }
-    const qfo = qshared ? [...document.querySelectorAll(".qsf.pri")].map(b => b.dataset.p) : [];
-    t.shop.push({ id: newTripId(), n, by: meName() || "ja", ok: false, fo: qfo.length && qfo.length < qppl.length ? qfo : undefined });
+    t.shop.push({ id: newTripId(), n, by: meName() || "ja", ok: false, fo: qshared ? forRead(ovBox(), qppl) : undefined });
     tripSave();
     closeAccount();
     toast("Dodano do listy zakupów: " + n);
     renderTrips();
   };
-  document.querySelectorAll(".qsf").forEach(b => (b.onclick = () => b.classList.toggle("pri")));
+  forWire(ovBox());
   $("qsx").onclick = closeAccount;
   $("qsa").onclick = go;
   $("qsn").onkeydown = e => {
@@ -83,9 +82,9 @@ function fabActs() {
   if (fabKind() === "trip") {
     const t = allTrips().find(x => x.id === tripOpen);
     return [
-      [IC.wallet, "Wydatek", () => openQuickCost({ id: 1, tid: t.id })],
-      [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => openTripPicker(t, "", 0)],
-      [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)]
+      [IC.wallet, "Wydatek", () => (tripTabSet("k"), openQuickCost({ id: 1, tid: t.id }))],
+      [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => (tripTabSet("p"), openTripPicker(t, "", 0))],
+      [IC.cart, "Rzecz do kupienia", () => (tripTabSet("k"), openQuickShop(t))]
     ];
   }
   return [
@@ -466,7 +465,9 @@ function openQuickCost(st) {
       sh: v.sh || undefined,
       at: Date.now()
     });
-    t.shop = (t.shop || []).filter(z => String(z.n).trim().toLowerCase() !== String(w).trim().toLowerCase()); /* kupione = znika z listy zakupów */
+    t.shop = (t.shop || []).filter(
+      z => z.id !== st.shop && String(z.n).trim().toLowerCase() !== String(w).trim().toLowerCase()
+    ); /* kupione = znika z listy zakupów */
     try {
       localStorage.setItem("sht_qt", t.id);
       localStorage.setItem("sht_lc_" + t.id, cu);
@@ -474,16 +475,17 @@ function openQuickCost(st) {
     tripSave();
     closeAccount();
     toast("Dodano: " + w + " · " + money(a, cu));
-    goTrip(t);
-    setTimeout(() => {
-      const d = document.querySelector(".tcd");
-      if (!d) return;
-      d.open = true;
-      const b = d.querySelector('.tced[data-c="' + nid + '"]'),
-        cd = b && b.closest(".card");
-      (cd || d).scrollIntoView({ behavior: "smooth", block: "center" });
-      if (cd) cd.style.animation = "ringpulse .9s ease-out 1";
-    }, 120);
+    /* w otwartym wyjeździe nic się nie przewija: przy rzeczy z „Do kupienia” ta sekcja zostaje na swoim miejscu, choć wyżej przybył wiersz */
+    if (show._t === "wyjazdy" && tripOpen === t.id) {
+      const sc = $("v-wyjazdy"),
+        y = () => document.querySelector("#trips .kzb").getBoundingClientRect().top,
+        y0 = y();
+      renderTrips();
+      if (st.shop) sc.scrollTop += y() - y0;
+    } else goTrip(t);
+    tripTabSet("k");
+    const row = document.querySelector('#trips .kzx[data-id="' + nid + '"]');
+    if (row) row.classList.add("nw");
   };
   setTimeout(() => {
     const i = $("qca"),

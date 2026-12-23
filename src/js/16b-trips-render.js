@@ -8,6 +8,45 @@ function newTrip() {
   if (MODE === "w") pickTripBase(x);
   else openTripEdit(x);
 }
+/* zakładka otwartego wyjazdu: "p" Plan, "k" Koszty (na komputerze obie widać obok siebie). Zmiana nie rusza paska zakładek:
+   póki pasek stoi pod okładką, przewinięcie zostaje; gdy jest przyklejony u góry, wraca miejsce, w którym zakładka była ostatnio */
+let tripTab = "p";
+const tripTabY = { p: 0, k: 0 };
+function tripTabSet(v) {
+  const c = document.querySelector("#trips .tcols"),
+    sc = $("v-wyjazdy");
+  if (tripTab !== v && c) {
+    const top = $("tpc").offsetHeight,
+      y = sc.scrollTop;
+    tripTabY[tripTab] = y;
+    tripTab = v;
+    c.classList.toggle("kz", v === "k");
+    c.querySelectorAll(".tkt button").forEach(b => {
+      b.classList.toggle("on", b.dataset.k === v);
+      b.setAttribute("aria-selected", b.dataset.k === v);
+    });
+    sc.scrollTop = y < top ? y : Math.max(top, tripTabY[v]);
+  }
+  tripTab = v;
+}
+/* „Dla kogo?” przy rzeczy do kupienia: „Wszyscy” albo wybrane osoby */
+const forChips = ppl =>
+  `<div class="fld fchs"><label>Dla kogo?</label><div><button type="button" class="btn sm fch pri" data-p="">Wszyscy</button>${ppl.map(q => `<button type="button" class="btn sm fch" data-p="${esc(q)}" style="--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>`;
+const forWire = root => {
+  const L = [...root.querySelectorAll(".fch")];
+  L.forEach(
+    b =>
+      (b.onclick = () => {
+        if (b.dataset.p) b.classList.toggle("pri");
+        else L.forEach(x => x.classList.remove("pri"));
+        L[0].classList.toggle("pri", !L.some(x => x.dataset.p && x.classList.contains("pri")));
+      })
+  );
+};
+const forRead = (root, ppl) => {
+  const L = [...root.querySelectorAll(".fch.pri")].map(b => b.dataset.p).filter(Boolean);
+  return L.length && L.length < ppl.length ? L : undefined;
+};
 let tnOpen = ""; /* dzień („id|nr”), w którym latem pokazujemy puste pole notatki */
 function renderTrips() {
   const box = $("trips");
@@ -206,16 +245,10 @@ function renderTrips() {
     })(),
     dr = cRate(t, dk) || 1,
     dm = n => money(n / dr, dk);
-  const lcu = (() => {
-    const v = lsg("sht_lc_");
-    return v && allC(t).includes(v) ? v : cur;
-  })();
-  const curOpts = (sel, nw) =>
+  const curOpts = sel =>
     allC(t)
       .map(k => `<option value="${esc(k)}" ${k === sel ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)
-      .join("") + (nw ? `<option value="__new">Inna waluta…</option>` : "");
-  const newRow = c =>
-    `<div class="${c}" style="display:none;gap:6px;align-items:center;margin-top:6px"><input class="lin ncc" maxlength="5" placeholder="Kod (np. GBP)" style="flex:1;min-width:0;font-size:var(--t13)"><span class="small" style="white-space:nowrap">1 =</span><input class="lin ncr" inputmode="decimal" placeholder="przelicznik" style="flex:1;min-width:0;font-size:var(--t13)"><span class="small">${esc(CSYM[cur] || cur)}</span></div>`;
+      .join("");
   const cAmt = c => money(c.a, c.cu || cur);
   if (t.costs.some(c => cNorm(c.cu || cur) !== cur))
     fxRefresh(t).then(ch => {
@@ -225,20 +258,19 @@ function renderTrips() {
       }
     });
   const fxDate = t.rd ? new Date(t.rd).toLocaleDateString(LOC(), { day: "numeric", month: "short" }) : "";
-  const fxHtml = `<details class="tfx" style="margin:6px 0 8px"><summary class="small" style="cursor:pointer;font-weight:700">Waluty i kursy <span style="font-weight:400">· rozliczamy w ${esc(CSYM[cur] || cur)}</span> <span style="font-weight:400">(kurs z dnia zakupu)</span></summary>
-    <div class="card" style="margin:6px 0;padding:9px 11px"><div class="fld"><label>WALUTA ROZLICZENIA</label><select id="fxbase" class="sel">${curOpts(cur)}</select></div>
+  const fxHtml = `<details class="kzd tfx"><summary>Waluty i kursy</summary>
+    <div class="cegrid"><div class="fld"><label>WALUTA ROZLICZENIA</label><select id="fxbase" class="sel">${curOpts(cur)}</select></div><div class="fld"><label>Pokaż sumy w walucie</label><select id="fxtot" class="sel">${curOpts(dk)}</select></div></div>
     ${allC(t)
       .filter(k => k !== cur)
       .map(k => {
         const r = t.rt[k],
           man = t.rs[k] === "m",
           cust = !CBUILT.includes(k);
-        return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid rgba(128,128,128,.25)"><span style="min-width:66px;font-size:var(--t13)">1 ${esc(CSYM[k] || k)} =</span><input class="lin fxin" data-k="${esc(k)}" inputmode="decimal" value="${r ? esc(String(r).replace(".", ",")) : ""}" placeholder="kurs" style="width:84px;padding:5px 8px;font-size:var(--t13)"><span style="font-size:var(--t13)">${esc(CSYM[cur] || cur)}</span><span class="small" style="flex:1;${r ? "" : "color:var(--warn)"}">${!r ? "brak kursu" : man ? "ręcznie" : "auto" + (fxDate ? " · " + fxDate : "")}</span>${man && !cust ? `<button class="btn sm fxauto" data-k="${esc(k)}">↻ auto</button>` : ""}${cust ? `<button class="tdel fxdel" data-k="${esc(k)}" title="Usuń walutę">${IC.trash}</button>` : ""}</div>`;
+        return `<div class="kzi fxr"><span>1 ${esc(CSYM[k] || k)} =</span><input class="lin fxin" data-k="${esc(k)}" aria-label="Kurs" inputmode="decimal" value="${r ? esc(String(r).replace(".", ",")) : ""}" placeholder="kurs"><span>${esc(CSYM[cur] || cur)}</span><small${r ? "" : ' class="no"'}>${!r ? "brak kursu" : man ? "ręcznie" : "auto" + (fxDate ? " · " + fxDate : "")}</small>${man && !cust ? `<button class="plnk fxauto" data-k="${esc(k)}">↻ auto</button>` : ""}${cust ? `<button class="pic fxdel" data-k="${esc(k)}" aria-label="Usuń walutę" title="Usuń walutę">${IC.trash}</button>` : ""}</div>`;
       })
       .join("")}
-    <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><button class="btn sm" id="fxref">↻ Pobierz aktualne kursy</button></div>
-    <div class="tflab" style="margin-top:10px">Własna waluta</div><div style="display:flex;gap:6px"><input id="fxck" class="lin" placeholder="Kod (np. GBP)" maxlength="5" style="flex:1;font-size:var(--t13)"><input id="fxcr" class="lin" inputmode="decimal" placeholder="Kurs → ${esc(CSYM[cur] || cur)}" style="flex:1;font-size:var(--t13)"><button class="btn sm" id="fxca">Dodaj</button></div>
-    <div class="small" style="opacity:.75;margin-top:6px">EUR, USD i CHF aktualizują się same (kursy dzienne EBC), ale możesz je wpisać ręcznie. Własne waluty mają kurs ręczny.</div></div></details>`;
+    <button class="plnk" id="fxref">↻ Pobierz aktualne kursy</button>
+    <div class="fld"><label>Własna waluta</label><div class="kzn"><input id="fxck" class="lin" placeholder="Kod (np. GBP)" maxlength="5"><input id="fxcr" class="lin" inputmode="decimal" placeholder="Kurs → ${esc(CSYM[cur] || cur)}"><button class="btn sm" id="fxca">Dodaj</button></div></div></details>`;
   const sgn = x => (x > 0.005 ? "+" : x < -0.005 ? "−" : "") + dm(Math.abs(x));
   const cdt = c => c.dt || (c.at ? new Date(c.at - new Date(c.at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : "");
   const dayLab = k => {
@@ -254,7 +286,7 @@ function renderTrips() {
     const spx = c.sp && c.sp.length ? c.sp : ppl,
       cc = cNorm(c.cu || cur),
       bs = CSYM[cur] || cur;
-    return `<div class="card cedit"><div class="cedh"><span>✎ Edytuj wydatek</span><button type="button" class="cedx" aria-label="Zamknij" title="Zamknij">✕</button></div>
+    return `<div class="card cedit"><div class="cedh"><span>Edytuj wydatek</span><button type="button" class="cedx" aria-label="Zamknij" title="Zamknij">✕</button></div>
       <div class="fld"><label>Co</label><input class="lin" id="cew" value="${esc(c.w)}" placeholder="Co" maxlength="80"></div>
       <div class="cegrid"><div class="fld"><label>Kwota</label><input class="lin" id="cea" inputmode="decimal" value="${esc(String(c.a).replace(".", ","))}" placeholder="Kwota"></div><div class="fld"><label>Waluta</label><select id="cecu" class="sel">${curOpts(cc)}</select></div></div>
       <div class="cegrid"><div class="fld"><label>Data i godzina</label><input id="cedt" type="datetime-local" class="lin" value="${esc(cdt(c) || dtNow())}" max="${dtNow()}"></div><div class="fld cefrw" ${cc === cur ? 'style="display:none"' : ""}><label>Kurs</label><input id="cefr" class="lin" inputmode="decimal" data-o="${c.fr > 0 ? c.fr : ""}" value="${c.fr > 0 ? esc(String(c.fr).replace(".", ",")) : ""}" placeholder="1 ${esc(cc)} = ? ${esc(bs)}"></div></div>
@@ -267,41 +299,23 @@ function renderTrips() {
         .slice(0, 1)
         .toUpperCase()
     )}</span>`;
-  const costsToToday = bx => {
-    // „Dodaj wydatek”: ekran zaczyna się od wydatków z dziś (a bez nich od listy wydatków / sekcji Koszty)
-    const n = new Date(),
-      k = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
-    const el = bx.querySelector('.cday[data-k="' + k + '"]') || bx.querySelector(".cexp") || bx.querySelector(".tcd");
-    if (el) {
-      el.style.scrollMarginTop = "72px";
-      el.scrollIntoView({ block: "start" });
-    }
-  };
   const costRow = c => {
     const mine = (c.ad || c.by) === (me || "ja");
     if (costEditId === c.id && mine) return cfEdit(c);
     const fc = cNorm(c.cu || cur) !== cur,
-      cvv = fc ? convC(t, c) : null,
-      tm = cdt(c) ? new Date(cdt(c).slice(0, 10) + "T12:00:00").toLocaleDateString(LOC(), { day: "numeric", month: "short" }) : "";
-    const chip = x => `<span class="cxc">${pn(x)}</span>`,
-      hasSh = !!c.sh,
-      sub = !hasSh && c.sp && c.sp.length && c.sp.length < ppl.length,
-      forTxt = hasSh
-        ? Object.keys(c.sh)
-            .map(x => `<span class="cxc">${pn(x)}<em>${money(c.sh[x], c.cu || cur)}</em></span>`)
-            .join("")
-        : sub
-          ? c.sp.map(chip).join("")
-          : "";
-    const nSp = hasSh ? Object.keys(c.sh).length : sub ? c.sp.length : 0,
-      ex = (shared && (hasSh || sub)) || mine || (fc && cvv != null);
+      cvv = fc ? convC(t, c) : null;
+    const chip = (x, a) => `<span>${pn(x)}${a ? " " + a : ""}</span>`,
+      cu = c.cu || cur,
+      who = c.sh ? Object.keys(c.sh) : c.sp && c.sp.length && c.sp.length < ppl.length ? c.sp : null,
+      ex = (shared && who) || mine || (fc && cvv != null);
     const rate =
       c.fr > 0
         ? " · kurs " +
           String(Math.round(c.fr * 1e4) / 1e4).replace(".", ",") +
           (c.fd ? " z " + new Date(c.fd + "T12:00:00").toLocaleDateString(LOC(), { day: "numeric", month: "numeric" }) : "")
         : "";
-    return `${mine ? `<div class="swr"><div class="swa"><button class="swb tced" data-c="${esc(c.id)}">Edytuj</button><button class="swb bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}<div class="card cx${mine ? " swc" : ""}"${ex ? " data-ex=1" : ""}>${shared ? av(c.by) : ""}<div class="cxm"><div class="cxw">${esc(c.w)}</div>${shared ? `<div class="cxf"><span class="cxl">zapłacił(a)</span>${pn(c.by)}<span class="cxl">${nSp ? IC.users + " " + nSp : "po równo"}</span>${ex ? '<i class="cxch"></i>' : ""}</div>` : ""}${ex ? `<div class="cxd">${forTxt ? `<div class="cxp"><span class="cxl">zapłacono za</span>${forTxt}</div>` : ""}${mine ? `<div class="cxb"><button class="btn sm tced" data-c="${esc(c.id)}">Edytuj</button><button class="btn sm bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}</div>` : ""}</div><div class="cxa"><div class="cxv">${cAmt(c)}</div>${fc && cvv != null ? `<div class="cxs">≈ ${dm(cvv)}${rate}</div>` : ""}${mine ? `<div class="cxi"><button class="tdel tced" data-c="${esc(c.id)}" title="Edytuj wydatek" style="background:none">${IC.edit}</button><button class="tdel tcdl" data-c="${esc(c.id)}" title="Usuń wydatek">${IC.trash}</button></div>` : ""}</div></div>${mine ? "</div>" : ""}`;
+    const tx = `<b>${esc(c.w)}</b>${shared ? `<small>${c.by === me ? tr("Ty") : "@" + esc(c.by)}, ${!who ? tr("po równo") : tr("dla") + " " + (who.length > 1 ? who.length + " " + tr("osób") : "@" + esc(who[0]))}${ex ? '<i class="cxch"></i>' : ""}</small>` : ""}`;
+    return `${mine ? `<div class="swr"><div class="swa"><button class="swb tced" data-c="${esc(c.id)}">Edytuj</button><button class="swb bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}<div class="kzi kzx${mine ? " swc" : ""}" data-id="${esc(c.id)}"${ex ? " data-ex=1" : ""}>${shared ? av(c.by) : ""}${ex ? `<button type="button" class="kzm" aria-expanded="false">${tx}</button>` : `<div class="kzm">${tx}</div>`}<span class="kzv">${cAmt(c)}</span>${ex ? `<div class="kzo">${fc && cvv != null ? `<div>≈ ${dm(cvv)}${rate}</div>` : ""}${shared && who ? `<div class="kzw">${who.map(x => chip(x, c.sh && money(c.sh[x], cu))).join("")}</div>` : ""}${mine ? `<div class="kzb2"><button class="plnk tced" data-c="${esc(c.id)}">Edytuj</button><button class="plnk bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}</div>` : ""}</div>${mine ? "</div>" : ""}`;
   };
   const csorted = t.costs
     .map((c, i) => [c, i])
@@ -318,53 +332,55 @@ function renderTrips() {
       let h = "";
       if (k !== lastK) {
         lastK = k;
-        h = `<div class="cday" data-k="${k}"><span>${esc(dayLab(k))}</span></div>`;
+        h = `<div class="kzday">${esc(dayLab(k))}</div>`;
       }
       return h + costRow(c);
     })
     .join("");
-  const fxSel = `<select id="fxtot" class="sel tcsel" title="Pokaż sumy w walucie">${curOpts(dk)}</select>`;
-  const addBtn = `<button type="button" class="btn cadd" id="tcplus2"><span>＋</span> <span>Dodaj wydatek</span></button>`;
-  const costsHtml = `<details class="tcd tfold" ${t.costs.length ? "open" : ""}><summary>Koszty${totalC ? `<span class="sbadge">${dm(totalC)}</span>` : ""}${t.costs.length && allC(t).length > 1 && !(shared && totalC) ? fxSel : ""}</summary>
-    ${cvm.length ? `<div class="small" style="color:var(--warn);margin:0 0 6px">${IC.warn} Brak kursu: ${esc(cvm.join(", "))}. Te wydatki nie są wliczone do sum.</div>` : ""}
-    ${t.costs.length ? "" : `<div class="cempty"><div class="cemt">Brak wydatków</div><div class="small">${shared ? "Dodaj pierwszy wydatek, a aplikacja sama policzy, kto komu ile oddaje." : "Dodaj pierwszy wydatek, a zobaczysz tu sumę kosztów wyjazdu."}</div>${addBtn}</div>`}
-    ${
-      shared && totalC
-        ? `<div class="card csett"><div class="cseth"><span>Rozliczenie</span>${allC(t).length > 1 ? fxSel : ""}</div>
-      ${xfer.length ? xfer.map(x => `<div class="csr"><span class="csav">${av(x[0])}${av(x[1])}</span><div class="cstx"><div class="csw">${pn(x[0])} <span>→</span> ${pn(x[1])}</div><div class="csl2">${tr("oddaje")} ${dm(x[2])}</div></div><button class="btn sm tset" data-f="${esc(x[0])}" data-t="${esc(x[1])}" data-a="${Math.round(x[2] * 100) / 100}">✓ Rozliczone</button></div>`).join("") : `<div class="csok">✓ Wszyscy są rozliczeni</div>`}
-      <details class="cbd"><summary>Bilans każdej osoby</summary><div class="cbal">${bal.map(b => `<div class="cbr"><span class="cbn">${av(b[0])}<span>${pn(b[0])}<i>${tr("zapłacił(a)")} ${dm(paid[b[0]] || 0)} · ${tr("udział")} ${dm(owe[b[0]] || 0)}</i></span></span><span class="cbv ${b[1] > 0.005 ? "pos" : b[1] < -0.005 ? "neg" : ""}"><b>${Math.abs(b[1]) < 0.005 ? "po równo" : sgn(b[1])}</b><i>${b[1] > 0.005 ? "ma dostać" : b[1] < -0.005 ? "ma oddać" : ""}</i></span></div>`).join("")}</div></details>${
+  /* rozliczenie: najpierw Ty (suma i Twoje przelewy), potem przelewy między innymi */
+  const myB = (bal.find(b => b[0] === me) || [0, 0])[1],
+    pm = x => (x > 0.005 ? " pos" : x < -0.005 ? " neg" : ""),
+    xrow = x => {
+      const m = x[0] === me ? -1 : x[1] === me ? 1 : 0;
+      return `<div class="kzi">${av(m < 0 ? x[1] : x[0])}<span class="kzm">${m ? `<b>${pn(m < 0 ? x[1] : x[0])}</b>` : `<b>${pn(x[0])} → ${pn(x[1])}</b>`}</span><span class="kzv${pm(m)}">${dm(x[2])}</span><button class="plnk tset" data-f="${esc(x[0])}" data-t="${esc(x[1])}" data-a="${Math.round(x[2] * 100) / 100}">Oddane</button></div>`;
+    },
+    isMy = x => x[0] === me || x[1] === me;
+  const settHtml =
+    shared && totalC
+      ? `<section class="kzs kzr"><div class="kzh"><h2>${myB > 0.005 ? "Dostajesz" : myB < -0.005 ? "Oddajesz" : xfer.length ? "Nic nie oddajesz" : "Wszyscy są rozliczeni"}</h2>${Math.abs(myB) > 0.005 ? `<span class="kzv${pm(myB)}">${dm(Math.abs(myB))}</span>` : ""}</div>
+      ${[...xfer.filter(isMy), ...xfer.filter(x => !isMy(x))].map(xrow).join("")}
+      <details class="kzd cbd"><summary>Bilans każdej osoby</summary>${bal.map(b => `<div class="kzi">${av(b[0])}<span class="kzm"><b>${pn(b[0])}</b><small>${tr("zapłacił(a)")} ${dm(paid[b[0]] || 0)} · ${tr("udział")} ${dm(owe[b[0]] || 0)}</small></span><span class="kzv${pm(b[1])}">${sgn(b[1])}</span></div>`).join("")}</details>${
         t.settle.length
-          ? `<details class="cbd"><summary class="small" style="cursor:pointer;font-weight:700">Rozliczone (${t.settle.length})</summary>${t.settle
+          ? `<details class="kzd csd"><summary>Rozliczone (${t.settle.length})</summary>${t.settle
               .slice()
               .reverse()
               .map(
                 z =>
-                  `<div class="frow" style="font-size:var(--t13)"><span>${pn(z.from)} oddał(a) ${pn(z.to)} <b>${dm(z.a)}</b> <span class="small">· ${esc(new Date(z.at).toLocaleDateString(LOC(), { day: "numeric", month: "short" }))}</span></span><button class="btn sm tsundo" data-id="${esc(z.id)}">Cofnij</button></div>`
+                  `<div class="kzi"><span class="kzm"><b>${pn(z.from)} → ${pn(z.to)}</b><small>${esc(new Date(z.at).toLocaleDateString(LOC(), { day: "numeric", month: "short" }))}</small></span><span class="kzv">${dm(z.a)}</span><button class="plnk tsundo" data-id="${esc(z.id)}">Cofnij</button></div>`
               )
               .join("")}</details>`
           : ""
-      }</div>`
-        : ""
-    }
-    ${t.costs.length ? `<div class="cexp"><div class="cwh"><span>Wydatki</span><i>${t.costs.length}</i><button type="button" class="tcplus" id="tcplus3" aria-label="Dodaj wydatek" title="Dodaj wydatek"><span>＋</span> Dodaj</button></div><div class="clist">${listHtml}</div></div>` : ""}
-    ${fxHtml}</details>`;
-  /* pakowanie */
-  const shopHtml = `<details class="tsd tfold" ${t.shop.length ? "open" : ""}><summary>Lista zakupów${t.shop.length ? `<span class="sbadge">${t.shop.filter(x => x.ok).length}/${t.shop.length}</span>` : ""}</summary>
-    ${
-      t.shop
-        .map(x => {
-          const c = x.cid && t.costs.find(z => z.id === x.cid);
-          return `<div class="frow" style="flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;min-width:0;flex:1"><input type="checkbox" class="tsk" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""}> <span style="${x.ok ? "text-decoration:line-through;opacity:.6" : ""}">${esc(x.n)}</span>${shared && x.fo && x.fo.length ? ` <span class="small">· dla: ${x.fo.map(q => pn(q)).join(", ")}</span>` : ""}${x.ok && (c ? c.by : x.okby) && shared ? ` <span class="small">· kupił(a) ${pn(c ? c.by : x.okby)}</span>` : ""}${c ? ` <span class="sbadge">${cAmt(c)}</span>` : ""}</label>${x.ok && !c && shopEd !== x.id ? `<button class="btn sm tshc" data-id="${esc(x.id)}">+ do kosztów</button>` : ""}<button class="tdel tskdl" data-id="${esc(x.id)}" title="Usuń">${IC.trash}</button>
-      ${shopEd === x.id ? `<div style="width:100%;margin:2px 0 6px;display:grid;gap:6px"><div style="display:flex;gap:6px"><input class="lin tshin" inputmode="decimal" placeholder="Ile zapłaciłeś?" style="flex:1;font-size:var(--t13)"><select class="sel tshcu" style="width:auto;flex:none">${curOpts(lcu, 1)}</select></div>${newRow("tshnew")}${shared ? `<div class="fld"><label>KTO ZAPŁACIŁ</label><select class="sel tshby">${ppl.map(p => `<option value="${esc(p)}" ${p === (x.okby && ppl.includes(x.okby) ? x.okby : me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`).join("")}</select></div>${splitBlock("sh", ppl, p => (x.fo && x.fo.length ? x.fo.includes(p) : (t.rsvp || {})[p] !== "n"), "Kupione dla:")}` : ""}<div style="display:flex;gap:6px"><button class="btn sm pri tskc" data-id="${esc(x.id)}">Dodaj do kosztów</button><button class="btn sm tsks">Pomiń</button></div></div>` : ""}</div>`;
-        })
-        .join("") || `<div class="small">Nic tu jeszcze nie ma. Dodaj, co trzeba kupić.</div>`
-    }
-    <div style="display:flex;gap:6px;margin:8px 0;align-items:center"><input id="tsn" class="lin" placeholder="+ do kupienia (np. makaron)" style="flex:1;font-size:var(--t13)"><button class="btn sm" id="tsadd" >Dodaj</button></div>${shared ? `<div class="tfor"><div class="tfl">Dla kogo? <span>(puste = dla wszystkich)</span></div><div class="tfc">${ppl.map(q => `<button type="button" class="btn sm tsfb ${shopFor.has(q) ? "pri" : ""}" data-p="${esc(q)}" style="--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>` : ""}
-    <div class="small" style="opacity:.75">Po odhaczeniu możesz dopisać, ile to kosztowało. Wydatek trafi do kosztów i do rozliczenia.</div></details>`;
+      }</section>`
+      : "";
+  const costsHtml = `${settHtml}<section class="kzs kze"><div class="kzh"><h2>Wydatki</h2>${totalC ? `<span>${tr("razem")} ${dm(totalC)}</span>` : ""}</div>
+    ${cvm.length ? `<div class="kzwarn">${IC.warn} Brak kursu: ${esc(cvm.join(", "))}. Te wydatki nie są wliczone do sum.</div>` : ""}
+    ${listHtml}<button type="button" class="plnk" id="kadd">＋ Dodaj wydatek</button>
+    ${fxHtml}</section>`;
+  const shopHtml = `<section class="kzs kzb"><div class="kzh"><h2>Do kupienia</h2></div>${t.shop
+    .map(x => {
+      const c = x.cid && t.costs.find(z => z.id === x.cid),
+        by = x.ok && shared && (c ? c.by : x.okby),
+        sub = [shared && x.fo && x.fo.length ? tr("dla") + " " + x.fo.map(q => "@" + esc(q)).join(", ") : "", by ? tr("kupił(a)") + " @" + esc(by) : ""]
+          .filter(Boolean)
+          .join(" · ");
+      return `<div class="kzi"><label class="kzm"><input type="checkbox" class="tsk" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""}><span><b>${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ""}</span></label>${c ? `<span class="kzv">${cAmt(c)}</span>` : x.ok ? `<button class="plnk tshc" data-id="${esc(x.id)}">Do wydatków</button>` : ""}<button class="pic tskdl" data-id="${esc(x.id)}" aria-label="Usuń" title="Usuń">${IC.trash}</button></div>`;
+    })
+    .join("")}
+    <div class="kzn"><input id="tsn" class="lin" maxlength="60" placeholder="np. makaron" aria-label="Do kupienia"><button class="btn sm" id="tsadd">Dodaj</button></div>${shared ? forChips(ppl) : ""}</section>`;
   const wh = tripWhen(t),
     rb = base && RATE.w[base.id];
   box.dataset.tid = t.id;
-  box.innerHTML = `<div class="tcols"><div class="tcol1">
+  box.innerHTML = `<div class="tcols${tripTab === "k" ? " kz" : ""}"><div class="tcol1">
     <div class="tpc" id="tpc"><div class="tpca"></div><button class="tpci" id="tback" aria-label="Wszystkie wyjazdy" title="Wszystkie wyjazdy">${IC.chev}</button><div class="tpct"><h1${(t.name || "").length > 20 ? ' class="lg"' : ""}>${esc(t.name || tr("Wyjazd"))}</h1>${t.from ? `<div>${esc(tripSpan(t))}</div>` : '<button id="tdates">Ustaw daty</button>'}</div><button class="tpci" id="tedit" aria-label="Zmień nazwę, daty i okładkę" title="Zmień nazwę, daty i okładkę">${IC.edit}</button>${wh.t ? `<div class="tpcw">${esc(wh.t)}</div>` : ""}${
       SBC && (store.authed || t.demo)
         ? `<button class="tpcp" id="tshare" aria-label="Uczestnicy" title="Uczestnicy">${
@@ -377,11 +393,19 @@ function renderTrips() {
           }</button>`
         : ""
     }</div>
-    ${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
+    <div class="mtabs tkt" role="tablist">${[
+      ["p", "Plan"],
+      ["k", "Koszty"]
+    ]
+      .map(
+        x => `<button type="button" role="tab" data-k="${x[0]}" class="${tripTab === x[0] ? "on" : ""}" aria-selected="${tripTab === x[0]}">${x[1]}</button>`
+      )
+      .join("")}</div>
+    <div class="tplan">${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
     <div class="pdays">${body}</div>
     ${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}
     ${propHtml}
-    </div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}
+    </div></div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}</div></div><div class="tacts">
     ${(() => {
       const auto = tripAuto(),
         man = actGet() === t.id,
@@ -389,7 +413,7 @@ function renderTrips() {
       return `<button class="btn" id="tics" style="width:100%;margin-top:14px">${IC.cal} <span>Kalendarz</span></button><div class="tcur">${man ? '<button class="btn tcurb on" id="tact">✓ Obecny wyjazd · Wyłącz</button>' : on ? '<button class="btn tcurb on" disabled>✓ Obecny wyjazd</button>' : '<button class="btn tcurb" id="tact">Ustaw obecny wyjazd</button>'}</div>`;
     })()}
     ${!RO ? `<button class="btn" id="tfin" style="width:100%;margin:10px 0 6px">${IC.flag} ${esc(tr(finBtnText(t)))}</button>` : ""}
-    <button class="tdelall" id="tdelall" style="margin-top:4px"></button></div></div></div>`;
+    <button class="tdelall" id="tdelall" style="margin-top:4px"></button></div></div>`;
   const rr = anc => {
     window.__rrT = Date.now();
     const sc = $("v-wyjazdy"),
@@ -432,6 +456,7 @@ function renderTrips() {
     tripOpen = null;
     renderTrips();
   };
+  box.querySelectorAll(".tkt button").forEach(b => (b.onclick = () => tripTabSet(b.dataset.k)));
   $("tedit").onclick = () => openTripEdit(t);
   ["tdates", "tnoteb"].forEach(i => $(i) && ($(i).onclick = () => openTripEdit(t)));
   $("tprop").onclick = () => openTripPicker(t, "", 0);
@@ -540,69 +565,26 @@ function renderTrips() {
     };
   });
   /* koszty */
-  const cuPick = (sel, row) => {
-    if (sel.value !== "__new") return cNorm(sel.value);
-    const k = cNorm(row.querySelector(".ncc").value).replace(/[^A-Z0-9]/g, ""),
-      v = parseFloat(String(row.querySelector(".ncr").value).replace(",", "."));
-    if (!k || !(v > 0)) {
-      alert("Podaj kod waluty i przelicznik na " + (CSYM[cur] || cur) + ".");
-      return null;
-    }
-    if (!allC(t).includes(k)) {
-      t.cc.push(k);
-      t.rt[k] = v;
-      t.rs[k] = "m";
-    }
-    return k;
-  };
   splitWire(box, b => {
     const k = b.dataset.k,
-      el = k === "tc" ? $("tca") : k === "ce" ? $("cea") : box.querySelector(".tshin");
+      el = k === "ce" ? $("cea") : null;
     return parseFloat(String(el ? el.value : "").replace(",", "."));
   });
-  [
-    ["#tccu", ".tcnew"],
-    [".tshcu", ".tshnew"]
-  ].forEach(z => {
-    const sl = box.querySelector(z[0]),
-      rw = box.querySelector(z[1]);
-    if (sl && rw)
-      sl.onchange = () => {
-        rw.style.display = sl.value === "__new" ? "flex" : "none";
-      };
-  });
-  ["tcplus", "tcplus2", "tcplus3"].forEach(i => {
-    const pb = $(i);
-    if (pb)
-      pb.onclick = e => {
-        e.preventDefault();
-        e.stopPropagation();
-        costsToToday(box);
-        openQuickCost({ id: 1, tid: t.id });
-      };
-  });
+  $("kadd").onclick = () => openQuickCost({ id: 1, tid: t.id });
   {
-    const addShop = () => {
-      const n = ($("tsn").value || "").trim().slice(0, 60);
-      if (!n || t.shop.some(x => x.n.toLowerCase() === n.toLowerCase())) return;
-      const fo = shared ? ppl.filter(q => shopFor.has(q)) : [];
-      t.shop.push({ id: newTripId(), n, by: me || "ja", ok: false, fo: fo.length && fo.length < ppl.length ? fo : undefined });
-      shopFor = new Set();
-      tripSave();
-      rr();
-      box.querySelector(".tsd").open = true;
-    };
-    box.querySelectorAll(".tsfb").forEach(
-      b =>
-        (b.onclick = () => {
-          const q = b.dataset.p;
-          if (shopFor.has(q)) shopFor.delete(q);
-          else shopFor.add(q);
-          b.classList.toggle("pri", shopFor.has(q));
-        })
-    );
+    const sec = box.querySelector(".kzb"),
+      inp = $("tsn"),
+      addShop = () => {
+        const n = inp.value.trim().slice(0, 60);
+        if (!n || t.shop.some(x => x.n.toLowerCase() === n.toLowerCase())) return;
+        t.shop.push({ id: newTripId(), n, by: me || "ja", ok: false, fo: shared ? forRead(sec, ppl) : undefined });
+        tripSave();
+        rr();
+      };
+    forWire(sec);
+    inp.oninput = () => sec.classList.toggle("ty", !!inp.value.trim()); // „Dla kogo?” dopiero, gdy coś się wpisuje
     $("tsadd").onclick = addShop;
-    $("tsn").onkeydown = e => {
+    inp.onkeydown = e => {
       if (e.key === "Enter") addShop();
     };
   }
@@ -613,112 +595,23 @@ function renderTrips() {
         if (!x) return;
         x.ok = b.checked;
         x.okby = b.checked ? me || "ja" : undefined;
-        shopEd = b.checked && !x.cid ? x.id : null;
         tripSave();
         rr();
-        box.querySelector(".tsd").open = true;
       })
   );
   box.querySelectorAll(".tshc").forEach(
     b =>
       (b.onclick = () => {
-        shopEd = b.dataset.id;
-        rr();
-        box.querySelector(".tsd").open = true;
-      })
-  );
-  box.querySelectorAll(".tsks").forEach(
-    b =>
-      (b.onclick = () => {
-        shopEd = null;
-        rr();
-        box.querySelector(".tsd").open = true;
+        const x = t.shop.find(z => z.id === b.dataset.id);
+        if (x) openQuickCost({ id: 1, tid: t.id, w: x.n, by: ppl.includes(x.okby) ? x.okby : me, sp: x.fo && x.fo.length ? x.fo : null, shop: x.id });
       })
   );
   box.querySelectorAll(".tskdl").forEach(
     b =>
       (b.onclick = () => {
         t.shop = t.shop.filter(z => z.id !== b.dataset.id);
-        if (shopEd === b.dataset.id) shopEd = null;
         tripSave();
         rr();
-        box.querySelector(".tsd").open = true;
-      })
-  );
-  box.querySelectorAll(".tskc").forEach(
-    b =>
-      (b.onclick = () => {
-        const x = t.shop.find(z => z.id === b.dataset.id),
-          inp = box.querySelector(".tshin"),
-          a = parseFloat(String(inp.value).replace(",", "."));
-        if (!x || !(a > 0)) {
-          inp.focus();
-          return;
-        }
-        const cid = newTripId();
-        t.costs.push({ id: cid, w: x.n, a, by: me || "ja", ad: me || "ja", sp: null, at: Date.now(), shop: x.id });
-        t.shop = t.shop.filter(z => z.id !== x.id);
-        shopEd = null;
-        tripSave();
-        rr();
-        box.querySelector(".tcd").open = true;
-      })
-  );
-  box.querySelectorAll(".tskc").forEach(
-    b =>
-      (b.onclick = async () => {
-        const x = t.shop.find(z => z.id === b.dataset.id),
-          inp = box.querySelector(".tshin"),
-          a = parseFloat(String(inp.value).replace(",", "."));
-        if (!x || !(a > 0)) {
-          inp.focus();
-          return;
-        }
-        const cu = cuPick(box.querySelector(".tshcu"), box.querySelector(".tshnew"));
-        if (cu) {
-          try {
-            localStorage.setItem("sht_lc_" + t.id, cu);
-          } catch (x) {}
-        }
-        const sb = box.querySelector('.spblk[data-k="sh"]'),
-          sr = shared && sb ? splitRead(sb, a) : { sp: [], sh: null };
-        if (!cu) return;
-        if (sr.err) {
-          alert(sr.err);
-          return;
-        }
-        const sp = sr.sp;
-        if (shared && !sp.length) {
-          alert("Zaznacz, dla kogo to było.");
-          return;
-        }
-        if (cRate(t, cu) == null) {
-          await fxRefresh(t, true);
-          if (cRate(t, cu) == null) {
-            alert("Brak kursu dla " + cu + ". Ustaw go w „Waluty i kursy”.");
-            return;
-          }
-        }
-        const by = (box.querySelector(".tshby") && box.querySelector(".tshby").value) || me || "ja",
-          cid = newTripId();
-        t.costs.push({
-          id: cid,
-          w: x.n,
-          a,
-          cu,
-          fr: cu !== cur ? cRate(t, cu) : undefined,
-          by,
-          ad: me || "ja",
-          sp: shared && (sr.sh || sp.length < ppl.length) ? sp : null,
-          sh: sr.sh || undefined,
-          at: Date.now(),
-          shop: x.id
-        });
-        t.shop = t.shop.filter(z => z.id !== x.id);
-        shopEd = null;
-        tripSave();
-        rr();
-        box.querySelector(".tcd").open = true;
       })
   );
   {
@@ -760,13 +653,6 @@ function renderTrips() {
       const e = $("fxbase");
       if (e) e.onchange = () => setBase(e.value);
       const d = $("fxtot");
-      if (d) {
-        const sm = d.closest("summary");
-        if (sm)
-          sm.addEventListener("click", ev => {
-            if (ev.target.closest(".dd, select")) ev.preventDefault();
-          });
-      }
       if (d)
         d.onchange = () => {
           try {
@@ -855,7 +741,6 @@ function renderTrips() {
         t.settle.push({ id: newTripId(), from: b.dataset.f, to: b.dataset.t, a, by: me || "ja", at: Date.now() });
         tripSave();
         rr();
-        box.querySelector(".tcd").open = true;
       })
   );
   box.querySelectorAll(".tsundo").forEach(
@@ -864,7 +749,6 @@ function renderTrips() {
         t.settle = t.settle.filter(z => z.id !== b.dataset.id);
         tripSave();
         rr();
-        box.querySelector(".tcd").open = true;
       })
   );
   box.querySelectorAll(".swc").forEach(el => {
@@ -936,10 +820,10 @@ function renderTrips() {
       true
     );
   });
-  box.querySelectorAll(".cx[data-ex]").forEach(el =>
+  box.querySelectorAll(".kzx[data-ex]").forEach(el =>
     el.addEventListener("click", e => {
-      if (e.target.closest("button,a,.nick,select,input")) return;
-      el.classList.toggle("open");
+      if (e.target.closest("button:not(.kzm),a,select,input")) return;
+      el.querySelector(".kzm").setAttribute("aria-expanded", el.classList.toggle("open"));
     })
   );
   box.querySelectorAll(".tced").forEach(
@@ -1041,7 +925,6 @@ function renderTrips() {
         costEditId = null;
         tripSave();
         rr();
-        box.querySelector(".tcd").open = true;
       };
   }
   box.querySelectorAll(".tcdl").forEach(

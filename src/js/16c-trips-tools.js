@@ -4,6 +4,8 @@ function openTrip(id) {
   tripOpen = id;
   cmOpen.clear();
   tnOpen = "";
+  tripTab = "p";
+  tripTabY.p = tripTabY.k = 0;
   tripPrev = seenGet()[id] || 0;
   if (t) seenSet(id, Date.now());
   renderTrips();
