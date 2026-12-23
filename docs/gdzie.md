@@ -18,6 +18,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Lista, filtry, sortowanie | `06-list`: `renderList`, `initListControls`, `matchR` |
 | Mapy | `12-map` (SVG), `13-map-terrain`, `14-map-maplibre` (MapLibre), `14b` trasy, `14c` ślad |
 | Statystyki | `10g`: `renderStats` · rankingi `07`–`09` |
+| Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
 | Zakładki, tryb zima/lato | `15-tabs-mode`: `show`, `setMode` |
 | Start aplikacji, instalacja, powitanie | `17-app-init`, `00-boot` (`APPV`) |

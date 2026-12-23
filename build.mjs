@@ -43,6 +43,13 @@ for (const L of ["en", "it", "de"]) {
   desc[L] = `assets/desc-${L}.${hash(body)}.json`; writeFileSync(desc[L], body);
 }
 
+// Wysokości szlaków z Colaba (tools/wysokosci.ipynb): poza SHELL, pobierane przy pierwszym użyciu; bez pliku aplikacja działa normalnie.
+let hgt = "";
+if (existsSync("src/wysokosci.json")) {
+  const body = JSON.stringify(JSON.parse(rd("src/wysokosci.json")));
+  hgt = `assets/wysokosci.${hash(body)}.json`; writeFileSync(hgt, body);
+}
+
 // Teksty UI w innych językach: osobny plik na język, wczytywany przed aplikacją tylko dla wybranego (Polacy nie pobierają nic).
 const i18n = {};
 for (const L of ["en", "de", "it"]) {
@@ -53,7 +60,7 @@ const LANGLOAD = `(function(){var L="";try{L=localStorage.getItem("skibeen.lang"
 
 let html = rd("src/index.html");
 html = html.replace("<!--@CSS-->", `<link rel="stylesheet" href="${out["app.css"]}">`);
-html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.HDESC_URL="${out["hdesc.json"]}",window.TRASY_URL="${out["trasy.json"]}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
+html = html.replace("<!--@JS-->", `<script>window.CTRY_URL="${out["countries.json"]}",window.HDESC_URL="${out["hdesc.json"]}",window.TRASY_URL="${out["trasy.json"]}",window.HGT_URL="${hgt}",window.DESC_URL=${JSON.stringify(desc)}</script>\n<script>${LANGLOAD}</script>\n<script src="${out["data.js"]}"></script>\n<script src="${out["app.js"]}"></script>`);
 writeFileSync("index.html", html);
 
 const sw = rd("src/sw.js").replace("__VER__", appVer).replace('"__I18N__"', JSON.stringify(i18n)).replace('"__ASSETS__"', Object.values(out).map(f => JSON.stringify(f)).join(", "));

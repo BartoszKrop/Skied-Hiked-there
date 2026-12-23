@@ -67,3 +67,9 @@
 - Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.
 
 - Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).
+
+## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; na razie nigdzie nie pokazywane)
+- Grań: `granSvg(wartości, {m,W,H,top,seed,las})`: szczyt na wartość, tło w warstwach, schronisko zawsze w siodle, podpisy na wierzchu; ten sam `seed` = ten sam rysunek. Letni wyjazd: `granDni(dni)` (najwyższy punkt dnia, `ct:"j"` = niższa góra z jeziorem, brak wysokości = 700 bez liczby).
+- Okładki: `okladki/*.svg` (8 rysunków właściciela), `okladka(miejsce, tryb)` wybiera z kraju i położenia, `okladkaTrip(wyjazd)` → `{k, v}` (kolejny wyjazd w to samo miejsce = inna pora: `v` 0–3, klasy `.okv1`–`.okv3`), `okladkaHtml(k, v)`.
+- Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek).
+- Wysokości punktów letnich: `hikeHgt(r, h)` = liczba z nazwy, potem `src/wysokosci.json` (z Colaba `tools/wysokosci.ipynb` → `tools/wysokosci.py`; plik opcjonalny, `hgtLoad()` pobiera go przy pierwszym użyciu), brak = 0. Nigdy nie szacujemy.
