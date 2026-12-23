@@ -91,7 +91,7 @@ function fabActs() {
     [IC.cal, "Planuję", () => openQuickVisit(null, "p")],
     [IC.map, "Nowy wyjazd", () => (show("wyjazdy"), newTrip())],
     [IC.users, "Nowe wyjście", () => (outOn() ? outForm() : show("wyjscia"))],
-    ...(store.admin ? [[IC.chat, "Co polecasz?", openAi]] : []) // czat testowy: tylko admin
+    ...(store.admin ? [[IC.chat, "Co polecasz?", () => openAi()]] : []) // czat testowy: tylko admin
   ];
 }
 const tripClosed = t => !!(t.closed || (!t.shared && t.fin));

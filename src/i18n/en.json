@@ -1851,4 +1851,17 @@
 "w {n} miejscu":"at {n} place",
 "w {n} miejscach":"at {n} places",
 "najwyżej ocenia":"rates highest:",
-"Rok temu":"A year ago"}
+"Rok temu":"A year ago",
+"Uzupełnij":"Complete",
+"Miejsce":"Place",
+"Limit osób":"People limit",
+"Dołączanie":"Joining",
+"Brak w bazie":"Not in the database",
+"Brak daty":"No date",
+"Data już minęła":"Date has passed",
+"Zbyt odległa data":"Date too far ahead",
+"Brak liczby":"No number",
+"Utwórz wyjście":"Create outing",
+"✓ Utworzono":"✓ Created",
+"Wiadomość":"Message",
+"Nie udało się odczytać wyjścia, napisz jeszcze raz.":"Couldn't read the outing, please write it again."}

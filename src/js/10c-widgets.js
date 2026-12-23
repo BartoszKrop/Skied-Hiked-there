@@ -312,7 +312,7 @@ function dpEnh(inp) {
     const v = inp.value;
     b.innerHTML =
       '<span style="' +
-      (v ? "" : "opacity:.6") +
+      (v ? "" : "color:var(--mute)") +
       '">' +
       esc(v ? new Date(v + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Wybierz datę") +
       "</span>" +

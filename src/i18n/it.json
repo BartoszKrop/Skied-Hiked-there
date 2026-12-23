@@ -1722,4 +1722,17 @@
 "w {n} miejscu":"in {n} luogo",
 "w {n} miejscach":"in {n} luoghi",
 "najwyżej ocenia":"voto più alto:",
-"Rok temu":"Un anno fa"}
+"Rok temu":"Un anno fa",
+"Uzupełnij":"Completa",
+"Miejsce":"Luogo",
+"Limit osób":"Limite persone",
+"Dołączanie":"Adesione",
+"Brak w bazie":"Non presente nel database",
+"Brak daty":"Data mancante",
+"Data już minęła":"Data già passata",
+"Zbyt odległa data":"Data troppo lontana",
+"Brak liczby":"Numero mancante",
+"Utwórz wyjście":"Crea uscita",
+"✓ Utworzono":"✓ Creata",
+"Wiadomość":"Messaggio",
+"Nie udało się odczytać wyjścia, napisz jeszcze raz.":"Impossibile leggere l'uscita, scrivi di nuovo."}

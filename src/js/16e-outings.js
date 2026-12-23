@@ -170,15 +170,19 @@ function outAsk(title, hint, okTxt) {
   });
 }
 function outForm(pre) {
+  /* pre.mode, pre.lim, pre.ok(dane): z czatu (10k), który może dotyczyć drugiego trybu; brak daty zostaje wtedy pusty */
   pre = pre || {};
+  const M = pre.mode || MODE,
+    RM = M === "s" ? SUMMER.R : WINTER.R,
+    at = id => (M === "s" ? byIdS : byIdW)[id] || null;
   const ov = ovBox();
   SOC.ov = "outform";
   let pid = pre.pid || "",
     hk = pre.hike || "";
   const today = isoDay(new Date());
   ov.innerHTML = `<div class="card outf" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
-    <div class="fld"><label>${MODE === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${MODE === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (outPlace(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
-    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="6"></div></div>
+    <div class="fld"><label>${M === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${M === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (at(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : pre.mode ? "" : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="${pre.lim || 6}"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="sel"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
     <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="2" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>GODZINA ZBIÓRKI</label><input id="outt" type="time" class="lin" step="300"></div><div class="fld" style="flex:1;min-width:0"><label>PUNKT ZBIÓRKI</label><input id="outm" class="lin" maxlength="180"></div></div><div class="small" style="margin:-4px 0 12px">Godzina i miejsce są widoczne po przyjęciu.</div>
@@ -188,8 +192,8 @@ function outForm(pre) {
   const pickHit = (id, h) => {
     pid = id;
     hk = h || "";
-    inp.value = h || (outPlace(id) || {}).n || "";
-    const r = outPlace(id);
+    inp.value = h || (at(id) || {}).n || "";
+    const r = at(id);
     res.innerHTML = "Wybrano ✓" + (h && r ? " · " + esc(r.n) : "");
   };
   inp.oninput = () => {
@@ -199,9 +203,9 @@ function outForm(pre) {
     res.innerHTML = "";
     if (q.length < 2) return;
     let hits;
-    if (MODE === "s") {
+    if (M === "s") {
       hits = [];
-      for (const r of R) {
+      for (const r of RM) {
         const hubHit = norm(r.n).includes(q);
         for (const h of r.hikes || []) {
           if (h.del) continue;
@@ -211,7 +215,7 @@ function outForm(pre) {
         if (hits.length >= 12) break;
       }
     } else
-      hits = R.filter(r => norm(r.n).includes(q) || norm(r.full || "").includes(q))
+      hits = RM.filter(r => norm(r.n).includes(q) || norm(r.full || "").includes(q))
         .slice(0, 8)
         .map(r => ({ id: r.id, h: "", t: r.n, c: r.c }));
     res.innerHTML =
@@ -228,8 +232,8 @@ function outForm(pre) {
   };
   $("outc").onclick = closeAccount;
   $("outs2").onclick = async () => {
-    if (!pid || (MODE === "s" && !hk)) {
-      toast(MODE === "s" ? "Wybierz szlak z listy." : "Wybierz miejsce z listy.");
+    if (!pid || (M === "s" && !hk)) {
+      toast(M === "s" ? "Wybierz szlak z listy." : "Wybierz miejsce z listy.");
       return;
     }
     const d = pre.trip && pre.day ? pre.day : $("outd").value;
@@ -240,7 +244,7 @@ function outForm(pre) {
     $("outs2").disabled = true;
     const r = await socAct("create_outing", {
       pid,
-      pmode: MODE,
+      pmode: M,
       pday: d,
       pdescr: $("outx").value.trim(),
       plim: +$("outl").value || 6,
@@ -254,6 +258,7 @@ function outForm(pre) {
       $("outs2").disabled = false;
       return;
     }
+    if (pre.ok) pre.ok({ pid, hike: hk, day: d, lim: Math.max(2, Math.min(50, +$("outl").value || 6)), join: $("outj").value });
     closeAccount();
     toast("Wyjście utworzone ✓");
     await loadOutings();

@@ -362,15 +362,16 @@ function rtRen(t, done) {
     done();
   };
 }
-/* o.map: otwarte z mapy (✕ wraca na mapę, nie do karty miejsca); o.draft: {p}: trasa jeszcze niezapisana */
+/* o.map: otwarte z mapy (✕ wraca na mapę, nie do karty miejsca); o.draft: {p, name, ok(id)}: trasa jeszcze niezapisana (z mapy albo z czatu, wtedy tryb może być zimowy, stąd `sVisits`) */
 function rtView(r, id, o) {
   o = o || {};
-  const t = o.draft ? { id: "", p: o.draft.p.slice(), name: rtName(r, o.draft.p) } : rtList(r.id).find(x => x.id === id);
+  const t = o.draft ? { id: "", p: o.draft.p.slice(), name: o.draft.name || rtName(r, o.draft.p) } : rtList(r.id).find(x => x.id === id);
   if (!t) return;
   const url = rtUrl(r, t.p);
   const ov = ovBox(),
     pl = t.p.map(k => ({ k, x: rtFind(r, k) })).filter(q => q.x),
-    v = visits[r.id],
+    v = sVisits[r.id],
+    save = o.draft && RT_C.test(r.c), // poza tymi krajami karta miejsca nie ma „Tras”
     was = x => v && v.done && v.done[x.i],
     nDone = pl.filter(q => !q.x.start && was(q.x)).length,
     chip = (q, i) =>
@@ -380,7 +381,7 @@ function rtView(r, id, o) {
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
-<div class="rtvbtns">${o.draft ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${o.draft ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${o.draft ? "Mapy.com" : "Otwórz w Mapy.com"} ${IC.ne}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<div class="rtvbtns">${save ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${save ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${save ? "Mapy.com" : "Otwórz w Mapy.com"} ${IC.ne}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
 <div class="rtlinks rtvlinks" hidden${o.draft ? ' style="display:none"' : ""}><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.map ? closeAccount : rtDone;
   const sh = $("rtsh"),
@@ -409,20 +410,22 @@ function rtView(r, id, o) {
   if (o.draft) {
     const nm0 = $("rtren");
     rtRen(t, () => {});
-    $("rtsave2").onclick = () => {
-      t.id = "t" + Date.now().toString(36);
-      if (t.name !== rtName(r, t.p)) t.own = 1;
-      rtList(r.id).push(t);
-      scheduleSave();
-      if (typeof trEnd === "function") trEnd();
-      toast(tr("Trasa zapisana ✓"));
-      rtView(r, t.id, { map: true });
-    };
+    if (save)
+      $("rtsave2").onclick = () => {
+        t.id = "t" + Date.now().toString(36);
+        if (t.name !== rtName(r, t.p)) t.own = 1;
+        rtList(r.id).push(t);
+        scheduleSave();
+        if (o.draft.ok) o.draft.ok(t.id);
+        if (o.map) trEnd();
+        toast(tr("Trasa zapisana ✓"));
+        rtView(r, t.id, o.map ? { map: true } : null);
+      };
     return;
   }
   $("rtplan").onclick = () => {
-    if (!visits[r.id]) visits[r.id] = newEntry("p");
-    const v = visits[r.id];
+    if (!sVisits[r.id]) sVisits[r.id] = newEntry("p");
+    const v = sVisits[r.id];
     v.hp = v.hp || {};
     pts().forEach(x => {
       if (!v.done[x.i]) v.hp[x.i] = 1;
@@ -448,7 +451,7 @@ function rtView(r, id, o) {
 }
 function rtWent(r, t, pts) {
   const y = new Date().getFullYear(),
-    v0 = visits[r.id];
+    v0 = sVisits[r.id];
   rtFrame(
     "Gdzie byłeś?",
     "Odznacz to, czego nie udało się dojść",
@@ -463,8 +466,8 @@ ${pts.map(x => `<label class="rtchk"><input type="checkbox" checked data-i="${x.
   $("rtok").onclick = () => {
     const I = [...document.querySelectorAll(".rtchk input:checked")].map(c => +c.dataset.i);
     if (!I.length) return rtView(r, t.id);
-    if (!visits[r.id]) visits[r.id] = newEntry("v");
-    const v = visits[r.id],
+    if (!sVisits[r.id]) sVisits[r.id] = newEntry("v");
+    const v = sVisits[r.id],
       date = $("rty").value + ($("rtm").value ? "-" + $("rtm").value : "");
     v.s = "v";
     v.hd = v.hd || {};

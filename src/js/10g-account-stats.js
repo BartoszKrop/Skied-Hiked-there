@@ -108,6 +108,7 @@ function openAccount() {
 }
 /* wyjście z ustawień i okien nad nimi od razu do aplikacji (dolne menu, przewodnik, przejście do miejsca, wylogowanie) */
 function leaveAccount() {
+  AI.rb = null;
   if (SETBK) {
     SETBK = null;
     SOC.ov = "account";
@@ -115,6 +116,7 @@ function leaveAccount() {
   closeAccount();
 }
 function closeAccount() {
+  if (AI.rb && aiBack()) return; // trasa albo formularz otwarte z czatu: z powrotem do czatu
   if (SETBK) return openAccount(); // zamknięte okno otwarte z ustawień: z powrotem do ustawień
   if (SOC.ov === "account" && history.state && history.state.fov) {
     SOC.ov = "";
@@ -221,7 +223,7 @@ function bindAccount() {
   const pn = $("lpins");
   if (pn) pn.onclick = openPins;
   const ai = $("lai");
-  if (ai) ai.onclick = openAi;
+  if (ai) ai.onclick = () => openAi();
   const ld = $("ldel");
   if (ld) ld.onclick = openDelAcct;
   const rf = $("lrfsh");

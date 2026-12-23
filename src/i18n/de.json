@@ -1843,4 +1843,17 @@
 "w {n} miejscu":"an {n} Ort",
 "w {n} miejscach":"an {n} Orten",
 "najwyżej ocenia":"am besten bewertet:",
-"Rok temu":"Vor einem Jahr"}
+"Rok temu":"Vor einem Jahr",
+"Uzupełnij":"Ergänzen",
+"Miejsce":"Ort",
+"Limit osób":"Teilnehmerlimit",
+"Dołączanie":"Beitritt",
+"Brak w bazie":"Nicht in der Datenbank",
+"Brak daty":"Kein Datum",
+"Data już minęła":"Datum liegt zurück",
+"Zbyt odległa data":"Datum zu weit entfernt",
+"Brak liczby":"Keine Zahl",
+"Utwórz wyjście":"Ausflug erstellen",
+"✓ Utworzono":"✓ Erstellt",
+"Wiadomość":"Nachricht",
+"Nie udało się odczytać wyjścia, napisz jeszcze raz.":"Der Ausflug konnte nicht gelesen werden, bitte schreib noch einmal."}
