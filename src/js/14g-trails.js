@@ -128,9 +128,7 @@ function tnLoad(wait) {
   clearTimeout(tnLoad._t);
   tnLoad._t = setTimeout(tnLoad1, typeof wait === "number" ? wait : 450);
 }
-async function tnLoad1() {
-  if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
-  if (ML.isMoving() || mlDet.busy || mlVeil.drop || hkFly.on) return tnLoad(500);
+function tnIdx() {
   if (!TN.idx)
     TN.idx = fetch("szlaki/index.json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -139,7 +137,12 @@ async function tnLoad1() {
         TN.idx = null;
         return new Set();
       });
-  const idx = await TN.idx,
+  return TN.idx;
+}
+async function tnLoad1() {
+  if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
+  if (ML.isMoving() || mlDet.busy || mlVeil.drop || hkFly.on) return tnLoad(500);
+  const idx = await tnIdx(),
     want = tnWanted(),
     b = ML.getBounds(),
     keys = [],

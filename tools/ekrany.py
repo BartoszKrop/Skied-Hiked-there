@@ -69,6 +69,7 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("okladka", "openTripCover(TRIPS.find(t=>t.id=='t-'+MODE))"),
     ("pakowanie", "show('wyjazdy');tripOpen=null;tripsTab='packs';renderTrips()"),
     ("wyjscia", "tripsTab='trips';show('wyjscia');loadOutings()"), ("wyjscie-nowe", "show('wyjscia');outForm()"), ("wyjscie", "outOpen(OUT.list[1])"),
+    ("niska", f"show('mapa');mapOpen({PLACE}.id)"), ("niska-nowa", "show('mapa');mapOpen(MODE=='w'?R.find(r=>r.n.includes('Zermatt')).id:'h-garmisch')"), ("niska-punkt", "show('mapa');mapOpen('h-zakopane',2)", "s"),
     ("karta", f"show('mapa');openSheet({PLACE}.id)"), ("karta2", "$('sheet').scrollTop=620"), ("karta3", "$('sheet').scrollTop=1400"),
     ("karta-nowa", "openSheet(MODE=='w'?R.find(r=>r.n.includes('Zermatt')).id:'h-garmisch')"),
     ("szlak", "openSheet('h-zakopane');setTimeout(()=>{try{trvOpen('h-zakopane',2)}catch(e){}},200)", "s"),

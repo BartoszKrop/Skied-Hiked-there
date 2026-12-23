@@ -538,6 +538,7 @@ function mapSearch() {
     mapGoTo(r);
     setTimeout(
       () => {
+        if (hi == null) return mapOpen(id);
         openSheet(id);
         if (hi != null) {
           hkOpen.add(r.id + ":" + hi);

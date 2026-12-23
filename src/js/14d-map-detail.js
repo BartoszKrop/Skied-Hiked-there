@@ -743,6 +743,14 @@ function hkLayers() {
       paint: { "line-color": col, "line-width": w, "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0, 11.6, 0.9] }
     })
   );
+  /* poświata wybranego punktu (niska karta, hkSel) */
+  ML.addLayer({
+    id: "hk-s",
+    type: "circle",
+    source: "hk",
+    filter: ["==", ["get", "k"], -1],
+    paint: { "circle-color": ["match", ["get", "s"], "v", "#38e0a0", "p", "#ffc65c", "#7aa8ff"], "circle-opacity": 0.45, "circle-radius": 20 }
+  });
   /* kropka i nazwa zawsze razem: gdy brak miejsca, punkt pojawia się dopiero po przybliżeniu (nie ma kropek bez nazwy) */
   ML.addLayer({
     id: "hk-p",
@@ -772,6 +780,7 @@ function hkLayers() {
     }
   });
   hkData._sig = null;
+  hkSel();
 }
 function hkData() {
   if (!ML || !ML.getSource("hk")) return;
@@ -825,7 +834,7 @@ function hkTap(p) {
       { layers: ML.getLayer("hk-l") ? ["hk-l"] : [] }
     );
     if (!ML.getLayer("hk-l") || !l.length) return false;
-    goHike(l[0].properties.r, +l[0].properties.k, true);
+    mapOpen(l[0].properties.r, +l[0].properties.k);
     return true;
   }
   const dist = x => {
@@ -833,7 +842,7 @@ function hkTap(p) {
       return Math.hypot(q.x - p.x, q.y - p.y);
     },
     { r: rid, k } = f.sort((a, b) => dist(a) - dist(b))[0].properties;
-  goHike(rid, +k, true);
+  mapOpen(rid, +k);
   return true;
 }
 /* dymek punktu (mapka huba): nazwa otwiera szczegóły, po prawej ikonki „byłem” i „planuję” */

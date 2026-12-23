@@ -396,7 +396,7 @@ function mlLayers() {
     type: "circle",
     source: "pm",
     filter: ["==", ["get", "sel"], 1],
-    paint: { "circle-color": "#5ad1ff", "circle-opacity": 0.35, "circle-radius": 16 }
+    paint: { "circle-color": ["get", "col"], "circle-opacity": 0.35, "circle-radius": 21 }
   });
   ML.addLayer({
     id: "pm-p",
@@ -409,11 +409,11 @@ function mlLayers() {
         ["linear"],
         ["zoom"],
         3,
-        ["case", ["==", ["get", "sel"], 1], 8, 4.5],
+        ["case", ["==", ["get", "sel"], 1], 9.5, 4.5],
         7,
-        ["case", ["==", ["get", "sel"], 1], 8, 6],
+        ["case", ["==", ["get", "sel"], 1], 9.5, 6],
         10,
-        ["case", ["==", ["get", "sel"], 1], 9, 7]
+        ["case", ["==", ["get", "sel"], 1], 10, 7]
       ],
       "circle-stroke-color": "#fff",
       "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5]
@@ -553,7 +553,7 @@ async function mlStart() {
       L = c.filter(x => x.d < c[0].d + 12).slice(0, 5);
     if (L.length < 2) {
       const pm = c.find(x => x.pm && x.d < c[0].d + 12) || c[0];
-      openSheet(pm.id);
+      mapOpen(pm.id);
       return;
     }
     const ev = e.originalEvent;
@@ -615,6 +615,7 @@ const ML_TOP = [
   "hk-b",
   "hk-c",
   "hk-l",
+  "hk-s",
   "hk-p",
   "hk-ah",
   "hk-a",
@@ -638,7 +639,7 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
+    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-s", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu", "hk", "ps"].forEach(x => {
@@ -647,9 +648,11 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
-        if (ML.getLayer(l)) ML.removeLayer(l);
-      });
+      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-s", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(
+        l => {
+          if (ML.getLayer(l)) ML.removeLayer(l);
+        }
+      );
       ["pm", "pu", "hk", "ps"].forEach(x => {
         if (ML.getSource(x)) ML.removeSource(x);
       });
@@ -850,7 +853,7 @@ function tapAt(cx, cy) {
   c.sort((p, q) => p.dist - q.dist);
   const L = c.filter(x => x.dist < c[0].dist + 12).slice(0, 5);
   if (L.length < 2) {
-    openSheet(c[0].d.r.id);
+    mapOpen(c[0].d.r.id);
     return;
   }
   tapPick(
@@ -886,7 +889,7 @@ function tapPick(ids, cx, cy) {
     const t = e.target.closest("button");
     if (t) {
       close();
-      openSheet(t.dataset.id);
+      mapOpen(t.dataset.id);
     }
   };
 }

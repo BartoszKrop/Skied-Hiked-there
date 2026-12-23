@@ -549,7 +549,7 @@ function vbHeavy(full) {
         d.c.setAttribute("fill", on ? d._col : "rgba(122,168,255,.6)");
         d.c.setAttribute("stroke", sel || on ? "#ffffff" : "rgba(255,255,255,.3)");
         d.c.setAttribute("stroke-width", sel ? 2.5 : on ? 1.5 : 1);
-        d.h.setAttribute("fill", sel ? "#5ad1ff" : d._col);
+        d.h.setAttribute("fill", d._col);
         d.h.setAttribute("opacity", sel ? 0.35 : on ? 0.26 : 0);
         d.h.classList.toggle("selp", !!sel);
         d.h.classList.toggle("pulse", !!d._pulse && !sel);
@@ -564,8 +564,8 @@ function vbHeavy(full) {
     }
     if (d._s !== s) {
       d._s = s;
-      d.c.setAttribute("r", (d._on ? d.rad + 1.5 : d.rad) / s);
-      d.h.setAttribute("r", (d.rad + 7) / s);
+      d.c.setAttribute("r", (d._sel ? d.rad + 4 : d._on ? d.rad + 1.5 : d.rad) / s);
+      d.h.setAttribute("r", (d.rad + (d._sel ? 15 : 7)) / s);
       d.t.setAttribute("font-size", 11 / s);
       d.t.setAttribute("stroke-width", 3 / s);
       d.t.setAttribute("dy", -(d.rad + 6) / s);

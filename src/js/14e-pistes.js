@@ -197,6 +197,7 @@ function psTop() {
   );
 }
 function psMarks() {
+  pmMarks();
   if (!ML || !ML.getLayer("ps-fav")) return;
   const f = psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])]);
   ["ps-fc", "ps-fav"].forEach(l => ML.setFilter(l, f));
@@ -233,7 +234,8 @@ const psTitle = p => {
 /* karta ośrodka: „Zobacz trasy” → czarne, czerwone, niebieskie, od najczęściej polecanych */
 const PS_OPEN = new Set(),
   PS_ALL = new Set();
-async function psRuns(r) {
+/* trasy i wyciągi z kafelków wokół ośrodka */
+async function psNear(r) {
   if (!PS.idx)
     PS.idx = fetch("pistes/index.json")
       .then(x => (x.ok ? x.json() : Promise.reject(x.status)))
@@ -246,7 +248,10 @@ async function psRuns(r) {
     cell = v => Math.floor(v / PS_CELL),
     cells = [];
   for (let i = cell(r.x) - 1; i <= cell(r.x) + 1; i++) for (let j = cell(r.y) - 1; j <= cell(r.y) + 1; j++) if (idx.has(i + "_" + j)) cells.push(i + "_" + j);
-  const F = psShare((await Promise.all(cells.map(psCell))).flat()),
+  return psShare((await Promise.all(cells.map(psCell))).flat());
+}
+async function psRuns(r) {
+  const F = await psNear(r),
     pre = r.id.slice(0, 8) + "|",
     M = new Map();
   F.forEach(({ properties: p }) => {
@@ -254,18 +259,27 @@ async function psRuns(r) {
   });
   return [...M.values()];
 }
+/* najpierw polecane (ile osób ma je w ulubionych) i własne ulubione, pełna lista pod przyciskiem; PSR = ostatnio narysowana treść, żeby karta nie skakała */
+const PSR = {},
+  psHeart = (p, n) =>
+    RO
+      ? ""
+      : `<button type="button" class="psh" data-fav="${esc(p.k)}" aria-pressed="${!!FAVR[p.k]}" aria-label="${esc(tr("Ulubione") + ": " + psTitle(p))}">${FAVR[p.k] ? IC.heartf : IC.heart}${n ? " " + n : ""}</button>`;
 async function psCard(r) {
   const box = $("favruns");
   if (!box) return;
   const open = PS_OPEN.has(r.id),
-    head = `<button type="button" class="btn favbtn" aria-expanded="${open}">${tr(open ? "Ukryj trasy" : "Zobacz trasy")}</button>`;
+    head = `<button type="button" class="btn favbtn" aria-expanded="${open}">${tr(open ? "Ukryj trasy" : "Wszystkie trasy")}</button>`;
   const draw = body => {
     if ($("favruns") !== box) return;
-    box.innerHTML = head + body;
-    box.querySelector(".favbtn").onclick = () => {
-      if (!PS_OPEN.delete(r.id)) PS_OPEN.add(r.id);
-      psCard(r);
-    };
+    const h = (PSR[r.id] = body);
+    if (box._h !== h) box.innerHTML = box._h = h;
+    const fb = box.querySelector(".favbtn");
+    if (fb)
+      fb.onclick = () => {
+        if (!PS_OPEN.delete(r.id)) PS_OPEN.add(r.id);
+        psCard(r);
+      };
     box.querySelectorAll("[data-fav]").forEach(
       b =>
         (b.onclick = () => {
@@ -281,11 +295,23 @@ async function psCard(r) {
         })
     );
   };
-  if (!open) return draw("");
-  if (!box.querySelector(".favr")) draw("");
   await psCounts();
   const all = await psRuns(r),
     n = p => PSF.n[p.k] || 0;
+  if (!all.length) return draw("");
+  const rec = all
+      .filter(p => n(p) || FAVR[p.k])
+      .sort((a, b) => n(b) - n(a) || !!FAVR[b.k] - !!FAVR[a.k])
+      .slice(0, 3),
+    recH = rec.length
+      ? `<div class="sh"><b>${tr("Polecane trasy")}</b></div>${rec
+          .map(
+            p =>
+              `<div class="favr rec"><i class="prb" style="background:${PS_COL[p.c] || "#8a93a3"}"></i><b>${esc(psTitle(p))} <span>${esc(tr(["zielona", "niebieska", "czerwona", "czarna"][p.c] || ""))}</span></b>${psHeart(p, n(p))}</div>`
+          )
+          .join("")}`
+      : "";
+  if (!open) return draw(recH + head);
   const groups = [
     [3, "Czarne"],
     [2, "Czerwone"],
@@ -298,13 +324,10 @@ async function psCard(r) {
     const key = r.id + "|" + c,
       shown = PS_ALL.has(key) ? L : L.slice(0, 5);
     return `<div class="favg"><span class="tnd" style="background:${PS_COL[c]}"></span>${tr(label)}</div>${shown
-      .map(
-        p =>
-          `<div class="favr"><b>${esc(psTitle(p))}</b>${RO ? "" : `<button type="button" class="psh" data-fav="${esc(p.k)}" aria-pressed="${!!FAVR[p.k]}" aria-label="${esc(tr("Ulubione"))}">${FAVR[p.k] ? IC.heartf : IC.heart}${n(p) ? " " + n(p) : ""}</button>`}</div>`
-      )
+      .map(p => `<div class="favr"><b>${esc(psTitle(p))}</b>${psHeart(p, n(p))}</div>`)
       .join("")}${L.length > shown.length ? `<button type="button" class="favmore" data-all="${key}">${tr("Pokaż wszystkie")} (${L.length})</button>` : ""}`;
   });
-  draw(groups.join("") || `<div class="small" style="margin:8px 2px">${tr("Brak danych o trasach")}</div>`);
+  draw(recH + head + (groups.join("") || `<div class="small" style="margin:8px 2px">${tr("Brak danych o trasach")}</div>`));
 }
 const psRunAt = pt =>
   ML.queryRenderedFeatures(

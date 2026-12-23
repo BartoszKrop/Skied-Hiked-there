@@ -458,7 +458,7 @@ function outAt(id) {
     closeAccount();
     const f = OUTF;
     if (f) f.out = false;
-    openSheet(id);
+    mapOpen(id);
     if (f) f.out = true;
   };
   return true;

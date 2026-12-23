@@ -138,8 +138,7 @@ function opinionsHtml(id) {
         ? `<select id="opsort" style="font:inherit;font-size:var(--t13);padding:2px 4px;border-radius:var(--r1);background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>`
         : "",
     head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">Wszyscy${nAll ? " (" + nAll + ")" : ""}</span>${sel}</div>`;
-  if (!nAll)
-    return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."} Po wizycie dodaj gwiazdki i notatkę, a pojawią się tutaj.</div></div>`;
+  if (!nAll) return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."}</div></div>`;
   const L = base
     .slice()
     .sort(
@@ -200,7 +199,7 @@ function friendsHtml(id) {
         ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
         hd = x.e.done ? Object.keys(x.e.done).length : 0,
         nt = (x.e.n || "").trim();
-      return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
+      return `<div class="frp">${av(x.u, col)}<div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${(x.e.stays || []).length > 1 ? x.e.stays.length + " " + tr("razy") + (ys ? ", " : "") : ""}${esc(ys)}${!W && hd ? (ys ? " · " : "") + hd + " " + plur(hd, "szlak", "szlaki", "szlaków") : ""}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
         W
           ? ""
           : Object.keys(x.e.done || {})
@@ -217,8 +216,8 @@ function friendsHtml(id) {
     .join("");
   const inner = rows;
   return meV
-    ? `<details class="frdet"><summary>${IC.users} Znajomi w tym miejscu · ${n}</summary><div class="frcard">${inner}</div></details>`
-    : `<div class="frcard"><div class="small frh">${IC.users} Znajomi</div>${inner}</div>`;
+    ? `<details class="frdet"${W ? " open" : ""}><summary><b>${tr("Kto był")}</b> ${n}</summary><div class="frcard">${inner}</div></details>`
+    : `<details class="frdet"><summary><b>${tr("Kto był")}</b> ${n}</summary><div class="frcard">${inner}</div></details>`;
 }
 function bindOpinions(id) {
   document.querySelectorAll("#opfr .opl, #opsec .opl").forEach(b => (b.onclick = () => likeOpinion(id, b.dataset.a)));

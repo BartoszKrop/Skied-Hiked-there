@@ -108,7 +108,10 @@ function show(t) {
     }
     show._t = t;
   }
-  if (t !== "mapa") document.body.classList.remove("mfull");
+  if (t !== "mapa") {
+    document.body.classList.remove("mfull");
+    if (LOW) closeSheet();
+  }
   document.body.classList.toggle("wtr", t === "wyjazdy" || t === "wyjscia");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");

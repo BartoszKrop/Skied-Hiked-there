@@ -1,0 +1,635 @@
+/* ---------- mapa: niska karta punktu, „wstecz” dla karty miejsca, mapa u góry pełnego widoku ---------- */
+let LOW = false /* otwarta niska karta (curId ustawione, #sheet schowany) */,
+  LWFROM = false /* pełny widok otwarty z niskiej karty: „wstecz” wraca do niej */,
+  LOWH = null; /* indeks punktu huba (lato, z bliska) albo null = całe miejsce */
+/* stuknięcie w punkt mapy; gdy pełna karta już stoi obok mapy (komputer), podmienia jej treść */
+function mapOpen(id, hi = null) {
+  if (OUTF && OUTF.out && outAt(id)) return;
+  if (!byId[id]) return;
+  if (curId && !LOW) return hi === null ? openSheet1(id) : goHike(id, hi, true);
+  if (curId !== id) {
+    hkOpen.clear();
+    hkMine.clear();
+  }
+  TRV = null;
+  const was = LOW;
+  curId = id;
+  LOWH = hi;
+  LOW = true;
+  LWFROM = false;
+  lowShow(!was);
+}
+function lowShow(anim) {
+  document.body.classList.add("lowopen");
+  lowDraw();
+  const c = $("lowc");
+  c.style.display = "block";
+  c.style.transform = "";
+  c.classList.toggle("in", !!anim);
+  mapRefresh();
+  hkSel();
+  lwSync();
+  lowNudge();
+}
+/* punkt schowany pod kartą: mapa podjeżdża tylko tyle, żeby było go widać (bez zmiany przybliżenia) */
+function lowNudge() {
+  const r = byId[curId],
+    h = r && LOWH !== null && r.hikes[LOWH],
+    ll = h && h.ll ? h.ll : r && [r.x, r.y],
+    m = $("mapwrap").getBoundingClientRect(),
+    k = $("lowc").getBoundingClientRect();
+  if (!ll || !m.height || !k.height) return;
+  if (ML) {
+    const p = ML.project(ll),
+      d = p.y - (m.height - k.height - 18 - 34);
+    if (d > 0 && p.y < m.height + 40) ML.panBy([0, d], { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260 });
+    return;
+  }
+  const s = scale(),
+    dot = dots.find(x => x.r.id === r.id),
+    d = (py(ll[1]) + ((dot && dot._ky) || 0) * WH - vb.y) * s - (m.height - k.height - 18 - 34);
+  if (d > 0 && d < k.height + 80) {
+    vb.y += d / s;
+    applyVB();
+  }
+}
+function lowHide() {
+  LOW = false;
+  document.body.classList.remove("lowopen");
+  const c = $("lowc");
+  if (c) c.style.display = "none";
+  hkSel();
+}
+function lowFull() {
+  const id = curId,
+    hi = LOWH;
+  if (!id) return;
+  openSheet1(id);
+  if (hi !== null) {
+    trvOpen(id, hi);
+    TRV.low = true;
+  }
+}
+/* strzałka w pełnym widoku, przeciągnięcie w dół i „wstecz”: do niskiej karty, a gdy jej nie było, zamknięcie */
+function sheetBack() {
+  if (!LWFROM || !$("v-mapa").classList.contains("on")) return closeSheet();
+  if (TRV && LOWH !== null) LOWH = TRV.i;
+  TRV = null;
+  LOW = true;
+  LWFROM = false;
+  document.body.classList.remove("shopen");
+  sheetOut();
+  lowShow(true);
+}
+const starSvg =
+  '<svg class="stt" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+/* „Włochy, 56 km tras, do 2504 m” / „Polska, 56 miejsc, byłeś w 4” */
+function placeSum(r, ctry) {
+  const L = ctry ? r.c.split(",").map(c => esc(tr(cname(c)))) : [];
+  if (MODE === "w") {
+    if (r.k) L.push(tr(Math.round(r.k) + " km tras"));
+    if (r.e) L.push(tr("do " + r.e + " m"));
+  } else {
+    const n = liveN(r),
+      v = visits[r.id],
+      d = v ? Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del).length : 0;
+    L.push(tr(n + " " + plur(n, "miejsce", "miejsca", "miejsc")));
+    if (d && !RO) L.push(tr("byłeś w") + " " + d);
+  }
+  return L.join(", ");
+}
+const rateHtml = (q, name) =>
+  q && q.n ? `<span class="rtg">${starSvg}${name ? `<span class="rgn">${esc(name)}</span>` : ""}<b>${fmtAvg(q.a)}</b> (${q.n})</span>` : "";
+/* zimą ocena ośrodka, latem najlepiej oceniony punkt (całe miejsca nie mają ocen) */
+function placeRate(r) {
+  if (rateOn()) return rateHtml(rateOf(r.id));
+  const T = RATEH[r.id] || {},
+    k = Object.keys(T)
+      .filter(i => T[i] && T[i].n && r.hikes[i] && !r.hikes[i].del)
+      .sort((a, b) => T[b].a - T[a].a || T[b].n - T[a].n)[0];
+  return k === undefined ? "" : rateHtml(T[k], hkShort(r.hikes[k]));
+}
+const hkShort = h => h.n.replace(/\s*\([^)]*\)/g, "");
+/* letni odcisk: prawdziwe położenie punktów (trójkąt = szczyt, niebieskie = jezioro, zielone = byłem) */
+const pkKind = h => (hikeNameHgt(h) ? "t" : h.ct === "j" ? "j" : "o");
+function pktSvg(r, hi) {
+  const all = hkList(r).filter(([h]) => !h.rt),
+    core = new Set(miniCore(all.map(([h]) => h.ll))),
+    P = all.filter(([h, i]) => core.has(h.ll) || i === hi);
+  if (P.length < 2) return "";
+  const c = Math.cos((r.y * Math.PI) / 180),
+    X = P.map(([h]) => h.ll[0] * c),
+    Y = P.map(([h]) => -h.ll[1]),
+    x0 = Math.min(...X),
+    y0 = Math.min(...Y),
+    w = Math.max(...X) - x0,
+    d = Math.max(...Y) - y0,
+    s = 150 / (Math.max(w, d) || 1);
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${P.map(([h, i], k) => {
+    const x = (100 + (X[k] - x0 - w / 2) * s).toFixed(1),
+      y = (100 + (Y[k] - y0 - d / 2) * s).toFixed(1),
+      cl = `pk${pkKind(h)}${hkState(r.id, i) === "v" ? " pkv" : ""}`,
+      z = i === hi ? 1.7 : 1;
+    return pkKind(h) === "t"
+      ? `<path class="${cl}" d="M${x} ${y - 11 * z}l${11 * z} ${19 * z}h${-22 * z}z"/>`
+      : `<circle class="${cl}" cx="${x}" cy="${y}" r="${9 * z}"/>`;
+  }).join("")}</svg>`;
+}
+function lowDraw() {
+  const r = byId[curId];
+  if (!r) return;
+  let c = $("lowc");
+  if (!c) {
+    c = document.createElement("section");
+    c.id = "lowc";
+    c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwo"></span><span class="lwt"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div>`;
+    $("mapwrap").append(c);
+    c.querySelector(".lwh").onclick = () => (lowDrag.on ? 0 : lowFull());
+    c.querySelector(".lwb").onclick = e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (LOWH === null) statusTap(b.dataset.s);
+      else if (b.dataset.s === "v") toggleHike(LOWH);
+      else togglePlanHike(LOWH);
+    };
+    lowDrag(c);
+  }
+  const h = LOWH === null ? null : r.hikes[LOWH],
+    v = visits[r.id],
+    st = h ? hkState(r.id, LOWH) : v ? v.s : "",
+    key = MODE + r.id + "|" + LOWH + "|" + (MODE === "s" && v ? Object.keys(v.done || {}).join() : "");
+  if (c.dataset.k !== key) {
+    c.dataset.k = key;
+    const o = c.querySelector(".lwo"),
+      p = MODE === "s" && pktSvg(r, LOWH);
+    o.innerHTML = p ? `<span class="odc">${p}</span>` : odcHtml(r);
+    if (MODE === "w") odcFill(o);
+    else o.querySelectorAll("[data-odc]").forEach(e => e.removeAttribute("data-odc"));
+  }
+  const fr = h ? hikeWho(r, LOWH) : RO ? [] : friendsAt(r.id),
+    q = h ? (RATEH[r.id] || {})[LOWH] : null,
+    rate = h ? rateHtml(q) : placeRate(r),
+    df = h ? Math.max(0, DIFF.indexOf(h.d)) : 0,
+    sum = h ? `${h.d ? `<i class="ddot d${df}"></i>` : ""}${[h.d && tr(h.d), h.t].filter(Boolean).map(esc).join(", ")}` : placeSum(r);
+  c.querySelector(".lwt").innerHTML = `<b class="lwn">${esc(h ? h.n : r.n)}</b><span class="lwm">${sum}</span>${
+    rate || fr.length
+      ? `<span class="lwr">${rate}${
+          fr.length
+            ? `<span class="lwf" role="img" aria-label="${esc(tr("Znajomi"))}: ${fr.map(x => "@" + esc(x.u)).join(", ")}">${fr
+                .slice(0, 4)
+                .map((x, i) => `<i class="c${i}">${esc(x.u.charAt(0).toUpperCase())}</i>`)
+                .join("")}${fr.length > 4 ? `<i class="c4">+${fr.length - 4}</i>` : ""}</span>`
+            : ""
+        }</span>`
+      : ""
+  }`;
+  const B = (s, ic, t) => `<button type="button" data-s="${s}" class="${st === s ? "on" : ""}" aria-pressed="${st === s}">${ic} ${tr(t)}</button>`;
+  c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.cal, "Planuję");
+}
+const CHK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+/* przeciągnięcie: w górę pełny widok, w dół zamknięcie; zwykłe stuknięcie w nagłówek też otwiera */
+function lowDrag(c) {
+  let g = null;
+  c.addEventListener("pointerdown", e => {
+    lowDrag.on = false;
+    if (e.button || e.target.closest(".lwb")) return;
+    g = { y: e.clientY, id: e.pointerId, d: 0 };
+  });
+  addEventListener("pointermove", e => {
+    if (!g || e.pointerId !== g.id) return;
+    g.d = e.clientY - g.y;
+    if (Math.abs(g.d) < 8 && !lowDrag.on) return;
+    lowDrag.on = true;
+    c.classList.remove("in");
+    c.style.transform = `translateY(${g.d < 0 ? g.d * 0.5 : g.d}px)`;
+  });
+  const end = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const d = g.d;
+    g = null;
+    if (!lowDrag.on) return;
+    setTimeout(() => (lowDrag.on = false), 60);
+    c.style.transform = "";
+    if (e.type === "pointercancel" || !LOW) return;
+    if (d < -36) lowFull();
+    else if (d > 44) closeSheet();
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
+}
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && LOW && !document.querySelector("#msrch,#fabw.open")) closeSheet();
+});
+/* „Byłem” / „Planuję”: wybór albo zdjęcie zaznaczenia (z pytaniem, gdy zniknęłyby oceny i wizyty) */
+async function statusTap(s) {
+  const v = visits[curId];
+  if (!v || s !== v.s) {
+    setStatus(curId, s);
+    return renderSheet();
+  }
+  const has = (v.stays && v.stays.length) || v.r || (v.n || "").trim() || v.t || ["done", "hr", "hp", "hn", "sz"].some(k => Object.keys(v[k] || {}).length);
+  if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
+  if (!curId || visits[curId] !== v) return;
+  const bk = JSON.parse(JSON.stringify(v)),
+    bid = curId;
+  delete visits[curId];
+  scheduleSave();
+  renderAll();
+  renderSheet();
+  toastUndo("Usunięto z mapy", () => {
+    visits[bid] = bk;
+    scheduleSave();
+    renderAll();
+    if (curId === bid) renderSheet();
+  });
+}
+/* poświata wybranego punktu huba na dokładnej mapie */
+function hkSel() {
+  if (!ML) return;
+  try {
+    if (ML.getLayer("hk-s"))
+      ML.setFilter("hk-s", ["all", ["==", ["get", "r"], (LOW && LOWH !== null && curId) || ""], ["==", ["get", "k"], LOWH === null ? -1 : LOWH]]);
+  } catch (e) {}
+}
+
+/* ---------- „wstecz” w przeglądarce: pełny widok → niska karta → mapa ----------
+   Każdy poziom ma własny wpis historii {lw: 1|2}. Wpisy dokłada i zdejmuje tylko lwSync, z opóźnieniem i dopiero gdy nic innego (konto, karta osoby) nie rusza historii. */
+const lwWant = () => (!curId ? 0 : LOW ? 1 : LWFROM ? 2 : 1),
+  lwTop = () => (history.state && history.state.lw) || 0;
+let lwT = 0,
+  lwPop = 0;
+function lwSync() {
+  if (RO) return;
+  clearTimeout(lwT);
+  lwT = setTimeout(() => {
+    lwT = 0;
+    if (closeAccount.pop || PC.pop || lwPop) return lwSync();
+    if (document.querySelector(".tourcard") || (history.state && (history.state.fov || history.state.pc))) return;
+    const want = lwWant();
+    let top = lwTop();
+    try {
+      if (top > want) {
+        lwPop = 1;
+        setTimeout(() => (lwPop = 0), 600);
+        history.go(want - top);
+      } else for (; top < want;) history.pushState({ lw: ++top }, "");
+    } catch (e) {}
+  }, 80);
+}
+addEventListener("popstate", () => {
+  if (RO) return;
+  if (lwPop) {
+    lwPop = 0;
+    /* jak przy ustawieniach: cofnięty wpis może mieć adres starej zakładki */
+    if (show._t && location.hash !== "#" + show._t) history.replaceState(history.state, "", "#" + show._t);
+    return;
+  }
+  if (lwT || closeAccount.pop || PC.open || PC.pop) return lwT ? 0 : lwSync();
+  const top = lwTop(),
+    want = lwWant();
+  if (top === want) return;
+  if (top > want) return lwSync();
+  if (history.state && (history.state.fov || history.state.pc)) return;
+  const ov = $("acctov");
+  if ((ov && ov.classList.contains("in") && ov.style.display !== "none") || document.querySelector(".trvz")) {
+    if (!document.querySelector(".trvz")) closeAccount();
+    return lwSync();
+  }
+  if (TRV && !TRV.low) {
+    trvClose();
+    return lwSync();
+  }
+  if (top) sheetBack();
+  else closeSheet();
+});
+/* po przeładowaniu strony nic nie jest otwarte */
+if (lwTop() && !RO) history.replaceState(null, "", location.href);
+
+/* ---------- mapa u góry pełnego widoku: teren, drogi i miejscowości z podkładu 14d, na tym trasy (zima) albo szlaki i punkty (lato) ---------- */
+let MINI = null;
+function miniDrop() {
+  if (MINI && MINI.map) MINI.map.remove();
+  MINI = null;
+}
+function placeMap(r) {
+  const key = [r.id, MODE, document.body.classList.contains("light"), LANG].join("|");
+  if (!MINI || MINI.key !== key) {
+    miniDrop();
+    const el = document.createElement("button"),
+      M = { key, r, el, map: null };
+    el.type = "button";
+    el.className = "minimap";
+    el.setAttribute("aria-label", tr("Otwórz mapę"));
+    el.innerHTML = `<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
+    el.onclick = () => (MODE === "w" || !byId[curId].hikes.some(onMap) ? openPlaceMap(byId[curId]) : openHubMap(byId[curId]));
+    MINI = M;
+    /* dopiero po wjechaniu karty, żeby animacja była płynna */
+    setTimeout(() => MINI === M && pmStart(M, el.firstChild, false), 300);
+  } else pmMarks();
+  requestAnimationFrame(() => MINI && MINI.map && MINI.map.resize());
+  return MINI.el;
+}
+async function pmStart(M, box, live) {
+  try {
+    await mlLoad();
+    const C = mlStyle.C,
+      [st, D] = await Promise.all([mlDetailStyle(), MODE === "w" ? pmRuns(M.r) : pmTrails(M.r)]);
+    if (C) mlStyle.C = C;
+    if (!box.isConnected && MINI !== M) return;
+    st.layers.forEach(l => {
+      if (/^label_(city|town)/.test(l.id)) l.minzoom = 8;
+      if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
+    });
+    const map = (M.map = new maplibregl.Map({
+      container: box,
+      style: st,
+      bounds: D.b,
+      fitBoundsOptions: { padding: live ? 40 : { top: 58, bottom: 44, left: 26, right: 26 }, maxZoom: 14 },
+      interactive: live,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      attributionControl: live ? { compact: true } : false
+    }));
+    if (live) {
+      map.touchZoomRotate.disableRotation();
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    }
+    map.on("style.load", () => {
+      M.ok = true;
+      (MODE === "w" ? pmWinter : pmSummer)(map, M.r, D);
+      pmMarks();
+    });
+  } catch (e) {
+    M.el.classList.add("off");
+  }
+}
+/* zakres: skrajne punkty z zapasem, nie mniejszy niż ok. 2 km */
+function pmBox(L, r) {
+  const P = L.length ? L : [[r.x, r.y]],
+    X = P.map(p => p[0]),
+    Y = P.map(p => p[1]),
+    c = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2],
+    w = Math.max(0.016, (Math.max(...X) - Math.min(...X)) / 2),
+    h = Math.max(0.011, (Math.max(...Y) - Math.min(...Y)) / 2);
+  return [
+    [c[0] - w, c[1] - h],
+    [c[0] + w, c[1] + h]
+  ];
+}
+async function pmRuns(r) {
+  const F = await psNear(r),
+    own = F.filter(f => f.properties.k && f.properties.k.startsWith(r.id.slice(0, 8) + "|")),
+    loc = own.length ? own : F.filter(f => Math.hypot((f.geometry.coordinates[0][0] - r.x) * 0.7, f.geometry.coordinates[0][1] - r.y) < 0.03),
+    b = pmBox(
+      loc.flatMap(f => f.geometry.coordinates),
+      r
+    ),
+    [px0, py0] = [b[1][0] - b[0][0], b[1][1] - b[0][1]],
+    inB = p => p[0] > b[0][0] - px0 && p[0] < b[1][0] + px0 && p[1] > b[0][1] - py0 && p[1] < b[1][1] + py0;
+  return { b, f: F.filter(f => inB(f.geometry.coordinates[0])) };
+}
+const PM_COL = ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"],
+  pmW = (a, b) => ["interpolate", ["linear"], ["zoom"], 9, a, 14, b],
+  pmTop = map => (map.getStyle().layers.find(l => l.type === "symbol") || {}).id;
+function pmLine(map, id, src, color, width, filter, extra) {
+  map.addLayer(
+    {
+      id,
+      type: "line",
+      source: src,
+      ...(filter ? { filter } : {}),
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": color, "line-width": width, ...extra }
+    },
+    pmTop(map)
+  );
+}
+function pmWinter(map, r, D) {
+  map.addSource("ps", { type: "geojson", data: { type: "FeatureCollection", features: D.f }, tolerance: 0.6 });
+  const run = ["==", ["get", "t"], "r"];
+  pmLine(map, "pl", "ps", "#5b6880", pmW(0.6, 1.6), ["==", ["get", "t"], "l"]);
+  pmLine(map, "pc", "ps", "#ffffff", pmW(1.8, 6), run);
+  pmLine(map, "pr", "ps", PM_COL, pmW(1.1, 3.6), run);
+  pmLine(map, "pfc", "ps", "#ffffff", pmW(5, 12), psKeyFilter([]));
+  pmLine(map, "pf", "ps", PM_COL, pmW(3.2, 8), psKeyFilter([]));
+  if (!D.f.length) pmDot(map, r);
+}
+function pmDot(map, r) {
+  map.addSource("me", { type: "geojson", data: { type: "Point", coordinates: [r.x, r.y] } });
+  map.addLayer({
+    id: "me",
+    type: "circle",
+    source: "me",
+    paint: {
+      "circle-radius": 8,
+      "circle-color": isVis(r.id) ? "#17a673" : isPlan(r.id) ? "#f0a92e" : "#4f8ff0",
+      "circle-stroke-color": "#fff",
+      "circle-stroke-width": 2.2
+    }
+  });
+}
+/* sieć szlaków tylko z kafelków pod mapą (najwyżej 9) */
+async function pmTrails(r) {
+  const b = pmBox(
+      miniCore(
+        hkList(r)
+          .filter(([h]) => !h.rt)
+          .map(([h]) => h.ll)
+      ),
+      r
+    ),
+    idx = await tnIdx(),
+    cell = v => Math.floor(v / TN_CELL),
+    keys = [];
+  for (let i = cell(b[0][0]); i <= cell(b[1][0]); i++) for (let j = cell(b[0][1]); j <= cell(b[1][1]); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+  return { b, f: keys.length > 9 ? [] : (await Promise.all(keys.map(tnCell))).flat() };
+}
+const PM_PT = ["match", ["get", "s"], "v", "#2f8f2a", "p", "#e8940c", ["match", ["get", "g"], "t", "#7a5a3c", "j", "#2f86bd", "#a98a5f"]];
+function pmPts(r) {
+  return {
+    type: "FeatureCollection",
+    features: hkList(r)
+      .filter(([h]) => !h.rt)
+      .map(([h, k]) => {
+        const s = hkState(r.id, k);
+        return {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: h.ll },
+          properties: { n: hkShort(h), g: pkKind(h), s, o: (s === "v" ? 0 : 5) + (pkKind(h) === "t" ? 0 : 1) }
+        };
+      })
+  };
+}
+function pmSummer(map, r, D) {
+  map.addSource("tn", { type: "geojson", data: { type: "FeatureCollection", features: D.f }, tolerance: 0.8 });
+  pmLine(map, "tc", "tn", "#ffffff", pmW(1.6, 5), null, { "line-opacity": 0.7 });
+  pmLine(map, "tr", "tn", ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], pmW(0.8, 3));
+  const P = pmPts(r);
+  if (!P.features.length) return pmDot(map, r);
+  map.addSource("pt", { type: "geojson", data: P });
+  ["#2f8f2a", "#e8940c", "#7a5a3c"].forEach((c, i) => {
+    const g = document.createElement("canvas").getContext("2d");
+    g.canvas.width = g.canvas.height = 48;
+    g.lineJoin = "round";
+    g.beginPath();
+    g.moveTo(24, 8);
+    g.lineTo(42, 39);
+    g.lineTo(6, 39);
+    g.closePath();
+    g.lineWidth = 7;
+    g.strokeStyle = "#fff";
+    g.stroke();
+    g.fillStyle = c;
+    g.fill();
+    map.addImage("tri" + i, g.getImageData(0, 0, 48, 48), { pixelRatio: 3 });
+  });
+  map.addLayer({
+    id: "po",
+    type: "circle",
+    source: "pt",
+    filter: ["!=", ["get", "g"], "t"],
+    layout: { "circle-sort-key": ["-", 0, ["get", "o"]] },
+    paint: { "circle-color": PM_PT, "circle-radius": ["case", ["==", ["get", "s"], "v"], 6.5, 5], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 }
+  });
+  map.addLayer({
+    id: "pp",
+    type: "symbol",
+    source: "pt",
+    filter: ["==", ["get", "g"], "t"],
+    layout: {
+      "icon-image": ["match", ["get", "s"], "v", "tri0", "p", "tri1", "tri2"],
+      "icon-size": ["case", ["==", ["get", "s"], "v"], 1.15, 0.9],
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true
+    }
+  });
+  map.addLayer({
+    id: "pn",
+    type: "symbol",
+    source: "pt",
+    layout: {
+      "text-field": ["get", "n"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 11,
+      "text-variable-anchor": ["top", "bottom", "left", "right"],
+      "text-radial-offset": 0.9,
+      "text-padding": 3,
+      "text-max-width": 9,
+      "symbol-sort-key": ["get", "o"]
+    },
+    paint: document.body.classList.contains("light")
+      ? { "text-color": "#2a2014", "text-halo-color": "#f6eedc", "text-halo-width": 1.6 }
+      : { "text-color": "#f6efe4", "text-halo-color": "#18130d", "text-halo-width": 1.6 }
+  });
+}
+/* serca i „byłem” zmieniają tylko filtr albo kolory, mapa zostaje */
+function pmMarks() {
+  [MINI, pmBig].forEach(M => {
+    if (!M || !M.ok || !M.map) return;
+    try {
+      if (M.map.getLayer("pf")) ["pfc", "pf"].forEach(l => M.map.setFilter(l, psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])])));
+      if (M.map.getSource("pt")) M.map.getSource("pt").setData(pmPts(M.r));
+    } catch (e) {}
+  });
+}
+/* ta sama mapa większa, do przesuwania i przybliżania */
+let pmBig = null;
+function openPlaceMap(r) {
+  const ov = ovBox();
+  ov.innerHTML = `<div class="card hmc"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)}</h3><div class="hmmap pmbig"></div></div>`;
+  $("hmx").onclick = () => closeAccount();
+  const box = ov.querySelector(".pmbig");
+  pmBig = { r, el: box, map: null };
+  pmStart(pmBig, box, true);
+}
+
+/* ---------- układ pełnego widoku ---------- */
+function placeCard(r, v) {
+  const sh = $("sheet"),
+    W = MODE === "w",
+    q = s => sh.querySelector(s),
+    sect = s => q(s) && q(s).closest(".sect"),
+    been = !!(v && v.s === "v"),
+    hero = q(".hero"),
+    meta = hero.querySelector(".meta"),
+    pill = hero.querySelector(".gpill"),
+    close = $("sclose").parentNode,
+    link = q(".offs") || q("a.offl"),
+    row = q(".hkmap") && q(".hkmap").parentNode,
+    tiles = q(".tiles");
+  /* mapa z przyciskami */
+  const top = document.createElement("div"),
+    bar = document.createElement("div"),
+    back = $("hclose");
+  top.className = "phero";
+  bar.className = "phbar";
+  back.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  back.title = tr("Wróć");
+  back.setAttribute("aria-label", tr("Wróć"));
+  bar.append(back, q(".snav") || document.createElement("span"), $("hgear"));
+  hero.querySelector(".hbtns").remove();
+  top.append(placeMap(r), bar);
+  sh.prepend(top);
+  /* nazwa, jedna linia faktów i ocena */
+  meta.innerHTML = `<span>${placeSum(r, true)}</span>${placeRate(r)}`;
+  if (pill) meta.append(pill);
+  fitName(hero.querySelector("h2"));
+  let desc = hero.nextElementSibling;
+  if (desc && !desc.classList.length) {
+    desc.className = "smdesc";
+    desc.onclick = () => desc.classList.toggle("open");
+  } else desc = null;
+  /* liczby są już w linii faktów, zostaje podział trudności */
+  tiles.querySelectorAll(".tile:not(.dbt),.pst").forEach(t => t.remove());
+  if (W) tiles.innerHTML = pisteBar(r);
+  if (!tiles.children.length) tiles.remove();
+  if (been && W) {
+    const d = v.stays.reduce((a, s) => a + (+s.d || 0), 0),
+      b = q('#sstat [data-s="v"]');
+    if (d && b) b.append(`, ${tr(d + " " + plur(d, "dzień", "dni", "dni"))}`);
+  }
+  const first = q(".stay.ro");
+  if (first) {
+    const box = document.createElement("div");
+    box.className = "clst";
+    first.before(box);
+    while (box.nextElementSibling && box.nextElementSibling.matches(".stay.ro,.hidet")) box.append(box.nextElementSibling);
+  }
+  const rate = q("#sstars") && q("#sstars").closest(".fld"),
+    note = [...sh.querySelectorAll(":scope>.fld")].find(f => f !== rate),
+    wx = q(".wxn");
+  if (rate) rate.classList.add("clrate");
+  if (link) {
+    link.classList.add("offs");
+    link.removeAttribute("style");
+  }
+  /* byłeś: najpierw Twoje wizyty; nie byłeś: najpierw to, co pomaga zdecydować */
+  const visit = [sect("#saddstay"), rate, note, q(":scope>.rcat")],
+    facts = [desc, tiles.isConnected ? tiles : null, wx],
+    who = q("#opfr"),
+    act = [q("#sstat") || q(".two"), q(".frwant")],
+    fav = q("#favruns"),
+    ops = sect("#opsec"),
+    hikes = q(".hks");
+  const order = W
+    ? been
+      ? [...act, ...visit, fav, who, ops, ...facts]
+      : [...act, ...facts, fav, who, ops, ...visit]
+    : been
+      ? [...act, ...visit, ...facts, who, hikes, ops]
+      : [...act, ...facts, who, hikes, ops, ...visit];
+  order.filter(Boolean).forEach(e => close.before(e));
+  if (link) close.before(link);
+  if (row && row !== link) row.remove();
+}
+/* zima: pasek trudności z procentami (km tras z OpenSkiMap) */
+function pisteBar(r) {
+  const d = Array.isArray(r.d) ? r.d.map(x => +x || 0) : [],
+    T = d.reduce((a, b) => a + b, 0);
+  if (!T) return "";
+  const p = d.map(x => Math.round((x / T) * 100));
+  return `<div class="tile dbt"><div class="dbar">${p.map((n, k) => (n ? `<i class="sb${k}" style="flex:${n}"></i>` : "")).join("")}</div><span class="dbn">${p
+    .map((n, k) => (n ? `<span><i class="sb${k}"></i>${esc(tr(["zielone", "niebieskie", "czerwone", "czarne"][k]))} ${n}%</span>` : ""))
+    .join("")}</span></div>`;
+}

@@ -15,7 +15,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 | Czynność | Jak | Co się dzieje |
 |---|---|---|
 | Odhaczenie miejsca lub szlaku | „Byłem” / „Planuję” na karcie | zmienia liczniki, kolor kropki na mapie, staty i rankingi |
-| Strona szlaku | stuknięcie w szlak na mapie, liście lub w wyszukiwarce | od razu pełna strona szlaku, mapa się nie rusza (poza wyszukiwarką) |
+| Strona szlaku | stuknięcie w szlak na liście lub w wyszukiwarce (na mapie najpierw niska karta) | od razu pełna strona szlaku, mapa się nie rusza (poza wyszukiwarką) |
 | Następny / poprzedni szlak | przesunięcie w bok | oszczędza wracanie do listy |
 | Zamknięcie karty | przesunięcie w dół lub ✕ | wraca się tam, gdzie się było |
 | Data, ocena, notatka | na karcie, po „Byłem” | z nich powstają sezony i rankingi (`karta.md`, `statystyki.md`) |
@@ -47,7 +47,8 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 
 | Gdzie | Co | Po co |
 |---|---|---|
-| Karta miejsca | wjeżdża od dołu, zjeżdża przy zamykaniu (na komputerze wyskakuje) | wiadomo, skąd przyszła i jak ją zamknąć |
+| Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; przeciągnięcie w górę lub stuknięcie otwiera całość, w dół zamyka |
+| Karta miejsca | wjeżdża od dołu na cały ekran, zjeżdża przy zamykaniu (na komputerze panel z lewej); u góry prawdziwa mapa z trasami albo punktami; „wstecz” wraca do niskiej karty | wiadomo, skąd przyszła i jak ją zamknąć |
 | Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
 | „Byłem” | pierścień, iskry/konfetti, puls na mapie, licznik „podskakuje” | mała nagroda i potwierdzenie |
 | Nagłówek | liczby doliczają się, pasek postępu rośnie i błyszczy | postęp |

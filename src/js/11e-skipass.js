@@ -19,9 +19,9 @@ function skiPass(r, v) {
   const summer = MODE === "s" && !RO && !sh.classList.contains("trv");
   sh.classList.toggle("cl", summer || (!on && MODE === "w" && !RO));
   sh.classList.toggle("sm", summer);
+  sh.classList.toggle("pl", !on && !RO && !sh.classList.contains("trv"));
   if (!on) {
-    if (summer) summerCard(r);
-    else if (MODE === "w" && !RO) classicCard(r);
+    if (sh.classList.contains("pl")) placeCard(r, v);
     return;
   }
   if (SPID !== r.id) {
@@ -132,35 +132,6 @@ function skiPass(r, v) {
   const rb = card.querySelector(".sprecb");
   if (rb) rb.onclick = () => (SPREC = card.classList.toggle("rec"));
 }
-/* klasyczny widok ośrodka (zima): przestawia gotowe elementy, styl w app.css pod #sheet.cl */
-function classicCard(r) {
-  const sh = $("sheet"),
-    q = s => sh.querySelector(s),
-    nav = q(".snav"),
-    hero = q(".hero"),
-    meta = hero.querySelector(".meta"),
-    pill = hero.querySelector(".gpill"),
-    link = q(".offs");
-  if (nav) nav.append(hero.querySelector(".hbtns"));
-  meta.prepend(flag(r.c.split(",")[0]) + " ");
-  if (pill) meta.append(pill);
-  if (link) $("sclose").parentNode.before(link);
-  fitName(hero.querySelector("h2"));
-  /* wysokość z lewej, kilometry obok kółka trudności */
-  const tiles = sh.querySelectorAll(".tiles .tile");
-  if (tiles.length === 2) tiles[1].after(tiles[0]);
-  /* wizyty w jednej ramce */
-  const first = q(".stay.ro");
-  if (first) {
-    const box = document.createElement("div");
-    box.className = "clst";
-    first.before(box);
-    while (box.nextElementSibling && box.nextElementSibling.matches(".stay.ro,.hidet")) box.append(box.nextElementSibling);
-  }
-  const stars = q("#sstars");
-  if (stars) stars.closest(".fld").classList.add("clrate");
-}
-/* nazwa zajmuje zawsze podobne miejsce: jedna linia (38, 30 albo 22 px ze skali), bardzo długa — dwie mniejsze */
 function fitName(h) {
   const fit = () => {
     if (!h.clientWidth) return;
@@ -177,32 +148,6 @@ function fitName(h) {
   requestAnimationFrame(fit);
   document.fonts.ready.then(fit);
 }
-/* karta lata: nagłówek jak zimą, mapka z punktami (klik = pełna mapa), krótki opis, link na dole */
-function summerCard(r) {
-  const sh = $("sheet"),
-    q = s => sh.querySelector(s),
-    nav = q(".snav"),
-    hero = q(".hero"),
-    desc = hero.nextElementSibling,
-    row = q(".hkmap") && q(".hkmap").parentNode,
-    link = q("a.offl");
-  if (nav) nav.append(hero.querySelector(".hbtns"));
-  hero.querySelector(".meta").prepend(flag(r.c.split(",")[0]) + " ");
-  fitName(hero.querySelector("h2"));
-  const mm = miniMap(r);
-  if (mm) hero.after(mm);
-  if (desc && !desc.classList.length) {
-    desc.className = "smdesc";
-    desc.onclick = () => desc.classList.toggle("open");
-  }
-  if (link) {
-    link.classList.add("offs");
-    link.removeAttribute("style");
-    $("sclose").parentNode.before(link);
-  }
-  if (row) row.remove();
-}
-/* kadr mapki: tylko skupisko punktów; dalekie pojedyncze zostają poza kadrem (widać je na pełnej mapie) */
 function miniCore(L) {
   if (L.length < 3) return L;
   const mid = k => L.map(p => p[k]).sort((a, b) => a - b)[Math.floor(L.length / 2)],
@@ -211,62 +156,4 @@ function miniCore(L) {
     lim = Math.max(3, 2.2 * d.slice().sort((a, b) => a - b)[Math.floor((L.length - 1) * 0.6)]),
     core = L.filter((p, i) => d[i] <= lim);
   return core.length ? core : L;
-}
-/* jedna mapka na miejsce, przenoszona między przerysowaniami karty (bez nowego WebGL po każdym kliknięciu) */
-let MINI = null;
-function miniMap(r) {
-  const hs = [];
-  (r.hikes || []).forEach((h, i) => {
-    if (onMap(h)) hs.push({ h, i });
-  });
-  if (!hs.length) return null;
-  if (!MINI || MINI.id !== r.id) {
-    if (MINI && MINI.map) MINI.map.remove();
-    const el = document.createElement("div"),
-      box = document.createElement("div"),
-      hint = document.createElement("span");
-    el.className = "minimap";
-    el.tabIndex = 0;
-    el.setAttribute("role", "button");
-    el.setAttribute("aria-label", tr("Otwórz mapę"));
-    box.className = "mmbox";
-    hint.className = "mmhint";
-    hint.textContent = "⤢ " + tr("Powiększ");
-    el.append(box, hint);
-    el.onclick = () => openHubMap(byId[curId]);
-    el.onkeydown = e => {
-      if (e.key === "Enter") el.onclick();
-    };
-    const M = { id: r.id, el, map: null, pins: [] };
-    MINI = M;
-    M.pins = hs.map((x, n) => {
-      const p = document.createElement("i");
-      p.className = "hmp d" + Math.max(0, DIFF.indexOf(x.h.d));
-      p.textContent = n + 1;
-      return { el: p, i: x.i, ll: x.h.ll };
-    });
-    mlLoad()
-      .then(() => {
-        if (MINI !== M) return;
-        const B = new maplibregl.LngLatBounds();
-        miniCore(M.pins.map(p => p.ll)).forEach(ll => B.extend(ll));
-        M.map = new maplibregl.Map({
-          container: box,
-          style: "https://tiles.openfreemap.org/styles/liberty",
-          bounds: B,
-          fitBoundsOptions: { padding: 24, maxZoom: 14 },
-          interactive: false,
-          attributionControl: { compact: true }
-        });
-        M.pins.forEach(p => new maplibregl.Marker({ element: p.el }).setLngLat(p.ll).addTo(M.map));
-      })
-      .catch(() => el.classList.add("off"));
-  }
-  const v = visits[r.id] || {};
-  MINI.pins.forEach(p => {
-    p.el.classList.toggle("ok", !!(v.done && v.done[p.i]));
-    p.el.classList.toggle("pl", !!(v.hp && v.hp[p.i]));
-  });
-  requestAnimationFrame(() => MINI.map && MINI.map.resize());
-  return MINI.el;
 }

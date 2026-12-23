@@ -244,7 +244,7 @@ const TOUR = [
       if (!sh || sh.style.display !== "block") return null;
       const q = sh.getBoundingClientRect(),
         f = sh.firstElementChild,
-        ti = sh.querySelector(".tiles"),
+        ti = sh.querySelector("#sstat,.two") || sh.querySelector(".tiles"),
         top = Math.max(q.top + 8, f ? f.getBoundingClientRect().top - 6 : q.top + 14),
         bot = Math.min(q.bottom - 8, ti ? ti.getBoundingClientRect().bottom + 6 : top + 250),
         l = q.left + 10,

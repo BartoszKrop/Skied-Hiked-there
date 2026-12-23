@@ -13,10 +13,14 @@ function openSheet1(id) {
     hkMine.clear();
     TRV = null;
   }
+  LWFROM = (LOW || LWFROM) && curId === id;
+  if (LOW) lowHide();
+  if (!LWFROM) LOWH = null;
   curId = id;
   confirmDel = false;
   armedStay = -1;
   document.body.classList.add("shopen");
+  lwSync();
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a, b) => stayKey(b).localeCompare(stayKey(a)));
   renderSheet();
   clearTimeout(closeSheet._t);
@@ -39,9 +43,10 @@ function openSheet1(id) {
   mapRefresh();
 }
 function closeSheet() {
-  const sh = $("sheet"),
-    bg = $("sheetbg"),
-    vis = sh.style.display === "block" && !sh.classList.contains("out");
+  const was = !!curId;
+  if (LOW) lowHide();
+  LWFROM = false;
+  LOWH = null;
   curId = null;
   aiReturn();
   document.body.classList.remove("shopen");
@@ -51,28 +56,32 @@ function closeSheet() {
     _vPulse = null;
     setTimeout(() => mapPulse(pid), 180);
   }
+  sheetOut();
+  if (was) lwSync();
+}
+/* sama karta zjeżdża z ekranu (zamknięcie albo powrót do niskiej karty) */
+function sheetOut() {
+  const sh = $("sheet"),
+    bg = $("sheetbg"),
+    vis = sh.style.display === "block" && !sh.classList.contains("out"),
+    done = () => {
+      sh.style.display = "none";
+      bg.style.display = "none";
+      sh.classList.remove("out");
+      bg.classList.remove("out");
+      if (!curId) miniDrop();
+    };
   clearTimeout(closeSheet._t);
-  if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    bg.style.display = "none";
-    sh.style.display = "none";
-    sh.classList.remove("out");
-    bg.classList.remove("out");
-    return;
-  }
+  if (!vis || matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
   sh.classList.remove("open");
   sh.classList.add("out");
   bg.classList.add("out");
-  closeSheet._t = setTimeout(() => {
-    sh.style.display = "none";
-    bg.style.display = "none";
-    sh.classList.remove("out");
-    bg.classList.remove("out");
-  }, 200);
+  closeSheet._t = setTimeout(done, 200);
 }
 $("sheetbg").addEventListener("click", closeSheet);
 function emptyMapTap() {
-  if (document.body.classList.contains("wide") && curId) closeSheet();
-} // tryb szeroki: klik w puste miejsce mapy zamyka kartę miejsca
+  if (curId && (LOW || document.body.classList.contains("wide"))) closeSheet();
+} // klik w puste miejsce mapy zamyka niską kartę, a w trybie szerokim też pełną
 function toggleHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("v");
   const v = visits[curId];
@@ -401,6 +410,7 @@ function pisteTile(r) {
   return `<div class="pst"><svg class="pdn" viewBox="0 0 44 44" aria-hidden="true">${seg}</svg></div>`;
 }
 function renderSheet() {
+  if (LOW) return lowDraw();
   setTimeout(() => $("trvmap") && trvMap(), 0);
   const sh = $("sheet"),
     k = curId + "|" + MODE,
@@ -546,7 +556,7 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" >${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" >${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
+      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" >${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" >${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
@@ -555,7 +565,7 @@ function renderSheet0() {
                 .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
                 .join("")}</div>`
             : ""
-        }${RO ? "" : `<div class="small" style="margin:-4px 0 8px">Zaznacz miejsca, w których byłeś. Albo po prostu „Byłem” powyżej, jeśli nie pamiętasz nazw.</div>`}${rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
+        }${rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -588,7 +598,7 @@ function renderSheet0() {
                 )
                 .reverse()
                 .join("")
-            : `<div class="small">${W ? "Jeszcze bez wizyt. Dodaj wizytę (rok, opcjonalnie miesiąc)." : "Jeszcze bez roku. Dodaj rok (i opcjonalnie miesiąc), w którym tu byłeś."}</div>`
+            : ""
         }
       </div>
       ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1, 2, 3, 4, 5].map(i => `<button data-i="${i}" class="${(v.r || 0) >= i ? "on" : ""}">★</button>`).join("")}</div></div></div>` : ""}
@@ -637,7 +647,7 @@ function renderSheet0() {
             })()
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" style="margin:8px 2px 0;min-height:16px"><span id="wxn"></span>${sunTag(r.y, r.x, "sunt")}</div>
     ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>${IC.ne}</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>${IC.ne}</span></a>`}
-    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>${IC.ne}</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns"></div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
+    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>${IC.ne}</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns">${PSR[r.id] || ""}</div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
     ${trvOn ? trvFoot(r, TRV.i) : ""}${
       trvOn
         ? trvOthers(
@@ -654,7 +664,7 @@ function renderSheet0() {
   $("sclose").onclick = closeSheet;
   {
     const hc = $("hclose");
-    if (hc) hc.onclick = closeSheet;
+    if (hc) hc.onclick = sheetBack;
   }
   document.querySelectorAll("#sheet .fgo3").forEach(b => (b.onclick = () => openPerson(b.dataset.u)));
   const grow = t => {
@@ -686,6 +696,7 @@ function renderSheet0() {
         if (i >= 0 && i < L.length) {
           hkOpen.clear();
           hkMine.clear();
+          LOWH = null;
           curId = L[i];
           confirmDel = false;
           armedStay = -1;
@@ -910,47 +921,13 @@ function renderSheet0() {
   document.querySelectorAll("#sheet .hs button").forEach(b => (b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i)));
   document.querySelectorAll("#sheet .szs:not(.hs) button").forEach(b => (b.onclick = () => setSzRating(b.dataset.sk, +b.dataset.i)));
   if (!v) {
-    $("sadd").onclick = () => {
-      setStatus(curId, "v");
-      renderSheet();
-    };
-    $("splan").onclick = () => {
-      setStatus(curId, "p");
-      renderSheet();
-    };
+    $("sadd").onclick = () => statusTap("v");
+    $("splan").onclick = () => statusTap("p");
     return;
   }
-  $("sstat").onclick = async e => {
+  $("sstat").onclick = e => {
     const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.s === v.s) {
-      const has =
-        (v.stays && v.stays.length) ||
-        v.r ||
-        (v.n || "").trim() ||
-        v.t ||
-        Object.keys(v.done || {}).length ||
-        Object.keys(v.hr || {}).length ||
-        Object.keys(v.hp || {}).length ||
-        Object.keys(v.hn || {}).length ||
-        Object.keys(v.sz || {}).length;
-      if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
-      const bk = JSON.parse(JSON.stringify(v)),
-        bid = curId;
-      delete visits[curId];
-      scheduleSave();
-      renderAll();
-      renderSheet();
-      toastUndo("Usunięto z mapy", () => {
-        visits[bid] = bk;
-        scheduleSave();
-        renderAll();
-        if (curId === bid) renderSheet();
-      });
-      return;
-    }
-    setStatus(curId, b.dataset.s);
-    renderSheet();
+    if (b) statusTap(b.dataset.s);
   };
   if (v.s === "p") {
     return;
@@ -1238,7 +1215,7 @@ const HDESC = window.HDESC_URL
 let TRV = null;
 function trvOpen(id, i) {
   const sh = $("sheet");
-  TRV = { id, i, back: TRV ? TRV.back : sh ? sh.scrollTop : 0 };
+  TRV = { id, i, back: TRV ? TRV.back : sh ? sh.scrollTop : 0, low: !!(TRV && TRV.low) };
   renderSheet();
   if (sh) sh.scrollTop = 0;
 }
@@ -1862,7 +1839,7 @@ function sheetSwipe() {
     e => {
       g = null;
       if (document.body.classList.contains("wide") || e.touches.length !== 1) return;
-      if (e.target.closest(".maplibregl-map,#trvmap,input,textarea,select,.szs,.trvphr")) return;
+      if (e.target.closest(".maplibregl-map:not(.mmbox),#trvmap,input,textarea,select,.szs,.trvphr")) return;
       const t = e.touches[0];
       g = { x: t.clientX, y: t.clientY, t: e.timeStamp, top: sh.scrollTop <= 0, side: !sideways(e.target), axis: "", d: 0 };
     },
@@ -1907,7 +1884,7 @@ function sheetSwipe() {
       move("translateY(100%)", still() ? 0 : 180);
       setTimeout(
         () => {
-          closeSheet();
+          sheetBack();
           setTimeout(reset, 220);
         },
         still() ? 0 : 180
