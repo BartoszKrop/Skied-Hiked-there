@@ -432,6 +432,7 @@ async function mlStart() {
   } catch (e) {
     toast("Nie udało się wczytać nowej mapy");
     mlRdy();
+    applyVB();
     return;
   }
   let el = $("mlmap");
@@ -512,6 +513,8 @@ async function mlStart() {
   ML.on("idle", mlEnsure);
   ML.on("sourcedata", mlEnsure);
   ML.on("moveend", mlEnsure);
+  ML.on("movestart", () => fxHold(true));
+  ML.on("moveend", () => fxHold(false));
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
@@ -894,12 +897,16 @@ function tapPick(ids, cx, cy) {
   };
 }
 /* obrysy państw: best-effort z biblioteki ECharts (jeśli się wczyta) */
-function loadLand() {
+let landP = null;
+/* dopiero gdy potrzebne (mapa SVG, obraz z mapą, mapa w planie wyjazdu); wynik: LANDR albo null */
+const landNeed = () => (landP ||= new Promise(res => loadLand(() => res(LANDR))));
+function loadLand(done) {
   const urls = ["https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js", "https://cdn.jsdelivr.net/npm/echarts@4.2.1/map/js/world.js"];
   let i = 0;
   const next = () => {
     if (i >= urls.length) {
       $("mapnote").textContent = "Mapa bez obrysów państw";
+      done();
       return;
     }
     const prev = window.echarts;
@@ -914,8 +921,9 @@ function loadLand() {
     sc.onload = () => {
       window.echarts = prev;
       try {
-        if (got) drawLand(got);
-        else next();
+        if (!got) return next();
+        drawLand(got);
+        done();
       } catch (e) {
         next();
       }

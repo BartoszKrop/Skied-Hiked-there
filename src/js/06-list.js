@@ -774,6 +774,41 @@ function renderList() {
     a = geoOrder(a).sort((x, y) => o.get(x.c.split(",")[0]) - o.get(y.c.split(",")[0]));
   }
   LISTIDS = a.map(r => r.id);
+  viewLater("lista", () => listDraw(a));
+}
+/* długa lista otwarta od góry: najpierw 50 wierszy (ekran widać od razu), reszta partiami; end() po ostatniej */
+function listRows(rows, end) {
+  const el = $("list"),
+    no = (listRows.no = (listRows.no || 0) + 1),
+    lim = rows.length > 150 && $("v-lista").scrollTop < 400 ? 50 : rows.length;
+  let at = lim,
+    wx = 0;
+  const wxOf = els =>
+    els.forEach(x => {
+      if (wx++ >= 25) return;
+      const r = R.find(q => q.id === x.dataset.r);
+      wxNow(r).then(w => {
+        if (w && x.isConnected) x.innerHTML = " · " + wxNowHtml(r, w);
+      });
+    });
+  el.innerHTML = rows.slice(0, lim).join("");
+  odcLazy(el);
+  wxOf(el.querySelectorAll(".lwx"));
+  const more = () => {
+    if (no !== listRows.no) return;
+    if (at >= rows.length) return end && end(el);
+    const last = el.lastElementChild,
+      fresh = [];
+    el.insertAdjacentHTML("beforeend", rows.slice(at, (at += 100)).join(""));
+    for (let x = last.nextElementSibling; x; x = x.nextElementSibling) fresh.push(x);
+    const q = c => fresh.flatMap(x => [...x.querySelectorAll(c)]);
+    odcLazy(q(".oi"), true);
+    wxOf(q(".lwx"));
+    at >= rows.length ? more() : setTimeout(more, 0);
+  };
+  at >= rows.length ? more() : setTimeout(more, 60);
+}
+function listDraw(a) {
   const W = MODE === "w";
   if (!W && fView === "h") {
     renderHikeList();
@@ -786,40 +821,39 @@ function renderList() {
       hdr[c] = (hdr[c] || 0) + 1;
     });
   let prevC = null;
-  $("list").innerHTML = a.length
-    ? a
-        .map(r => {
-          const v = visits[r.id];
-          let extra = "";
-          const rc = r.c.split(",")[0],
-            head = fSort === "c" && rc !== prevC ? `<div class="lch">${flag(rc)} <span>${esc(cname(rc))}</span><i>${hdr[rc]}</i></div>` : "";
-          prevC = rc;
-          if (v && v.s === "v") {
-            const n = v.stays.length;
-            const ly = lastYear(r.id),
-              km = fSort === "mkm" ? Math.round(stayTot(r.id, "km")) : 0,
-              dd = fSort === "mdd" ? stayTot(r.id, "d") : 0;
-            extra =
-              " · " +
-              (ly ? "ostatnio " + ly : "byłem") +
-              (km ? " · " + km + " km" : "") +
-              (dd ? " · " + dd + " " + plur(dd, "dzień", "dni", "dni") : "") +
-              (v.t ? " · tier " + v.t : "");
-            if (!W) {
-              const dn = Object.keys(v.done).length;
-              if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków";
-            }
-          } else if (v && v.s === "p")
-            extra =
-              " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
-          if (rateOn()) {
-            const q = rateOf(r.id);
-            if (q && q.n) extra += " · ★ " + fmtAvg(q.a);
+  const rows = a.length
+    ? a.map(r => {
+        const v = visits[r.id];
+        let extra = "";
+        const rc = r.c.split(",")[0],
+          head = fSort === "c" && rc !== prevC ? `<div class="lch">${flag(rc)} <span>${esc(cname(rc))}</span><i>${hdr[rc]}</i></div>` : "";
+        prevC = rc;
+        if (v && v.s === "v") {
+          const n = v.stays.length;
+          const ly = lastYear(r.id),
+            km = fSort === "mkm" ? Math.round(stayTot(r.id, "km")) : 0,
+            dd = fSort === "mdd" ? stayTot(r.id, "d") : 0;
+          extra =
+            " · " +
+            (ly ? "ostatnio " + ly : "byłem") +
+            (km ? " · " + km + " km" : "") +
+            (dd ? " · " + dd + " " + plur(dd, "dzień", "dni", "dni") : "") +
+            (v.t ? " · tier " + v.t : "");
+          if (!W) {
+            const dn = Object.keys(v.done).length;
+            if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków";
           }
-          if (wxOn()) extra += wxChip(r);
-          return (
-            head +
-            `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
+        } else if (v && v.s === "p")
+          extra =
+            " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
+        if (rateOn()) {
+          const q = rateOf(r.id);
+          if (q && q.n) extra += " · ★ " + fmtAvg(q.a);
+        }
+        if (wxOn()) extra += wxChip(r);
+        return (
+          head +
+          `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
       ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : `<div class="flg">${flag(rc)}</div>`}
       <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
@@ -831,26 +865,16 @@ function renderList() {
       <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "szlak", "szlaki", "szlaków")}</div>
       <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.cal : "✓"}</button>
     </div>`
-          );
-        })
-        .join("")
-    : `<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`;
-  odcLazy($("list"));
-  if (!RO && SBC)
-    $("list").insertAdjacentHTML(
-      "beforeend",
-      `<div class="sugg"><button class="btn sm" id="sgbtn">${MODE === "s" ? "+ Brakuje czegoś? Dodaj" : "+ Brakuje miejsca? Zgłoś"}</button></div>`
-    );
-  {
-    let n = 0;
-    document.querySelectorAll("#list .lwx").forEach(el => {
-      if (n++ >= 25) return;
-      const r = R.find(x => x.id === el.dataset.r);
-      wxNow(r).then(w => {
-        if (w && el.isConnected) el.innerHTML = " · " + wxNowHtml(r, w);
-      });
-    });
-  }
+        );
+      })
+    : [`<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`];
+  listRows(rows, el => {
+    if (!RO && SBC)
+      el.insertAdjacentHTML(
+        "beforeend",
+        `<div class="sugg"><button class="btn sm" id="sgbtn">${MODE === "s" ? "+ Brakuje czegoś? Dodaj" : "+ Brakuje miejsca? Zgłoś"}</button></div>`
+      );
+  });
   {
     const qb = $("qvadd");
     if (qb) qb.style.display = fQ && !a.length ? "" : "none";
@@ -916,15 +940,17 @@ function renderHikeList() {
     const pr = r => (visits[r.id] && visits[r.id].s === "p" ? visits[r.id].pr : -1);
     E.sort((x, y) => pr(y.r) - pr(x.r) || x.r.n.localeCompare(y.r.n, "pl"));
   } else E.sort((x, y) => (y.r.hikes || []).length - (x.r.hikes || []).length || x.r.n.localeCompare(y.r.n, "pl"));
-  $("list").innerHTML = E.length
-    ? E.map(
-        e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}" data-hi="${e.i}">
+  listRows(
+    E.length
+      ? E.map(
+          e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}" data-hi="${e.i}">
       <div class="flg">${flag(e.r.c.split(",")[0])}</div>
       <div class="t"><b>${esc(e.h.n)}</b><small>${esc(e.r.n)}${wxOn() ? wxChip(e.r) : ""} · <span class="d${DIFF.indexOf(e.h.d)}">${esc(e.h.d)}</span>${e.h.t ? " · " + esc(e.h.t) : ""}${e.done ? " · <span>zrobiony</span> ✓" : ""}${e.my ? ` · <span>moja</span> <span style="color:var(--warn)">★ ${e.my}</span>` : ""}${e.g ? ` · <span>wszyscy</span> <span style="color:var(--warn)">★ ${fmtAvg(e.g.a)}</span> <span>(${e.g.n})</span>` : ""}</small>${hikeFriendsRow(e.r, e.i)}</div>
       <div class="kmb"><b>${e.my ? "★ " + e.my : "–"}</b>moja</div>
     </div>`
-      ).join("")
-    : `<div class="empty">Nic nie pasuje do filtrów.</div>`;
+        )
+      : [`<div class="empty">Nic nie pasuje do filtrów.</div>`]
+  );
   {
     const qb = $("qvadd");
     if (qb) qb.style.display = fQ && !E.length ? "" : "none";

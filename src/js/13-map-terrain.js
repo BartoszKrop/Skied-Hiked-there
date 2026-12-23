@@ -207,7 +207,13 @@ function mapInit() {
     );
   buildDots();
   fit();
-  loadLand();
+  /* mapa SVG rysuje się dopiero, gdy ją widać: ekran startowy zniknął, a MapLibre jeszcze nie ma */
+  if (svgOff())
+    new MutationObserver((_, mo) => {
+      if (document.documentElement.classList.contains("spl")) return;
+      mo.disconnect();
+      if (!ML) applyVB();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   new ResizeObserver(() => {
     const rc = svg.getBoundingClientRect();
     if (rc.width) {
@@ -346,11 +352,13 @@ document.addEventListener(
   },
   { passive: false }
 );
-function buildDots() {
-  gDots.replaceChildren();
-  gLbl.replaceChildren();
-  dots = [];
-  R.forEach(r => {
+/* mapa SVG niewidoczna (jest MapLibre albo zasłania ją ekran startowy): bez kropek, etykiet i obrysów państw w dokumencie */
+const svgOff = () => !!ML || (mlOn && document.documentElement.classList.contains("spl"));
+/* elementy SVG kropek; true = właśnie powstały */
+function dotsDom() {
+  if (!dots.length || dots[0].c) return false;
+  dots.forEach(d => {
+    const r = d.r;
     const h = mk("circle", { cx: px(r.x), cy: py(r.y), "pointer-events": "none" });
     const c = mk("circle", { cx: px(r.x), cy: py(r.y), "vector-effect": "non-scaling-stroke" });
     const t = mk("text", {
@@ -371,8 +379,14 @@ function buildDots() {
     }
     gDots.append(h, c);
     gLbl.append(t);
-    dots.push({ r, h, c, t, rad: MODE === "w" ? 2.6 + Math.sqrt(r.k) / 5 : 5.5 });
+    Object.assign(d, { h, c, t });
   });
+  return true;
+}
+function buildDots() {
+  gDots.replaceChildren();
+  gLbl.replaceChildren();
+  dots = R.map(r => ({ r, rad: MODE === "w" ? 2.6 + Math.sqrt(r.k) / 5 : 5.5 }));
   const xs = R.map(r => px(r.x)),
     ys = R.map(r => py(r.y)),
     pad = 1.0;
@@ -463,6 +477,7 @@ function applyVB(light) {
     }, 500);
   }
   if (light !== true) _vbFull = true;
+  else if (!ML) (fxHold(true), fxHold(false));
   if (_vbq) return;
   _vbq = requestAnimationFrame(() => {
     _vbq = 0;
@@ -487,9 +502,11 @@ function vbHeavy(full) {
     rtBar();
   } catch (e) {}
   if (!base) return;
-  const MLON =
-    typeof ML !== "undefined" &&
-    !!ML; /* mapa MapLibre: SVG jest ukryte, liczymy tylko stan kropek (_show/_on/_sel/_col), bez zapisów do DOM i układania etykiet */
+  const MLON = svgOff(); /* SVG ukryte: liczymy tylko stan kropek (_show/_on/_sel/_col), bez zapisów do DOM i układania etykiet */
+  if (!MLON) {
+    if (dotsDom()) full = true;
+    if (!landP) landNeed();
+  }
   if (MLON && !full) return;
   const rc = MLON ? { width: 360 } : svg.getBoundingClientRect(),
     s = (rc.width || 360) / vb.w,

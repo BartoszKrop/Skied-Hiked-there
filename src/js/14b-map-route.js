@@ -106,7 +106,7 @@ function mlRoute() {
 /* stara mapa SVG (gdy MapLibre jest wyłączony) */
 let gRt = null;
 function rtSvg() {
-  if (ML || typeof svg === "undefined" || !svg || !gDots) return;
+  if (svgOff() || !gDots) return;
   const P = rtPts(),
     sig = P.map(p => p.r.id).join("|");
   if (!gRt) {

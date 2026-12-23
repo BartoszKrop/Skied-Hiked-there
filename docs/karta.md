@@ -58,3 +58,7 @@
 
 ## Dodawanie ośrodka
 - `openAddPlace` sam podpowiada kolory (`d`), wysokość i www (km zawsze ręcznie, ze sprawdzonego źródła) z `skiareas.json` (OpenSkiMap; `tools/skiareas.py`, Actions `skiareas.yml` co miesiąc) wg współrzędnych i nazwy. Admin z lupki na mapie (brak wyników) trafia prosto do tego formularza.
+
+## Niewidoczne ekrany (v914)
+- `renderAll` nie rysuje ekranów, których nie widać: `viewLater(ekran, fn)` zapamiętuje rysowanie, a `show()` wykonuje je przy wejściu (lista, Tier lista, Wyjazdy; `renderStats` samo sprawdza `viewOn`). `renderList` zawsze liczy `LISTIDS` i filtry, tylko wiersze czekają.
+- Długa lista (`listRows`): od razu 50 wierszy, reszta partiami po 100; gdy lista jest przewinięta, wszystko naraz (nic nie skacze).

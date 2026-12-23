@@ -297,7 +297,9 @@ function odcFill(el) {
 }
 /* długa lista: rysunek dopiero, gdy wiersz (.oi) zbliża się do ekranu; już pobrane od razu, żeby przy przerysowaniu nie mrugały flagą */
 let odcIO = null;
-function odcLazy(el) {
+function odcLazy(el, more) {
+  /* more = dołożone wiersze tej samej listy (el: tablica nowych elementów) */
+  if (more) return el.forEach(x => odcSee(x));
   odcIO?.disconnect();
   odcIO = new IntersectionObserver(
     (es, o) =>
@@ -308,10 +310,11 @@ function odcLazy(el) {
       }),
     { rootMargin: "200px" }
   );
-  el.querySelectorAll(".oi").forEach(x => {
-    if (ODC.has(x.firstElementChild.dataset.odc.slice(0, 8))) odcFill(x);
-    else odcIO.observe(x);
-  });
+  el.querySelectorAll(".oi").forEach(odcSee);
+}
+function odcSee(x) {
+  if (ODC.has(x.firstElementChild.dataset.odc.slice(0, 8))) odcFill(x);
+  else odcIO.observe(x);
 }
 
 /* Obrazki punktów 72×72 (pierwsze wejście). Ręcznie narysowane tylko te sześć i więcej nie dodajemy; reszta rysuje się sama: jezioro albo góra. */

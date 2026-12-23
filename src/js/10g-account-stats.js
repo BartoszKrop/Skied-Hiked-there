@@ -400,6 +400,7 @@ function szCard() {
   );
 }
 function renderStats() {
+  if (!viewOn("statystyki")) return renderRank(); // rysuje je show() przy wejściu
   const s = stats(),
     W = MODE === "w";
   const vis = R.filter(r => isVis(r.id));

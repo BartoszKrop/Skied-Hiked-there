@@ -709,6 +709,11 @@ function openTripPicker(t, pid0, day0) {
   const mapBind = () => {
     const sv = $("tpsvg");
     if (!sv || !MC) return;
+    if (!gLand.childElementCount)
+      landNeed().then(() => {
+        const ld = $("tpsvg") && $("tpsvg").querySelector(".tpld");
+        if (ld && MC) ld.innerHTML = landIn(MC.full);
+      });
     $("tpzi").onclick = () => mapZoom(1.6);
     $("tpzo").onclick = () => mapZoom(1 / 1.6);
     $("tpzr").onclick = () => {

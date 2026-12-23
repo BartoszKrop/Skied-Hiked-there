@@ -13,9 +13,9 @@ function renderAll() {
   mineDefault();
   renderHeader();
   renderList();
-  renderTiers();
+  viewLater("tier", renderTiers);
   renderStats();
-  renderTrips();
+  viewLater("wyjazdy", renderTrips);
   renderPacks();
   mapRefresh();
   updateFab();
@@ -25,31 +25,6 @@ setInterval(() => {
     updateFab();
   } catch (e) {}
 }, 60000);
-/* auto-aktualizacja: po powrocie do aplikacji sprawdź, czy jest nowsza wersja, i przeładuj */
-{
-  let chk = 0;
-  const upd = () => {
-    const n = Date.now();
-    if (n - chk < 20000) return;
-    chk = n;
-    fetch("./?v=" + n, { cache: "no-store" })
-      .then(r => (r.ok ? r.text() : ""))
-      .then(h => {
-        const m = /const APPV = "(v\d+)"/.exec(h);
-        if (m && m[1] !== APPV) {
-          const busy = document.querySelector("#appdlg, .ov.on, .overlay.on, textarea:focus, input:focus");
-          if (!busy) location.reload();
-        }
-      })
-      .catch(() => {});
-  };
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") upd();
-  });
-  window.addEventListener("pageshow", upd);
-  setTimeout(upd, 4000);
-}
-
 /* przycisk „Zapisz” przy notatkach: zapis i tak dzieje się na bieżąco przy pisaniu; przycisk tylko wymusza natychmiastowy zapis i potwierdza go */
 document.addEventListener("click", e => {
   const b = e.target && e.target.closest && e.target.closest(".svbtn");

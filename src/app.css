@@ -274,8 +274,7 @@ body.ro #sheet .btn.sm,body.ro #sheet .x{display:none}
 #modefx{position:fixed;inset:0;z-index:99998;pointer-events:none;animation:modewipe .75s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes modewipe{0%{clip-path:circle(0% at 50% 0%);opacity:.95}60%{clip-path:circle(150% at 50% 0%);opacity:.9}100%{clip-path:circle(150% at 50% 0%);opacity:0}}
 @keyframes dotin{from{opacity:0}to{opacity:1}}
-.din{animation:none}
-@media(prefers-reduced-motion:reduce){#modefx{display:none}.sk{animation:none}.din{animation:none}}
+@media(prefers-reduced-motion:reduce){#modefx{display:none}.sk{animation:none}}
 @keyframes flipin{from{opacity:.25}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes ringpulse{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 14px transparent}}
@@ -422,6 +421,8 @@ body.light span.d2{background:rgba(var(--rbadl),.15)!important;color:var(--lt2)!
 .hintpill .sub{margin:3px 0 10px;font-size:var(--t13)}
 .mapempty{align-items:flex-end!important;padding-bottom:84px!important}
 #fx.sun::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(var(--rx37),.22),transparent 65%),repeating-conic-gradient(from 200deg at 100% 0%,rgba(var(--rx38),.09) 0 5deg,transparent 5deg 14deg);-webkit-mask-image:radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);mask-image:radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);animation:sunb 9s ease-in-out infinite alternate}
+/* ozdoby nagłówka nie liczą się pod ekranem startowym ani (chmury, słońce) w czasie ruchu mapy: fxHold */
+html.spl #fx i,html.spl #fx b,html.spl #fx::before,html.spl .prog i::after,#fx.hold b,#fx.hold::before{animation-play-state:paused!important}
 @keyframes sunb{from{opacity:.65}to{opacity:1}}
 #fx b{position:absolute;display:block;left:-90px;height:11px;width:44px;border-radius:var(--r2);background:rgba(var(--rw),.1);animation:cloudf linear infinite;will-change:transform}
 #fx b::before,#fx b::after{content:"";position:absolute;border-radius:50%;background:inherit}#fx b::before{width:19px;height:19px;left:7px;bottom:3px}#fx b::after{width:14px;height:14px;left:23px;bottom:3px}

@@ -86,6 +86,17 @@ function navPill(anim) {
     pl.style.transition = "";
   }
 }
+/* niewidoczne ekrany nie rysują się przy każdej zmianie danych: VLATER pamięta, co narysować przy wejściu (show) */
+const VLATER = {},
+  viewOn = t => $("v-" + t).classList.contains("on");
+function viewLater(t, fn) {
+  delete VLATER[t];
+  if (viewOn(t)) return fn();
+  VLATER[t] = () => {
+    delete VLATER[t];
+    fn();
+  };
+}
 function show(t) {
   if (document.body.classList.contains("wide") && t === "lista") t = "mapa";
   if (t === "grupy") {
@@ -119,6 +130,7 @@ function show(t) {
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
   if (t === "ranking") renderRank();
+  Object.keys(VLATER).forEach(k => viewOn(k) && VLATER[k]());
   if (t === "statystyki") renderStats(); // rysunki miejsc dociągają się dopiero na otwartym ekranie
   if (window.__hc) window.__hc();
   if (show._dir) {
@@ -340,6 +352,14 @@ function buildFx() {
     }
   }
 }
+/* chmury i słońce w nagłówku stoją, gdy mapa się rusza (przeliczanie ich w każdej klatce zabierało czas mapie) */
+function fxHold(on) {
+  clearTimeout(fxHold.t);
+  const f = $("fx"),
+    set = v => f && f.classList.toggle("hold", v);
+  if (on) set(true);
+  else fxHold.t = setTimeout(set, 250, false);
+}
 function modeFx() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const o = $("modefx");
@@ -350,26 +370,11 @@ function modeFx() {
   document.body.appendChild(e);
   setTimeout(() => e.remove(), 800);
 }
-let _din = 0;
-function dotsIn() {
-  try {
-    gDots.classList.remove("din");
-    cancelAnimationFrame(_din);
-    _din = requestAnimationFrame(() => {
-      _din = requestAnimationFrame(() => {
-        try {
-          gDots.classList.add("din");
-        } catch (e) {}
-      });
-    });
-  } catch (e) {}
-}
 function skel(n) {
   return Array.from({ length: n || 4 }, (_, i) => `<span class="sk${i % 3 === 0 ? " l" : ""}" style="width:${88 - ((i * 11) % 40)}%"></span>`).join("");
 }
 let _fxT = 0;
 function flipUI() {
-  dotsIn();
   clearTimeout(_fxT);
   _fxT = setTimeout(buildFx, 320);
   const a = document.querySelector("main"),
@@ -448,7 +453,6 @@ function setView(v) {
   viewSync();
 }
 function viewSync() {
-  dotsIn();
   ["fview", "mfv"].forEach(i => {
     const e = $(i);
     if (e) e.value = viewVal();

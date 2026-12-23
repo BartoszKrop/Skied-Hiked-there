@@ -152,7 +152,17 @@ function loadGeo() {
   if (GEO) return Promise.resolve(GEO);
   if (LANDR) return Promise.resolve(LANDR);
   if (GEOP) return GEOP;
-  GEOP = new Promise(res => {
+  /* najpierw obrysy mapy SVG (te same co na niej), zapasowo z world-atlas */
+  GEOP = Promise.race([landNeed(), new Promise(r => setTimeout(r, 6000))])
+    .then(l => l || loadTopo())
+    .then(g => {
+      if (!g) GEOP = null;
+      return g;
+    });
+  return GEOP;
+}
+function loadTopo() {
+  return new Promise(res => {
     const ac = typeof AbortController !== "undefined" ? new AbortController() : null,
       to = setTimeout(() => {
         try {
@@ -185,11 +195,7 @@ function loadGeo() {
         });
     };
     go();
-  }).then(g => {
-    if (!g) GEOP = null;
-    return g;
   });
-  return GEOP;
 }
 const inRing = (rg, x, y) => {
   let ins = false;
