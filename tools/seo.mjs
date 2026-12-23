@@ -22,7 +22,7 @@ const okladka = (() => {
     i = a.indexOf("function okladka(");
   return new Function("MODE", a.slice(i, a.indexOf("\n}\n", i) + 2) + "return okladka")("w");
 })();
-const OKL_JASNE = JSON.parse(readFileSync("src/js/16c-trips-tools.js", "utf8").match(/OKL_JASNE = (\[.*?\])/)[1]);
+const OKL_JASNE = ["bieszczady", "jezioro", "laki", "tatry"]; // jasne niebo = ciemny napis (czyta to też podglady.py)
 
 /* trasy ośrodka z pistes/ (te same klucze co psFeature/psShare w 14e-pistes.js): nazwy do serc, najdłuższe, zasięg i kafelki mapy */
 const pisteCells = new Map();

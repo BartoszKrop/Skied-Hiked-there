@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 want = json.load(open(R + "tools/podglady.json", encoding="utf-8"))
 ix = R + "podglady/index.json"
 have = json.load(open(ix, encoding="utf-8")) if os.path.exists(ix) else {}
-JASNE = json.loads(re.search(r"OKL_JASNE = (\[.*?\])", open(R + "src/js/16c-trips-tools.js", encoding="utf-8").read())[1])
+JASNE = json.loads(re.search(r"OKL_JASNE = (\[.*?\])", open(R + "tools/seo.mjs", encoding="utf-8").read())[1])
 F = "".join(f"@font-face{{font-family:B;font-weight:800;src:url(file://{R}fonts/barlow-condensed-{s}-800-normal.woff2);unicode-range:{u}}}" for s, u in [("latin", "U+0000-00FF"), ("latin-ext", "U+0100-02BA,U+1E00-1EFF")])
 H = f"""<style>{F}body{{margin:0;width:800px;height:420px;overflow:hidden;position:relative;color:#fff;font:800 88px/.95 B,sans-serif;text-transform:uppercase}}body.j{{color:#2a1408}}
 img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}}#n,#m{{position:absolute;left:36px}}#n{{top:30px;right:36px;overflow-wrap:break-word;text-wrap:balance}}#m{{bottom:20px;font-size:28px;color:#fff;background:#0e1b2ecc;border-radius:8px;padding:7px 12px}}
