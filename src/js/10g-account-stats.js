@@ -389,7 +389,6 @@ function szCard() {
     `</table></div>`
   );
 }
-let comKind = { cv: "h", cp: "h" }; /* ranking społeczności latem: h = szlaki (domyślnie), p = miejsca */
 function renderStats() {
   const s = stats(),
     W = MODE === "w";
@@ -399,14 +398,12 @@ function renderStats() {
     hd = r => Object.keys(visits[r.id].done).length;
   const tb = (h, rows) => {
     if (!rows.length) return `<div class="sub">Brak danych. Zaznacz miejsca, w których byłeś.</div>`;
-    const key = statScope + MODE + statRank[statScope === "c" ? "c" + MODE : MODE],
-      open = !!RKOPEN[key],
-      tot = rows.length,
-      shown = open ? rows : rows.slice(0, 10);
-    return `<table><tr>${h.map((x, k) => `<th${k ? ' class="r"' : ""}>${x}</th>`).join("")}</tr>${shown.join("")}</table>${tot > 10 ? `<button class="btn" id="rkmore" data-k="${key}" style="width:100%;margin-top:8px">${open ? "Pokaż tylko top 10" : "Pokaż wszystkie (" + tot + ")"}</button>` : ""}`;
+    const key = "m" + MODE + statRank[MODE],
+      shown = RKOPEN[key] ? rows : rows.slice(0, 10);
+    return `<table><tr>${h.map((x, k) => `<th${k ? ' class="r"' : ""}>${x}</th>`).join("")}</tr>${shown.join("")}</table>${rkMoreBtn(key, rows.length)}`;
   };
-  const nm = r => `<span class="rkl" data-id="${esc(r.id)}">${flag(r.c.split(",")[0])} ${esc(r.n)}</span>`;
-  const stars = n => (n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`);
+  const nm = rkNm,
+    stars = rkStars;
   const OPTS = W
     ? [
         ["visits", "Najczęściej odwiedziłem"],
@@ -437,43 +434,8 @@ function renderStats() {
         ["cprog", "Postęp w krajach"],
         ["plr", "Polskie szlaki"]
       ];
-  const COPTS = W
-    ? [
-        ["cv", "Najpopularniejsze"],
-        ["cp", "Najczęściej planowane"],
-        ["cr", "Najwyżej oceniane"],
-        ["cn", "Najwięcej ocen"],
-        ["ck", "Najwięcej km jednego dnia"],
-        ["cpl", "Polskie ośrodki"]
-      ]
-    : [
-        ["ch", "Najwyżej oceniane szlaki"],
-        ["cv", "Najpopularniejsze"],
-        ["cp", "Najczęściej planowane"],
-        ...(HUBRATE
-          ? [
-              ["cr", "Najwyżej oceniane miejsca"],
-              ["cn", "Najwięcej ocen miejsc"]
-            ]
-          : []),
-        ["chn", "Najwięcej ocen szlaków"],
-        ["cs", "Szarlotki (ranking ogólny)"],
-        ["cpl", "Polskie szlaki"]
-      ];
-  const com = statScope === "c" && SBC && store && store.sb && !RO,
-    OP = com ? COPTS : OPTS,
-    ck = "c" + MODE;
-  if (com) {
-    const old = statRank[ck],
-      lg = { chv: "cv", chp: "cp", cw: "cv" }[old];
-    if (lg) {
-      if (!W) comKind[lg] = old === "cw" ? "p" : "h";
-      statRank[ck] = lg;
-    }
-  }
-  if (!OP.some(o => o[0] === statRank[com ? ck : MODE])) statRank[com ? ck : MODE] = OP[0][0];
-  const pick = statRank[com ? ck : MODE];
-  if (com) loadCommunity();
+  if (!OPTS.some(o => o[0] === statRank[MODE])) statRank[MODE] = OPTS[0][0];
+  const pick = statRank[MODE];
   const by = {};
   R.forEach(r => {
     const c = r.c.split(",")[0];
@@ -509,8 +471,7 @@ function renderStats() {
       m = +x.m;
     return y ? (m && m >= 7 ? y : y - 1) : null;
   };
-  const SE = {},
-    seLab = s => "Sezon " + s + "/" + String(s + 1).slice(2);
+  const SE = {};
   let seNoY = 0;
   if (W)
     vis.forEach(r =>
@@ -529,44 +490,6 @@ function renderStats() {
       })
     );
   const seMo = x => (+x.m ? (+x.m >= 7 ? +x.m - 7 : +x.m + 5) : 99);
-  const seBody = () => {
-    const all = Object.keys(SE)
-        .map(Number)
-        .sort((a, b) => b - a),
-      sOpen = !!RKOPEN["seall"],
-      ks = sOpen ? all : all.slice(0, 5),
-      anyD = all.some(k => SE[k].d > 0),
-      anyK = all.some(k => SE[k].km > 0),
-      nc = 3 + (anyD ? 1 : 0) + (anyK ? 1 : 0);
-    if (!ks.length) return `<div class="sub">Brak danych. Dodaj wizyty z rokiem (i najlepiej miesiącem), a zobaczysz je pogrupowane w sezony.</div>`;
-    return `<table><tr><th>Sezon</th><th class="r">Ośrodki</th><th class="r">Wyjazdy</th>${anyD ? `<th class="r">Dni</th>` : ""}${anyK ? `<th class="r">Km</th>` : ""}</tr>${ks
-      .map(s => {
-        const o = SE[s],
-          ids = Object.keys(o.p),
-          open = !!RKOPEN["se" + s];
-        const row = `<tr class="serow" data-s="${s}"><td>${open ? "▾" : "▸"} <b>${seLab(s)}</b></td><td class="r">${ids.length}</td><td class="r">${o.n}</td>${anyD ? `<td class="r">${o.d || "–"}</td>` : ""}${anyK ? `<td class="r">${o.km ? Math.round(o.km) : "–"}</td>` : ""}</tr>`;
-        if (!open) return row;
-        const pl = R.filter(r => o.p[r.id]).sort((a, b) => Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl"));
-        return (
-          row +
-          `<tr class="sedet"><td colspan="${nc}">${pl
-            .map(
-              r =>
-                `<div class="seplace">${nm(r)}${(() => {
-                  const L = o.p[r.id].slice().sort((a, b) => seMo(a) - seMo(b)),
-                    pl = x => (+x.m ? MONTHS[+x.m - 1] + " " : "") + x.y + (+x.d ? " · " + x.d + " " + plur(+x.d, "dzień", "dni", "dni") : "");
-                  return `<div class="small">${L.map(x => pl(x) + (+x.km ? " · " + Math.round(+x.km) + " km" : "")).join("<br>")}</div>`;
-                })()}</div>`
-            )
-            .join(
-              ""
-            )}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri senmap" data-s="${s}" style="flex:1">Pokaż na mapie (${pl.length})</button><button class="btn senimg" data-s="${s}" style="flex:1">${IC.img} Obraz sezonu</button></div></td></tr>`
-        );
-      })
-      .join(
-        ""
-      )}</table>${all.length > 5 ? `<button class="btn" id="semore" style="width:100%;margin-top:8px">${sOpen ? "Pokaż tylko 5 ostatnich" : "Pokaż wszystkie (" + all.length + ")"}</button>` : ""}${seNoY ? `<div class="small" style="margin-top:8px">Wizyty bez roku (${seNoY}) nie należą do żadnego sezonu.</div>` : ""}`;
-  };
   let rankBody = "";
   if (pick === "visits")
     rankBody = tb(
@@ -723,173 +646,8 @@ function renderStats() {
             `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y], "wyjazd", "wyjazdy", "wyjazdów") : plur(years[y], "miejsce", "miejsca", "miejsc")}</td></tr>`
         )
     );
-  if (com) {
-    const cm = COM[MODE],
-      pl = x => plur(x, "osoba", "osoby", "osób"),
-      ctb = (h, rows, empty) => (rows.length ? tb(h, rows) : `<div class="sub">${empty}</div>`);
-    const hikePop = k => {
-      const ch = COMH;
-      if (!ch) return skel(6);
-      if (ch.err) return `<div class="sub">Ranking szlaków wymaga uruchomienia pliku social10.sql w Supabase.</div>`;
-      const rows = [];
-      R.forEach(r => {
-        const m = ch[r.id] || {};
-        Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i][k] > 0) rows.push({ h: r.hikes[i], i, r, n: m[i][k], o: m[i][k === "v" ? "p" : "v"] });
-        });
-      });
-      return ctb(
-        ["#  Szlak / miejsce", k === "v" ? "Byli" : "Planują"],
-        rows
-          .sort((a, b) => b.n - a.n || b.o - a.o || a.h.n.localeCompare(b.h.n, "pl"))
-          .slice(0, 50)
-          .map(
-            (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} ${pl(x.n)}</td></tr>`
-          ),
-        k === "v" ? "Jeszcze nikt nie odhaczył tu szlaków." : "Jeszcze nikt nie zaplanował tu szlaków."
-      );
-    };
-    if (!cm) rankBody = skel(6);
-    else if (pick === "ck") {
-      if (!COMK) rankBody = skel(6);
-      else if (COMK.err) rankBody = `<div class="sub">Ten ranking wymaga uruchomienia pliku social13.sql w Supabase.</div>`;
-      else
-        rankBody = ctb(
-          ["#  Ośrodek", "Km"],
-          COMK.filter(x => byId[x.pid])
-            .sort((a, b) => b.km - a.km)
-            .slice(0, 50)
-            .map((x, i) => `<tr><td>${i + 1}. ${nm(byId[x.pid])}</td><td class="r">${Math.round(x.km * 10) / 10} km</td></tr>`),
-          "Jeszcze nikt nie ma zapisanych km z jednego dnia."
-        );
-    } else if (pick === "cpl" && !cm.err) {
-      const PL = R.filter(r => r.c.split(",")[0] === "PL");
-      if (W) {
-        const rr = RATE[MODE] || {},
-          q = r => (rr[r.id] && rr[r.id].n ? rr[r.id].a : 0),
-          p = r => (cm[r.id] && cm[r.id].v) || 0;
-        rankBody = ctb(
-          ["#  Ośrodek", "Średnia", "Byli"],
-          PL.filter(r => q(r) || p(r))
-            .sort((a, b) => q(b) - q(a) || p(b) - p(a))
-            .map(
-              (r, i) =>
-                `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${q(r) ? `<span style="color:var(--warn)">★ ${fmtAvg(q(r))}</span>` : "–"}</td><td class="r">${p(r)}</td></tr>`
-            ),
-          "Jeszcze nikt nie zaznaczył polskich ośrodków."
-        );
-      } else {
-        const L = [];
-        PL.forEach(r => {
-          const m = RATEH[r.id] || {};
-          Object.keys(m).forEach(i => {
-            if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) L.push({ r, i, h: r.hikes[i], a: m[i].a, n: m[i].n });
-          });
-        });
-        rankBody = ctb(
-          ["#  Szlak / miejsce", "Średnia"],
-          L.sort((a, b) => b.a - a.a || b.n - a.n).map(
-            (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
-          ),
-          "Jeszcze nikt nie ocenił polskich szlaków."
-        );
-      }
-    } else if (cm.err) rankBody = `<div class="sub">Ranking społeczności nie jest jeszcze włączony. Właściciel apki musi uruchomić plik SQL w Supabase.</div>`;
-    else if ((pick === "cv" || pick === "cp") && !W && comKind[pick] === "h") rankBody = hikePop(pick === "cv" ? "v" : "p");
-    else if (pick === "cv" || pick === "cp") {
-      const k = pick === "cv" ? "v" : "p",
-        rows = R.filter(r => cm[r.id] && cm[r.id][k] > 0)
-          .sort((a, b) => cm[b.id][k] - cm[a.id][k] || cm[b.id][k === "v" ? "p" : "v"] - cm[a.id][k === "v" ? "p" : "v"] || a.n.localeCompare(b.n, "pl"))
-          .slice(0, 50);
-      rankBody = ctb(
-        ["#  " + (W ? "Ośrodek" : "Miejsce"), pick === "cv" ? "Byli" : "Planują"],
-        rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${cm[r.id][k]} ${pl(cm[r.id][k])}</td></tr>`),
-        pick === "cv" ? "Jeszcze nikt nie zaznaczył tu odwiedzin." : "Jeszcze nikt nie dodał tu planów."
-      );
-    } else if (pick === "cn") {
-      const rr = RATE[MODE] || {},
-        rows = R.filter(r => rr[r.id] && rr[r.id].n > 0)
-          .sort((a, b) => rr[b.id].n - rr[a.id].n || rr[b.id].a - rr[a.id].a)
-          .slice(0, 50);
-      rankBody = ctb(
-        ["#  " + (W ? "Ośrodek" : "Miejsce"), "Ocen"],
-        rows.map((r, i) => `<tr><td>${i + 1}. ${nm(r)}</td><td class="r">${rr[r.id].n} <span class="small">(★ ${fmtAvg(rr[r.id].a)})</span></td></tr>`),
-        "Jeszcze nikt nie ocenił miejsc."
-      );
-    } else if (pick === "chn") {
-      const hr = [];
-      R.forEach(r => {
-        const m = RATEH[r.id] || {};
-        Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], i, r, a: m[i].a, n: m[i].n });
-        });
-      });
-      rankBody = ctb(
-        ["#  Szlak / miejsce", "Ocen"],
-        hr
-          .sort((a, b) => b.n - a.n || b.a - a.a)
-          .slice(0, 50)
-          .map(
-            (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r">${x.n} <span class="small">(★ ${fmtAvg(x.a)})</span></td></tr>`
-          ),
-        "Jeszcze nikt nie ocenił szlaków."
-      );
-    } else if (pick === "cr") {
-      const rr = RATE[MODE] || {},
-        rows = R.filter(r => rr[r.id] && rr[r.id].n > 0)
-          .sort((a, b) => rr[b.id].a - rr[a.id].a || rr[b.id].n - rr[a.id].n)
-          .slice(0, 50);
-      rankBody = ctb(
-        ["#  " + (W ? "Ośrodek" : "Miejsce"), "Średnia"],
-        rows.map(
-          (r, i) =>
-            `<tr><td>${i + 1}. ${nm(r)}</td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(rr[r.id].a)}</span> <span class="small">(${rr[r.id].n})</span></td></tr>`
-        ),
-        "Jeszcze nikt nie ocenił miejsc."
-      );
-    } else if (pick === "cs") {
-      const cp = COMP;
-      if (!cp) rankBody = skel(6);
-      else if (cp.err) rankBody = `<div class="sub">Ranking szarlotek wymaga uruchomienia pliku SQL w Supabase.</div>`;
-      else
-        rankBody = ctb(
-          ["#  Szarlotka", "Średnia"],
-          cp
-            .slice()
-            .sort((a, b) => (a.a == null) - (b.a == null) || (b.a || 0) - (a.a || 0) || b.nr - a.nr || b.ate - a.ate || a.n.localeCompare(b.n, "pl"))
-            .map(
-              (x, i) =>
-                `<tr><td>${i + 1}. ${esc(x.n)}<div class="small">${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}jadło: ${x.ate}</div></td><td class="r">${x.a == null ? `<span class="small">bez ocen</span>` : `<span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.nr})</span>`}</td></tr>`
-            ),
-          "Jeszcze nikt nie zaznaczył szarlotki."
-        );
-    } else {
-      const hr = [];
-      R.forEach(r => {
-        const m = RATEH[r.id] || {};
-        Object.keys(m).forEach(i => {
-          if (r.hikes[i] && !r.hikes[i].del && m[i].n > 0) hr.push({ h: r.hikes[i], i, r, a: m[i].a, n: m[i].n });
-        });
-      });
-      rankBody = ctb(
-        ["#  Szlak / miejsce", "Średnia"],
-        hr
-          .sort((a, b) => b.a - a.a || b.n - a.n)
-          .slice(0, 50)
-          .map(
-            (x, i) =>
-              `<tr><td class="rkl" data-id="${esc(x.r.id)}" data-hi="${x.i}">${i + 1}. ${esc(x.h.n)}<div class="small">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div></td><td class="r"><span style="color:var(--warn)">★ ${fmtAvg(x.a)}</span> <span class="small">(${x.n})</span></td></tr>`
-          ),
-        "Jeszcze nikt nie ocenił szlaków."
-      );
-    }
-  }
-  let rankCard = com
-    ? `<div class="card">${rankBody}</div>`
-    : pick === "sz"
+  let rankCard =
+    pick === "sz"
       ? szCard()
       : pick === "kgp"
         ? kgpCard()
@@ -924,7 +682,7 @@ function renderStats() {
     ? [
         [hi ? hi.e + " m" : "–", hi ? "najwyżej: " + shortN(hi) : "najwyższy punkt"],
         [bigR ? Math.round(bigR.k) + " km" : "–", bigR ? "największy: " + shortN(bigR) : "największy ośrodek"],
-        [favC ? flag(favC) + " " + cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
+        [favC ? cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
         [planned, "w planach"]
       ]
     : [
@@ -941,7 +699,7 @@ function renderStats() {
           }, 0),
           "szlaków w tym roku"
         ],
-        [favC ? flag(favC) + " " + cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
+        [favC ? cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
         [
           /* tylko w miejscach, w których byłeś albo które planujesz (wcześniej: cała baza) */
           R.reduce((a, r) => {
@@ -969,105 +727,197 @@ function renderStats() {
     cRest = cs.filter(c => !cCnt[c]);
   const cShow = cOpen ? cList.concat(cRest) : cList.length ? cList : cRest.slice(0, 5);
   const cCard = `<div class="card pgc">${cList.length ? "" : `<div class="sub">${W ? "Zaznacz ośrodki, a tu zobaczysz, ile już zaliczyłeś w każdym kraju." : "Zaznacz miejsca, a tu zobaczysz, ile już zaliczyłeś w każdym kraju."}</div>`}${cShow.map(c => bar(flag(c) + " " + esc(cname(c)), cCnt[c] || 0, allC[c])).join("")}${cOpen || cRest.length > (cList.length ? 0 : 5) ? `<button class="btn" id="pgmore" style="width:100%;margin-top:8px">${cOpen ? "Pokaż tylko moje kraje" : "Pokaż wszystkie kraje (" + cs.length + ")"}</button>` : ""}</div>`;
-  if (!com && pick === "cprog") rankCard = cCard;
-  $("stats").innerHTML = `
-    <div class="big">${cards.map(c => `<div class="card"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join("")}</div>
-    ${W ? `<div class="card"><h3>Sezony narciarskie</h3>${seBody()}</div>` : ""}
-    <div class="rkwrap"><div class="card rkhead"><h3>Rankingi</h3>${SBC && store && store.sb && !RO ? `<div class="seg" id="rkscope" style="margin-bottom:8px"><button data-s="m" class="${com ? "" : "on"}">Moje</button><button data-s="c" class="${com ? "on" : ""}">Społeczność</button></div>` : ""}${com && !W && (pick === "cv" || pick === "cp") ? `<div class="seg" id="rkkind" style="margin-bottom:8px"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>` : ""}<select class="sel" id="rkpick">${OP.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
-    ${rankCard}</div>
-    <!-- #PRZED-PUBLIKACJĄ: zweryfikować prawnie to miejsce i treść licencji (OSM/ODbL, OpenFreeMap, OpenMapTiles, Mapzen/AWS Terrain). Pełna lista w CLAUDE.md. Komentarz niewidoczny dla użytkowników. -->
-    <div class="small" style="margin:6px 4px 24px">Ośrodki: © współtwórcy OpenStreetMap / OpenSkiMap (licencja ODbL); długości tras bywają zaniżone tam, gdzie mapowanie jest niepełne. Szlaki letnie to ręcznie wybrana lista orientacyjna, czasy i trudność sprawdź w mapach turystycznych przed wyjściem.</div>
-    <div class="small" style="margin:-14px 4px 24px">Mapy: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--acctx)">współtwórcy OpenStreetMap</a> (ODbL), kafelki <a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:var(--acctx)">OpenFreeMap</a>, dane <a href="https://openmaptiles.org" target="_blank" rel="noopener" style="color:var(--acctx)">OpenMapTiles</a>, ukształtowanie terenu: Mapzen / AWS Terrain Tiles.</div>`;
-  {
-    const sm = $("semore");
-    if (sm)
-      sm.onclick = () => {
-        RKOPEN.seall = !RKOPEN.seall;
-        renderStats();
-      };
-  }
-  document.querySelectorAll("#stats .serow").forEach(
-    tr =>
-      (tr.onclick = () => {
-        const k = "se" + tr.dataset.s;
-        RKOPEN[k] = !RKOPEN[k];
-        renderStats();
-      })
-  );
-  document.querySelectorAll("#stats .senmap").forEach(
-    b =>
-      (b.onclick = () => {
-        const o = SE[b.dataset.s];
-        if (!o) return;
-        const items = routeOrder(R.filter(r => o.p[r.id]).map(r => ({ r, stays: o.p[r.id] })));
-        OUTF = new Set(items.map(i => i.r.id));
-        SEAROUTE = { set: OUTF, items };
-        show("mapa");
-        try {
-          renderAll();
-        } catch (e) {}
-        setTimeout(() => rtFit(items), 150);
-        toast(
-          seLab(+b.dataset.s) +
-            ": " +
-            items.length +
-            " " +
-            plur(items.length, "ośrodek", "ośrodki", "ośrodków") +
-            " w kolejności wizyt (Pokaż wszystko = reset)"
-        );
-      })
-  );
-  document.querySelectorAll("#stats .senimg").forEach(
-    b =>
-      (b.onclick = () => {
-        const o = periodOptions().find(x => x.v === "s" + b.dataset.s);
-        if (o) openShare("period", o);
-      })
-  );
-  {
-    const kd = $("rkkind");
-    if (kd)
-      kd.onclick = e => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        comKind[pick] = b.dataset.k;
-        renderStats();
-      };
-  }
-  $("rkpick").onchange = e => {
-    statRank[com ? ck : MODE] = e.target.value;
-    renderStats();
+  if (pick === "cprog") rankCard = cCard;
+  /* góry: zimą szczyt = sezon (wysokość: dni na nartach, bez dni liczba ośrodków), latem szczyt = rok (liczba szlaków, bez szlaków liczba miejsc) */
+  /* latem rysunek z odhaczonych tu szlaków (wysokość tylko jako kształt), bez napisów */
+  const mini = r => {
+    const v = visits[r.id] || {},
+      hs = Object.keys(v.done || {})
+        .filter(i => r.hikes[i] && !r.hikes[i].del)
+        .slice(0, 3)
+        .map(i => hikeHgt(r, r.hikes[i]) || 700);
+    return granSvg(hs.length ? hs : [700], { m: "s", W: 210, H: 210, top: 62, las: 1700, seed: [...r.id].reduce((q, c) => q + c.charCodeAt(0), 1) });
   };
-  {
-    const pm = $("pgmore");
-    if (pm)
-      pm.onclick = () => {
-        RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE];
-        renderStats();
+  const shown = $("v-statystyki").classList.contains("on");
+  if (!W && !HGT && shown) hgtLoad().then(() => renderStats());
+  const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`,
+    num = n => Math.round(n).toLocaleString("pl-PL"),
+    place = (r, lines) =>
+      `<button type="button" class="smt-card rkl" data-id="${esc(r.id)}">${W ? odcHtml(r) : `<span class="smt-pic">${mini(r)}</span>`}<b>${esc(r.n)}</b>${lines.map(l => `<small>${l}</small>`).join("")}</button>`;
+  const resortsTxt = n => `${n} ${plur(n, "ośrodek", "ośrodki", "ośrodków")}`,
+    placesTxt = n => `${n} ${plur(n, "miejsce", "miejsca", "miejsc")}`,
+    trailsTxt = n => `${n} ${plur(n, "szlak", "szlaki", "szlaków")}`,
+    daysTxt = n => `${n} ${plur(n, "dzień", "dni", "dni")}`;
+  let list = [],
+    YE = {},
+    noDate = 0;
+  if (W) {
+    const keys = Object.keys(SE)
+        .map(Number)
+        .sort((a, b) => a - b),
+      anyD = keys.some(k => SE[k].d > 0);
+    list = keys.map(k => {
+      const o = SE[k],
+        n = Object.keys(o.p).length,
+        sh = String(k).slice(2) + "/" + String(k + 1).slice(2),
+        head = o.d && anyD ? daysTxt(o.d) : resortsTxt(n);
+      return {
+        k,
+        lab: sh,
+        aria: "Sezon " + k + "/" + String(k + 1).slice(2),
+        val: anyD && o.d ? o.d : n,
+        peak: !anyD ? String(n) : o.d ? String(o.d) : n + " ośr.",
+        head,
+        sub: `<span>sezon</span> ${k}/${String(k + 1).slice(2)}`
       };
-  }
-  {
-    const mb = $("rkmore");
-    if (mb)
-      mb.onclick = () => {
-        RKOPEN[mb.dataset.k] = !RKOPEN[mb.dataset.k];
-        renderStats();
+    });
+  } else {
+    const yOf = k =>
+      YE[k] || (YE[k] = { p: {}, n: 0, km: 0 }); /* szlak z datą liczy się w roku z daty, bez daty tylko gdy wszystkie pobyty są z jednego roku */
+    R.forEach(r => {
+      const v = visits[r.id];
+      if (!v) return;
+      const ys = [...new Set((v.stays || []).map(x => x.y).filter(Boolean))];
+      if (isVis(r.id))
+        v.stays.forEach(x => {
+          if (!x.y) return;
+          const o = yOf(x.y);
+          o.p[r.id] = o.p[r.id] || 0;
+          o.km += +x.km || 0;
+        });
+      Object.keys(v.done || {}).forEach(i => {
+        if (!r.hikes[i] || r.hikes[i].del) return;
+        const d = v.hd && v.hd[i] ? [...new Set(hikeDates(v.hd[i]).map(x => x.slice(0, 4)))].filter(x => +x) : [],
+          at = d.length ? d : ys.length === 1 && v.stays.every(x => x.y === ys[0]) ? ys : [];
+        if (!at.length) noDate++;
+        at.forEach(y => {
+          const o = yOf(y);
+          o.p[r.id] = (o.p[r.id] || 0) + 1;
+          o.n++;
+        });
+      });
+    });
+    const keys = Object.keys(YE)
+        .map(Number)
+        .sort((a, b) => a - b),
+      anyT = keys.some(k => YE[k].n > 0);
+    list = keys.map(k => {
+      const o = YE[k],
+        n = Object.keys(o.p).length;
+      return {
+        k,
+        lab: String(k),
+        aria: "Rok " + k,
+        val: anyT ? o.n : n,
+        peak: String(anyT ? o.n : n),
+        head: anyT ? trailsTxt(o.n) : placesTxt(n),
+        sub: `<span>lato</span> ${k}`
       };
+    });
   }
-  {
-    const sc = $("rkscope");
-    if (sc)
-      sc.onclick = e => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        statScope = b.dataset.s;
-        try {
-          localStorage.setItem("sht_rks", statScope);
-        } catch (x) {}
-        renderStats();
-      };
+  const sel = list.some(x => x.k === STSEL[MODE]) ? STSEL[MODE] : list.length ? list[list.length - 1].k : null,
+    cur = list.find(x => x.k === sel),
+    per = cur ? periodOptions().find(x => x.v === (W ? "s" : "y") + sel) : null;
+  STM = { list, sel, SE, per };
+  let season = "";
+  if (cur && W) {
+    const o = SE[sel],
+      stays = Object.values(o.p).flat(),
+      both = stays.filter(x => +x.km > 0 && +x.d > 0),
+      perDay = both.length ? both.reduce((q, x) => q + +x.km, 0) / both.reduce((q, x) => q + +x.d, 0) : 0,
+      n = Object.keys(o.p).length,
+      pl = R.filter(r => o.p[r.id]).sort((a, b) => Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl"));
+    season = `<div class="smt-row">${cell(n, plur(n, "ośrodek", "ośrodki", "ośrodków"))}${cell(o.n, plur(o.n, "wyjazd", "wyjazdy", "wyjazdów"))}${o.km ? cell(num(o.km), "km") : ""}${perDay ? cell(num(perDay), "km dziennie") : ""}</div><div class="smt-grid">${pl
+      .map(r =>
+        place(
+          r,
+          o.p[r.id]
+            .slice()
+            .sort((a, b) => seMo(a) - seMo(b))
+            .flatMap(x => [(+x.m ? MONTHS[+x.m - 1] : x.y) + (+x.d ? " · " + daysTxt(+x.d) : ""), ...(+x.km ? [Math.round(+x.km) + " km"] : [])])
+        )
+      )
+      .join("")}</div><button type="button" class="btn pri senmap" data-s="${sel}">Pokaż na mapie (${pl.length})</button>`;
+  } else if (cur) {
+    const o = YE[sel],
+      n = Object.keys(o.p).length,
+      pl = R.filter(r => r.id in o.p).sort((a, b) => o.p[b.id] - o.p[a.id] || a.n.localeCompare(b.n, "pl"));
+    season = `<div class="smt-row">${cell(n, plur(n, "miejsce", "miejsca", "miejsc"))}${cell(o.n, plur(o.n, "szlak", "szlaki", "szlaków"))}${o.km ? cell(num(o.km), "km") : ""}</div><div class="smt-grid">${pl
+      .map(r => place(r, o.p[r.id] ? [trailsTxt(o.p[r.id])] : []))
+      .join("")}</div>`;
   }
+  const noYear = W ? seNoY : noDate,
+    mine = !!RKOPEN.mine,
+    view = $("v-statystyki"),
+    top = view.scrollTop;
+  $("stats").innerHTML =
+    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div><div class="smt-h"><b>${cur ? cur.head : "Brak sezonów"}</b>${cur ? `<span>${cur.sub}</span>` : ""}</div>${per ? `<button type="button" class="smt-share">${IC.ext}<span>Udostępnij</span></button>` : ""}</div>
+    ${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
+    <h2 class="st-t">Od początku</h2><div class="st-grid">${cards.map(c => cell(c[0], c[1])).join("")}</div>
+    <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
+  stMountain();
+  if (shown) odcFill($("stats"));
+  view.scrollTop = top;
+  renderRank();
 }
+/* przyciski w „Moje”: jeden nasłuch, dane z STM */
+$("stats").addEventListener("click", e => {
+  const hit = s => e.target.closest(s);
+  const k = hit("[data-sk]");
+  if (k) {
+    STSEL[MODE] = +k.dataset.sk;
+    renderStats();
+    return;
+  }
+  if (hit(".smt-share")) return void openShare("period", STM.per);
+  if (hit(".smt-add")) return void openQuickVisit();
+  if (hit(".st-fold")) {
+    RKOPEN.mine = !RKOPEN.mine;
+    renderStats();
+    return;
+  }
+  const more = hit("[data-rkmore]");
+  if (more) {
+    RKOPEN[more.dataset.rkmore] = !RKOPEN[more.dataset.rkmore];
+    renderStats();
+    return;
+  }
+  if (hit("#pgmore")) {
+    RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE];
+    renderStats();
+    return;
+  }
+  const sm = hit(".senmap");
+  if (sm) {
+    const o = STM.SE[sm.dataset.s];
+    if (!o) return;
+    const items = routeOrder(R.filter(r => o.p[r.id]).map(r => ({ r, stays: o.p[r.id] })));
+    OUTF = new Set(items.map(i => i.r.id));
+    SEAROUTE = { set: OUTF, items };
+    show("mapa");
+    try {
+      renderAll();
+    } catch (e) {}
+    setTimeout(() => rtFit(items), 150);
+    const s = +sm.dataset.s;
+    toast(
+      "Sezon " +
+        s +
+        "/" +
+        String(s + 1).slice(2) +
+        ": " +
+        items.length +
+        " " +
+        plur(items.length, "ośrodek", "ośrodki", "ośrodków") +
+        " w kolejności wizyt (Pokaż wszystko = reset)"
+    );
+  }
+});
+$("stats").addEventListener("change", e => {
+  if (e.target.id !== "rkpick") return;
+  statRank[MODE] = e.target.value;
+  renderStats();
+});
 
 /* ogólne zgłoszenie błędu lub pomysłu (trafia do tabeli suggestions, jak inne zgłoszenia) */
 function openBugReport() {

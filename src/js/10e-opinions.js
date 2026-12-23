@@ -54,6 +54,7 @@ async function loadRatings(force) {
     );
     RATE = out;
     RATEH = oh;
+    renderRank();
     renderList();
     if (curId) renderSheet();
   } catch (e) {}
@@ -63,19 +64,12 @@ let COMP = null,
   COMH = null,
   compT = 0;
 let COM = { w: null, s: null },
-  comT = { w: 0, s: 0 },
-  statScope = (() => {
-    try {
-      return localStorage.getItem("sht_rks") === "c" ? "c" : "m";
-    } catch (e) {
-      return "m";
-    }
-  })();
+  comT = { w: 0, s: 0 };
 let COMK = null;
 async function loadCommunity(force) {
   const md = MODE;
   if (!(SBC && store && store.sb)) return;
-  if (!force && COM[md] && Date.now() - comT[md] < 300000) return;
+  if (!force && Date.now() - comT[md] < 300000) return;
   comT[md] = Date.now();
   try {
     const r = await store.sb.rpc("get_community_stats", { md });
@@ -118,7 +112,7 @@ async function loadCommunity(force) {
       COMK = { err: 1 };
     }
   }
-  if (statScope === "c" && $("v-statystyki").classList.contains("on") && MODE === md) renderStats();
+  if (MODE === md) renderRank();
 }
 const rateOf = id => (RATE[MODE] || {})[id];
 const comN = id => (COMN[MODE] ? COMN[MODE][id] || 0 : (rateOf(id) || {}).n || 0);

@@ -61,9 +61,9 @@ KOSZTY = "show('wyjazdy');tripOpen='t-'+MODE;TRIPS.find(t=>t.id==tripOpen).share
 S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("mapa", "show('mapa')"), ("filtry", "show('mapa');openMapFilters()"),
     ("lista", "show('lista')"), ("lista-filtry", "show('lista');$('fextra').style.display=='none'&&$('fmore').click()"),
-    ("ranking", "show('ranking')"), ("staty", "show('statystyki')"), ("staty2", "show('statystyki');$('v-statystyki').scrollTop=1000"),
-    ("staty-spol", "show('statystyki');statScope='c';renderStats();loadCommunity(true)"),
-    ("wyjazdy", "statScope='m';show('wyjazdy');tripOpen=null;renderTrips()"), ("wyjazd", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips()"),
+    ("ranking", "show('ranking');$('v-ranking').scrollTop=0"), ("ranking2", "$('v-ranking').scrollTop=700"), ("staty", "stTierEdit=false;show('statystyki');$('v-statystyki').scrollTop=0"), ("staty2", "show('statystyki');$('v-statystyki').scrollTop=600"), ("staty3", "$('v-statystyki').scrollTop=1300"),
+    ("staty-tier", "show('statystyki');stTierEdit=true;renderTiers();$('tiers').scrollIntoView()"),
+    ("wyjazdy", "show('wyjazdy');tripOpen=null;renderTrips()"), ("wyjazd", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips()"),
     ("wyjazd2", "$('v-wyjazdy').scrollTop=700"), ("wyjazd3", "$('v-wyjazdy').scrollTop=1500"), ("wyjazd4", "$('v-wyjazdy').scrollTop=2300"),
     ("wyjazd-prop", "$('v-wyjazdy').scrollTop=0;document.querySelector('.pday.t0 .pitb').click()"), ("wyjazd-cel", "show('wyjazdy');tripOpen='t-'+MODE;cmOpen.clear();renderTrips();$('v-wyjazdy').scrollTop=0;document.querySelector('.pday .pitb').click()"), ("wyjazd-edycja", "cmOpen.clear();openTripEdit(TRIPS.find(t=>t.id=='t-'+MODE))"), ("wyjazd-dzien", "openTripAdd(TRIPS.find(t=>t.id=='t-'+MODE),1)"),
     ("okladka", "openTripCover(TRIPS.find(t=>t.id=='t-'+MODE))"),

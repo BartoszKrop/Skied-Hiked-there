@@ -179,6 +179,8 @@ function trSegIt(s) {
   if ((m = s.match(/^(ośrodków|miejsc) z (\d+)$/))) return (m[1] === "miejsc" ? "luoghi" : "comprensori") + " su " + m[2];
   if ((m = s.match(/^(\d+) z (\d+) ośrodków$/))) return m[1] + " su " + m[2] + " comprensori";
   if ((m = s.match(/^(\d+) km tras$/))) return m[1] + " km di piste";
+  if ((m = s.match(/^(\d+) ośr\.$/))) return m[1] + " compr.";
+  if ((m = s.match(/^Trasa (\d.*)$/))) return "Pista " + m[1];
   if ((m = s.match(/^(\d+) (ośrodek|ośrodki|ośrodków)$/))) return m[1] + " " + pl(+m[1], "comprensorio", "comprensori");
   if ((m = s.match(/^(\d+) z 5$/))) return m[1] + " su 5";
   if ((m = s.match(/^[Pp]riorytet (\d)$/))) return "Priorità " + m[1];
@@ -299,6 +301,8 @@ function trSeg(s) {
     return en ? (m[1] === "miejsc" ? "places" : "resorts") + " of " + m[2] : (m[1] === "miejsc" ? "Orte" : "Skigebiete") + " von " + m[2];
   if ((m = s.match(/^(\d+) z (\d+) ośrodków$/))) return m[1] + (en ? " of " + m[2] + " resorts" : " von " + m[2] + " Skigebieten");
   if ((m = s.match(/^(\d+) km tras$/))) return m[1] + (en ? " km of runs" : " km Pisten");
+  if ((m = s.match(/^(\d+) ośr\.$/))) return m[1] + (en ? " res." : " Geb.");
+  if ((m = s.match(/^Trasa (\d.*)$/))) return (en ? "Run " : "Piste ") + m[1];
   if ((m = s.match(/^(\d+) (ośrodek|ośrodki|ośrodków)$/))) return m[1] + " " + pl(+m[1], "resort", "resorts", "Skigebiet", "Skigebiete");
   if ((m = s.match(/^(\d+) z 5$/))) return m[1] + (en ? " of 5" : " von 5");
   if ((m = s.match(/^[Pp]riorytet (\d)$/))) return (en ? "Priority " : "Priorität ") + m[1];

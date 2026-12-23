@@ -89,6 +89,7 @@ function show(t) {
   if (document.body.classList.contains("wide") && t === "lista") t = "mapa";
   if (t === "grupy") {
     statRank.w = "groups";
+    RKOPEN.mine = true;
     t = "statystyki";
     if (MODE === "w") renderStats();
   }
@@ -116,6 +117,8 @@ function show(t) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
+  if (t === "ranking") renderRank();
+  if (t === "statystyki") renderStats(); // rysunki miejsc dociągają się dopiero na otwartym ekranie
   if (window.__hc) window.__hc();
   if (show._dir) {
     const vw = $("v-" + t);

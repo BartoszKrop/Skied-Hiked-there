@@ -823,6 +823,7 @@ async function loadFriendsData() {
     if (d) nf[f] = { visits: migrate(cloneJ(d.visits)), hvisits: migrate(cloneJ(d.hvisits)) };
   });
   FRD = nf;
+  renderRank();
   try {
     mapRefresh();
   } catch (e) {}

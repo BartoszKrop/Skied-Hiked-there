@@ -351,17 +351,14 @@ const TOUR = [
   },
   { v: "statystyki", s: '#nav button[data-t="staty"]', t: "Staty", x: "Podsumowanie Twoich miejsc, krajów i szlaków oraz rankingi tego, co zaznaczyłeś." },
   {
-    v: "statystyki",
+    v: "ranking",
     cond: () => SBC && store && store.sb && !RO,
-    s: "#v-statystyki #rkscope",
-    pre: () => {
-      const e = document.querySelector("#v-statystyki #rkscope");
-      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
-    },
+    s: "#comrank .rks-kinds",
     t: "Ranking społeczności",
     x: () =>
-      "Przełącznik na Społeczność pokazuje rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane." +
-      (MODE === "s" ? " Latem jest tam nawet ranking szarlotek ze schronisk." : "")
+      MODE === "s"
+        ? "Rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane. Latem jest tam nawet ranking szarlotek ze schronisk."
+        : "Rankingi wszystkich użytkowników: gdzie ludzie najczęściej byli, gdzie chcą jechać i co jest najwyżej oceniane."
   },
   {
     only: "w",

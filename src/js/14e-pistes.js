@@ -180,7 +180,7 @@ function psShare(F) {
 }
 /* ulubione trasy (przytrzymanie albo serce w dymku) i polecane: ile kont ma daną trasę w ulubionych (`social22.sql`) */
 const PS_CC = ["AT", "CH", "FR", "IT", "DE", "SI", "LI", "PL"]; /* jak ALPS w tools/pistes.py */
-const PSF = { n: {}, at: 0 };
+const PSF = { n: {}, at: 0, p: null, done: false };
 const psKeyFilter = L => ["in", ["coalesce", ["get", "k"], ""], ["literal", L]];
 const PS_COL = ["#2fae66", "#2b72e0", "#e0392f", "#1c2430"];
 /* po 3 najczęściej wybierane trasy każdego ośrodka w każdym kolorze (bez zielonych) */
@@ -202,15 +202,20 @@ function psMarks() {
   const f = psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])]);
   ["ps-fc", "ps-fav"].forEach(l => ML.setFilter(l, f));
 }
-async function psCounts() {
-  if (!SBC || !store.sb || Date.now() - PSF.at < 300000) return;
+/* zwraca tę samą obietnicę przez 5 minut; done = liczby są już pobrane (ranking „Trasy” czeka na nie) */
+function psCounts() {
+  if (!SBC || !store.sb) return Promise.resolve();
+  if (PSF.p && Date.now() - PSF.at < 300000) return PSF.p;
   PSF.at = Date.now();
-  try {
-    const r = await store.sb.rpc("get_run_favs");
-    if (r.error) throw r.error;
-    PSF.n = r.data || {};
-  } catch (e) {}
-  psMarks();
+  return (PSF.p = (async () => {
+    try {
+      const r = await store.sb.rpc("get_run_favs");
+      if (r.error) throw r.error;
+      PSF.n = r.data || {};
+    } catch (e) {}
+    PSF.done = true;
+    psMarks();
+  })());
 }
 /* serce można dać tylko w ośrodku z „byłem” (to samo sprawdza `get_run_favs`) */
 const psResort = k => R.find(r => r.id.slice(0, 8) === k.split("|")[0]);

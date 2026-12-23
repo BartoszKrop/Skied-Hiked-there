@@ -84,3 +84,7 @@
 ## Powrót do ustawień (v885)
 - Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie, rozwinięte sekcje), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
 - Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (popstate w `10g`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.
+
+## Staty (v897, CSS „Staty: góry sezonów, tier lista zwinięta, podium i ranking”)
+- „Moje”: góry sezonów zamiast tabeli „Sezony narciarskie”; „Rankingi”: podium z trzech szczytów, pod nim lista 4+. Jeden pełny przycisk („Pokaż na mapie”, w pustym widoku „Dodaj wizytę”). Bez emoji na kafelku ulubionego kraju.
+- Szczegóły działania: `statystyki.md`.
