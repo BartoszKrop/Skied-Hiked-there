@@ -67,6 +67,12 @@
 
 - Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (`detAlways()` = false) i „Odwiedzone kraje: barwa flagi / flaga” (`cmMode()` = solid).
 
+## Rozwijane panele, menu i listy wyboru (v907)
+- **Lista działań `.acl` / `.aci`**: wiersz min. 50 px z ikoną z lewej, napisem i ewentualnie `small`/strzałką; groźne na końcu i czerwone (`.bad`). Tak wyglądają: działania w rozwiniętym celu dnia, pod planem wyjazdu, „Dzień N”, Pakowanie, menu ⋮ karty miejsca i szlaku (`#nickpop`). Nowe menu rób z tych klas, bez samotnych ikon i stosu przycisków.
+- **Lista wyboru**: każdy `select.sel` dostaje nakładkę `ddEnh` (`10c-widgets`): zamknięta ma 44 px i nigdy nie ucina napisu (zawija; krótsza wersja napisu w `data-short`), w menu pozycje po 44 px, wybrana z ptaszkiem. W wierszu `.aci` jest bez ramki, wartość z prawej, działa dotyk w cały wiersz. Nie zmniejszaj `.ddb` lokalnie. Wyjątek: strzałka „Więcej rankingów” (`#rkx`) używa systemowej listy.
+- **Rozwinięty cel dnia** (`panel()` w `16b`, `.pitx`): na całą szerokość dnia (`--pr` = szerokość ikon z prawej), kolejno: fakty, „Za”/„Przeciw”, komentarze, działania.
+- Strzałka zwijanych sekcji: w dół = zwinięte, w górę = rozwinięte.
+
 ## Dolny pasek, zakładki, plus (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
 - Nagłówek jest taki sam na wszystkich zakładkach: Skied/Hiked there, powiadomienia `#bell`, Znajomi `#frbtn`, zębatka `#acct`. Znajomi otwierają się z własnym wpisem w historii (`openFriends`): „wstecz” i drugie stuknięcie wracają na poprzedni ekran, w dolnym pasku nic nie jest wtedy zaznaczone.
 - Pasek: Mapa, Plany, Tier lista (`tier`), Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.

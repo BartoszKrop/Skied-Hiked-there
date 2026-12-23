@@ -49,6 +49,8 @@ function ddEnh(sel) {
   if (sel.style.fontSize) b.style.fontSize = sel.style.fontSize;
   if (sel.style.minHeight) b.style.minHeight = sel.style.minHeight;
   sel.style.display = "none";
+  const ro = sel.closest(".aci");
+  if (ro) ro.onclick = e => (e.stopPropagation(), b.click()); // lista w wierszu działań: dotyk w cały wiersz
   sel.after(w);
   w.append(b, m);
   const lab = () => {
@@ -65,6 +67,7 @@ function ddEnh(sel) {
       const sp = document.createElement("span");
       sp.textContent = o.text;
       it.append(sp);
+      if (i === sel.selectedIndex) it.insertAdjacentHTML("beforeend", IC.check);
       it.onclick = e => {
         e.stopPropagation();
         sel.selectedIndex = i;
@@ -84,11 +87,11 @@ function ddEnh(sel) {
     m._w = w;
     document.body.append(m);
     m.style.display = "block";
-    const cap = sel.dataset.az != null ? 220 : 280,
+    const cap = Math.min(380, innerHeight * 0.55),
       h = Math.min(m.scrollHeight, cap),
       below = innerHeight - r.bottom - 10,
       up = below < h && r.top > below;
-    m.style.maxHeight = Math.max(120, Math.min(cap, up ? r.top - 10 : below)) + "px";
+    m.style.maxHeight = Math.max(144, Math.min(cap, up ? r.top - 10 : below)) + "px";
     m.style.minWidth = r.width + "px";
     m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px";
     m.style[up ? "bottom" : "top"] = up ? innerHeight - r.top + 4 + "px" : r.bottom + 4 + "px";

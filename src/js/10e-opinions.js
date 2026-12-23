@@ -129,7 +129,7 @@ function opinionsHtml(id) {
     nAll = base.length + frs.length,
     sel =
       base.length > 1
-        ? `<select id="opsort" style="font:inherit;font-size:var(--t13);padding:2px 4px;border-radius:var(--r1);background:var(--bg2);color:var(--text);border:1px solid rgba(255,255,255,.2)"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>`
+        ? `<select id="opsort" class="sel"><option value="likes"${OPS.sort === "likes" ? " selected" : ""}>Najpopularniejsze</option><option value="new"${OPS.sort === "new" ? " selected" : ""}>Najnowsze</option></select>`
         : "",
     head = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px"><span class="small" style="font-weight:700">Wszyscy${nAll ? " (" + nAll + ")" : ""}</span>${sel}</div>`;
   if (!nAll) return `<div>${head}<div class="small">${rateOf(id) ? "Brak opinii z tekstem." : "Jeszcze nikt nie dodał opinii."}</div></div>`;

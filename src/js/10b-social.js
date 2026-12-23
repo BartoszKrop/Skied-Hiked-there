@@ -457,8 +457,7 @@ function inboxCard() {
   const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
     nw = notes.filter(n => !n.read),
     old = notes.filter(n => n.read);
-  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><button type="button" class="btn sm${cat ? " pri" : ""}" id="nflt" aria-expanded="${!!SOC.fo}">${cat ? NCAT[cat][0] : "Filtr"} ▾</button></div>
-    <div class="ncats" style="display:${SOC.fo ? "flex" : "none"};gap:6px;flex-wrap:wrap;margin:8px 0 4px">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<button class="btn sm${k === cat ? " pri" : ""}" data-nc="${k}">${l}</button>`).join("")}</div>
+  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
     ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">
@@ -479,18 +478,6 @@ function inboxCard() {
 function bindInbox() {
   const cl = $("lclose");
   if (cl) cl.onclick = closeAccount;
-  document.querySelectorAll("#acctov .ncats [data-nc]").forEach(
-    b =>
-      (b.onclick = () => {
-        SOC.cat = b.dataset.nc;
-        SOC.fo = false;
-        const ov = $("acctov");
-        if (ov) {
-          ov.innerHTML = inboxCard();
-          bindInbox();
-        }
-      })
-  );
   const again = () => {
     const ov = $("acctov");
     if (!ov) return;
@@ -501,14 +488,10 @@ function bindInbox() {
     const n = ov.querySelector(".card");
     if (n) n.scrollTop = st;
   };
-  {
-    const fb = $("nflt");
-    if (fb)
-      fb.onclick = () => {
-        SOC.fo = !SOC.fo;
-        again();
-      };
-  }
+  $("nflt").onchange = e => {
+    SOC.cat = e.target.value;
+    again();
+  };
   document.querySelectorAll("#acctov .fra,#acctov .frd").forEach(
     b =>
       (b.onclick = async () => {
@@ -583,7 +566,6 @@ async function openInbox() {
   SETBK = null;
   SOC.ov = "inbox";
   SOC.ex = null;
-  SOC.fo = false;
   SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
   const ov = ovBox();
   ov.innerHTML = inboxCard();

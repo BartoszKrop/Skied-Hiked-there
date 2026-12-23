@@ -123,14 +123,24 @@ function renderTrips() {
       isNew = t.shared && it.by && it.by !== me && it.at && it.at > tripPrev,
       last = !it.day && cm.length ? cm[cm.length - 1] : null,
       sub = last ? `${pn(last.u)}: „${esc(last.t)}”` : esc(facts(it, r, h)),
-      vote = (d, n) =>
-        `<button class="tvote${my === d ? " on" : ""}" data-ti="${idx}" data-v="${d}" aria-pressed="${my === d}" aria-label="${tr(d > 0 ? "Za" : "Przeciw")}: ${n}">${d > 0 ? IC.up : IC.down}${n || ""}</button>`,
-      q = it.custom ? it.n : it.m === "w" ? it.n + " ośrodek narciarski" : it.n + " " + (r ? r.n : "") + " szlak";
-    return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${
-      on
-        ? `<div class="pitx">${it.day && t.from && r && r.y != null ? `<div class="hwx" data-ti="${idx}"></div>` : ""}${last ? `<div class="pfx">${esc(facts(it, r, h))}</div>` : ""}${it.by ? `<div class="pfx"><span>${tr("dodał(a)")}</span> ${pn(it.by)}</div>` : ""}${cm.map((c, ci) => `<div class="pcom"><span><b>${pn(c.u)}</b> ${esc(c.t)}</span>${c.u === (me || "ja") ? `<button class="tcdel" data-ti="${idx}" data-c="${ci}" aria-label="Usuń komentarz">✕</button>` : ""}</div>`).join("")}${shared || cm.length ? `<div class="pcin"><input class="lin tcin" data-ti="${idx}" maxlength="300" placeholder="Napisz komentarz…"><button class="btn tcsend" data-ti="${idx}">Wyślij</button></div>` : ""}<div class="pact"><select class="sel tdaysel" data-ti="${idx}" aria-label="Wybierz dzień"><option value="0">${it.day ? "Do ustalenia" : "Wybierz dzień"}</option>${Array.from({ length: D }, (_, k) => `<option value="${k + 1}" ${it.day === k + 1 ? "selected" : ""}>${dayName(k + 1)}</option>`).join("")}</select>${shared ? (it.day ? vote(1, v.up) : "") + vote(-1, v.dn) : ""}<a class="pic" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}" title="Szukaj w Google" aria-label="Szukaj w Google">${IC.srch}</a><button class="pic bad tdx" data-ti="${idx}" title="Usuń z wyjazdu" aria-label="Usuń z wyjazdu">${IC.trash}</button></div></div>`
-        : ""
-    }</div>`;
+      vote = (d, n, full) =>
+        `<button type="button" class="tvote${my === d ? " on" : ""}" data-ti="${idx}" data-v="${d}" aria-pressed="${my === d}" aria-label="${tr(d > 0 ? "Za" : "Przeciw")}: ${n}">${d > 0 ? IC.up : IC.down}${full ? `<span>${d > 0 ? "Za" : "Przeciw"}</span>` : ""}${n ? `<b>${n}</b>` : ""}</button>`,
+      q = it.custom ? it.n : it.m === "w" ? it.n + " ośrodek narciarski" : it.n + " " + (r ? r.n : "") + " szlak",
+      day = d => dayDate(t.from, d) || tr("Dzień") + " " + d;
+    /* panel: fakty, głosy, komentarze, a na dole działania (.acl): dzień, Google, usunięcie */
+    const panel = () =>
+      `<div class="pitx"><div class="pxi">${it.day && t.from && r && r.y != null ? `<div class="hwx" data-ti="${idx}"></div>` : ""}${last ? `<div>${esc(facts(it, r, h))}</div>` : ""}${it.by ? `<div><span>${tr("dodał(a)")}</span> ${pn(it.by)}</div>` : ""}</div>${
+        shared ? `<div class="pxv">${vote(1, v.up, 1)}${vote(-1, v.dn, 1)}</div>` : ""
+      }${
+        shared || cm.length
+          ? `<div class="pxc">${cm.map((c, ci) => `<div class="pcom"><span><b>${pn(c.u)}</b> ${esc(c.t)}</span>${c.u === (me || "ja") ? `<button type="button" class="tcdel" data-ti="${idx}" data-c="${ci}" aria-label="Usuń komentarz">${IC.plus}</button>` : ""}</div>`).join("")}<div class="pcin"><input class="lin tcin" data-ti="${idx}" maxlength="300" placeholder="Napisz komentarz…" aria-label="Napisz komentarz…"><button type="button" class="btn tcsend" data-ti="${idx}">Wyślij</button></div></div>`
+          : ""
+      }<div class="acl">${
+        D
+          ? `<div class="aci">${IC.cal}<span>Dzień</span><select class="sel tdaysel" data-ti="${idx}" aria-label="Wybierz dzień"><option value="0">${it.day ? "Do ustalenia" : "Wybierz dzień"}</option>${Array.from({ length: D }, (_, k) => `<option value="${k + 1}" data-short="${esc(day(k + 1))}" ${it.day === k + 1 ? "selected" : ""}>${dayName(k + 1)}</option>`).join("")}</select></div>`
+          : ""
+      }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a><button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
+    return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length && !on ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day && !on ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${on ? panel() : ""}</div>`;
   };
   const body = Array.from({ length: D }, (_, k) => {
     const d = k + 1,
@@ -143,7 +153,10 @@ function renderTrips() {
       add = tr(W ? "Inny ośrodek tego dnia" : "Dodaj do dnia");
     let far = 0;
     for (let i = 1; i < pl.length; i++) far = Math.max(far, km2(pl[i - 1], pl[i]));
-    return `<div class="pday" data-d="${d}"><div class="pdnr" data-nt><b>${iso ? +iso.slice(8) : d}</b><small>${iso ? new Date(iso + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short" }) : tr("dzień")}</small></div><div class="pdc">${its.map(z => row(z.it, z.idx)).join("")}${W || note || tnOpen === t.id + "|" + d ? `<textarea class="tdn" data-d="${d}" rows="1" maxlength="600" placeholder="Dodaj notatkę" aria-label="Notatka">${esc(note)}</textarea>` : ""}${!W && !its.length && pick < 0 ? `<button class="plnk tdaddb" data-d="${d}">Dodaj szlak</button>` : ""}${far > 40 ? `<div class="pwarn">${IC.warn} ${tr("Miejsca oddalone o ok. " + Math.round(far) + " km")}</div>` : ""}${wx && wx.y != null && iso ? `<div class="twx" data-d="${d}" data-y="${wx.y}" data-x="${wx.x}"></div>` : ""}</div>${pick >= 0 ? `<button class="btn pput" data-d="${d}">Wstaw tutaj</button>` : `${outForDay(t, d) ? outDayBtn(t, d) : ""}${W || its.length ? `<button class="pic tdaddb" data-d="${d}" title="${add}" aria-label="${add}">${IC.plus}</button>` : ""}`}</div>`;
+    const od = outForDay(t, d),
+      plus = W || its.length,
+      gap = pick >= 0 ? 0 : 54 * (!!od + !!plus); /* ikony z prawej: rozwinięty panel wchodzi pod nie na całą szerokość */
+    return `<div class="pday" data-d="${d}" style="--pr:${gap}px"><div class="pdnr" data-nt><b>${iso ? +iso.slice(8) : d}</b><small>${iso ? new Date(iso + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short" }) : tr("dzień")}</small></div><div class="pdc">${its.map(z => row(z.it, z.idx)).join("")}${W || note || tnOpen === t.id + "|" + d ? `<textarea class="tdn" data-d="${d}" rows="1" maxlength="600" placeholder="Dodaj notatkę" aria-label="Notatka">${esc(note)}</textarea>` : ""}${!W && !its.length && pick < 0 ? `<button class="plnk tdaddb" data-d="${d}">Dodaj szlak</button>` : ""}${far > 40 ? `<div class="pwarn">${IC.warn} ${tr("Miejsca oddalone o ok. " + Math.round(far) + " km")}</div>` : ""}${wx && wx.y != null && iso ? `<div class="twx" data-d="${d}" data-y="${wx.y}" data-x="${wx.x}"></div>` : ""}</div>${pick >= 0 ? `<button class="btn pput" data-d="${d}">Wstaw tutaj</button>` : `${od ? outDayBtn(t, d) : ""}${plus ? `<button class="pic tdaddb" data-d="${d}" title="${add}" aria-label="${add}">${IC.plus}</button>` : ""}`}</div>`;
   }).join("");
   const props = t.items
       .map((it, idx) => ({ it, idx }))
@@ -302,7 +315,7 @@ function renderTrips() {
           (c.fd ? " z " + new Date(c.fd + "T12:00:00").toLocaleDateString(LOC(), { day: "numeric", month: "numeric" }) : "")
         : "";
     const tx = `<b>${esc(c.w)}</b>${shared ? `<small>${c.by === me ? tr("Ty") : "@" + esc(c.by)}, ${!who ? tr("po równo") : tr("dla") + " " + (who.length > 1 ? who.length + " " + tr("osób") : "@" + esc(who[0]))}${ex ? '<i class="cxch"></i>' : ""}</small>` : ""}`;
-    return `${mine ? `<div class="swr"><div class="swa"><button class="swb tced" data-c="${esc(c.id)}">Edytuj</button><button class="swb bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}<div class="kzi kzx${mine ? " swc" : ""}" data-id="${esc(c.id)}"${ex ? " data-ex=1" : ""}>${shared ? av(c.by) : ""}${ex ? `<button type="button" class="kzm" aria-expanded="false">${tx}</button>` : `<div class="kzm">${tx}</div>`}<span class="kzv">${cAmt(c)}</span>${ex ? `<div class="kzo">${fc && cvv != null ? `<div>≈ ${dm(cvv)}${rate}</div>` : ""}${shared && who ? `<div class="kzw">${who.map(x => chip(x, c.sh && money(c.sh[x], cu))).join("")}</div>` : ""}${mine ? `<div class="kzb2"><button class="plnk tced" data-c="${esc(c.id)}">Edytuj</button><button class="plnk bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}</div>` : ""}</div>${mine ? "</div>" : ""}`;
+    return `${mine ? `<div class="swr"><div class="swa"><button class="swb tced" data-c="${esc(c.id)}">Edytuj</button><button class="swb bad tcdl" data-c="${esc(c.id)}">Usuń</button></div>` : ""}<div class="kzi kzx${mine ? " swc" : ""}" data-id="${esc(c.id)}"${ex ? " data-ex=1" : ""}>${shared ? av(c.by) : ""}${ex ? `<button type="button" class="kzm" aria-expanded="false">${tx}</button>` : `<div class="kzm">${tx}</div>`}<span class="kzv">${cAmt(c)}</span>${ex ? `<div class="kzo">${fc && cvv != null ? `<div>≈ ${dm(cvv)}${rate}</div>` : ""}${shared && who ? `<div class="kzw">${who.map(x => chip(x, c.sh && money(c.sh[x], cu))).join("")}</div>` : ""}${mine ? `<div class="kzb2"><button class="plnk tced" data-c="${esc(c.id)}">${IC.edit}<span>Edytuj</span></button><button class="plnk bad tcdl" data-c="${esc(c.id)}">${IC.trash}<span>Usuń</span></button></div>` : ""}</div>` : ""}</div>${mine ? "</div>" : ""}`;
   };
   const csorted = t.costs
     .map((c, i) => [c, i])
@@ -397,10 +410,8 @@ function renderTrips() {
       const auto = tripAuto(),
         man = actGet() === t.id,
         on = man || (auto && auto.id === t.id);
-      return `<button class="btn" id="tics" style="width:100%;margin-top:14px">${IC.cal} <span>Kalendarz</span></button><div class="tcur">${man ? '<button class="btn tcurb on" id="tact">✓ Obecny wyjazd · Wyłącz</button>' : on ? '<button class="btn tcurb on" disabled>✓ Obecny wyjazd</button>' : '<button class="btn tcurb" id="tact">Ustaw obecny wyjazd</button>'}</div>`;
-    })()}
-    ${!RO ? `<button class="btn" id="tfin" style="width:100%;margin:10px 0 6px">${IC.flag} ${esc(tr(finBtnText(t)))}</button>` : ""}
-    <button class="tdelall" id="tdelall" style="margin-top:4px"></button></div></div>`;
+      return `<div class="acl"><button type="button" class="aci" id="tics">${IC.cal}<span>Kalendarz</span></button><button type="button" class="aci tcur${on ? " on" : ""}"${man || !on ? ' id="tact"' : " disabled"}>${IC.check}<span>${on ? "Obecny wyjazd" : "Ustaw obecny wyjazd"}</span>${man ? "<small>Wyłącz</small>" : ""}</button>${RO ? "" : `<button type="button" class="aci" id="tfin">${IC.flag}<span>${esc(tr(finBtnText(t)))}</span></button>`}<button type="button" class="aci bad" id="tdelall">${IC.trash}<span></span></button></div>`;
+    })()}</div></div>`;
   const rr = anc => {
     window.__rrT = Date.now();
     const sc = $("v-wyjazdy"),
@@ -526,6 +537,12 @@ function renderTrips() {
         it.cm.push({ u: me || "ja", t: tx, at: Date.now() });
         tripSave();
         rr();
+      })
+  );
+  box.querySelectorAll(".tcin").forEach(
+    a =>
+      (a.onkeydown = e => {
+        if (e.key === "Enter") a.nextElementSibling.click();
       })
   );
   box.querySelectorAll(".tcdel").forEach(
@@ -961,7 +978,7 @@ function renderTrips() {
     const sb = $("tshare");
     if (sb) sb.onclick = () => openTripShare(t);
   }
-  $("tdelall").textContent = t.shared && t.owner !== store.uid ? "Opuść wyjazd" : "Usuń cały wyjazd";
+  $("tdelall").lastChild.textContent = t.shared && t.owner !== store.uid ? "Opuść wyjazd" : "Usuń cały wyjazd";
   $("tdelall").onclick = async () => {
     if (
       !(await appCode(

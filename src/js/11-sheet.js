@@ -149,7 +149,7 @@ function stageRangeHtml(r, sec) {
     plan = L.filter(x => v && v.hp && v.hp[x.i] && !(v.done && v.done[x.i])).length;
   const opts = (key, sel) => L.map((x, k) => `<option value="${k}"${k === sel ? " selected" : ""}>${x.n} · ${esc(key === "a" ? x.a : x.b)}</option>`).join("");
   return `<div class="stgr" data-sec="${esc(sec)}"><div class="stgt"><b>Zakres etapów</b><span class="small">${done ? done + " z " + L.length + " zrobione" : "Zaznacz naraz wiele etapów"}${plan ? " · " + plan + " planowane" : ""}</span></div>
-    <div class="stgs"><label><span class="small">Od etapu</span><select class="stga" onchange="stageSet(this,'a')">${opts("a", st.a)}</select></label><label><span class="small">Do etapu</span><select class="stgb" onchange="stageSet(this,'b')">${opts("b", st.b)}</select></label></div>
+    <div class="stgs"><label><span class="small">Od etapu</span><select class="sel stga" onchange="stageSet(this,'a')">${opts("a", st.a)}</select></label><label><span class="small">Do etapu</span><select class="sel stgb" onchange="stageSet(this,'b')">${opts("b", st.b)}</select></label></div>
     <div class="stgbt"><button type="button" class="btn sm" onclick="stageApply(this,'v')">✓ Byłem</button><button type="button" class="btn sm" onclick="stageApply(this,'p')">◷ Planuję</button><button type="button" class="btn sm" onclick="stageApply(this,'x')">Odznacz</button></div></div>`;
 }
 function stageSet(el, k) {
@@ -721,7 +721,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ${IC.ne}</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
+        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect(),
           w = p.offsetWidth;
@@ -833,8 +833,8 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = SBC && store.sb;
-        p.innerHTML = `<button data-a="t">${IC.plus} Dodaj do wyjazdu</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd lub poprawkę</button>` : ""}${canRep && store.admin ? `<button data-a="f">${IC.edit} Edytuj szlak (admin)</button><button data-a="d">${IC.trash} Usuń szlak (admin)</button>` : ""}`;
-        p.style.display = "block";
+        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}`;
+        p.style.display = "flex";
         const bb = b.getBoundingClientRect(),
           w = p.offsetWidth;
         p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px";

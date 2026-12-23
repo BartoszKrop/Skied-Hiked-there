@@ -502,9 +502,8 @@ function openTripAdd(t, day0) {
     o = day0 && outDayBtn(t, day0),
     note = day0 && !W && !(t.dn || {})[day0];
   ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>${day0 ? tr("Dzień") + " " + day0 + (iso ? ", " + dayDate(t.from, day0) : "") : tr("Dodaj cel")}</h3>${iso && r && r.y != null ? `<div class="twx" data-d="${day0}" data-y="${r.y}" data-x="${r.x}" style="margin:-4px 0 10px"></div>` : ""}
-    <button class="btn pri" id="tapk" style="width:100%;margin-bottom:8px">${W ? IC.mtn : IC.foot} <span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button>
-    <button class="btn" id="taot" style="width:100%;margin-bottom:8px">＋ Dodaj inne</button>${note ? `<button class="btn" id="tanote" style="width:100%;margin-bottom:8px">${IC.note} <span>Dodaj notatkę</span></button>` : ""}${o ? `<button class="btn" id="taout" style="width:100%;margin-bottom:8px">${IC.users} <span>Wyjście publiczne</span></button>` : ""}
-    <button class="btn" id="lclose" style="width:100%;margin-top:4px">Zamknij</button></div>`;
+    <div class="acl"><button type="button" class="aci" id="tapk">${W ? IC.mtn : IC.foot}<span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button><button type="button" class="aci" id="taot">${IC.plus}<span>Dodaj inne</span></button>${note ? `<button type="button" class="aci" id="tanote">${IC.note}<span>Dodaj notatkę</span></button>` : ""}${o ? `<button type="button" class="aci" id="taout">${IC.users}<span>Wyjście publiczne</span></button>` : ""}</div>
+    <button class="btn" id="lclose" style="width:100%;margin-top:14px">Zamknij</button></div>`;
   document.querySelectorAll("#acctov .twx").forEach(e => tripWx(e, t, 1));
   $("lclose").onclick = closeAccount;
   $("tapk").onclick = () => openTripPicker(t, "", day0);

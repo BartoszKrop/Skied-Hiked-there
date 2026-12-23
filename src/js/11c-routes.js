@@ -452,7 +452,7 @@ function rtWent(r, t, pts) {
   rtFrame(
     "Gdzie byłeś?",
     "Odznacz to, czego nie udało się dojść",
-    `<div class="rtdate"><label>Rok<select id="rty">${Array.from({ length: 30 }, (_, i) => `<option>${y - i}</option>`).join("")}</select></label><label>Miesiąc (opcjonalnie)<select id="rtm"><option value="">–</option>${"Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień"
+    `<div class="rtdate"><label>Rok<select class="sel" id="rty">${Array.from({ length: 30 }, (_, i) => `<option>${y - i}</option>`).join("")}</select></label><label>Miesiąc (opcjonalnie)<select class="sel" id="rtm"><option value="">–</option>${"Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień"
       .split(" ")
       .map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`)
       .join("")}</select></label></div>
