@@ -336,7 +336,7 @@ async function attachUser(user) {
     }
     renderAll();
     updateAcct();
-    closeAccount();
+    attachDone();
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
     loadExtra().then(loadMine).then(hiRedirects);
@@ -349,8 +349,14 @@ async function attachUser(user) {
     setSaveState("zalogowano, ale sync nie działa: " + String((e && (e.message || e.code)) || e).slice(0, 90));
     renderAll();
     updateAcct();
-    closeAccount();
+    attachDone();
   }
+}
+/* logowanie w tle po starcie nie może wyrzucać z otwartych ustawień: zostają, a formularz logowania zamienia się w konto; inne okna i dolne menu bez zmian */
+function attachDone() {
+  if (SETBK) return;
+  if (SOC.ov !== "account") return closeAccount();
+  if (document.querySelector("#acctov #lemail")) openAccount();
 }
 async function refreshSb() {
   if (store.mode !== "sb") return;

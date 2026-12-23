@@ -136,7 +136,7 @@ function show(t) {
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (SOC.ov === "friends" || SOC.ov === "account") closeAccount(); // Obserwowani i ustawienia zostawiają dolne menu, klik w nie zamyka ekran
+  if (SETBK || SOC.ov === "friends" || SOC.ov === "account") leaveAccount(); // Obserwowani i ustawienia zostawiają dolne menu, klik w nie zamyka ekran
   const t = b.dataset.t,
     same = show._t === t || (t === "mapa" && show._t === "lista");
   if (t === "mapa" && (filmMode || frMode)) setView("n");
@@ -161,7 +161,9 @@ $("nav").addEventListener("click", e => {
   }
   show(t);
 });
-window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+window.addEventListener("hashchange", () => {
+  if (RO || location.hash.slice(1) !== show._t) show(location.hash.slice(1));
+});
 let lastPt = { x: innerWidth / 2, y: innerHeight * 0.7 };
 addEventListener(
   "pointerdown",

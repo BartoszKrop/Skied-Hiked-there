@@ -6,6 +6,7 @@ function openFriends(top) {
     old = fr && top !== true ? ov.querySelector(".fbody") : null,
     st = old ? old.scrollTop : 0,
     h = friendsCard();
+  SETBK = null;
   SOC.ov = "friends";
   ov.innerHTML = h;
   ov.classList.toggle("full", h.includes("fcard"));
@@ -22,10 +23,12 @@ function openFriends(top) {
 window.addEventListener("popstate", () => {
   if (closeAccount.pop) {
     closeAccount.pop = 0;
+    /* cofnięty wpis historii ma adres zakładki sprzed ustawień: bez tego klik w dolne menu wracał na starą zakładkę */
+    if (!RO && show._t && location.hash !== "#" + show._t) history.replaceState(history.state, "", "#" + show._t);
     return;
   }
   if (PC.open || PC.pop) return;
-  if (SOC.ov === "friends" || SOC.ov === "account") closeAccount();
+  if (SETBK || SOC.ov === "friends" || SOC.ov === "account") closeAccount();
 });
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
 /* zwijanie sekcji ustawień (.sh + następny element); przy każdym wejściu wszystko zwinięte (widok ogólny), w poradniku rozwinięte */
@@ -74,8 +77,10 @@ function setFold(ov) {
 }
 function openAccount() {
   const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null,
-    st = was ? was.scrollTop : 0;
+    bk = was ? setSnap(was) : SETBK,
+    st = bk ? bk.top : 0;
   const ov = ovBox();
+  SETBK = null;
   SOC.ov = "account";
   ov.innerHTML = `<div class="card fcard setf"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Profil i ustawienia</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
   {
@@ -85,6 +90,12 @@ function openAccount() {
   } // wygląd zaraz pod profilem, konto i prywatność niżej
   ov.classList.add("full");
   setFold(ov);
+  if (bk)
+    ov.querySelectorAll(".fbody .sh").forEach((h, i) => {
+      if (!bk.open[i] || !h.nextElementSibling) return;
+      h.nextElementSibling.hidden = false;
+      h.setAttribute("aria-expanded", "true");
+    });
   bindAccount();
   bindSettings();
   const cl = $("lclose");
@@ -95,7 +106,16 @@ function openAccount() {
       history.pushState({ fov: 1 }, "");
     } catch (e) {}
 }
+/* wyjście z ustawień i okien nad nimi od razu do aplikacji (dolne menu, przewodnik, przejście do miejsca, wylogowanie) */
+function leaveAccount() {
+  if (SETBK) {
+    SETBK = null;
+    SOC.ov = "account";
+  }
+  closeAccount();
+}
 function closeAccount() {
+  if (SETBK) return openAccount(); // zamknięte okno otwarte z ustawień: z powrotem do ustawień
   if (SOC.ov === "friends") {
     SOC.newFol.clear();
     try {
@@ -130,7 +150,7 @@ function closeAccount() {
 /* usuwanie konta: wpisanie własnego nicka małymi literami odblokowuje przycisk, który wywołuje RPC delete_my_account (social10.sql) */
 function openDelAcct() {
   const nick = String((store.prof && store.prof.username) || "").toLowerCase(),
-    ov = ovBox();
+    ov = nick && ovBox();
   if (!nick) {
     toast("Najpierw ustaw nazwę użytkownika.");
     return;
@@ -166,7 +186,7 @@ function openDelAcct() {
     try {
       await store.sb.auth.signOut();
     } catch (e) {}
-    closeAccount();
+    leaveAccount();
     toast(tr("Konto zostało usunięte"));
   };
 }
@@ -216,7 +236,8 @@ function bindAccount() {
       rf.disabled = true;
       rf.textContent = "Odświeżam…";
       await refreshSb();
-      closeAccount();
+      if (SOC.ov === "account") openAccount();
+      toast("Dane odświeżone");
     };
   const o = $("lout");
   if (o)

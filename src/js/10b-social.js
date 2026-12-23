@@ -578,6 +578,7 @@ function bindInbox() {
 }
 async function openInbox() {
   if (!socOn()) return;
+  SETBK = null;
   SOC.ov = "inbox";
   SOC.ex = null;
   SOC.fo = false;

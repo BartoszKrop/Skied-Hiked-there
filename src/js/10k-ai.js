@@ -255,7 +255,7 @@ function aiShowRoute(R) {
     R.tid = t.id;
     scheduleSave();
   }
-  closeAccount();
+  leaveAccount();
   if (MODE !== "s") setMode("s");
   openSheet(r.id);
   rtView(r, R.tid);
@@ -385,7 +385,7 @@ function aiDraw() {
     b =>
       (b.onclick = () => {
         const back = { prev: MODE, mode: b.dataset.m, top: box.scrollTop };
-        closeAccount();
+        leaveAccount();
         if (b.dataset.m !== MODE) setMode(b.dataset.m);
         openSheet(b.dataset.id);
         back.view = document.querySelector(".view.on")?.id;
@@ -397,7 +397,7 @@ function aiDraw() {
       (b.onclick = () => {
         const x = rtFromPlan(AI.chat[b.dataset.k].plan);
         if (MODE !== "s") setMode("s");
-        closeAccount();
+        leaveAccount();
         openSheet(x.r.id);
         rtBuild(x.r, x.p);
       })
@@ -411,7 +411,7 @@ function aiDraw() {
           aiDraw();
           return;
         }
-        closeAccount();
+        leaveAccount();
         if (P.mode !== MODE) setMode(P.mode);
         show("wyjazdy");
         openTrip(P.tid);

@@ -73,3 +73,7 @@
 - Okładki: `okladki/*.svg` (8 rysunków właściciela), `okladka(miejsce, tryb)` wybiera z kraju i położenia, `okladkaTrip(wyjazd)` → `{k, v}` (kolejny wyjazd w to samo miejsce = inna pora: `v` 0–3, klasy `.okv1`–`.okv3`), `okladkaHtml(k, v)`.
 - Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek).
 - Wysokości punktów letnich: `hikeHgt(r, h)` = liczba z nazwy, potem `src/wysokosci.json` (z Colaba `tools/wysokosci.ipynb` → `tools/wysokosci.py`; plik opcjonalny, `hgtLoad()` pobiera go przy pierwszym użyciu), brak = 0. Nigdy nie szacujemy.
+
+## Powrót do ustawień (v885)
+- Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie, rozwinięte sekcje), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
+- Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (popstate w `10g`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.
