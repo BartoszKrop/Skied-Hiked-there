@@ -70,16 +70,14 @@ function psLayers() {
   });
   /* numer trasy w małym kółeczku w kolorze trasy, nad liniami tras i wyciągów */
   ["#2fae66", "#2b72e0", "#e0392f", "#1c2430", "#8a93a3"].forEach((c, i) => {
-    if (ML.hasImage("ps-o" + i)) return;
-    const g = document.createElement("canvas").getContext("2d");
-    g.canvas.width = g.canvas.height = 54;
-    g.arc(27, 27, 24, 0, 2 * Math.PI);
-    g.fillStyle = c;
-    g.fill();
-    g.lineWidth = 4;
-    g.strokeStyle = "#ffffff";
-    g.stroke();
-    ML.addImage("ps-o" + i, g.getImageData(0, 0, 54, 54), { pixelRatio: 3 });
+    mapIco("ps-o" + i, 54, 3, g => {
+      g.arc(27, 27, 24, 0, 2 * Math.PI);
+      g.fillStyle = c;
+      g.fill();
+      g.lineWidth = 4;
+      g.strokeStyle = "#ffffff";
+      g.stroke();
+    });
   });
   ML.addLayer({
     id: "ps-num",
@@ -147,15 +145,24 @@ async function psLoad() {
   }
   const idx = await PS.idx,
     b = ML.getBounds(),
-    keys = [],
-    cell = v => Math.floor(v / PS_CELL);
-  for (let i = cell(b.getWest()) - 1; i <= cell(b.getEast()) + 1; i++)
-    for (let j = cell(b.getSouth()) - 1; j <= cell(b.getNorth()) + 1; j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
-  const sig = keys.join();
+    around = m => {
+      /* m = zapas wokół widoku, w kafelkach */
+      const cell = (v, d) => Math.floor(v / PS_CELL + d),
+        out = [];
+      for (let i = cell(b.getWest(), -m); i <= cell(b.getEast(), m); i++)
+        for (let j = cell(b.getSouth(), -m); j <= cell(b.getNorth(), m); j++) if (idx.has(i + "_" + j)) out.push(i + "_" + j);
+      return out;
+    };
+  /* widok z małym zapasem jest już wczytany: nie wysyłaj tras od nowa przy każdym przesunięciu */
+  if (PS.sig && PS.have && around(0.4).every(k => PS.have.has(k))) return;
+  const keys = around(1),
+    sig = keys.join();
   if (sig === PS.sig) return;
   PS.sig = sig;
+  PS.have = null;
   const parts = await Promise.all(keys.map(psCell));
   if (sig !== PS.sig || !ML || !ML.getSource("ps")) return;
+  PS.have = new Set(keys);
   ML.getSource("ps").setData({ type: "FeatureCollection", features: psShare(parts.flat()) });
 }
 /* w polu numer|nazwa bywa sam numer („12”, „3a”, „19, 13”) */

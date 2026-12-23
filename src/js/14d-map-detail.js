@@ -7,9 +7,11 @@ function hkZoom() {
   const c = ML.getContainer(),
     w = c.clientWidth || 390,
     mid = [w / 2, (c.clientHeight || 600) / 2];
+  const ctr = ML.getCenter(),
+    far = (w * 1.8 * 360) / (512 * 2 ** ML.getZoom()); /* stopnie: huby na pewno za daleko odpadają bez rzutowania na ekran */
   let best = null;
   dots.forEach(d => {
-    if (!d._show || !d.r.hikes) return;
+    if (!d._show || !d.r.hikes || Math.abs(d.r.x - ctr.lng) > far || Math.abs(d.r.y - ctr.lat) > far) return;
     const p = ML.project([d.r.x, d.r.y]),
       dist = Math.hypot(p.x - mid[0], p.y - mid[1]);
     if (dist < w * 0.8 && (!best || dist < best.dist) && hkList(d.r).length > 1) best = { r: d.r, dist };
@@ -39,7 +41,11 @@ function hkZoom() {
 }
 /* Od progu szczegółowy podkład w kolorach sezonu; latem do tego pinezki szlaków, zimą na wierzchu własne trasy (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
-const mlDetWant = () => ML.getZoom() >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
+const mlDetWant = () => {
+  const z = ML.getZoom();
+  if (z < (mlDet.on ? 6.5 - HK_HYS : 6.5)) return false; /* najniższy możliwy próg: bez liczenia hubów */
+  return z >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
+};
 /* ustawienie „Szczegółowa mapa: cały czas” */
 const detAlways = () => false; /* opcja „cały czas” usunięta: szczegóły dopiero po przybliżeniu */
 const detBase = () => !!mlDet.on || detAlways();
@@ -100,24 +106,21 @@ function mlVeil(swap) {
       if (ready || age > 2200) drop(380);
     }, 90);
   };
-  /* obraz płótna da się odczytać tylko w trakcie rysowania */
+  /* obraz płótna da się skopiować tylko w trakcie rysowania; kopia zostaje na karcie graficznej (bez kodowania JPEG), podmiana stylu już po klatce */
   const late = setTimeout(() => go(null), 250);
   ML.once("render", () => {
     let img = null;
     try {
-      img = new Image();
-      img.src = ML.getCanvas().toDataURL("image/jpeg", 0.55); /* JPEG koduje się kilka razy szybciej niż PNG: mniej zacięć przy przełączaniu */
-      img.alt = "";
+      const src = ML.getCanvas();
+      img = document.createElement("canvas");
+      img.width = src.width;
+      img.height = src.height;
+      img.getContext("2d").drawImage(src, 0, 0);
       img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
     } catch (e) {
       img = null;
     }
-    if (img && img.decode)
-      img.decode().then(
-        () => go(img),
-        () => go(null)
-      );
-    else go(img);
+    setTimeout(go, 0, img);
   });
   ML.triggerRepaint();
 }
@@ -596,22 +599,19 @@ const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]
 /* kropki jak u hubów: kolor mówi tylko o statusie (legenda) */
 function hkImages() {
   [["hk-n", "#7aa8ff"], ["hk-v", "#38e0a0"], ["hk-p", "#ffc65c"], ...Object.entries(FRC).map(([c, col]) => ["hk-" + c, col])].forEach(([id, col]) => {
-    if (ML.hasImage(id)) return;
-    const c = document.createElement("canvas");
-    c.width = c.height = 40;
-    const x = c.getContext("2d");
-    x.shadowColor = "rgba(0,0,0,.35)";
-    x.shadowBlur = 4;
-    x.shadowOffsetY = 1;
-    x.fillStyle = col;
-    x.beginPath();
-    x.arc(20, 20, 14, 0, 7);
-    x.fill();
-    x.shadowColor = "transparent";
-    x.lineWidth = 3.5;
-    x.strokeStyle = "#fff";
-    x.stroke();
-    ML.addImage(id, x.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
+    mapIco(id, 40, 2, x => {
+      x.shadowColor = "rgba(0,0,0,.35)";
+      x.shadowBlur = 4;
+      x.shadowOffsetY = 1;
+      x.fillStyle = col;
+      x.beginPath();
+      x.arc(20, 20, 14, 0, 7);
+      x.fill();
+      x.shadowColor = "transparent";
+      x.lineWidth = 3.5;
+      x.strokeStyle = "#fff";
+      x.stroke();
+    });
   });
 }
 /* kwadraty ok. 5 km wokół miejsc ze szlakami: tylko tam pokazują się nazwy wsi */

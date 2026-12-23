@@ -55,11 +55,7 @@ function tnLayers() {
     },
     paint: { "text-color": "#1a3a6b", "text-halo-color": "#fff", "text-halo-width": 1.6 }
   });
-  if (!ML.hasImage("st-ic")) {
-    const c = document.createElement("canvas"),
-      g = c.getContext("2d");
-    c.width = 40;
-    c.height = 40;
+  mapIco("st-ic", 40, 3.6, g => {
     g.shadowColor = "rgba(0,0,0,.45)";
     g.shadowBlur = 3;
     g.beginPath();
@@ -76,8 +72,7 @@ function tnLayers() {
     g.fillStyle = "#111";
     for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2) g.fillRect(6.5 + i * 5.4, 6.5 + j * 5.4, 5.4, 5.4);
     g.restore();
-    ML.addImage("st-ic", g.getImageData(0, 0, 40, 40), { pixelRatio: 3.6 });
-  }
+  });
   ML.addLayer({
     id: "st-p",
     type: "symbol",

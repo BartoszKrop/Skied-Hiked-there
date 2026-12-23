@@ -307,13 +307,28 @@ function mlData(noHeavy) {
     (d._on || d._sel ? on : off).push(f);
   });
   const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "");
-  if (sig === mlData._sig && ML.getLayer("pm-p")) return;
+  /* te same dane w tym samym źródle: nic do wysłania (po podmianie stylu źródło jest nowe) */
+  if (sig === mlData._sig && mlData._src === ML.getSource("pm") && ML.getLayer("pm-p")) return;
   mlData._sig = sig;
+  mlData._src = ML.getSource("pm");
   ML.getSource("pm").setData({ type: "FeatureCollection", features: on });
   ML.getSource("pu").setData({ type: "FeatureCollection", features: off });
   ["pm-l", "pu-l"].forEach(l => {
     if (ML.getLayer(l)) ML.setLayoutProperty(l, "visibility", showNames ? "visible" : "none");
   });
+}
+/* ikonki na mapę: rysowane raz i pamiętane (po każdej podmianie stylu potrzebne od nowa, a odczyt płótna z karty graficznej przycinał telefon) */
+const ICOS = new Map();
+function mapIco(id, size, ratio, paint) {
+  if (ML.hasImage(id)) return;
+  if (!ICOS.has(id)) {
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    paint(g);
+    ICOS.set(id, g.getImageData(0, 0, size, size));
+  }
+  ML.addImage(id, new ImageData(new Uint8ClampedArray(ICOS.get(id).data), size, size), { pixelRatio: ratio });
 }
 function mlLayers() {
   mlData._sig = "";
@@ -698,8 +713,6 @@ function mlTheme() {
     [350, 1500].forEach(ms =>
       setTimeout(() => {
         if (!ML) return;
-        mlData._sig = "";
-        mlCountries._s = "";
         mlEnsure();
         mlData();
         mlCountries();
@@ -1034,8 +1047,9 @@ function mlCountries() {
         .forEach(c => on.add(c));
   });
   const sig = cmMode() + [...on].sort().join();
-  if (mlCountries._s === sig) return;
+  if (mlCountries._s === sig && mlCountries._src === ML.getSource("vis")) return;
   mlCountries._s = sig;
+  mlCountries._src = ML.getSource("vis");
   ML.getSource("vis").setData({
     type: "FeatureCollection",
     features: cmFeatures(on, CTRY)
