@@ -300,7 +300,7 @@ async function psCard(r) {
     return `<div class="favg"><span class="tnd" style="background:${PS_COL[c]}"></span>${tr(label)}</div>${shown
       .map(
         p =>
-          `<div class="favr"><b>${esc(psTitle(p))}</b>${RO ? "" : `<button type="button" class="psh" data-fav="${esc(p.k)}" aria-pressed="${!!FAVR[p.k]}" aria-label="${esc(tr("Ulubione"))}">${FAVR[p.k] ? "♥" : "♡"}${n(p) ? " " + n(p) : ""}</button>`}</div>`
+          `<div class="favr"><b>${esc(psTitle(p))}</b>${RO ? "" : `<button type="button" class="psh" data-fav="${esc(p.k)}" aria-pressed="${!!FAVR[p.k]}" aria-label="${esc(tr("Ulubione"))}">${FAVR[p.k] ? IC.heartf : IC.heart}${n(p) ? " " + n(p) : ""}</button>`}</div>`
       )
       .join("")}${L.length > shown.length ? `<button type="button" class="favmore" data-all="${key}">${tr("Pokaż wszystkie")} (${L.length})</button>` : ""}`;
   });
@@ -359,13 +359,13 @@ function psTap(pt, ll) {
     if (psPop) psPop.remove();
     psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
       .setLngLat(ll)
-      .setHTML(`<div class="tnpop"><div class="tnr">🚡<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
+      .setHTML(`<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
       .addTo(ML);
     return true;
   }
   if (!f) return false;
   const p = f.properties,
-    heart = () => `${FAVR[p.k] ? "♥" : "♡"}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
+    heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
   if (psPop) psPop.remove();
   psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
     .setLngLat(ll)
@@ -377,7 +377,7 @@ function psTap(pt, ll) {
   if (b)
     b.onclick = () => {
       psToggle(p.k);
-      b.textContent = heart();
+      b.innerHTML = heart();
     };
   return true;
 }

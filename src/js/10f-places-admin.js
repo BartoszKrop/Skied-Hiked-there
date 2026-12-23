@@ -384,7 +384,7 @@ function pinMapWire(boxId, yId, xId, base) {
   };
 }
 function xyHTML(r) {
-  return `<div id="xymap" style="height:200px;border-radius:var(--r2);overflow:hidden;margin-bottom:6px;background:#8883"></div><div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--acctx)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ↗</a></div>`;
+  return `<div id="xymap" style="height:200px;border-radius:var(--r2);overflow:hidden;margin-bottom:6px;background:#8883"></div><div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--acctx)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ${IC.ne}</a></div>`;
 }
 function xyRead() {
   let a = $("xyy").value.trim(),
@@ -509,7 +509,7 @@ function xyWire(name, r) {
       res.innerHTML = j
         .map(
           (p, k) =>
-            `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 100))} <a href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lon}" target="_blank" rel="noopener" style="color:var(--acctx)">↗</a></span><button type="button" class="btn sm pri xyuse" data-k="${k}">To to</button></div>`
+            `<div class="frow" style="align-items:flex-start"><span style="min-width:0">${esc(String(p.display_name).slice(0, 100))} <a href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lon}" target="_blank" rel="noopener" style="color:var(--acctx)">${IC.ne}</a></span><button type="button" class="btn sm pri xyuse" data-k="${k}">To to</button></div>`
         )
         .join("");
       res.querySelectorAll(".xyuse").forEach(
@@ -694,7 +694,7 @@ function openAddSummer(q, rr) {
   const drawWhere = () => {
     const w = $("nww");
     if (place || fresh) {
-      w.innerHTML = `<div class="frow"><span>${place ? flag(place.c.split(",")[0]) + " " + esc(place.n) : "➕ " + esc(tr("Nowe miejsce")) + ": " + esc(fresh)}</span><button type="button" class="btn sm" id="nwx">Zmień</button></div>`;
+      w.innerHTML = `<div class="frow"><span>${place ? flag(place.c.split(",")[0]) + " " + esc(place.n) : IC.plus + " " + esc(tr("Nowe miejsce")) + ": " + esc(fresh)}</span><button type="button" class="btn sm" id="nwx">Zmień</button></div>`;
       $("nwx").onclick = () => {
         place = null;
         fresh = "";
@@ -713,7 +713,7 @@ function openAddSummer(q, rr) {
                 r =>
                   `<button type="button" class="btn sm" data-id="${esc(r.id)}" style="width:100%;margin-top:6px">${flag(r.c.split(",")[0])} ${esc(r.n)}</button>`
               ).join("") +
-              `<button type="button" class="btn sm" data-new="1" style="width:100%;margin-top:6px">➕ ${esc(tr("Nie ma go na liście, nowe miejsce"))}: ${esc(t)}</button>`;
+              `<button type="button" class="btn sm" data-new="1" style="width:100%;margin-top:6px">${IC.plus} ${esc(tr("Nie ma go na liście, nowe miejsce"))}: ${esc(t)}</button>`;
         $("nwr")
           .querySelectorAll("button")
           .forEach(
@@ -977,7 +977,7 @@ async function openAdmin() {
         ex.data
           .map(x => {
             const ov = String(x.id).startsWith("ovr:");
-            return `<div class="frow"><span>${ov ? (x.data.merge ? "⇄ połączony: " : x.data.hidden ? "🚫 ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`;
+            return `<div class="frow"><span>${ov ? (x.data.merge ? "⇄ połączony: " : x.data.hidden ? IC.ban + " ukryty: " : "✎ zmieniony: ") : ""}${esc(x.data.n)} <span class="small">${x.mode === "s" ? "lato" : "zima"}${ov ? "" : " · " + esc(x.data.c || "")}</span></span><button class="btn sm bad aexdel" data-ov="${ov ? 1 : ""}" data-id="${esc(x.id)}">${ov ? "Cofnij" : "Usuń"}</button></div>`;
           })
           .join("") +
         "</details>";
@@ -1068,7 +1068,7 @@ async function openAdmin() {
                 .join("") +
               (f.ll
                 ? dif("Pinezka", h.ll ? h.ll[1].toFixed(4) + ", " + h.ll[0].toFixed(4) : "brak", (+f.ll[1]).toFixed(4) + ", " + (+f.ll[0]).toFixed(4)) +
-                  `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${f.ll[1]},${f.ll[0]}" target="_blank" rel="noopener" style="color:var(--acctx)">Sprawdź nową na mapie ↗</a>`
+                  `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${f.ll[1]},${f.ll[0]}" target="_blank" rel="noopener" style="color:var(--acctx)">Sprawdź nową na mapie ${IC.ne}</a>`
                 : "");
         }
       } else if (/^Poprawka:/.test(x.name)) {
@@ -1082,7 +1082,7 @@ async function openAdmin() {
           (q.e != null && byIdW[q.rr.id] ? dif("Wysokość", q.rr.e ? q.rr.e + " m" : "", q.e + " m") : "") +
           (q.x != null
             ? dif("Współrzędne", (+q.rr.y).toFixed(4) + ", " + (+q.rr.x).toFixed(4), q.y + ", " + q.x) +
-              `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${q.y},${q.x}" target="_blank" rel="noopener" style="color:var(--acctx)">Sprawdź nowe na mapie ↗</a>`
+              `<a class="small" href="https://www.google.com/maps/search/?api=1&query=${q.y},${q.x}" target="_blank" rel="noopener" style="color:var(--acctx)">Sprawdź nowe na mapie ${IC.ne}</a>`
             : "");
         if (!lines) return "";
       } else return "";
@@ -1149,7 +1149,7 @@ async function openAdmin() {
                         .trim()
                     )}</div>`
                   : ""
-              }${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : "📍 współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--acctx)">Znajdź na mapie ↗</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie przez/.test(x.name) ? "Połącz" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`
+              }${/#xy:/.test(x.note || "") ? `<div class="small" style="color:${/#src:manual/.test(x.note) ? "var(--warn)" : "var(--accent)"}">${/#src:manual/.test(x.note) ? "✎ współrzędne wpisane ręcznie przez użytkownika: sprawdź na podglądzie" : IC.pin + " współrzędne znalezione automatycznie"}</div>` : ""}<div class="small"><a href="https://www.google.com/maps/search/${encodeURIComponent((x.name || "").replace(/^(Szlak|Poprawka|Usunięcie[^:]*): /, "") + " " + (x.country || ""))}" target="_blank" rel="noopener" style="color:var(--acctx)">Znajdź na mapie ${IC.ne}</a></div><div class="small">od @${esc(x.username || "?")} · ${esc(String(x.created_at || "").slice(0, 10))}</div></div><span style="display:flex;gap:6px;flex-direction:column"><button class="btn sm pri ${/^Poprawka:/.test(x.name) ? "afix" : /^Szlak:/.test(x.name) ? "ahk" : /^Usunięcie/.test(x.name) ? "adok" : "aadd"}" data-i="${esc(x.id)}">${/^Poprawka:/.test(x.name) ? "Zastosuj" : /^Szlak:/.test(x.name) ? "Zatwierdź" : /^Usunięcie przez/.test(x.name) ? "Połącz" : /^Usunięcie/.test(x.name) ? "Usuń" : "Dodaj"}</button><button class="btn sm bad adel" data-id="${esc(x.id)}">Usuń</button></span></div>`
           )
           .join("")
       : "Brak zgłoszeń.";
@@ -1307,7 +1307,7 @@ function openAddPlace(sg) {
   const w0 = !(sg && sg.mode === "s");
   ovBox().innerHTML = `<div class="card"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>TRYB</label><select class="sel" id="apm"><option value="w">Zima (ośrodek)</option><option value="s">Lato (miejsce do chodzenia)</option></select></div>
-    <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apmap" target="_blank" rel="noopener" style="color:var(--acctx)" href="#">Szukaj w Google Maps ↗</a></div>
+    <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apmap" target="_blank" rel="noopener" style="color:var(--acctx)" href="#">Szukaj w Google Maps ${IC.ne}</a></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KRAJ (KOD)</label><input id="apc" class="lin" maxlength="2" placeholder="IT" value=""></div><div class="fld" style="flex:2"><label>REGION</label><input id="apr" class="lin"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>SZEROKOŚĆ (LAT)</label><input id="apy" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>DŁUGOŚĆ (LON)</label><input id="apx" class="lin" inputmode="decimal"></div></div>
     <div id="apprev" style="margin:0 0 10px"><div id="apmap" style="height:220px;border-radius:var(--r2);overflow:hidden;background:#8883"></div><div class="small" style="margin-top:4px">Kliknij na mapie albo przeciągnij pinezkę, żeby ją ustawić.</div><div class="small" id="apsrc" style="margin-top:4px"></div></div>
@@ -1399,9 +1399,9 @@ function openAddPlace(sg) {
     if ($("apy").value) prev();
     if (sg && sg.note && /#xy:/.test(sg.note)) {
       $("apsrc").style.color = /#src:manual/.test(sg.note) ? "var(--warn)" : "var(--accent)";
-      $("apsrc").textContent = /#src:manual/.test(sg.note)
+      $("apsrc").innerHTML = /#src:manual/.test(sg.note)
         ? "✎ Współrzędne wpisane ręcznie przez użytkownika: sprawdź, czy pin trafia w miejsce."
-        : "📍 Współrzędne znalezione automatycznie w OpenStreetMap.";
+        : IC.pin + " Współrzędne znalezione automatycznie w OpenStreetMap.";
     }
   }
   {

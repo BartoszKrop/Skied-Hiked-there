@@ -256,7 +256,7 @@ const tripCover = t => {
   const c = TCOV[t.id] || t.cover || {},
     h = [...String(t.id || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0),
     g = /^#[0-9a-f]{6}$/i.test(c.k || "") ? [c.k, covDark(c.k, 0.62)] : cgrFor(t)[(c.c != null ? c.c : cgrDef(t)) % 8];
-  return { g0: g[0], g1: g[1], bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e || (t.mode === "w" ? "⛷️" : "🥾") };
+  return { g0: g[0], g1: g[1], bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e || (t.mode === "w" ? IC.ski : IC.boot) };
 };
 const covHex = (h, sat, l) => {
   sat /= 100;
@@ -296,7 +296,7 @@ function openTripCover(t, openK) {
       )
       .join(
         ""
-      )}<button id="cvkb" class="cvk ${hasK ? "on" : ""}" style="${hasK ? "background:" + kg(c.k) : ""}" aria-label="Własny kolor">${hasK ? "" : "🎨"}</button></div>
+      )}<button id="cvkb" class="cvk ${hasK ? "on" : ""}" style="${hasK ? "background:" + kg(c.k) : ""}" aria-label="Własny kolor">${hasK ? "" : IC.pal}</button></div>
     <div class="cvkp" id="cvkp" style="display:${hasK || openK ? "block" : "none"}"><label>Odcień</label><input type="range" id="cvh" min="0" max="359" value="${hsl[0]}" class="cvr cvh"><label>Nasycenie</label><input type="range" id="cvs" min="20" max="100" value="${Math.max(20, hsl[1])}" class="cvr"><label>Jasność</label><input type="range" id="cvl" min="25" max="75" value="${Math.min(75, Math.max(25, hsl[2]))}" class="cvr"></div>
     <div class="tflab">Ikona</div><div class="cve">${CEM.map(e => `<button data-e="${e}" class="${c.e === e ? "on" : ""}">${e}</button>`).join("")}</div>
     <button class="btn pri" id="cvok" style="width:100%">Gotowe</button></div>`;

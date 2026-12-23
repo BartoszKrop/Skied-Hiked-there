@@ -256,7 +256,7 @@ function hikeOpsHtml(r, i, k) {
   const n = hkN[k] || 4,
     mine = a => a[0].a && store.uid && a[0].a === store.uid;
   const row = a =>
-    `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">♥ ${a[0].lk}</button>` : a[0].lk ? `<span class="small hopl0">♥ ${a[0].lk}</span>` : ""}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}${tlBtn(a[0].hn)}</div>` : ""}</div>`;
+    `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">${IC.heart} ${a[0].lk}</button>` : a[0].lk ? `<span class="small hopl0">${IC.heart} ${a[0].lk}</span>` : ""}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}${tlBtn(a[0].hn)}</div>` : ""}</div>`;
   const left = all.length - n;
   return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
 }
@@ -298,7 +298,7 @@ function toggleSz(sk) {
 function openSzPop(sk) {
   const v = visits[curId],
     z = v && v.sz && v.sz[sk];
-  ovBox().innerHTML = `<div class="card szpop"><div class="szpe">🥧</div><h3>Szarlotka</h3><div class="sub">${esc(sk)}</div>
+  ovBox().innerHTML = `<div class="card szpop"><div class="szpe">${IC.pie}</div><h3>Szarlotka</h3><div class="sub">${esc(sk)}</div>
     <button type="button" class="szb big ${z ? "on" : ""}" id="szt">${z ? "Jadłem ✓" : "Jadłem?"}</button>
     ${z ? `<div class="szr"><span class="small">Twoja ocena</span><span class="szs">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-i="${k}" aria-label="${k} z 5" class="${(z.r || 0) >= k ? "on" : ""}">★</button>`).join("")}</span></div>` : ""}
     <button class="btn" id="szx" style="width:100%;margin-top:12px">Gotowe</button></div>`;
@@ -419,7 +419,7 @@ function renderSheet0() {
   const tags = W ? r.g.map(g => `<span>${esc(g)}</span>`).join("") : "";
   const href = W && r.w ? esc(r.w) : "https://www.google.com/search?q=" + encodeURIComponent(W ? r.n + " skipass cennik" : r.n + " szlaki piesze");
   const mapHref = W ? `https://openskimap.org/#13/${r.y}/${r.x}` : `https://hiking.waymarkedtrails.org/#?map=13!${r.y}!${r.x}`;
-  const link = `<a class="lnk" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Strona ośrodka ↗" : "Więcej informacji ↗") : "Więcej informacji ↗"}</a>`;
+  const link = `<a class="lnk" target="_blank" rel="noopener" href="${href}">${W ? (r.w ? "Strona ośrodka" : "Więcej informacji") : "Więcej informacji"} ${IC.ne}</a>`;
   const showOp = !RO && SBC && store.sb && !(v && v.s === "v");
   const fa = [];
   const hubOp = MODE === "w" || rateOn(),
@@ -491,7 +491,7 @@ function renderSheet0() {
             nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
           const pieBtn =
             h.sk && (RO ? ate : d)
-              ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>🥧</button>`
+              ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>${IC.pie}</button>`
               : "";
           const stars =
             d && !RO
@@ -499,7 +499,7 @@ function renderSheet0() {
               : "";
           const dtLbl = d && v.hd && v.hd[i] ? `${tr("Kiedy byłem")}: ${fmtDays(v.hd[i])}` : tr("Kiedy byłem");
           const dateBtn =
-            d && !RO ? `<button type="button" class="btn sm hkdate" data-h="${i}" title="${esc(dtLbl)}" aria-label="${esc(dtLbl)}">📅</button>` : "";
+            d && !RO ? `<button type="button" class="btn sm hkdate" data-h="${i}" title="${esc(dtLbl)}" aria-label="${esc(dtLbl)}">${IC.cal}</button>` : "";
           const dateTxt = d && !RO && v.hd && v.hd[i] ? `<div class="small hkwhen">${esc(tr("Kiedy byłem"))}: ${fmtDays(v.hd[i])}</div>` : "";
           const who = hikeWho(r, i).length;
           const whoBtn = who
@@ -636,8 +636,8 @@ function renderSheet0() {
                 .join(" · ")}</span></div>`;
             })()
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" style="margin:8px 2px 0;min-height:16px"><span id="wxn"></span>${sunTag(r.y, r.x, "sunt")}</div>
-    ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>↗</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>↗</span></a>`}
-    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">⚠ Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>↗</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns"></div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
+    ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>${IC.ne}</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>${IC.ne}</span></a>`}
+    ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>${IC.ne}</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns"></div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
     ${trvOn ? trvFoot(r, TRV.i) : ""}${
       trvOn
         ? trvOthers(
@@ -710,7 +710,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ↗</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
+        p.innerHTML = `<button data-a="m">Pokaż na mapie</button><button data-a="n">Nawiguj (Mapy Google) ${IC.ne}</button>${canRep ? `<button data-a="e">${IC.warn} Zgłoś błąd w danych</button>` : ""}${canRep && store.admin ? `<button data-a="a">${IC.edit} Edytuj dane (admin)</button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button data-a="g">⇄ Połącz z… (admin)</button>` : ""}<button data-a="d" style="color:#ff8a8a">${IC.trash} Usuń ośrodek (admin)</button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect(),
           w = p.offsetWidth;
@@ -1191,12 +1191,12 @@ function trvRoute(map, r, h, marks) {
   if (marks)
     (t.pk || [])
       .map(c => ["P", c, "Parking"])
-      .concat((t.wt || []).map(c => ["💧", c, "Woda"]))
+      .concat((t.wt || []).map(c => [IC.drop, c, "Woda"]))
       .forEach(([x, c, tt]) => {
         const e = document.createElement("div");
-        e.className = "rtm" + (x === "P" ? " p" : "");
+        e.className = "rtm" + (x === "P" ? " p" : " w");
         e.title = tt;
-        e.textContent = x;
+        e.innerHTML = x;
         map._rtm.push(new maplibregl.Marker({ element: e }).setLngLat(c).addTo(map));
       });
   return t.line;
@@ -1212,7 +1212,7 @@ function trvProf(t) {
     H = 70,
     pt = a.map((v, k) => [((k / (a.length - 1)) * W).toFixed(1), (H - 6 - ((v - lo) / sp) * (H - 16)).toFixed(1)]),
     d = pt.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join(" ");
-  return `<div class="trvk trvprof"><div class="sh"><b>Profil wysokości</b><span class="small">${hi} m ↗ · ${lo} m</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil wysokości szlaku"><path d="${d} L${W} ${H} L0 ${H} Z" class="pf"/><path d="${d}" class="pl"/></svg><div class="small"><span>start</span><span>${t.km.toString().replace(".", ",")} km</span></div><div class="small trvsrc">Trasa © OpenStreetMap · wysokości Open-Meteo · dane przybliżone</div></div>`;
+  return `<div class="trvk trvprof"><div class="sh"><b>Profil wysokości</b><span class="small">${hi} m ${IC.ne} · ${lo} m</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil wysokości szlaku"><path d="${d} L${W} ${H} L0 ${H} Z" class="pf"/><path d="${d}" class="pl"/></svg><div class="small"><span>start</span><span>${t.km.toString().replace(".", ",")} km</span></div><div class="small trvsrc">Trasa © OpenStreetMap · wysokości Open-Meteo · dane przybliżone</div></div>`;
 }
 /* opisy szlaków (pole o) są w osobnym pliku (build.mjs → HDESC_URL), pobierane w tle od razu przy starcie; otwarta karta odświeża się po wczytaniu */
 const HDESC = window.HDESC_URL

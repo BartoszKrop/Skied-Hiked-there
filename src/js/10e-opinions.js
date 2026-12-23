@@ -152,7 +152,7 @@ function opinionsHtml(id) {
   return `<div>${head}${frs.join("")}${V.map(x => {
     const lv = String(x.last_visit || ""),
       ym = /^(\d{4})-(\d{2})$/.exec(lv);
-    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : ""}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">♥ ${x.likes}</button></div>`;
+    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1">${x.username ? `<b class="nick" data-u="${esc(x.username)}">@${esc(x.username)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${x.rating ? ` <span style="color:var(--warn)">${"★".repeat(x.rating)}</span>` : ""}${ym ? ` <span class="small">${esc(fmtYM(ym[1], ym[2] === "00" ? "" : ym[2]))}</span>` : lv.length === 4 ? ` <span class="small">${esc(lv)}</span>` : ""}${x.note ? `<div class="small" style="white-space:pre-wrap;margin-top:2px">${esc(x.note)}${tlBtn(x.note)}</div>` : ""}</div><button class="btn sm opl ${x.liked ? "pri" : ""}" data-a="${esc(x.author)}">${IC.heart} ${x.likes}</button></div>`;
   }).join("")}${L.length > n ? `<button class="btn sm opmore" style="margin-top:6px">Pokaż kolejne (${L.length - n})</button>` : ""}</div>`;
 }
 /* znajomi w zwykłej liście opinii: te same wiersze, zawsze na początku */
@@ -179,7 +179,7 @@ function friendRows(id) {
               return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? stars(st) : ""}${hn ? note(hn) : ""}</div>`;
             })
             .join("");
-    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${ys ? ` <span class="small">${esc(ys)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">♥ ${lk.likes}</button>` : ""}</div>`;
+    return `<div class="frow" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? " " + stars(x.e.r) : ""}${ys ? ` <span class="small">${esc(ys)}</span>` : ""}${nt ? note(nt) : ""}${trails}</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
   });
 }
 function friendsHtml(id) {
@@ -212,7 +212,7 @@ function friendsHtml(id) {
                 return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`;
               })
               .join("")
-      }</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">♥ ${lk.likes}</button>` : ""}</div>`;
+      }</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
     })
     .join("");
   const inner = rows;

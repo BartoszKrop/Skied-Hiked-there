@@ -756,7 +756,7 @@ function hikeFriends(r, i, v) {
     if (e && !(e.done && e.done[i]) && e.hp && e.hp[i]) plan.push({ u: f });
   });
   if (!plan.length) return "";
-  return `<div class="frl" style="margin:4px 0 2px"><span class="fc pl${me ? " both" : ""}">${me ? "🤝 razem: " : "chcą: "}${nickList(plan)}</span></div>`;
+  return `<div class="frl" style="margin:4px 0 2px"><span class="fc pl${me ? " both" : ""}">${me ? IC.users + " razem: " : "chcą: "}${nickList(plan)}</span></div>`;
 }
 /* Kopia profili obserwowanych w telefonie: z serwera przychodzą tylko zmienione (social18.sql). */
 const FRD_LS = "sht-frd";

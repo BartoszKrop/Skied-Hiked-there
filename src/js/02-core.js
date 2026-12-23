@@ -46,7 +46,30 @@ const IC = {
   pin: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
   srch: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   link: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
-  cloud: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg>'
+  cloud: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg>',
+  ski: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="4" r="2"/><path d="M13.5 8.5 8.5 11l4 3-2 4.5"/><path d="m13.5 8.5 2 3.5h3.5"/><path d="m3 16 15.3 5.4a2.6 2.6 0 0 0 2.7-.6"/></svg>',
+  boot: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h7v7l6 2.6a4 4 0 0 1 2.5 3.7V17H4V9z"/><path d="M4 17v4h16.5v-4"/><path d="M9 6.5h3M9 10h3"/></svg>',
+  lift: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5 21.5 2.5"/><path d="M12 4v5"/><rect x="4.5" y="9" width="15" height="11.5" rx="3"/><path d="M4.5 14.5h15M12 9v5.5"/></svg>',
+  pie: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13 18 5.5a9.5 9.5 0 0 1 3.5 7.5z"/><path d="M2.5 13v6h19v-6"/><path d="M2.5 16h19"/></svg>',
+  cam: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.2"/></svg>',
+  pal: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.6.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><path d="M7.5 12h.01M9.5 8h.01M14.5 7.5h.01M17 11h.01"/></svg>',
+  globe:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>',
+  cup: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3M16 6h3a2 2 0 0 1 0 4h-3M12 13v4M9 20h6M10 17h4"/></svg>',
+  drop: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 6.8 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/></svg>',
+  bolt: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 14H12l-1 7.5L19.5 10H12z"/></svg>',
+  ban: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>',
+  heart: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 12.9a5 5 0 0 1 7.1-7.1l.6.6.6-.6a5 5 0 0 1 7.1 7.1z"/></svg>',
+  heartf:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.5 4.3 12.9a5 5 0 0 1 7.1-7.1l.6.6.6-.6a5 5 0 0 1 7.1 7.1z"/></svg>',
+  ne: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>',
+  psun: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3v1.5M3.8 5.8l1 1M2 11.5h1.5M15.2 5.8l-1 1"/><path d="M5.6 13a4 4 0 1 1 7.3-3.2"/><path d="M17.5 20.5H10a4 4 0 1 1 3.8-5.2h1.4a2.7 2.7 0 1 1 2.3 5.2z"/></svg>',
+  fog: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H9a5.5 5.5 0 1 1 5.3-7h1.6a3.5 3.5 0 0 1 1.6 7z"/><path d="M5 18.5h14M8 21.5h8"/></svg>',
+  rain: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H9a5.5 5.5 0 1 1 5.3-7h1.6a3.5 3.5 0 0 1 1.6 7z"/><path d="m8.5 18-1 3M13 18l-1 3M17.5 18l-1 3"/></svg>',
+  csnow:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H9a5.5 5.5 0 1 1 5.3-7h1.6a3.5 3.5 0 0 1 1.6 7z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01"/></svg>',
+  storm:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H9a5.5 5.5 0 1 1 5.3-7h1.6a3.5 3.5 0 0 1 1.6 7z"/><path d="m13 12.5-3 4.5h4l-3 4.5"/></svg>'
 };
 const CN = {
   AE: "Zjednoczone Emiraty Arabskie",
@@ -122,7 +145,6 @@ const CN = {
   KE: "Kenia"
 };
 const flag = cc => (cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(ch => 127397 + ch.charCodeAt(0))) : "");
-const CATI = { g: "🥾", j: "🏞️", w: "💧", k: "🪨" };
 const CATN = { g: "Góry", j: "Jeziora", w: "Wodospady", k: "Kaniony i formacje", p: "Parki narodowe" };
 const HUBRATE = false; /* true = pokaż oceny miejsc-hubów (tryb letni); szlaki mają własne oceny */
 const rateOn = () => MODE === "w" || HUBRATE;

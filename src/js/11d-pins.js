@@ -105,10 +105,10 @@ function openPins() {
   ]
     .map(([k, l]) => `<button type="button" data-c="${k}" class="${PINS.cc === k ? "on" : ""}">${l}</button>`)
     .join("")}</div>
-${cur ? `<button type="button" class="btn pri" id="pnauto" style="width:100%">⚡ Uzupełnij automatycznie (${L.length})</button><div class="small" id="pnast" style="margin:4px 2px 10px">Ok. ${Math.ceil((L.length * 1.3) / 60)} min. Zostaw to okno otwarte. Bierze pierwszy wynik; bez wyniku pomija.</div>` : ""}
+${cur ? `<button type="button" class="btn pri" id="pnauto" style="width:100%">${IC.bolt} Uzupełnij automatycznie (${L.length})</button><div class="small" id="pnast" style="margin:4px 2px 10px">Ok. ${Math.ceil((L.length * 1.3) / 60)} min. Zostaw to okno otwarte. Bierze pierwszy wynik; bez wyniku pomija.</div>` : ""}
 ${
   cur
-    ? `<div class="rtit"><span><b>${esc(cur.h.n)}</b><small>${esc(cur.r.n)}</small></span><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(cur.h.n + " " + cur.r.n.replace(/\s*\([^)]*\)/g, ""))}">Google ↗</a></div>
+    ? `<div class="rtit"><span><b>${esc(cur.h.n)}</b><small>${esc(cur.r.n)}</small></span><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(cur.h.n + " " + cur.r.n.replace(/\s*\([^)]*\)/g, ""))}">Google ${IC.ne}</a></div>
 <div id="pnmap" class="rtmap" style="margin-top:8px"></div>
 <div style="display:flex;gap:8px"><input type="search" id="pnq" class="rtq" value="${esc(trvCore(cur.h.n))}"><button type="button" class="btn" id="pngo">Szukaj</button></div>
 <div id="pnres" class="small">Szukam…</div>

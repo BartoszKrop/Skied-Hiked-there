@@ -239,8 +239,8 @@ function rtBuild(r, p, id) {
     id ? "Edytuj trasę" : "Nowa trasa",
     "Klikaj punkty w kolejności (mapa albo wyszukiwarka)",
     `<div id="rtmap" class="rtmap"></div>
-<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><button type="button" class="btn sm" id="rtpin">📍 Postaw własną pinezkę</button><div id="rtres"></div><div id="rtsel"></div>
-<div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ↗</a></div>`
+<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><button type="button" class="btn sm" id="rtpin">${IC.pin} Postaw własną pinezkę</button><div id="rtres"></div><div id="rtsel"></div>
+<div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ${IC.ne}</a></div>`
   );
   /* telefon: cały ekran; komputer: mapa obok listy */
   document.querySelector("#acctov .rtc").classList.add("rtfull");
@@ -257,7 +257,7 @@ function rtBuild(r, p, id) {
   const pinMode = on => {
     placing = on;
     $("rtpin").classList.toggle("pri", on);
-    $("rtpin").textContent = on ? "Stuknij w mapę (lub tu, by anulować)" : "📍 Postaw własną pinezkę";
+    $("rtpin").innerHTML = on ? "Stuknij w mapę (lub tu, by anulować)" : IC.pin + " Postaw własną pinezkę";
   };
   $("rtpin").onclick = () => pinMode(!placing);
   const edit = {
@@ -380,7 +380,7 @@ function rtView(r, id, o) {
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
-<div class="rtvbtns">${o.draft ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${o.draft ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${o.draft ? "Mapy.com ↗" : "Otwórz w Mapy.com ↗"}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<div class="rtvbtns">${o.draft ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${o.draft ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${o.draft ? "Mapy.com" : "Otwórz w Mapy.com"} ${IC.ne}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
 <div class="rtlinks rtvlinks" hidden${o.draft ? ' style="display:none"' : ""}><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.map ? closeAccount : rtDone;
   const sh = $("rtsh"),

@@ -171,7 +171,7 @@ function aiPlanHtml(P, k) {
       const r = aiPlace(P, i),
         km = prev && prev.id !== r.id ? aiKm(prev, r) : 0;
       prev = r;
-      return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${P.mode === "w" ? aiLink("w", r, i.n) : esc(i.n)}${P.mode === "s" ? ` <span class="small">${aiLink(P.mode, r, r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? "⚠ " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
+      return `<div style="padding:3px 0"><b>${esc(dayDate(P.from, i.day) || "Dzień " + i.day)}</b> · ${P.mode === "w" ? aiLink("w", r, i.n) : esc(i.n)}${P.mode === "s" ? ` <span class="small">${aiLink(P.mode, r, r.n)}</span>` : ""}${km ? `<div class="small">${km > 150 ? IC.warn + " " : ""}ok. ${km} km od poprzedniego (w linii prostej)</div>` : ""}</div>`;
     })
     .join("");
   return `<div style="align-self:stretch;flex:none;padding:10px 12px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg2)"><b>${esc(P.name)}</b>${rows}${P.skipped.length ? `<div class="small">Pominięte (brak w bazie): ${esc(P.skipped.join(", "))}</div>` : ""}${rtFromPlan(P) ? `<button class="btn airt" data-k="${k}" style="width:100%;margin-top:8px">Otwórz w kreatorze trasy</button>` : ""}<button class="btn pri aiadd" data-k="${k}" style="width:100%;margin-top:8px">${P.tid ? "✓ Dodano · otwórz wyjazd" : "Dodaj jako wyjazd"}</button></div>`;

@@ -46,7 +46,7 @@ function renderTiers() {
   const none = vis.filter(x => !x.t);
   const plans = W ? R.filter(r => isPlan(r.id)) : [];
   const wish = plans.length
-    ? `<div class="card" style="margin-top:14px"><h3>📅 Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
+    ? `<div class="card" style="margin-top:14px"><h3>${IC.cal} Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
         .slice()
         .sort((x, y) => y.k - x.k)
         .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(r.n)}</button>`)
@@ -55,7 +55,7 @@ function renderTiers() {
   const home = homeCC(),
     ccs = [...new Set([home, ...R.flatMap(r => r.c.split(","))])].sort((a, b) => tr(cname(a)).localeCompare(tr(cname(b))));
   const reg = `<div style="display:flex;gap:6px;margin-bottom:12px"><div class="seg" id="tierreg">${[
-    ["w", tr("🌍 Świat")],
+    ["w", IC.globe + " " + tr("Świat")],
     ["pl", `${flag(home)} ${esc(tr(cname(home)))}`]
   ]
     .map(([k, l]) => `<button data-reg="${k}" class="${tierReg === k ? "on" : ""}">${l}</button>`)

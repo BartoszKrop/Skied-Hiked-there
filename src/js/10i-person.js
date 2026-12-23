@@ -290,7 +290,7 @@ function pcBody() {
   const MP = W ? S.places : S.places.filter(x => x.tl.length), // latem na mapie tylko huby, w których odhaczono szlaki
     sec = (t, h) => (h ? `<div class="sech">${pT(t)}</div>${h}` : "");
   const map = MP.length
-    ? `<div class="pcmapw"><canvas id="pcmap" width="720" height="520"></canvas><button class="pcfull" id="pcfull">${pT("Pełny profil")} ↗</button></div>`
+    ? `<div class="pcmapw"><canvas id="pcmap" width="720" height="520"></canvas><button class="pcfull" id="pcfull">${pT("Pełny profil")} ${IC.ne}</button></div>`
     : "";
   const lst = W
     ? sec(

@@ -177,7 +177,7 @@ function rcptWire(root, ppl) {
     }
     if (!btn.isConnected) return;
     btn.disabled = false;
-    btn.textContent = "📷 Skanuj paragon";
+    btn.innerHTML = IC.cam + " Skanuj paragon";
     if (!d || d.error) {
       alert((d && d.error) || "Nie udało się odczytać zdjęcia.");
       return;

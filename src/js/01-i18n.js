@@ -438,6 +438,11 @@ function tr(s) {
       .join(" · ");
   if (r === undefined) r = trSeg(core);
   if (r === core) {
+    // tekst ucięty przy ikonie: „do 2000 m · ” + <svg>
+    const q = core.match(/^(· )?([\s\S]*?)( ·)?$/);
+    if (q && (q[1] || q[3])) r = (q[1] || "") + tr(q[2]) + (q[3] || "");
+  }
+  if (r === core) {
     for (const k of I18L)
       if (core.includes(k)) {
         r = core.split(k).join(T[k]);

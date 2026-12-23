@@ -103,10 +103,10 @@ const wxChip = r => {
     cl = wxV(w, "c");
   return (
     " · " +
-    (p == null ? "" : (fWd === 7 ? "Ø " : "") + (MODE === "w" ? "🌨 " : "🌧 ") + Math.round(p) + "%") +
-    (cl != null ? " · ☁ " + Math.round(cl) + "%" : "") +
-    (sn >= 0.5 ? " · ❄ " + Math.round(sn) + " cm" : "") +
-    (MODE === "w" && w.d != null ? " · ⛷ " + w.d + " cm" : "")
+    (p == null ? "" : (fWd === 7 ? "Ø " : "") + (MODE === "w" ? IC.csnow : IC.rain) + " " + Math.round(p) + "%") +
+    (cl != null ? " · " + IC.cloud + " " + Math.round(cl) + "%" : "") +
+    (sn >= 0.5 ? " · " + IC.snow + " " + Math.round(sn) + " cm" : "") +
+    (MODE === "w" && w.d != null ? " · " + IC.ski + " " + w.d + " cm" : "")
   );
 };
 const wxMetric = (r, k) => {
@@ -128,8 +128,8 @@ const fixWxOpts = m => {
   const fs = $("fwsort"),
     fx = $("fwx");
   [
-    ["ws", "❄ Najwięcej świeżego śniegu"],
-    ["wd", "❄ Największa pokrywa"]
+    ["ws", "Najwięcej świeżego śniegu"],
+    ["wd", "Największa pokrywa"]
   ].forEach(([v, t]) => {
     const o = fs.querySelector(`option[value="${v}"]`);
     if (m === "w" && !o) {
@@ -139,14 +139,14 @@ const fixWxOpts = m => {
       fs.insertBefore(n, fs.querySelector('option[value="wp"]'));
     } else if (m !== "w" && o) o.remove();
   });
-  fs.querySelector('option[value="wp"]').textContent = m === "w" ? "🌨 Najmniejsza szansa opadów" : "🌧 Najmniejsza szansa opadów";
+  fs.querySelector('option[value="wp"]').textContent = "Najmniejsza szansa opadów";
   ddShow($("fws"), m === "w");
   {
     const o = fs.querySelector('option[value="wc"]');
     if (!o) {
       const n = document.createElement("option");
       n.value = "wc";
-      n.textContent = "☀ Najmniej chmur";
+      n.textContent = "Najmniej chmur";
       fs.append(n);
     }
   }
@@ -825,9 +825,9 @@ function renderList() {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
         return hd + (hd ? ex : ex.replace(/^ · /, ""));
-      })()}</small>${fQ && !matchR(r, fQ) ? `<small>📍 ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
+      })()}</small>${fQ && !matchR(r, fQ) ? `<small>${IC.pin} ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
       <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "szlak", "szlaki", "szlaków")}</div>
-      <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? "📅" : "✓"}</button>
+      <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.cal : "✓"}</button>
     </div>`
           );
         })

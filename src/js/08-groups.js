@@ -12,7 +12,7 @@ function groupsHtml() {
         const done = g.m.filter(isVis).length,
           tot = g.m.length,
           full = done === tot;
-        return `<div class="card"><h3>${full ? "🏆 " : ""}${esc(g.n)}</h3>
+        return `<div class="card"><h3>${full ? IC.cup + " " : ""}${esc(g.n)}</h3>
         <div class="sub">${g.c.split(",").map(flag).join(" ")} ${Math.round(g.k)} km tras · ${done} z ${tot} ośrodków</div>
         <div class="bar"><i class="${full ? "full" : ""}" style="width:${(100 * done) / tot}%"></i></div>
         <div class="members">${g.m.map(id => `<button class="m ${isVis(id) ? "on" : ""}" data-id="${esc(id)}">${esc(byId[id].n)}</button>`).join("")}</div></div>`;

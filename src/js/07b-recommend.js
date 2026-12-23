@@ -111,7 +111,10 @@ function recInfo(x) {
     pct = v => Math.round((v / T) * 100),
     q = (RATE.w || {})[r.id],
     lines = [];
-  if (T) lines.push(`🔵&nbsp;${pct(d[0] + d[1])}% · 🔴&nbsp;${pct(d[2])}% · ⚫&nbsp;${pct(d[3])}%`);
+  if (T)
+    lines.push(
+      `<span class="pdot" style="background:${PS_COL[1]}"></span>&nbsp;${pct(d[0] + d[1])}% · <span class="pdot" style="background:${PS_COL[2]}"></span>&nbsp;${pct(d[2])}% · <span class="pdot" style="background:${PS_COL[3]}"></span>&nbsp;${pct(d[3])}%`
+    );
   if (q && q.n) lines.push(`${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})`);
   return lines.map(l => `<div class="tm">${l}</div>`).join("");
 }

@@ -46,7 +46,7 @@ header{padding:calc(12px + var(--safe-t)) 16px 12px;background:linear-gradient(1
 .logo{width:28px;height:28px;border-radius:var(--r1);background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(var(--rsky),.35)}
 .logo svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tg{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}.swp{font-size:var(--t13);color:var(--mutew);opacity:.9;margin-left:2px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--glass);border:1px solid var(--line);transition:transform .4s cubic-bezier(.4,1.4,.5,1),background .2s}
-.swp::before{content:"☀️"}body.summer .swp::before{content:"❄️"}
+.swp::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--swi) center/contain no-repeat;mask:var(--swi) center/contain no-repeat;--swi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2%22/%3E%3Cpath d=%22M12 20v2%22/%3E%3Cpath d=%22m4.9 4.9 1.4 1.4%22/%3E%3Cpath d=%22m17.7 17.7 1.4 1.4%22/%3E%3Cpath d=%22M2 12h2%22/%3E%3Cpath d=%22M20 12h2%22/%3E%3Cpath d=%22m6.3 17.7-1.4 1.4%22/%3E%3Cpath d=%22m19.1 4.9-1.4 1.4%22/%3E%3C/svg%3E")}body.summer .swp::before{--swi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2 12h20%22/%3E%3Cpath d=%22M12 2v20%22/%3E%3Cpath d=%22m20 16-4-4 4-4%22/%3E%3Cpath d=%22m4 8 4 4-4 4%22/%3E%3Cpath d=%22m16 4-4 4-4-4%22/%3E%3Cpath d=%22m8 20 4-4 4 4%22/%3E%3C/svg%3E")}
 .swt{display:flex;align-items:center;gap:9px;padding:2px 4px 2px 0;border-radius:var(--r2)}
 .swt:active .logo{transform:scale(.92)}
 .logo{transition:transform .35s cubic-bezier(.4,1.5,.5,1),background .4s,box-shadow .4s}
@@ -2021,3 +2021,8 @@ nav button{font-family:var(--fb);font-size:var(--t11);font-weight:600;letter-spa
 .hstats b{font-size:var(--t30)}
 .hstats small{letter-spacing:0;text-transform:none}
 .hike .bd span,.hkm .hdf{font-family:var(--fb);font-weight:700;font-size:var(--t11);letter-spacing:.02em}
+/* ikony zamiast emoji (IC w 02-core): wygląd w miejscach, gdzie emoji miało własny kolor */
+.pdot{display:inline-block;width:.7em;height:.7em;border-radius:50%;box-shadow:0 0 0 1px rgba(var(--rw),.55)}
+.rtm.w{background:var(--blue);color:var(--white)}.rtm .ic{width:14px;height:14px;vertical-align:-2px}
+.cvk{color:var(--mute)}.hkpie{filter:none;color:var(--mute);opacity:.55}.hkpie.on,.szpe{color:var(--warn)}
+.tcover .tce,.ntc{color:var(--white)}.tcv .ic,.tce .ic,.ntc .ic{stroke-width:1.6;vertical-align:middle}

@@ -361,7 +361,25 @@ const votes = it => {
 };
 const WX = {};
 const WXI = c =>
-  c === 0 ? "☀️" : c <= 2 ? "🌤" : c === 3 ? "☁️" : c <= 48 ? "🌫" : c <= 57 ? "🌦" : c <= 67 ? "🌧" : c <= 77 ? "🌨" : c <= 82 ? "🌦" : c <= 86 ? "🌨" : "⛈";
+  c === 0
+    ? IC.sun
+    : c <= 2
+      ? IC.psun
+      : c === 3
+        ? IC.cloud
+        : c <= 48
+          ? IC.fog
+          : c <= 57
+            ? IC.rain
+            : c <= 67
+              ? IC.rain
+              : c <= 77
+                ? IC.csnow
+                : c <= 82
+                  ? IC.rain
+                  : c <= 86
+                    ? IC.csnow
+                    : IC.storm;
 async function wxFor(lat, lon, iso, elv) {
   const k = lat.toFixed(2) + "|" + lon.toFixed(2) + "|" + iso + (elv ? "|" + elv : "");
   if (k in WX) return WX[k];
