@@ -824,7 +824,9 @@ function renderList() {
       <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
-        return hd + (hd ? ex : ex.replace(/^ · /, ""));
+        /* zimą zamiast flagi jest odcisk: bez nagłówków krajów mała flaga w opisie */
+        const fl = W && fSort !== "c" ? flag(rc) + " " : "";
+        return fl + hd + (hd ? ex : ex.replace(/^ · /, ""));
       })()}</small>${fQ && !matchR(r, fQ) ? `<small>${IC.pin} ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
       <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "szlak", "szlaki", "szlaków")}</div>
       <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.cal : "✓"}</button>
