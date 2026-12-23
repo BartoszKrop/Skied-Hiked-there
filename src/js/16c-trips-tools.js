@@ -3,10 +3,114 @@ function openTrip(id) {
   const t = allTrips().find(x => x.id === id);
   tripOpen = id;
   cmOpen.clear();
+  tnOpen = "";
   tripPrev = seenGet()[id] || 0;
   if (t) seenSet(id, Date.now());
   renderTrips();
   $("v-wyjazdy").scrollTop = 0;
+}
+/* ośrodek zimowego wyjazdu: wybrany, a bez wyboru jedyny ośrodek rozłożony na dni */
+function tripBase(t) {
+  if (t.mode !== "w") return null;
+  if (t.base && byIdW[t.base]) return byIdW[t.base];
+  const L = [...new Set((t.items || []).filter(i => i.day && !i.custom).map(i => i.p))];
+  return (L.length === 1 && byIdW[L[0]]) || null;
+}
+/* „13–15 lutego” */
+function tripSpan(t) {
+  const a = new Date(t.from + "T12:00:00"),
+    b = new Date((t.to && t.to > t.from ? t.to : t.from) + "T12:00:00");
+  try {
+    return new Intl.DateTimeFormat(LOC(), { day: "numeric", month: "long" }).formatRange(a, b);
+  } catch (e) {
+    return tripRange(t);
+  }
+}
+/* rysunek okładki: wybrany (myCover().o), a bez wyboru zimą z miejsca, latem grań z dni; nie ma go w kafelkach listy */
+const OKL_JASNE = ["bieszczady", "jezioro", "laki", "tatry"]; // jasne niebo = ciemny napis
+function tripArt(t, el) {
+  const a = el.querySelector(".tpca"),
+    o = (TCOV[t.id] || {}).o,
+    W = t.mode === "w",
+    auto = !OKL[o];
+  if (auto && !W) {
+    const H = a.clientHeight || 220,
+      dni = Array.from({ length: tripDays(t) }, (_, k) =>
+        t.items
+          .filter(i => i.day === k + 1 && i.m !== "w")
+          .map(tripHike)
+          .filter(x => x.r && x.h)
+      );
+    a.innerHTML = granDni(dni, { W: a.clientWidth || innerWidth, H, top: H - 102, seed: 7 + [...String(t.id)].reduce((s, c) => s + c.charCodeAt(0), 0) });
+    el.classList.add("dk");
+    return;
+  }
+  const c = auto ? okladkaTrip(t) : { k: o, v: 0 };
+  a.innerHTML = okladkaHtml(c.k, c.v);
+  el.classList.add("ob", c.v !== 3 && OKL_JASNE.includes(c.k) ? "dk" : "lt");
+}
+addEventListener("resize", () => {
+  const e = $("tpc"),
+    t = e && allTrips().find(x => x.id === tripOpen);
+  if (t && e.offsetWidth) tripArt(t, e);
+});
+/* pogoda dnia: w planie tylko prawdziwa prognoza, w oknie dnia (est) także dane sprzed roku */
+async function tripWx(el, t, est) {
+  const iso = dayISO(t.from, +el.dataset.d);
+  if (!iso) return;
+  const w = await wxFor(+el.dataset.y, +el.dataset.x, iso);
+  if (!w || !el.isConnected || (w.est && !est)) return;
+  const bad = !w.est && (w.c >= 95 || w.p >= 60 || w.w >= 50);
+  el.innerHTML = `${WXI(w.c)} ${Math.round(w.lo)}–${Math.round(w.hi)}°C${w.est ? (w.mm != null ? " · opady " + w.mm + " mm" : "") : " · opady " + (w.p == null ? "?" : w.p) + "%"} · wiatr ${Math.round(w.w)} km/h${w.est ? " <span>(rok temu)</span>" : ""}${bad ? ` <span style="color:var(--warn)">${IC.warn} ${w.c >= 95 ? "ryzyko burzy" : w.p >= 60 ? "duże ryzyko opadów" : "silny wiatr"}</span>` : ""}`;
+}
+/* ołówek na okładce: nazwa, daty, notatki, okładka */
+function openTripEdit(t) {
+  const cv = () => (TCOV[t.id] || {}).o || "",
+    W = t.mode === "w";
+  ovBox().innerHTML = `<div class="card tedit" style="width:min(520px,100%)"><h3>Wyjazd</h3>
+    <div class="fld"><label>NAZWA WYJAZDU</label><input id="tname" class="lin" maxlength="80" value="${esc(t.name || "")}"></div>
+    <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>OD</label><input id="tfrom" type="date" class="lin" value="${esc(t.from || "")}"></div><div class="fld" style="flex:1;min-width:0"><label>DO</label><input id="tto" type="date" class="lin" value="${esc(t.to || "")}"></div></div>
+    <div class="fld"><label>NOTATKI</label><textarea id="tnote" class="lin" rows="2" maxlength="1000" placeholder="Nocleg, dojazd, kto co bierze…">${esc(t.note || "")}</textarea></div>
+    <div class="tflab">Okładka</div><div class="oklg">${[["", W ? "Z miejsca" : "Grań z dni"], ...Object.entries(OKL)].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${cv() === k}"><span class="tpc"><span class="tpca">${k ? okladkaHtml(k) : ""}</span></span><b>${n}</b></button>`).join("")}</div>
+    <button class="btn" id="tcovl" style="width:100%;margin:12px 0 8px">Kolor i ikona na liście</button><button class="btn pri" id="teok" style="width:100%">Gotowe</button></div>`;
+  const G = document.querySelector("#acctov .oklg"),
+    a0 = G.querySelector(".tpca");
+  if (W) {
+    const c = okladkaTrip(t);
+    a0.innerHTML = okladkaHtml(c.k, c.v);
+  } else a0.innerHTML = granSvg([6, 10, 7], { m: "s", W: 170, H: 90, top: 34 });
+  const upd = () => {
+    tripSave();
+    renderTrips();
+  };
+  $("tname").onchange = e => {
+    t.name = e.target.value.trim().slice(0, 80);
+    upd();
+  };
+  $("tnote").onchange = e => {
+    t.note = e.target.value.slice(0, 1000);
+    upd();
+  };
+  $("tfrom").onchange = e => {
+    t.from = e.target.value;
+    if (t.to && t.to < t.from) $("tto").value = t.to = t.from;
+    upd();
+  };
+  $("tto").onchange = e => {
+    t.to = e.target.value;
+    if (t.from && t.to && t.to < t.from) $("tfrom").value = t.from = t.to;
+    upd();
+  };
+  G.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    myCover(t).o = b.dataset.k;
+    G.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    scheduleSave();
+    renderTrips();
+  };
+  $("tcovl").onclick = () => openTripCover(t);
+  $("teok").onclick = closeAccount;
 }
 /* przeciąganie szlaków między dniami */
 function bindTripDrag(box, t, rr) {
@@ -15,7 +119,7 @@ function bindTripDrag(box, t, rr) {
     raf = 0;
   const dayAt = (x, y) => {
     const el = document.elementFromPoint(x, y);
-    return el && el.closest ? el.closest(".tday") : null;
+    return el && el.closest ? el.closest(".pday") : null;
   };
   const loop = () => {
     raf = 0;
@@ -30,7 +134,7 @@ function bindTripDrag(box, t, rr) {
   box.querySelectorAll(".thandle").forEach(h =>
     h.addEventListener("pointerdown", e => {
       e.preventDefault();
-      const row = h.closest(".tit");
+      const row = h.closest(".pit");
       d = { idx: +row.dataset.ti, row, cx: e.clientX, cy: e.clientY, over: null };
       const g = row.cloneNode(true);
       g.classList.add("ghost");
@@ -69,10 +173,11 @@ function bindTripDrag(box, t, rr) {
         if (ev.type === "pointercancel") return;
         const day = dayAt(ev.clientX, ev.clientY);
         if (!day) return;
+        cmOpen.clear();
         const nd = +day.dataset.d,
           it = t.items[cur.idx];
         const tg = document.elementFromPoint(ev.clientX, ev.clientY),
-          trow = tg && tg.closest ? tg.closest(".tit") : null;
+          trow = tg && tg.closest ? tg.closest(".pit") : null;
         let before = null;
         if (trow && +trow.dataset.ti !== cur.idx) {
           const rc = trow.getBoundingClientRect(),
@@ -206,7 +311,7 @@ function pickTripBase(t) {
     const L = WINTER.R.filter(r => !q || norm(r.n + " " + (r.c || "")).includes(norm(q)))
       .sort((a, b) => b.k - a.k)
       .slice(0, 40);
-    ovBox().innerHTML = `<div class="card" style="max-height:85vh;overflow:auto;width:min(560px,94vw)"><h3>Domyślny ośrodek</h3><div class="small" style="margin:-4px 0 8px">Zwykle jeździ się w jednym miejscu. Pozostałe dni i dodatkowe punkty dodasz osobno.</div><div class="fld"><input id="bq" class="lin" type="search" placeholder="Szukaj ośrodka…" value="${esc(q)}"></div>${L.map(r => `<div class="frow bpk" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} <b>${esc(r.n)}</b> <span class="small">${r.k} km</span></span><span>${t.base === r.id ? "✓" : "›"}</span></div>`).join("")}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bclr" style="flex:1">${t.base ? "Usuń wybór" : "Pomiń"}</button><button class="btn" id="bcl" style="flex:1">Zamknij</button></div></div>`;
+    ovBox().innerHTML = `<div class="card" style="max-height:85vh;overflow:auto;width:min(560px,94vw)"><h3>Ośrodek wyjazdu</h3><div class="fld"><input id="bq" class="lin" type="search" placeholder="Szukaj ośrodka…" value="${esc(q)}"></div>${L.map(r => `<div class="frow bpk" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} <b>${esc(r.n)}</b> <span class="small">${r.k} km</span></span><span>${t.base === r.id ? "✓" : "›"}</span></div>`).join("")}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bclr" style="flex:1">${t.base ? "Usuń wybór" : "Pomiń"}</button><button class="btn" id="bcl" style="flex:1">Zamknij</button></div></div>`;
     const qi = $("bq");
     qi.oninput = () => {
       q = qi.value;

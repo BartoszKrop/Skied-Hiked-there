@@ -30,16 +30,6 @@ function goTrip(t) {
   show("wyjazdy");
   openTrip(t.id);
 }
-function jumpSec(t, sel) {
-  if (tripOpen !== t.id || !$("v-wyjazdy").classList.contains("on")) return;
-  setTimeout(() => {
-    const d = document.querySelector("#v-wyjazdy " + sel);
-    if (d) {
-      d.open = true;
-      d.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, 80);
-}
 function openQuickShop(t) {
   t.shop = t.shop || [];
   const qppl = tripPeople(t),
@@ -63,7 +53,6 @@ function openQuickShop(t) {
     closeAccount();
     toast("Dodano do listy zakupów: " + n);
     renderTrips();
-    jumpSec(t, ".tsd");
   };
   document.querySelectorAll(".qsf").forEach(b => (b.onclick = () => b.classList.toggle("pri")));
   $("qsx").onclick = closeAccount;
@@ -143,8 +132,9 @@ async function finishTrip(t) {
     y = (t.from || "").slice(0, 4) || String(new Date().getFullYear()),
     m = (t.from || "").slice(5, 7) || "";
   const its = (t.items || []).filter(i => i.p && byId[i.p]),
-    places = [...new Set(its.map(i => i.p))];
-  if (!its.length) return;
+    bs = W ? tripBase(t) : null, // ośrodek wyjazdu też się zapisuje, w dni bez innego ośrodka
+    places = [...new Set([...(bs ? [bs.id] : []), ...its.map(i => i.p)])];
+  if (!places.length) return;
   if (
     !(await appConfirm(
       "Zapisać u Ciebie: " +
@@ -167,7 +157,11 @@ async function finishTrip(t) {
     e.hp = e.hp || {};
     e.stays = e.stays || [];
     if (W) {
-      const days = new Set(its.filter(i => i.p === pid && i.day).map(i => i.day)).size;
+      const on = f => new Set(its.filter(i => i.day && f(i)).map(i => i.day)),
+        own = on(i => i.p === pid),
+        oth = on(i => i.p !== pid),
+        days =
+          bs && bs.id === pid && t.from && t.to ? Array.from({ length: tripDays(t) }, (_, k) => k + 1).filter(d => own.has(d) || !oth.has(d)).length : own.size;
       if (!e.stays.some(k => String(k.y) === y && (!k.m || k.m === m))) {
         e.stays.push({ y, m, d: days });
         e.stays = sortStays(e.stays);
@@ -230,6 +224,7 @@ function updateFab() {
       if (e.key === "Escape") fabClose();
     });
   }
+  document.body.classList.toggle("intrip", show._t === "wyjazdy" && fabRound()); // na telefonie okładka zastępuje nagłówek aplikacji
   $("v-wyjazdy").classList.toggle("intrip", fabRound()); // w otwartym wyjeździe bez zakładek Wyjazdy/Wyjścia
   const k = fabKind();
   w.style.display = k ? "block" : "none";
@@ -498,20 +493,40 @@ function openQuickCost(st) {
   }, 60);
 }
 function openTripAdd(t, day0) {
-  const W = t.mode === "w";
-  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Dodaj cel</h3><div class="sub">${esc(t.name || "Wyjazd")}</div>
-    <button class="btn pri" id="tapk" style="width:100%;margin-bottom:8px">${W ? IC.mtn : IC.foot} ${W ? "Dodaj ośrodki" : "Dodaj szlaki"}</button>
-    <button class="btn" id="taot" style="width:100%">＋ Dodaj inne</button><div class="small" style="margin-top:6px">„Inne” to wszystko, co nie jest ${W ? "ośrodkiem" : "szlakiem"}: zwiedzanie miasta, termy, restauracja, dojazd.</div>
-    <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
+  const W = t.mode === "w",
+    iso = day0 ? dayISO(t.from, day0) : "",
+    r = tripHike((t.items || []).find(i => i.day === day0 && tripHike(i).r) || { custom: 1 }).r || tripBase(t),
+    o = day0 && outDayBtn(t, day0),
+    note = day0 && !W && !(t.dn || {})[day0];
+  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>${day0 ? tr("Dzień") + " " + day0 + (iso ? ", " + dayDate(t.from, day0) : "") : tr("Dodaj cel")}</h3>${iso && r && r.y != null ? `<div class="twx" data-d="${day0}" data-y="${r.y}" data-x="${r.x}" style="margin:-4px 0 10px"></div>` : ""}
+    <button class="btn pri" id="tapk" style="width:100%;margin-bottom:8px">${W ? IC.mtn : IC.foot} <span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button>
+    <button class="btn" id="taot" style="width:100%;margin-bottom:8px">＋ Dodaj inne</button>${note ? `<button class="btn" id="tanote" style="width:100%;margin-bottom:8px">${IC.note} <span>Dodaj notatkę</span></button>` : ""}${o ? `<button class="btn" id="taout" style="width:100%;margin-bottom:8px">${IC.users} <span>Wyjście publiczne</span></button>` : ""}
+    <button class="btn" id="lclose" style="width:100%;margin-top:4px">Zamknij</button></div>`;
+  document.querySelectorAll("#acctov .twx").forEach(e => tripWx(e, t, 1));
   $("lclose").onclick = closeAccount;
   $("tapk").onclick = () => openTripPicker(t, "", day0);
   $("taot").onclick = () => openTripOther(t, day0);
+  if (note)
+    $("tanote").onclick = () => {
+      closeAccount();
+      tnOpen = t.id + "|" + day0;
+      renderTrips();
+      const a = document.querySelector('#trips .tdn[data-d="' + day0 + '"]');
+      if (a) a.focus({ preventScroll: true });
+    };
+  if (o)
+    $("taout").onclick = () => {
+      closeAccount();
+      const x = outForDay(t, day0);
+      if (x) outOpen(x);
+      else outFromTrip(t, day0);
+    };
 }
 function openTripOther(t, day0) {
   let day = day0 || 0;
   ovBox().innerHTML = `<div class="card" style="width:min(460px,94vw)"><h3>Dodaj inne</h3><div class="sub">${esc(t.name || "Wyjazd")}</div>
     <div class="fld"><label>NAZWA</label><input id="toi" class="lin" placeholder="np. Zwiedzanie starego miasta" maxlength="80"></div>
-    <div class="fld"><label>DODAJ DO</label><select id="tod" class="sel"><option value="0">Do rozplanowania (bez dnia)</option>${Array.from({ length: tripDays(t) }, (_, k) => `<option value="${k + 1}" ${day === k + 1 ? "selected" : ""}>Dzień ${k + 1}${dayDate(t.from, k + 1) ? " · " + dayDate(t.from, k + 1) : ""}</option>`).join("")}</select></div>
+    <div class="fld"><label>DODAJ DO</label><select id="tod" class="sel"><option value="0">Do ustalenia (bez dnia)</option>${Array.from({ length: tripDays(t) }, (_, k) => `<option value="${k + 1}" ${day === k + 1 ? "selected" : ""}>Dzień ${k + 1}${dayDate(t.from, k + 1) ? " · " + dayDate(t.from, k + 1) : ""}</option>`).join("")}</select></div>
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="tob" style="flex:1">← Wróć</button><button class="btn pri" id="toa" style="flex:1">Dodaj</button></div></div>`;
   const inp = $("toi");
   inp.focus();
@@ -840,7 +855,7 @@ function openTripPicker(t, pid0, day0) {
       qn.length >= 2 && (none || (!W && !pid))
         ? `<div class="card" style="margin:10px 0;padding:10px 12px"><div style="font-size:var(--t15);margin-bottom:6px">${none ? "Nie ma „" + esc(qn) + "” w bazie." : "Nie znalazłeś tego, czego szukasz?"}</div><button class="btn pri" id="tcxadd" style="width:100%">＋ Dodaj „${esc(qn)}” jako własne</button><div class="small" style="margin-top:4px;opacity:.7">Trafi do planu jako tekst, bez mapy i pogody. Wyślę je też adminowi jako propozycję nowego miejsca.</div></div>`
         : "";
-    ovBox().innerHTML = `<div class="card" style="max-height:85vh;overflow:auto;width:min(560px,94vw)"><h3>Dodaj ${W ? "ośrodki" : "szlaki"} do: ${esc(t.name || "wyjazdu")}</h3><div class="fld"><label>DODAWAJ DO</label><select id="tpday" class="sel"><option value="0">Do rozplanowania (bez dnia)</option>${Array.from({ length: tripDays(t) }, (_, k) => `<option value="${k + 1}" ${day === k + 1 ? "selected" : ""}>Dzień ${k + 1}${dayDate(t.from, k + 1) ? " · " + dayDate(t.from, k + 1) : ""}</option>`).join("")}</select></div>${inner}${miss}<button class="btn" id="lclose" style="width:100%;margin-top:10px">Gotowe</button></div>`;
+    ovBox().innerHTML = `<div class="card" style="max-height:85vh;overflow:auto;width:min(560px,94vw)"><h3>Dodaj ${W ? "ośrodki" : "szlaki"} do: ${esc(t.name || "wyjazdu")}</h3><div class="fld"><label>DODAWAJ DO</label><select id="tpday" class="sel"><option value="0">Do ustalenia (bez dnia)</option>${Array.from({ length: tripDays(t) }, (_, k) => `<option value="${k + 1}" ${day === k + 1 ? "selected" : ""}>Dzień ${k + 1}${dayDate(t.from, k + 1) ? " · " + dayDate(t.from, k + 1) : ""}</option>`).join("")}</select></div>${inner}${miss}<button class="btn" id="lclose" style="width:100%;margin-top:10px">Gotowe</button></div>`;
     $("lclose").onclick = () => {
       closeAccount();
       renderTrips();

@@ -1,8 +1,10 @@
 # Wyjazdy, wyjścia, poradnik, instalacja (16*, 17)
 
-- Wyjazdy: nie ma już sekcji „Do ogarnięcia” ani archiwizowania (zostały tylko stare pola `pack` i `ar` w danych;
-  `ar` jest ignorowane); „Dodaj cel” i „Zwiń dni” są w jednym wierszu `.tbar`, który jest przyklejony (`position:sticky`) podczas przewijania dni;
-  przycisk udostępniania ma napis „Uczestnicy” (`#tshare`); „Zakończ wyjazd” to `finishTrip` (`#tfin`);
+- **Otwarty wyjazd (v887)**: okładka `.tpc` (nazwa, daty, „za N dni”, w rogu kółka uczestników `#tshare` = `openTripShare`, ołówek `#tedit` = `openTripEdit`: nazwa, daty, notatki, wybór okładki, a pod „Kolor i ikona na liście” dawne `openTripCover` do kafelka), pod nią od razu plan.
+  Na telefonie okładka zastępuje nagłówek aplikacji (`body.intrip`, ustawia `updateFab`). Rysunek robi `tripArt` (`16c`): wybór w `TCOV[id].o` (na koncie, każdy ma swój), bez wyboru zimą `okladkaTrip`, latem `granDni` (jeden szczyt = jeden dzień); `OKL_JASNE` = okładki z ciemnym napisem.
+  Zima: jeden ośrodek na cały wyjazd na górze (`tripBase`: `t.base`, a bez niego jedyny ośrodek w dniach), dni to notatki; ten sam ośrodek w dniu nie jest powtarzany (chyba że ma komentarze lub głosy), inny dodaje się plusem przy dniu. „Zakończ wyjazd” zapisuje też ośrodek wyjazdu. Lato: każdy dzień ma swoje szlaki.
+  Dzień to `.pday[data-d]`, cel `.pit[data-ti]`; dotknięcie celu (`cmOpen`, zawsze najwyżej jeden) rozwija pogodę, komentarze, zmianę dnia, głosy, Google, usunięcie i uchwyt (na komputerze uchwyt widać zawsze). „Do ustalenia” (`.pday.t0`) zawsze na dole planu, wybrana propozycja daje przy dniach „Wstaw tutaj” (`.pput`). Plus przy dniu = `openTripAdd` (szlak/ośrodek, inne, notatka, wyjście publiczne, pogoda także sprzed roku). Prognoza w wierszu dnia tylko prawdziwa (`tripWx`).
+  Nie ma już zwijania dni ani dużego „Dodaj cel”. Koszty, zakupy, Kalendarz, obecny wyjazd, zakończenie i usunięcie są pod planem (`.tcol2`).
   `rr(selektor)` w `16b-trips-render.js` odświeża widok wyjazdu, zachowuje otwarte `details` (po pierwszej klasie i numerze) oraz pozycję elementu `selektor` na ekranie (używane przy zmianie waluty).
   Poradnik (`TOUR` w `10d-settings-tour.js`): kolejność jak w dolnym menu (mapa, plany, znajomi, staty), krok „Karta miejsca” otwiera prawdziwą kartę (`sh:1`, `tourDot`), przyciski Wstecz/Dalej, „Pomiń” w rogu karty;
   animację prowadzi jedna pętla rAF w `startTour` (`setHole`/`apply`: stan `cur`, 260 ms, bez przejść CSS;
@@ -12,11 +14,7 @@
   treść karty podmienia się z krótkim fade. Kroki z `demo: 1` (wyjazdy) pokazują przykładowy wyjazd z osobami test1–test3 (`tourDemo()`, stan `TOURDEMO`/`TOURME`), który nie zapisuje się na koncie.
 - Pliki `16*` (wyjazdy, wyjścia i start): `16-trips` (dane wyjazdów, waluty, pogoda), `16f-trip-tiles` (kafelki listy wyjazdów `tripListHtml`/`tripTileHtml`: grupy Obecne / Zbliżające się / Bez daty / Minione, kafelki mają stałą wysokość 84 px (dwie linie: nazwa i daty, bez informacji o autorze) i tylko nazwa i daty: bez odliczania, liczby miejsc i godzin, więc wszystkie są równe, chipy z odliczaniem `tripWhen`, tekst ciemny na jasnych kolorach okładki wg `lumHex`, klasy `tl*` – nie używaj nazw `tcb/tcs/tcp` itp., kolidują ze starym CSS;
   kafelek ma `role=button`, `tabindex` i obsługę Enter/Spacji), `16b-trips-render` (`renderTrips`;
-  otwarty wyjazd ma własny, nie przeprojektowywany wygląd (v479 cofnięte na prośbę właściciela: nie zmieniaj go bez prośby);
-  w wyjeździe nie ma już „Chęci” (RSVP), oznaczania szlaków jako zrobionych ani nawigacji do dnia;
-  dzień ma nagłówek z numerem, datą i liczbą miejsc, otwarty wyjazd ma `.tcols` z kolumnami `.tcol1` (dane, dni) i `.tcol2` (koszty, zakupy), a na ekranie ≥1100 px (`body.wide`) układ siatki dla wyjazdów i wyjść jest w `src/app.css` przy `body.wide.wtr` (treść do 1640 px;
-  karta nagłówka wyjazdu `.thead` = okładka po lewej + `.tfields`, pod spodem `.tmeta`;
-  `.tcol2` = `.tc2a` koszty + `.tc2b` zakupy/akcje, a od 1560 px `.tcol2{display:contents}` daje trzy kolumny: plan | koszty | zakupy);
+  otwarty wyjazd ma `.tcols` z kolumnami `.tcol1` (okładka, plan) i `.tcol2` (`.tc2a` koszty + `.tc2b` zakupy/akcje); od 1100 px (`body.wide.wtr`) dwie kolumny, od 1560 px `.tcol2{display:contents}` = trzy;
   na telefonie to zwykły jeden kontener; sekcja Koszty (`costsHtml`;
   nagłówki „Rozliczenie” i „Wydatki” mają ten sam rozmiar i ramkę, a „Wydatki” własny przycisk `#tcplus3`;
   wiersz wydatku ma jedną linię „zapłacił(a) … po równo/liczba osób” (bez daty i bez sumy dnia: data i dzień są tylko w nagłówku `.cday`;
@@ -36,5 +34,4 @@
   Instalacja PWA: `instEnv`/`installInfo`/`instStepsHtml` rozpoznają system i przeglądarkę (UA) i dają kroki instalacji (osobne teksty = klucze tłumaczeń);
   pokazują je pasek `#instbar` (40 s po zakończeniu/odrzuceniu poradnika) i sekcja APLIKACJA w Ustawieniach (`instSettingsHtml` w `10d-settings-tour.js`, bez zależności od Supabase).
 
-- Wyjazd narciarski: bez dużego „Dodaj cel” (są ＋ przy dniach; zostaje, gdy brak dni), „Zwiń dni” od 2 dni, pogoda dnia z pierwszego miejsca dnia (potem ośrodek wyjazdu), bez napisu „Przeciągnij tu ośrodek”.
 - Skan paragonu (`16g-receipt.js`, tylko admin): w oknie „Dodaj wydatek” zdjęcie (pomniejszane do ok. 2 Mpx, dłuższy bok do 3000 px; wąski, długi paragon zachowuje szerokość ok. 1000 px, dłuższy bok do 4000) idzie do funkcji `supabase/functions/paragon` (Gemini), która zwraca sklep, sumę, walutę i pozycje; pozycje można poprawiać, usuwać i dodawać, a w grupie przypisać osobom (kółka z inicjałami `rcptInitials`, przycisk „Wszyscy”; domyślnie nikt nie jest zaznaczony, a pozycję bez nikogo dzielą wszyscy) (przelicza podział „Po kwotach”). Zdjęcie nie jest zapisywane. Szybkość: małe zdjęcie, model z niskim „myśleniem” (`thinkingLevel: low`, przy 400 ponowienie bez tego pola), limit 25 s na model i 45 s w aplikacji; po zmianie funkcji trzeba ją wdrożyć ręcznie (`supabase functions deploy paragon`). Gdy model nie jest pewny odczytu (słaba jakość), funkcja zwraca błąd zamiast danych; gdy suma pozycji różni się od kwoty, okno pokazuje ostrzeżenie (`.rcwarn`).

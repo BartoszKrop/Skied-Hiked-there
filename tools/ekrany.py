@@ -64,6 +64,7 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("staty-spol", "show('statystyki');statScope='c';renderStats();loadCommunity(true)"),
     ("wyjazdy", "statScope='m';show('wyjazdy');tripOpen=null;renderTrips()"), ("wyjazd", "show('wyjazdy');tripOpen='t-'+MODE;renderTrips()"),
     ("wyjazd2", "$('v-wyjazdy').scrollTop=700"), ("wyjazd3", "$('v-wyjazdy').scrollTop=1500"), ("wyjazd4", "$('v-wyjazdy').scrollTop=2300"),
+    ("wyjazd-prop", "$('v-wyjazdy').scrollTop=0;document.querySelector('.pday.t0 .pitb').click()"), ("wyjazd-cel", "show('wyjazdy');tripOpen='t-'+MODE;cmOpen.clear();renderTrips();$('v-wyjazdy').scrollTop=0;document.querySelector('.pday .pitb').click()"), ("wyjazd-edycja", "cmOpen.clear();openTripEdit(TRIPS.find(t=>t.id=='t-'+MODE))"), ("wyjazd-dzien", "openTripAdd(TRIPS.find(t=>t.id=='t-'+MODE),1)"),
     ("okladka", "openTripCover(TRIPS.find(t=>t.id=='t-'+MODE))"),
     ("pakowanie", "show('wyjazdy');tripOpen=null;tripsTab='packs';renderTrips()"),
     ("wyjscia", "tripsTab='trips';show('wyjscia');loadOutings()"), ("wyjscie-nowe", "show('wyjscia');outForm()"), ("wyjscie", "outOpen(OUT.list[1])"),

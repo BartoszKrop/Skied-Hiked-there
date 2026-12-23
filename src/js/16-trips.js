@@ -591,7 +591,6 @@ function syncBars() {
     document.documentElement.style.backgroundColor = c;
   } catch (e) {}
 }
-const dayCol = new Set();
 let shopFor = new Set(),
   shPend = false,
   shopEd = null,

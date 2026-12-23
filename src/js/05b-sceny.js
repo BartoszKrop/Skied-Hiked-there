@@ -153,7 +153,7 @@ function granSvg(vals, o = {}) {
         `<path d="M${f(x - lw)} ${f(ly)}q${f(lw)}-13 ${f(2 * lw)} 0q${f(-lw)} 13 ${f(-2 * lw)} 0z" fill="#8fd0ea"/><path d="M${f(x - lw * 0.45)} ${f(ly - 1)}h${f(lw * 0.6)}M${f(x - lw * 0.1)} ${f(ly + 3)}h${f(lw * 0.5)}" stroke="#e6f7fd" stroke-width="1.8" stroke-linecap="round"/>`
     ).join("");
   /* podpisy zawsze na wierzchu */
-  const txt = D.map((d, i) => (d.t ? `<text x="${f(Math.max(20, Math.min(W - 20, X[i])))}" y="${f(Y[i] - 8)}">${esc(String(d.t))}</text>` : "")).join("");
+  const txt = D.map((d, i) => (d.t ? `<text x="${f(Math.max(26, Math.min(W - 26, X[i])))}" y="${f(Y[i] - 8)}">${esc(String(d.t))}</text>` : "")).join("");
   return `<svg class="gran" aria-hidden="true" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs>${grad("k", C.sky, 0, H * 0.82)}${grad("l", C.land, top, H)}${grad("d", C.shade, top, H)}${clip}</defs><rect width="${W}" height="${H}" fill="url(#${id}k)"/>${sky}${far}<path d="${land}" fill="url(#${id}l)"/><path d="${shade}" fill="url(#${id}d)"/>${rock}<path d="${gully}" fill="${C.gully}" opacity=".45"/><path d="${glint}" fill="${C.glint}" opacity=".45"/><path d="M-4 ${H}L${P(hp)}V${H}z" fill="${C.front}"/><path d="${trees}" fill="${C.tree}"/>${hut}${lakes}${txt && `<g class="grt">${txt}</g>`}</svg>`;
 }
 
@@ -172,14 +172,15 @@ function hikeHgt(r, h) {
   return m ? +m[1] : (HGT && HGT[r.id] && HGT[r.id][h.on || h.n]) || 0;
 }
 /* Letni wyjazd: dni = lista tablic [{r, h}] (punkty dnia); szczyt dnia = najwyższy punkt. Bez wysokości: niska górka 700 bez liczby. */
-const granDni = (dni, o) =>
-  granSvg(
-    dni.map(L => {
+const granDni = (dni, o) => {
+  const L = dni.map(L => {
       const b = L.map(x => ({ v: hikeHgt(x.r, x.h), j: x.h.ct === "j" })).sort((a, b) => b.v - a.v)[0];
       return !b || !b.v ? { v: 700, j: !!(b && b.j) } : { v: b.v, j: b.j, t: b.v + " m" };
     }),
-    Object.assign({ m: "s", las: 1700 }, o)
-  );
+    mx = Math.max(...L.map(d => (d.t ? d.v : 0)));
+  if (((o && o.W) || 390) / L.length < 50) L.forEach(d => d.v < mx && delete d.t); // dużo dni: podpis tylko przy najwyższym
+  return granSvg(L, Object.assign({ m: "s", las: 1700 }, o));
+};
 
 /* Okładki wyjazdów: pliki okladki/<klucz>.svg */
 const OKL = {
@@ -214,8 +215,9 @@ function okladka(r, m = MODE) {
 }
 /* pora dnia i pogoda: 0 jak narysowana, 1 zachód, 2 mgła, 3 noc */
 const okladkaHtml = (k, v = 0) => `<span class="okl okv${v % 4}"><img src="okladki/${OKL[k] ? k : "alpy"}.svg" alt="" loading="lazy" decoding="async"></span>`;
-/* główne miejsce wyjazdu: najczęstsze w planie (przy remisie pierwsze) */
+/* główne miejsce wyjazdu: zimą wybrany ośrodek, potem najczęstsze w planie (przy remisie pierwsze) */
 function tripMain(t) {
+  if (t.mode === "w" && t.base && byIdW[t.base]) return byIdW[t.base];
   const N = new Map();
   (t.items || []).forEach(i => {
     const r = i.p && (i.m === "w" ? byIdW : i.m ? byIdS : t.mode === "w" ? byIdW : byIdS)[i.p];

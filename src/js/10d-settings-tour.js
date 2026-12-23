@@ -149,10 +149,10 @@ function tourDemo() {
     return { id: newTripId(), p: r.id, n: W ? r.n : h.n, m: W ? "w" : undefined, day, by: "test2", v, cm: cm || [] };
   };
   const items = [];
-  if (b0) items.push(mkI(b0, 1, { test1: 1, test2: 1, test3: 1 }, [{ u: "test3", t: W ? "Tu jest najlepszy śnieg!" : "Ten szlak koniecznie!" }]));
+  if (b0 && !W) items.push(mkI(b0, 1, { test1: 1, test2: 1, test3: 1 }, [{ u: "test3", t: W ? "Tu jest najlepszy śnieg!" : "Ten szlak koniecznie!" }]));
   if (near[0]) items.push(mkI(near[0], 1, { test1: 1, test3: -1 }));
-  if (near[1]) items.push(mkI(near[1], 2, { test2: 1 }));
-  if (far) items.push(mkI(far, 3, {}));
+  if (near[1]) items.push(mkI(near[1], W ? 0 : 2, { test2: 1 }));
+  if (far && !W) items.push(mkI(far, 3, {}));
   if (near[2]) items.push(mkI(near[2], 0, { test1: 1, test2: 1 }));
   const cs = [
     { id: newTripId(), w: "Nocleg", a: 1260, cu: "PLN", by: "test1", at: Date.now() },
@@ -183,6 +183,7 @@ function tourDemo() {
     rs: { EUR: "m", CHF: "m", USD: "m" },
     rd: Date.now(),
     mode: MODE,
+    base: W && b0 ? b0.id : "",
     shared: true,
     owner_name: "test1",
     members: ["test2", "test3"],
@@ -282,16 +283,16 @@ const TOUR = [
   {
     v: "wyjazdy",
     demo: 1,
-    s: ".tday.t1 .hike.tit",
+    s: '.pday[data-d="1"]',
     t: "Cele w dniach",
-    x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Cel przypisany do dnia pokazuje pogodę. Przeciągnij uchwyt, żeby przenieść go na inny dzień, a cele bez dnia czekają w sekcji Do rozplanowania."
+    x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Dotknij celu, żeby zobaczyć pogodę i komentarze albo przenieść go na inny dzień. Cele bez dnia czekają na dole w sekcji Do ustalenia."
   },
   {
     v: "wyjazdy",
     demo: 1,
-    s: ".tact",
-    t: "Kalendarz i Uczestnicy",
-    x: "Kalendarz dodaje dni wyjazdu do kalendarza w telefonie. W Uczestnikach zapraszasz znajomych po nicku: widzą ten sam plan i mogą go edytować."
+    s: "#tpc",
+    t: "Okładka i uczestnicy",
+    x: "Ołówek zmienia nazwę, daty i okładkę. Kółka w rogu to uczestnicy: zapraszasz tam znajomych po nicku, widzą ten sam plan i mogą go edytować."
   },
   {
     v: "wyjazdy",
