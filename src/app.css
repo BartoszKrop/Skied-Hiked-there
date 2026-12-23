@@ -1877,11 +1877,9 @@ body.wide #sheet.pl .phero,body.wide #sheet.pl .hero.hsil{margin-left:-18px;marg
 .smt-s .smt-share{background:rgba(var(--rw),.55)}.smt-share .ic{width:18px;height:18px}
 .smt-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 -14px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .smt-row b{display:block;font:800 var(--t22)/1.1 var(--fd)}.smt-row span{display:block;font-size:var(--t13);line-height:1.2;color:var(--mute)}
-.smt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;margin:14px 0}
-.smt-card{display:flex;flex-direction:column;align-items:stretch;align-self:start;min-width:0;padding:0;border:0;background:none;color:var(--text);text-align:left;font-family:var(--fb);cursor:pointer}
-.smt-card>.odc,.smt-card>.smt-pic{display:grid;width:100%;height:auto;aspect-ratio:1;border-radius:var(--r2);overflow:hidden;margin-bottom:5px}
-.smt-card b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:var(--t13);font-weight:700;line-height:1.2}
-.smt-card small{font-size:var(--t13);line-height:1.3;color:var(--mute)}
+.smt-list{margin:0 0 14px}
+.smt-li{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:7px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:500 var(--t15)/1.3 var(--fb);text-align:left;cursor:pointer}
+.smt-li>span{flex:1;min-width:0}.smt-li b{display:block;font-weight:600;overflow-wrap:anywhere}.smt-li small{display:block;font-size:var(--t13);color:var(--mute)}.smt-li i{flex:none;font-style:normal;color:var(--mute);white-space:nowrap}
 #stats>.senmap,#stats>.smt-add{width:100%;min-height:48px;margin-top:2px}#stats>.smt-add{margin-top:14px}
 .st-note{margin:10px 0 0;font-size:var(--t13);color:var(--mute)}
 .st-t{margin:22px 0 8px;font:700 var(--t17) var(--fb);letter-spacing:0;color:var(--text)}
@@ -1921,7 +1919,6 @@ button.rkrow{cursor:pointer}
 .rkrow .rkok{flex:none;display:grid;color:var(--ok)}.rkrow .rkok .ic{width:20px;height:20px}
 .rkv{flex:none;min-width:62px;text-align:right;font-size:var(--t15);font-weight:700;white-space:nowrap}.rkv small{font-size:var(--t13);font-weight:500;color:var(--mute)}.rkv .ic{width:16px;height:16px;vertical-align:-3px}
 .rkps{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--mute)}.rkps.ps0{background:var(--ps0)}.rkps.ps1{background:var(--ps1)}.rkps.ps2{background:var(--ps2)}.rkps.ps3{background:var(--text)}
-.rkav{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--white);font:700 var(--t15) var(--fb);font-style:normal}
 /* Znajomi: niski wiersz zaproszenia, strzałka w wierszu osoby, przycisk mapy */
 .finvl{margin:0 0 10px;padding:0 8px;border-radius:var(--r2);background:color-mix(in srgb,var(--accent) 11%,var(--bg2))}
 .fhero+.finvl{margin-top:10px}

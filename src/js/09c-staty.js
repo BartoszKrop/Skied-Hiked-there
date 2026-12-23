@@ -5,7 +5,7 @@ const STX = {}; /* przewinięcie gór w bok, osobno zima i lato */
 const RKSEL = { w: "cr", s: "ch" }; /* wybrany ranking społeczności */
 let comKind = { cv: "h", cp: "h" }; /* lato, „Popularne” i „Planowane”: h = szlaki (domyślnie), p = miejsca */
 
-const rkNm = r => `<span class="rkl" data-id="${esc(r.id)}">${flag(r.c.split(",")[0])} ${esc(r.n)}</span>`;
+const rkNm = r => `<span class="rkl" data-id="${esc(r.id)}">${esc(r.n)}</span>`;
 const rkStars = n => (n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`);
 const rkMoreBtn = (key, tot) =>
   tot > 10
@@ -228,35 +228,6 @@ function rkData(pick) {
       );
 }
 
-/* porównanie ze znajomymi: zimą liczba ośrodków, latem przebyte szlaki */
-function rkFriends() {
-  if (RO || typeof FRD !== "object") return "";
-  const W = MODE === "w",
-    count = vs =>
-      Object.entries(vs || {}).reduce((n, [id, v]) => {
-        const r = byId[id];
-        if (!r) return n;
-        if (W) return n + (v.s === "v" ? 1 : 0);
-        return n + Object.keys(v.done || {}).filter(i => r.hikes[i] && !r.hikes[i].del && !isRoute(r, i)).length;
-      }, 0),
-    L = Object.keys(FRD).map(u => ({ u, n: count(W ? FRD[u].visits : FRD[u].hvisits) }));
-  if (!L.length) return "";
-  L.push({ u: "", n: count(visits) });
-  const me = String((store.prof && store.prof.username) || store.name || "?"),
-    COL = ["#2f6f5e", "#7a4c86", "#2f6a9c", "#7d6118", "#9c4a3c", "#46608f"],
-    col = u => COL[[...u].reduce((a, c) => a + c.charCodeAt(0), 0) % COL.length];
-  return `<h2 class="st-t">Wśród znajomych</h2>${L.sort((a, b) => b.n - a.n || a.u.localeCompare(b.u))
-    .map(x => {
-      const u = x.u || me,
-        av = `<i class="rkav" style="background:${col(u)}">${esc(u.charAt(0).toUpperCase())}</i>`,
-        val = `<span class="rkv">${x.n} ${W ? plur(x.n, "ośrodek", "ośrodki", "ośrodków") : plur(x.n, "szlak", "szlaki", "szlaków")}</span>`;
-      return x.u
-        ? `<button type="button" class="rkrow" data-u="${esc(x.u)}">${av}<span class="rkt"><b data-nt>@${esc(x.u)}</b></span>${val}</button>`
-        : `<div class="rkrow">${av}<span class="rkt"><b>Ty</b></span>${val}</div>`;
-    })
-    .join("")}`;
-}
-
 const RKP_H = 264,
   RKP_TOP = 120;
 /* podium: trzy szczyty (2., 1., 3.), wysokość = miejsce, podpis nad szczytem */
@@ -324,7 +295,7 @@ function renderRank() {
     ok && !W && (pick === "cv" || pick === "cp")
       ? `<div class="seg" id="rkkind"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>`
       : ""
-  }${d.wait ? `<div class="rks-msg">${skel(6)}</div>` : d.msg ? `<div class="rks-msg">${d.msg}</div>` : rows.map(row).join("") + rkMoreBtn(key, L.length)}${ok ? rkFriends() : ""}</div>`;
+  }${d.wait ? `<div class="rks-msg">${skel(6)}</div>` : d.msg ? `<div class="rks-msg">${d.msg}</div>` : rows.map(row).join("") + rkMoreBtn(key, L.length)}</div>`;
   el.querySelector(".rks-art")._top = L.slice(0, 3);
   rkPodium();
   v.scrollTop = y;
@@ -347,11 +318,6 @@ $("comrank").addEventListener("click", e => {
   if (m) {
     RKOPEN[m.dataset.rkmore] = !RKOPEN[m.dataset.rkmore];
     renderRank();
-    return;
-  }
-  const u = e.target.closest("[data-u]");
-  if (u) {
-    openPerson(u.dataset.u);
     return;
   }
   rkOpen(e.target.closest("[data-id]"));
