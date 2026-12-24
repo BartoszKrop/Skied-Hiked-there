@@ -1,4 +1,16 @@
 const IC = {
+  mtns: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.1 15.1c2.6-1.6 5.3-1.4 7.9.4 2.7 1.9 5.5 2 8.2.2"/></svg>',
+  board:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(38 12 12)"><rect x="8.2" y="1" width="7.6" height="22" rx="3.8"/><path d="M8.2 8.5h7.6M8.2 15.5h7.6"/></g></svg>',
+  skis: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 22V7c0-2.3-.8-4-2.7-5"/><path d="M13.5 22V7c0-2.3-.8-4-2.7-5"/><path d="M5.7 14h3.6M11.7 14h3.6"/><path d="M19.5 5v17"/><path d="M17.5 19h4M18.3 5h2.4"/></svg>',
+  tree: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z"/><path d="M12 22v-3"/></svg>',
+  peak: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20.5c3.8-2.7 5.7-9.5 7.3-15.5h5.4c1.6 6 3.5 12.8 7.3 15.5z"/><path d="m7.6 11 2.2 1.7L12 11l2.2 1.7 2.2-1.7"/></svg>',
+  tent: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>',
+  dawn: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-10 4 5.7 2.5-3L22 20z"/><path d="M13.2 9.7a3.3 3.3 0 1 1 5.6 2.4"/><path d="M16.3 2.5V4M21.7 4.3l-1.1 1.1M22.5 9.8H21M10.9 4.3 12 5.4"/></svg>',
+  climb:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-3 6 2 5-3 9"/><circle cx="8.5" cy="4.5" r="2"/><path d="m9.5 9-2.5 6 4.5 1.5 4-1.5"/><path d="m9.5 9 4 .8L16.8 5"/><path d="M7 15 5.5 21.5"/></svg>',
+  soup: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"/><path d="M7 21h10"/><path d="M8 8.5c-1.2-1.3 1.2-2.5 0-4M12 8.5c-1.2-1.3 1.2-2.5 0-4M16 8.5c-1.2-1.3 1.2-2.5 0-4"/></svg>',
+  sled: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18.5h15.5a3.5 3.5 0 0 0 3.5-3.5v-1.5"/><path d="M3 12h14"/><path d="M6.5 12v6.5M13.5 12v6.5"/></svg>',
   up: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/></svg>',
   down: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3"/><path d="M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9z"/></svg>',
   chat: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>',

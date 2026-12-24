@@ -440,7 +440,7 @@ function nIcon(k, ref) {
     const tj = SHT.find(x => x.id === ref);
     if (tj) {
       const cv = tripCover(tj);
-      return `<span class="nic ntc" style="background:${cv.bg}">${cv.e}</span>`;
+      return `<span class="nic ntc${cv.d}" style="background:${cv.bg}">${cv.e}</span>`;
     }
   }
   const m = {

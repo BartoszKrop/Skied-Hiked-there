@@ -23,9 +23,8 @@ function tripWhen(x) {
 function tripMark(x) {
   const c = TCOV[x.id] || x.cover || {};
   if (c.c == null && !c.k && !c.e) return "";
-  const cv = tripCover(x),
-    dark = 1.05 / (Math.max(lumHex(cv.g0), lumHex(cv.g1)) + 0.05) < 2.3; // ciemna ikona tylko na jasnych kolorach
-  return `<span class="plk${dark ? " d" : ""}" style="background:${cv.bg}">${cv.e}</span>`;
+  const cv = tripCover(x);
+  return `<span class="plk${cv.d}" style="background:${cv.bg}">${cv.e}</span>`;
 }
 /* kind: "" duża okładka, "m" mała, "p" mała zakończona */
 function tripTileHtml(x, kind) {

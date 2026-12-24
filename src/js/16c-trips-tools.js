@@ -329,7 +329,28 @@ const CGRW = ["#d6efff", "#bde3ff", "#a2d5fd", "#88c6f8", "#74b4f2", "#86aaea", 
   CGRS = ["#f1e3d0", "#e8d2b6", "#dec19e", "#d2ae8a", "#c99d7d", "#c7ac80", "#b5b58c", "#9fb398"]; // 8 odcieni domyślnego koloru: zima (niebieski) i lato (ziemia); własny kolor zostaje osobno
 const cgrFor = t => (t && (t.mode || MODE) === "s" ? CGRS : CGRW).map(c => [c, covDark(c, 0.88)]),
   cgrDef = t => (t && (t.mode || MODE) === "s" ? 4 : 3);
-const CEM = ["🏔️", "⛷️", "🏂", "🥾", "🎿", "🌲", "⛰️", "🗻", "🚠", "❄️", "☀️", "🏕️", "🌄", "🧗", "🍲", "🛷"];
+/* ikony wyjazdu: na koncie nadal zapisany emoji (`TCOV[id].e`), rysujemy odpowiednik z IC; emoji spoza listy pokazuje się tak, jak jest */
+const CEM = {
+  "🏔️": ["mtns", "Ośnieżone góry"],
+  "⛷️": ["ski", "Narciarz"],
+  "🏂": ["board", "Snowboard"],
+  "🥾": ["boot", "But"],
+  "🎿": ["skis", "Narty"],
+  "🌲": ["tree", "Drzewo"],
+  "⛰️": ["mtn", "Góry"],
+  "🗻": ["peak", "Szczyt"],
+  "🚠": ["lift", "Kolejka"],
+  "❄️": ["snow", "Śnieg"],
+  "☀️": ["sun", "Słońce"],
+  "🏕️": ["tent", "Namiot"],
+  "🌄": ["dawn", "Wschód słońca"],
+  "🧗": ["climb", "Wspinaczka"],
+  "🍲": ["soup", "Jedzenie"],
+  "🛷": ["sled", "Sanki"]
+};
+const noVS = e => String(e || "").replace(/\uFE0F/g, ""),
+  CEMK = Object.fromEntries(Object.entries(CEM).map(([e, [k]]) => [noVS(e), k])),
+  tripIc = e => IC[CEMK[noVS(e)]] || esc(e);
 const myCover = t => TCOV[t.id] || (TCOV[t.id] = Object.assign({}, t.cover || {})); // każdy ustawia okładkę dla siebie (zapis w koncie), stara wspólna t.cover to tylko punkt wyjścia
 const covDark = (hex, f) =>
   "#" +
@@ -340,11 +361,13 @@ const covDark = (hex, f) =>
         .padStart(2, "0")
     )
     .join(""); // własny kolor okładki: ten sam odcień + ciemniejszy koniec gradientu
+/* jasne tło: ciemna ikona */
+const covLight = g => 1.05 / (Math.max(lumHex(g[0]), lumHex(g[1])) + 0.05) < 2.3;
 const tripCover = t => {
   const c = TCOV[t.id] || t.cover || {},
     h = [...String(t.id || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0),
     g = /^#[0-9a-f]{6}$/i.test(c.k || "") ? [c.k, covDark(c.k, 0.62)] : cgrFor(t)[(c.c != null ? c.c : cgrDef(t)) % 8];
-  return { g0: g[0], g1: g[1], bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e || (t.mode === "w" ? IC.ski : IC.boot) };
+  return { d: covLight(g) ? " d" : "", bg: "linear-gradient(135deg," + g[0] + "," + g[1] + ")", e: c.e ? tripIc(c.e) : t.mode === "w" ? IC.ski : IC.boot };
 };
 const covHex = (h, sat, l) => {
   sat /= 100;
@@ -376,7 +399,7 @@ function openTripCover(t, openK) {
     hasK = /^#[0-9a-f]{6}$/i.test(c.k || ""),
     hsl = hasK ? covHsl(c.k) : [210, 80, 55];
   const kg = k => "linear-gradient(135deg," + k + "," + covDark(k, 0.62) + ")";
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Okładka wyjazdu</h3><div class="sub">Kolor i ikona są tylko Twoje, każdy uczestnik ustawia własne.</div><div class="tcover" id="cvprev" style="background:${cv.bg};cursor:default"><span class="tce">${cv.e}</span></div>
+  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Okładka wyjazdu</h3><div class="sub">Kolor i ikona są tylko Twoje, każdy uczestnik ustawia własne.</div><div class="tcover${cv.d}" id="cvprev" style="background:${cv.bg};cursor:default"><span class="tce">${cv.e}</span></div>
     <div class="tflab">Kolor</div><div class="cvg">${cgrFor(t)
       .map(
         (g, i) =>
@@ -386,11 +409,17 @@ function openTripCover(t, openK) {
         ""
       )}<button id="cvkb" class="cvk ${hasK ? "on" : ""}" style="${hasK ? "background:" + kg(c.k) : ""}" aria-label="Własny kolor">${hasK ? "" : IC.pal}</button></div>
     <div class="cvkp" id="cvkp" style="display:${hasK || openK ? "block" : "none"}"><label>Odcień</label><input type="range" id="cvh" min="0" max="359" value="${hsl[0]}" class="cvr cvh"><label>Nasycenie</label><input type="range" id="cvs" min="20" max="100" value="${Math.max(20, hsl[1])}" class="cvr"><label>Jasność</label><input type="range" id="cvl" min="25" max="75" value="${Math.min(75, Math.max(25, hsl[2]))}" class="cvr"></div>
-    <div class="tflab">Ikona</div><div class="cve">${CEM.map(e => `<button data-e="${e}" class="${c.e === e ? "on" : ""}">${e}</button>`).join("")}</div>
+    <div class="tflab">Ikona</div><div class="cve">${Object.entries(CEM)
+      .map(
+        ([e, [k, n]]) =>
+          `<button type="button" data-e="${e}" class="${noVS(c.e) === noVS(e) ? "on" : ""}" aria-pressed="${noVS(c.e) === noVS(e)}" aria-label="${n}">${IC[k]}</button>`
+      )
+      .join("")}</div>
     <button class="btn pri" id="cvok" style="width:100%">Gotowe</button></div>`;
   const redo = () => {
     scheduleSave();
     openTripCover(t);
+    renderTrips(); // okno można też zamknąć obok albo systemowym „wstecz”
   };
   document.querySelectorAll("#acctov .cvg button[data-c]").forEach(
     b =>
@@ -411,6 +440,7 @@ function openTripCover(t, openK) {
     c.k = covHex(+$("cvh").value, +$("cvs").value, +$("cvl").value);
     const g = kg(c.k);
     $("cvprev").style.background = g;
+    $("cvprev").classList.toggle("d", covLight([c.k, covDark(c.k, 0.62)]));
     const kb = $("cvkb");
     kb.style.background = g;
     kb.textContent = "";
@@ -418,7 +448,7 @@ function openTripCover(t, openK) {
     document.querySelectorAll("#acctov .cvg button[data-c].on").forEach(b => b.classList.remove("on"));
     scheduleSave();
   };
-  ["cvh", "cvs", "cvl"].forEach(id => ($(id).oninput = live));
+  ["cvh", "cvs", "cvl"].forEach(id => (($(id).oninput = live), ($(id).onchange = () => renderTrips())));
   $("cvkb").onclick = () => {
     if (!hasK && !c.k) {
       live();
