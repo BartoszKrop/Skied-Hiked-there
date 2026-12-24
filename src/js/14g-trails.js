@@ -330,16 +330,41 @@ function trBar() {
       ? {
           key: "tr",
           cancel: trEnd,
-          undo: TR.h.length ? trUndo : null,
-          ok: "Zobacz trasę",
-          okFn: () => {
-            if (!TR || TR.p.length < 2) return toast(tr("Zaznacz jeszcze jeden punkt"));
-            rtView(TR.r, "", { map: true, draft: { p: TR.p.slice() } });
-          }
+          undo: TR.h.length ? trUndo : null
         }
       : null,
     "tr"
   );
+  trPanel();
+}
+/* panel pod mapą w trakcie układania (od dwóch punktów): „Byłem, odhacz…”, „Planuję”, „Zobacz trasę” */
+function trPanel() {
+  let b = $("trsh");
+  if (!TR || TR.p.length < 2) {
+    if (b) b.hidden = true;
+    return;
+  }
+  if (!b) {
+    b = document.createElement("section");
+    b.id = "trsh";
+    $("mapwrap").append(b);
+    b.onclick = e => {
+      const k = e.target.closest("button"),
+        q = TR;
+      if (!k || !q) return;
+      const t = { id: "", p: q.p.slice(), name: rtName(q.r, q.p) },
+        o = { map: true, draft: { p: t.p } },
+        P = rtDoneable(q.r, t.p);
+      if (k.id === "trgo") return rtView(q.r, "", o);
+      if (k.dataset.s === "v") return rtWent(q.r, t, P, { map: true, draft: o.draft, save: () => rtSave(q.r, t, o) });
+      rtSave(q.r, t, o);
+      rtPlan(q.r, P);
+      rtView(q.r, t.id, { map: true });
+    };
+  }
+  const nm = TR.p.map(k => ((rtFind(TR.r, k) || {}).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
+  b.hidden = false;
+  b.innerHTML = `<b class="trst">${rtCnt(TR.p.length)}</b><div class="trss">${esc(nm.join(", "))}</div>${rtActs(rtDoneable(TR.r, TR.p), TR.r, TR, true).replace(/ id="rt\w+"/g, "")}<button type="button" class="btn" id="trgo">${tr("Zobacz trasę")}</button>`;
 }
 function trUndo() {
   if (!TR || !TR.h.length) return;
@@ -377,7 +402,7 @@ function modeBar(c, who) {
   b.dataset.sig = sig;
   const ic = d =>
     `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  b.innerHTML = `<span>${c.cancel ? `<button type="button" class="mbi" data-a="x" aria-label="${tr("Anuluj")}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>` : ""}${c.undo === false ? "" : `<button type="button" data-a="u"${c.undo ? "" : " disabled"}>${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>')}${tr("Cofnij")}</button>`}</span><button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>`;
+  b.innerHTML = `<span>${c.cancel ? `<button type="button" class="mbi" data-a="x" aria-label="${tr("Anuluj")}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>` : ""}${c.undo === false ? "" : `<button type="button" data-a="u"${c.undo ? "" : " disabled"}>${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>')}${tr("Cofnij")}</button>`}</span>${c.ok ? `<button type="button" class="ok" data-a="ok">${tr(c.ok)}</button>` : ""}`;
   b.querySelectorAll("button").forEach(x => (x.onclick = e => (e.stopPropagation(), b._f[x.dataset.a] && b._f[x.dataset.a]())));
 }
 function trEnd() {

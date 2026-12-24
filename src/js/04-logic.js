@@ -24,8 +24,8 @@ function setStatus(id, st) {
         if (!R.some(r => r.id !== id && isVis(r.id))) track("pierwsze-bylem");
         else track("bylem");
       } catch (e) {}
-      toast("Zapisano na mapie ✓ · " + R.filter(r => isVis(r.id)).length + " z " + R.length);
-    } else if (st === "p") toast("Dodano do planów");
+      if (!LOW) toast("Zapisano na mapie ✓ · " + R.filter(r => isVis(r.id)).length + " z " + R.length);
+    } else if (st === "p" && !LOW) toast("Dodano do planów");
   }
 }
 /* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */

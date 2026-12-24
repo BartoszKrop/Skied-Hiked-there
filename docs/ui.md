@@ -125,7 +125,8 @@
 - **Nowy wyjazd** = bilet (`16j`, `.nwt`): wyjazd powstaje dopiero po „Utwórz”; cel z podpowiedzi zmienia rysunek i zimą ustawia ośrodek (`base`); zaproszenia przez `tripInvite`.
 - **Filtry mapy** = zwijane wiersze (`.mfr`, `MFO` = rozwinięty), z prawej bieżąca wartość; „Wyczyść” tylko gdy coś ustawiono.
 - **Niska karta**: nazwa, wysokość z prawej, w tle blada grań `lwProfil` (ozdoba, nie dane).
-- **Powiadomienia** = tablica (`.nbrd`): prośby i najwyżej 6 nowych jako kartki, reszta na jednej liście po 5 z „Pokaż wszystkie” (`SOC.nall`). Kartki białe w obu motywach, stąd stałe kolory akcentu.
+- **Powiadomienia** (`inboxCard`, `.npg`) = zwykła pełna strona jak ustawienia: „Czeka na Ciebie” (prośby i zaproszenia z przyciskami), „Dziś”, „Wcześniej”; nowe mają jaśniejsze tło i kropkę, przy kółku osoby znaczek rodzaju (`NIC`). Tablica z pinezkami cofnięta 25.12.
+- **Kolor statusu**: „Byłem” zawsze zielone, „Planuję” zawsze żółte (`--stv`, `--stp`; na przyciskach ramka i jasne tło, nie pełny kolor akcentu). `--ok` jest ten sam zimą i latem.
 - **Logowanie** (`loginCard`, `openLogin`): pełny ekran z nocną sceną trybu; formularza nie ma już w ustawieniach (tam wiersz „Zaloguj się”).
 - **Brak internetu** (`15b-mgla`): mgła na mapie po 3 s bez sieci, „Pokaż mapę” ją chowa, powrót sieci zdejmuje.
 - Odrzucone: ozdobne pakowanie, rozliczenie w osobnym oknie, zabawne napisy na przyciskach.

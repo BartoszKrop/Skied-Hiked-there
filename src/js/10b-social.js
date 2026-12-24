@@ -274,8 +274,7 @@ function redrawSoc() {
   const ov = $("acctov");
   if (!ov || ov.style.display === "none") return;
   if (SOC.ov === "inbox") {
-    ov.innerHTML = inboxCard();
-    bindInbox();
+    inboxDraw(ov);
   } else if (SOC.ov === "share") {
     const m = $("tmm");
     if (m && !SOC.shareRedraw) return;
@@ -439,30 +438,29 @@ function followBack(n) {
     return `<span class="small" style="flex:none">prośba wysłana</span>`;
   return `<button class="btn sm pri fbk" data-u="${esc(u)}" style="flex:none">Zaobserwuj też</button>`;
 }
-function nIcon(k, ref) {
-  if (/^trip_/.test(k) && k !== "trip_inv" && ref && typeof SHT !== "undefined") {
-    const tj = SHT.find(x => x.id === ref);
-    if (tj) {
-      const cv = tripCover(tj);
-      return `<span class="nic ntc${cv.d}" style="background:${cv.bg}">${cv.e}</span>`;
-    }
-  }
-  const m = {
-    follow: ["user", "a"],
-    friend_ok: ["check", "o"],
-    trip_ok: ["check", "o"],
-    trip_inv: ["users", "a"],
-    trip_comment: ["chat", "t"],
-    trip_cost: ["wallet", "t"],
-    trip_item: ["pin", "t"],
-    trip_edit: ["plane", "t"],
-    outing_req: ["users", "a"],
-    outing_ok: ["check", "o"],
-    outing_join: ["users", "t"],
-    rok: ["cal", "t"]
-  }[k] || ["note", "t"];
-  return `<span class="nic n${m[1]}">${IC[m[0]] || IC.note}</span>`;
+/* znaczek rodzaju przy kółku osoby */
+const NIC = {
+  follow: "user",
+  friend_req: "user",
+  friend_ok: "check",
+  trip_ok: "check",
+  trip_inv: "cal",
+  trip_comment: "chat",
+  trip_cost: "wallet",
+  trip_item: "pin",
+  trip_edit: "cal",
+  trip_shop: "cart",
+  outing_req: "users",
+  outing_ok: "check",
+  outing_join: "users",
+  rok: "cal"
+};
+/* kółko: osoba z treści („@ania …”), a bez niej właściciel konta */
+function nIcon(k, who) {
+  const u = who || (store.prof && store.prof.username) || "?";
+  return `<span class="nav2">${fAv(u)}<i>${IC[NIC[k]] || IC.note}</i></span>`;
 }
+const nWho = n => (n.who && n.who[0]) || ((n.text || "").match(/@([\w.\-]+)/) || [])[1] || "";
 function nFmt(t) {
   return esc(t || "")
     .replace(/@([\w.\-]+)/g, '<b class="nick" data-u="$1">@$1</b>')
@@ -473,54 +471,49 @@ const NCAT = {
   w: ["Wyjazdy", k => /^trip_/.test(k)],
   o: ["Wyjścia", k => /^outing_/.test(k)]
 };
+/* powiadomienia: zwykła strona; najpierw to, na co trzeba odpowiedzieć, potem dziś i wcześniej */
 function inboxCard() {
   const cat = SOC.cat && NCAT[SOC.cat] ? SOC.cat : "",
-    inCat = k => !cat || NCAT[cat][1](k);
-  const acts = [
-    ...(inCat("friend_req") ? SOC.inReq : []).map(
-      r =>
-        `<div class="nrow nact" data-p="z"><div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
-    ),
-    ...(inCat("trip_inv") ? SOC.inInv : []).map(
-      r =>
-        `<div class="nrow nact" data-p="t"><div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
-    )
-  ];
-  const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
+    inCat = k => !cat || NCAT[cat][1](k),
+    ask = (k, who, txt, id, a, b, la) =>
+      `<div class="nrow nact nw" data-k="${k}">${nIcon(k, who)}<div class="nbd"><div class="ntx"><b class="nick" data-u="${esc(who)}">@${esc(who)}</b> ${txt}</div><div class="nbt"><button class="btn sm pri ${a}" data-id="${esc(id)}">${la}</button><button class="btn sm ${b}" data-id="${esc(id)}">Odrzuć</button></div></div></div>`,
+    acts = [
+      ...(inCat("friend_req") ? SOC.inReq : []).map(r => ask("friend_req", r.from_name, "prosi o możliwość obserwowania Cię", r.id, "fra", "frd", "Akceptuj")),
+      ...(inCat("trip_inv") ? SOC.inInv : []).map(r =>
+        ask("trip_inv", r.from_name, `zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b>`, r.id, "tia", "tid", "Dołącz")
+      )
+    ],
+    notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
     rok = cat ? null : rokTemu(),
     rokRow = rok
-      ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok" data-p="o"><div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
-      : "";
-  const isNew = n => SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)),
-    pin = k => (/^trip_/.test(k) ? "t" : /^outing_/.test(k) ? "o" : "z"),
+      ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok">${nIcon("rok", "")}<div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
+      : "",
+    isNew = n => SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)),
+    many = n => n.list && n.list.length > 1,
     row = n =>
-      `<div class="nrow go${isNew(n) ? " nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}" data-p="${pin(n.kind)}"${n.list && n.list.length > 1 ? ` data-g="${esc(n.id)}"` : ""}><div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.list && n.list.length > 1 ? " · " + n.list.length + " " + tr(plur(n.list.length, "zmiana", "zmiany", "zmian")) + " ▾" : ""}</div>${n.list && n.list.length > 1 && SOC.ex === n.id ? `<div class="nsubl">${n.list.map(x => `<div>${nFmt(x.text)}<i>${esc(ago(x.created_at))}</i></div>`).join("")}<button type="button" class="btn sm pri ngo">Otwórz wyjazd</button></div>` : ""}${followBack(n)}</div></div>`,
-    fresh = notes.filter(isNew),
-    prev = notes.filter(n => !isNew(n)),
-    cards = fresh.slice(0, 6), // najwyżej 6 kartek; dalsze nowe i starsze schodzą na jedną listę, żeby tablica nie rosła bez końca
-    list = [...fresh.slice(6), ...prev],
-    all = SOC.nall || list.length < 7,
-    lst = all ? list : list.slice(0, 5);
-  return `<div class="card nbrd" style="width:min(480px,94vw)"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-    ${SOC.err ? `<div class="nrow">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
-    <div class="ncards">${acts.join("")}${rokRow}${cards.map(row).join("")}</div>
-    ${lst.length ? `<div class="nsub old">${fresh.length > 6 ? tr("Pozostałe") : tr("Wcześniej")}</div><div class="nold">${lst.map(row).join("")}${all ? "" : `<button type="button" class="nmore">${tr("Pokaż wszystkie")} (${list.length})</button>`}</div>` : ""}
-    ${acts.length || notes.length || rok ? "" : `<div class="nrow">${tr("Na razie cicho")}</div>`}
-    <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
+      `<div class="nrow go${isNew(n) ? " nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}"${many(n) ? ` data-g="${esc(n.id)}"` : ""}>${nIcon(n.kind, nWho(n))}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${many(n) ? " · " + n.list.length + " " + tr(plur(n.list.length, "zmiana", "zmiany", "zmian")) + " ▾" : ""}</div>${many(n) && SOC.ex === n.id ? `<div class="nsubl">${n.list.map(x => `<div>${nFmt(x.text)}<i>${esc(ago(x.created_at))}</i></div>`).join("")}<button type="button" class="btn sm pri ngo">Otwórz wyjazd</button></div>` : ""}${followBack(n)}</div></div>`,
+    day = new Date().toDateString(),
+    today = notes.filter(n => new Date(n.created_at).toDateString() === day),
+    prev = notes.filter(n => !today.includes(n)),
+    all = SOC.nall || prev.length < 16,
+    sec = (t, x) => (x ? `<h4 class="nh4">${tr(t)}</h4><div class="nsec">${x}</div>` : "");
+  return `<div class="card fcard npg"><div class="fhd"><button type="button" class="fback" id="lclose" aria-label="${tr("Wróć")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div><div class="fbody">
+    ${SOC.err ? `<div class="small">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
+    ${sec("Czeka na Ciebie", acts.join(""))}${sec("Dziś", rokRow + today.map(row).join(""))}${sec("Wcześniej", (all ? prev : prev.slice(0, 12)).map(row).join("") + (all ? "" : `<button type="button" class="nmore">${tr("Pokaż wszystkie")} (${prev.length})</button>`))}
+    ${acts.length || notes.length || rok ? "" : fEmpty("note", tr("Na razie cicho"))}</div></div>`;
+}
+/* przerysowanie bez utraty przewinięcia */
+function inboxDraw(ov) {
+  const st = (ov.querySelector(".fbody") || {}).scrollTop || 0;
+  ov.innerHTML = inboxCard();
+  ov.classList.add("full");
+  bindInbox();
+  ov.querySelector(".fbody").scrollTop = st;
 }
 function bindInbox() {
   const cl = $("lclose");
   if (cl) cl.onclick = closeAccount;
-  const again = () => {
-    const ov = $("acctov");
-    if (!ov) return;
-    const c = ov.querySelector(".card"),
-      st = c ? c.scrollTop : 0;
-    ov.innerHTML = inboxCard();
-    bindInbox();
-    const n = ov.querySelector(".card");
-    if (n) n.scrollTop = st;
-  };
+  const again = () => $("acctov") && inboxDraw($("acctov"));
   const mo = document.querySelector("#acctov .nmore");
   if (mo)
     mo.onclick = () => {
@@ -560,11 +553,7 @@ function bindInbox() {
         b.textContent = "…";
         await sendFriendReq(b.dataset.u);
         if (SOC.ov === "inbox") {
-          const ov = $("acctov");
-          if (ov) {
-            ov.innerHTML = inboxCard();
-            bindInbox();
-          }
+          again();
         }
       })
   );
@@ -611,9 +600,8 @@ async function openInbox() {
   SOC.rokNew = rokNew(rok);
   if (SOC.rokNew) localStorage.setItem("skibeen.rok", rok.today);
   const ov = ovBox();
-  ov.innerHTML = inboxCard();
-  ov.scrollTop = 0;
-  bindInbox();
+  ov.innerHTML = "";
+  inboxDraw(ov);
   if (SOC.rokNew) updateBell();
   const ids = SOC.notes.filter(n => !n.read).map(n => n.id);
   if (ids.length) {

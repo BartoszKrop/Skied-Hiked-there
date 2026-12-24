@@ -17,6 +17,7 @@ function mapOpen(id, hi = null) {
   LOWH = hi;
   LOW = true;
   LWFROM = false;
+  LWASK = null;
   lowShow(!was);
 }
 function lowShow(anim) {
@@ -126,16 +127,19 @@ function lowDraw() {
   if (!c) {
     c = document.createElement("section");
     c.id = "lowc";
-    c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwt"></span><span class="lwz"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div>`;
+    c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwt"></span><span class="lwz"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div><div class="lwq"></div>`;
     $("mapwrap").append(c);
     c.querySelector(".lwh").onclick = () => (lowDrag.on ? 0 : lowFull());
     c.querySelector(".lwb").onclick = e => {
       const b = e.target.closest("button");
       if (!b) return;
+      const was = LOWH === null ? (visits[curId] || {}).s : hkState(curId, LOWH);
+      LWASK = b.dataset.s === "v" && was !== "v" ? { k: curId + "|" + LOWH, y: "" } : null;
       if (LOWH === null) statusTap(b.dataset.s);
       else if (b.dataset.s === "v") toggleHike(LOWH);
       else togglePlanHike(LOWH);
     };
+    lowAskBind(c);
     lowDrag(c);
   }
   const h = LOWH === null ? null : r.hikes[LOWH],
@@ -175,11 +179,75 @@ function lowDraw() {
   }`;
   const B = (s, ic, t) => `<button type="button" data-s="${s}" class="${st === s ? "on" : ""}" aria-pressed="${st === s}">${ic} ${tr(t)}</button>`;
   c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.cal, "Planuję");
+  lowAsk(c, r, st);
   const old = c.querySelector(".m3b"),
     b3 = m3Btn(r, LOWH);
   if (old) old.remove();
   if (b3) c.append(b3);
   c.classList.toggle("has3", !!b3);
+}
+/* po „Byłem”: kiedy i jak było, dwa niskie rzędy do pominięcia (znikają z kartą). Zimą sezon (rok bez miesiąca = sezon kończący się w tym roku,
+   bieżący sezon = bieżący miesiąc), latem rok; ośrodek i całe miejsce → stays, punkt huba → hd[i] / hr[i] */
+let LWASK = null;
+function lowAsk(c, r, st) {
+  const box = c.querySelector(".lwq"),
+    on = !RO && LWASK && LWASK.k === r.id + "|" + LOWH && st === "v";
+  box.hidden = !on;
+  if (!on) return (box.innerHTML = "");
+  const now = new Date(),
+    v = visits[r.id],
+    Y = now.getFullYear() + (MODE === "w" && now.getMonth() >= 6 ? 1 : 0),
+    lab = y => (MODE === "w" ? String(y - 1).slice(2) + "/" + String(y).slice(2) : String(y)),
+    L = [Y, Y - 1, Y - 2],
+    old = LWASK.y && !L.includes(+LWASK.y),
+    star = LOWH !== null || rateOn(),
+    n = LOWH !== null ? (v.hr || {})[LOWH] || 0 : v.r || 0;
+  box.innerHTML = `<div class="lwqr"><span>${tr("Kiedy?")}</span>${L.map(y => `<button type="button" data-y="${y}" aria-pressed="${+LWASK.y === y}">${lab(y)}</button>`).join("")}<label class="lwqo${old ? " on" : ""}">${old ? lab(+LWASK.y) : tr("Dawniej")}<select aria-label="${tr("Dawniej")}"><option value=""></option>${Array.from({ length: 40 }, (_, i) => `<option value="${Y - 3 - i}"${+LWASK.y === Y - 3 - i ? " selected" : ""}>${lab(Y - 3 - i)}</option>`).join("")}</select></label></div>${
+    star
+      ? `<div class="lwqr"><span>${tr("Jak było?")}</span><span class="lwqs">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-r="${i}" class="${n >= i ? "on" : ""}" aria-label="${i}/5">${starSvg}</button>`).join("")}</span></div>`
+      : ""
+  }`;
+}
+function lowAskBind(c) {
+  const box = c.querySelector(".lwq"),
+    setY = y => {
+      const v = visits[curId],
+        q = LWASK;
+      if (!v || !q) return;
+      const off = +q.y === +y;
+      if (LOWH !== null) {
+        v.hd = v.hd || {};
+        if (off) delete v.hd[LOWH];
+        else v.hd[LOWH] = String(y);
+      } else {
+        const at = q.st ? v.stays.findIndex(x => x.y === q.st.y && x.m === q.st.m && !x.d) : -1;
+        if (at >= 0) v.stays.splice(at, 1);
+        q.st = null;
+        if (!off) {
+          const now = new Date(),
+            cur = MODE === "w" && +y === now.getFullYear() + (now.getMonth() >= 6 ? 1 : 0);
+          q.st = cur ? { y: String(now.getFullYear()), m: String(now.getMonth() + 1).padStart(2, "0") } : { y: String(y), m: "" };
+          v.stays = sortStays([...(v.stays || []), q.st]);
+        }
+      }
+      q.y = off ? "" : String(y);
+      scheduleSave();
+      renderAll();
+      renderSheet();
+    };
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"),
+      v = visits[curId];
+    if (!b || !v) return;
+    if (b.dataset.y) return setY(b.dataset.y);
+    const n = +b.dataset.r;
+    if (LOWH !== null) return setHikeRating(LOWH, n);
+    v.r = v.r === n ? 0 : n;
+    scheduleSave();
+    renderAll();
+    renderSheet();
+  });
+  box.addEventListener("change", e => e.target.value && setY(e.target.value));
 }
 const CHK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 /* przeciągnięcie: w górę pełny widok, w dół zamknięcie; zwykłe stuknięcie w nagłówek też otwiera */
@@ -187,7 +255,7 @@ function lowDrag(c) {
   let g = null;
   c.addEventListener("pointerdown", e => {
     lowDrag.on = false;
-    if (e.button || e.target.closest(".lwb")) return;
+    if (e.button || e.target.closest(".lwb,.lwq")) return;
     g = { y: e.clientY, id: e.pointerId, d: 0 };
   });
   addEventListener("pointermove", e => {
@@ -786,10 +854,10 @@ function placeCard(r, v) {
   const order = W
     ? been
       ? [...act, ...visit, fav, who, ops, ...facts]
-      : [...act, ...facts, fav, who, ops, ...visit]
+      : [...act, who, ops, ...facts, fav, ...visit]
     : been
       ? [...act, ...visit, ...facts, who, hikes, ops]
-      : [...act, ...facts, who, hikes, ops, ...visit];
+      : [...act, who, ops, ...facts, hikes, ...visit];
   order.filter(Boolean).forEach(e => close.before(e));
   if (link) close.before(link);
   if (row && row !== link) row.remove();

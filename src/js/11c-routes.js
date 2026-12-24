@@ -375,6 +375,7 @@ function rtView(r, id, o) {
     save = o.draft && RT_C.test(r.c), // poza tymi krajami karta miejsca nie ma „Tras”
     was = x => v && v.done && v.done[x.i],
     nDone = pl.filter(q => !q.x.start && was(q.x)).length,
+    npt = rtDoneable(r, t.p),
     chip = (q, i) =>
       `<div class="rtvc"><b class="rtn${q.x.start ? " st" : was(q.x) ? " ok" : ""}">${rtNum(q.k, i, r)}</b><span>${esc(q.x.n.replace(/\s*\([^)]*\)/g, ""))}</span></div>`;
   ov.innerHTML = `<div class="card hmc rtv"><div id="rtmap" class="rtmap rtvmap"></div>
@@ -382,8 +383,9 @@ function rtView(r, id, o) {
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
-<div class="rtvbtns">${save ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : ""}${url ? `<a class="btn${save ? " rtvmore" : " pri"}" target="_blank" rel="noopener" href="${url}">${save ? "Mapy.com" : "Otwórz w Mapy.com"} ${IC.ne}</a>` : ""}${o.draft ? "" : `<button type="button" class="btn rtvok" id="rtwas" aria-label="Przeszedłem">✓</button><button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
-<div class="rtlinks rtvlinks" hidden${o.draft ? ' style="display:none"' : ""}><button type="button" id="rtplan">Planuję</button><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
+${rtActs(npt, r, t, o.draft)}
+<div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.map ? closeAccount : rtDone;
   const sh = $("rtsh"),
     flip = () => sh.classList.toggle("open");
@@ -407,36 +409,28 @@ function rtView(r, id, o) {
     () => t.p,
     () => {}
   );
-  const pts = () => [...new Set(t.p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
+  const go = $("rtwas"),
+    pb = $("rtplan"),
+    sv = save ? () => rtSave(r, t, o) : null;
+  if (go) go.onclick = () => rtWent(r, t, npt, { draft: o.draft, map: o.map, save: sv });
+  if (pb)
+    pb.onclick = () => {
+      if (sv) sv();
+      rtPlan(r, npt);
+      rtView(r, t.id, t.id ? (o.map ? { map: true } : null) : o);
+    };
   if (o.draft) {
     const nm0 = $("rtren");
     rtRen(t, () => {});
     if (save)
       $("rtsave2").onclick = () => {
-        t.id = "t" + Date.now().toString(36);
-        if (t.name !== rtName(r, t.p)) t.own = 1;
-        rtList(r.id).push(t);
-        scheduleSave();
-        if (o.draft.ok) o.draft.ok(t.id);
-        if (o.map) trEnd();
+        sv();
         toast(tr("Trasa zapisana ✓"));
         rtView(r, t.id, o.map ? { map: true } : null);
       };
     return;
   }
-  $("rtplan").onclick = () => {
-    if (!sVisits[r.id]) sVisits[r.id] = newEntry("p");
-    const v = sVisits[r.id];
-    v.hp = v.hp || {};
-    pts().forEach(x => {
-      if (!v.done[x.i]) v.hp[x.i] = 1;
-    });
-    scheduleSave();
-    renderAll();
-    renderSheet();
-    toast("Dodano do planów ✓");
-  };
-  $("rtwas").onclick = () => rtWent(r, t, pts());
+  if ($("rtsend")) $("rtsend").onclick = () => navigator.share({ title: t.name, url }).catch(() => {});
   $("rted").onclick = () => rtBuild(r, t.p, t.id);
   rtRen(t, () => {
     t.own = 1;
@@ -450,27 +444,97 @@ function rtView(r, id, o) {
     rtDone();
   };
 }
-function rtWent(r, t, pts) {
-  const y = new Date().getFullYear(),
-    v0 = sVisits[r.id];
+/* punkty trasy do odhaczenia (bez startów i własnych pinezek) */
+const rtDoneable = (r, p) => [...new Set(p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
+const rtCnt = n => n + " " + tr(plur(n, "punkt", "punkty", "punktów"));
+/* „Byłem” i „Planuję” dla całej trasy: przy układaniu, w podglądzie i w zapisanej; trasa z samych startów nie ma czego odhaczyć */
+function rtActs(P, r, t, draft) {
+  if (!P.length) return "";
+  const v = sVisits[r.id] || {},
+    all = k => P.every(x => v[k] && v[k][x.i]),
+    done = all("done"),
+    plan = !done && P.every(x => (v.done && v.done[x.i]) || (v.hp && v.hp[x.i]));
+  return `<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.cal}${tr("Planuję")}</button></div>`;
+}
+function rtSave(r, t, o) {
+  t.id = "t" + Date.now().toString(36);
+  if (t.name !== rtName(r, t.p)) t.own = 1;
+  rtList(r.id).push(t);
+  scheduleSave();
+  if (o.draft && o.draft.ok) o.draft.ok(t.id);
+  if (o.map) trEnd();
+}
+/* „Planuję”: niezaliczone punkty do planów, drugie stuknięcie je zdejmuje */
+function rtPlan(r, P) {
+  if (!sVisits[r.id]) sVisits[r.id] = newEntry("p");
+  const v = sVisits[r.id],
+    L = P.filter(x => !(v.done && v.done[x.i]));
+  v.hp = v.hp || {};
+  const off = L.length && L.every(x => v.hp[x.i]);
+  L.forEach(x => (off ? delete v.hp[x.i] : (v.hp[x.i] = 1)));
+  scheduleSave();
+  renderAll();
+  if (curId) renderSheet();
+  toast(off ? "Usunięto z planów" : "Dodano do planów ✓");
+}
+/* jedno okno po trasie: kiedy i dokąd (wszystko zaznaczone); z niezapisanej trasy najpierw ją zapisuje */
+function rtWent(r, t, P, o) {
+  o = o || {};
+  const now = new Date(),
+    v0 = sVisits[r.id],
+    iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"),
+    y = now.getFullYear();
+  let when = "0";
   rtFrame(
-    "Gdzie byłeś?",
-    "Odznacz to, czego nie udało się dojść",
-    `<div class="rtdate"><label>Rok<select class="sel" id="rty">${Array.from({ length: 30 }, (_, i) => `<option>${y - i}</option>`).join("")}</select></label><label>Miesiąc (opcjonalnie)<select class="sel" id="rtm"><option value="">–</option>${"Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień"
-      .split(" ")
-      .map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`)
-      .join("")}</select></label></div>
-${pts.map(x => `<label class="rtchk"><input type="checkbox" checked data-i="${x.i}"><span><b>${esc(x.n)}</b><small>${v0 && v0.done && v0.done[x.i] ? "już zaliczone" : "nowy punkt"}</small></span></label>`).join("")}
-<div class="rtbtns"><button type="button" class="btn" id="rtno">Anuluj</button><button type="button" class="btn pri" id="rtok">Zapisz</button></div>`
+    tr("Dokąd doszedłeś?"),
+    t.name,
+    `<div class="rtwh" role="group">${[
+      ["0", "Dziś"],
+      ["1", "Wczoraj"],
+      ["x", "Inny dzień"]
+    ]
+      .map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === "0"}">${tr(l)}</button>`)
+      .join(
+        ""
+      )}</div><div class="rtdate" hidden><label>Rok<select class="sel" id="rty">${Array.from({ length: 30 }, (_, i) => `<option>${y - i}</option>`).join("")}</select></label><label>Miesiąc (opcjonalnie)<select class="sel" id="rtm">${monthOpts("")}</select></label></div>
+<div class="rtchl">${P.map(x => `<label class="rtchk"><input type="checkbox" checked data-i="${x.i}"><b>${esc(x.n)}</b><small>${tr(v0 && v0.done && v0.done[x.i] ? "już zaliczone" : "nowy punkt")}</small></label>`).join("")}</div>
+<button type="button" class="btn pri" id="rtok" style="width:100%"></button>`
   );
-  $("rtno").onclick = () => rtView(r, t.id);
-  $("rtok").onclick = () => {
-    const I = [...document.querySelectorAll(".rtchk input:checked")].map(c => +c.dataset.i);
-    if (!I.length) return rtView(r, t.id);
+  const box = document.querySelector("#acctov .rtc"),
+    ok = $("rtok"),
+    on = () => [...box.querySelectorAll(".rtchk input:checked")].map(c => +c.dataset.i),
+    lab = () => {
+      const n = on().length;
+      ok.disabled = !n;
+      ok.textContent = tr("Odhacz") + " " + rtCnt(n);
+    },
+    back = () =>
+      o.draft && !t.id
+        ? o.map
+          ? closeAccount()
+          : rtView(r, "", { draft: Object.assign({}, o.draft, { p: t.p, name: t.name }) })
+        : rtView(r, t.id, o.map ? { map: true } : null);
+  lab();
+  box.classList.add("rtwn");
+  box.onchange = lab;
+  box.querySelectorAll(".rtwh button").forEach(
+    b =>
+      (b.onclick = () => {
+        when = b.dataset.w;
+        box.querySelectorAll(".rtwh button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        box.querySelector(".rtdate").hidden = when !== "x";
+      })
+  );
+  $("rtcx").onclick = back;
+  ok.onclick = () => {
+    const I = on();
+    if (!I.length) return;
+    if (o.save && !t.id) o.save();
     if (!sVisits[r.id]) sVisits[r.id] = newEntry("v");
     const v = sVisits[r.id],
-      date = $("rty").value + ($("rtm").value ? "-" + $("rtm").value : "");
+      date = when === "x" ? $("rty").value + ($("rtm").value ? "-" + $("rtm").value : "") : iso(new Date(now.getTime() - 864e5 * +when));
     v.s = "v";
+    v.done = v.done || {};
     v.hd = v.hd || {};
     I.forEach(i => {
       v.done[i] = 1;
@@ -479,8 +543,8 @@ ${pts.map(x => `<label class="rtchk"><input type="checkbox" checked data-i="${x.
     });
     scheduleSave();
     renderAll();
-    renderSheet();
-    rtView(r, t.id);
+    if (curId) renderSheet();
+    back();
     toast("Zaliczone ✓ · " + I.length + " " + plur(I.length, "punkt", "punkty", "punktów"));
   };
 }
