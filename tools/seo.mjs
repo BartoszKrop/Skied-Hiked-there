@@ -115,19 +115,24 @@ export function buildSeo() {
         .map((h, i) => ({ ...h, i }))
         .filter(h => !h.del)
         .sort((a, b) => (DIFF.indexOf(a.d) + 9) % 9 - (DIFF.indexOf(b.d) + 9) % 9 || a.i - b.i);
-      p.T.forEach((h, k2) => {
+      /* adresy nadaje się w tej kolejności (też połączeniom), numery tylko szlakom */
+      let no = 0;
+      p.T.forEach(h => {
         let t = slugify(h.n.replace(/\(\d+\s*m\)/g, ""));
         let q = 2, tb = t;
         while (u2.has(t)) t = tb + "-" + q++;
         u2.add(t);
         h.slug = p.slug + "/" + t;
-        h.no = k2 + 1;
+        h.no = isLink(h) ? "" : ++no;
       });
     }
   });
 
   const dist = (a, b) => Math.hypot((a.y - b.y) * 111, (a.x - b.x) * 111 * Math.cos((a.y * Math.PI) / 180));
   const U = s => `/miejsca/${s}/`;
+  /* liczba szlaków jak w aplikacji (`liveN`): bez połączeń „A – B” */
+  const trails = p => (p.T || []).filter(h => !isLink(h));
+  const szl = n => `${n} ${plur(n, "szlak", "szlaki", "szlaków")}`;
   /* obraz linku: okładka z nazwą (tools/podglady.py → podglady/); nowe albo zmienione miejsce do czasu uruchomienia skryptu ma samą okładkę */
   const PG = existsSync("podglady/index.json") ? JSON.parse(readFileSync("podglady/index.json", "utf8")) : {},
     PGL = {};
@@ -156,7 +161,7 @@ export function buildSeo() {
   const mapBox = (m, legend) =>
     `<div id="map" data-m="${esc(JSON.stringify(m))}"><div id="mapc"></div><div class="mph">Mapa się wczytuje…</div><div id="mapcard"></div></div>${legend ? `<div class="maplegend">${legend}</div>` : ""}<script src="/miejsca/mapa.js?v=${ver.map}" defer></script>`;
   const trRow = h =>
-    `<a class="tr" href="${U(h.slug)}"><span class="no ${dk(h.d)}${h.ll ? " ll" : ""}">${h.no}</span><b>${esc(h.n)}</b><em>${esc(h.t || "")}</em><span class="sk"><span class="tag ${dk(h.d)}">${esc(h.d || "")}</span></span>${h.sk ? `<span class="sk">Schronisko: ${esc(h.sk.replace(/^Schronisko\s*/i, ""))}</span>` : ""}${h.o ? `<p>${esc(h.o)}</p>` : ""}</a>`;
+    `<a class="tr" href="${U(h.slug)}"><span class="no ${dk(h.d)}${h.ll && h.no ? " ll" : ""}">${h.no || "↔"}</span><b>${esc(h.n)}</b><em>${esc(h.t || "")}</em><span class="sk"><span class="tag ${dk(h.d)}">${esc(h.d || "")}</span></span>${h.sk ? `<span class="sk">Schronisko: ${esc(h.sk.replace(/^Schronisko\s*/i, ""))}</span>` : ""}${h.o ? `<p>${esc(h.o)}</p>` : ""}</a>`;
 
   if (existsSync("miejsca")) rmSync("miejsca", { recursive: true });
   mkdirSync("miejsca/narty", { recursive: true });
@@ -177,13 +182,14 @@ export function buildSeo() {
   P.forEach(p => {
     const url = HOST + U(p.slug),
       W = p.kind === "w",
-      T = p.T || [];
+      T = trails(p),
+      LK = (p.T || []).filter(isLink);
     const where = `${cname(p.c0)}${p.r ? ", " + p.r : ""}`;
     const desc =
       p.ds ||
       (W
         ? `${p.n}: ośrodek narciarski (${where}), ${Math.round(p.k)} km tras zjazdowych.`
-        : `${p.n} (${where}): ${T.length} ${plur(T.length, "szlak", "szlaki", "szlaków")} z trudnością i czasem przejścia.`);
+        : `${p.n} (${where}): ${T.length ? szl(T.length) : "trasa"} z trudnością i czasem przejścia.`);
     const BC = [["Miejsca", "/miejsca/"], [cname(p.c0), `/miejsca/#${p.c0}`], [p.n, ""]];
     const near = P.filter(q => q !== p && q.kind === p.kind).map(q => [dist(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 8);
     const nearHtml = `<h2>${W ? "Ośrodki w pobliżu" : "W pobliżu"}</h2><ul class="near">${near.map(([km, q]) => `<li><a href="${U(q.slug)}">${esc(q.n)} <small>· ${Math.round(km)} km</small></a></li>`).join("")}</ul>`;
@@ -219,9 +225,9 @@ export function buildSeo() {
     /* hub */
     const cnt = DIFF.map(d => [d, T.filter(h => h.d === d).length]).filter(x => x[1]);
     const huts = [...new Set(T.filter(h => h.sk).map(h => h.sk))];
-    const mp = T.map(h => ({ i: h.no, n: h.n, l: (!isLink(h) && h.ll) || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
+    const mp = T.map(h => ({ i: h.no, n: h.n, l: h.ll || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
     /* na początek: po jednym z każdej trudności, najpierw klasyki, w kolejności z bazy */
-    const PT = T.filter(h => !isLink(h)).sort((a, b) => (b.s === "Klasyki") - (a.s === "Klasyki") || a.i - b.i),
+    const PT = [...T].sort((a, b) => (b.s === "Klasyki") - (a.s === "Klasyki") || a.i - b.i),
       st = DIFF.map(d => PT.find(h => h.d === d)).filter(Boolean);
     PT.forEach(h => st.length < 3 && !st.includes(h) && st.push(h));
     const chips = [
@@ -232,8 +238,8 @@ export function buildSeo() {
     ld.containsPlace = T.slice(0, 40).map(h => ({ "@type": "TouristAttraction", name: h.n, url: HOST + U(h.slug) }));
     out(
       p.slug,
-      head(`${p.n} – ${T.length} ${plur(T.length, "szlak", "szlaki", "szlaków")}: trudność, czas, mapa | Mountained`, desc, url, [ld, bcLd(BC)], "s", p) +
-        hero(p, p.n, `${esc(where)}, ${T.length} ${plur(T.length, "szlak", "szlaki", "szlaków")}`) +
+      head(`${p.n} – ${T.length ? szl(T.length) : "trasa"}: trudność, czas, mapa | Mountained`, desc, url, [ld, bcLd(BC)], "s", p) +
+        hero(p, p.n, esc(where) + (T.length ? ", " + szl(T.length) : "")) +
         mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 }) +
         (T.length > 4 ? `<h2>Od czego zacząć</h2><div class="top3">${st.map(h => `<a href="${U(h.slug)}"><b>${esc(h.n)}<small><i class="d ${dk(h.d)}"></i>${esc([h.d, h.t].filter(Boolean).join(", "))}</small></b></a>`).join("")}</div>` : "") +
         `<article class="card"><p class="lede">${esc(desc)}</p>${chips.length ? `<div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div>` : ""}</article>` +
@@ -241,25 +247,29 @@ export function buildSeo() {
         groups
           .map(([d, L]) => `<section data-grp="${dk(d)}"><h2><span class="d ${dk(d)}"></span>${d ? "Szlaki " + d.replace(/a$/, "e") : "Pozostałe szlaki"} <small>${L.length}</small></h2><div class="list">${L.map(trRow).join("")}</div></section>`)
           .join("") +
+        (LK.length ? `<section data-grp="r"><h2>Trasy między punktami <small>${LK.length}</small></h2><div class="list">${LK.map(trRow).join("")}</div></section>` : "") +
         nearHtml +
         bcHtml(BC) +
         foot
     );
-    /* pojedyncze szlaki */
-    T.forEach(h => {
+    /* pojedyncze szlaki; połączenia mają własne strony, ale nie wchodzą do liczb */
+    nT += T.length;
+    [...T, ...LK].forEach(h => {
       const tu = HOST + U(h.slug),
         BC2 = [["Miejsca", "/miejsca/"], [cname(p.c0), `/miejsca/#${p.c0}`], [p.n, U(p.slug)], [h.n, ""]];
       const td = h.o || `${h.n}: szlak w miejscu ${p.n} (${where}).`;
       const tit = `${h.n} – szlak${h.d ? ", " + h.d : ""}${h.t ? ", " + h.t : ""} | ${p.n} | Mountained`;
-      const oth = T.filter(x => x !== h).sort((a, b) => (a.d === h.d ? 0 : 1) - (b.d === h.d ? 0 : 1) || a.no - b.no).slice(0, 8);
+      const oth = T.filter(x => x !== h).sort((a, b) => (a.d === h.d ? 0 : 1) - (b.d === h.d ? 0 : 1) || a.no - b.no).slice(0, 8),
+        nOth = T.filter(x => x !== h).length;
       const hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
         CATN = { j: "Jezioro", w: "Wodospad", k: "Kanion / formacja skalna", p: "Park narodowy" },
         nm = p.n.replace(/\s*\([^)]*\)/g, "").trim(),
         q = encodeURIComponent(h.n.replace(/\s*\([^)]*\)/g, "") + " " + nm),
         dest = h.ll || [p.x, p.y],
-        k0 = T.indexOf(h),
-        prev = T[k0 - 1],
-        next = T[k0 + 1];
+        same = isLink(h) ? LK : T,
+        k0 = same.indexOf(h),
+        prev = same[k0 - 1],
+        next = same[k0 + 1];
       const TRh = TR[p.id + "|" + h.n];
       const facts = [
         ["Trudność", h.d ? `<span class="tag ${dk(h.d)}">${esc(h.d)}</span>` : "brak danych"],
@@ -291,11 +301,10 @@ export function buildSeo() {
           (prev || next
             ? `<nav class="pn">${prev ? `<a href="${U(prev.slug)}"><small>← poprzedni</small>${esc(prev.n)}</a>` : ""}${next ? `<a class="nx" href="${U(next.slug)}"><small>następny →</small>${esc(next.n)}</a>` : ""}</nav>`
             : "") +
-          `<h2>Inne szlaki: ${esc(p.n)} <small>${T.length - 1}</small></h2><div class="list">${oth.map(trRow).join("")}</div>${T.length - 1 > oth.length ? `<p><a href="${U(p.slug)}">Wszystkie szlaki (${T.length}) →</a></p>` : ""}` +
+          `${oth.length ? `<h2>${isLink(h) ? "Szlaki" : "Inne szlaki"}: ${esc(p.n)} <small>${nOth}</small></h2><div class="list">${oth.map(trRow).join("")}</div>` : ""}${nOth > oth.length ? `<p><a href="${U(p.slug)}">Wszystkie szlaki (${T.length}) →</a></p>` : ""}` +
           bcHtml(BC2) +
           foot
       );
-      nT++;
     });
   });
 
@@ -337,7 +346,7 @@ export function buildSeo() {
       `<h1>Miejsca</h1><p class="sub">${nW} ośrodków narciarskich, ${nS} miejsc ze szlakami, ${nT} szlaków.</p><a class="cta" href="/">Otwórz mapę w aplikacji</a><div class="jump">${cs.map(c => `<a href="#${c}">${flag(c)} ${esc(cname(c))}</a>`).join("")}</div>` +
       cs
         .map(c => {
-          const L = k => byC[c][k].sort((a, b) => a.n.localeCompare(b.n, "pl")).map(p => `<li><a href="${U(p.slug)}">${esc(p.n)}</a>${p.kind === "s" ? ` <small style="color:var(--mute)">${p.T.length}</small>` : ""}</li>`).join("");
+          const L = k => byC[c][k].sort((a, b) => a.n.localeCompare(b.n, "pl")).map(p => `<li><a href="${U(p.slug)}">${esc(p.n)}</a>${p.kind === "s" && trails(p).length ? ` <small style="color:var(--mute)">${trails(p).length}</small>` : ""}</li>`).join("");
           return `<h2 id="${c}" style="font-size:22px">${flag(c)} ${esc(cname(c))}</h2>${byC[c].s.length ? `<p class="sub" style="margin:0 0 4px">Szlaki</p><ul class="cols">${L("s")}</ul>` : ""}${byC[c].w.length ? `<p class="sub" style="margin:10px 0 4px">Ośrodki narciarskie</p><ul class="cols">${L("w")}</ul>` : ""}`;
         })
         .join("") +

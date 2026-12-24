@@ -28,6 +28,7 @@
 - Strony `miejsca/` (`tools/seo.mjs`, styl i skrypty w `src/miejsca/`, wspólne pliki zamiast kopii w każdej stronie): jasne domyślnie; ciemne tylko przy `skibeen.theme` = dark/auto (`THEME_SNIP`). Kolejność: okładka (`okladka` z `05b-sceny`), „@nick poleca”, nazwa, „Też tu byłem” (jedyny pełny przycisk) i „Planuję”, mapa (zimą trasy z `pistes/`), trasy albo „Od czego zacząć”, niżej opis, szlaki, okolica, ścieżka. Wysokości nie pokazujemy (tylko w nazwie).
   - Polecający: `?od=nick` w adresie (`REC_SNIP`: tylko `[a-z0-9_-]{3,20}`, wstawiany jako tekst). Aplikacja sama nie dopisuje `od` do linków.
   - Przyciski zostawiają `skibeen.mark` = `{p, h, s}` i otwierają `/?p=<id>`; zapisuje `markApply` (`16h-wejscie.js`): bez konta przy starcie, z kontem po wczytaniu jego danych. Niczego nie kasuje; sam link bez kliknięcia niczego nie zaznacza.
+  - Liczba szlaków (nagłówek, tytuł, opis, filtry, dane strukturalne, indeks) = `liveN` w aplikacji: bez połączeń „A – B” (`trails()` w `seo.mjs`). Połączenia mają osobną sekcję „Trasy między punktami” ze znakiem ↔ zamiast numeru i własne strony; adresy nadaje się wspólnie, więc kolejności `p.T` nie zmieniaj.
   - Lubiane trasy: liczby z `get_run_favs` (Supabase, bez logowania); bez serc trzy najdłuższe z nazwą.
   - Obrazy linków `podglady/` (okładka z nazwą; szlak ma obraz swojego miejsca): po dodaniu lub zmianie nazwy miejsca `npm run build`, `python3 tools/podglady.py`, potem ship; do tego czasu sama okładka.
 
