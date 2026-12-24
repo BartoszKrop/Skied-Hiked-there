@@ -130,8 +130,10 @@ function renderTrips() {
       day = d => dayDate(t.from, d) || tr("Dzień") + " " + d;
     /* panel: fakty, głosy, komentarze, a na dole działania (.acl): dzień, Google, usunięcie */
     const panel = () =>
-      `<div class="pitx"><div class="pxi">${it.day && t.from && r && r.y != null ? `<div class="hwx" data-ti="${idx}"></div>` : ""}${last ? `<div>${esc(facts(it, r, h))}</div>` : ""}${it.by ? `<div><span>${tr("dodał(a)")}</span> ${pn(it.by)}</div>` : ""}</div>${
-        shared ? `<div class="pxv">${vote(1, v.up, 1)}${vote(-1, v.dn, 1)}</div>` : ""
+      `<div class="pitx"><div class="pxi">${it.day && t.from && r && r.y != null ? `<div class="hwx" data-ti="${idx}"></div>` : ""}${last ? `<div>${esc(facts(it, r, h))}</div>` : ""}</div>${
+        shared || it.by
+          ? `<div class="pxv"><div>${it.by ? `<span>${tr("dodał(a)")}</span> ${pn(it.by)}` : ""}</div>${shared ? `<span>${vote(1, v.up, 1)}${vote(-1, v.dn, 1)}</span>` : ""}</div>`
+          : ""
       }${
         shared || cm.length
           ? `<div class="pxc">${cm.map((c, ci) => `<div class="pcom"><span><b>${pn(c.u)}</b> ${esc(c.t)}</span>${c.u === (me || "ja") ? `<button type="button" class="tcdel" data-ti="${idx}" data-c="${ci}" aria-label="Usuń komentarz">${IC.plus}</button>` : ""}</div>`).join("")}<div class="pcin"><input class="lin tcin" data-ti="${idx}" maxlength="300" placeholder="Napisz komentarz…" aria-label="Napisz komentarz…"><button type="button" class="btn tcsend" data-ti="${idx}">Wyślij</button></div></div>`

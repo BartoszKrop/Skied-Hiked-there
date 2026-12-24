@@ -67,10 +67,12 @@
 
 - Ustawienia → Mapa: zostały tylko „Interaktywna / Klasyczna”. Usunięte opcje „Szczegółowa mapa: cały czas” (v916: kod też) i „Odwiedzone kraje: barwa flagi / flaga” (v916: kod też).
 
-## Rozwijane panele, menu i listy wyboru (v907)
-- **Lista działań `.acl` / `.aci`**: wiersz min. 50 px z ikoną z lewej, napisem i ewentualnie `small`/strzałką; groźne na końcu i czerwone (`.bad`). Tak wyglądają: działania w rozwiniętym celu dnia, pod planem wyjazdu, „Dzień N”, Pakowanie, menu ⋮ karty miejsca i szlaku (`#nickpop`). Nowe menu rób z tych klas, bez samotnych ikon i stosu przycisków.
-- **Lista wyboru**: każdy `select.sel` dostaje nakładkę `ddEnh` (`10c-widgets`): zamknięta ma 44 px i nigdy nie ucina napisu (zawija; krótsza wersja napisu w `data-short`), w menu pozycje po 44 px, wybrana z ptaszkiem. W wierszu `.aci` jest bez ramki, wartość z prawej, działa dotyk w cały wiersz. Nie zmniejszaj `.ddb` lokalnie. Wyjątek: strzałka „Więcej rankingów” (`#rkx`) używa systemowej listy.
-- **Rozwinięty cel dnia** (`panel()` w `16b`, `.pitx`): na całą szerokość dnia (`--pr` = szerokość ikon z prawej), kolejno: fakty, „Za”/„Przeciw”, komentarze, działania.
+## Rozwijane panele, menu i listy wyboru (v907, zagęszczone w v929)
+- **Decyzja właściciela: to, co pojawia się dopiero po stuknięciu (rozwinięcia, menu, okna), jest gęste i lekkie.** Wysokości tylko ze zmiennych na początku `src/app.css`: wiersz działania `--gr` 38 px, pole i przycisk obok niego `--gf` 34, mały przycisk `--gb` 32, główny przycisk okna `--gp` 40; ikony 16–18, dopełnienia paneli 8–12, rogi paneli `--r2`, pól i przycisków `--r1`. Wiersze menu nie mają powiększonego pola dotyku (sąsiad jest zaraz obok), groźne działanie ma nad sobą 4 px odstępu. Elementów widocznych od razu to nie dotyczy.
+- Tekst wpisywany w pola ma `--tin` 16 px (jedyny rozmiar poza skalą), podpowiedź w polu 15: poniżej 16 Safari na iPhonie przybliża ekran. Drugim zabezpieczeniem jest `maximum-scale=1` w `src/index.html`; nie usuwaj go.
+- **Lista działań `.acl` / `.aci`**: wiersz `--gr` z ikoną z lewej, napisem i ewentualnie `small`/strzałką; groźne na końcu i czerwone (`.bad`). Tak wyglądają: działania w rozwiniętym celu dnia, pod planem wyjazdu, „Dzień N”, Pakowanie, menu ⋮ karty miejsca i szlaku (`#nickpop`). Nowe menu rób z tych klas, bez samotnych ikon i stosu przycisków.
+- **Lista wyboru**: każdy `select.sel` dostaje nakładkę `ddEnh` (`10c-widgets`): zamknięta ma 44 px (w oknach i rozwinięciach `--gf`) i nigdy nie ucina napisu (zawija; krótsza wersja napisu w `data-short`), w menu pozycje po `--gr`, wybrana z ptaszkiem. W wierszu `.aci` jest bez ramki, wartość z prawej, działa dotyk w cały wiersz. Nie zmniejszaj `.ddb` lokalnie. Wyjątek: strzałka „Więcej rankingów” (`#rkx`) używa systemowej listy.
+- **Rozwinięty cel dnia** (`panel()` w `16b`, `.pitx`): na całą szerokość dnia (`--pr` = szerokość ikon z prawej), kolejno: fakty, kto dodał z małymi pigułkami „Za”/„Przeciw” w tym samym rzędzie (`.pxv`), komentarze, działania.
 - Strzałka zwijanych sekcji: w dół = zwinięte, w górę = rozwinięte.
 
 ## Dolny pasek, zakładki, aktywny wyjazd (v886, CSS „dolny pasek, zakładki w ekranie i plus”)

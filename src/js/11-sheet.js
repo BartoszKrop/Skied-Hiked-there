@@ -714,9 +714,8 @@ function renderSheet0() {
         const canRep = !RO && SBC && store.sb;
         p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}`;
         p.style.display = "flex";
-        const b = hg.getBoundingClientRect(),
-          w = p.offsetWidth;
-        p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.right - w)) + "px";
+        const b = hg.getBoundingClientRect();
+        p.style.right = Math.max(8, window.innerWidth - b.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
         p.style.top = b.bottom + 6 + "px";
         p.onclick = ev => {
           const bt = ev.target.closest("button");
@@ -826,9 +825,8 @@ function renderSheet0() {
         const canRep = SBC && store.sb;
         p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}`;
         p.style.display = "flex";
-        const bb = b.getBoundingClientRect(),
-          w = p.offsetWidth;
-        p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, bb.right - w)) + "px";
+        const bb = b.getBoundingClientRect();
+        p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
         p.style.top = bb.bottom + 6 + "px";
         p.onclick = ev => {
           const bt = ev.target.closest("button");
