@@ -5,7 +5,7 @@
   - Nazwy i wielkie liczby: `var(--fd)` 800; reszta `var(--fb)`.
   - Kolory: bez `#…`/`rgba(1,2,3,…)` w regułach, tylko zmienne (składowe `--rw`, `--rk`… do `rgba(var(--rk),.3)`). Tło akcentu `--accent`, **napis w kolorze akcentu `--acctx`** (czytelny też na `--accentbg`). Poziomy trudności jako napis: `--lt0/1/2`, jako plama: `--lv0/1/2`.
   - Jeden pełny przycisk (`.btn.pri`) na ekran; działania w wierszach list są zwykłe albo w bladym kolorze (`.fbt`/`.nbt`/`.opl`).
-  - Pole dotyku 44 px dodaje niewidoczne `::after` każdego `button` (reguła `:where(button…)`); przycisk z własnym `::after` wyłącz tam i daj mu `min-height:44px`.
+  - Pole dotyku 44 px dodaje niewidoczne `::after` każdego `button` (reguła `:where(button…)`); przycisk z własnym `::after` wyłącz tam i daj mu `min-height:44px`. **Przycisk nigdy nie może mieć `position:static`** (pole rozlewa się wtedy na cały ekran i zabiera kliknięcia); `--audyt` zgłasza to jako „POLE DOTYKU ROZLANE”.
   - Wyjątek: numer trasy zjazdowej na linii (`14e`) i podpisy starej mapy SVG skalują się z przybliżeniem.
 
 - Domyślny motyw to jasny (`skibeen.theme` brak = `light`; „auto” trzeba wybrać).

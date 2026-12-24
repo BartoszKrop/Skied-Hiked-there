@@ -243,6 +243,7 @@ function toastSwipe(t) {
     } else t.style.transform = "";
   };
   t.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return; // przechwycenie wskaźnika zabierało klik przyciskowi „Cofnij”
     y0 = e.clientY;
     try {
       t.setPointerCapture(e.pointerId);
