@@ -147,8 +147,10 @@ function show(t) {
   $("frbtn").setAttribute("aria-pressed", t === "znajomi");
   navPill(true);
   try {
-    if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash)) history.replaceState(null, "", "#" + t);
+    if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash))
+      history.replaceState(lwTop() ? history.state : null, "", "#" + t);
   } catch (e) {}
+  lwSync();
   if (t === "mapa")
     requestAnimationFrame(() => {
       if (mapFitted) applyVB();

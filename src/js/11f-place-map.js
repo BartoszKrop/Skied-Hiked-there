@@ -253,8 +253,9 @@ function hkSel() {
 }
 
 /* ---------- „wstecz” w przeglądarce: pełny widok → niska karta → mapa ----------
-   Każdy poziom ma własny wpis historii {lw: 1|2}. Wpisy dokłada i zdejmuje tylko lwSync, z opóźnieniem i dopiero gdy nic innego (konto, karta osoby) nie rusza historii. */
-const lwWant = () => (!curId ? 0 : LOW ? 1 : LWFROM ? 2 : 1),
+   Każdy poziom (otwarty wyjazd też) ma własny wpis historii {lw: 1–3}. Wpisy dokłada i zdejmuje tylko lwSync, z opóźnieniem i dopiero gdy nic innego (konto, karta osoby) nie rusza historii. */
+const lwBase = () => (tripOpen && show._t === "wyjazdy" ? 1 : 0), // otwarty wyjazd: „wstecz” wraca na listę wyjazdów
+  lwWant = () => lwBase() + (!curId ? 0 : LOW ? 1 : LWFROM ? 2 : 1),
   lwTop = () => (history.state && history.state.lw) || 0;
 let lwT = 0,
   lwPop = 0;
@@ -299,7 +300,8 @@ addEventListener("popstate", () => {
     trvClose();
     return lwSync();
   }
-  if (top) sheetBack();
+  if (!curId) return $("tback") && $("tback").click();
+  if (top > lwBase()) sheetBack();
   else closeSheet();
 });
 /* po przeładowaniu strony nic nie jest otwarte */

@@ -52,6 +52,7 @@ function renderTrips() {
   const box = $("trips");
   if (!box) return;
   updateFab();
+  lwSync();
   if (RO) {
     box.innerHTML = "";
     return;

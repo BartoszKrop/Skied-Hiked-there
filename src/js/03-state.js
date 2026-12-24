@@ -147,6 +147,7 @@ function loadLocal() {
     if (h) sVisits = migrate(JSON.parse(h));
   } catch (e) {}
   syncVisits();
+  showAll = autoAll(); // latem setMode() działa przed wczytaniem danych i widział puste konto
 }
 function saveLocal() {
   if (RO) return;
@@ -296,7 +297,7 @@ async function attachUser(user) {
     } catch (e) {}
     if (RO) {
       store.mode = "local";
-      setSaveState("podgląd profilu @" + RO.username);
+      setSaveState("");
       updateAcct();
       renderRoBar();
       roRel();
@@ -339,6 +340,7 @@ async function attachUser(user) {
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
     loadExtra().then(loadMine).then(hiRedirects);
+    if (["wyjazdy", "wyjscia"].includes(show._t)) loadOutings(); // start na Planach: lista wyjść dopiero po zalogowaniu
     socStart();
     socRealtime();
     oauthNick(user);
@@ -442,7 +444,7 @@ async function loadRO() {
     syncVisits();
     renderAll();
     renderRoBar();
-    setSaveState("podgląd profilu @" + RO.username + " · tylko do odczytu");
+    setSaveState(""); // mówi o tym pasek #robar
     try {
       fit();
     } catch (e) {}
