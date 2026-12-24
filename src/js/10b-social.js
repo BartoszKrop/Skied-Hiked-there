@@ -1,4 +1,17 @@
 /* === znajomi, powiadomienia, skrzynka (SOC, Supabase RPC) === */
+/* logowanie: osobny pełny ekran, nocna scena trybu (zima domyślnie, latem letnia); te same id pól co dawniej, obsługa w bindAccount */
+function loginCard() {
+  const w = MODE === "w";
+  return `<div class="card fcard lgn${w ? "" : " su"}"><div class="lgs" style="background-color:${NIEBO[MODE].n.sky[0]}">${okSvg(w ? "alpy" : "tatry", { m: MODE, p: "n", W: 352, H: 220, seed: 7 })}</div><button type="button" class="ovx lgx" aria-label="Zamknij">✕</button><div class="lgm"><svg viewBox="0 0 34 11" aria-hidden="true"><path d="M0 11 8 4.6l3.4 2.200L18 0l5.600 5.600 2.600-1.800L34 11z"/></svg>Mountained</div>
+    <div class="lgf"><h3 id="lgh">Zaloguj się</h3>
+      <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="display:none">
+      <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">
+      <input id="lpass" class="lin" type="password" autocomplete="current-password" placeholder="hasło (min. 6 znaków)">
+      <div><button class="btn pri lbtn" id="lin">Zaloguj się</button><button class="btn pri lbtn" id="lup" style="display:none">Załóż konto</button></div>
+      <div class="small" id="lmsg" role="status"></div>
+      <div class="lgl"><button type="button" id="lsw">Nie masz konta? Załóż konto</button><button type="button" id="lsend">Nie pamiętam hasła</button></div>
+      <div class="small" id="ltos" style="display:none">Zakładając konto akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div></div></div>`;
+}
 function accountCard() {
   if (!SBC || !window.supabase) return "";
   const on = store.mode === "sb" || !!store.authed;
@@ -13,16 +26,7 @@ function accountCard() {
           const link = p.username && p.is_public !== false ? location.origin + location.pathname + "#u/" + p.username + "/" + MODE : "";
           return `<div id="accbox"><div class="sh">Konto i prywatność</div><div class="sbox"><div class="fld"><label>NAZWA UŻYTKOWNIKA (żeby inni Cię znaleźli)</label><div style="display:flex;gap:8px"><input id="uname" class="lin" value="${esc(p.username || "")}" placeholder="np. bartek_ski" autocapitalize="none" style="flex:1;min-width:0"><button class="btn pri" id="usave">Zapisz</button></div></div><button type="button" class="swrow" id="upriv" role="switch" aria-checked="${p.is_public === false}"><span><b>Konto prywatne</b><span class="small" id="uprivd">${p.is_public === false ? "Obserwować Cię można tylko po Twojej akceptacji, a mapę widzą tylko zaakceptowani obserwujący." : "Każdy może Cię obserwować i zobaczyć Twoją mapę."}</span></span><i></i></button><div class="small" style="margin:6px 0">Twoje notatki i gwiazdki pokazują się jako opinie na kartach miejsc i pomagają innym.</div><div class="small" id="umsg" style="min-height:16px"></div>${link ? `<div class="ulink"><span class="small">Twój link: ${esc(link)}</span><button class="btn sm" id="ucopy">${navigator.share ? "Udostępnij" : "Kopiuj"}</button></div>` : ""}</div></div>`;
         })()}`
-      : `${langBar()}<div class="sh">Logowanie i konto</div><div class="sbox lgbox"><div class="lg"><div class="lgi">${IC.user}</div><h3 style="margin:6px 0 4px" id="lgh">Zaloguj się</h3>
-       <div class="sub" style="margin-bottom:14px" id="lgs">Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze.</div></div>
-       <input id="lnick" class="lin" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="nick, np. bartek_ski" style="margin-bottom:8px;display:none">
-       <input id="lemail" class="lin" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e-mail lub nick">
-       <input id="lpass" class="lin" type="password" autocomplete="current-password" placeholder="hasło (min. 6 znaków)" style="margin-top:8px">
-       <div style="display:flex;gap:8px"><button class="btn pri lbtn" id="lin" style="flex:1">Zaloguj</button><button class="btn pri lbtn" id="lup" style="flex:1;display:none">Załóż konto</button></div>
-       <button class="btn lcl" id="lsend" style="margin-top:8px;">Nie pamiętam hasła</button>
-       <button class="btn lcl" id="lsw" type="button" style="margin-top:4px;">Nie masz konta? Załóż konto</button>
-       <div class="small" id="ltos" style="display:none;margin-top:8px;text-align:center">Zakładając konto akceptujesz <a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> i <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Politykę prywatności</a>.</div><div class="small" id="lmsg" style="margin-top:10px;text-align:center;min-height:16px"></div>
-       <div class="small" style="margin-top:6px;text-align:center">Po nicku inni Cię znajdą. E-mail jest używany tylko awaryjnie, do resetu hasła. Jeśli konto jest puste, dołączą do niego dane wpisane w tej przeglądarce.</div></div>`) +
+      : `${langBar()}<button type="button" class="aci ac lgrow" id="lgopen">${IC.user}<span>Zaloguj się</span></button>`) +
     `</div>`
   );
 }
@@ -475,38 +479,33 @@ function inboxCard() {
   const acts = [
     ...(inCat("friend_req") ? SOC.inReq : []).map(
       r =>
-        `<div class="nrow nact">${nIcon("follow")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
+        `<div class="nrow nact" data-p="z"><div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> prosi o możliwość obserwowania Cię</div><div class="nbt"><button class="btn sm pri fra" data-id="${esc(r.id)}">Akceptuj</button><button class="btn sm frd" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
     ),
     ...(inCat("trip_inv") ? SOC.inInv : []).map(
       r =>
-        `<div class="nrow nact">${nIcon("trip_inv")}<div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
+        `<div class="nrow nact" data-p="t"><div class="nbd"><div class="ntx"><b>@${esc(r.from_name)}</b> zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b></div><div class="nbt"><button class="btn sm pri tia" data-id="${esc(r.id)}">Dołącz</button><button class="btn sm tid" data-id="${esc(r.id)}">Odrzuć</button></div></div></div>`
     )
   ];
   const notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
-    nw = notes.filter(n => !n.read),
-    old = notes.filter(n => n.read),
     rok = cat ? null : rokTemu(),
     rokRow = rok
-      ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok">${nIcon("rok")}<div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
+      ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok" data-p="o"><div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
       : "";
-  return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-    ${SOC.err ? `<div class="small" style="color:var(--redt)">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
-    ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
-    <div class="sech">Aktywność</div><div class="nlist">${rokRow}
-    ${
-      notes.length
-        ? (() => {
-            const row = n =>
-              `<div class="nrow go ${SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)) ? "nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}"${n.list && n.list.length > 1 ? ` data-g="${esc(n.id)}"` : ""}>${nIcon(n.kind, n.ref)}<div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.list && n.list.length > 1 ? " · " + n.list.length + " " + tr(plur(n.list.length, "zmiana", "zmiany", "zmian")) + " ▾" : ""}</div>${n.list && n.list.length > 1 && SOC.ex === n.id ? `<div class="nsubl">${n.list.map(x => `<div>${nFmt(x.text)}<i>${esc(ago(x.created_at))}</i></div>`).join("")}<button type="button" class="btn sm pri ngo">Otwórz wyjazd</button></div>` : ""}</div>${followBack(n)}<i class="dot"></i></div>`;
-            return (
-              (nw.length ? `<div class="nsub">Nowe · ${nw.length}</div>` + nw.map(row).join("") : "") +
-              (old.length ? `<div class="nsub old">Wcześniej</div>` + old.slice(0, 5).map(row).join("") : "")
-            );
-          })()
-        : rok
-          ? ""
-          : `<div class="small" style="padding:6px 0">Na razie cicho. Tu pojawią się komentarze i zmiany we wspólnych wyjazdach, zaproszenia, nowi obserwujący i akceptacje.</div>`
-    }</div>
+  const isNew = n => SOC.newIds.has(n.id) || (n.ids || []).some(i => SOC.newIds.has(i)),
+    pin = k => (/^trip_/.test(k) ? "t" : /^outing_/.test(k) ? "o" : "z"),
+    row = n =>
+      `<div class="nrow go${isNew(n) ? " nw" : ""}" data-k="${esc(n.kind)}" data-r="${esc(n.ref || "")}" data-p="${pin(n.kind)}"${n.list && n.list.length > 1 ? ` data-g="${esc(n.id)}"` : ""}><div class="nbd"><div class="ntx">${nFmt(n.text)}</div><div class="tm">${esc(ago(n.created_at))}${n.list && n.list.length > 1 ? " · " + n.list.length + " " + tr(plur(n.list.length, "zmiana", "zmiany", "zmian")) + " ▾" : ""}</div>${n.list && n.list.length > 1 && SOC.ex === n.id ? `<div class="nsubl">${n.list.map(x => `<div>${nFmt(x.text)}<i>${esc(ago(x.created_at))}</i></div>`).join("")}<button type="button" class="btn sm pri ngo">Otwórz wyjazd</button></div>` : ""}${followBack(n)}</div></div>`,
+    fresh = notes.filter(isNew),
+    prev = notes.filter(n => !isNew(n)),
+    cards = fresh.slice(0, 6), // najwyżej 6 kartek; dalsze nowe i starsze schodzą na jedną listę, żeby tablica nie rosła bez końca
+    list = [...fresh.slice(6), ...prev],
+    all = SOC.nall || list.length < 7,
+    lst = all ? list : list.slice(0, 5);
+  return `<div class="card nbrd" style="width:min(480px,94vw)"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    ${SOC.err ? `<div class="nrow">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
+    <div class="ncards">${acts.join("")}${rokRow}${cards.map(row).join("")}</div>
+    ${lst.length ? `<div class="nsub old">${fresh.length > 6 ? tr("Pozostałe") : tr("Wcześniej")}</div><div class="nold">${lst.map(row).join("")}${all ? "" : `<button type="button" class="nmore">${tr("Pokaż wszystkie")} (${list.length})</button>`}</div>` : ""}
+    ${acts.length || notes.length || rok ? "" : `<div class="nrow">${tr("Na razie cicho")}</div>`}
     <button class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button></div>`;
 }
 function bindInbox() {
@@ -522,6 +521,12 @@ function bindInbox() {
     const n = ov.querySelector(".card");
     if (n) n.scrollTop = st;
   };
+  const mo = document.querySelector("#acctov .nmore");
+  if (mo)
+    mo.onclick = () => {
+      SOC.nall = true;
+      again();
+    };
   $("nflt").onchange = e => {
     SOC.cat = e.target.value;
     again();
@@ -600,6 +605,7 @@ async function openInbox() {
   SETBK = null;
   SOC.ov = "inbox";
   SOC.ex = null;
+  SOC.nall = false;
   SOC.newIds = new Set(SOC.notes.filter(n => !n.read).map(n => n.id));
   const rok = rokTemu();
   SOC.rokNew = rokNew(rok);

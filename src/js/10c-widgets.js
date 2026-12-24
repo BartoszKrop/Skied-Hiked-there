@@ -397,6 +397,7 @@ function dpEnh(inp) {
   b.onkeydown = e => {
     if (e.key === "Escape") ddClose();
   };
+  inp.addEventListener("change", lab); // wartość ustawiona z kodu
   lab();
 }
 document.addEventListener(

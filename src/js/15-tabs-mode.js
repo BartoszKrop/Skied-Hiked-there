@@ -529,6 +529,7 @@ function setMode(m) {
   G = T.G;
   byId = m === "w" ? byIdW : byIdS;
   document.body.classList.toggle("summer", m === "s");
+  if ($("mgla")) mglaDraw();
   try {
     syncBars();
   } catch (e) {}

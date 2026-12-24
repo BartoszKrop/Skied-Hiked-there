@@ -177,7 +177,7 @@ async function pcFollow() {
   const u = PC.u;
   if (!(store.authed && store.sb)) {
     closePerson();
-    openAccount();
+    openLogin();
     return;
   }
   const isF = (SOC.friends || []).map(pLow).includes(u),

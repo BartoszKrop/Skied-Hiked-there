@@ -294,7 +294,7 @@ async function loadOpinions(id) {
 }
 async function likeOpinion(id, author) {
   if (!store.authed) {
-    openAccount();
+    openLogin();
     return;
   }
   if (author === store.uid) return;

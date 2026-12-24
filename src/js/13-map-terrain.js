@@ -528,22 +528,49 @@ function chipify(sl, lab) {
   };
   sl.after(row);
 }
+let MFO = ""; // rozwinięty wiersz filtrów
 function openMapFilters() {
+  MFO = "";
   const W = MODE === "w",
     cnt = () => R.filter(passF).length;
+  const lab = () => {
+    const T = (id, d) => {
+        const e = $(id);
+        return e && e.value !== e.options[0].value
+          ? ((e.closest(".fld").querySelector(".fc2.on") || {}).textContent || e.options[e.selectedIndex].text).trim()
+          : d;
+      },
+      st = stSet(),
+      V = {
+        st:
+          st.size && st.size < STK.length
+            ? STK.filter(x => st.has(x[0]))
+                .map(x => tr(x[1]))
+                .join(", ")
+            : fStat === "mine"
+              ? tr("Moje")
+              : "",
+        wx: [T("mfwx", ""), T("mfwc", "")].filter(Boolean).join(", ")
+      };
+    document.querySelectorAll("#acctov .mfr").forEach(r => {
+      const k = r.dataset.k,
+        v = k in V ? V[k] : T(k, "");
+      r.querySelector(".mfh b").textContent = v || tr(k === "mfv" ? "Zwykły" : "Wszystkie");
+      r.classList.toggle("set", !!v);
+    });
+    $("mfclr").hidden = !document.querySelector("#acctov .mfr.set");
+  };
   const draw = () => {
-    const F = (id, lab, inner) => `<div class="fld"><label>${lab}</label><select id="${id}" class="sel">${inner}</select></div>`,
-      hasF = Object.keys(FRD).length > 0;
-    ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><h3>Filtry mapy</h3>
-      <div class="mfg2">
-      ${F("mfc", "KRAJ", $("fcountry").innerHTML)}<div class="fld"><label>NAZWY NA MAPIE</label><button type="button" class="fc2 on mfnm" id="mfnm">Pokazuj nazwy</button></div>
-      <div class="fld mfst"><label>STATUS</label><div class="stch"></div></div>
-      ${W ? F("mfg", "GRUPA", $("fgroup").innerHTML) : ""}
-      ${F("mfr", "OCENA", $("fminr").innerHTML)}
-      ${W ? F("mfk", "WIELKOŚĆ", $("fminkm").innerHTML) + F("mfe", "WYSOKOŚĆ", $("fminel").innerHTML) : ""}${F("mfv", "TRYB", `<option value="n">Tryb zwykły</option><option value="f">Tryb znajomi</option><option value="m">Tryb filmowy</option>`)}
-      ${F("mfwd", "POGODA · KIEDY", $("fwd").innerHTML)}${F("mfwx", "OPADY", $("fwx").innerHTML)}${F("mfwc", "CHMURY", $("fwc").innerHTML)}
-      </div>
-      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="mfclr" style="flex:1">Wyczyść</button><button class="btn pri" id="mfok" style="flex:2">Pokaż (${cnt()})</button></div></div>`;
+    const F = (id, inner) => `<div class="fld"><select id="${id}" class="sel" data-dd="0">${inner}</select></div>`,
+      row = (k, lab, inner) =>
+        `<div class="mfr" data-k="${k}"><button type="button" class="mfh" aria-expanded="${MFO === k}"><span>${tr(lab)}</span><b></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfb"${MFO === k ? "" : " hidden"}>${inner}</div></div>`;
+    ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><div class="mft"><h3>Filtry</h3><button type="button" id="mfclr">Wyczyść</button></div>
+      ${row("st", "Status", `<div class="stch"></div>`)}${row("mfc", "Kraj", F("mfc", $("fcountry").innerHTML))}${
+        W ? row("mfk", "Trasy", F("mfk", $("fminkm").innerHTML)) + row("mfe", "Wysokość", F("mfe", $("fminel").innerHTML)) : ""
+      }${row("mfr", "Ocena", F("mfr", $("fminr").innerHTML))}${row("wx", "Pogoda", F("mfwd", $("fwd").innerHTML) + F("mfwx", $("fwx").innerHTML) + F("mfwc", $("fwc").innerHTML))}${
+        W ? row("mfg", "Grupa", F("mfg", $("fgroup").innerHTML)) : ""
+      }${row("mfv", "Widok", F("mfv", `<option value="n">Tryb zwykły</option><option value="f">Tryb znajomi</option><option value="m">Tryb filmowy</option>`) + `<button type="button" class="fc2 on mfnm" id="mfnm">Pokazuj nazwy</button>`)}
+      <div class="mfgo"><button class="btn pri" id="mfok">Pokaż (${cnt()})</button></div></div>`;
     $("mfv").value = viewVal();
     $("mfr").value = String(fMinR);
     $("mfwd").value = String(fWd);
@@ -559,6 +586,7 @@ function openMapFilters() {
       renderList();
       mapRefresh();
       $("mfok").textContent = "Pokaż (" + cnt() + ")";
+      setTimeout(lab);
     };
     $("mfr").onchange = e => {
       fMinR = +e.target.value;
@@ -630,16 +658,35 @@ function openMapFilters() {
       };
     }
     stPaint();
+    document.querySelector("#acctov .mfm .stch").addEventListener("click", () =>
+      setTimeout(() => {
+        $("mfok") && ($("mfok").textContent = "Pokaż (" + cnt() + ")");
+        lab();
+      })
+    );
+    document.querySelectorAll("#acctov .mfh").forEach(
+      h =>
+        (h.onclick = () => {
+          const k = h.parentElement.dataset.k;
+          MFO = MFO === k ? "" : k;
+          document.querySelectorAll("#acctov .mfr").forEach(r => {
+            const on = r.dataset.k === MFO;
+            r.lastElementChild.hidden = !on;
+            r.firstElementChild.setAttribute("aria-expanded", on);
+          });
+        })
+    );
     const SH = {
       mfr: t => t.replace(/\s*i więcej/, "+"),
       mfk: t => t.replace(/^od (\d+) km.*/, "$1+ km"),
       mfe: t => t.replace(/^powyżej (\d+) m/, "$1+ m"),
       mfwc: t => t.replace(/^Chmury\s*/, "")
     };
-    ["mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => {
+    ["mfc", "mfg", "mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => {
       const sl = $(id);
       if (sl) chipify(sl, (t, i) => (i === 0 && !["mfv", "mfwd"].includes(id) ? "Wszystkie" : SH[id] ? SH[id](t) : t));
     });
+    lab();
   };
   draw();
 }

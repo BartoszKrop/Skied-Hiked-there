@@ -1,13 +1,4 @@
 /* === wyjazdy: renderTrips === */
-function newTrip() {
-  const x = { id: newTripId(), name: "Nowy wyjazd", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE };
-  TRIPS.unshift(x);
-  tripOpen = x.id;
-  tripSave();
-  renderTrips();
-  if (MODE === "w") pickTripBase(x);
-  else openTripEdit(x);
-}
 /* zakładka otwartego wyjazdu: "p" Plan, "k" Koszty (na komputerze obie widać obok siebie). Zmiana nie rusza paska zakładek:
    póki pasek stoi pod okładką, przewinięcie zostaje; gdy jest przyklejony u góry, wraca miejsce, w którym zakładka była ostatnio */
 let tripTab = "p";
@@ -352,7 +343,7 @@ function renderTrips() {
     shared && totalC
       ? `<section class="kzs kzr"><div class="kzh"><h2>${myB > 0.005 ? "Dostajesz" : myB < -0.005 ? "Oddajesz" : xfer.length ? "Nic nie oddajesz" : "Wszyscy są rozliczeni"}</h2>${Math.abs(myB) > 0.005 ? `<span class="kzv${pm(myB)}">${dm(Math.abs(myB))}</span>` : ""}</div>
       ${[...xfer.filter(isMy), ...xfer.filter(x => !isMy(x))].map(xrow).join("")}
-      <details class="kzd cbd"><summary>Bilans każdej osoby</summary>${bal.map(b => `<div class="kzi">${av(b[0])}<span class="kzm"><b>${pn(b[0])}</b><small>${tr("zapłacił(a)")} ${dm(paid[b[0]] || 0)} · ${tr("udział")} ${dm(owe[b[0]] || 0)}</small></span><span class="kzv${pm(b[1])}">${sgn(b[1])}</span></div>`).join("")}</details>${
+      <div class="kzbl"><div class="kzbt"><span>${tr("Bilans każdej osoby")}</span><span>${tr("średnio")} ${dm(totalC / Math.max(1, bal.length))}</span></div>${bal.map(b => `<div class="kzi">${av(b[0])}<span class="kzm"><b>${pn(b[0])}</b><small>${tr("zapłacił(a)")} ${dm(paid[b[0]] || 0)} · ${tr("udział")} ${dm(owe[b[0]] || 0)}</small></span><span class="kzv${pm(b[1])}">${sgn(b[1])}</span></div>`).join("")}</div>${
         t.settle.length
           ? `<details class="kzd csd"><summary>Rozliczone (${t.settle.length})</summary>${t.settle
               .slice()

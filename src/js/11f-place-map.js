@@ -112,6 +112,13 @@ function placeRate(r) {
 const hkShort = h => h.n.replace(/\s*\([^)]*\)/g, "");
 /* rodzaj punktu na mapach: szczyt, jezioro, inne */
 const pkKind = h => (hikeNameHgt(h) ? "t" : h.ct === "j" ? "j" : "o");
+/* blada grań w rogu niskiej karty: tło, nie wykres (liczba obok jest prawdziwa) */
+const lwProfil = m =>
+  `<svg class="lwp" viewBox="0 0 220 112" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${
+    m === "w"
+      ? '<path class="a" d="M0 112L38 78L62 90L108 30L134 60L152 46L220 98V112z"/><path class="b" d="M108 30L134 60L152 46L220 98V112H122L112 76z"/><path class="c" d="M108 30L126 51L116 60L107 50L97 58L90 53z"/>'
+      : '<path class="a" d="M0 112L56 76L86 86L136 26L162 48L184 36L220 82V112z"/><path class="b" d="M136 26L162 48L184 36L220 82V112H146L152 68z"/>'
+  }</svg>`;
 function lowDraw() {
   const r = byId[curId];
   if (!r) return;
@@ -119,7 +126,7 @@ function lowDraw() {
   if (!c) {
     c = document.createElement("section");
     c.id = "lowc";
-    c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwo"></span><span class="lwt"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div>`;
+    c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwt"></span><span class="lwz"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div>`;
     $("mapwrap").append(c);
     c.querySelector(".lwh").onclick = () => (lowDrag.on ? 0 : lowFull());
     c.querySelector(".lwb").onclick = e => {
@@ -137,18 +144,24 @@ function lowDraw() {
     key = MODE + r.id;
   if (c.dataset.k !== key) {
     c.dataset.k = key;
-    /* zimą odcisk tras; latem bez obrazka (rozrzut kropek nic nie mówił) */
-    const o = c.querySelector(".lwo");
-    c.classList.toggle("noo", MODE === "s");
-    o.innerHTML = MODE === "w" ? odcHtml(r) : "";
-    if (MODE === "w") odcFill(o);
+    const p = c.querySelector(".lwp");
+    if (p) p.remove();
+    c.insertAdjacentHTML("afterbegin", lwProfil(MODE));
   }
   const fr = h ? hikeWho(r, LOWH) : RO ? [] : friendsAt(r.id),
     q = h ? (RATEH[r.id] || {})[LOWH] : null,
     rate = h ? rateHtml(q) : placeRate(r),
     df = h ? Math.max(0, DIFF.indexOf(h.d)) : 0,
-    sum = h ? `${h.d ? `<i class="ddot d${df}"></i>` : ""}${[h.d && tr(h.d), h.t].filter(Boolean).map(esc).join(", ")}` : placeSum(r);
-  c.querySelector(".lwt").innerHTML = `<b class="lwn">${esc(h ? h.n : r.n)}</b><span class="lwm">${sum}</span>${
+    sum = h
+      ? `${h.d ? `<i class="ddot d${df}"></i>` : ""}${[h.d && tr(h.d), h.t].filter(Boolean).map(esc).join(", ")}`
+      : MODE === "w"
+        ? r.k
+          ? tr(Math.round(r.k) + " km tras")
+          : esc(tr(cname(r.c.split(",")[0])))
+        : placeSum(r),
+    hg = h ? hikeNameHgt(h) : MODE === "w" ? r.e : 0;
+  c.querySelector(".lwz").textContent = hg ? hg + " m" : "";
+  c.querySelector(".lwt").innerHTML = `<b class="lwn">${esc(h ? (hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n) : r.n)}</b><span class="lwm">${sum}</span>${
     rate || fr.length
       ? `<span class="lwr">${rate}${
           fr.length

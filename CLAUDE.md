@@ -25,8 +25,8 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - `00-boot` tryb, `APPV` · `02-core`, `04-logic` rdzeń · `03-state` stan, zapis, synchronizacja
 - `05-header`, `05b-sceny` grań, odciski, `05c-okladki` okładki wyjazdów, `05d-sceny-okien` rysunki w wyjazdach i usuwanie z „Cofnij”, `06-list` lista i filtry · `07`–`09` tier lista, grupy, staty (`09c-staty` góry sezonów i ekran Rankingi)
 - `10-share-social`, `10b-social` znajomi, `10c-widgets`, `10d-settings-tour`, `10e-opinions`, `10f-places-admin`, `10g-account-stats` konto i `renderStats`, `10h-health-import`, `10i-person`, `10j-db-import`, `10k-ai`/`10k-import-edit`, `10l-google`/`10l-merge`, `10m-obrazy` obrazy 9:16; `07b-recommend`, `09b-crowns`
-- `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass`, `11f-place-map` niska karta punktu, „wstecz”, mapa i układ pełnego widoku · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie) · `15-tabs-mode`
-- `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` plus z menu, `16e` wyjścia, `16f` kafelki, `16g` paragon, `16h` pierwsze wejście, `16i` pakowanie · `17-app-init`
+- `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass`, `11f-place-map` niska karta punktu, „wstecz”, mapa i układ pełnego widoku · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie) · `15-tabs-mode`, `15b-mgla` brak internetu
+- `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` plus z menu, `16e` wyjścia, `16f` kafelki, `16g` paragon, `16h` pierwsze wejście, `16i` pakowanie, `16j` nowy wyjazd · `17-app-init`
 - `src/app.css` style (rozmiary, rogi i kolory tylko ze zmiennych, wzorce na końcu pliku: `docs/ui.md`), `src/index.html` znaczniki, `src/sw.js` service worker.
 
 ## Dane i teksty

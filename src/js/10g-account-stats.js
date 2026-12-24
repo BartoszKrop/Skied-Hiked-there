@@ -65,12 +65,16 @@ function setFold(ov) {
     };
   });
 }
-/* „Zaloguj się”: ustawienia od razu z rozwiniętym formularzem */
+/* „Zaloguj się”: pełny ekran logowania (loginCard) */
 function openLogin() {
-  openAccount();
-  const e = $("lemail"),
-    b = e && e.closest(".sbox");
-  if (b && b.hidden) b.previousElementSibling.click();
+  if (store.authed) return openAccount();
+  const ov = ovBox();
+  SOC.ov = "login";
+  ov.innerHTML = loginCard();
+  ov.classList.add("full");
+  bindAccount();
+  ov.querySelector(".lgx").onclick = closeAccount;
+  lwSync();
 }
 function openAccount() {
   const was = SOC.ov === "account" ? document.querySelector("#acctov .setf .fbody") : null,
@@ -300,6 +304,7 @@ function bindAccount() {
     if (u && store.uid !== u.id) attachUser(u);
     closeAccount();
   };
+  if ($("lgopen")) $("lgopen").onclick = openLogin;
   const pi = $("lin"),
     pu = $("lup");
   if (pi) pi.onclick = () => pw(false);
@@ -315,11 +320,6 @@ function bindAccount() {
       $("lin").style.display = up ? "none" : "";
       $("lsend").style.display = up ? "none" : "";
       $("lgh").textContent = tr(up ? "Załóż konto" : "Zaloguj się");
-      $("lgs").textContent = tr(
-        up
-          ? "Wybierz nick, żeby inni mogli Cię znaleźć, i podaj e-mail oraz hasło."
-          : "Podaj e-mail i hasło. Dzięki temu masz te same dane na telefonie i komputerze."
-      );
       sw.textContent = tr(up ? "Masz już konto? Zaloguj się" : "Nie masz konta? Załóż konto");
       $("lpass").autocomplete = up ? "new-password" : "current-password";
       $("lemail").placeholder = tr(up ? "e-mail" : "e-mail lub nick");

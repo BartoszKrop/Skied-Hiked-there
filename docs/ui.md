@@ -120,3 +120,12 @@
 - „Moje”: góry sezonów zamiast tabeli „Sezony narciarskie”; „Rankingi”: podium z trzech szczytów, pod nim lista 4+. Jeden pełny przycisk („Pokaż na mapie”, w pustym widoku „Dodaj wizytę”). Bez emoji na kafelku ulubionego kraju.
 - Szczegóły działania: `statystyki.md`.
 - Ten sam wzorzec obejmuje okna (`#acctov>.card`, `.dlgc`), edycję wydatku, filtry, waluty, pakowanie i Ustawienia: blok „WZORZEC: gęste okna” w `app.css`.
+
+## Okna z własnym rysunkiem (wybrane przez właściciela, 12.2026)
+- **Nowy wyjazd** = bilet (`16j`, `.nwt`): wyjazd powstaje dopiero po „Utwórz”; cel z podpowiedzi zmienia rysunek i zimą ustawia ośrodek (`base`); zaproszenia przez `tripInvite`.
+- **Filtry mapy** = zwijane wiersze (`.mfr`, `MFO` = rozwinięty), z prawej bieżąca wartość; „Wyczyść” tylko gdy coś ustawiono.
+- **Niska karta**: nazwa, wysokość z prawej, w tle blada grań `lwProfil` (ozdoba, nie dane).
+- **Powiadomienia** = tablica (`.nbrd`): prośby i najwyżej 6 nowych jako kartki, reszta na jednej liście po 5 z „Pokaż wszystkie” (`SOC.nall`). Kartki białe w obu motywach, stąd stałe kolory akcentu.
+- **Logowanie** (`loginCard`, `openLogin`): pełny ekran z nocną sceną trybu; formularza nie ma już w ustawieniach (tam wiersz „Zaloguj się”).
+- **Brak internetu** (`15b-mgla`): mgła na mapie po 3 s bez sieci, „Pokaż mapę” ją chowa, powrót sieci zdejmuje.
+- Odrzucone: ozdobne pakowanie, rozliczenie w osobnym oknie, zabawne napisy na przyciskach.

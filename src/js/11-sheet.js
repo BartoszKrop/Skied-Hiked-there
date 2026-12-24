@@ -270,7 +270,7 @@ function hikeOpsHtml(r, i, k) {
 }
 async function likeHikeOp(k, author) {
   if (!store.authed) {
-    openAccount();
+    openLogin();
     return;
   }
   const [pid, hs] = [k.slice(0, k.lastIndexOf(":")), +k.slice(k.lastIndexOf(":") + 1)],

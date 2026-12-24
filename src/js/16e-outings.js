@@ -74,23 +74,21 @@ async function loadOutings() {
   OUT.loaded = true;
   renderOutings();
 }
-/* tabliczka drogowskazu: pełna data = idę, jasna = można dołączyć; dotknięcie mojej otwiera wyjście, cudzej rozwija opis */
-const sgOpen = new Set();
+/* tabliczka drogowskazu: pełna data = idę, jasna = można dołączyć; dotknięcie otwiera kartkę wyjścia */
 function outCard(o) {
   const my = outMine(o),
     req = o.my_status === "requested",
     join = outJoinable(o),
     wh = outWhere(o),
-    more = !my && !req && o.descr,
     lines = my
       ? [[o.mine ? tr("Twoje") : "@" + o.owner_name, outGoing(o)].join(", "), wh]
       : ["@" + o.owner_name + (wh ? ", " + wh : ""), req ? tr("Prośba wysłana") : outFree(o)];
-  return `<div class="sgp${my ? " my" : ""}${sgOpen.has(o.id) ? " on" : ""}"><div class="sga"><div class="sgi"><${my || req || more ? `button type="button" data-a="${my || req ? "open" : "more"}" data-o="${esc(o.id)}"${more ? ` aria-expanded="${sgOpen.has(o.id)}"` : ""}` : "div"} class="sgb"><span class="sgd">${outDay(o)}</span><span class="sgt"><b>${esc(outTitle(o))}</b>${lines
+  return `<div class="sgp${my ? " my" : ""}"><div class="sga"><div class="sgi"><button type="button" data-a="open" data-o="${esc(o.id)}" class="sgb"><span class="sgd">${outDay(o)}</span><span class="sgt"><b>${esc(outTitle(o))}</b>${lines
     .filter(Boolean)
     .map(x => `<small>${esc(x)}</small>`)
     .join(
       ""
-    )}${o.descr ? `<small class="sgx">${esc(o.descr)}</small>` : ""}</span></${my || req || more ? "button" : "div"}>${join ? `<button type="button" class="btn sgj" data-a="join" data-o="${esc(o.id)}">${o.join_mode === "open" ? "Dołącz" : "Poproś"}</button>` : ""}</div></div></div>`;
+    )}</span></button>${join ? `<button type="button" class="btn sgj" data-a="join" data-o="${esc(o.id)}">${o.join_mode === "open" ? "Dołącz" : "Poproś"}</button>` : ""}</div></div></div>`;
 }
 function renderOutings() {
   const el = $("outs");
@@ -129,11 +127,6 @@ function renderOutings() {
         if (!o) return;
         if (b.dataset.a === "join") outJoin(o);
         else if (b.dataset.a === "open") outOpen(o);
-        else {
-          const on = b.closest(".sgp").classList.toggle("on");
-          sgOpen[on ? "add" : "delete"](o.id);
-          b.setAttribute("aria-expanded", on);
-        }
       })
   );
 }
@@ -346,15 +339,26 @@ function outDetail(o, mem, meet, msgs, joined) {
     : "";
   const chat = joined
     ? `<div class="odh">Czat</div><div id="outlog" class="odlog">${msgs.length ? msgs.map(m => `<div class="odm${m.user_id === store.uid ? " me" : ""}">${m.user_id === store.uid ? "" : `<b style="color:${pct(m.username)}">@${esc(m.username)}</b>`}<span>${esc(m.txt)}</span></div>`).join("") : `<div class="small odempty">Czat jest do głównych spraw (np. gdzie się spotykamy).</div>`}</div><div class="odsend"><input id="outmsg" class="lin" maxlength="500" placeholder="Wiadomość…"><button class="btn pri" id="outsend">Wyślij</button></div>`
-    : `<div class="small" style="margin-top:12px">Czat i punkt zbiórki będą widoczne po przyjęciu.</div>`;
-  return `<div class="card odw"><div class="odtop"><span class="odfl">${p ? flag(p.c.split(",")[0]) : IC.pin}</span><div class="odtt"><h3>${esc(outTitle(o))}</h3><div class="sub">${esc(outWhere(o) || "")}</div></div><button type="button" class="odx" id="outclose" aria-label="Zamknij">✕</button></div>
-    <div class="odchips"><span>${IC.cal} ${esc(outDate(o.day))}</span>${mt ? `<span>${IC.clock} ${esc(mt)}</span>` : ""}<span>${IC.users} ${joinedM.length}/${o.lim}</span></div>
+    : "";
+  const W = OUT.mode !== "s",
+    names = joinedM.map(m => m.username);
+  if (!names.length) names.push(o.owner_name);
+  const cnt = Math.max(o.cnt || 0, names.length),
+    mx = 8,
+    stub = [...names, ...Array(Math.max(0, cnt - names.length)).fill("")].map(u => ({ u, on: 1 }));
+  while (stub.length < o.lim) stub.push({ u: "", on: 0 });
+  const more = stub.length > mx ? stub.length - mx + 1 : 0,
+    show = more ? stub.slice(0, mx - 1) : stub,
+    k = W ? ["alpy", "stok", "zermatt", "wioska"] : ["tatry", "laki", "droga", "beskidy"];
+  return `<div class="card odw"><div class="odc1">${okSvg(k[okHash(o.id) % k.length], { m: W ? "w" : "s", p: W ? "z" : "d", W: 390, H: 220, seed: okHash(o.id) % 99 })}<button type="button" class="odx" id="outclose" aria-label="Zamknij">✕</button></div>
+    <div class="odt1"><h3>${esc(outTitle(o))}</h3><div class="odwhen">${esc(outDate(o.day))}${mt ? ", " + esc(mt) : ""}</div>${outWhere(o) ? `<div class="odwh">${esc(outWhere(o))}</div>` : ""}
     ${o.descr ? `<div class="odd">${esc(o.descr)}</div>` : ""}
-    ${joined && mp ? `<div class="odmeet"><small>PUNKT ZBIÓRKI</small>${esc(mp)}</div>` : ""}
-    <div class="odh">Uczestnicy</div><div class="odppl">${joinedM.map(m => `<span class="odp">${av(m.username)}<b class="nick" data-u="${esc(m.username)}">@${esc(m.username)}</b>${m.username === o.owner_name ? "<i>organizator</i>" : ""}</span>`).join("") || `<span class="small">organizator @${esc(o.owner_name)}</span>`}</div>
+    <div class="odi"><div><span>${tr("Organizuje")}</span><b class="nick" data-u="${esc(o.owner_name)}">@${esc(o.owner_name)}</b></div><div><span>${tr("Zbiórka")}</span><b>${joined ? esc([mt, mp].filter(Boolean).join(", ")) || "–" : tr("po dołączeniu")}</b></div></div></div>
+    <div class="odst" style="--n:${show.length + (more ? 1 : 0)}">${show.map(x => `<span class="${x.on ? "on" : ""}"${x.u ? ` data-u="${esc(x.u)}"` : ""}><i>${x.u ? esc(x.u) : tr(x.on ? "zajęte" : "wolne")}</i></span>`).join("")}${more ? `<span><i>+${more}</i></span>` : ""}</div>
+    <div class="odt2">${outJoinable(o) ? `<button type="button" class="btn pri" id="outjoin">${o.join_mode === "open" ? "Dołącz" : "Poproś o dołączenie"}</button>` : ""}
     ${reqs ? `<div class="odh">Prośby o dołączenie</div>${reqs}` : ""}
     ${chat}
-    ${o.mine ? `<button type="button" class="oddel" id="outdel">Usuń wyjście</button>` : joined || o.my_status === "requested" ? `<button type="button" class="oddel" id="outleave">${joined ? "Opuść wyjście" : "Wycofaj prośbę"}</button>` : ""}</div>`;
+    ${o.mine ? `<button type="button" class="oddel" id="outdel">Usuń wyjście</button>` : joined || o.my_status === "requested" ? `<button type="button" class="oddel" id="outleave">${joined ? "Opuść wyjście" : "Wycofaj prośbę"}</button>` : ""}</div></div>`;
 }
 function bindOutDetail(o) {
   const ov = $("acctov"),
@@ -386,6 +390,7 @@ function bindOutDetail(o) {
         loadOutings();
       })
   );
+  if (g("outjoin")) g("outjoin").onclick = () => outJoin(o);
   if (g("outdel"))
     g("outdel").onclick = async () => {
       if (

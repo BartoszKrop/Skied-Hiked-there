@@ -189,7 +189,7 @@ if (SBC)
     try {
       j = sessionStorage.getItem("skibeen.join");
     } catch (e) {}
-    if (j && !store.authed && typeof openAccount === "function") openAccount();
+    if (j && !store.authed && typeof openLogin === "function") openLogin();
   }, 3500);
 /* pomocnicze */
 const hrs = t => {

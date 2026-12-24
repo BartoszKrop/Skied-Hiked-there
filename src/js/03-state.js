@@ -355,9 +355,10 @@ async function attachUser(user) {
 }
 /* logowanie w tle po starcie nie może wyrzucać z otwartych ustawień: zostają, a formularz logowania zamienia się w konto; inne okna i dolne menu bez zmian */
 function attachDone() {
+  if (SOC.ov === "login") return closeAccount();
   if (SETBK) return;
   if (SOC.ov !== "account") return closeAccount();
-  if (document.querySelector("#acctov #lemail")) openAccount();
+  if (document.querySelector("#acctov #lgopen")) openAccount();
 }
 async function refreshSb() {
   if (store.mode !== "sb") return;
