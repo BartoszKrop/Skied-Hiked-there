@@ -1,4 +1,4 @@
-/* ---------- góry w 3D: mapa u góry każdego letniego huba (m3Style, m3Fit; pmStart w 11f) i duże okno „3D” ----------
+/* ---------- góry w 3D: mapa u góry każdego huba i ośrodka (m3Style, m3Fit; pmStart w 11f) i duże okno „3D” ----------
    Osobna mapa w oknie; po zamknięciu jest usuwana razem z pamięcią, więc zwykła mapa i start nic nie płacą. */
 const M3_ON = { "h-zakopane": { c: [20.0, 49.232], b: 180, z: 11.4, box: [19.72, 49.1, 20.28, 49.36] } };
 let M3 = null;
@@ -9,18 +9,20 @@ function m3Cfg(r) {
     .filter(([h]) => !h.rt)
     .map(([h]) => h.ll);
   if (!L.length) return null;
-  const b = pmBox(miniCore(L), r),
-    w = Math.max(0.09, (b[1][0] - b[0][0]) * 0.6),
+  return m3Box(pmBox(miniCore(L), r), m3Dir(r));
+}
+function m3Box(b, dir) {
+  const w = Math.max(0.09, (b[1][0] - b[0][0]) * 0.6),
     h = Math.max(0.06, (b[1][1] - b[0][1]) * 0.6);
   return {
     c: [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2],
-    b: m3Dir(r),
+    b: dir,
     z: Math.max(10.2, Math.min(13, Math.log2(150 / Math.max(b[1][0] - b[0][0], (b[1][1] - b[0][1]) * 1.5)))),
     box: [b[0][0] - w, b[0][1] - h, b[1][0] + w, b[1][1] + h]
   };
 }
 function m3Btn(r, hi = null) {
-  if (MODE !== "s" || !window.WebGL2RenderingContext || !m3Cfg(r)) return null;
+  if (!window.WebGL2RenderingContext || (MODE === "s" && !m3Cfg(r))) return null;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "m3b";
@@ -41,21 +43,23 @@ function m3Drop() {
 /* „3D” obok lupki, gdy na dużej mapie widać takie miejsce z bliska */
 function m3Chip() {
   const b = $("m3chip"),
-    c = ML && MODE === "s" && ML.getZoom() > 8.5 && ML.getCenter(),
-    /* najbliższy hub, którego punkty obejmują środek mapy */
+    W = MODE === "w",
+    c = ML && ML.getZoom() > 8.5 && ML.getCenter(),
+    /* najbliższy hub, którego punkty obejmują środek mapy; zimą najbliższy ośrodek do ok. 10 km */
     near = c
-      ? SUMMER.R.filter(r => Math.abs(r.y - c.lat) < 0.5 && Math.abs(r.x - c.lng) < 0.7).sort(
+      ? R.filter(r => Math.abs(r.y - c.lat) < 0.5 && Math.abs(r.x - c.lng) < 0.7).sort(
           (a, z) => Math.hypot(a.x - c.lng, (a.y - c.lat) * 1.5) - Math.hypot(z.x - c.lng, (z.y - c.lat) * 1.5)
         )
       : [],
     id = (
       near.find(r => {
+        if (W) return Math.abs(r.y - c.lat) < 0.09 && Math.abs(r.x - c.lng) < 0.13;
         const o = (m3Cfg(r) || {}).box;
         return o && c.lng > o[0] && c.lat > o[1] && c.lng < o[2] && c.lat < o[3];
       }) || {}
     ).id;
   b.hidden = !id || !window.WebGL2RenderingContext;
-  b.onclick = () => id && open3d(byIdS[id]);
+  b.onclick = () => id && open3d(byId[id]);
 }
 /* górna granica lasu zależy od szerokości geograficznej (Peru ok. 3800 m, Tatry 1550 m, Norwegia 700 m); tylko do kolorów terenu */
 function m3Las(y) {
@@ -86,15 +90,22 @@ function m3Style(st, y, wys = 1.25) {
   /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
   const at = st.layers.findIndex(l => l.id === "hs"),
     light = document.body.classList.contains("light"),
-    H = light ? ["#b9c98f", "#93b06f", "#a9b87f", "#c9bd97", "#b9b0a2", "#d9d6d0"] : ["#26331f", "#2b3f27", "#3d4a2f", "#4d4634", "#57524a", "#77736c"];
+    W = MODE === "w",
+    H = W
+      ? light
+        ? ["#c9d9d6", "#d6e3e2", "#e6eef4", "#f3f7fb", "#ffffff", "#ffffff"]
+        : ["#15233a", "#1a2b45", "#293c5a", "#394e6f", "#4f6688", "#6a81a2"]
+      : light
+        ? ["#b9c98f", "#93b06f", "#a9b87f", "#c9bd97", "#b9b0a2", "#d9d6d0"]
+        : ["#26331f", "#2b3f27", "#3d4a2f", "#4d4634", "#57524a", "#77736c"];
   st.layers[at] = {
     id: "hs",
     type: "hillshade",
     source: "dem3",
     paint: {
       "hillshade-exaggeration": 0.75,
-      "hillshade-shadow-color": light ? "#4b4335" : "#000",
-      "hillshade-highlight-color": light ? "#fff" : "#8f8a7c",
+      "hillshade-shadow-color": light ? (W ? "#46618a" : "#4b4335") : "#000",
+      "hillshade-highlight-color": light ? "#fff" : W ? "#9db4d3" : "#8f8a7c",
       "hillshade-accent-color": "rgba(0,0,0,0)"
     }
   };
@@ -128,6 +139,24 @@ function m3Dir(r) {
     dy = c.reduce((a, p) => a + p[1], 0) / c.length - r.y;
   return Math.hypot(dx, dy) < 0.012 ? 0 : (Math.atan2(dx, dy) * 180) / Math.PI;
 }
+/* zima: pod górę, czyli przeciwnie do zjazdów i zgodnie z wyciągami; trasy na wszystkie strony = od południa */
+function m3Up(F, r) {
+  const k = Math.cos((r.y * Math.PI) / 180);
+  let x = 0,
+    y = 0,
+    n = 0;
+  F.forEach(f => {
+    const c = f.geometry.coordinates,
+      s = f.properties.t === "l" ? 1 : -1,
+      z = c[c.length - 1],
+      dx = (z[0] - c[0][0]) * k * s,
+      dy = (z[1] - c[0][1]) * s;
+    x += dx;
+    y += dy;
+    n += Math.hypot(dx, dy);
+  });
+  return !n || Math.hypot(x, y) < n * 0.15 ? 0 : (Math.atan2(x, y) * 180) / Math.PI;
+}
 /* pochylona mapa: oddala, aż wszystkie punkty zmieszczą się w widocznym polu */
 function m3Fit(map, L, pad) {
   const w = map.getContainer().clientWidth,
@@ -146,8 +175,8 @@ function m3Fit(map, L, pad) {
   }
 }
 async function open3d(r, hi = null) {
-  const o = m3Cfg(r),
-    pt = hi !== null && r.hikes[hi] && r.hikes[hi].ll, // otwarte z karty punktu: kamera patrzy na niego
+  const W = MODE === "w",
+    pt = !W && hi !== null && r.hikes[hi] && r.hikes[hi].ll, // otwarte z karty punktu: kamera patrzy na niego
     ov = ovBox();
   m3Drop();
   ov.innerHTML = `<div class="card hmc m3c"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)} 3D</h3><div class="hmmap m3map"></div></div>`;
@@ -160,11 +189,11 @@ async function open3d(r, hi = null) {
   });
   M.ob.observe(ov, { attributes: true, attributeFilter: ["style"], childList: true });
   try {
-    if (!o) throw 0;
     await mlLoad();
     const C = mlStyle.C,
-      [st, D] = await Promise.all([mlDetailStyle(), pmGeo(r)]);
-    D.tr = pmTrails(D.b);
+      [st, D] = await Promise.all([mlDetailStyle(), W ? pmRuns(r) : pmGeo(r)]),
+      o = W ? m3Box(D.b, D.up) : m3Cfg(r);
+    if (!W) D.tr = pmTrails(D.b);
     if (C) mlStyle.C = C;
     if (M3 !== M) return;
     m3Style(st, r.y);
@@ -188,6 +217,10 @@ async function open3d(r, hi = null) {
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     let pop = null;
     map.on("style.load", () => {
+      if (W) {
+        pmWinter(map, r, D);
+        return pmFav(map);
+      }
       pmSummer(map, r, D);
       pmLate(map, D, () => M3 === M);
       const put = () => {

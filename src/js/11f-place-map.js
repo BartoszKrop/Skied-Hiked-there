@@ -387,16 +387,17 @@ async function pmStart(M, box, live) {
       if (/^label_(city|town)/.test(l.id)) l.minzoom = 8;
       if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
     });
-    /* hub: teren 3D; bez WebGL2, przy oszczędzaniu danych i w większej mapie zostaje płaska */
-    const d3 = !live && MODE === "s" && window.WebGL2RenderingContext && !(navigator.connection || {}).saveData,
+    /* teren 3D; bez WebGL2, przy oszczędzaniu danych i w większej mapie zostaje płaska */
+    const d3 = !live && window.WebGL2RenderingContext && !(navigator.connection || {}).saveData,
       pad = { top: 62, bottom: 50, left: 36, right: 36 };
+    const dir = d3 && (MODE === "w" ? D.up : m3Dir(M.r));
     if (d3) m3Style(st, M.r.y, 1.5);
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
       bounds: D.b,
-      fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: m3Dir(M.r) } : {}) },
-      ...(d3 ? { bearing: m3Dir(M.r), pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 2) } : {}),
+      fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: dir } : {}) },
+      ...(d3 ? { bearing: dir, pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 2) } : {}),
       interactive: live,
       dragRotate: false,
       pitchWithRotate: false,
@@ -445,7 +446,10 @@ async function pmRuns(r) {
     ),
     [px0, py0] = [b[1][0] - b[0][0], b[1][1] - b[0][1]],
     inB = p => p[0] > b[0][0] - px0 && p[0] < b[1][0] + px0 && p[1] > b[0][1] - py0 && p[1] < b[1][1] + py0;
-  return { b, f: F.filter(f => inB(f.geometry.coordinates[0])) };
+  /* p: skrajne punkty tras, żeby pochylona mapa zmieściła cały ośrodek */
+  const P = loc.flatMap(f => f.geometry.coordinates),
+    by = [p => p[0], p => p[1], p => p[0] + p[1], p => p[0] - p[1]].map(k => P.slice().sort((a, b) => k(a) - k(b)));
+  return { b, p: P.length ? by.flatMap(L => [L[0], L[L.length - 1]]) : [[r.x, r.y]], up: m3Up(loc, r), f: F.filter(f => inB(f.geometry.coordinates[0])) };
 }
 const PM_COL = ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"],
   pmW = (a, b) => ["interpolate", ["linear"], ["zoom"], 9, a, 14, b],
@@ -586,12 +590,13 @@ function pmSummer(map, r, D) {
       : { "text-color": "#f6efe4", "text-halo-color": "#18130d", "text-halo-width": 1.6 }
   });
 }
+const pmFav = map => ["pfc", "pf"].forEach(l => map.setFilter(l, psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])])));
 /* serca i „byłem” zmieniają tylko filtr albo kolory, mapa zostaje */
 function pmMarks() {
   [MINI, pmBig].forEach(M => {
     if (!M || !M.ok || !M.map) return;
     try {
-      if (M.map.getLayer("pf")) ["pfc", "pf"].forEach(l => M.map.setFilter(l, psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])])));
+      if (M.map.getLayer("pf")) pmFav(M.map);
       if (M.map.getSource("pt")) M.map.getSource("pt").setData(pmPts(M.r));
     } catch (e) {}
   });
