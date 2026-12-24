@@ -673,6 +673,7 @@ body.mfs #mattr{top:calc(64px + env(safe-area-inset-top,0px))}
 .wxn .wxsrc{display:inline-block;min-height:0;padding:14px 4px;margin:-14px 0}
 .trvmapw .mmat{top:8px;bottom:auto}
 .rtv .maplibregl-ctrl-top-left{top:calc(70px + var(--safe-t,0px))}
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button::after{content:"";position:absolute;inset:-10px} /* „i” 24 px, pole dotyku 44 px */
 .hopt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hopl{margin-left:auto;padding:2px 9px;min-height:0;font-size:var(--t13)}.hopl0{margin-left:auto}
 .hopan{opacity:.7;font-weight:600}
 
