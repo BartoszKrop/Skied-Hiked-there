@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v937", LC = "sht-lib", I18 = {"en":"assets/i18n-en.7923918447.js","de":"assets/i18n-de.1aebb9b548.js","it":"assets/i18n-it.5f82c78f0f.js"}, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.ad153c080a.js", "assets/data.0fc9a5030f.js", "assets/app.dc677da346.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.87b360782e.json", "assets/trasy.ca3d163bab.json"];
+const TC = "sht-tiles", C = "sht-v937", LC = "sht-lib", I18 = {"en":"assets/i18n-en.70e7f36460.js","de":"assets/i18n-de.5f55e05c87.js","it":"assets/i18n-it.726cc2f586.js"}, SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.caff9aaf1b.js", "assets/data.0fc9a5030f.js", "assets/app.9e1882356a.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.87b360782e.json", "assets/trasy.ca3d163bab.json"];
 let tn = 0;
 // Teksty w innych językach nie są w SHELL (Polacy ich nie pobierają): przy instalacji dociągamy nowy plik tylko dla języka, który był już w starym cache (offline po aktualizacji nie wraca do polskiego).
 const oldLangs = () => caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("sht-v")).map(k => caches.open(k).then(c => c.keys())))).then(L => [...new Set(L.flat().map(q => (q.url.match(/assets\/i18n-(en|de|it)\./) || [])[1]).filter(Boolean))]).catch(() => []);
@@ -8,11 +8,25 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url);
-  // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl idą zawsze z sieci.
+  // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl: niżej.
   if (u.origin !== location.origin) {
     // Biblioteka mapy (MapLibre z jsDelivr, ok. 0,8 MB): z cache od razu, w tle odświeżenie (cache bez wersji aplikacji, więc aktualizacja nie pobiera jej od nowa).
     if (u.hostname === "cdn.jsdelivr.net" && u.pathname.startsWith("/npm/maplibre-gl@")) {
       e.respondWith(caches.open(LC).then(c => c.match(u.href).then(m => { const net = fetch(u.href).then(res => { if (res.ok) c.put(u.href, res.clone()); return res; }); if (m) { e.waitUntil(net.catch(() => {})); return m; } return net; })));
+      return;
+    }
+    // Styl i opis kafelków: kopia do 12 h od razu, starsza dopiero gdy nie ma sieci. Adres z „?” (naprawa po nowej wersji planety) idzie prosto do sieci i odświeża kopię.
+    if (u.hostname === "tiles.openfreemap.org" && /^\/(planet|styles\/\w+)$/.test(u.pathname)) {
+      const k = u.origin + u.pathname;
+      e.respondWith(caches.open(TC).then(async c => {
+        const m = await c.match(k);
+        if (m && !u.search && Date.now() - +m.headers.get("x-kiedy") < 432e5) return m;
+        try {
+          const res = await fetch(k, {cache: "no-store"});
+          if (res.ok) { const b = await res.clone().arrayBuffer(); await c.put(k, new Response(b, {headers: {"content-type": "application/json", "x-kiedy": String(Date.now())}})); }
+          return res;
+        } catch (er) { if (m) return m; throw er; }
+      }));
       return;
     }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {

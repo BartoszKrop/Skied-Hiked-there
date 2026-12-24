@@ -366,6 +366,9 @@ function placeMap(r) {
     el.innerHTML = `<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
     el.onclick = () => (MODE === "w" || !byId[curId].hikes.some(onMap) ? openPlaceMap(byId[curId]) : openHubMap(byId[curId]));
     MINI = M;
+    /* pobieranie rusza od razu, rysowanie dopiero po animacji karty */
+    mlLoad().catch(() => {});
+    hkStyleLoad().catch(() => {});
     /* dopiero po wjechaniu karty, żeby animacja była płynna */
     setTimeout(() => MINI === M && pmStart(M, el.firstChild, false), 300);
   } else pmMarks();
@@ -376,18 +379,24 @@ async function pmStart(M, box, live) {
   try {
     await mlLoad();
     const C = mlStyle.C,
-      [st, D] = await Promise.all([mlDetailStyle(), MODE === "w" ? pmRuns(M.r) : pmTrails(M.r)]);
+      [st, D] = await Promise.all([mlDetailStyle(), MODE === "w" ? pmRuns(M.r) : pmGeo(M.r)]);
+    if (MODE === "s") D.tr = pmTrails(D.b);
     if (C) mlStyle.C = C;
     if (!box.isConnected && MINI !== M) return;
     st.layers.forEach(l => {
       if (/^label_(city|town)/.test(l.id)) l.minzoom = 8;
       if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
     });
+    /* hub: teren 3D; bez WebGL2, przy oszczędzaniu danych i w większej mapie zostaje płaska */
+    const d3 = !live && MODE === "s" && window.WebGL2RenderingContext && !(navigator.connection || {}).saveData,
+      pad = { top: 62, bottom: 50, left: 36, right: 36 };
+    if (d3) m3Style(st, M.r.y, 1.5);
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
       bounds: D.b,
-      fitBoundsOptions: { padding: live ? 40 : { top: 58, bottom: 44, left: 26, right: 26 }, maxZoom: 14 },
+      fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: m3Dir(M.r) } : {}) },
+      ...(d3 ? { bearing: m3Dir(M.r), pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 2) } : {}),
       interactive: live,
       dragRotate: false,
       pitchWithRotate: false,
@@ -401,7 +410,13 @@ async function pmStart(M, box, live) {
     map.on("style.load", () => {
       M.ok = true;
       (MODE === "w" ? pmWinter : pmSummer)(map, M.r, D);
+      if (D.tr) pmLate(map, D, () => (live ? pmBig : MINI) === M);
       pmMarks();
+      if (d3) {
+        const fit = () => MINI === M && m3Fit(map, D.p, pad);
+        fit();
+        map.once("idle", fit); // wysokości są znane dopiero po wczytaniu terenu
+      }
     });
   } catch (e) {
     M.el.classList.add("off");
@@ -472,22 +487,27 @@ function pmDot(map, r) {
     }
   });
 }
-/* sieć szlaków tylko z kafelków pod mapą (najwyżej 9) */
-async function pmTrails(r) {
-  const b = pmBox(
-      miniCore(
-        hkList(r)
-          .filter(([h]) => !h.rt)
-          .map(([h]) => h.ll)
-      ),
-      r
-    ),
-    idx = await tnIdx(),
+/* zakres mapy huba: od razu, bez sieci */
+function pmGeo(r) {
+  const core = miniCore(
+    hkList(r)
+      .filter(([h]) => !h.rt)
+      .map(([h]) => h.ll)
+  );
+  return { b: pmBox(core, r), p: core.length ? core : [[r.x, r.y]], f: [] };
+}
+/* sieć szlaków tylko z kafelków pod mapą (najwyżej 9); pliki po 200–400 KB, więc mapa na nie nie czeka i linie dochodzą, gdy są gotowe */
+async function pmTrails(b) {
+  const idx = await tnIdx(),
     cell = v => Math.floor(v / TN_CELL),
     keys = [];
   for (let i = cell(b[0][0]); i <= cell(b[1][0]); i++) for (let j = cell(b[0][1]); j <= cell(b[1][1]); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
-  return { b, f: keys.length > 9 ? [] : (await Promise.all(keys.map(tnCell))).flat() };
+  return keys.length > 9 ? [] : (await Promise.all(keys.map(tnCell))).flat();
 }
+const pmLate = (map, D, ok) =>
+  D.tr.then(f => {
+    if (f.length && ok()) map.getSource("tn")?.setData({ type: "FeatureCollection", features: f });
+  });
 const PM_PT = ["match", ["get", "s"], "v", "#2f8f2a", "p", "#e8940c", ["match", ["get", "g"], "t", "#7a5a3c", "j", "#2f86bd", "#a98a5f"]];
 function pmPts(r) {
   return {

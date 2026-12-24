@@ -100,9 +100,13 @@ function toggleHike(i) {
   renderAll();
   renderSheet();
 }
-function togglePlanHike(i) {
+async function togglePlanHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("p");
-  const v = visits[curId];
+  const id = curId,
+    v = visits[id],
+    has = k => v[k] && v[k][i];
+  /* „Planuję” na zaliczonym punkcie kasuje ocenę i notatkę, więc najpierw pytanie */
+  if (has("done") && (has("hr") || has("hn")) && (!(await appConfirm(tr("Zmienić na „Planuję”? Twoja ocena i notatka znikną."))) || curId !== id)) return;
   v.hp = v.hp || {};
   if (v.hp[i]) delete v.hp[i];
   else {
@@ -400,6 +404,11 @@ function pisteTile(r) {
       .join("");
   return `<div class="pst"><svg class="pdn" viewBox="0 0 44 44" aria-hidden="true">${seg}</svg></div>`;
 }
+const HK_IC = {
+  t: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 9.5 6l4 6.5L16 9l6 10z"/></svg>',
+  j: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11 10 5l3 3.5L15 7l4 4z"/><path d="M3 14.5q2.250-1.800 4.5 0t4.5 0 4.5 0 4.5 0M5 18.5q1.750-1.400 3.5 0t3.5 0 3.5 0 3.5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  o: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v2h5l3 2.5L18 10h-5v1.5h-2V10H5V5h6zM11 13h2v8h-2z"/></svg>'
+};
 function renderSheet() {
   if (LOW) return lowDraw();
   setTimeout(() => $("trvmap") && trvMap(), 0);
@@ -458,7 +467,6 @@ function renderSheet0() {
             pl = !!(v && v.hp && v.hp[i]);
           if (RO && !d) return "";
           if (hkFilt && !d && !pl && !trvOn) return "";
-          const onlyPlan = !!(v && v.s === "p");
           const dfi = DIFF.indexOf(h.d),
             dfh =
               !trvOn && !secOn && dfi !== lastDf && r.hikes.length > 3
@@ -510,8 +518,12 @@ function renderSheet0() {
           const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
           const tkBtns = RO
             ? ""
-            : `${onlyPlan ? "" : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem">✓<span class="tl">${tr("Byłem")}</span></button>`}<button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję">◷<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
-          const metaH = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+            : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${op ? "◷" : IC.cal}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
+          const metaO = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+          /* zwinięty wiersz: znak miejsca w kolorze trudności, nazwa z wysokością, fakty w jednej linii */
+          const hg = hikeNameHgt(h),
+            metaR = `<span class="hkic d${dfi < 0 ? 1 : dfi}">${HK_IC[pkKind(h)]}</span><span class="hkt"><span class="hkn"><span>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}${hg ? ` <small>${hg} m</small>` : ""}</span>${frH || who || nN ? `<span class="hkns">${frH || who ? IC.users : ""}${nN ? IC.note + nN : ""}</span>` : ""}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${q && q.n ? `<span class="hkavg" title="${esc(nRat(q.n))}">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : ""}${myR ? `<span class="hkmy" title="Twoja ocena">${tr("Ty")} ${v.hr[i]}</span>` : ""}</span></span>`,
+            metaH = op || RO ? metaO : metaR;
           const hd = descTr(h.o),
             descH =
               (h.rt

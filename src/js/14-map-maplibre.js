@@ -493,6 +493,7 @@ async function mlStart() {
   }
   ML.touchZoomRotate.disableRotation();
   ML.once("idle", mlRdy);
+  ML.once("idle", () => hkStyleLoad().catch(() => {})); // styl mapy huba czeka już gotowy
   /* znikająca mapa: gdy kafelki podkładu przestają się wczytywać (nowa wersja planety OpenFreeMap, chwilowy brak sieci), odśwież źródło zamiast zostawiać samo cieniowanie */
   {
     let tm = 0,
@@ -504,7 +505,7 @@ async function mlStart() {
         lastFix = Date.now();
         try {
           const so = ML.getSource("omt");
-          if (so && so.url) so.setUrl(so.url);
+          if (so && so.url) so.setUrl(so.url.split("?")[0] + "?r=" + Date.now()); // z dopiskiem omija kopię w service workerze
           ML.resize();
           ML.triggerRepaint();
         } catch (e) {}

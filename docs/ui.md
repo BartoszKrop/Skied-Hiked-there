@@ -129,3 +129,4 @@
 - **Logowanie** (`loginCard`, `openLogin`): pełny ekran z nocną sceną trybu; formularza nie ma już w ustawieniach (tam wiersz „Zaloguj się”).
 - **Brak internetu** (`15b-mgla`): mgła na mapie po 3 s bez sieci, „Pokaż mapę” ją chowa, powrót sieci zdejmuje.
 - Odrzucone: ozdobne pakowanie, rozliczenie w osobnym oknie, zabawne napisy na przyciskach.
+- **Punkty huba** = zwarte kafelki (`metaR`, `.hkic`): znak miejsca (szczyt, jezioro, drogowskaz) w kolorze trudności, wysokość przy nazwie, jedna linia faktów; „byłem” zielonkawy, „planuję” żółtawy. „Ty 4” = własna ocena.

@@ -1767,7 +1767,6 @@ body.wide #sheet.pl .phero,body.wide #sheet.pl .hero.hsil{margin-left:-18px;marg
 #sheet.pl .hike.hk2.ng:not(.op) .tick::before{content:"";position:absolute;z-index:-1;inset:7px;border-radius:50%;border:1.5px solid var(--mute)}
 #sheet.pl .hike.hk2.ng:not(.op) .tick.on{color:var(--inkok)}body.light #sheet.pl .hike.hk2.ng:not(.op) .tick.on{color:var(--white)}#sheet.pl .hike.hk2.ng:not(.op) .tick.on::before{border-color:transparent;background:var(--okv)}body.light #sheet.pl .hike.hk2.ng:not(.op) .tick.on::before{background:var(--lt0)}
 #sheet.pl .hike.hk2.ng:not(.op) .tick.pon{color:var(--inkwarn)}#sheet.pl .hike.hk2.ng:not(.op) .tick.pon::before{border-color:transparent;background:var(--warnv)}
-#sheet.pl .hike.hk2.ng:not(.op) .tick.plan:not(.pon):not(:first-child){display:none}
 #sheet.pl .hike.hk2.ng:not(.op) .hdf{padding:0;border:0;background:none!important;box-shadow:none!important;color:var(--mute)!important;font:500 var(--t13) var(--fb);letter-spacing:0;text-transform:none;display:inline-flex;align-items:center;gap:6px}
 #sheet.pl .hike.hk2.ng:not(.op) .hdf::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lv1)}#sheet.pl .hike.hk2.ng:not(.op) .hdf.d0::before{background:var(--lv0)}#sheet.pl .hike.hk2.ng:not(.op) .hdf.d2::before{background:var(--lv2)}
 #sheet.pl .fld:has(>.nview .ntx.empty){margin-bottom:0}#sheet.pl .nview:has(.ntx.empty){padding:0 2px;background:none;align-items:center;min-height:44px}#sheet.pl .nview .ntx.empty{min-height:0;padding:0;text-align:left}
@@ -2051,3 +2050,15 @@ body.summer #acctov>.card.okw.nbrd{border-color:#5e4030;background:#cda878;color
 @media (prefers-reduced-motion:reduce){#mgla{animation:none}}
 /* kartki są białe także w ciemnym motywie, więc kolory akcentu zawsze z jasnego */
 .nbrd{--accent:#1a73cf;--acctx:#1558a0;--accentbg:rgba(26,115,207,.1);--ink:#fff;--ok:#0b7a58}body.summer .nbrd{--accent:#94623a;--acctx:#7d5130;--accentbg:rgba(148,98,58,.13)}.nbrd .nhead .ddb{flex:none;white-space:nowrap}.nbrd .nhead h3{min-width:0}html[lang=de] #acctov>.card.okw.nbrd h3{font-size:var(--t17)}
+/* ===== punkty huba: kafelki ze znakiem miejsca, wszystko w dwóch liniach ===== */
+#sheet.pl .hike.hk2.ng:not(.op){margin:0 0 6px;padding:0 4px 0 8px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2)}
+#sheet.pl .hike.hk2.ng.done:not(.op){background:color-mix(in srgb,var(--ok) 9%,var(--bg2));border-color:color-mix(in srgb,var(--ok) 28%,var(--bg2))}
+#sheet.pl .hike.hk2.ng.planned:not(.op):not(.done){background:color-mix(in srgb,var(--warnv) 13%,var(--bg2));border-color:color-mix(in srgb,var(--warnv) 45%,var(--bg2))}
+#sheet.pl .hike.hk2.ng:not(.op) .hb{gap:4px;min-height:60px}#sheet.pl .hike.hk2.ng:not(.op) .hkhead{min-height:60px;gap:10px}
+.hkic{--dc:var(--lv1);flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r2);background:color-mix(in srgb,var(--dc) 22%,var(--bg2));color:color-mix(in srgb,var(--dc) 62%,var(--text))}.hkic.d0{--dc:var(--lv0)}.hkic.d2{--dc:var(--lv2)}.hkic svg{width:25px;height:25px;fill:currentColor}
+span.hkic{display:grid!important;padding:0;border-radius:var(--r2);box-shadow:none!important;background:color-mix(in srgb,var(--dc) 22%,var(--bg2))!important;color:color-mix(in srgb,var(--dc) 62%,var(--text))!important;line-height:0}
+#sheet.pl .hike.hk2.ng:not(.op) .hkn{display:flex;align-items:baseline;gap:8px;font-size:var(--t15);font-weight:700}.hkn>span:first-child{flex:1;min-width:0}.hkn small{font-size:var(--t13);font-weight:500;color:var(--mute);white-space:nowrap}
+.hkns{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:var(--t13);font-weight:600;color:var(--mute)}.hkns .ic{width:14px;height:14px;align-self:center}
+#sheet.pl .hike.hk2.ng:not(.op) .hkm{flex-wrap:nowrap;gap:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+#sheet.pl .hike.hk2.ng:not(.op) .hdf{color:color-mix(in srgb,var(--dc) 55%,var(--text))!important;font-weight:700;--dc:var(--lv1)}#sheet.pl .hike.hk2.ng:not(.op) .hdf.d0{--dc:var(--lv0)}#sheet.pl .hike.hk2.ng:not(.op) .hdf.d2{--dc:var(--lv2)}#sheet.pl .hike.hk2.ng:not(.op) .hdf::before{display:none}
+#sheet.pl .hike.hk2.ng:not(.op) .tick{width:40px}#sheet.pl .hike.hk2.ng:not(.op) .tick::before{inset:6px 4px}#sheet.pl .hike.hk2.ng:not(.op) .tick .ic{width:16px;height:16px}#sheet.pl .hike.hk2.ng:not(.op) .hkti .ic{display:none}
