@@ -180,7 +180,7 @@ function outForm(pre) {
   let pid = pre.pid || "",
     hk = pre.hike || "";
   const today = isoDay(new Date());
-  ov.innerHTML = `<div class="card outf" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3><div class="sub">${pre.trip ? "Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd." : "Jednodniowe wyjście: widoczne dla wszystkich, znika dzień po terminie."}</div>
+  ov.innerHTML = `<div class="card outf" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3>${pre.trip ? `<div class="sub">Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd.</div>` : ""}
     <div class="fld"><label>${M === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${M === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (at(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : pre.mode ? "" : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="${pre.lim || 6}"></div></div>
     <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="sel"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>

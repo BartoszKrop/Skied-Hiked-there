@@ -109,12 +109,51 @@ function openMapSources() {
 }
 let SETBK = null;
 const setSnap = b => ({ top: b.scrollTop, open: [...b.querySelectorAll(".sh")].map(h => h.getAttribute("aria-expanded") === "true") });
+/* każde okno: ✕ w rogu zamiast „Zamknij”/„Anuluj” na dole; wygląd to klasa .okw w app.css */
+const OV_X = "#lclose,#srclose,#bcl,#sclose,#hiclose,#aix,#bgc,#outx0,#outatx,#hrc,#rcx,#mgx,#qsx,#qvx,#qcx.okc,#outc";
+function ovDress(ov) {
+  ov.querySelectorAll(":scope>.card:not(.fcard):not(.rtv):not(.odw):not(.hmc)").forEach(c => {
+    c.classList.add("okw");
+    if (c.querySelector(":scope>.okx")) return;
+    const x = c.querySelector(OV_X),
+      b = document.createElement("button");
+    if (x) x.classList.add("okh");
+    b.type = "button";
+    b.className = "ovx okx";
+    b.setAttribute("aria-label", tr("Zamknij"));
+    b.textContent = "✕";
+    b.onclick = () => {
+      const t = c.querySelector(OV_X) || c.querySelector("#teok,#cvok");
+      t ? t.click() : closeAccount();
+    };
+    c.prepend(b);
+  });
+}
+/* okno należące do wyjazdu: na górze jego okładka, tytuł na niej; ponowne wywołanie tylko odświeża rysunek */
+function ovCover(t) {
+  const c = document.querySelector("#acctov>.card");
+  if (!c) return;
+  let b = c.querySelector(":scope>.okb");
+  if (!b) {
+    b = document.createElement("div");
+    b.className = "okb";
+    b.innerHTML = '<div class="tpca"></div>';
+    const h = c.querySelector(":scope>h3"),
+      s = h.nextElementSibling;
+    b.append(h);
+    if (s && s.matches(".sub")) b.append(s);
+    c.prepend(b);
+    c.classList.add("okc");
+  }
+  tripArt(t, b);
+}
 function ovBox() {
   let ov = $("acctov");
   if (!ov) {
     ov = document.createElement("div");
     ov.id = "acctov";
     document.body.append(ov);
+    new MutationObserver(() => ovDress(ov)).observe(ov, { childList: true, subtree: true });
     ov.addEventListener("click", e => {
       if (e.target === ov) closeAccount();
     });

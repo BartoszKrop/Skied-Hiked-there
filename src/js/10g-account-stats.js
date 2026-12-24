@@ -899,7 +899,6 @@ $("stats").addEventListener("change", e => {
 function openBugReport() {
   const can = SBC && store && store.sb && store.uid;
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Zgłoś błąd lub pomysł</h3>
-    <div class="sub">Napisz, co nie działa albo co byś zmienił. Wersja aplikacji i telefon dołączą się same.</div>
     ${
       can
         ? `<textarea id="bgt" rows="5" maxlength="1500" placeholder="Np. po kliknięciu X dzieje się Y…" style="width:100%;margin-top:8px"></textarea>

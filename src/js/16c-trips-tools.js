@@ -121,11 +121,13 @@ function openTripEdit(t) {
     f(myCover(t), b.dataset);
     scheduleSave();
     draw();
+    ovCover(t);
     renderTrips();
   };
   $("okg").onclick = zmien((c, d) => (c.o = d.k));
   $("okpora").onclick = zmien((c, d) => (c.p = d.p));
   $("tcovl").onclick = () => openTripCover(t);
+  ovCover(t);
   $("teok").onclick = closeAccount;
 }
 /* przeciąganie szlaków między dniami */
@@ -399,7 +401,7 @@ function openTripCover(t, openK) {
     hasK = /^#[0-9a-f]{6}$/i.test(c.k || ""),
     hsl = hasK ? covHsl(c.k) : [210, 80, 55];
   const kg = k => "linear-gradient(135deg," + k + "," + covDark(k, 0.62) + ")";
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Okładka wyjazdu</h3><div class="sub">Kolor i ikona są tylko Twoje, każdy uczestnik ustawia własne.</div><div class="tcover${cv.d}" id="cvprev" style="background:${cv.bg};cursor:default"><span class="tce">${cv.e}</span></div>
+  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Okładka wyjazdu</h3><div class="tcover${cv.d}" id="cvprev" style="background:${cv.bg};cursor:default"><span class="tce">${cv.e}</span></div>
     <div class="tflab">Kolor</div><div class="cvg">${cgrFor(t)
       .map(
         (g, i) =>

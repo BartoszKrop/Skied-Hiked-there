@@ -54,6 +54,7 @@ function openQuickShop(t) {
     renderTrips();
   };
   forWire(ovBox());
+  ovCover(t);
   $("qsx").onclick = closeAccount;
   $("qsa").onclick = go;
   $("qsn").onkeydown = e => {
@@ -374,7 +375,7 @@ function openQuickCost(st) {
     ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}`
         : `<div id="rclist"></div>`
     }
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="qcx" style="flex:1">${st.shop ? "Pomiń" : "Anuluj"}</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn${st.shop ? "" : " okc"}" id="qcx" style="flex:1">${st.shop ? "Pomiń" : "Anuluj"}</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
   const cur_ = () => ({
     w: $("qcw").value,
     a: $("qca").value,
@@ -513,6 +514,7 @@ function openTripAdd(t, day0) {
     <div class="acl"><button type="button" class="aci" id="tapk">${W ? IC.mtn : IC.foot}<span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button><button type="button" class="aci" id="taot">${IC.plus}<span>Dodaj inne</span></button>${note ? `<button type="button" class="aci" id="tanote">${IC.note}<span>Dodaj notatkę</span></button>` : ""}${o ? `<button type="button" class="aci" id="taout">${IC.users}<span>Wyjście publiczne</span></button>` : ""}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:14px">Zamknij</button></div>`;
   document.querySelectorAll("#acctov .twx").forEach(e => tripWx(e, t, 1));
+  ovCover(t);
   $("lclose").onclick = closeAccount;
   $("tapk").onclick = () => openTripPicker(t, "", day0);
   $("taot").onclick = () => openTripOther(t, day0);
@@ -1002,13 +1004,20 @@ function openTripShare(t) {
       pend = t.shared ? SOC.outInv.filter(i => i.trip_id === t.id) : [],
       low = x => String(x).toLowerCase(),
       fr = SOC.friends.filter(f => !members.some(m => low(m) === f) && !pend.some(i => low(i.to_name) === f));
-    ovBox().innerHTML = `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Uczestnicy: ${esc(t.name || "wyjazd")}</h3><div class="sub">Uczestnicy widzą wyjazd i mogą go edytować: dodawać szlaki, zmieniać dni, głosować, komentować i pisać notatki. Wydatki edytuje tylko ich autor. Zaproszona osoba musi zaakceptować zaproszenie.</div>
-      ${t.shared && t.invite ? `<button class="btn pri" id="tmlink" style="width:100%;margin:2px 0 4px">${IC.link} ${navigator.share ? "Wyślij link zaproszenia" : "Skopiuj link zaproszenia"}</button><div class="small" style="margin-bottom:10px">Kto otworzy link i się zaloguje, dołączy do wyjazdu.</div>` : ""}
-      <div class="frow"><span>@${esc(t.shared ? t.owner_name : meName() || "ty")} <span class="small">właściciel</span></span></div>
-      ${members.map(m => `<div class="frow"><span>@${esc(m)}</span>${owner ? `<button class="btn sm tmrm" data-u="${esc(m)}" style="color:var(--redt)">Usuń</button>` : ""}</div>`).join("")}
-      ${pend.map(i => `<div class="frow"><span>@${esc(i.to_name)} <span class="small">zaproszono, czeka na akceptację</span></span>${owner ? `<button class="btn sm tmcx" data-id="${esc(i.id)}">Anuluj</button>` : ""}</div>`).join("")}
-      ${owner ? `<div class="fld" style="margin-top:10px"><label>ZAPROŚ PO NAZWIE UŻYTKOWNIKA</label><div style="display:flex;gap:8px"><input id="tmu" class="lin" style="flex:1" placeholder="np. kropek" autocapitalize="off"><button class="btn pri" id="tmadd">Zaproś</button></div></div>${fr.length ? `<div class="small" style="margin:4px 0">Obserwowani:</div><div style="display:flex;gap:6px;flex-wrap:wrap">${fr.map(f => `<button class="btn sm tmq" data-u="${esc(f)}">+ @${esc(f)}</button>`).join("")}</div>` : ""}` : ""}
-      <div class="small" id="tmm" style="min-height:16px;margin-top:8px">${esc(msg || "")}</div><button class="btn" id="lclose" style="width:100%;margin-top:6px">Zamknij</button></div>`;
+    const av = u =>
+        `<span class="odav" style="--pc:${pc(u)}">${esc(
+          String(u || "?")
+            .charAt(0)
+            .toUpperCase()
+        )}</span>`,
+      row = (u, extra, act) => `<div class="tmr">${av(u)}<span class="tmn">@${esc(u)}${extra ? `<small>${extra}</small>` : ""}</span>${act || ""}</div>`,
+      link = t.shared && t.invite;
+    ovBox().innerHTML = `<div class="card tmw" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Uczestnicy</h3>
+      <div class="tml">${row(t.shared ? t.owner_name : meName() || "ty", "", `<span class="small">właściciel</span>`)}${members.map(m => row(m, "", owner ? `<button type="button" class="tmq2 tmrm" data-u="${esc(m)}">Usuń</button>` : "")).join("")}${pend.map(i => row(i.to_name, "zaproszono, czeka na akceptację", owner ? `<button type="button" class="tmq2 tmcx" data-id="${esc(i.id)}">Anuluj</button>` : "")).join("")}</div>
+      ${link ? `<button class="btn pri" id="tmlink">${IC.link} ${navigator.share ? "Wyślij link zaproszenia" : "Skopiuj link zaproszenia"}</button>` : ""}
+      ${owner ? `<div class="odh">Zaproś po nazwie użytkownika</div><div class="tmadd"><input id="tmu" class="lin" placeholder="np. kropek" autocapitalize="off"><button class="btn${link ? "" : " pri"}" id="tmadd">Zaproś</button></div>${fr.length ? `<div class="odh">Obserwowani</div><div class="tmfr">${fr.map(f => `<button type="button" class="tmq" data-u="${esc(f)}">${av(f)}<span>@${esc(f)}</span><i>+</i></button>`).join("")}</div>` : ""}` : ""}
+      <div class="small" id="tmm">${esc(msg || "")}</div><button class="btn" id="lclose">Zamknij</button></div>`;
+    ovCover(t);
     $("lclose").onclick = () => {
       closeAccount();
       renderTrips();
