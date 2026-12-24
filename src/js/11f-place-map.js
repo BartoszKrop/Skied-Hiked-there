@@ -618,6 +618,8 @@ function placeCard(r, v) {
   bar.append(back, $("hgear"));
   hero.querySelector(".hbtns").remove();
   top.append(placeMap(r));
+  const b3 = m3Btn(r);
+  if (b3) top.append(b3);
   if (q(".snav")) top.append(q(".snav"));
   sh.prepend(bar, top); // pasek „wstecz” i menu zostaje u góry przy przewijaniu
   /* nazwa, jedna linia faktów i ocena */

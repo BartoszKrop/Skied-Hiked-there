@@ -1925,3 +1925,7 @@ body.light .rtvbtns .rtvok{color:var(--white)}
 /* przycisk z position:static: jego niewidoczne pole dotyku (::after) rozlewa się na cały ekran i zabiera kliknięcia. Zawsze relative albo bez ::after */
 #sheet .snav button,#sheet.sp #hclose,#sheet.sp #hgear,#sheet .hkpie{position:relative!important;inset:auto!important}
 .hkhead::after,.rtvh::after{content:none!important}
+/* próba 3D: mały przycisk na mapie karty i duże okno */
+.m3b{position:absolute;left:12px;bottom:26px;z-index:2;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass,var(--bg2));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);font:600 var(--t13) var(--fb);cursor:pointer}
+.phero:has(.minimap.off) .m3b{display:none}
+#acctov .hmc.m3c .hmmap{height:min(72vh,680px);height:min(72dvh,680px)}

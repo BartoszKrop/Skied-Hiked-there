@@ -61,3 +61,6 @@
 
 ## Podpisy źródeł (OSM/ODbL)
 - Główna mapa: `#mattr` (prawy górny róg, `openMapSources` w `10d`); atrybucja MapLibre ukryta tylko w `#mlmap`, w innych mapach zostaje (w widoku trasy lewy górny róg). Małe mapy: `.mmat`. Nowa mapa lub obraz z danymi OSM musi mieć podpis. Pogoda: link `wxSrc` (`16-trips`).
+
+## Próba 3D (`src/js/14h-3d.js`)
+- Tylko miejsca z `M3_ON` (dziś Zakopane, lato): przycisk „3D” na mapie u góry karty (`m3Btn` → `open3d`), poza nim nic się nie wczytuje. Osobna mapa w oknie: styl z `mlDetailStyle`, teren `dem3` (kafelki 256 px, do z12, przewyższenie 1,25), szlaki i punkty z `pmTrails`/`pmSummer`, stuknięcie w punkt = zwykły dymek. Obszar ograniczony (`box`), gęstość pikseli najwyżej 1,5. Zamknięcie okna w dowolny sposób usuwa mapę (`m3Drop`). Nowe miejsce: wpis w `M3_ON`.
