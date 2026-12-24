@@ -663,7 +663,16 @@ body.light .szrow{background:rgba(var(--rsun2),.14);border-color:rgba(var(--rsun
 #tourask .tax{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mute);font-size:var(--t15);cursor:pointer;padding:4px}
 @media (prefers-reduced-motion:reduce){#tourask{animation:none}}
 .mapfc{left:12px;top:94px}body.wide .mapfc{top:54px;left:12px}
-body.mlon .maplibregl-ctrl-attrib{display:none!important}
+body.mlon #mlmap .maplibregl-ctrl-attrib{display:none!important}
+/* podpis źródeł na głównej mapie (OSM/ODbL, OpenMapTiles): prawy górny róg pod rzędem przycisków, klik = lista z linkami */
+#mattr{position:absolute;right:12px;top:64px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;padding:3px 7px;border:1px solid var(--line);border-radius:var(--r1);background:rgba(var(--pn),.85);color:var(--mute);font:var(--t11)/1.35 var(--fb);white-space:nowrap;cursor:pointer}
+#mattr .mlonly{display:none}body.mlon #mattr .mlonly{display:block}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){#mattr{right:60px}}
+body.mfs #mattr{top:calc(64px + env(safe-area-inset-top,0px))}
+.wxsrc{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:var(--t13);color:var(--mute)}
+.wxn .wxsrc{display:inline-block;min-height:0;padding:14px 4px;margin:-14px 0}
+.trvmapw .mmat{top:8px;bottom:auto}
+.rtv .maplibregl-ctrl-top-left{top:calc(70px + var(--safe-t,0px))}
 .hopt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hopl{margin-left:auto;padding:2px 9px;min-height:0;font-size:var(--t13)}.hopl0{margin-left:auto}
 .hopan{opacity:.7;font-weight:600}
 

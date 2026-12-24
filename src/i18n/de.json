@@ -2185,4 +2185,12 @@
 "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe.":"Reiseplaner. Du legst eine neue Reise an, verteilst die Ziele auf die Tage, rechnest Kosten ab und schreibst eine Einkaufsliste. Ich zeige es dir an einer Beispielreise.",
 "Wyjazd w trakcie swojego terminu staje się aktywny sam, a tutaj możesz ustawić to ręcznie. Aktywny wyjazd ma w rogu ekranu własny przycisk: otwiera wyjazd, dodaje wydatek albo rzecz do kupienia.":"Eine Reise wird während ihres Zeitraums von selbst aktiv, hier kannst du das von Hand festlegen. Die aktive Reise hat in der Bildschirmecke einen eigenen Button: Er öffnet die Reise und fügt eine Ausgabe oder einen Einkauf hinzu.",
 "Plus w rogu wyjazdu dodaje wydatek, rzecz do kupienia albo propozycję.":"Das Plus in der Ecke einer Reise fügt eine Ausgabe, einen Einkauf oder einen Vorschlag hinzu.",
-"STATUS":"Status"}
+"STATUS":"Status",
+"Źródła mapy":"Kartenquellen",
+"© współtwórcy OpenStreetMap":"© OpenStreetMap-Mitwirkende",
+"Dane mapy, licencja ODbL":"Kartendaten, ODbL-Lizenz",
+"Kafelki mapy":"Kartenkacheln",
+"Trasy i wyciągi":"Pisten und Lifte",
+"Ukształtowanie terenu":"Geländerelief",
+"Wszystkie źródła i licencje":"Alle Quellen und Lizenzen",
+"Pogoda: Open-Meteo.com":"Wetter: Open-Meteo.com"}

@@ -186,11 +186,12 @@ async function rtMap(r, getSel, onPick, edit) {
       style: await rtStyle(),
       bounds: B,
       fitBoundsOptions: { padding: box.classList.contains("rtvmap") ? { top: 90, bottom: 250, left: 40, right: 40 } : 36, maxZoom: 13 },
-      attributionControl: { compact: true },
+      attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), box.classList.contains("rtvmap") ? "top-left" : "bottom-right");
     const mk = (x, drag) => {
       const el = document.createElement("button");
       el.type = "button";

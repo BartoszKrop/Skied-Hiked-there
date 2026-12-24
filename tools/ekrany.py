@@ -59,7 +59,7 @@ PLACE = "(MODE=='w'?R.find(r=>r.n.includes('Madonna')):byId['h-zakopane'])"
 CLOSE = "try{closeSheet()}catch(e){}try{closeAccount()}catch(e){}document.querySelectorAll('#appdlg,.ghost,#wpick').forEach(e=>e.remove());"
 KOSZTY = "show('wyjazdy');tripOpen='t-'+MODE;TRIPS.find(t=>t.id==tripOpen).shared=true;tripTab='k';costEditId=null;renderTrips();$('v-wyjazdy').scrollTop=0;"
 S = [  # nazwa, kod, ewentualnie tylko jeden tryb
-    ("mapa", "show('mapa')"), ("filtry", "show('mapa');openMapFilters()"),
+    ("mapa", "show('mapa')"), ("zrodla", "show('mapa');openMapSources()"), ("filtry", "show('mapa');openMapFilters()"),
     ("lista", "show('lista')"), ("lista-filtry", "show('lista');$('fextra').style.display=='none'&&$('fmore').click()"),
     ("ranking", "show('ranking');$('v-ranking').scrollTop=0"), ("ranking2", "$('v-ranking').scrollTop=700"), ("staty", "show('statystyki');$('v-statystyki').scrollTop=0"), ("staty2", "show('statystyki');$('v-statystyki').scrollTop=600"), ("staty3", "$('v-statystyki').scrollTop=1300"),
     ("tier", "show('tier');$('v-tier').scrollTop=0"), ("tier2", "$('v-tier').scrollTop=500"),

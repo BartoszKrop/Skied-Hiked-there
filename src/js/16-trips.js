@@ -442,6 +442,11 @@ async function wxNow(r) {
     return null;
   }
 }
+/* Open-Meteo (CC BY 4.0) wymaga linku przy pogodzie */
+const WXSRC = `<a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">Pogoda: Open-Meteo.com</a>`;
+function wxSrc(box) {
+  if (box && !box.querySelector(":scope>.wxsrc")) box.insertAdjacentHTML("beforeend", WXSRC);
+}
 function wxNowHtml(r, w) {
   return `${WXI(w.c)} ${Math.round(w.t)}°C${w.d != null && w.d >= 1 ? " · śnieg " + w.d + " cm" : ""}${w.s3 >= 1 ? " · +" + w.s3 + " cm w 3 dni" : ""}${r.e > 0 && MODE === "w" ? ` <span style="opacity:.6">(na ${r.e} m)</span>` : ""}`;
 }

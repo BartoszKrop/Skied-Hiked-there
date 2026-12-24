@@ -1033,6 +1033,7 @@ function renderTrips() {
       el.innerHTML = df < -1 ? "" : `<span>Pogoda: brak danych</span>`;
       return;
     }
+    wxSrc($("trips"));
     const tm = hk.h && ((hk.h.n || "") + " " + (hk.h.o || "")).match(/(\d[\d ]{2,4})\s*m\b/),
       tel = tm ? parseInt(tm[1].replace(/\s/g, ""), 10) : 0;
     const note = w.est ? ` <span>(rok temu, prognoza dopiero ~2 tyg. przed)</span>` : "";

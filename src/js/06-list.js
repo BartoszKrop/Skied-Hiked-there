@@ -782,7 +782,10 @@ function listRows(rows, end) {
       if (wx++ >= 25) return;
       const r = R.find(q => q.id === x.dataset.r);
       wxNow(r).then(w => {
-        if (w && x.isConnected) x.innerHTML = " · " + wxNowHtml(r, w);
+        if (w && x.isConnected) {
+          x.innerHTML = " · " + wxNowHtml(r, w);
+          wxSrc($("list"));
+        }
       });
     });
   el.innerHTML = rows.slice(0, lim).join("");

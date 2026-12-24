@@ -61,6 +61,7 @@ async function tripWx(el, t, est) {
   if (!iso) return;
   const w = await wxFor(+el.dataset.y, +el.dataset.x, iso);
   if (!w || !el.isConnected || (w.est && !est)) return;
+  wxSrc(el.closest("#acctov .card") || $("trips"));
   const bad = !w.est && (w.c >= 95 || w.p >= 60 || w.w >= 50);
   el.innerHTML = `${WXI(w.c)} ${Math.round(w.lo)}–${Math.round(w.hi)}°C${w.est ? (w.mm != null ? " · opady " + w.mm + " mm" : "") : " · opady " + (w.p == null ? "?" : w.p) + "%"} · wiatr ${Math.round(w.w)} km/h${w.est ? " <span>(rok temu)</span>" : ""}${bad ? ` <span style="color:var(--warn)">${IC.warn} ${w.c >= 95 ? "ryzyko burzy" : w.p >= 60 ? "duże ryzyko opadów" : "silny wiatr"}</span>` : ""}`;
 }

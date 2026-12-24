@@ -301,6 +301,7 @@ async function obrOdcisk(r) {
   N.L.forEach((l, i) => c.fillText(l, OBR.L - 3, ny + i * N.s * 0.96));
   obrFront(c, rnd, wood);
   obrRow(c, cells, 1348);
+  obrTxt(c, "© OpenStreetMap", OBR.R, 1444, 28, 400, { a: "right", w: 600, f: OBR.F, c: "#dbe7fb" }); /* trasy z danych OSM (ODbL) */
   obrBrand(c);
   return cv;
 }

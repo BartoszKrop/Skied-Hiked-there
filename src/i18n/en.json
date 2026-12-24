@@ -2189,4 +2189,12 @@
 "Nowy wydatek":"New expense",
 "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe.":"Trip planner. Add a new trip, then arrange goals by day, track costs and make a shopping list. I'll show you on a sample trip.",
 "Wyjazd w trakcie swojego terminu staje się aktywny sam, a tutaj możesz ustawić to ręcznie. Aktywny wyjazd ma w rogu ekranu własny przycisk: otwiera wyjazd, dodaje wydatek albo rzecz do kupienia.":"A trip becomes active on its own during its dates, and here you can set it manually. The active trip has its own button in the corner of the screen: it opens the trip, adds an expense or an item to buy.",
-"Plus w rogu wyjazdu dodaje wydatek, rzecz do kupienia albo propozycję.":"The plus in the corner of a trip adds an expense, an item to buy or a suggestion."}
+"Plus w rogu wyjazdu dodaje wydatek, rzecz do kupienia albo propozycję.":"The plus in the corner of a trip adds an expense, an item to buy or a suggestion.",
+"Źródła mapy":"Map sources",
+"© współtwórcy OpenStreetMap":"© OpenStreetMap contributors",
+"Dane mapy, licencja ODbL":"Map data, ODbL licence",
+"Kafelki mapy":"Map tiles",
+"Trasy i wyciągi":"Ski runs and lifts",
+"Ukształtowanie terenu":"Terrain relief",
+"Wszystkie źródła i licencje":"All sources and licences",
+"Pogoda: Open-Meteo.com":"Weather: Open-Meteo.com"}

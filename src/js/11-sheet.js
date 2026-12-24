@@ -875,7 +875,8 @@ function renderSheet0() {
     const wb = $("wxn");
     if (wb)
       wxNow(r).then(w => {
-        if (w && wb.isConnected) wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ` + wxNowHtml(r, w);
+        if (w && wb.isConnected)
+          wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ${wxNowHtml(r, w)} · <a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>`;
       });
   }
   document.querySelectorAll("#sheet .hike .tick[data-h], #sheet .trvbar .tick[data-h]").forEach(
@@ -1757,6 +1758,7 @@ async function trvMap() {
       interactive: false,
       attributionControl: false
     });
+    box.insertAdjacentHTML("beforeend", '<span class="mmat">© OpenStreetMap · OpenMapTiles</span>');
     const ln = trvRoute(m, r, h, true);
     if (ln) {
       let x0 = 1e9,

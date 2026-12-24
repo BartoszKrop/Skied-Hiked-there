@@ -58,3 +58,6 @@
 - Pasek trybu (`modeBar` w `14g-trails.js`, `#modebar`): podczas układania trasy (lato) i odznaczania tras (zima) zastępuje chipy Filtry/Lista/Nazwy (`#mapwrap.modeon` je chowa): ✕ (tylko lato), ↶ Cofnij, „Dodaj trasę”/„Gotowe”. Cofanie: `TR.h` (lato), `psUndo` (zima).
 
 - Sieć szlaków dla nowych krajów: `tools/szlaki_siec.py @IT` (też `@AT`, `@CH`, `@h-bieszczady`; prostokąty z punktów huba w `data.js`), dane dokładają się do kafelków `szlaki/`. Workflow `szlaki-siec.yml` przyjmuje grupy po spacji, commit po każdej. Tworzenie tras (`RT_C`): PL, CH, IT, AT i inne.
+
+## Podpisy źródeł (OSM/ODbL)
+- Główna mapa: `#mattr` (prawy górny róg, `openMapSources` w `10d`); atrybucja MapLibre ukryta tylko w `#mlmap`, w innych mapach zostaje (w widoku trasy lewy górny róg). Małe mapy: `.mmat`. Nowa mapa lub obraz z danymi OSM musi mieć podpis. Pogoda: link `wxSrc` (`16-trips`).
