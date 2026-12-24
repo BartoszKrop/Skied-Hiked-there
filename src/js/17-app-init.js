@@ -334,8 +334,11 @@ function mapSearch() {
     res = p.querySelector(".msr");
   const close = () => {
     p.classList.add("out");
+    lwSync();
     setTimeout(() => p.remove(), 160);
   };
+  p._x = close;
+  lwSync();
   const pick = (id, hi) => {
     track("szukaj");
     if (hi != null && MODE !== "s") setMode("s");

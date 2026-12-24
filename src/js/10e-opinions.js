@@ -318,11 +318,10 @@ async function likeOpinion(id, author) {
 }
 function hideNickPop() {
   const p = $("nickpop");
-  if (p) p.style.display = "none";
+  if (p && p.style.display !== "none") p.style.display = "none";
 }
-/* menu ⋮ wisi nad ekranem: znika, gdy treść pod nim się przewija albo zmienia się ekran („wstecz”) */
+/* menu ⋮ wisi nad ekranem: znika, gdy treść pod nim się przewija ; „wstecz” zamyka je w lwLayers (11f) */
 document.addEventListener("scroll", hideNickPop, { capture: true, passive: true });
-window.addEventListener("popstate", hideNickPop);
 document.addEventListener(
   "click",
   e => {

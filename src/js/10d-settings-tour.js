@@ -140,6 +140,7 @@ function ovBox() {
     void ov.offsetWidth;
     ov.classList.add("in");
   }
+  lwSync();
   return ov;
 }
 const tripsPre = () => {
@@ -629,6 +630,7 @@ function startTour(force) {
     requestAnimationFrame(probe);
     setTimeout(() => place(false), 900);
   };
+  ov._x = end;
   document.body.append(ov);
   draw();
 }

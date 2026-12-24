@@ -52,7 +52,7 @@
   jeden wspólny pasek z v522 właściciel odrzucił, nie wracaj do niego.
   „Profil i ustawienia” to jedna spójna pełnoekranowa strona bez osobnych kart i nagłówków „Konto”/„Ustawienia” (`.fcard.setf`: stały `.fhd`, przewija się `.fbody`;
   po zalogowaniu na górze profil `.prow`, na dole wylogowanie;
-  `SOC.ov="account"`, systemowe „wstecz” zamyka).
+  `SOC.ov="account"`).
 - v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato);
   palety „Kolor przycisków” są osobne dla trybów i mają własne odcienie dla jasnego i ciemnego (`ACCM`, `accSwatches` w `10d`).
   Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
@@ -95,9 +95,14 @@
 - Treść w polu x 64–940, y 170–1510, reszta to miejsce na opis i przyciski TikToka (tam tylko las). Adres `mountained.pl` na stałe.
 - Liczby tylko z wizyt; niewpisane dni, km i prędkość znikają (bez dni: liczba wizyt). Najwyżej 10 sezonów, zawsze z wybranym. Góry przez `granSvg` z `pw` (szczyty tylko w tej szerokości).
 
+## Systemowe „wstecz” (`lwLayers`, `lwSync` w `11f`)
+- Jedna lista otwartych warstw od spodu do wierzchu: wyjazd, lista pakowania, karta (niska, pełna, szlak), lupka, menu „Aktywny wyjazd”, okna `#acctov` (ustawienia → podokno = dwie warstwy), obraz, karta osoby, zdjęcie, menu ⋮, `#appdlg`, lista wyboru; w przewodniku tylko on. Na warstwę przypada jeden wpis historii `{lw: n}`; „wstecz” zamyka wierzchnią, zamknięcie przyciskiem zdejmuje wpis.
+- Nowe okno przez `ovBox()` działa samo. `#appdlg` i inne własne okna: ustaw na elemencie `_x` (funkcja zamykająca), a nowy rodzaj dopisz w `lwLayers`. Nie wołaj `pushState` ani `history.back()` przy oknach (wyjątek: `openFriends`).
+- Cudza mapa (`RO`): warstwami są tylko okna, karta jak dawniej nie ma wpisu.
+
 ## Powrót do ustawień (v885)
 - Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie, rozwinięte sekcje), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
-- Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (popstate w `10g`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.
+- Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (`lwHash` w `11f`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.
 
 ## Staty (v897, CSS „Staty: góry sezonów, tier lista zwinięta, podium i ranking”)
 - „Moje”: góry sezonów zamiast tabeli „Sezony narciarskie”; „Rankingi”: podium z trzech szczytów, pod nim lista 4+. Jeden pełny przycisk („Pokaż na mapie”, w pustym widoku „Dodaj wizytę”). Bez emoji na kafelku ulubionego kraju.

@@ -18,7 +18,7 @@
   wchodzą w nią wszystkie kliknięcia w `.nick` (handler w `10e-opinions`, także nicki w powiadomieniach przez `nFmt`), wiersze listy Obserwowani/wyników szukania i chipy znajomych w karcie miejsca;
   nagłówek karty ma w jednej linii nick i przycisk Obserwuj/Obserwujesz ✓ (odobserwowanie przez potwierdzenie `dlgBox`), przełącznik Zima/Lato `.pcmw` jest poza przewijaną treścią, pasek statystyk to równa siatka 3 kolumn bez ramek, wiersze list płaskie (km i max km/h pokazują się, gdy osoba je wpisała lub zaimportowała);
   karta nie przeładowuje strony, a „Pełna mapa” woła `openProfile` (przeładowanie z `#u/nick`);
-  jeden wpis w historii `{pc:1}` zamykany systemowym „wstecz”, `PC.pop` chroni przed zamknięciem ustawień w `popstate`;
+  „wstecz” zamyka ją jak każde okno (`lwLayers`, `ui.md`);
   nawigacja osoba→lista→osoba ma stos `PC.stack`; latem huby w karcie są rozwijane do odhaczonych szlaków z ocenami (`pcHub`, `PC.exp`;
   sam hub nie ma oceny, tylko „w N szlakach”), mapa pokazuje tylko huby z odhaczonymi szlakami, „Najwyżej oceniane” to szlaki (`topT`), a sekcja „Opinie” (`pcOpns`, `PC.opn`) zbiera notatki do odhaczonych szlaków (zimą notatki ośrodków), posortowane oceną i długością;
   `pcMini` daje podsumowanie osoby („X szlaków · Y ośrodków”, `pcCounts`; dane nieobserwowanych dociąga `pcMiniLoad` do `FOL`, ukrytych kont bez liczb; te same liczby w listach na karcie osoby) w wierszach ekranu Obserwowani, który ma też wiersz „Mój profil” i przycisk „Obserwuj” przy obserwujących, których jeszcze nie obserwujesz).

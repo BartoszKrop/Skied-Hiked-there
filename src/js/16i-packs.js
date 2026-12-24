@@ -11,6 +11,7 @@ function renderPacks(top) {
   const y = top === true ? 0 : sc.scrollTop,
     p = PACKS.find(x => x.id === packOpen);
   p ? packOne(box, p) : packList(box);
+  lwSync();
   sc.scrollTop = y;
 }
 function packNew(name, items, x) {

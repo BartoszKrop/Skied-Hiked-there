@@ -50,6 +50,7 @@ function editDlg(o) {
       }
     };
   document.addEventListener("keydown", kd, true);
+  bg._x = close;
   document.body.append(bg);
   if (o.mount) o.mount(box);
   return box;

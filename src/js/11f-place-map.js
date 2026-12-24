@@ -252,21 +252,60 @@ function hkSel() {
   } catch (e) {}
 }
 
-/* ---------- „wstecz” w przeglądarce: pełny widok → niska karta → mapa ----------
-   Każdy poziom (otwarty wyjazd też) ma własny wpis historii {lw: 1–3}. Wpisy dokłada i zdejmuje tylko lwSync, z opóźnieniem i dopiero gdy nic innego (konto, karta osoby) nie rusza historii. */
-const lwBase = () => (tripOpen && show._t === "wyjazdy" ? 1 : 0), // otwarty wyjazd: „wstecz” wraca na listę wyjazdów
-  lwWant = () => lwBase() + (!curId ? 0 : LOW ? 1 : LWFROM ? 2 : 1),
-  lwTop = () => (history.state && history.state.lw) || 0;
+/* ---------- „wstecz” w przeglądarce: jeden mechanizm dla wszystkiego, co się otwiera ----------
+   lwLayers() mówi, co jest teraz otwarte (od spodu do wierzchu), i czym zamknąć każdą warstwę. Historia ma na każdą warstwę jeden wpis {lw: 1, 2…}; dokłada je i zdejmuje tylko lwSync, z opóźnieniem. „Wstecz” zdejmuje warstwy z wierzchu, aż zostanie ich tyle, ile wpisów. Nowe okno: dopisz je tutaj; nic innego nie rusza historii (wyjątek: Znajomi, openFriends). */
+const lwTop = () => (history.state && history.state.lw) || 0;
+function lwLayers() {
+  const tour = $("tour");
+  if (tour) return [() => tour._x()]; // przewodnik sam otwiera i zamyka ekrany: liczy się tylko on
+  const L = [],
+    shown = (id, fn) => {
+      const e = $(id);
+      if (e && e.style.display && e.style.display !== "none") L.push(fn || (() => e._x()));
+    },
+    has = (sel, fn) => {
+      const e = document.querySelector(sel);
+      if (e) L.push(fn || (() => e._x()));
+    };
+  if (!RO) {
+    if (tripOpen && show._t === "wyjazdy") L.push(() => $("tback") && $("tback").click()); // otwarty wyjazd → lista wyjazdów
+    if (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) L.push(() => $("pkback") && $("pkback").click());
+  }
+  has("body.mfull", () => {
+    document.body.classList.remove("mfull");
+    setTimeout(() => dispatchEvent(new Event("resize")), 60);
+  });
+  if (!RO && curId) {
+    /* pełny widok otwarty z niskiej karty wraca do niej, dopiero potem mapa */
+    L.push(closeSheet);
+    if (!LOW && LWFROM) L.push(sheetBack);
+    if (TRV && !TRV.low) L.push(trvClose);
+  }
+  has(".view.on #msrch:not(.out)");
+  has("#fabw.open", fabClose);
+  has("#tappick");
+  const ov = $("acctov");
+  if (ov && ov.classList.contains("in") && ov.style.display !== "none") {
+    L.push(closeAccount);
+    if (SETBK) L.push(closeAccount); // okno otwarte z ustawień: najpierw wraca do nich
+    if (AI.rb && ov.querySelector(".rtv,.rtc,.outf")) L.push(closeAccount); // trasa albo formularz z czatu
+  }
+  shown("shareov");
+  if (PC.open) L.push(closePerson);
+  has(".trvz");
+  shown("nickpop", hideNickPop);
+  has("#appdlg");
+  has("body > .ddm", ddClose);
+  return L;
+}
 let lwT = 0,
   lwPop = 0;
 function lwSync() {
-  if (RO) return;
   clearTimeout(lwT);
   lwT = setTimeout(() => {
     lwT = 0;
-    if (closeAccount.pop || PC.pop || lwPop) return lwSync();
-    if (document.querySelector(".tourcard") || (history.state && (history.state.fov || history.state.pc))) return;
-    const want = lwWant();
+    if (lwPop) return lwSync();
+    const want = lwLayers().length;
     let top = lwTop();
     try {
       if (top > want) {
@@ -277,35 +316,42 @@ function lwSync() {
     } catch (e) {}
   }, 80);
 }
+/* cofnięty wpis może mieć adres zakładki sprzed otwarcia okna: bez poprawki hashchange (15) przerzuciłby na nią */
+const lwHash = () => {
+  if (!RO && show._t && location.hash !== "#" + show._t) history.replaceState(history.state, "", "#" + show._t);
+};
 addEventListener("popstate", () => {
-  if (RO) return;
   if (lwPop) {
     lwPop = 0;
-    /* jak przy ustawieniach: cofnięty wpis może mieć adres starej zakładki */
-    if (show._t && location.hash !== "#" + show._t) history.replaceState(history.state, "", "#" + show._t);
-    return;
-  }
-  if (lwT || closeAccount.pop || PC.open || PC.pop) return lwT ? 0 : lwSync();
-  const top = lwTop(),
-    want = lwWant();
-  if (top === want) return;
-  if (top > want) return lwSync();
-  if (history.state && (history.state.fov || history.state.pc)) return;
-  const ov = $("acctov");
-  if ((ov && ov.classList.contains("in") && ov.style.display !== "none") || document.querySelector(".trvz")) {
-    if (!document.querySelector(".trvz")) closeAccount();
+    lwHash();
     return lwSync();
   }
-  if (TRV && !TRV.low) {
-    trvClose();
-    return lwSync();
+  const top = lwTop();
+  let L = lwLayers(),
+    shut = false;
+  while (L.length > top) {
+    const n = L.length;
+    L.pop()();
+    shut = true;
+    L = lwLayers();
+    if (L.length >= n) break;
   }
-  if (!curId) return $("tback") && $("tback").click();
-  if (top > lwBase()) sheetBack();
-  else closeSheet();
+  if (shut) lwHash();
+  lwSync();
 });
+/* okna pojawiają się w wielu miejscach kodu: zamiast wołać lwSync w każdym, patrzymy na dzieci <body> i ich klasy/widoczność */
+{
+  const opt = { attributes: true, attributeFilter: ["class", "style"] },
+    ids = ["acctov", "shareov", "pcbg", "nickpop", "fabw", "sheet"],
+    mo = new MutationObserver(recs => {
+      recs.forEach(r => r.addedNodes.forEach(n => ids.includes(n.id) && mo.observe(n, opt)));
+      if (!lwT && lwLayers().length !== lwTop()) lwSync();
+    });
+  mo.observe(document.body, { childList: true, ...opt });
+  ids.forEach(id => $(id) && mo.observe($(id), opt));
+}
 /* po przeładowaniu strony nic nie jest otwarte */
-if (lwTop() && !RO) history.replaceState(null, "", location.href);
+if (lwTop()) history.replaceState(null, "", location.href);
 
 /* ---------- mapa u góry pełnego widoku: teren, drogi i miejscowości z podkładu 14d, na tym trasy (zima) albo szlaki i punkty (lato) ---------- */
 let MINI = null;

@@ -1693,6 +1693,7 @@ function trvZoom(L, start) {
   const big = x => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.t.replace(/^File:/, ""))}?width=1600`;
   /* najpierw miniatura (jest już w pamięci), duże zdjęcie podmienia ją po wczytaniu */
   box.innerHTML = `<div class="trvzt">${L.map(x => `<div class="trvzs"><img alt="" src="${esc(x.src)}"></div>`).join("")}</div><button type="button" class="trvzx" aria-label="Zamknij">✕</button><button type="button" class="trvzl" aria-label="‹">‹</button><button type="button" class="trvzr" aria-label="›">›</button><a target="_blank" rel="noopener"></a>`;
+  box._x = () => shut();
   document.body.appendChild(box);
   const track = box.firstElementChild,
     imgs = track.querySelectorAll("img"),
@@ -1720,7 +1721,6 @@ function trvZoom(L, start) {
     shut = () => {
       box.remove();
       removeEventListener("keydown", key, true);
-      removeEventListener("popstate", shut);
     },
     key = e => {
       if (!["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
@@ -1737,7 +1737,6 @@ function trvZoom(L, start) {
   br.onclick = () => go(1);
   track.onclick = e => e.target.tagName !== "IMG" && shut();
   addEventListener("keydown", key, true);
-  addEventListener("popstate", shut);
 }
 async function trvMap() {
   const box = $("trvmap");

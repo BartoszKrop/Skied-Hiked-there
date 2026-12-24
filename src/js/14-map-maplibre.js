@@ -867,6 +867,7 @@ function tapPick(ids, cx, cy) {
     bx.remove();
     document.removeEventListener("pointerdown", out, true);
   };
+  bx._x = close;
   const out = e => {
     if (!bx.contains(e.target)) close();
   };

@@ -69,7 +69,7 @@ try {
   if (RO && sessionStorage.getItem("skibeen.rofresh") === "1") {
     history.pushState({ ro: 1 }, "");
     window.addEventListener("popstate", () => {
-      if (!store.authed && !SOC.ov) goStart();
+      if (!store.authed && !history.state) goStart(); // wpis z „ro” albo „lw” = zamknięte tylko okno
     });
   }
 } catch (e) {} // nowa osoba z linku: systemowe „wstecz" prowadzi na stronę startową
@@ -716,6 +716,7 @@ function openHikeWho(r, i) {
       openPerson(n.dataset.u);
     } else if (e.target === bg || e.target.closest(".btn")) bg.remove();
   };
+  bg._x = () => bg.remove();
   document.body.append(bg);
 }
 function hikeFriends(r, i, v) {

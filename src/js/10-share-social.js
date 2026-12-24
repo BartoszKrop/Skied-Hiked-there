@@ -701,6 +701,15 @@ async function openShare(kind, per) {
     ov.id = "shareov";
     document.body.append(ov);
   }
+  const shut = () => {
+      ov.style.display = "none";
+      openShare.no++;
+      document.removeEventListener("keydown", esc2);
+    },
+    esc2 = e => {
+      if (e.key === "Escape") shut();
+    };
+  ov._x = shut;
   if ((kind === "map" || kind === "period") && !GEO && !LANDR) {
     ov.innerHTML = `<div style="width:min(420px,86vw);padding:30px">${skel(5)}</div>`;
     ov.style.display = "flex";
@@ -733,14 +742,6 @@ async function openShare(kind, per) {
   sv.onclick = () =>
     cv.toBlob(b => saveBlob("mountained-" + (kind === "odcisk" ? "osrodek" : kind === "gory" ? "sezon" : kind) + "-9x16.png", b, msg), "image/png");
   sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("mountained-" + kind + "-4x5.png", b, msg), "image/png");
-  const shut = () => {
-      ov.style.display = "none";
-      openShare.no++;
-      document.removeEventListener("keydown", esc2);
-    },
-    esc2 = e => {
-      if (e.key === "Escape") shut();
-    };
   cl.onclick = shut;
   ov.onclick = e => {
     if (e.target === ov) shut();

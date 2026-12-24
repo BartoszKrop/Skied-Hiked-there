@@ -20,16 +20,6 @@ function openFriends() {
   show("znajomi");
   $("v-znajomi").scrollTop = 0;
 }
-window.addEventListener("popstate", () => {
-  if (closeAccount.pop) {
-    closeAccount.pop = 0;
-    /* cofnięty wpis historii ma adres zakładki sprzed ustawień: bez tego klik w dolne menu wracał na starą zakładkę */
-    if (!RO && show._t && location.hash !== "#" + show._t) history.replaceState(history.state, "", "#" + show._t);
-    return;
-  }
-  if (PC.open || PC.pop) return;
-  if (SETBK || SOC.ov === "account") closeAccount();
-});
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
 /* zwijanie sekcji ustawień (.sh + następny element); przy każdym wejściu wszystko zwinięte (widok ogólny), w poradniku rozwinięte */
 function setFold(ov) {
@@ -108,10 +98,7 @@ function openAccount() {
   const cl = $("lclose");
   if (cl) cl.onclick = closeAccount;
   if (st) ov.querySelector(".fbody").scrollTop = st;
-  if (!(history.state && history.state.fov) && !document.querySelector(".tourcard"))
-    try {
-      history.pushState({ fov: 1 }, "");
-    } catch (e) {}
+  lwSync();
 }
 /* wyjście z ustawień i okien nad nimi od razu do aplikacji (dolne menu, przewodnik, przejście do miejsca, wylogowanie) */
 function leaveAccount() {
@@ -125,15 +112,7 @@ function leaveAccount() {
 function closeAccount() {
   if (AI.rb && aiBack()) return; // trasa albo formularz otwarte z czatu: z powrotem do czatu
   if (SETBK) return openAccount(); // zamknięte okno otwarte z ustawień: z powrotem do ustawień
-  if (SOC.ov === "account" && history.state && history.state.fov) {
-    SOC.ov = "";
-    closeAccount.pop = 1;
-    try {
-      history.back();
-    } catch (e) {
-      closeAccount.pop = 0;
-    }
-  }
+  lwSync();
   SOC.ov = "";
   const ov = $("acctov");
   if (!ov || ov.style.display === "none") return;

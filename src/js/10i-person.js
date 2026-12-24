@@ -114,16 +114,6 @@ function pcBox() {
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && PC.open) closePerson();
   });
-  window.addEventListener("popstate", () => {
-    if (PC.pop) {
-      PC.pop = 0;
-      return;
-    }
-    if (PC.open) {
-      PC.open = false;
-      o.classList.remove("on");
-    }
-  });
   return o;
 }
 function closePerson() {
@@ -131,14 +121,7 @@ function closePerson() {
   PC.open = false;
   const o = $("pcbg");
   if (o) o.classList.remove("on");
-  if (history.state && history.state.pc) {
-    PC.pop = 1;
-    try {
-      history.back();
-    } catch (e) {
-      PC.pop = 0;
-    }
-  }
+  lwSync();
 }
 function openPerson(u, push) {
   u = pLow(u).replace(/^@/, "");
@@ -159,9 +142,7 @@ function openPerson(u, push) {
   const o = pcBox();
   if (!PC.open) {
     PC.open = true;
-    try {
-      history.pushState({ pc: 1 }, "");
-    } catch (e) {}
+    lwSync();
   }
   o.classList.add("on");
   try {

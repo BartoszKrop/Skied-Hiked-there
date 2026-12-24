@@ -228,6 +228,7 @@ function dlgBox(msg, btns) {
       if (e.target === o) fin(false);
     });
     document.addEventListener("keydown", kd, true);
+    o._x = () => fin(false);
     document.body.append(o);
     bb.lastChild.focus();
   });
@@ -279,6 +280,7 @@ const appCode = (m, code) =>
       if (e.target === o) fin(false);
     });
     document.addEventListener("keydown", kd, true);
+    o._x = () => fin(false);
     document.body.append(o);
     setTimeout(() => inp.focus(), 50);
   });
