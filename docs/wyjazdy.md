@@ -22,7 +22,7 @@
   usunięcie wydatku ma „Cofnij” (`toastUndo`); pole kursu w edycji pokazuje się tylko dla waluty innej niż rozliczeniowa;
   formularz edycji `cfEdit` ma w nagłówku „✕”, a zamyka go też Esc (`window.__cedEsc`).
   Okno „Dodaj wydatek” (`openQuickCost` w `16d-trips-fab.js`): kwota pierwsza z podglądem przeliczenia (wybór „dla kogo” w podziale `splitBlock` i chipy `.fch` w zakupach mają kolor nicka z wyjazdu przez zmienną CSS `--pc`, ustawianą z `pc(nick)`), szybkie podpowiedzi nazw (`.qcc`), wybór wyjazdu tylko gdy jest ich więcej niż jeden, Enter zatwierdza), `16c-trips-tools` (ICS, podział kosztów;
-  mapy wyjazdu już nie ma), `16d-trips-fab` (okrągły plus `#fabx` z menu, opis w `docs/ui.md`; obecny wyjazd `curTrip` jest dużą okładką na liście); `.tcur` w widoku wyjazdu to sam przycisk „Ustaw obecny wyjazd” (po ustawieniu „✓ Obecny wyjazd · Wyłącz”), bez opisów;
+  mapy wyjazdu już nie ma), `16d-trips-fab` („Aktywny wyjazd” i plus `#fabx`, opis w `docs/ui.md`; aktywny wyjazd `curTrip` jest dużą okładką na liście); `.tcur` w widoku wyjazdu to sam przycisk „Ustaw jako aktywny” (po ustawieniu „Aktywny wyjazd · Wyłącz”), bez opisów;
   rzecz z listy zakupów znika po dodaniu do kosztów, a wydatek dodany oknem „Dodaj wydatek” usuwa rzecz o tej samej nazwie z listy;
   wybór szlaku), `16e-outings` (wyjścia: `loadOutings`, `outForm`, `outOpen`, czat odpytywany co 7 s tylko przy otwartym oknie;
   filtr mapy/listy `OUTF` w `passF0`), `17-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).

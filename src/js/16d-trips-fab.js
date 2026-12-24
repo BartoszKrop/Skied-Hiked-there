@@ -1,4 +1,4 @@
-/* === okrągły plus z menu, obecny wyjazd, szybkie dodawanie, wybór szlaku, udostępnianie === */
+/* === róg ekranu: „Aktywny wyjazd” albo plus w wyjeździe, szybkie dodawanie, wybór szlaku, udostępnianie === */
 const actGet = () => {
   try {
     return localStorage.getItem("sht_act") || "";
@@ -15,7 +15,7 @@ const actSet = id => {
 const tripToday = () => new Date().toISOString().slice(0, 10);
 function tripAuto() {
   const td = tripToday();
-  return allTrips().find(x => x.from && x.from <= td && (x.to || x.from) >= td) || null;
+  return allTrips().find(x => !tripClosed(x) && x.from && x.from <= td && (x.to || x.from) >= td) || null;
 }
 function curTrip() {
   const td = tripToday(),
@@ -71,28 +71,23 @@ function fabClose() {
   w.classList.remove("open");
   $("fabx").setAttribute("aria-expanded", "false");
 }
-/* gdzie jest plus: "trip" w otwartym wyjeździe, "main" na Mapie, w Planach i Znajomych, "" nigdzie indziej (kartę miejsca i pełny ekran chowa CSS) */
+/* co jest w rogu: "trip" = plus w otwartym wyjeździe, "act" = „Aktywny wyjazd” na Mapie, Liście, w Planach i Znajomych, "" = nic (kartę miejsca i pełny ekran chowa CSS) */
 function fabKind() {
   if (RO) return "";
   if (show._t === "wyjazdy" && fabRound()) return "trip";
-  return ["mapa", "lista", "wyjazdy", "wyjscia", "znajomi"].includes(show._t) ? "main" : "";
+  return ["mapa", "lista", "wyjazdy", "wyjscia", "znajomi"].includes(show._t) && curTrip() ? "act" : "";
 }
 function fabActs() {
-  if (fabKind() === "trip") {
-    const t = allTrips().find(x => x.id === tripOpen);
-    return [
-      [IC.wallet, "Wydatek", () => (tripTabSet("k"), openQuickCost({ id: 1, tid: t.id }))],
-      [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => (tripTabSet("p"), openTripPicker(t, "", 0))],
-      [IC.cart, "Rzecz do kupienia", () => (tripTabSet("k"), openQuickShop(t))]
-    ];
-  }
-  return [
-    [IC.check, "Byłem", () => openQuickVisit(null, "v")],
-    [IC.cal, "Planuję", () => openQuickVisit(null, "p")],
-    [IC.map, "Nowy wyjazd", () => (show("wyjazdy"), newTrip())],
-    [IC.users, "Nowe wyjście", () => (outOn() ? outForm() : show("wyjscia"))],
-    ...(store.admin ? [[IC.chat, "Co polecasz?", () => openAi()]] : []) // czat testowy: tylko admin
+  const trip = fabKind() === "trip",
+    t = trip ? allTrips().find(x => x.id === tripOpen) : curTrip();
+  if (!t) return [];
+  const A = [
+    [IC.wallet, "Nowy wydatek", () => (trip && tripTabSet("k"), openQuickCost({ id: 1, tid: t.id }))],
+    [IC.cart, "Rzecz do kupienia", () => (trip && tripTabSet("k"), openQuickShop(t))]
   ];
+  return trip
+    ? [...A, [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => (tripTabSet("p"), openTripPicker(t, "", 0))]]
+    : [[IC.map, "Otwórz wyjazd", () => goTrip(t)], ...A];
 }
 const tripClosed = t => !!(t.closed || (!t.shared && t.fin));
 const tripEnded = t => !!t.from && (t.to && t.to > t.from ? t.to : t.from) < isoDay(new Date());
@@ -205,7 +200,10 @@ function updateFab() {
     $("fabx").onclick = () => {
       if (w.classList.contains("open")) return fabClose();
       const A = fabActs();
-      $("fabm").innerHTML = A.map((a, i) => `<button type="button" class="fabi" data-i="${i}"><i>${a[0]}</i><span>${a[1]}</span></button>`).join("");
+      const t = w.dataset.k === "act" && curTrip();
+      $("fabm").innerHTML =
+        (t ? `<div class="fabt">${esc(t.name || tr("Wyjazd"))}</div>` : "") +
+        A.map((a, i) => `<button type="button" class="fabi" data-i="${i}"><i>${a[0]}</i><span>${a[1]}</span></button>`).join("");
       $("fabm")
         .querySelectorAll(".fabi")
         .forEach(
@@ -225,6 +223,13 @@ function updateFab() {
   document.body.classList.toggle("intrip", show._t === "wyjazdy" && fabRound()); // na telefonie okładka zastępuje nagłówek aplikacji
   $("v-wyjazdy").classList.toggle("intrip", fabRound()); // w otwartym wyjeździe bez zakładek Wyjazdy/Wyjścia
   const k = fabKind();
+  if (w.dataset.k !== k) {
+    const b = $("fabx");
+    b.classList.toggle("fabact", k === "act");
+    b.innerHTML = k === "act" ? "<span>Aktywny wyjazd</span>" : IC.plus;
+    if (k === "act") b.removeAttribute("aria-label");
+    else b.setAttribute("aria-label", tr("Dodaj"));
+  }
   w.style.display = k ? "block" : "none";
   if (w.dataset.k !== k) fabClose();
   w.dataset.k = k;
@@ -481,8 +486,11 @@ function openQuickCost(st) {
         y0 = y();
       renderTrips();
       if (st.shop) sc.scrollTop += y() - y0;
-    } else goTrip(t);
-    tripTabSet("k");
+      tripTabSet("k");
+    } else {
+      renderTrips(); // dodane z rogu ekranu: zostajemy tam, gdzie się było
+      return;
+    }
     const row = document.querySelector('#trips .kzx[data-id="' + nid + '"]');
     if (row) row.classList.add("nw");
   };

@@ -265,7 +265,7 @@ const TOUR = [
     v: "wyjazdy",
     s: '#nav button[data-t="plany"]',
     t: "Wyjazdy",
-    x: "Planer wyjazdów. Nowy wyjazd dodajesz okrągłym plusem, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
+    x: "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
   },
   {
     v: "pakowanie",
@@ -315,15 +315,15 @@ const TOUR = [
     v: "wyjazdy",
     demo: 1,
     s: ".tcur",
-    t: "Obecny wyjazd",
-    x: "Wyjazd w trakcie swojego terminu staje się obecny sam, a tutaj możesz ustawić to ręcznie. Obecny wyjazd jest pierwszy na liście."
+    t: "Aktywny wyjazd",
+    x: "Wyjazd w trakcie swojego terminu staje się aktywny sam, a tutaj możesz ustawić to ręcznie. Aktywny wyjazd ma w rogu ekranu własny przycisk: otwiera wyjazd, dodaje wydatek albo rzecz do kupienia."
   },
   {
     v: "wyjazdy",
     demo: 1,
     s: "#fabx",
     t: "Plus",
-    x: "Plus w rogu ekranu dodaje wydatek, propozycję albo rzecz do kupienia. Poza wyjazdem dodasz nim odwiedzone miejsce, plan, nowy wyjazd i nowe wyjście."
+    x: "Plus w rogu wyjazdu dodaje wydatek, rzecz do kupienia albo propozycję."
   },
   {
     v: "wyjscia",

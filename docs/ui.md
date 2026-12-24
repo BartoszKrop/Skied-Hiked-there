@@ -73,12 +73,12 @@
 - **Rozwinięty cel dnia** (`panel()` w `16b`, `.pitx`): na całą szerokość dnia (`--pr` = szerokość ikon z prawej), kolejno: fakty, „Za”/„Przeciw”, komentarze, działania.
 - Strzałka zwijanych sekcji: w dół = zwinięte, w górę = rozwinięte.
 
-## Dolny pasek, zakładki, plus (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
+## Dolny pasek, zakładki, aktywny wyjazd (v886, CSS „dolny pasek, zakładki w ekranie i plus”)
 - Nagłówek jest taki sam na wszystkich zakładkach: Skied/Hiked there, powiadomienia `#bell`, Znajomi `#frbtn`, zębatka `#acct`. Znajomi otwierają się z własnym wpisem w historii (`openFriends`): „wstecz” i drugie stuknięcie wracają na poprzedni ekran, w dolnym pasku nic nie jest wtedy zaznaczone.
 - Pasek: Mapa, Plany, Tier lista (`tier`), Staty. `NAVG` w `15` mówi, które ekrany (`.view`) należą do przycisku; pierwszy otwiera się po kliknięciu, ponowne kliknięcie zostaje na otwartym. Nazwy ekranów i adresy `#…` bez zmian (`wyjazdy`, `wyjscia`, `statystyki`, `ranking`), nowy to `znajomi`; `#plany` i `#staty` też działają.
 - Zakładki w ekranie: `.mtabs` w `src/index.html` (Wyjazdy/Wyjścia/Pakowanie, Moje/Rankingi), klik = `show()`, `.view.sg` = bez animacji paska. W otwartym wyjeździe ukryte (`#v-wyjazdy.intrip`).
 - Znak wybranej zakładki to górka (`--gorka`): `#navpill`, `.mtabs .on`, `.ftabs .on`. Na mapie żadnych rysunków gór.
-- Plus (`#fabx`, `16d`: `fabKind`, `fabActs`): Mapa, Lista, Plany, Znajomi: Byłem, Planuję, Nowy wyjazd, Nowe wyjście (admin też „Co polecasz?”); w otwartym wyjeździe: Wydatek, Propozycja, Rzecz do kupienia. Nie ma go w Statach, Pakowaniu, cudzej mapie, przy otwartej karcie i trybie trasy. To jedyny pełny przycisk na tych ekranach, więc „Nowy wyjazd”, „Stwórz wyjście” i „Dodaj cel” są zwykłe.
+- Róg ekranu (`#fabx`, `16d`: `fabKind`, `fabActs`; v918, decyzja właściciela): na Mapie, Liście, w Planach i Znajomych przycisk „Aktywny wyjazd” tylko wtedy, gdy jest aktywny wyjazd (`curTrip`: trwa albo ustawiony ręcznie), z menu: Otwórz wyjazd, Nowy wydatek, Rzecz do kupienia; bez niego nie ma nic. W otwartym wyjeździe okrągły plus: Nowy wydatek, Rzecz do kupienia, Propozycja. „Byłem” i „Planuję” **nie wracają** do tego menu (miejsce znajduje się lupką), a nowy wyjazd i wyjście dodaje się w Planach. Wydatek dodany z rogu nie otwiera wyjazdu.
 - Mapa (układ sprzed v886, na życzenie właściciela): rząd Lista, Filtry i „Usuń filtry” (`#mall`, tylko gdy coś filtruje; `mapInit.all`), pod nim sama lupka (`.mapchips2`). Legenda znika pod kartą miejsca.
 - Pod liczbami w nagłówku pasek postępu ma kształt grani (maska `.prog`), od krawędzi do krawędzi, i stoi wprost na treści pod spodem (nagłówek bez dolnego odstępu i linii).
 

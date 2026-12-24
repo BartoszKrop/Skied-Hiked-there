@@ -410,7 +410,7 @@ function renderTrips() {
       const auto = tripAuto(),
         man = actGet() === t.id,
         on = man || (auto && auto.id === t.id);
-      return `<div class="acl"><button type="button" class="aci" id="tics">${IC.cal}<span>Kalendarz</span></button><button type="button" class="aci tcur${on ? " on" : ""}"${man || !on ? ' id="tact"' : " disabled"}>${IC.check}<span>${on ? "Obecny wyjazd" : "Ustaw obecny wyjazd"}</span>${man ? "<small>Wyłącz</small>" : ""}</button>${RO ? "" : `<button type="button" class="aci" id="tfin">${IC.flag}<span>${esc(tr(finBtnText(t)))}</span></button>`}<button type="button" class="aci bad" id="tdelall">${IC.trash}<span></span></button></div>`;
+      return `<div class="acl"><button type="button" class="aci" id="tics">${IC.cal}<span>Kalendarz</span></button><button type="button" class="aci tcur${on ? " on" : ""}"${man || !on ? ' id="tact"' : " disabled"}>${IC.check}<span>${on ? "Aktywny wyjazd" : "Ustaw jako aktywny"}</span>${man ? "<small>Wyłącz</small>" : ""}</button>${RO ? "" : `<button type="button" class="aci" id="tfin">${IC.flag}<span>${esc(tr(finBtnText(t)))}</span></button>`}<button type="button" class="aci bad" id="tdelall">${IC.trash}<span></span></button></div>`;
     })()}</div></div>`;
   const rr = anc => {
     window.__rrT = Date.now();
@@ -447,7 +447,7 @@ function renderTrips() {
         actSet(actGet() === t.id ? "" : t.id);
         renderTrips();
         updateFab();
-        toast(actGet() === t.id ? "Obecny wyjazd: " + (t.name || "wyjazd") : "Wyłączono");
+        toast(actGet() === t.id ? "Aktywny wyjazd: " + (t.name || "wyjazd") : "Wyłączono");
       };
   }
   $("tback").onclick = () => {

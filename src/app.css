@@ -1579,6 +1579,10 @@ body.light #fabx{color:var(--white)}
 .fabi{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border:0;border-radius:var(--r2);background:none;color:var(--text);font:600 var(--t15) var(--fb);text-align:left;cursor:pointer}
 .fabi:active,.fabi:hover{background:var(--accentbg)}
 .fabi i{width:32px;height:32px;flex:none;border-radius:50%;background:var(--accentbg);color:var(--acctx);display:grid;place-items:center}.fabi i .ic{width:18px;height:18px}
+/* aktywny wyjazd: napis zamiast plusa */
+#fabx.fabact{width:auto;height:44px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:9px;font:700 var(--t15) var(--fb);max-width:calc(100vw - 28px)}
+#fabx.fabact::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.fabt{padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font:700 var(--t15) var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}
 /* mapa: Lista, Filtry (i „Usuń filtry”) w rzędzie, lupka pod nimi; na szerokim ekranie lupka z lewej, reszta za nią */
 .mapchips2{flex-direction:row;top:60px}

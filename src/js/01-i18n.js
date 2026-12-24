@@ -25,6 +25,52 @@ const I18P = [
   ["nie znaleziono profilu @", "profile not found @", "Profil nicht gefunden @"]
 ];
 I18P.push(["najwyżej: ", "highest: ", "am höchsten: "], ["największy: ", "biggest: ", "größtes: "], ["najczęściej: ", "most often: ", "am häufigsten: "]);
+/* zdania z wstawką w środku: [wzór, en, de, it]; $1 = wstawka */
+const I18R = [
+  [/^Zdejmij: (.+) → (\d+)$/, "Remove: $1 → $2", "Entfernen: $1 → $2", "Rimuovi: $1 → $2"],
+  [/^Kolor (\d+)$/, "Colour $1", "Farbe $1", "Colore $1"],
+  [/^Nie ma „(.*)” w bazie\.$/, "“$1” is not in the database.", "„$1“ ist nicht in der Datenbank.", "«$1» non è nel database."],
+  [/^＋ Dodaj „(.*)” jako własne$/, "＋ Add “$1” as your own", "＋ „$1“ als eigenen Eintrag hinzufügen", "＋ Aggiungi «$1» come voce tua"],
+  [/^Dodaj ośrodki do: (.*)$/, "Add resorts to: $1", "Skigebiete hinzufügen zu: $1", "Aggiungi comprensori a: $1"],
+  [/^Dodaj szlaki do: (.*)$/, "Add trails to: $1", "Wanderungen hinzufügen zu: $1", "Aggiungi sentieri a: $1"],
+  [/^Wszystkie szlaki \((\d+)\) ›$/, "All trails ($1) ›", "Alle Wanderungen ($1) ›", "Tutti i sentieri ($1) ›"],
+  [/^Pokaż wszystkie(?: kraje)? \((\d+)\)$/, "Show all ($1)", "Alle zeigen ($1)", "Mostra tutti ($1)"],
+  [/^Pokaż \((\d+)\)$/, "Show ($1)", "Zeigen ($1)", "Mostra ($1)"],
+  [/^Edytuj: (.*)$/, "Edit: $1", "Bearbeiten: $1", "Modifica: $1"],
+  [/^Szarlotka: (.*)$/, "Apple pie: $1", "Apfelkuchen: $1", "Torta di mele: $1"],
+  [/^Powiadomienia \((\d+)\)$/, "Notifications ($1)", "Benachrichtigungen ($1)", "Notifiche ($1)"],
+  [/^Profil i ustawienia: (.*)$/, "Profile and settings: $1", "Profil und Einstellungen: $1", "Profilo e impostazioni: $1"],
+  [/^Dodano do listy zakupów: (.*)$/, "Added to shopping list: $1", "Zur Einkaufsliste hinzugefügt: $1", "Aggiunto alla lista della spesa: $1"],
+  [/^Dodano do odwiedzonych: (.*)$/, "Added to visited: $1", "Zu besuchten hinzugefügt: $1", "Aggiunti ai visitati: $1"],
+  [/^Dodano wyjazd: (.*)$/, "Trip added: $1", "Reise hinzugefügt: $1", "Viaggio aggiunto: $1"],
+  [/^Aktywny wyjazd: (.*)$/, "Active trip: $1", "Aktive Reise: $1", "Viaggio attivo: $1"],
+  [/^Zapisać u Ciebie: ([\s\S]*)$/, "Save for you: $1", "Bei dir speichern: $1", "Salvare per te: $1"],
+  [/^Usunąć szablon „(.*)”\?$/, "Delete template “$1”?", "Vorlage „$1“ löschen?", "Eliminare il modello «$1»?"],
+  [/^Przestać obserwować @(.*)\?$/, "Unfollow @$1?", "@$1 nicht mehr folgen?", "Smettere di seguire @$1?"],
+  [
+    /^Wysłano prośbę do @(.*?)\. Czeka na akceptację\.$/,
+    "Request sent to @$1. Awaiting approval.",
+    "Anfrage an @$1 gesendet. Wartet auf Bestätigung.",
+    "Richiesta inviata a @$1. In attesa di conferma."
+  ],
+  [
+    /^Nick @(.*) jest już zajęty, ustaw inny w koncie$/,
+    "Username @$1 is taken, set another one in your account",
+    "Nutzername @$1 ist vergeben, wähle im Konto einen anderen",
+    "Il nome @$1 è già in uso, scegline un altro nell'account"
+  ],
+  [/^Miejsca oddalone o ok\. (\d+) km$/, "Places about $1 km apart", "Orte ca. $1 km voneinander entfernt", "Luoghi distanti circa $1 km"],
+  [/^Zaloguj z (.*)$/, "Sign in with $1", "Mit $1 anmelden", "Accedi con $1"],
+  [/^Utwórz konto z (.*)$/, "Sign up with $1", "Mit $1 registrieren", "Registrati con $1"],
+  [/^Nie udało się połączyć: (.*)$/, "Couldn't connect: $1", "Verbindung fehlgeschlagen: $1", "Connessione non riuscita: $1"],
+  [
+    /^Nie udało się wczytać (?:mapy|trasy|wariantu) \((.*?)\)\.?([\s\S]*)$/,
+    "Couldn't load ($1).$2",
+    "Laden fehlgeschlagen ($1).$2",
+    "Impossibile caricare ($1).$2"
+  ],
+  [/^\+ (.+)$/, "+ $1", "+ $1", "+ $1"]
+];
 const I18PIT = {
   "Nie udało się zapisać zmian we wspólnym wyjeździe:": "Non è stato possibile salvare le modifiche al viaggio condiviso:",
   "Nie udało się dołączyć do wyjazdu:": "Non è stato possibile unirsi al viaggio:",
@@ -418,6 +464,14 @@ function tr(s) {
       .split("\n")
       .map(x => tr(x))
       .join("\n");
+  if (r === undefined)
+    for (const [re, ...o] of I18R) {
+      const m = core.match(re);
+      if (m) {
+        r = o[["en", "de", "it"].indexOf(LANG)].replace(/\$(\d)/g, (_, i) => (m[i] === undefined ? "" : tr(m[i])));
+        break;
+      }
+    }
   if (r === undefined) {
     for (const p of I18P)
       if (core.startsWith(p[0])) {
