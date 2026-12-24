@@ -80,6 +80,12 @@ async function loadShared(force) {
       const o = old.find(x => x.id === n.id);
       if (!o) return n;
       if (JSON.stringify(shData(o)) !== o._snap) {
+        /* ktoś zmienił wyjazd, gdy moje zmiany czekały na wysłanie: scal, zamiast nadpisać */
+        if (n._snap !== o._snap) {
+          Object.assign(o, merge3(JSON.parse(o._snap), JSON.parse(JSON.stringify(shData(o))), JSON.parse(n._snap)));
+          o._snap = n._snap;
+        }
+        saveSharedSoon();
         o.members = n.members;
         o.invite = n.invite;
         o.owner_name = n.owner_name;
@@ -101,12 +107,15 @@ async function loadShared(force) {
         renderTrips();
       }
     }
+    acctKeep();
   } catch (e) {}
   shBusy = false;
 }
 function saveSharedSoon() {
   clearTimeout(shTimer);
+  acctKeep();
   shTimer = setTimeout(async () => {
+    if (store.mode === "sb" && !SY.att) return; // bez zasięgu: zmiany w kopii, wyśle je loadShared po połączeniu
     for (const t of SHT) {
       const js = JSON.stringify(shData(t));
       if (js === t._snap) continue;
@@ -118,10 +127,11 @@ function saveSharedSoon() {
         if (r && r.error) throw r.error;
         t._snap = js;
         t.ed = meName();
+        acctKeep();
         setSaveState("wyjazd zapisany ✓");
       } catch (e) {
         setSaveState("nie udało się zapisać wyjazdu");
-        if (!t._warned) {
+        if (!t._warned && navigator.onLine && !/fetch|network|load failed/i.test(String((e && e.message) || e))) {
           t._warned = 1;
           alert(
             "Nie udało się zapisać zmian we wspólnym wyjeździe: " +

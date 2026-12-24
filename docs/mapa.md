@@ -14,7 +14,7 @@
   pełna nazwa jest w karcie/liście; nowe miejsce z nawiasem oceń tak samo);
   w MapLibre kolejność warstw to etykiety pod kropkami (`pu-l`, `pm-l`, potem `pu-p`, `pm-h`, `pm-p`), priorytet etykiety = zaznaczone > byłem/planuję > reszta, potem `k`;
   kolizje załatwia `text-variable-anchor` + `text-padding`.
-- Wydajność MapLibre: etykiety miast przy kropkach znikają dzięki warstwom kolizji `pu-b`/`pm-b` (przezroczysta ikona 60×60 px przy każdej kropce, `minzoom` 5, tuż nad `wname`, więc układają się przed miastami, a po górach i wodach); `setFilter` i `setPaintProperty` z wyrażeniem zależnym od danych przeładowują kafelki, więc nie używać ich do ukrywania miast. `sw.js` trzyma bibliotekę MapLibre z jsDelivr w osobnym cache `lib-<wersja>`.
+- Wydajność MapLibre: etykiety miast przy kropkach znikają dzięki warstwom kolizji `pu-b`/`pm-b` (przezroczysta ikona 60×60 px przy każdej kropce, `minzoom` 5, tuż nad `wname`, więc układają się przed miastami, a po górach i wodach); `setFilter` i `setPaintProperty` z wyrażeniem zależnym od danych przeładowują kafelki, więc nie używać ich do ukrywania miast.
 - Nazwy z podkładu (MapLibre, warstwy `city`/`peak`) wchodzą później niż ośrodki: stolice i największe miasta od 5, mniejsze miasta od ok. 8–9,5, miasteczka od 10,5, szczyty od 12,5.
 - `14c-track.js` (**wyłączone** flagą `TRK_ON = false`, przycisk ukryty;
   pola `rid` w danych zostają): „Pokaż trasę” przy szlaku z polem `rid` (numer relacji OSM albo lista wariantów `[{l:"Bez kolejki",id:…},{l:"Z kolejką",id:…}]` z przełącznikiem w oknie;
@@ -27,6 +27,8 @@
   „Pokaż na mapie” przy sezonie i przycisk „Obraz sezonu” (`openShare("period")`) są w `renderStats`;
   obrazek sezonu zimą pokazuje tylko dostępne kafelki (dni, km przejechane, max km/h), na mapie nazwy i strzałki między ośrodkami (bez numerów), a pod mapą listę miesiąc + ośrodek w kolejności.
 - Wydajność, zasady: `vbHeavy` przy MapLibre liczy tylko stan kropek (bez zapisów do ukrytego SVG); `applyVB` woła `mlData(true)` po własnym `vbHeavy` (bez drugiego przebiegu); `mlTheme` pomija `setStyle`, gdy motyw/sezon/język się nie zmieniły (`mlSig`); teren (`dem`) ma kafelki 512 px, `maxzoom` 11 (4× mniej kafelków, cieniowanie nieco miększe); `sw.js` przycina cache kafelków co 100. zapis, nie przy każdym.
+- Podmiana stylu (v940): `hkLean` zmniejsza liczbę warstw czynnych do z13 mniej więcej o połowę bez zmiany wyglądu (mosty i tunele rysuje warstwa drogi, warstwy o zerowej szerokości lub kryciu zaczynają się tam, gdzie je widać); `mlQuick` dokłada nasze warstwy bez walidacji MapLibre (używa `ML.style.addLayer`, przy podbiciu biblioteki sprawdzić); `sourcedata` woła `mlEnsure` tylko, dopóki nowy styl nie ma naszych warstw.
+- `mlMoving`: w czasie ruchu mapy klasa `.mvg` zdejmuje rozmycie tła z przycisków i legendy (w spoczynku wygląd bez zmian) i zatrzymuje nagłówek (`fxHold`).
 - Ukryta mapa SVG nie istnieje w dokumencie: `svgOff()` (jest MapLibre albo trwa ekran startowy) → `buildDots` tworzy same dane, a elementy kropek (`dotsDom`) i obrysy państw (`landNeed` → `LANDR`, CDN echarts) powstają dopiero, gdy SVG widać. Kto potrzebuje obrysów (obraz z mapą, mapa w planie wyjazdu), woła `landNeed()`.
 - Ikonki na mapę dodawaj przez `mapIco(id, rozmiar, gęstość, rysuj)`: rysują się raz i wracają z pamięci po podmianie stylu. `mlData`/`mlCountries` wysyłają dane tylko, gdy się zmieniły albo źródło jest nowe; `psLoad` wczytuje trasy od nowa dopiero, gdy widok (z zapasem 0,4 kafelka) wychodzi poza wczytane; `mlVeil` kopiuje obraz mapy na płótno (bez kodowania JPEG).
 - `fxHold`: chmury i słońce w nagłówku stoją w czasie ruchu mapy (i pod ekranem startowym); latem liczenie ich w każdej klatce zabierało więcej czasu niż sama aplikacja.
@@ -34,7 +36,7 @@
 
 - „Więcej informacji” (hub i szlak, lato) to zwykły link do wyszukiwania w Google; okno z Komoot/AllTrails itd. (`openHubLinks`) usunięto na prośbę właściciela (12.2026).
 - W okienku punktu mapki huba nazwa jest linkiem: zamyka mapkę, rozwija ten szlak na karcie (`hkOpen`) i przewija do niego (`ix` = indeks szlaku w `r.hikes`).
-- Service worker: MapLibre z jsDelivr w cache `sht-lib` (bez wersji aplikacji, odświeżany w tle); plik tłumaczeń (`assets/i18n-xx`) nie jest w SHELL, ale przy instalacji nowej wersji SW dociąga go dla języka znalezionego w starym cache (`oldLangs` w `src/sw.js`).
+- Biblioteki (MapLibre, supabase-js) są w `lib/` z wersją w nazwie, w osobnym cache `sht-lib2` (pobierane raz na wersję biblioteki). Podbicie wersji: nowy plik w `lib/`, potem `ML_SRC`, `src/index.html` (skrypt i preload) i `LIB` w `src/sw.js`; plik tłumaczeń (`assets/i18n-xx`) nie jest w SHELL, ale przy instalacji nowej wersji SW dociąga go dla języka znalezionego w starym cache (`oldLangs` w `src/sw.js`).
 - Mapa szlaków huba (`openHubMap(r, focus)` w `14c-track.js`, style `/* mapa szlaków huba */`): punkty `ll` w kolorach trudności (#2fbf87/#e8a93a/#e0566a jak `.db0-2`), ✓ = byłem, przerywana obwódka = planuję, filtr trudności, lista pod mapą (1. klik = pokaż, 2. klik = otwórz na karcie), okienko z opisem (nazwa = link do szlaku na karcie; bez przycisków); przycisk „Na mapie” przy szlaku (`hkmap1`) otwiera mapę z tym szlakiem. Publiczne strony (`tools/seo.mjs`) używają tych samych kolorów, numerów i zachowania (klik w punkt = karta na mapie).
 
 ## Trasy szlaków (v586)

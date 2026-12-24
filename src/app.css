@@ -1606,6 +1606,7 @@ body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body
 .mapchips,.mapchips2,.zoom{z-index:3}.mapchips{top:14px}.mapchips2{flex-direction:row;top:52px}
 .mapchips .btn.sm,.mapchips2 .btn.sm{height:30px;min-height:30px;padding:0 9px;font-size:var(--t13);line-height:1;border-radius:var(--r1);display:inline-flex;align-items:center;gap:4px;font-weight:600}
 /* jedna rodzina na mapie (decyzja właściciela): Lista, Filtry, „Usuń filtry”, lupka, legenda i „Aktywny wyjazd” półprzezroczyste z rozmyciem; mniej niż 62% tła psuje kontrast napisu */
+#mapwrap.mvg :is(.mapchips,.mapchips2) .btn.sm,#mapwrap.mvg .legend,#fabx.fabact.mvg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(var(--pn),.8)!important}
 :is(.mapchips,.mapchips2) .btn.sm,.legend,#fabx.fabact{background:rgba(var(--pn),.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 1px 3px rgba(var(--rk),.06)}
 .mapchips{gap:6px}.mapchips .btn.sm .ic,.mapchips2 .btn.sm .ic{margin:0;width:14px;height:14px}
 .mapchips2 #msbtn{width:30px;min-width:30px;padding:0;justify-content:center}

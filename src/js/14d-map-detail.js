@@ -664,12 +664,29 @@ function hkClean(st) {
   st.layers.forEach(l => {
     if (/^(transportation|park)$/.test(l["source-layer"] || "") && !/path/.test(l.id)) l.minzoom = Math.max(l.minzoom || 0, 10);
   });
+  hkLean(st);
   if (!mlDet.on) return;
   const names = hkNames();
   if (!names.length) return;
   st.layers.forEach(l => {
     const t = l.type === "symbol" && l.layout && l.layout["text-field"];
     if (Array.isArray(t)) l.layout["text-field"] = hkNoName(t, names);
+  });
+}
+/* mniej warstw bez zmiany wyglądu: mosty i tunele mają u nas te same kolory co drogi, więc do z13 rysuje je warstwa drogi,
+   a warstwy o zerowej szerokości lub kryciu zaczynają się dopiero tam, gdzie coś widać */
+function hkLean(st) {
+  const cond = JSON.stringify(["match", ["get", "brunnel"], ["bridge", "tunnel"], false, true]);
+  st.layers.forEach(l => {
+    if (l["source-layer"] !== "transportation" || l.type !== "line" || /path/.test(l.id)) return;
+    let z = l.minzoom || 0;
+    if (/^(tunnel|bridge)_/.test(l.id)) z = Math.max(z, 13);
+    else if (Array.isArray(l.filter)) l.filter = l.filter.map(f => (JSON.stringify(f) === cond ? ["any", ["<", ["zoom"], 13], f] : f));
+    ["line-width", "line-opacity"].forEach(k => {
+      const e = (l.paint || {})[k];
+      if (Array.isArray(e) && e[0] === "interpolate" && typeof e[3] === "number" && e[4] === 0) z = Math.max(z, Math.floor(e[3]));
+    });
+    l.minzoom = z;
   });
 }
 /* tylko huby w okolicy widoku: lista tysięcy nazw przy każdym napisie przycinała telefon */

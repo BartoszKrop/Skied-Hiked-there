@@ -1,8 +1,13 @@
-const TC = "sht-tiles", C = "sht-__VER__", LC = "sht-lib", I18 = "__I18N__", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
+const TC = "sht-tiles", C = "sht-__VER__", LC = "sht-lib2", I18 = "__I18N__", LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
 let tn = 0;
 // Teksty w innych językach nie są w SHELL (Polacy ich nie pobierają): przy instalacji dociągamy nowy plik tylko dla języka, który był już w starym cache (offline po aktualizacji nie wraca do polskiego).
 const oldLangs = () => caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("sht-v")).map(k => caches.open(k).then(c => c.keys())))).then(L => [...new Set(L.flat().map(q => (q.url.match(/assets\/i18n-(en|de|it)\./) || [])[1]).filter(Boolean))]).catch(() => []);
-self.addEventListener("install", e => { e.waitUntil(Promise.all([caches.open(C), oldLangs()]).then(([c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
+// Biblioteki raz na wersję biblioteki, nie przy każdej wersji aplikacji.
+const libs = () => caches.open(LC).then(c => c.keys().then(ks => Promise.all([
+  ...ks.filter(q => !LIB.some(l => q.url.endsWith("/" + l))).map(q => c.delete(q)),
+  ...LIB.map(l => c.match(new URL(l, location).href).then(m => m || c.add(l))),
+])));
+self.addEventListener("install", e => { e.waitUntil(Promise.all([libs(), caches.open(C), oldLangs()]).then(([, c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
@@ -10,11 +15,6 @@ self.addEventListener("fetch", e => {
   const u = new URL(r.url);
   // Kafelki mapy (wektorowe, teren, czcionki): cache najpierw, osobny cache niezależny od wersji aplikacji; plik TileJSON i styl: niżej.
   if (u.origin !== location.origin) {
-    // Biblioteka mapy (MapLibre z jsDelivr, ok. 0,8 MB): z cache od razu, w tle odświeżenie (cache bez wersji aplikacji, więc aktualizacja nie pobiera jej od nowa).
-    if (u.hostname === "cdn.jsdelivr.net" && u.pathname.startsWith("/npm/maplibre-gl@")) {
-      e.respondWith(caches.open(LC).then(c => c.match(u.href).then(m => { const net = fetch(u.href).then(res => { if (res.ok) c.put(u.href, res.clone()); return res; }); if (m) { e.waitUntil(net.catch(() => {})); return m; } return net; })));
-      return;
-    }
     // Styl i opis kafelków: kopia do 12 h od razu, starsza dopiero gdy nie ma sieci. Adres z „?” (naprawa po nowej wersji planety) idzie prosto do sieci i odświeża kopię.
     if (u.hostname === "tiles.openfreemap.org" && /^\/(planet|styles\/\w+)$/.test(u.pathname)) {
       const k = u.origin + u.pathname;
@@ -34,6 +34,11 @@ self.addEventListener("fetch", e => {
     }
     return;
   }
+  // Biblioteki (lib/, numer wersji w nazwie, więc plik się nie zmienia): zawsze z cache, wspólnego dla wersji aplikacji.
+  if (u.pathname.startsWith(new URL("lib/", location).pathname)) {
+    e.respondWith(caches.open(LC).then(c => c.match(r.url).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r.url, res.clone()); return res; }))));
+    return;
+  }
   if (u.pathname.startsWith(new URL("prawne/", location).pathname)) return; // regulamin i prywatność: zwykła strona statyczna, bez powłoki aplikacji i ekranu ładowania
   if (u.pathname.startsWith(new URL("miejsca/", location).pathname)) return; // publiczne strony miejsc (SEO): zwykłe strony statyczne
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
@@ -41,6 +46,6 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
     const net = fetch(r.url, {cache: "no-store"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
-    return net.catch(() => c.match("./"));
+    return r.mode === "navigate" ? net.catch(() => c.match("./")) : net;
   })));
 });

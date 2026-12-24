@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = argparse.ArgumentParser()
 A.add_argument("out"); A.add_argument("-m", default="w,s"); A.add_argument("-t", default="light,dark"); A.add_argument("-e", default="")
 A.add_argument("-l", default="pl"); A.add_argument("-r", default="390x800"); A.add_argument("--audyt", action="store_true"); A.add_argument("-k", type=int, default=6, help="kolumny stykówki")
-A.add_argument("--gosc", action="store_true", help="bez logowania"); A.add_argument("--ml", default="", help="folder dist paczki maplibre-gl: mapa interaktywna bez kafelków")
+A.add_argument("--gosc", action="store_true", help="bez logowania")
 A = A.parse_args()
 VW, VH = map(int, A.r.split("x"))
 
@@ -49,7 +49,7 @@ window.supabase={createClient(){
   get_place_opinions:()=>[{author:"ania",username:"ania",rating:5,note:"Długie, szerokie trasy i mało kolejek w tygodniu.",likes:3,liked:false,updated_at:now},{author:"marek",username:"marek",rating:4,note:"Drogo, ale warto.",likes:1,liked:true,updated_at:now}],
   get_hike_opinions:()=>[],get_place_cat_ratings:()=>[],get_run_favs:()=>[],nick_free:()=>true,
   list_outings:()=>[{id:"o1",place_id:PL(),hike:MODE=="s"?"Rysy":"",day:iso(4),owner_name:"ania",cnt:2,lim:4,join_mode:"open",descr:"Spokojne tempo, start rano.",mine:false,my_status:""},{id:"o2",place_id:PL(),hike:MODE=="s"?"Morskie Oko":"",day:iso(9),owner_name:"bartek",cnt:1,lim:3,join_mode:"approval",descr:"",mine:true,my_status:""}]};
- const q=(n)=>{let one=false,ins=null;const p=new Proxy(function(){},{get(_,k){if(k=="then"){let d=T[n]?T[n]():[];if(n=="notifications"&&ins!=null)d=d.filter(x=>x.read===ins);if(one&&Array.isArray(d))d=d[0]||null;const r=Promise.resolve({data:d,error:null});return r.then.bind(r)}if(k=="catch"||k=="finally"){return()=>p}return(...a)=>{if(k=="single"||k=="maybeSingle")one=true;if(k=="eq"&&a[0]=="read")ins=a[1];return p}}});return p};
+ const q=(n)=>{let one=false,ins=null;const p=new Proxy(function(){},{get(_,k){if(k=="then"){let d=T[n]?T[n]():[];if(n=="notifications"&&ins!=null)d=d.filter(x=>x.read===ins);if(one&&Array.isArray(d))d=d[0]||null;else if(!one&&d&&!Array.isArray(d))d=[d];const r=Promise.resolve({data:d,error:null});return r.then.bind(r)}if(k=="catch"||k=="finally"){return()=>p}return(...a)=>{if(k=="single"||k=="maybeSingle")one=true;if(k=="eq"&&a[0]=="read")ins=a[1];return p}}});return p};
  const ses=window.__GOSC?null:{user:{id:"u1",email:"test@example.com",created_at:"2024-01-01T00:00:00Z",user_metadata:{nick:"bartek"}}};
  const ch={on(){return ch},subscribe(){return ch},unsubscribe(){},send(){},track(){}};
  return{from:q,rpc:(n,a)=>Promise.resolve(RP[n]?{data:RP[n](a||{}),error:null}:{data:null,error:null}),channel:()=>ch,removeChannel(){},
@@ -139,9 +139,8 @@ with sync_playwright() as p:
 
             def rt(r):
                 u = r.request.url
-                if u.startswith(loc) or u.startswith("data:") or u.startswith("blob:"): return r.continue_()
                 if "supabase-js" in u: return r.fulfill(body=MOCK, content_type="application/javascript")
-                if A.ml and "maplibre-gl@" in u: return r.fulfill(path=os.path.join(A.ml, u.split("/dist/")[1]), headers={"access-control-allow-origin": "*"})
+                if u.startswith(loc) or u.startswith("data:") or u.startswith("blob:"): return r.continue_()
                 return r.abort()
             cx.route("**/*", rt)
             if A.gosc: cx.add_init_script("window.__GOSC=1")

@@ -42,8 +42,14 @@ function tierItems() {
   return L.sort((x, y) => y.s - x.s);
 }
 function renderTiers() {
-  const W = MODE === "w",
+  const W = MODE === "w";
+  let vis = tierItems();
+  /* miejsca tylko za granicą: zacznij od „Świat”, nie od pustego kraju (dopóki ktoś sam nie przełączy) */
+  if (!vis.length && tierReg === "pl" && !renderTiers.picked) {
+    tierReg = "w";
     vis = tierItems();
+    if (!vis.length) tierReg = "pl";
+  }
   const chip = x => `<button class="m on chip" data-id="${esc(x.id)}"${W ? "" : ` data-hi="${x.hi}"`}>${x.html}</button>`;
   const rows = TIERS.map(([t, c]) => {
     const a = vis.filter(x => x.t === t);
@@ -196,6 +202,7 @@ function renderTiers() {
       localStorage.setItem("homeCC", e.target.value);
     } catch (_) {}
     tierReg = "pl";
+    renderTiers.picked = true;
     renderTiers();
   });
   host.addEventListener("pointerup", e => end(e, false));
@@ -210,6 +217,7 @@ function renderTiers() {
       const g = e.target.closest("[data-reg]");
       if (g) {
         tierReg = g.dataset.reg;
+        renderTiers.picked = true;
         try {
           localStorage.setItem("tierReg", tierReg);
         } catch (_) {}

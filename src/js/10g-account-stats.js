@@ -169,6 +169,8 @@ function openDelAcct() {
       go.disabled = inp.value.trim() !== nick;
       return;
     }
+    dirty = false;
+    acctDrop();
     try {
       await store.sb.auth.signOut();
     } catch (e) {}
@@ -228,6 +230,8 @@ function bindAccount() {
   const o = $("lout");
   if (o)
     o.onclick = async () => {
+      clearTimeout(saveTimer);
+      await flush();
       await store.sb.auth.signOut();
       closeAccount();
     };

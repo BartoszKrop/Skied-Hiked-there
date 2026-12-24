@@ -651,16 +651,7 @@ function renderSheet0() {
     }${W ? pisteTile(r) : ""}</div><div class="small wxn" style="margin:8px 2px 0;min-height:16px"><span id="wxn"></span>${sunTag(r.y, r.x, "sunt")}</div>
     ${!W && r.hikes.some(onMap) ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;flex:1;min-width:0;margin:0;padding:0 12px">Więcej informacji <span>${IC.ne}</span></a><button type="button" class="offl hkmap" style="flex:1;min-width:0;margin:0;padding:0 12px;cursor:pointer;font-family:inherit;justify-content:center;gap:6px">Mapa</button></div>` : W ? "" : `<a class="offl" target="_blank" rel="noopener" href="${href}" style="cursor:pointer;font-family:inherit;text-align:left;width:100%">Więcej informacji <span>${IC.ne}</span></a>`}
     ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>${IC.ne}</span></a>` : ""}${friendWant(r.id)}${W ? `<div id="favruns">${PSR[r.id] || ""}</div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
-    ${trvOn ? trvFoot(r, TRV.i) : ""}${
-      trvOn
-        ? trvOthers(
-            r,
-            v,
-            TRV.i,
-            hikeOrder(r).filter(k => !r.hikes[k].del)
-          )
-        : ""
-    }
+    ${trvOn ? trvFoot(r, TRV.i) : ""}${trvOn ? trvOthers(r, v, TRV.i, trvList(r, TRV.i)) : ""}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
   if (trvOn) trvFix();
   skiPass(r, v);
@@ -1263,7 +1254,7 @@ function trvUrl(r, i) {
 }
 function trvHead(r, v, i) {
   const h = r.hikes[i],
-    L = hikeOrder(r).filter(k => !r.hikes[k].del),
+    L = trvList(r, i),
     pos = L.indexOf(i),
     dfi = Math.max(0, DIFF.indexOf(h.d)),
     hgt = (h.n.match(/\((\d{3,4})\s*m\)/) || [])[1],
@@ -1336,13 +1327,15 @@ function trvFix() {
 /* pod treścią strony szlaku: mapka, profil, poprzedni / następny (pojedynczy przycisk zajmuje cały rząd) */
 function trvFoot(r, i) {
   const h = r.hikes[i],
-    L = hikeOrder(r).filter(k => !r.hikes[k].del),
+    L = trvList(r, i),
     pos = L.indexOf(i),
     prev = L[pos - 1],
     next = L[pos + 1],
     T = trasa(r, h);
   return `${onMap(h) ? `<div class="trvk trvmapw"><div id="trvmap" data-i="${i}"></div><button type="button" class="trvmapgo" onclick="openHubMap(byId[curId], ${i})">Pełna mapa ›</button></div>` : ""}${T ? trvProf(T) : ""}<div class="trvk trvnav">${prev != null ? `<button type="button" class="btn" onclick="trvOpen(curId, ${prev})"><small>← poprzedni</small><span>${esc(r.hikes[prev].n)}</span></button>` : ""}${next != null ? `<button type="button" class="btn nx" onclick="trvOpen(curId, ${next})"><small>następny →</small><span>${esc(r.hikes[next].n)}</span></button>` : ""}</div>`;
 }
+/* szlaki, po których chodzi licznik i „następny”: tak jak na karcie bez połączeń „A – B” (na stronie połączenia: same połączenia) */
+const trvList = (r, i) => hikeOrder(r).filter(k => !r.hikes[k].del && isLink(r.hikes[k]) === isLink(r.hikes[i]));
 /* „Inne szlaki tutaj”: najpierw ta sama trudność, potem reszta; klik = ich strona (karta szlaku jest wyżej, ta lista na samym dole arkusza) */
 function trvOthers(r, v, i, L) {
   const h = r.hikes[i],
@@ -1828,7 +1821,7 @@ function sheetSwipe() {
     neighbour = dir => {
       const r = TRV && byId[TRV.id];
       if (!r) return null;
-      const L = hikeOrder(r).filter(k => !r.hikes[k].del),
+      const L = trvList(r, TRV.i),
         k = L[L.indexOf(TRV.i) + dir];
       return k == null ? null : k;
     },

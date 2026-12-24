@@ -163,7 +163,7 @@ function saveLocal() {
     localStorage.setItem("skibeen.routes", JSON.stringify(ROUTES));
   } catch (e) {}
 }
-function wipeLocal() {
+function wipeLocal(frd) {
   try {
     localStorage.removeItem(LS);
     localStorage.removeItem(LSH);
@@ -172,7 +172,8 @@ function wipeLocal() {
     localStorage.removeItem("skibeen.tcov");
     localStorage.removeItem("skibeen.runs");
     localStorage.removeItem("skibeen.routes");
-    localStorage.removeItem("sht-frd");
+    localStorage.removeItem("skibeen.favr");
+    if (!frd) localStorage.removeItem("sht-frd"); // frd = zostaw kopię danych obserwowanych (to samo konto)
   } catch (e) {}
 }
 function setSaveState(t) {
@@ -194,6 +195,7 @@ function scheduleSave() {
   } catch (e) {} /* własna akcja: domyślne „moje" (mineDefault) nie może się potem włączyć samo i ukryć reszty */
   saveLocal();
   dirty = true;
+  acctKeep();
   if (store.mode !== "db" && store.mode !== "sb") {
     setSaveState("zapis: ta przeglądarka");
     return;
@@ -209,36 +211,21 @@ async function flush() {
     return;
   }
   if (!dirty || !(store.ref || store.mode === "sb")) return;
+  if (store.mode === "sb" && !SY.att) return acctLater(); // jeszcze bez połączenia z kontem: zmiany czekają w kopii
   writing = true;
   dirty = false;
   if (store.mode === "sb") {
     try {
-      const r = await store.sb
-        .from("profiles")
-        .upsert({
-          user_id: store.uid,
-          data: {
-            visits: wVisits,
-            hvisits: sVisits,
-            friends: store.friends || [],
-            trips: TRIPS,
-            packs: PACKS,
-            tcov: TCOV,
-            routes: ROUTES,
-            runs: RUNS,
-            favr: FAVR
-          },
-          updated_at: new Date().toISOString()
-        })
-        .select("updated_at")
-        .single();
-      if (r.error) throw r.error;
-      store.rev = r.data.updated_at;
+      await acctPush();
       setSaveState("zapisano ✓ · konto");
     } catch (e) {
       dirty = true;
-      setSaveState("błąd zapisu, spróbuję ponownie");
-      setTimeout(flush, 8000);
+      setSaveState(navigator.onLine ? "błąd zapisu, spróbuję ponownie" : ""); // bez sieci to nie błąd: zmiany czekają w kopii
+      writing = false;
+      acctKeep();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(flush, 8000);
+      return;
     }
   } else {
     try {
@@ -249,25 +236,53 @@ async function flush() {
     }
   }
   writing = false;
-  if (dirty) flush();
+  acctKeep();
+  if (dirty && store.mode !== "sb") flush();
+  else if (dirty) saveTimer = setTimeout(flush, 700); /* zmiany z czasu wysyłki; po błędzie i tak czeka ponowienie */
 }
 const SBC = window.__SB__ || null;
 const cloneJ = o => JSON.parse(JSON.stringify(o || {}));
 async function attachUser(user) {
-  const sb = store.sb;
+  if (SY.busy) return;
+  SY.busy = true;
+  try {
+    await attachUser1(user);
+  } finally {
+    SY.busy = false;
+    acctLater();
+  }
+}
+async function attachUser1(user) {
+  const sb = store.sb,
+    copy = SY.uid === user.id ? null : acctRead();
+  if (!RO && copy && copy.uid === user.id) {
+    /* kopia z niewysłanymi zmianami sprzed wylogowania (sesja wygasła) */
+    if (copy.base) {
+      acctSet(acctNorm(copy.d));
+      SY.base = copy.base;
+      dirty = true;
+      SY.uid = user.id;
+    }
+  } else if (SY.uid && SY.uid !== user.id) {
+    acctSet(acctNorm(null));
+    SHT = [];
+    dirty = false;
+    SY.uid = null;
+  }
+  const known = SY.uid === user.id;
   store.uid = user.id;
   store.authed = true;
   store.email = user.email || "";
   const um = user.user_metadata || {};
   store.name = um.nick || um.full_name || um.name || "";
-  setSaveState("synchronizuję…");
+  if (!known) setSaveState("synchronizuję…");
   try {
     const r = await sb.from("profiles").select("data,updated_at,username,is_public,show_notes").eq("user_id", user.id).maybeSingle();
     if (r.error) throw r.error;
     const rd = (r.data && r.data.data) || {},
       rv = migrate(cloneJ(rd.visits)),
       rh = migrate(cloneJ(rd.hvisits));
-    store.friends = Array.isArray(rd.friends) ? rd.friends : [];
+    if (!known) store.friends = Array.isArray(rd.friends) ? rd.friends : [];
     store.prof = {
       username: (r.data && r.data.username) || "",
       is_public: !(r.data && r.data.is_public === false),
@@ -305,21 +320,30 @@ async function attachUser(user) {
       return;
     }
     const empty = !Object.keys(rv).length && !Object.keys(rh).length; // pierwsze logowanie: dane gościa przechodzą na konto; potem konto jest jedynym źródłem
-    if (!empty) {
+    if (known) {
+      /* dane z kopii: bez zmian na urządzeniu bierzemy stan z bazy, ze zmianami scalamy */
+      const t = acctNorm(rd);
+      acctSet(dirty && r.data ? acctNorm(merge3(SY.base || acctNorm(null), JSON.parse(JSON.stringify(acctData())), t)) : r.data ? t : acctNorm(acctData()));
+    } else if (!empty) {
       wVisits = rv;
       sVisits = rh;
     }
-    if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips;
-    if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs;
-    if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
-    if (rd.routes) ROUTES = Object.assign({}, ROUTES, rd.routes);
-    if (rd.runs) RUNS = Object.assign({}, RUNS, rd.runs);
-    if (rd.favr) FAVR = Object.assign({}, FAVR, rd.favr);
+    if (!known) {
+      if (Array.isArray(rd.trips) && (rd.trips.length || !TRIPS.length)) TRIPS = rd.trips;
+      if (Array.isArray(rd.packs) && (rd.packs.length || !PACKS.length)) PACKS = rd.packs;
+      if (rd.tcov && typeof rd.tcov === "object") TCOV = Object.assign({}, TCOV, rd.tcov);
+      if (rd.routes) ROUTES = Object.assign({}, ROUTES, rd.routes);
+      if (rd.runs) RUNS = Object.assign({}, RUNS, rd.runs);
+      if (rd.favr) FAVR = Object.assign({}, FAVR, rd.favr);
+    }
     syncVisits();
     store.mode = "sb";
+    SY.uid = user.id;
+    SY.att = true;
+    SY.base = acctNorm(rd);
     authPending = false;
-    showAll = autoAll();
-    wipeLocal();
+    if (!known) showAll = autoAll();
+    wipeLocal(true);
     store.rev = r.data ? r.data.updated_at : "";
     dirty = true;
     await flush();
@@ -345,6 +369,7 @@ async function attachUser(user) {
     socRealtime();
     oauthNick(user);
   } catch (e) {
+    if (known && !RO) return setSaveState(""); /* brak sieci: działamy na kopii, acctLater spróbuje znowu */
     authReady();
     store.mode = "local";
     setSaveState("zalogowano, ale sync nie działa: " + String((e && (e.message || e.code)) || e).slice(0, 90));
@@ -362,6 +387,8 @@ function attachDone() {
 }
 async function refreshSb() {
   if (store.mode !== "sb") return;
+  if (!SY.att) await acctRetry();
+  if (!SY.att) return setSaveState("nie udało się odświeżyć: brak połączenia");
   const b = $("rfsh");
   if (b) b.disabled = true;
   setSaveState("odświeżam…");
@@ -372,6 +399,7 @@ async function refreshSb() {
       let n = 0;
       while (writing && n++ < 20) await new Promise(r => setTimeout(r, 200));
       await flush();
+      if (dirty) throw new Error("zmiany czekają na wysłanie");
     }
     const r = await store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid).maybeSingle();
     if (r.error) throw r.error;
@@ -388,6 +416,8 @@ async function refreshSb() {
       if (rd.favr) FAVR = rd.favr;
       syncVisits();
       store.rev = r.data.updated_at;
+      SY.base = acctNorm(rd);
+      acctKeep();
       closeSheet();
       renderAll();
     }
@@ -400,7 +430,7 @@ async function refreshSb() {
   if (b) b.disabled = false;
 }
 async function pullSb() {
-  if (RO || store.mode !== "sb" || dirty || writing || curId) return;
+  if (RO || store.mode !== "sb" || !SY.att || dirty || writing || curId) return;
   try {
     const r = await store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid).maybeSingle();
     if (r.error || !r.data || r.data.updated_at === store.rev) return;
@@ -415,6 +445,8 @@ async function pullSb() {
     if (rd.favr) FAVR = rd.favr;
     syncVisits();
     store.rev = r.data.updated_at;
+    SY.base = acctNorm(rd);
+    acctKeep();
     renderAll();
     setSaveState("zapisano ✓ · konto");
   } catch (e) {}
@@ -843,9 +875,10 @@ const openProfile = u => {
 };
 async function initSb() {
   if (!RO) loadLocal();
-  renderAll();
   const sb = window.supabase.createClient(SBC.url, SBC.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   store = { mode: "local", sb, uid: null, email: "", name: "", rev: "" };
+  acctBoot();
+  renderAll();
   setSaveState("zapis: ta przeglądarka");
   updateAcct();
   $("acct").onclick = openAccount;
@@ -877,9 +910,17 @@ async function initSb() {
     if (ev === "PASSWORD_RECOVERY") {
       setTimeout(openRecovery, 300);
     }
-    if (ses && ses.user && store.uid !== ses.user.id) setTimeout(() => attachUser(ses.user), 0);
+    if (ses && ses.user && (store.uid !== ses.user.id || (SY.uid && !SY.att))) setTimeout(() => attachUser(ses.user), 0);
     else if (!ses) authReady();
+    /* bez sieci sesja potrafi przyjść pusta, choć nikt się nie wylogował: zostają dane z kopii */
+    if (!ses && ev !== "SIGNED_OUT" && SY.uid && !SY.att && Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) return acctLater();
     if (!ses && !RO && (store.mode === "sb" || store.authed)) {
+      if (!dirty) acctDrop(); // niewysłane zmiany czekają na ponowne zalogowanie tego samego konta
+      SY.uid = SY.base = null;
+      SY.att = dirty = false;
+      clearTimeout(SY.tm);
+      SHT = [];
+      acctSet(acctNorm(null));
       store.mode = "local";
       store.authed = false;
       store.uid = null;

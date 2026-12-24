@@ -10,17 +10,17 @@ let ML = null,
 try {
   mlOn = localStorage.getItem("skibeen.ml") !== "0";
 } catch (e) {}
-const ML_SRC = window.__MLSRC || "https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/";
+const ML_SRC = "lib/maplibre-gl-5.24.2"; // własna kopia (lib/): stała wersja, z cache service workera działa bez sieci
 function mlLoad() {
   if (window.maplibregl) return Promise.resolve();
   if (mlLoad._p) return mlLoad._p;
   mlLoad._p = new Promise((res, rej) => {
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = ML_SRC + "maplibre-gl.css";
+    l.href = ML_SRC + ".css";
     document.head.append(l);
     const sc = document.createElement("script");
-    sc.src = ML_SRC + "maplibre-gl.js";
+    sc.src = ML_SRC + ".js";
     sc.onload = res;
     sc.onerror = () => {
       mlLoad._p = null;
@@ -277,6 +277,14 @@ async function mlStyle() {
     ]
   };
 }
+/* w czasie ruchu mapy: nagłówek stoi, a przyciski na mapie bez rozmycia tła (liczone od nowa w każdej klatce, najdroższe na telefonie) */
+function mlMoving(on) {
+  fxHold(on);
+  clearTimeout(mlMoving.t);
+  const set = v => [$("mapwrap"), $("fabx")].forEach(e => e && e.classList.toggle("mvg", v));
+  if (on) set(true);
+  else mlMoving.t = setTimeout(set, 180, false);
+}
 const mlEmpty = () => ({ type: "FeatureCollection", features: [] });
 function mlData(noHeavy) {
   if (!ML || !ML.getSource("pm")) return;
@@ -527,10 +535,10 @@ async function mlStart() {
   ML.on("load", mlEnsure);
   ML.on("styledata", mlEnsure);
   ML.on("idle", mlEnsure);
-  ML.on("sourcedata", mlEnsure);
+  ML.on("sourcedata", () => mlEnsure._ok !== ML.style && mlEnsure()); // setki zdarzeń przy kafelkach: tylko dopóki nowy styl nie ma naszych warstw
   ML.on("moveend", mlEnsure);
-  ML.on("movestart", () => fxHold(true));
-  ML.on("moveend", () => fxHold(false));
+  ML.on("movestart", () => mlMoving(true));
+  ML.on("moveend", () => mlMoving(false));
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
   ML.on("moveend", m3Chip);
@@ -651,15 +659,30 @@ function mlRaise() {
     ML_TOP.forEach(id => ML.getLayer(id) && ML.moveLayer(id));
   } catch (e) {}
 }
+/* nasze ok. 30 warstw i źródeł jest stałe i sprawdzone: przy podmianie stylu dokładamy je bez walidacji MapLibre. Zwraca funkcję przywracającą */
+function mlQuick() {
+  const st = ML.style;
+  if (!st || typeof st.addLayer !== "function" || typeof st.addSource !== "function" || typeof ML._update !== "function") return () => {};
+  ML.addLayer = (l, before) => (st.addLayer(l, before, { validate: false }), ML._update(true));
+  ML.addSource = (id, s) => (st.addSource(id, s, { validate: false }), ML._update(true));
+  return () => {
+    delete ML.addLayer;
+    delete ML.addSource;
+  };
+}
 function mlEnsure() {
   /* isStyleLoaded() bywa false, dopóki płyną kafelki, a styledata potem już nie wraca – kropki znikały. Dlatego próbujemy wprost i łapiemy błąd "Style is not done loading". */
   if (!ML || mlEnsure._b) return;
   try {
-    if (ML.getSource("pm") && ML.getLayer("pm-p") && ML.getLayer("pu-p")) return mlRaise();
+    if (ML.getSource("pm") && ML.getLayer("pm-p") && ML.getLayer("pu-p")) {
+      mlEnsure._ok = ML.style;
+      return mlRaise();
+    }
   } catch (e) {
     return;
   }
   mlEnsure._b = 1;
+  const own = mlQuick();
   try {
     [
       "pm-l",
@@ -718,6 +741,7 @@ function mlEnsure() {
       });
     } catch (e2) {}
   } finally {
+    own();
     mlEnsure._b = 0;
   }
 }
@@ -738,7 +762,7 @@ function mlTheme() {
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
-    const swap = () => ML && ML.setStyle(st, { diff: false });
+    const swap = () => ML && ML.setStyle(st, { diff: false, validate: false });
     if (was !== mlDet.on) {
       mlDet.fly = mlDet.on && MODE === "s";
       mlVeil(swap);
