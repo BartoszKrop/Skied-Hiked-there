@@ -12,12 +12,12 @@ function m3Cfg(r) {
   return m3Box(pmBox(miniCore(L), r), m3Dir(r));
 }
 function m3Box(b, dir) {
-  const w = Math.max(0.09, (b[1][0] - b[0][0]) * 0.6),
-    h = Math.max(0.06, (b[1][1] - b[0][1]) * 0.6);
+  const w = Math.max(0.09, (b[1][0] - b[0][0]) * 1.2),
+    h = Math.max(0.06, (b[1][1] - b[0][1]) * 1.2);
   return {
     c: [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2],
     b: dir,
-    z: Math.max(10.2, Math.min(13, Math.log2(150 / Math.max(b[1][0] - b[0][0], (b[1][1] - b[0][1]) * 1.5)))),
+    z: Math.max(9.5, Math.min(13, Math.log2(150 / Math.max(b[1][0] - b[0][0], (b[1][1] - b[0][1]) * 1.5)))),
     box: [b[0][0] - w, b[0][1] - h, b[1][0] + w, b[1][1] + h]
   };
 }
@@ -93,7 +93,7 @@ function m3Style(st, y, wys = 1.25) {
     W = MODE === "w",
     H = W
       ? light
-        ? ["#c9d9d6", "#d6e3e2", "#e6eef4", "#f3f7fb", "#ffffff", "#ffffff"]
+        ? ["#dce8e4", "#e6eeee", "#f0f5f9", "#f9fbfd", "#ffffff", "#ffffff"]
         : ["#15233a", "#1a2b45", "#293c5a", "#394e6f", "#4f6688", "#6a81a2"]
       : light
         ? ["#b9c98f", "#93b06f", "#a9b87f", "#c9bd97", "#b9b0a2", "#d9d6d0"]
@@ -103,8 +103,8 @@ function m3Style(st, y, wys = 1.25) {
     type: "hillshade",
     source: "dem3",
     paint: {
-      "hillshade-exaggeration": 0.75,
-      "hillshade-shadow-color": light ? (W ? "#46618a" : "#4b4335") : "#000",
+      "hillshade-exaggeration": W && light ? 0.5 : 0.75,
+      "hillshade-shadow-color": light ? (W ? "#5f82b0" : "#4b4335") : "#000",
       "hillshade-highlight-color": light ? "#fff" : W ? "#9db4d3" : "#8f8a7c",
       "hillshade-accent-color": "rgba(0,0,0,0)"
     }
@@ -114,7 +114,7 @@ function m3Style(st, y, wys = 1.25) {
     type: "color-relief",
     source: "dem3",
     paint: {
-      "color-relief-opacity": 0.8,
+      "color-relief-opacity": W ? 0.92 : 0.8,
       "color-relief-color": ["interpolate", ["linear"], ["elevation"], ...[0.45, 0.77, 1, 1.16, 1.32, 1.61].flatMap((e, i) => [e * las, H[i]])]
     }
   });
@@ -157,21 +157,22 @@ function m3Up(F, r) {
   });
   return !n || Math.hypot(x, y) < n * 0.15 ? 0 : (Math.atan2(x, y) * 180) / Math.PI;
 }
-/* pochylona mapa: oddala, aż wszystkie punkty zmieszczą się w widocznym polu */
+/* pochylona mapa: wszystkie punkty na środku i możliwie duże w widocznym polu */
 function m3Fit(map, L, pad) {
-  const w = map.getContainer().clientWidth,
-    h = map.getContainer().clientHeight;
-  if (!w || !h) return;
-  map.jumpTo({ zoom: map.getZoom() + 0.6 }); // z zapasem, pętla cofa do pierwszego ujęcia ze wszystkimi punktami
-  for (let i = 0; i < 20; i++) {
+  const w = map.getContainer().clientWidth - pad.left - pad.right,
+    h = map.getContainer().clientHeight - pad.top - pad.bottom;
+  if (w < 40 || h < 40) return;
+  for (let i = 0; i < 14; i++) {
     const P = L.map(p => map.project(p)),
       X = P.map(p => p.x),
       Y = P.map(p => p.y),
-      out = Math.min(...X) < pad.left || Math.max(...X) > w - pad.right || Math.min(...Y) < pad.top || Math.max(...Y) > h - pad.bottom;
-    if (!out) return;
-    /* najpierw wyśrodkowanie, potem oddalenie */
-    map.panBy([(Math.min(...X) + Math.max(...X) - w) / 2, (Math.min(...Y) + Math.max(...Y) - (h + pad.top - pad.bottom)) / 2], { duration: 0 });
-    map.jumpTo({ zoom: map.getZoom() - 0.12 });
+      [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+      dx = (x0 + x1 - w) / 2 - pad.left,
+      dy = (y0 + y1 - h) / 2 - pad.top,
+      z = -Math.log2(Math.max((x1 - x0) / w, (y1 - y0) / h, 0.02));
+    if (Math.abs(dx) + Math.abs(dy) < 4 && Math.abs(z) < 0.03) return;
+    map.panBy([dx, dy], { duration: 0 });
+    map.jumpTo({ zoom: Math.min(13.2, map.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
   }
 }
 async function open3d(r, hi = null) {
@@ -179,7 +180,8 @@ async function open3d(r, hi = null) {
     pt = !W && hi !== null && r.hikes[hi] && r.hikes[hi].ll, // otwarte z karty punktu: kamera patrzy na niego
     ov = ovBox();
   m3Drop();
-  ov.innerHTML = `<div class="card hmc m3c"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)} 3D</h3><div class="hmmap m3map"></div></div>`;
+  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(r.n)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button></div>`;
+  ov.classList.add("full");
   $("hmx").onclick = () => closeAccount();
   const box = ov.querySelector(".m3map"),
     M = (M3 = { map: null });
@@ -206,19 +208,25 @@ async function open3d(r, hi = null) {
       center: pt || o.c,
       zoom: pt ? o.z + 1 : o.z,
       bearing: o.b,
-      pitch: 68,
-      maxPitch: 75,
-      minZoom: 10,
+      pitch: 60,
+      maxPitch: 80,
+      minZoom: 9,
       maxZoom: 15,
       maxBounds: o.box,
       pixelRatio: Math.min(devicePixelRatio || 1, 1.5), // ostrzej niepotrzebnie grzeje telefon
       attributionControl: { compact: true }
     }));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-    let pop = null;
+    let pop = null,
+      ruch = false;
+    ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, () => (ruch = true)));
+    /* cały ośrodek w kadrze; po wczytaniu wysokości jeszcze raz, chyba że ktoś już ruszył mapę */
+    const fit = () => M3 === M && !pt && !ruch && m3Fit(map, D.p, { top: 110, bottom: 60, left: 18, right: 18 });
     map.on("style.load", () => {
+      fit();
+      map.once("idle", fit);
       if (W) {
-        pmWinter(map, r, D);
+        pmWinter(map, r, D, true);
         return pmFav(map);
       }
       pmSummer(map, r, D);

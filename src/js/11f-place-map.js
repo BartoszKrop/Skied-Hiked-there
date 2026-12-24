@@ -436,10 +436,40 @@ function pmBox(L, r) {
     [c[0] + w, c[1] + h]
   ];
 }
+/* największy zwarty obszar tras (przerwa do ok. 2 km): odległa grupka dopisana do ośrodka nie psuje kadru */
+function pmBlok(F) {
+  const G = new Map();
+  F.forEach((f, i) =>
+    f.geometry.coordinates.forEach(p => {
+      const k = Math.floor(p[0] / 0.014) + "_" + Math.floor(p[1] / 0.01);
+      (G.get(k) || G.set(k, new Set()).get(k)).add(i);
+    })
+  );
+  const seen = new Set();
+  let best = new Set();
+  for (const k0 of G.keys()) {
+    if (seen.has(k0)) continue;
+    const q = [k0],
+      S = new Set();
+    seen.add(k0);
+    while (q.length) {
+      const k = q.pop(),
+        [x, y] = k.split("_").map(Number);
+      G.get(k).forEach(i => S.add(i));
+      for (let a = -1; a < 2; a++)
+        for (let b = -1; b < 2; b++) {
+          const n = x + a + "_" + (y + b);
+          if (G.has(n) && !seen.has(n)) (seen.add(n), q.push(n));
+        }
+    }
+    if (S.size > best.size) best = S;
+  }
+  return best.size >= F.length * 0.45 ? F.filter((f, i) => best.has(i)) : F;
+}
 async function pmRuns(r) {
   const F = await psNear(r),
     own = F.filter(f => f.properties.k && f.properties.k.startsWith(r.id.slice(0, 8) + "|")),
-    loc = own.length ? own : F.filter(f => Math.hypot((f.geometry.coordinates[0][0] - r.x) * 0.7, f.geometry.coordinates[0][1] - r.y) < 0.03),
+    loc = pmBlok(own.length ? own : F.filter(f => Math.hypot((f.geometry.coordinates[0][0] - r.x) * 0.7, f.geometry.coordinates[0][1] - r.y) < 0.03)),
     b = pmBox(
       loc.flatMap(f => f.geometry.coordinates),
       r
@@ -467,7 +497,7 @@ function pmLine(map, id, src, color, width, filter, extra) {
     pmTop(map)
   );
 }
-function pmWinter(map, r, D) {
+function pmWinter(map, r, D, big) {
   map.addSource("ps", { type: "geojson", data: { type: "FeatureCollection", features: D.f }, tolerance: 0.6 });
   const run = ["==", ["get", "t"], "r"];
   pmLine(map, "pl", "ps", "#5b6880", pmW(0.6, 1.6), ["==", ["get", "t"], "l"]);
@@ -476,6 +506,76 @@ function pmWinter(map, r, D) {
   pmLine(map, "pfc", "ps", "#ffffff", pmW(5, 12), psKeyFilter([]));
   pmLine(map, "pf", "ps", PM_COL, pmW(3.2, 8), psKeyFilter([]));
   if (!D.f.length) pmDot(map, r);
+  else pmNums(map, D, big);
+}
+/* numer trasy w kółku w jej kolorze, raz na trasę (środek najdłuższego odcinka, dłuższe trasy mają pierwszeństwo); bez numeru: w dużym oknie nazwa */
+const pmNum = p => p.num || ((p.n || "").match(/^\[?(\d{1,3}[a-z]?)(?=[\]\s,./-]|$)/i) || [])[1] || "";
+function pmNums(map, D, big) {
+  const best = new Map();
+  D.f.forEach(f => {
+    const p = f.properties,
+      c = f.geometry.coordinates;
+    if (p.t !== "r") return;
+    const n = pmNum(p),
+      m = n ? "" : psName(p);
+    if (!n && !(big && m)) return;
+    let L = 0;
+    const d = c.map((q, i) => (i ? (L += Math.hypot((q[0] - c[i - 1][0]) * 0.7, q[1] - c[i - 1][1])) : 0)),
+      k = (p.k ? p.k.split("|")[0] : Math.round(c[0][0] * 20) + "," + Math.round(c[0][1] * 20)) + "|" + (n || m) + "|" + p.c;
+    if (best.has(k) && best.get(k).properties.l >= L) return;
+    const i = Math.max(
+        1,
+        d.findIndex(x => x >= L / 2)
+      ),
+      u = (L / 2 - d[i - 1]) / (d[i] - d[i - 1] || 1),
+      a = c[i - 1],
+      b = c[i] || a;
+    best.set(k, {
+      type: "Feature",
+      properties: { n, m, c: p.c, l: L },
+      geometry: { type: "Point", coordinates: [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u] }
+    });
+  });
+  ["#2fae66", "#2b72e0", "#e0392f", "#1c2430", "#8a93a3"].forEach((c, i) => {
+    const g = document.createElement("canvas").getContext("2d");
+    g.canvas.width = g.canvas.height = 54;
+    g.arc(27, 27, 24, 0, 2 * Math.PI);
+    g.fillStyle = c;
+    g.fill();
+    g.lineWidth = 4;
+    g.strokeStyle = "#fff";
+    g.stroke();
+    map.addImage("no" + i, g.getImageData(0, 0, 54, 54), { pixelRatio: 3 });
+  });
+  map.addSource("nr", { type: "geojson", data: { type: "FeatureCollection", features: [...best.values()] } });
+  const light = document.body.classList.contains("light"),
+    sort = { "symbol-sort-key": ["-", 0, ["get", "l"]] };
+  map.addLayer({
+    id: "nm",
+    type: "symbol",
+    source: "nr",
+    minzoom: 11.3,
+    filter: ["==", ["get", "n"], ""],
+    layout: { ...sort, "text-field": ["get", "m"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-max-width": 8, "text-padding": 6 },
+    paint: { "text-color": light ? "#14223f" : "#e8f0ff", "text-halo-color": light ? "#ffffff" : "#0b1526", "text-halo-width": 1.6 }
+  });
+  map.addLayer({
+    id: "no",
+    type: "symbol",
+    source: "nr",
+    minzoom: 9.4,
+    filter: ["!=", ["get", "n"], ""],
+    layout: {
+      ...sort,
+      "icon-image": ["match", ["get", "c"], 0, "no0", 1, "no1", 2, "no2", 3, "no3", "no4"],
+      "icon-size": big ? 1.1 : 0.85,
+      "icon-padding": big ? 3 : 1,
+      "text-field": ["get", "n"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": big ? 10.5 : 8
+    },
+    paint: { "text-color": "#ffffff" }
+  });
 }
 function pmDot(map, r) {
   map.addSource("me", { type: "geojson", data: { type: "Point", coordinates: [r.x, r.y] } });
