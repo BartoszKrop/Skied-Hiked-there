@@ -4,7 +4,7 @@ let SHT = [],
   shBusy = false;
 const meName = () => TOURME || String((store.prof && store.prof.username) || "").toLowerCase();
 const newTripId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const allTrips = () => [...SHT, ...TRIPS, ...(TOURDEMO ? [TOURDEMO] : [])];
+const allTrips = () => [...SHT.filter(x => !TDEL.has(x.id)), ...TRIPS, ...(TOURDEMO ? [TOURDEMO] : [])];
 const shData = t => ({
   name: t.name || "",
   from: t.from || "",

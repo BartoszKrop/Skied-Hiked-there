@@ -982,37 +982,7 @@ function renderTrips() {
     if (sb) sb.onclick = () => openTripShare(t);
   }
   $("tdelall").lastChild.textContent = t.shared && t.owner !== store.uid ? "Opuść wyjazd" : "Usuń cały wyjazd";
-  $("tdelall").onclick = async () => {
-    if (
-      !(await appCode(
-        (t.shared && t.owner !== store.uid ? "Opuścić wyjazd „" : "Usunąć cały wyjazd „") +
-          (t.name || "") +
-          "”?" +
-          (t.shared && t.owner === store.uid ? " Zniknie też u uczestników." : ""),
-        "12345"
-      ))
-    )
-      return;
-    if (t.shared) {
-      try {
-        const r =
-          t.owner === store.uid
-            ? await store.sb.from("shared_trips").delete().eq("id", t.id)
-            : await store.sb
-                .from("shared_trips")
-                .update({ members: (t.members || []).filter(m => m !== meName()) })
-                .eq("id", t.id);
-        if (r && r.error) throw r.error;
-        SHT = SHT.filter(x => x !== t);
-      } catch (e) {
-        alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
-        return;
-      }
-    } else TRIPS = TRIPS.filter(x => x !== t);
-    tripOpen = null;
-    tripSave();
-    renderTrips();
-  };
+  $("tdelall").onclick = () => tripDelete(t);
   bindTripDrag(box, t, rr);
   /* pogoda */
   box.querySelectorAll(".twx").forEach(el => tripWx(el, t));

@@ -35,6 +35,14 @@ function tripArt(t, el) {
     h = a.clientHeight || 220,
     z = 220 / h, // mała okładka to ten sam rysunek w pomniejszeniu
     o = { m, p, W: Math.max(300, Math.round((a.clientWidth || innerWidth) * z)), H: 220, seed: okHash(t.id) + 11 };
+  const ws = wschodDni(t);
+  if (ws !== null) {
+    a.innerHTML = wschodSvg(ws, m, o.W);
+    el.style.setProperty("--ov", WSCH[m].top[ws]);
+    el.classList.toggle("dk", ws < 4);
+    el.classList.add("sc");
+    return;
+  }
   a.innerHTML = k ? okSvg(k, o) : granDni(okDni(t), { W: o.W, H: 220, top: 104, seed: o.seed, pora: p });
   const P = NIEBO[m][p];
   el.style.setProperty("--ov", P.sky[0]);

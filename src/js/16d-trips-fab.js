@@ -1017,7 +1017,11 @@ function openTripShare(t) {
       ${link ? `<button class="btn pri" id="tmlink">${IC.link} ${navigator.share ? "Wyślij link zaproszenia" : "Skopiuj link zaproszenia"}</button>` : ""}
       ${owner ? `<div class="odh">Zaproś po nazwie użytkownika</div><div class="tmadd"><input id="tmu" class="lin" placeholder="np. kropek" autocapitalize="off"><button class="btn${link ? "" : " pri"}" id="tmadd">Zaproś</button></div>${fr.length ? `<div class="odh">Obserwowani</div><div class="tmfr">${fr.map(f => `<button type="button" class="tmq" data-u="${esc(f)}">${av(f)}<span>@${esc(f)}</span><i>+</i></button>`).join("")}</div>` : ""}` : ""}
       <div class="small" id="tmm">${esc(msg || "")}</div><button class="btn" id="lclose">Zamknij</button></div>`;
-    ovCover(t);
+    ovEkipa(
+      t,
+      [(t.shared ? t.owner_name : meName()) || "ty", ...members],
+      pend.map(x => String(x.to_name))
+    );
     $("lclose").onclick = () => {
       closeAccount();
       renderTrips();

@@ -70,6 +70,13 @@
 ## Okna (`.okw`, `ovDress` w `10d`)
 - Decyzja właściciela (24.12): okna mają wyglądać jak reszta aplikacji, nie jak domyślne formularze. Tytuł `--fd` 800, ✕ w rogu; okna należące do wyjazdu (uczestnicy, dzień, edycja, do kupienia) mają na górze jego okładkę (`ovCover(t)`), w edycji zmienia się od razu przy wyborze; poza tym bez gór w tle; dolnego „Zamknij”/„Anuluj” nie ma (nowy przycisk tego typu: dopisz jego id do `OV_X`, a `ovDress` go schowa i podepnie pod ✕). Podpisy pól zwykłym pismem, bez wersalików; osoby z kolorowym awatarem, bez zdań tłumaczących oczywiste.
 
+## Rysunki w wyjazdach (`05d-sceny-okien.js`, wybór właściciela 24.12)
+- Uczestnicy: gondole zimą, ekipa na grani latem (`ovEkipa`); zaproszeni bez odpowiedzi mają przerywane kółko, pełna lista jest pod rysunkiem.
+- Ostatnie 7 dni przed wyjazdem: na okładce wschodzi słońce (`wschodDni`, `wschodSvg`), tylko gdy nikt nie wybrał sceny ani pory.
+- Puste Plany: puste krzesełko (zima) i namiot (lato), `pusteHtml`.
+- Usunięcie i opuszczenie wyjazdu **bez pytania i bez kodu**: pasek `#tdelbar` z „Cofnij” przez 8 s (`tripDelete`). Wspólny wyjazd jest do tego czasu tylko ukryty (`TDEL`), z serwera znika po czasie albo gdy aplikacja idzie w tło.
+- Odrzucone (nie proponować ponownie): drogowskazy i kafle przy dodawaniu do dnia, pieczątka/bramka/naklejki przy „Byłem”, inne skale ocen, paszport/kask/kamyki. Rysunki mają być spokojne, „nie dla 5-latków”.
+
 ## Rozwijane panele, menu i listy wyboru (v907, zagęszczone w v929)
 - **Decyzja właściciela: to, co pojawia się dopiero po stuknięciu (rozwinięcia, menu, okna), jest gęste i lekkie.** Wysokości tylko ze zmiennych na początku `src/app.css`: wiersz działania `--gr` 38 px, pole i przycisk obok niego `--gf` 34, mały przycisk `--gb` 32, główny przycisk okna `--gp` 40; ikony 16–18, dopełnienia paneli 8–12, rogi paneli `--r2`, pól i przycisków `--r1`. Wiersze menu nie mają powiększonego pola dotyku (sąsiad jest zaraz obok), groźne działanie ma nad sobą 4 px odstępu. Elementów widocznych od razu to nie dotyczy.
 - Tekst wpisywany w pola ma `--tin` 16 px (jedyny rozmiar poza skalą), podpowiedź w polu 15: poniżej 16 Safari na iPhonie przybliża ekran. Drugim zabezpieczeniem jest `maximum-scale=1` w `src/index.html`; nie usuwaj go.

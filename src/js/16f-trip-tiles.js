@@ -67,7 +67,7 @@ function tripListHtml() {
     next = all.filter(x => !past.includes(x)).sort((a, b) => rank(a) - rank(b) || String(a.from || "").localeCompare(String(b.from || ""))),
     rest = next.slice(1),
     show = plAll || past.length < 5 ? past : past.slice(0, 4);
-  return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}<button type="button" class="pladd${next.length ? (rest.length % 2 ? "" : " w") : " e"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button></div><div id="plout"></div>${
+  return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}${next.length ? `<button type="button" class="pladd${rest.length % 2 ? "" : " w"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button>` : ""}</div>${next.length ? "" : pusteHtml()}<div id="plout"></div>${
     past.length
       ? `<h2 class="plh">Zakończone</h2><div class="plg">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
       : ""
