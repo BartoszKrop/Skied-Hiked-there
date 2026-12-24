@@ -110,31 +110,8 @@ function placeRate(r) {
   return k === undefined ? "" : rateHtml(T[k], hkShort(r.hikes[k]));
 }
 const hkShort = h => h.n.replace(/\s*\([^)]*\)/g, "");
-/* letni odcisk: prawdziwe położenie punktów (trójkąt = szczyt, niebieskie = jezioro, zielone = byłem) */
+/* rodzaj punktu na mapach: szczyt, jezioro, inne */
 const pkKind = h => (hikeNameHgt(h) ? "t" : h.ct === "j" ? "j" : "o");
-function pktSvg(r, hi) {
-  const all = hkList(r).filter(([h]) => !h.rt),
-    core = new Set(miniCore(all.map(([h]) => h.ll))),
-    P = all.filter(([h, i]) => core.has(h.ll) || i === hi);
-  if (P.length < 2) return "";
-  const c = Math.cos((r.y * Math.PI) / 180),
-    X = P.map(([h]) => h.ll[0] * c),
-    Y = P.map(([h]) => -h.ll[1]),
-    x0 = Math.min(...X),
-    y0 = Math.min(...Y),
-    w = Math.max(...X) - x0,
-    d = Math.max(...Y) - y0,
-    s = 150 / (Math.max(w, d) || 1);
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">${P.map(([h, i], k) => {
-    const x = (100 + (X[k] - x0 - w / 2) * s).toFixed(1),
-      y = (100 + (Y[k] - y0 - d / 2) * s).toFixed(1),
-      cl = `pk${pkKind(h)}${hkState(r.id, i) === "v" ? " pkv" : ""}`,
-      z = i === hi ? 1.7 : 1;
-    return pkKind(h) === "t"
-      ? `<path class="${cl}" d="M${x} ${y - 11 * z}l${11 * z} ${19 * z}h${-22 * z}z"/>`
-      : `<circle class="${cl}" cx="${x}" cy="${y}" r="${9 * z}"/>`;
-  }).join("")}</svg>`;
-}
 function lowDraw() {
   const r = byId[curId];
   if (!r) return;
@@ -157,14 +134,14 @@ function lowDraw() {
   const h = LOWH === null ? null : r.hikes[LOWH],
     v = visits[r.id],
     st = h ? hkState(r.id, LOWH) : v ? v.s : "",
-    key = MODE + r.id + "|" + LOWH + "|" + (MODE === "s" && v ? Object.keys(v.done || {}).join() : "");
+    key = MODE + r.id;
   if (c.dataset.k !== key) {
     c.dataset.k = key;
-    const o = c.querySelector(".lwo"),
-      p = MODE === "s" && pktSvg(r, LOWH);
-    o.innerHTML = p ? `<span class="odc">${p}</span>` : odcHtml(r);
+    /* zimą odcisk tras; latem bez obrazka (rozrzut kropek nic nie mówił) */
+    const o = c.querySelector(".lwo");
+    c.classList.toggle("noo", MODE === "s");
+    o.innerHTML = MODE === "w" ? odcHtml(r) : "";
     if (MODE === "w") odcFill(o);
-    else o.querySelectorAll("[data-odc]").forEach(e => e.removeAttribute("data-odc"));
   }
   const fr = h ? hikeWho(r, LOWH) : RO ? [] : friendsAt(r.id),
     q = h ? (RATEH[r.id] || {})[LOWH] : null,
@@ -185,6 +162,11 @@ function lowDraw() {
   }`;
   const B = (s, ic, t) => `<button type="button" data-s="${s}" class="${st === s ? "on" : ""}" aria-pressed="${st === s}">${ic} ${tr(t)}</button>`;
   c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.cal, "Planuję");
+  const old = c.querySelector(".m3b"),
+    b3 = m3Btn(r, LOWH);
+  if (old) old.remove();
+  if (b3) c.append(b3);
+  c.classList.toggle("has3", !!b3);
 }
 const CHK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 /* przeciągnięcie: w górę pełny widok, w dół zamknięcie; zwykłe stuknięcie w nagłówek też otwiera */

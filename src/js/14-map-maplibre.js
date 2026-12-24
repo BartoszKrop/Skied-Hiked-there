@@ -532,6 +532,7 @@ async function mlStart() {
   ML.on("moveend", () => fxHold(false));
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
+  ML.on("moveend", m3Chip);
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
   ML.on("moveend", () => {
     const b = ML.getBounds();

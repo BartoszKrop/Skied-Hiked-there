@@ -2,14 +2,14 @@
    Osobna mapa w oknie; po zamknięciu jest usuwana razem z pamięcią, więc zwykła mapa i start nic nie płacą. */
 const M3_ON = { "h-zakopane": { c: [20.0, 49.232], b: 180, z: 11.4, box: [19.72, 49.1, 20.28, 49.36] } };
 let M3 = null;
-function m3Btn(r) {
+function m3Btn(r, hi = null) {
   if (MODE !== "s" || !M3_ON[r.id] || !window.WebGL2RenderingContext) return null;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "m3b";
   b.textContent = "3D";
   b.setAttribute("aria-label", tr("Zobacz góry w 3D"));
-  b.onclick = () => open3d(r);
+  b.onclick = () => open3d(r, hi);
   return b;
 }
 function m3Drop() {
@@ -21,8 +21,17 @@ function m3Drop() {
     if (m.map) m.map.remove();
   } catch (e) {}
 }
-async function open3d(r) {
+/* „3D” obok lupki, gdy na dużej mapie widać takie miejsce z bliska */
+function m3Chip() {
+  const b = $("m3chip"),
+    c = ML && MODE === "s" && ML.getZoom() > 8.5 && ML.getCenter(),
+    id = c && Object.keys(M3_ON).find(k => (o => c.lng > o[0] && c.lat > o[1] && c.lng < o[2] && c.lat < o[3])(M3_ON[k].box));
+  b.hidden = !id || !window.WebGL2RenderingContext;
+  b.onclick = () => id && open3d(byIdS[id]);
+}
+async function open3d(r, hi = null) {
   const o = M3_ON[r.id],
+    pt = hi !== null && r.hikes[hi] && r.hikes[hi].ll, // otwarte z karty punktu: kamera patrzy na niego
     ov = ovBox();
   m3Drop();
   ov.innerHTML = `<div class="card hmc m3c"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)} 3D</h3><div class="hmmap m3map"></div></div>`;
@@ -82,8 +91,8 @@ async function open3d(r) {
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
-      center: o.c,
-      zoom: o.z,
+      center: pt || o.c,
+      zoom: pt ? o.z + 1 : o.z,
       bearing: o.b,
       pitch: 68,
       maxPitch: 75,

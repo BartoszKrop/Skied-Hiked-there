@@ -535,6 +535,7 @@ function setMode(m) {
   flipUI();
   try {
     if (ML) setTimeout(mlTheme, 0);
+    m3Chip();
   } catch (e) {}
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   OUTF = null;

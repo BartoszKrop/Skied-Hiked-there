@@ -1727,7 +1727,7 @@ body.lowopen .legend{opacity:0;pointer-events:none}body.lowopen #fabw{display:no
 .lwb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.lwb:empty{display:none}
 .lwb button{min-height:48px;padding:0 8px;border:1.5px solid var(--line);border-radius:var(--r2);background:none;color:var(--text);font:700 var(--t15) var(--fb);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.lwb button.on{border-color:var(--accent);background:var(--accent);color:var(--white)}body:not(.light) :is(.lwb button.on,#sheet.pl #sstat button.on){color:var(--ink)}
 .ddot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}.ddot.d0{background:var(--lv0)!important}.ddot.d1{background:var(--lv1)!important}.ddot.d2{background:var(--lv2)!important}
-.odc .pkt,.odc .pko,.odc .pkj{stroke:var(--bg2);stroke-width:2}.odc .pkt{fill:#8a6a48}.odc .pko{fill:#c3ae8c}.odc .pkj{fill:#4a9fd0}.odc .pkv{fill:#3b9a2e}
+
 
 /* ===== pełny widok ośrodka i miejsca: mapa, nazwa, treść (placeCard) ===== */
 body:not(.wide) #sheet.pl{height:100%;max-height:none;border:0;border-radius:0;background:var(--bg)}
@@ -1949,3 +1949,5 @@ body.light .rtvbtns .rtvok{color:var(--white)}
 .m3b{position:absolute;left:12px;bottom:26px;z-index:2;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass,var(--bg2));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);font:600 var(--t13) var(--fb);cursor:pointer}
 .phero:has(.minimap.off) .m3b{display:none}
 #acctov .hmc.m3c .hmmap{height:min(72vh,680px);height:min(72dvh,680px)}
+#m3chip[hidden]{display:none}#lowc .m3b{bottom:auto;left:auto;right:46px;top:26px}#lowc.has3 .lwt{padding-right:52px}
+#lowc.noo .lwo{display:none}#lowc.noo .lwh{min-height:64px}
