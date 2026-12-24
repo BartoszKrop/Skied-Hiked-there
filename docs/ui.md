@@ -109,3 +109,4 @@
 ## Staty (v897, CSS „Staty: góry sezonów, tier lista zwinięta, podium i ranking”)
 - „Moje”: góry sezonów zamiast tabeli „Sezony narciarskie”; „Rankingi”: podium z trzech szczytów, pod nim lista 4+. Jeden pełny przycisk („Pokaż na mapie”, w pustym widoku „Dodaj wizytę”). Bez emoji na kafelku ulubionego kraju.
 - Szczegóły działania: `statystyki.md`.
+- Ten sam wzorzec obejmuje okna (`#acctov>.card`, `.dlgc`), edycję wydatku, filtry, waluty, pakowanie i Ustawienia: blok „WZORZEC: gęste okna” w `app.css`.

@@ -317,7 +317,7 @@ async function outRefresh(o, first) {
     if (first) {
       const ov = $("acctov");
       if (ov)
-        ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><div class="small" style="color:#ff8a8a">Nie udało się wczytać: ${esc(String((e && e.message) || e).slice(0, 90))}</div><button class="btn" id="outx0" style="width:100%;margin-top:12px">Zamknij</button></div>`;
+        ov.innerHTML = `<div class="card" style="width:min(480px,94vw)"><div class="small" style="color:var(--redt)">Nie udało się wczytać: ${esc(String((e && e.message) || e).slice(0, 90))}</div><button class="btn" id="outx0" style="width:100%;margin-top:12px">Zamknij</button></div>`;
       const b = $("outx0");
       if (b) b.onclick = closeAccount;
     }

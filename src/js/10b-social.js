@@ -490,7 +490,7 @@ function inboxCard() {
       ? `<div class="nrow${SOC.rokNew ? " nw" : ""}" id="nrok">${nIcon("rok")}<div class="nbd"><div class="ntx">${tr("Rok temu")}: <b class="ntr">${esc(rok.names)}</b>${rok.km ? " · " + rok.km.toLocaleString(LANG) + " km" : ""}</div><div class="tm">${rok.t.split("-").reverse().join(".")}</div></div></div>`
       : "";
   return `<div class="card" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><div class="nhead"><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-    ${SOC.err ? `<div class="small" style="color:#ff8a8a">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
+    ${SOC.err ? `<div class="small" style="color:var(--redt)">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${acts.length ? `<div class="sech" style="margin-top:6px">Do zaakceptowania</div><div class="nlist">${acts.join("")}</div>` : ""}
     <div class="sech">Aktywność</div><div class="nlist">${rokRow}
     ${
@@ -682,7 +682,7 @@ function friendsCard() {
     <div class="small fhint">Publiczne konto obserwujesz od razu, prywatne po akceptacji.</div>
     <div id="fsres" class="nlist"></div>
     ${sugHtml()}`;
-  const ing = `    ${SOC.err && store.authed ? `<div class="small" style="color:#ff8a8a;margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
+  const ing = `    ${SOC.err && store.authed ? `<div class="small" style="color:var(--redt);margin-bottom:6px">Obserwowanie nie działa: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase pliki social.sql i social2.sql.</div>` : ""}
     <div class="nlist fflw">
     ${F.length ? F.map(u => fRow(u, IC.chev, pcMini(u, true), true)).join("") : fEmpty("users", "Jeszcze nikogo. Wyszukaj kogoś po nicku powyżej.")}</div>
     ${SOC.outReq.length ? `<div class="sech">Wysłane prośby</div><div class="nlist">${SOC.outReq.map(r => fRow(r.to_name, `<button class="btn sm ffr" data-u="${esc(r.to_name)}">Anuluj</button>`, "czeka na akceptację")).join("")}</div>` : ""}

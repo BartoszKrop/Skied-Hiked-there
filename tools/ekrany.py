@@ -56,7 +56,7 @@ window.supabase={createClient(){
   auth:{getSession:async()=>({data:{session:ses}}),getUser:async()=>({data:{user:ses&&ses.user}}),onAuthStateChange(f){setTimeout(()=>f("INITIAL_SESSION",ses),50);return{data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({})},storage:{from:()=>({})},functions:{invoke:async()=>({data:null,error:null})}}}};
 """
 PLACE = "(MODE=='w'?R.find(r=>r.n.includes('Madonna')):byId['h-zakopane'])"
-CLOSE = "try{closeSheet()}catch(e){}try{closeAccount()}catch(e){}document.querySelectorAll('#appdlg,.ghost,#wpick').forEach(e=>e.remove());"
+CLOSE = "try{ddClose()}catch(e){}try{closeSheet()}catch(e){}try{closeAccount()}catch(e){}document.querySelectorAll('#appdlg,.ghost,#wpick').forEach(e=>e.remove());"
 KOSZTY = "show('wyjazdy');tripOpen='t-'+MODE;TRIPS.find(t=>t.id==tripOpen).shared=true;tripTab='k';costEditId=null;renderTrips();$('v-wyjazdy').scrollTop=0;"
 S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("mapa", "show('mapa')"), ("zrodla", "show('mapa');openMapSources()"), ("filtry", "show('mapa');openMapFilters()"),
@@ -82,6 +82,14 @@ S = [  # nazwa, kod, ewentualnie tylko jeden tryb
     ("skipass", f"localStorage.setItem('skibeen.sheetview','skipass');openSheet({PLACE}.id);localStorage.removeItem('skibeen.sheetview')"), ("koszty", KOSZTY), ("koszty2", "document.querySelectorAll('.kzd').forEach(e=>e.open=true);document.querySelector('.kzx .kzm').click();$('tsn').value='Kawa';$('tsn').oninput();$('v-wyjazdy').scrollTop=600"), ("koszty3", "$('v-wyjazdy').scrollTop=1500"),
     ("koszty-edycja", KOSZTY + "document.querySelector('.kzx .kzm').click();document.querySelector('.kzo .tced')?.click()"), ("koszt", KOSZTY + "$('kadd').click()"), ("kupic", KOSZTY + "openQuickShop(TRIPS.find(t=>t.id==tripOpen))"),
     ("trasa", "rtBuild(byId['h-zakopane'],rtPool(byId['h-zakopane']).slice(0,3).map(x=>x.k))", "s"), ("trasa-widok", "rtView(byId['h-zakopane'],'',{draft:{p:rtPool(byId['h-zakopane']).slice(0,4).map(x=>x.k)}})", "s"), ("mapa-szlakow", "openHubMap(byId['h-zakopane'])", "s"),
+    ("cel-komentarze", KOSZTY.replace("tripTab='k'", "tripTab='p';cmOpen.clear()") + "TRIPS.find(t=>t.id==tripOpen).items[0].cm=[{u:'ania',t:'Weźmy ten dłuższy wariant.'},{u:'bartek',t:'Pasuje.'}];renderTrips();document.querySelector('.pday .pitb').click();$('v-wyjazdy').scrollTop=380"),
+    ("uczestnicy", "const t=TRIPS.find(t=>t.id=='t-'+MODE);t.shared=true;t.owner=store.uid;t.invite='abc';openTripShare(t)"),
+    ("wydatek-otwarty", KOSZTY + "[...document.querySelectorAll('.kzx .kzm')].pop().click();$('v-wyjazdy').scrollTop=300"),
+    ("data", "openTripEdit(TRIPS.find(t=>t.id=='t-'+MODE));setTimeout(()=>document.querySelector('#acctov .ddb').click(),300)"),
+    ("wyjscie-czat", "show('wyjscia');ovBox().innerHTML=outDetail({id:'o9',place_id:MODE=='w'?R.find(r=>r.n.includes('Madonna')).id:'h-zakopane',hike:'',day:isoDay(new Date(Date.now()+4e8)),lim:4,mine:true,owner_name:'bartek',descr:'Spokojne tempo.'},[{username:'bartek',user_id:'u1',status:'joined'},{username:'marek',user_id:'u3',status:'requested'}],'⏰ 08:30 · Parking',[{user_id:'u2',username:'ania',txt:'Biorę termos.'}],true)"),
+    ("szlak-otwarty", "show('mapa');openSheet('h-zakopane');setTimeout(()=>{document.querySelectorAll('#sheet .hkhead')[2].click();setTimeout(()=>document.querySelector('#sheet .hike.op').scrollIntoView(),300)},300)", "s"),
+    ("notatka-karty", f"show('mapa');openSheet({PLACE}.id);setTimeout(()=>document.querySelector('#sheet .nview .nedit')?.click(),300)"),
+    ("ustawienia-narzedzia", "openAccount();setTimeout(()=>document.querySelectorAll('#acctov .sh')[3].click(),200)"), ("udostepnij", "show('statystyki');openShare(MODE=='w'?'gory':'map')"),
     ("poradnik", "startTour(true)"), ("pierwsze", "wpPlaces()"), ("pierwsze-3", "wpPlaces();document.querySelectorAll('.wpi').forEach((b,i)=>i<3&&b.click())"),
 ]
 AUD = r"""()=>{const o={fs:{},br:{},tap:{},con:{},over:{},pri:[]};
