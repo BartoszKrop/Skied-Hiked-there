@@ -1593,17 +1593,21 @@ body.light #fabx{color:var(--white)}
 .fabi i{width:32px;height:32px;flex:none;border-radius:50%;background:var(--accentbg);color:var(--acctx);display:grid;place-items:center}.fabi i .ic{width:18px;height:18px}
 /* aktywny wyjazd: napis zamiast plusa */
 /* wielkości legendy mapy i na jej linii (decyzja właściciela); 44 px pola dotyku daje ::after */
-#fabx.fabact{width:auto;height:27px;min-height:27px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:5px;font:700 var(--t11)/1 var(--fb);max-width:calc(100vw - 28px);bottom:calc(var(--navh,64px) + 16px);box-shadow:0 2px 8px rgba(var(--rk),.22)}#fabw[data-k=act] #fabm{bottom:calc(var(--navh,64px) + 51px)}
-#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+#fabx.fabact{width:auto;height:27px;min-height:27px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:5px;font:600 var(--t11)/1 var(--fb);max-width:calc(100vw - 28px);bottom:calc(var(--navh,64px) + 16px)}#fabx.fabact,body.light #fabx.fabact{color:var(--text)}#fabw.open #fabx.fabact{background:var(--bg2);border-color:var(--accent)}#fabw[data-k=act] #fabm{bottom:calc(var(--navh,64px) + 51px)}
+#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);animation:actping 2.4s ease-out infinite}
+@keyframes actping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}70%,100%{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){#fabx.fabact::before{animation:none}}
 .fabt{padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font:700 var(--t15) var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body.wide:not(.wtr) #fabx.fabact{bottom:16px}body.wide:not(.wtr) #fabw[data-k=act] #fabm{bottom:51px}
 /* mapa: Lista, Filtry (i „Usuń filtry”) w rzędzie, lupka pod nimi; na szerokim ekranie lupka z lewej, reszta za nią */
 .mapchips,.mapchips2,.zoom{z-index:3}.mapchips{top:14px}.mapchips2{flex-direction:row;top:52px}
-.mapchips .btn.sm,.mapchips2 .btn.sm{height:30px;min-height:30px;padding:0 9px;font-size:var(--t13);line-height:1;border-radius:var(--r1);display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 1px 6px rgba(var(--rk),.12)}
+.mapchips .btn.sm,.mapchips2 .btn.sm{height:30px;min-height:30px;padding:0 9px;font-size:var(--t13);line-height:1;border-radius:var(--r1);display:inline-flex;align-items:center;gap:4px;font-weight:600}
+/* jedna rodzina na mapie (decyzja właściciela): Lista, Filtry, „Usuń filtry”, lupka, legenda i „Aktywny wyjazd” półprzezroczyste z rozmyciem; mniej niż 62% tła psuje kontrast napisu */
+:is(.mapchips,.mapchips2) .btn.sm,.legend,#fabx.fabact{background:rgba(var(--pn),.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 1px 3px rgba(var(--rk),.06)}
 .mapchips{gap:6px}.mapchips .btn.sm .ic,.mapchips2 .btn.sm .ic{margin:0;width:14px;height:14px}
 .mapchips2 #msbtn{width:30px;min-width:30px;padding:0;justify-content:center}
 .mapchips #mall::after{top:0;transform:translateX(-50%)} /* pole dotyku tylko w dół: nad nim podpis map */
-.mapchips #mfilt.on{color:var(--acctx);border-color:var(--accent)}
+.mapchips #mfilt.on{color:var(--acctx);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,rgba(var(--pn),.72))}
 body.wide .mapchips{left:48px}
 .legend{bottom:16px;transition:opacity .2s}
 body.shopen:not(.wide) .legend{opacity:0;pointer-events:none}

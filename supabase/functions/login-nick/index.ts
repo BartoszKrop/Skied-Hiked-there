@@ -10,7 +10,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-const DEBUG = true; // tymczasowo: dopisuje powód błędu; ustaw false po diagnozie
+const DEBUG = false; // true tylko na chwilę diagnozy: dopisuje powód błędu, więc zdradza, czy nick istnieje
 const BAD = (why = "") => out({ error_code: "invalid_credentials", msg: "Invalid login credentials", ...(DEBUG && why ? { debug: why } : {}) }, 400);
 
 Deno.serve(async (req) => {
