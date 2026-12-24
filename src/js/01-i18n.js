@@ -28,6 +28,8 @@ I18P.push(["najwyżej: ", "highest: ", "am höchsten: "], ["największy: ", "big
 /* zdania z wstawką w środku: [wzór, en, de, it]; $1 = wstawka */
 const I18R = [
   [/^Zdejmij: (.+) → (\d+)$/, "Remove: $1 → $2", "Entfernen: $1 → $2", "Rimuovi: $1 → $2"],
+  [/^ostatnio (\d{4})$/, "last $1", "zuletzt $1", "ultima $1"],
+  [/^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień) (\d{4})$/, "$1 $2", "$1 $2", "$1 $2"],
   [/^Kolor (\d+)$/, "Colour $1", "Farbe $1", "Colore $1"],
   [/^Nie ma „(.*)” w bazie\.$/, "“$1” is not in the database.", "„$1“ ist nicht in der Datenbank.", "«$1» non è nel database."],
   [/^＋ Dodaj „(.*)” jako własne$/, "＋ Add “$1” as your own", "＋ „$1“ als eigenen Eintrag hinzufügen", "＋ Aggiungi «$1» come voce tua"],
@@ -485,7 +487,7 @@ function tr(s) {
     r = core
       .split(" · ")
       .map(x => {
-        const q = T[x] !== undefined ? T[x] : trSeg(x);
+        const q = T[x] !== undefined ? T[x] : tr(x);
         return q;
       })
       .join(" · ");

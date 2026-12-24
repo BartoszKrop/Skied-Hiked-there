@@ -428,7 +428,7 @@ body.summer.light{--soft:rgba(80,50,10,.045);--softb:rgba(80,50,10,.09)}
 body.light .view .card,body.light .item{background:none}
 body.light #trips>.card,body.light #trips .tcol1>.card{background:var(--soft)}
 .fld label{text-transform:lowercase;font-family:var(--fb);font-weight:600;font-size:var(--t13);letter-spacing:0;color:var(--mute)}
-.fld label::first-letter{text-transform:uppercase}
+.fld label::first-letter{text-transform:uppercase}html[lang=de] .fld label{text-transform:none}
 
 .toolbar{padding:10px 14px 8px}
 .frowm{display:grid;grid-template-columns:.95fr 1.4fr 1fr;gap:8px;margin-top:8px}
@@ -1896,3 +1896,4 @@ body.summer .wpt{color:#2a1408}
 .tpa{flex:none;white-space:nowrap}
 .btn.hifb{display:flex;align-items:center;justify-content:center;box-sizing:border-box;position:relative;width:100%;margin-top:12px;overflow:hidden}.hifb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.hifb:focus-within{outline:2px solid var(--accent);outline-offset:2px}#v-znajomi #flog{margin-top:14px}
 .rtbtns a.btn{display:flex;align-items:center;justify-content:center;gap:6px}
+body.light .rtn:not(.ok):not(.st){color:var(--white)}body.light .rtit .rtn{color:var(--white)}
