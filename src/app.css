@@ -546,7 +546,7 @@ body.wide #sheetbg{display:none!important}
 body.wide #sheet{left:0;right:auto;width:var(--pw);top:var(--hh,120px);bottom:0;max-height:none;border-radius:0;border:0;border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(var(--rk),.08);padding:10px 18px 20px;z-index:12}
 body.wide #sheet .grab{display:none}
 body.wide #sheet .hero h2{font-size:var(--t30)}body.wide #sheet .hero .flg{width:56px;height:56px;font-size:var(--t30);border-radius:var(--r3)}body.wide #sheet .hero .meta{font-size:var(--t15)}
-body.wide .mapchips2{top:12px}
+body.wide .mapchips2{top:14px}
 /* wyjazdy na szerokim ekranie: bez mapy, treść wyśrodkowana */
 body.wide.wtr #v-mapa{display:none!important}
 body.wide.wtr :is(#v-wyjazdy,#v-wyjscia,#v-pakowanie){width:auto;right:0;border-right:0;padding-left:max(24px,calc((100% - 1640px)/2));padding-right:max(24px,calc((100% - 1640px)/2))}
@@ -665,10 +665,12 @@ body.light .szrow{background:rgba(var(--rsun2),.14);border-color:rgba(var(--rsun
 .mapfc{left:12px;top:94px}body.wide .mapfc{top:54px;left:12px}
 body.mlon #mlmap .maplibregl-ctrl-attrib{display:none!important}
 /* podpis źródeł na głównej mapie (OSM/ODbL, OpenMapTiles): prawy górny róg pod rzędem przycisków, klik = lista z linkami */
-#mattr{position:absolute;right:12px;top:64px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;padding:3px 7px;border:1px solid var(--line);border-radius:var(--r1);background:rgba(var(--pn),.85);color:var(--mute);font:var(--t11)/1.35 var(--fb);white-space:nowrap;cursor:pointer}
+/* podpis źródeł: malutki, przy samej krawędzi nad rzędem przycisków (decyzja właściciela); pole dotyku w dół, pod przyciskami (te mają wyższy z-index) */
+#mattr{position:absolute;right:4px;top:1px;z-index:2;display:flex;gap:4px;padding:0;border:0;background:none;color:var(--text);opacity:.55;font:500 9px/11px var(--fb);white-space:nowrap;cursor:pointer}
+#mattr::after{top:-1px;left:-4px;width:calc(100% + 8px);height:44px;transform:none}
 #mattr .mlonly{display:none}body.mlon #mattr .mlonly{display:block}
-@media (hover:hover) and (pointer:fine) and (min-width:700px){#mattr{right:60px}}
-body.mfs #mattr{top:calc(64px + env(safe-area-inset-top,0px))}
+
+body.mfs #mattr{top:calc(1px + env(safe-area-inset-top,0px))}
 .wxsrc{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:var(--t13);color:var(--mute)}
 .wxn .wxsrc{display:inline-block;min-height:0;padding:14px 4px;margin:-14px 0}
 .trvmapw .mmat{top:8px;bottom:auto}
@@ -1590,17 +1592,19 @@ body.light #fabx{color:var(--white)}
 .fabi:active,.fabi:hover{background:var(--accentbg)}
 .fabi i{width:32px;height:32px;flex:none;border-radius:50%;background:var(--accentbg);color:var(--acctx);display:grid;place-items:center}.fabi i .ic{width:18px;height:18px}
 /* aktywny wyjazd: napis zamiast plusa */
-#fabx.fabact{width:auto;height:44px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:9px;font:700 var(--t15) var(--fb);max-width:calc(100vw - 28px)}
-#fabx.fabact::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+/* wielkości legendy mapy i na jej linii (decyzja właściciela); 44 px pola dotyku daje ::after */
+#fabx.fabact{width:auto;height:27px;min-height:27px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:5px;font:700 var(--t11)/1 var(--fb);max-width:calc(100vw - 28px);bottom:calc(var(--navh,64px) + 16px);box-shadow:0 2px 8px rgba(var(--rk),.22)}#fabw[data-k=act] #fabm{bottom:calc(var(--navh,64px) + 51px)}
+#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
 .fabt{padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font:700 var(--t15) var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}
+body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body.wide:not(.wtr) #fabx.fabact{bottom:16px}body.wide:not(.wtr) #fabw[data-k=act] #fabm{bottom:51px}
 /* mapa: Lista, Filtry (i „Usuń filtry”) w rzędzie, lupka pod nimi; na szerokim ekranie lupka z lewej, reszta za nią */
-.mapchips2{flex-direction:row;top:60px}
-.mapchips .btn.sm,.mapchips2 .btn.sm{min-height:40px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 2px 10px rgba(var(--rk),.12)}
-.mapchips{gap:8px}.mapchips .btn.sm .ic,.mapchips2 .btn.sm .ic{margin:0;width:17px;height:17px}
-.mapchips2 #msbtn{width:42px;padding:0;justify-content:center}
+.mapchips,.mapchips2,.zoom{z-index:3}.mapchips{top:14px}.mapchips2{flex-direction:row;top:52px}
+.mapchips .btn.sm,.mapchips2 .btn.sm{height:30px;min-height:30px;padding:0 9px;font-size:var(--t13);line-height:1;border-radius:var(--r1);display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 1px 6px rgba(var(--rk),.12)}
+.mapchips{gap:6px}.mapchips .btn.sm .ic,.mapchips2 .btn.sm .ic{margin:0;width:14px;height:14px}
+.mapchips2 #msbtn{width:30px;min-width:30px;padding:0;justify-content:center}
+.mapchips #mall::after{top:0;transform:translateX(-50%)} /* pole dotyku tylko w dół: nad nim podpis map */
 .mapchips #mfilt.on{color:var(--acctx);border-color:var(--accent)}
-body.wide .mapchips{left:62px}
+body.wide .mapchips{left:48px}
 .legend{bottom:16px;transition:opacity .2s}
 body.shopen:not(.wide) .legend{opacity:0;pointer-events:none}
 /* postęp pod liczbami: grań z czterema szczytami, po jednym pod każdą liczbą */
