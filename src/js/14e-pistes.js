@@ -392,7 +392,7 @@ function psTap(pt, ll) {
     l = lift(5) || (!f && lift(11)); // wyciąg wygrywa tylko, gdy stuknięto prosto w niego albo obok nie ma trasy
   if (l) {
     if (psPop) psPop.remove();
-    psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
+    psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
       .setLngLat(ll)
       .setHTML(`<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
       .addTo(ML);
@@ -402,7 +402,7 @@ function psTap(pt, ll) {
   const p = f.properties,
     heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
   if (psPop) psPop.remove();
-  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "220px", className: "hmpop tnp psp" })
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
     .setLngLat(ll)
     .setHTML(
       `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`

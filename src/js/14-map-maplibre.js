@@ -616,6 +616,8 @@ function mlSet(v) {
 }
 /* po podmianie stylu nasze warstwy potrafiły zostać pod podkładem (np. jezioro przykrywało kropkę): przenieś je na wierzch */
 const ML_TOP = [
+  "tn-hc",
+  "tn-h",
   "ps-c",
   "ps-r",
   "ps-fc",
@@ -657,7 +659,27 @@ function mlEnsure() {
   }
   mlEnsure._b = 1;
   try {
-    ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-s", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(l => {
+    [
+      "pm-l",
+      "pm-p",
+      "pm-h",
+      "pu-l",
+      "pu-p",
+      "pm-b",
+      "pu-b",
+      "hk-b",
+      "hk-s",
+      "hk-p",
+      "ps-s",
+      "ps-l",
+      "ps-num",
+      "ps-fav",
+      "ps-fc",
+      "ps-r",
+      "ps-c",
+      "tn-hc",
+      "tn-h"
+    ].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
     ["pm", "pu", "hk", "ps"].forEach(x => {
@@ -666,11 +688,29 @@ function mlEnsure() {
     mlLayers();
   } catch (e) {
     try {
-      ["pm-l", "pm-p", "pm-h", "pu-l", "pu-p", "pm-b", "pu-b", "hk-b", "hk-s", "hk-p", "ps-s", "ps-l", "ps-num", "ps-fav", "ps-fc", "ps-r", "ps-c"].forEach(
-        l => {
-          if (ML.getLayer(l)) ML.removeLayer(l);
-        }
-      );
+      [
+        "pm-l",
+        "pm-p",
+        "pm-h",
+        "pu-l",
+        "pu-p",
+        "pm-b",
+        "pu-b",
+        "hk-b",
+        "hk-s",
+        "hk-p",
+        "ps-s",
+        "ps-l",
+        "ps-num",
+        "ps-fav",
+        "ps-fc",
+        "ps-r",
+        "ps-c",
+        "tn-hc",
+        "tn-h"
+      ].forEach(l => {
+        if (ML.getLayer(l)) ML.removeLayer(l);
+      });
       ["pm", "pu", "hk", "ps"].forEach(x => {
         if (ML.getSource(x)) ML.removeSource(x);
       });

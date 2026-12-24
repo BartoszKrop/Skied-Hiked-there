@@ -4,12 +4,14 @@ const TN_Z = 10.2,
   TN = { idx: null, cells: new Map(), sig: null },
   TN_COL = ["#d62f2f", "#2b6fdc", "#2e9e57", "#f2b705", "#222222", "#8a93a3"],
   TN_NAME = ["czerwony", "niebieski", "zielony", "żółty", "czarny", "inny"];
+const TN_LCOL = ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]],
+  tnW = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.6, 11, a, 13, b, 16, c];
 function tnLayers() {
   tnStSig = "";
   if (MODE !== "s" || ML.getSource("tn")) return;
   ML.addSource("tn", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Szlaki: © OpenStreetMap" });
   const round = { "line-cap": "round", "line-join": "round" },
-    w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 9, a * 0.6, 11, a, 13, b, 16, c];
+    w = tnW;
   ML.addLayer({
     id: "tn-c",
     type: "line",
@@ -25,7 +27,7 @@ function tnLayers() {
     minzoom: TN_Z,
     layout: round,
     paint: {
-      "line-color": ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]],
+      "line-color": TN_LCOL,
       "line-width": w(1.8, 3.2, 6)
     }
   });
@@ -159,21 +161,66 @@ async function tnLoad1() {
   if (sig !== TN.sig || !ML || !ML.getSource("tn")) return;
   ML.getSource("tn").setData({ type: "FeatureCollection", features: parts.flat() });
 }
-/* GPX całego szlaku (odcinki z wczytanych kafelków) do aplikacji nawigacyjnych: OsmAnd, Komoot, Mapy.com, Garmin… */
-function tnGpx(id, name) {
-  const segs = ML.querySourceFeatures("tn", { filter: ["==", ["get", "i"], id] }),
-    seen = new Set(),
-    X = s => String(s).replace(/[<>&"]/g, "");
-  let body = "";
-  segs.forEach(f => {
-    const g = f.geometry;
-    (g.type === "MultiLineString" ? g.coordinates : [g.coordinates]).forEach(l => {
-      const k = l[0].join() + ">" + l[l.length - 1].join();
-      if (seen.has(k)) return;
-      seen.add(k);
-      body += "<trkseg>" + l.map(p => `<trkpt lat="${p[1].toFixed(5)}" lon="${p[0].toFixed(5)}"/>`).join("") + "</trkseg>";
+/* stuknięty szlak: ta sama linia, tylko grubsza, z białym brzegiem (jak ulubione trasy narciarskie); null = zdejmij */
+function tnHi(id) {
+  if (!ML || !ML.getSource("tn")) return;
+  try {
+    [
+      ["tn-hc", "#ffffff", tnW(6.5, 11, 18)],
+      ["tn-h", TN_LCOL, tnW(3.6, 6.6, 11.5)]
+    ].forEach(([l, color, width]) => {
+      if (!ML.getLayer(l)) {
+        if (id == null) return;
+        ML.addLayer({
+          id: l,
+          type: "line",
+          source: "tn",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": color, "line-width": width }
+        });
+      }
+      ML.setFilter(l, ["==", ["get", "i"], id == null ? -1 : id]);
     });
-  });
+    mlRaise();
+  } catch (e) {}
+}
+/* wszystkie odcinki szlaku: od wczytanych kafelków dalej po sąsiadach, dopóki linia dochodzi do ich brzegu (najwyżej 30 kafelków).
+   Zwraca {L, full}; full = false, gdy zabrakło limitu albo kafelek się nie wczytał */
+async function tnWhole(id) {
+  const idx = await tnIdx(),
+    pad = 0.03,
+    seen = new Set(),
+    L = [],
+    cell = v => Math.floor(v / TN_CELL);
+  let todo = (TN.sig || "").split(",").filter(Boolean),
+    full = true,
+    n = 0;
+  while (todo.length) {
+    todo.forEach(k => seen.add(k));
+    const next = new Set();
+    for (const F of await Promise.all(todo.map(tnCell))) {
+      if (!F.length) full = false;
+      F.forEach(f => {
+        if (f.properties.i !== id) return;
+        const C = f.geometry.coordinates;
+        L.push(C);
+        [C[0], C[C.length - 1]].forEach(([x, y]) => {
+          for (let i = cell(x - pad); i <= cell(x + pad); i++)
+            for (let j = cell(y - pad); j <= cell(y + pad); j++) if (idx.has(i + "_" + j) && !seen.has(i + "_" + j)) next.add(i + "_" + j);
+        });
+      });
+    }
+    todo = [...next].slice(0, Math.max(0, 30 - n));
+    if (todo.length < next.size) full = false;
+    n += todo.length;
+  }
+  return { L, full };
+}
+/* GPX całego szlaku do aplikacji nawigacyjnych: OsmAnd, Komoot, Mapy.com, Garmin… */
+async function tnGpx(id, name) {
+  const { L, full } = await tnWhole(id),
+    X = s => String(s).replace(/[<>&"]/g, ""),
+    body = L.map(l => "<trkseg>" + l.map(p => `<trkpt lat="${p[1].toFixed(5)}" lon="${p[0].toFixed(5)}"/>`).join("") + "</trkseg>").join("");
   if (!body) return toast(tr("Brak danych szlaku"));
   const xml = `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mountained" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${X(name)}</name>${body}</trk></gpx>`,
     a = document.createElement("a");
@@ -182,7 +229,12 @@ function tnGpx(id, name) {
   document.body.append(a);
   a.click();
   setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 1500);
+  if (!full) toast(tr("Zapisano część szlaku: reszta się nie wczytała"));
 }
+/* „A - B” → „A – B” (półpauza między końcami szlaku) */
+const tnName = p => (p.n ? String(p.n).replace(/\s+(?:-|—|=>|<=>|→)\s+/g, " – ") : tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"));
+/* szerokość okienka na mapie: tyle, żeby przy każdym ustawieniu strzałki zmieściło się na wąskim ekranie */
+const tnPopW = () => Math.min(270, Math.floor((ML.getContainer().clientWidth - 16) / 1.5)) + "px";
 let tnPop = null;
 /* true = stuknięcie zużyte (szlak bez pinezki obok) */
 function tnTap(pt, ll) {
@@ -196,20 +248,30 @@ function tnTap(pt, ll) {
   if (!f.length) return false;
   const seen = new Set(),
     L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
-  const row = x => {
-    const p = x.properties;
-    return `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(p.n || tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"))}</b><button type="button" class="tnb" data-gpx="${p.i}" data-n="${esc(p.n || "szlak")}" aria-label="GPX"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>GPX</button></div>`;
-  };
-  const nav = `<a class="tnb tngo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>${tr("Nawiguj tutaj")}</a>`;
+  const at = ll.lng.toFixed(5) + "," + ll.lat.toFixed(5),
+    link = (href, t) => `<a target="_blank" rel="noopener" href="${href}">${t}${IC.ne}</a>`,
+    row = ({ properties: p }) =>
+      `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}</b></button><button type="button" class="tnx" data-gpx="${p.i}" data-n="${esc(tnName(p))}" aria-label="${tr("Pobierz GPX")}: ${esc(tnName(p))}" title="GPX">${IC.dl}</button></div>`;
   if (tnPop) tnPop.remove();
-  tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, maxWidth: "250px", className: "hmpop tnp" })
-    .setLngLat(ll)
-    .setHTML(`<div class="tnpop">${L.slice(0, 2).map(row).join("")}${nav}</div>`)
-    .addTo(ML);
-  tnPop
-    .getElement()
-    .querySelectorAll("[data-gpx]")
-    .forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
+  const pop = (tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp" })
+      .setLngLat(ll)
+      .setHTML(
+        `<div class="tnpop">${L.slice(0, 3).map(row).join("")}<div class="tnl">${link(`https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${at}&zoom=15&marker=true`, "Mapy.com")}${link(`https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking`, tr("Nawiguj"))}</div></div>`
+      )
+      .addTo(ML)),
+    el = pop.getElement(),
+    pick = i => {
+      el.querySelectorAll(".tnn").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
+      tnHi(i);
+    };
+  pop.on("close", () => {
+    if (tnPop !== pop) return;
+    tnPop = null;
+    tnHi(null);
+  });
+  el.querySelectorAll(".tnn").forEach(b => (b.onclick = () => pick(+b.dataset.i)));
+  el.querySelectorAll(".tnx").forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
+  pick(L[0].properties.i);
   return true;
 }
 
