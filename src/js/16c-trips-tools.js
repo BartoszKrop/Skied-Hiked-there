@@ -138,7 +138,8 @@ function openTripEdit(t) {
   ovCover(t);
   $("teok").onclick = closeAccount;
 }
-/* przeciąganie szlaków między dniami */
+/* przenoszenie celu na inny dzień: przytrzymanie wiersza (telefon i mysz) albo uchwyt ⠿; zwykłe dotknięcie dalej rozwija, a ruch przed upływem DRG_MS to przewijanie */
+const DRG_MS = 320;
 function bindTripDrag(box, t, rr) {
   const sc = $("v-wyjazdy");
   let d = null,
@@ -147,90 +148,158 @@ function bindTripDrag(box, t, rr) {
     const el = document.elementFromPoint(x, y);
     return el && el.closest ? el.closest(".pday") : null;
   };
+  const place = () => {
+    d.g.style.left = d.cx - d.ox + "px";
+    d.g.style.top = d.cy - d.oy + "px";
+    const dd = dayAt(d.cx, d.cy);
+    if (d.over === dd) return;
+    if (d.over) d.over.classList.remove("over");
+    if (dd) dd.classList.add("over");
+    d.over = dd;
+  };
   const loop = () => {
     raf = 0;
     if (!d) return;
     const H = window.innerHeight;
     let dy = 0;
-    if (d.cy < 150) dy = -Math.ceil((150 - d.cy) / 6);
-    else if (d.cy > H - 170) dy = Math.ceil((d.cy - (H - 170)) / 6);
-    if (dy) sc.scrollTop += Math.max(-24, Math.min(24, dy));
+    /* przewija dopiero, gdy palec ruszy w stronę krawędzi, nie od samego chwycenia przy niej */
+    if (d.cy < 150 && d.cy < d.sy - 12) dy = -Math.ceil((150 - d.cy) / 6);
+    else if (d.cy > H - 170 && d.cy > d.sy + 12) dy = Math.ceil((d.cy - (H - 170)) / 6);
+    if (dy) {
+      sc.scrollTop += Math.max(-24, Math.min(24, dy));
+      place();
+    }
     raf = requestAnimationFrame(loop);
+  };
+  const move = e => {
+    if (!d || e.pointerId !== d.pid) return;
+    d.cx = e.clientX;
+    d.cy = e.clientY;
+    place();
+  };
+  /* po puszczeniu kafelek dojeżdża na swoje miejsce */
+  const settle = (g, it) => {
+    const el = box.querySelector('.pit[data-ti="' + t.items.indexOf(it) + '"]'),
+      r = el && el.getBoundingClientRect();
+    if (!r || matchMedia("(prefers-reduced-motion:reduce)").matches) return g.remove();
+    el.style.visibility = "hidden";
+    g.classList.add("land");
+    g.style.left = r.left + "px";
+    g.style.top = r.top + "px";
+    setTimeout(() => {
+      g.remove();
+      el.style.visibility = "";
+    }, 190);
+  };
+  const end = e => {
+    if (!d || e.pointerId !== d.pid) return;
+    const cur = d,
+      it = cur.it;
+    d = null;
+    removeEventListener("pointermove", move);
+    removeEventListener("pointerup", end);
+    removeEventListener("pointercancel", end);
+    if (cur.over) cur.over.classList.remove("over");
+    cur.row.classList.remove("lift");
+    const day = e.type === "pointercancel" ? null : dayAt(e.clientX, e.clientY);
+    if (!day || !t.items.includes(it)) return settle(cur.g, it);
+    const nd = +day.dataset.d,
+      od = it.day || 0,
+      trow = document.elementFromPoint(e.clientX, e.clientY).closest(".pit"),
+      tgt = trow && trow !== cur.row ? t.items[+trow.dataset.ti] : null;
+    if (nd === od && !tgt) return settle(cur.g, it);
+    let before = null;
+    if (tgt) {
+      const rc = trow.getBoundingClientRect(),
+        same = t.items.filter(z => z !== it && (z.day || 0) === nd);
+      before = e.clientY < rc.top + rc.height / 2 ? tgt : same[same.indexOf(tgt) + 1] || null;
+    }
+    cmOpen.clear();
+    t.items.splice(t.items.indexOf(it), 1);
+    it.day = nd;
+    if (before) t.items.splice(t.items.indexOf(before), 0, it);
+    else t.items.push(it);
+    tripSave();
+    rr();
+    settle(cur.g, it);
+  };
+  const start = (row, e) => {
+    if (d) return;
+    const rc = row.getBoundingClientRect(),
+      g = row.cloneNode(true);
+    g.classList.add("ghost");
+    g.classList.remove("on");
+    g.style.width = rc.width + "px";
+    document.body.append(g);
+    d = {
+      it: t.items[+row.dataset.ti],
+      row,
+      g,
+      pid: e.pointerId,
+      cx: e.clientX,
+      cy: e.clientY,
+      sy: e.clientY,
+      ox: e.clientX - rc.left,
+      oy: Math.min(e.clientY - rc.top, 40),
+      over: null
+    };
+    row.classList.add("lift");
+    if (navigator.vibrate) navigator.vibrate(12);
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
+    place();
+    if (!raf) raf = requestAnimationFrame(loop);
   };
   box.querySelectorAll(".thandle").forEach(h =>
     h.addEventListener("pointerdown", e => {
       e.preventDefault();
-      const row = h.closest(".pit");
-      d = { idx: +row.dataset.ti, row, cx: e.clientX, cy: e.clientY, over: null };
-      const g = row.cloneNode(true);
-      g.classList.add("ghost");
-      g.style.width = Math.min(row.offsetWidth, 420) + "px";
-      g.style.left = e.clientX + "px";
-      g.style.top = e.clientY + "px";
-      g.style.opacity = ".92";
-      document.body.append(g);
-      d.g = g;
-      row.style.visibility = "hidden";
-      try {
-        h.setPointerCapture(e.pointerId);
-      } catch (_) {}
-      if (!raf) raf = requestAnimationFrame(loop);
-      h.onpointermove = ev => {
-        if (!d) return;
-        d.cx = ev.clientX;
-        d.cy = ev.clientY;
-        g.style.left = d.cx + "px";
-        g.style.top = d.cy + "px";
-        const dd = dayAt(d.cx, d.cy);
-        if (d.over && d.over !== dd) d.over.classList.remove("over");
-        if (dd) dd.classList.add("over");
-        d.over = dd;
-      };
-      const end = ev => {
-        if (!d) return;
-        const cur = d;
-        d = null;
-        h.onpointermove = null;
-        h.onpointerup = null;
-        h.onpointercancel = null;
-        cur.g.remove();
-        cur.row.style.visibility = "";
-        if (cur.over) cur.over.classList.remove("over");
-        if (ev.type === "pointercancel") return;
-        const day = dayAt(ev.clientX, ev.clientY);
-        if (!day) return;
-        cmOpen.clear();
-        const nd = +day.dataset.d,
-          it = t.items[cur.idx];
-        const tg = document.elementFromPoint(ev.clientX, ev.clientY),
-          trow = tg && tg.closest ? tg.closest(".pit") : null;
-        let before = null;
-        if (trow && +trow.dataset.ti !== cur.idx) {
-          const rc = trow.getBoundingClientRect(),
-            j = +trow.dataset.ti;
-          before = ev.clientY < rc.top + rc.height / 2 ? t.items[j] : t.items[j + 1] || null;
-          if (!(ev.clientY < rc.top + rc.height / 2)) {
-            const nx = t.items.slice(j + 1).find(z => (z.day || 0) === nd);
-            before = nx || null;
-          }
-        }
-        if (before === it) {
-          it.day = nd;
-          tripSave();
-          rr();
-          return;
-        }
-        t.items.splice(cur.idx, 1);
-        it.day = nd;
-        if (before && t.items.includes(before)) t.items.splice(t.items.indexOf(before), 0, it);
-        else t.items.push(it);
-        tripSave();
-        rr();
-      };
-      h.onpointerup = end;
-      h.onpointercancel = end;
+      start(h.closest(".pit"), e);
     })
   );
+  box.querySelectorAll(".pitb").forEach(b => {
+    let tm = 0,
+      p = null,
+      held = false;
+    const off = () => {
+      clearTimeout(tm);
+      tm = 0;
+      removeEventListener("pointermove", mv);
+      removeEventListener("pointerup", off);
+      removeEventListener("pointercancel", off);
+    };
+    const mv = e => {
+      if (Math.hypot(e.clientX - p.clientX, e.clientY - p.clientY) > 8) off();
+    };
+    b.addEventListener("pointerdown", e => {
+      if (e.button || !e.isPrimary) return;
+      off();
+      p = e;
+      held = false;
+      tm = setTimeout(() => {
+        off();
+        if (!b.isConnected) return;
+        held = true;
+        start(b.closest(".pit"), p);
+      }, DRG_MS);
+      addEventListener("pointermove", mv);
+      addEventListener("pointerup", off);
+      addEventListener("pointercancel", off);
+    });
+    /* w trakcie przenoszenia strona nie może się przewijać palcem (iOS: tylko touchmove bez passive) */
+    b.addEventListener("touchmove", e => d && e.cancelable && e.preventDefault(), { passive: false });
+    b.addEventListener("contextmenu", e => (tm || d) && e.preventDefault());
+    b.addEventListener(
+      "click",
+      e => {
+        if (!held) return;
+        held = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true
+    );
+  });
 }
 /* eksport do kalendarza (.ics) */
 function tripICS(t) {
