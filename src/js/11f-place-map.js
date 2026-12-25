@@ -702,7 +702,8 @@ function pmDot(map, r) {
 }
 /* zakres mapy huba: od razu, bez sieci */
 function pmGeo(r) {
-  const core = miniCore(
+  const core = m3Core(
+    r,
     hkList(r)
       .filter(([h]) => !h.rt)
       .map(([h]) => h.ll)
@@ -722,12 +723,14 @@ async function pmTrailsAt(ll, seen) {
   return (await Promise.all(keys.map(tnCell))).flat();
 }
 /* sieć szlaków tylko z kafelków pod mapą (najwyżej 9); pliki po 200–400 KB, więc mapa na nie nie czeka i linie dochodzą, gdy są gotowe */
-async function pmTrails(b) {
+async function pmTrails(b, seen = new Set()) {
   const idx = await tnIdx(),
     cell = v => Math.floor(v / TN_CELL),
     keys = [];
   for (let i = cell(b[0][0]); i <= cell(b[1][0]); i++) for (let j = cell(b[0][1]); j <= cell(b[1][1]); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
-  return keys.length > 9 ? [] : (await Promise.all(keys.map(tnCell))).flat();
+  if (keys.length > 9) return [];
+  keys.forEach(k => seen.add(k));
+  return (await Promise.all(keys.map(tnCell))).flat();
 }
 const pmLate = (map, D, ok) =>
   D.tr.then(f => {

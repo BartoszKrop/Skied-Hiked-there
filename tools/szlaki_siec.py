@@ -31,6 +31,9 @@ def auto_regions(codes, only=None):
         so, n = max(min(ys) - m, h["y"] - 0.2), min(max(ys) + m, h["y"] + 0.2)
         w, e = min(w, h["x"] - 0.06), max(e, h["x"] + 0.06); so, n = min(so, h["y"] - 0.05), max(n, h["y"] + 0.05)
         out[h["id"]] = (round(so, 3), round(w, 3), round(n, 3), round(e, 3))
+        # punkty poza prostokątem huba (np. Śnieżnik przy Kotlinie Kłodzkiej): własny mały prostokąt
+        for i, (x, y) in enumerate(p for p in pts if not (w <= p[0] <= e and so <= p[1] <= n)):
+            out[f"{h['id']}#{i}"] = (round(y - 0.05, 3), round(x - 0.07, 3), round(y + 0.05, 3), round(x + 0.07, 3))
     return out
 
 

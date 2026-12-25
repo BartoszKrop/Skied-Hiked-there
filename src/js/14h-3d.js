@@ -11,7 +11,7 @@ function m3Cfg(r) {
     .filter(([h]) => !h.rt)
     .map(([h]) => h.ll);
   if (!L.length) return null;
-  return m3Box(pmBox(miniCore(L), r), m3Dir(r));
+  return m3Box(pmBox(m3Core(r, L), r), m3Dir(r));
 }
 function m3Box(b, dir) {
   const w = Math.max(0.09, (b[1][0] - b[0][0]) * 1.2),
@@ -23,6 +23,12 @@ function m3Box(b, dir) {
     box: [b[0][0] - w, b[0][1] - h, b[1][0] + w, b[1][1] + h]
   };
 }
+/* granice okna 3D obejmują każdą kartę, z zapasem na widok (odległe cele: Czupel w Szczyrku, Śnieżnik w Kotlinie Kłodzkiej) */
+const m3Room = (b, L) =>
+  L.reduce(
+    (o, x) => (x.ll ? [Math.min(o[0], x.ll[0] - 0.3), Math.min(o[1], x.ll[1] - 0.2), Math.max(o[2], x.ll[0] + 0.3), Math.max(o[3], x.ll[1] + 0.2)] : o),
+    b
+  );
 function m3Btn(r, hi = null) {
   if (!window.WebGL2RenderingContext || (MODE === "s" && !m3Cfg(r))) return null;
   const b = document.createElement("button");
@@ -134,7 +140,7 @@ function m3Dir(r) {
     .filter(([h]) => !h.rt && pkKind(h) === "t")
     .map(([h]) => h.ll);
   if (!L.length) return 0;
-  const c = miniCore(L),
+  const c = m3Core(r, L),
     dx = (c.reduce((a, p) => a + p[0], 0) / c.length - r.x) * Math.cos((r.y * Math.PI) / 180),
     dy = c.reduce((a, p) => a + p[1], 0) / c.length - r.y;
   return Math.hypot(dx, dy) < 0.012 ? 0 : (Math.atan2(dx, dy) * 180) / Math.PI;
@@ -545,7 +551,8 @@ async function m3Open(o) {
       D.b = pmBox(D.p, r);
     }
     const cf = W || o.own || !m3Cfg(r) ? m3Box(D.b, W ? D.up : m3Dir(r)) : m3Cfg(r);
-    if (!W && !o.own) D.tr = pmTrails(D.b);
+    const seen = new Set(); // wczytane kafelki szlaków
+    if (!W && !o.own) D.tr = pmTrails(D.b, seen).then(f => (D.f = f));
     let cur = Math.max(
         0,
         L.findIndex(x => x.k === o.sel)
@@ -567,7 +574,7 @@ async function m3Open(o) {
       ...(o.cam ? { center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p } : {}),
       minZoom: o.own ? 6 : 9,
       maxZoom: 15,
-      maxBounds: cf.box,
+      maxBounds: m3Room(cf.box, L),
       pixelRatio: Math.min(devicePixelRatio || 1, 1.5), // ostrzej niepotrzebnie grzeje telefon
       attributionControl: false // podpis: .mmat przy górnej krawędzi
     }));
@@ -611,8 +618,9 @@ async function m3Open(o) {
         const at = map.getCenter(),
           ride = ms => m3Fly(map, c, { zoom: z, pitch: map.getPitch() < 20 ? 0 : 62 }, { top: 110, bottom: low() }, ms, () => ok() && L[cur] === x);
         if (o.own) near(cur);
+        else if (!W) D.tr.then(() => ok() && net(c)); // szlaki przy celu poza kadrem huba
         /* cel w innych górach: krótkie przygaszenie zamiast przelotu nad niewczytaną mapą */
-        if (o.own && Math.hypot((at.lng - c[0]) * 0.7, at.lat - c[1]) > 0.4) {
+        if (Math.hypot((at.lng - c[0]) * 0.7, at.lat - c[1]) > 0.4) {
           box.classList.add("m3go");
           setTimeout(() => {
             if (!ok() || L[cur] !== x) return;
@@ -624,7 +632,6 @@ async function m3Open(o) {
         } else ride(quick ? 0 : 1100);
       },
       /* plan i trasa: szlaki wokół wybranego celu, a w tle teren i mapa trzech następnych oraz poprzedniego */
-      seen = new Set(),
       done = new Set(),
       net = async ll => {
         const f = await pmTrailsAt(ll, seen);

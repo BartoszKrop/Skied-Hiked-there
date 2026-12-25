@@ -149,6 +149,14 @@ function fitName(h) {
   requestAnimationFrame(fit);
   document.fonts.ready.then(fit);
 }
+/* kadr huba; gdy cele są rozrzucone po kraju (ponad 80 km), tylko te do 25 km od samego miejsca */
+function m3Core(r, L) {
+  const c = miniCore(L),
+    X = c.map(p => p[0]),
+    Y = c.map(p => p[1]),
+    near = L.filter(p => pinKm(p, [r.x, r.y]) <= 25);
+  return c.length && near.length && pinKm([Math.min(...X), Math.min(...Y)], [Math.max(...X), Math.max(...Y)]) > 80 ? near : c;
+}
 function miniCore(L) {
   if (L.length < 3) return L;
   const mid = k => L.map(p => p[k]).sort((a, b) => a - b)[Math.floor(L.length / 2)],
