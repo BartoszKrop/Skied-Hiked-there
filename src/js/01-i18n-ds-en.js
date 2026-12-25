@@ -882,5 +882,9 @@ const DS_EN = {
   "h-it-sibillini": "A national park in the Apennines, with the barren Piano Grande plateau that blooms in every colour in June.",
   "h-it-apuane": "Marble mountains in Tuscany, sharp as the Dolomites, just above the sea, with iron ladders and old quarries.",
   "a07cfcee51366ca6c4afed4cfa202038894c14e2":
-    "Pinzolo in Val Rendena, on the slopes of Doss del Sabion, with views of the Brenta Dolomites and the Adamello glacier. Linked by pistes with Madonna di Campiglio."
+    "Pinzolo in Val Rendena, on the slopes of Doss del Sabion, with views of the Brenta Dolomites and the Adamello glacier. Linked by pistes with Madonna di Campiglio.",
+  "h-it-arabba":
+    "A village between the Sella massif and the Marmolada, on the Sellaronda. The ridges look onto the Marmolada glacier, and Col di Lana still bears traces of the First World War.",
+  "h-it-canazei": "A Ladin valley between the Sella, Sassolungo and Catinaccio massifs, on the Sellaronda. The closest base for Passo Pordoi and Piz Boè.",
+  "h-it-selva": "The highest village in Val Gardena, on the Sellaronda. The Sassolungo rises above it, with the Gardena and Sella passes close by."
 };

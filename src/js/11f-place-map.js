@@ -742,14 +742,15 @@ function pmPts(r) {
     type: "FeatureCollection",
     features: hkList(r)
       .filter(([h]) => !h.rt)
-      .map(([h, k]) => {
-        const s = hkState(r.id, k);
-        return {
-          type: "Feature",
-          geometry: { type: "Point", coordinates: h.ll },
-          properties: { n: hkShort(h), g: pkKind(h), s, o: (s === "v" ? 0 : 5) + (pkKind(h) === "t" ? 0 : 1) }
-        };
-      })
+      .map(([h, k]) => pmPt(r, h, k))
+  };
+}
+function pmPt(r, h, k) {
+  const s = hkState(r.id, k);
+  return {
+    type: "Feature",
+    geometry: { type: "Point", coordinates: h.ll },
+    properties: { n: hkShort(h), g: pkKind(h), s, o: (s === "v" ? 0 : 5) + (pkKind(h) === "t" ? 0 : 1) }
   };
 }
 /* sieć szlaków w kolorach znaków */

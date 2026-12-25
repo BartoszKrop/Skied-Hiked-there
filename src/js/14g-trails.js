@@ -300,6 +300,23 @@ function trKey(r, pt, ll, map = ML) {
   });
   return best || "!" + ll.lng.toFixed(5) + "," + ll.lat.toFixed(5);
 }
+/* punkt już dodany do trasy, blisko palca */
+function trHit(r, p, pt, map = ML) {
+  let b = null,
+    bd = 22;
+  new Set(p).forEach(k => {
+    const q = rtFind(r, k),
+      s = q && q.ll && map.project(q.ll),
+      d = s ? Math.hypot(s.x - pt.x, s.y - pt.y) : 99;
+    if (d < bd) ((bd = d), (b = k));
+  });
+  return b;
+}
+/* co dodać po stuknięciu: punkt miejsca, własna pinezka już w trasie albo nowa pinezka */
+const trPick = (r, p, pt, ll, map = ML) => {
+  const k = trKey(r, pt, ll, map);
+  return k[0] === "!" ? trHit(r, p, pt, map) || k : k;
+};
 function trDraw() {
   if (!ML || !ML.getStyle()) return;
   if (!ML.getSource("tr")) {
@@ -308,7 +325,12 @@ function trDraw() {
       id: "tr-p",
       type: "circle",
       source: "tr",
-      paint: { "circle-radius": 11, "circle-color": "#ff4d2e", "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 }
+      paint: {
+        "circle-radius": ["step", ["length", ["get", "n"]], 11, 4, 14, 6, 18],
+        "circle-color": "#ff4d2e",
+        "circle-stroke-color": "#fff",
+        "circle-stroke-width": 2.5
+      }
     });
     ML.addLayer({
       id: "tr-n",
@@ -318,8 +340,12 @@ function trDraw() {
       paint: { "text-color": "#fff" }
     });
   }
-  const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
-    F = C.map((c, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: c } }));
+  const F = TR
+    ? [...new Set(TR.p)]
+        .map(k => ({ n: rtNos(TR.p, k), c: (rtFind(TR.r, k) || {}).ll }))
+        .filter(x => x.c)
+        .map(x => ({ type: "Feature", properties: { n: x.n }, geometry: { type: "Point", coordinates: x.c } }))
+    : [];
   const T = TR,
     P = TR && TR.p.join();
   Promise.resolve(TR ? rtLine(TR.r, TR.p) : null)
@@ -430,7 +456,13 @@ function trHoldBind() {
       at = e.point;
       ll = e.lngLat;
       t = setTimeout(() => {
-        if (TR) return;
+        if (TR) {
+          const k = trHit(TR.r, TR.p, at);
+          if (!k) return;
+          trHeld = Date.now();
+          const n = rtDrop(TR.p, k);
+          return n.length ? trSet(n) : trEnd();
+        }
         const r = trHub(ll);
         if (!r) return;
         TR = { r, p: [trKey(r, at, ll)], h: [] };
@@ -453,22 +485,8 @@ function trTap(pt, ll) {
   if (Date.now() - trHeld < 900) return true;
   if (!TR) return false;
   if (MODE !== "s") return (trEnd(), false);
-  /* stuknięcie w już zaznaczony punkt usuwa go */
-  const hit = TR.p.findIndex(k => {
-    const q = rtFind(TR.r, k),
-      sp = q && q.ll && ML.project(q.ll);
-    return sp && Math.hypot(sp.x - pt.x, sp.y - pt.y) < 20;
-  });
-  if (hit >= 0) {
-    const n = TR.p.slice();
-    n.splice(hit, 1);
-    if (!n.length) trEnd();
-    else trSet(n);
-    return true;
-  }
-  const k = trKey(TR.r, pt, ll);
-  if (TR.p.length >= RT_MAX) return (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), true);
-  trSet(TR.p.concat(k));
+  const n = rtTog(TR.p, trPick(TR.r, TR.p, pt, ll));
+  if (n) n.length ? trSet(n) : trEnd();
   return true;
 }
 

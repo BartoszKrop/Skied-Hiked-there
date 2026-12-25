@@ -31942,6 +31942,614 @@
         "it": "Un parco nel centro di Rotorua con un lago di cratere fumante, sorgenti calde e un bagno termale gratuito per i piedi.",
         "de": "Park mitten in Rotorua mit dampfendem Kratersee, heißen Quellen und kostenlosem Fußbad."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-it-arabba",
+      "name": "Arabba i Col di Lana",
+      "language": "pl",
+      "source": "Miejscowość między masywem Sella a Marmoladą, na trasie Sellarondy. Z grani widać lodowiec Marmolady, a Col di Lana pamięta walki I wojny światowej.",
+      "translations": {
+        "en": "A village between the Sella massif and the Marmolada, on the Sellaronda. The ridges look onto the Marmolada glacier, and Col di Lana still bears traces of the First World War.",
+        "it": "Un paese tra il massiccio del Sella e la Marmolada, lungo il Sellaronda. Dalle creste si vede il ghiacciaio della Marmolada e il Col di Lana conserva le tracce della Prima guerra mondiale.",
+        "de": "Ein Ort zwischen Sellamassiv und Marmolata, an der Sellaronda. Von den Kämmen sieht man den Marmolatagletscher, und der Col di Lana trägt noch Spuren des Ersten Weltkriegs."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-it-canazei",
+      "name": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Ladyńska dolina między masywami Sella, Sassolungo i Catinaccio, na trasie Sellarondy. Stąd najbliżej na Passo Pordoi i Piz Boè.",
+      "translations": {
+        "en": "A Ladin valley between the Sella, Sassolungo and Catinaccio massifs, on the Sellaronda. The closest base for Passo Pordoi and Piz Boè.",
+        "it": "Una valle ladina tra i gruppi del Sella, del Sassolungo e del Catinaccio, lungo il Sellaronda. È la base più vicina per il Passo Pordoi e il Piz Boè.",
+        "de": "Ein ladinisches Tal zwischen Sella, Langkofel und Rosengarten, an der Sellaronda. Der nächste Ausgangspunkt für Pordoijoch und Piz Boè."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-it-selva",
+      "name": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Najwyżej położona miejscowość Val Gardena, na trasie Sellarondy. Nad nią Sassolungo, a obok przełęcze Gardena i Sella.",
+      "translations": {
+        "en": "The highest village in Val Gardena, on the Sellaronda. The Sassolungo rises above it, with the Gardena and Sella passes close by.",
+        "it": "Il paese più alto della Val Gardena, lungo il Sellaronda. Sopra si innalza il Sassolungo, a poca distanza ci sono i passi Gardena e Sella.",
+        "de": "Der höchstgelegene Ort in Gröden, an der Sellaronda. Darüber ragt der Langkofel auf, Grödner Joch und Sellajoch liegen in der Nähe."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#10",
+      "name": "Schlernhaus",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Schronisko na płaskowyżu Schlern (2457 m), niedaleko najwyższego punktu masywu. Podejście z Compatsch przez łąki, potem zakosami na skalne plateau.",
+      "translations": {
+        "en": "A mountain hut on the Schlern plateau (2,457 m), close to the massif's highest point. The path from Compatsch crosses meadows, then zigzags up to the rocky plateau.",
+        "it": "Un rifugio sull'altopiano dello Sciliar (2457 m), vicino al punto più alto del massiccio. Da Compatsch si attraversano i prati e poi si sale a tornanti fino all'altopiano roccioso.",
+        "de": "Eine Schutzhütte auf dem Schlernplateau (2457 m), nahe dem höchsten Punkt des Massivs. Von Compatsch geht es über Wiesen und dann in Kehren auf die felsige Hochfläche."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#11",
+      "name": "Tierser Alpl",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Schronisko z czerwonym dachem pod zębami Denti di Terrarossa (2444 m), na przejściu z Alpe di Siusi w stronę Catinaccio.",
+      "translations": {
+        "en": "A red-roofed hut beneath the Denti di Terrarossa (2,444 m), on the way from Alpe di Siusi towards the Catinaccio.",
+        "it": "Un rifugio dal tetto rosso sotto i Denti di Terrarossa (2444 m), sul passaggio dall'Alpe di Siusi verso il Catinaccio.",
+        "de": "Eine Hütte mit rotem Dach unter den Rosszähnen (2444 m), am Übergang von der Seiser Alm zum Rosengarten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#12",
+      "name": "Denti di Terrarossa (2653 m)",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Poszarpany rząd skalnych zębów nad południowym skrajem Alpe di Siusi. Przez przełęcz obok prowadzi szlak, na same szczyty tylko z doświadczeniem.",
+      "translations": {
+        "en": "A jagged row of rock teeth above the southern edge of Alpe di Siusi. A trail crosses the gap beside them; the summits themselves are for experienced climbers only.",
+        "it": "Una fila frastagliata di denti rocciosi sopra il margine meridionale dell'Alpe di Siusi. Un sentiero attraversa la forcella vicina; le cime sono solo per esperti.",
+        "de": "Eine zerklüftete Reihe von Felszähnen über dem Südrand der Seiser Alm. Durch die Scharte daneben führt ein Weg, die Gipfel selbst sind nur für Erfahrene."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#13",
+      "name": "Rifugio Sasso Piatto",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Schronisko na przełęczy Giogo di Fassa (2300 m), u podnóża Sasso Piatto. Widok na całą Alpe di Siusi, dalej prowadzi stąd Friedrich-August-Weg.",
+      "translations": {
+        "en": "A hut on the Giogo di Fassa pass (2,300 m) at the foot of the Sasso Piatto. It overlooks the whole Alpe di Siusi, and the Friedrich-August-Weg continues from here.",
+        "it": "Un rifugio al Giogo di Fassa (2300 m), ai piedi del Sasso Piatto. La vista abbraccia tutta l'Alpe di Siusi e da qui prosegue il sentiero Friedrich August.",
+        "de": "Eine Hütte am Fassajoch (2300 m) am Fuß des Plattkofels. Der Blick reicht über die ganze Seiser Alm, und von hier führt der Friedrich-August-Weg weiter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#14",
+      "name": "Sasso Piatto (2969 m)",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Szczyt z charakterystyczną pochyłą płytą opadającą ku Alpe di Siusi. Długie, strome podejście po skale i osypisku od schroniska Sasso Piatto.",
+      "translations": {
+        "en": "A summit known for the great tilted slab falling towards Alpe di Siusi. A long, steep climb over rock and scree from the Sasso Piatto hut.",
+        "it": "Una cima nota per la grande placca inclinata che scende verso l'Alpe di Siusi. Salita lunga e ripida su roccia e ghiaione dal Rifugio Sasso Piatto.",
+        "de": "Ein Gipfel mit markanter schräger Felsplatte zur Seiser Alm hin. Langer, steiler Anstieg über Fels und Geröll ab der Plattkofelhütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#15",
+      "name": "Rifugio Vicenza",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Schronisko (2253 m) w skalnym kotle między Sassolungo a Sasso Piatto, otoczone pionowymi ścianami.",
+      "translations": {
+        "en": "A hut (2,253 m) in the rocky basin between the Sassolungo and the Sasso Piatto, surrounded by sheer walls.",
+        "it": "Un rifugio (2253 m) nella conca rocciosa tra il Sassolungo e il Sasso Piatto, circondato da pareti verticali.",
+        "de": "Eine Hütte (2253 m) im Felskessel zwischen Langkofel und Plattkofel, umgeben von senkrechten Wänden."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#16",
+      "name": "Hexenbänke",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Skalne ławy czarownic na północnym skraju Puflatsch, z widokiem na Val Gardena. Najłatwiej dojść z Compatsch.",
+      "translations": {
+        "en": "The “witches' benches”, natural rock seats on the northern edge of the Puflatsch, with views over Val Gardena. Easiest to reach from Compatsch.",
+        "it": "Le “panche delle streghe”, sedili naturali di roccia sul margine settentrionale della Bullaccia, con vista sulla Val Gardena. L'accesso più facile è da Compatsch.",
+        "de": "Natürliche Felsbänke am Nordrand des Puflatsch, mit Blick auf Gröden. Am einfachsten von Compatsch zu erreichen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#17",
+      "name": "Mont Sëuc",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Punkt widokowy przy górnej stacji kolejki z Ortisei, z klasyczną panoramą Alpe di Siusi, Sassolungo i Sasso Piatto.",
+      "translations": {
+        "en": "A viewpoint at the top station of the cable car from Ortisei, with the classic panorama of Alpe di Siusi, the Sassolungo and the Sasso Piatto.",
+        "it": "Un punto panoramico presso la stazione a monte della cabinovia da Ortisei, con la classica vista su Alpe di Siusi, Sassolungo e Sasso Piatto.",
+        "de": "Ein Aussichtspunkt an der Bergstation der Bahn aus St. Ulrich, mit dem klassischen Panorama von Seiser Alm, Langkofel und Plattkofel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#18",
+      "name": "Punta d'Oro",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Trawiaste wzniesienie w południowej części Alpe di Siusi, pod Denti di Terrarossa, z widokiem na Schlern i cały płaskowyż.",
+      "translations": {
+        "en": "A grassy rise in the southern part of Alpe di Siusi, below the Denti di Terrarossa, with views of the Schlern and the whole plateau.",
+        "it": "Un'altura erbosa nella parte meridionale dell'Alpe di Siusi, sotto i Denti di Terrarossa, con vista sullo Sciliar e su tutto l'altopiano.",
+        "de": "Eine grasige Erhebung im Süden der Seiser Alm, unter den Rosszähnen, mit Blick auf den Schlern und die ganze Hochfläche."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-alpe-di-siusi#19",
+      "name": "Spitzbühl",
+      "hub": "Alpe di Siusi",
+      "language": "pl",
+      "source": "Wzniesienie na zachodnim skraju Alpe di Siusi, naprzeciw ścian Schlern i turni Santnera.",
+      "translations": {
+        "en": "A rise on the western edge of Alpe di Siusi, facing the walls of the Schlern and the Santner tower.",
+        "it": "Un'altura sul margine occidentale dell'Alpe di Siusi, di fronte alle pareti dello Sciliar e alla Punta Santner.",
+        "de": "Eine Erhebung am Westrand der Seiser Alm, gegenüber den Schlernwänden und der Santnerspitze."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-seceda#8",
+      "name": "Sass Rigais (3025 m)",
+      "hub": "Ortisei i Seceda",
+      "language": "pl",
+      "source": "Najwyższy szczyt grupy Odle, jeden z nielicznych trzytysięczników Dolomitów z ubezpieczoną drogą. Tylko ze sprzętem na via ferratę.",
+      "translations": {
+        "en": "The highest peak of the Odle group and one of the few three-thousanders in the Dolomites with a secured route. Via ferrata gear required.",
+        "it": "La cima più alta delle Odle, uno dei pochi tremila dolomitici con via attrezzata. Serve l'attrezzatura da ferrata.",
+        "de": "Der höchste Gipfel der Geislergruppe, einer der wenigen Dolomiten-Dreitausender mit gesichertem Steig. Nur mit Klettersteigausrüstung."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-seceda#9",
+      "name": "Col Raiser",
+      "hub": "Ortisei i Seceda",
+      "language": "pl",
+      "source": "Hala pod turniami Odle przy górnej stacji kolejki z Santa Cristina. Stąd odchodzą szlaki na Secedę i do Rifugio Firenze.",
+      "translations": {
+        "en": "Alpine pasture beneath the Odle spires at the top station of the lift from Santa Cristina. Trails lead on to Seceda and Rifugio Firenze.",
+        "it": "Alpeggio sotto le guglie delle Odle, presso la stazione a monte della cabinovia da Santa Cristina. Da qui partono i sentieri per Seceda e Rifugio Firenze.",
+        "de": "Alm unter den Geislerspitzen an der Bergstation der Bahn aus St. Christina. Von hier führen Wege zur Seceda und zur Regensburger Hütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#0",
+      "name": "Passo Gardena",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Przełęcz (2121 m) między Val Gardena a Alta Badia, na trasie Sellarondy. Początek szlaków na Gran Cir i do Rifugio Pisciadù.",
+      "translations": {
+        "en": "A pass (2,121 m) between Val Gardena and Alta Badia, on the Sellaronda. The start of the trails to Gran Cir and Rifugio Pisciadù.",
+        "it": "Un passo (2121 m) tra la Val Gardena e l'Alta Badia, lungo il Sellaronda. Da qui partono i sentieri per il Gran Cir e il Rifugio Pisciadù.",
+        "de": "Ein Pass (2121 m) zwischen Gröden und Alta Badia, an der Sellaronda. Ausgangspunkt für die Große Cirspitze und die Pisciadùhütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#1",
+      "name": "Gran Cir (2592 m)",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Najwyższa z turni nad Passo Gardena, z widokiem na masyw Sella. Krótkie, strome podejście z ubezpieczonymi fragmentami.",
+      "translations": {
+        "en": "The highest of the spires above Passo Gardena, facing the Sella massif. A short, steep climb with secured sections.",
+        "it": "La più alta delle guglie sopra il Passo Gardena, di fronte al Sella. Salita breve e ripida con tratti attrezzati.",
+        "de": "Die höchste der Zinnen über dem Grödner Joch, mit Blick auf das Sellamassiv. Kurzer, steiler Anstieg mit gesicherten Stellen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#2",
+      "name": "Rifugio Pisciadù",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Schronisko (2585 m) przy jeziorku na skalnym tarasie Selli. Z Passo Gardena stromym żlebem z linami.",
+      "translations": {
+        "en": "A hut (2,585 m) beside a small lake on a rock terrace of the Sella. From Passo Gardena the path climbs a steep gully with cables.",
+        "it": "Un rifugio (2585 m) accanto a un laghetto su una terrazza rocciosa del Sella. Dal Passo Gardena si sale per un canalone ripido attrezzato.",
+        "de": "Eine Hütte (2585 m) an einem kleinen See auf einer Felsterrasse der Sella. Vom Grödner Joch durch eine steile, seilgesicherte Rinne."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#3",
+      "name": "Passo Sella",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Przełęcz między Sassolungo a masywem Sella, na trasie Sellarondy. Początek Friedrich-August-Weg i obejścia Sassolungo.",
+      "translations": {
+        "en": "A pass between the Sassolungo and the Sella massif, on the Sellaronda. The start of the Friedrich-August-Weg and the Sassolungo circuit.",
+        "it": "Un passo tra il Sassolungo e il massiccio del Sella, lungo il Sellaronda. Punto di partenza del sentiero Friedrich August e del giro del Sassolungo.",
+        "de": "Ein Pass zwischen Langkofel und Sellamassiv, an der Sellaronda. Ausgangspunkt für den Friedrich-August-Weg und die Langkofel-Umrundung."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#4",
+      "name": "Città dei Sassi",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Labirynt głazów pod ścianą Sassolungo, pozostałość po dawnym obrywie skalnym.",
+      "translations": {
+        "en": "A maze of boulders beneath the Sassolungo wall, left by an ancient rockfall.",
+        "it": "Un labirinto di massi sotto la parete del Sassolungo, resto di un'antica frana.",
+        "de": "Ein Labyrinth aus Felsblöcken unter der Langkofelwand, Überrest eines alten Bergsturzes."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#5",
+      "name": "Forcella Sassolungo (2681 m)",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Wąska przełęcz między turniami Sassolungo, do której dojeżdża stara kolejka z Passo Sella. W dół ścieżka schodzi do Rifugio Vicenza.",
+      "translations": {
+        "en": "A narrow gap between the Sassolungo towers, reached by an old lift from Passo Sella. On the far side a path descends to Rifugio Vicenza.",
+        "it": "Una stretta forcella tra le torri del Sassolungo, raggiunta da un vecchio impianto dal Passo Sella. Sull'altro lato si scende al Rifugio Vicenza.",
+        "de": "Eine schmale Scharte zwischen den Langkofeltürmen, erreichbar mit einer alten Bahn vom Sellajoch. Auf der anderen Seite führt ein Weg zur Langkofelhütte hinab."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-selva#6",
+      "name": "Ciampinoi",
+      "hub": "Selva i Passo Gardena",
+      "language": "pl",
+      "source": "Grzbiet nad Selvą na wprost północnej ściany Sassolungo, z górną stacją kolejki.",
+      "translations": {
+        "en": "A ridge above Selva facing the north wall of the Sassolungo, with a lift station at the top.",
+        "it": "Un dosso sopra Selva di fronte alla parete nord del Sassolungo, con la stazione a monte della cabinovia.",
+        "de": "Ein Rücken über Wolkenstein gegenüber der Langkofel-Nordwand, mit Bergstation der Bahn."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#0",
+      "name": "Piz Boè (3152 m)",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Najwyższy szczyt masywu Sella, uchodzi za najłatwiejszy trzytysięcznik Dolomitów. Najkrócej z Sass Pordoi, pod szczytem kilka ubezpieczonych miejsc.",
+      "translations": {
+        "en": "The highest peak of the Sella massif, regarded as the easiest three-thousander in the Dolomites. Shortest from Sass Pordoi, with a few secured spots near the top.",
+        "it": "La cima più alta del Sella, considerata il tremila più facile delle Dolomiti. La via più breve parte dal Sass Pordoi, con qualche tratto attrezzato vicino alla vetta.",
+        "de": "Der höchste Gipfel der Sella, gilt als leichtester Dreitausender der Dolomiten. Am kürzesten vom Sass Pordoi, unter dem Gipfel einige gesicherte Stellen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#1",
+      "name": "Sass Pordoi (2950 m)",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Płaski skalny taras nad Passo Pordoi, na który wjeżdża kolejka linowa. Panorama od Marmolady po Sassolungo.",
+      "translations": {
+        "en": "A flat rock terrace above Passo Pordoi, reached by cable car. The panorama runs from the Marmolada to the Sassolungo.",
+        "it": "Una terrazza di roccia sopra il Passo Pordoi, raggiunta dalla funivia. Il panorama va dalla Marmolada al Sassolungo.",
+        "de": "Eine flache Felsterrasse über dem Pordoijoch, per Seilbahn erreichbar. Das Panorama reicht von der Marmolata bis zum Langkofel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#2",
+      "name": "Passo Pordoi",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Przełęcz (2239 m) między Canazei a Arabbą, na trasie Sellarondy. Początek szlaku na Piz Boè i ścieżki Viel del Pan.",
+      "translations": {
+        "en": "A pass (2,239 m) between Canazei and Arabba, on the Sellaronda. The start of the trail to Piz Boè and of the Viel del Pan.",
+        "it": "Un passo (2239 m) tra Canazei e Arabba, lungo il Sellaronda. Da qui partono il sentiero per il Piz Boè e il Viel del Pan.",
+        "de": "Ein Pass (2239 m) zwischen Canazei und Arabba, an der Sellaronda. Ausgangspunkt für den Piz Boè und den Bindelweg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#3",
+      "name": "Rifugio Boè",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Schronisko (2873 m) w środku kamienistego płaskowyżu Sella, w krajobrazie jak na Księżycu.",
+      "translations": {
+        "en": "A hut (2,873 m) in the middle of the stony Sella plateau, in a lunar landscape.",
+        "it": "Un rifugio (2873 m) al centro del pietroso altopiano del Sella, in un paesaggio lunare.",
+        "de": "Eine Hütte (2873 m) mitten auf dem steinigen Sellaplateau, in einer Mondlandschaft."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#4",
+      "name": "Friedrich-August-Weg",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Widokowa ścieżka u podnóża Sassolungo i Sasso Piatto, z Passo Sella do schroniska Sasso Piatto. Po drodze kilka schronisk i widok na Marmoladę.",
+      "translations": {
+        "en": "A panoramic path along the foot of the Sassolungo and Sasso Piatto, from Passo Sella to the Sasso Piatto hut. Several huts on the way and views of the Marmolada.",
+        "it": "Un sentiero panoramico ai piedi del Sassolungo e del Sasso Piatto, dal Passo Sella al Rifugio Sasso Piatto. Lungo il percorso alcuni rifugi e vista sulla Marmolada.",
+        "de": "Ein Panoramaweg am Fuß von Langkofel und Plattkofel, vom Sellajoch zur Plattkofelhütte. Unterwegs mehrere Hütten und Blick auf die Marmolata."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#5",
+      "name": "Col Rodella",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Punkt widokowy nad Campitello i Canazei, z kolejką z doliny. Widać stąd Sellę, Sassolungo, Catinaccio i Marmoladę.",
+      "translations": {
+        "en": "A viewpoint above Campitello and Canazei with a cable car from the valley. The Sella, Sassolungo, Catinaccio and Marmolada are all in view.",
+        "it": "Un belvedere sopra Campitello e Canazei, con funivia dal fondovalle. Si vedono il Sella, il Sassolungo, il Catinaccio e la Marmolada.",
+        "de": "Ein Aussichtspunkt über Campitello und Canazei mit Seilbahn aus dem Tal. Im Blick: Sella, Langkofel, Rosengarten und Marmolata."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#6",
+      "name": "Rifugio Antermoia",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Schronisko w surowej dolinie Antermoia w sercu Catinaccio, kilka minut od jeziora o tej samej nazwie.",
+      "translations": {
+        "en": "A hut in the stark Antermoia valley at the heart of the Catinaccio, a few minutes from the lake of the same name.",
+        "it": "Un rifugio nel severo vallone di Antermoia, nel cuore del Catinaccio, a pochi minuti dal lago omonimo.",
+        "de": "Eine Hütte im kargen Antermoiatal im Herzen des Rosengartens, wenige Minuten vom gleichnamigen See."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#7",
+      "name": "Catinaccio d'Antermoia (3002 m)",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Najwyższy szczyt grupy Catinaccio. Wejście via ferratą, tylko ze sprzętem i doświadczeniem.",
+      "translations": {
+        "en": "The highest peak of the Catinaccio group. The ascent is a via ferrata, for equipped and experienced hikers only.",
+        "it": "La cima più alta del gruppo del Catinaccio. Si sale per via ferrata, solo con attrezzatura ed esperienza.",
+        "de": "Der höchste Gipfel der Rosengartengruppe. Der Aufstieg ist ein Klettersteig, nur mit Ausrüstung und Erfahrung."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-canazei#8",
+      "name": "Rifugio Gardeccia",
+      "hub": "Canazei i Val di Fassa",
+      "language": "pl",
+      "source": "Schronisko na polanie pod ścianami Catinaccio (1949 m), brama do doliny Vajolet i jej słynnych turni.",
+      "translations": {
+        "en": "A hut in a clearing beneath the Catinaccio walls (1,949 m), the gateway to the Vajolet valley and its famous towers.",
+        "it": "Un rifugio in una radura sotto le pareti del Catinaccio (1949 m), porta d'accesso alla valle del Vajolet e alle sue celebri torri.",
+        "de": "Eine Hütte auf einer Lichtung unter den Rosengartenwänden (1949 m), Zugang zum Vajolettal und seinen berühmten Türmen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-arabba#0",
+      "name": "Col di Lana (2462 m)",
+      "hub": "Arabba i Col di Lana",
+      "language": "pl",
+      "source": "Szczyt wysadzony w 1916 roku podczas walk w Dolomitach, z zachowanymi okopami i kaplicą. Szeroki widok na Marmoladę i Sellę.",
+      "translations": {
+        "en": "A summit blown up in 1916 during the fighting in the Dolomites, with surviving trenches and a chapel. Wide views of the Marmolada and Sella.",
+        "it": "Una cima fatta saltare nel 1916 durante i combattimenti sulle Dolomiti, con trincee e una cappella. Ampia vista su Marmolada e Sella.",
+        "de": "Ein 1916 im Gebirgskrieg gesprengter Gipfel mit erhaltenen Schützengräben und einer Kapelle. Weiter Blick auf Marmolata und Sella."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-arabba#1",
+      "name": "Porta Vescovo",
+      "hub": "Arabba i Col di Lana",
+      "language": "pl",
+      "source": "Górna stacja kolejki z Arabby na wprost lodowca Marmolady. Stąd odchodzi widokowa ścieżka Viel del Pan.",
+      "translations": {
+        "en": "The top station of the cable car from Arabba, directly opposite the Marmolada glacier. The panoramic Viel del Pan path leads on from here.",
+        "it": "La stazione a monte della funivia da Arabba, di fronte al ghiacciaio della Marmolada. Da qui prosegue il sentiero panoramico Viel del Pan.",
+        "de": "Die Bergstation der Bahn aus Arabba, direkt gegenüber dem Marmolatagletscher. Von hier führt der Bindelweg weiter."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-arabba#2",
+      "name": "Setsas (2571 m)",
+      "hub": "Arabba i Col di Lana",
+      "language": "pl",
+      "source": "Długa skalna grań między Alta Badia a Col di Lana, mało uczęszczana, z widokiem na Lagazuoi i Marmoladę.",
+      "translations": {
+        "en": "A long rocky ridge between Alta Badia and Col di Lana, little visited, with views of the Lagazuoi and the Marmolada.",
+        "it": "Una lunga cresta rocciosa tra l'Alta Badia e il Col di Lana, poco frequentata, con vista su Lagazuoi e Marmolada.",
+        "de": "Ein langer Felskamm zwischen Alta Badia und Col di Lana, wenig begangen, mit Blick auf Lagazuoi und Marmolata."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-arabba#3",
+      "name": "Passo Campolongo",
+      "hub": "Arabba i Col di Lana",
+      "language": "pl",
+      "source": "Łagodna przełęcz (1875 m) między Arabbą a Corvarą, na trasie Sellarondy. Początek szlaków przez łąki Pralongià.",
+      "translations": {
+        "en": "A gentle pass (1,875 m) between Arabba and Corvara, on the Sellaronda. The start of trails across the Pralongià meadows.",
+        "it": "Un passo dolce (1875 m) tra Arabba e Corvara, lungo il Sellaronda. Da qui partono i sentieri sui prati del Pralongià.",
+        "de": "Ein sanfter Pass (1875 m) zwischen Arabba und Corvara, an der Sellaronda. Ausgangspunkt für Wege über die Pralongià-Wiesen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-altabadia#4",
+      "name": "Sassongher (2665 m)",
+      "hub": "Alta Badia i Fanes-Sennes",
+      "language": "pl",
+      "source": "Strzelisty szczyt górujący nad Corvarą, symbol Alta Badia. Końcówka jest skalna i ubezpieczona linami.",
+      "translations": {
+        "en": "The striking peak towering over Corvara, a symbol of Alta Badia. The final section is rocky and secured with cables.",
+        "it": "La slanciata cima che domina Corvara, simbolo dell'Alta Badia. L'ultimo tratto è roccioso e attrezzato con corde.",
+        "de": "Der markante Gipfel über Corvara, Wahrzeichen von Alta Badia. Das letzte Stück ist felsig und mit Seilen gesichert."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-altabadia#5",
+      "name": "Sasso di Santa Croce (2907 m)",
+      "hub": "Alta Badia i Fanes-Sennes",
+      "language": "pl",
+      "source": "Szczyt nad ogromną zachodnią ścianą, która o zachodzie robi się czerwona. Wejście od sanktuarium ubezpieczoną ścieżką przez skały.",
+      "translations": {
+        "en": "A summit above the huge west wall that turns red at sunset. The route climbs from the sanctuary on a secured path through the rock.",
+        "it": "Una cima sopra l'enorme parete ovest che al tramonto si tinge di rosso. Si sale dal santuario per un sentiero attrezzato tra le rocce.",
+        "de": "Ein Gipfel über der gewaltigen Westwand, die im Abendlicht rot leuchtet. Aufstieg von der Wallfahrtskirche über einen gesicherten Felssteig."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-altabadia#6",
+      "name": "Rifugio Lavarella",
+      "hub": "Alta Badia i Fanes-Sennes",
+      "language": "pl",
+      "source": "Schronisko (2042 m) na płaskowyżu Fanes, wśród łąk i małych jezior. Dobra baza na okoliczne szczyty.",
+      "translations": {
+        "en": "A hut (2,042 m) on the Fanes plateau among meadows and small lakes. A good base for the surrounding peaks.",
+        "it": "Un rifugio (2042 m) sull'altopiano di Fanes, tra prati e laghetti. Buona base per le cime circostanti.",
+        "de": "Eine Hütte (2042 m) auf der Fanesalm zwischen Wiesen und kleinen Seen. Guter Stützpunkt für die umliegenden Gipfel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-altabadia#7",
+      "name": "Rifugio Franz Kostner",
+      "hub": "Alta Badia i Fanes-Sennes",
+      "language": "pl",
+      "source": "Schronisko (2536 m) na wschodnim tarasie Selli nad Corvarą, w połowie drogi na Piz Boè.",
+      "translations": {
+        "en": "A hut (2,536 m) on the eastern terrace of the Sella above Corvara, halfway to Piz Boè.",
+        "it": "Un rifugio (2536 m) sulla terrazza orientale del Sella sopra Corvara, a metà strada verso il Piz Boè.",
+        "de": "Eine Hütte (2536 m) auf der Ostterrasse der Sella über Corvara, auf halbem Weg zum Piz Boè."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-altabadia#8",
+      "name": "Pralongià",
+      "hub": "Alta Badia i Fanes-Sennes",
+      "language": "pl",
+      "source": "Falujące łąki między Corvarą a San Cassiano, z widokiem na Sellę, Marmoladę i Santa Croce.",
+      "translations": {
+        "en": "Rolling meadows between Corvara and San Cassiano, with views of the Sella, Marmolada and Santa Croce.",
+        "it": "Prati ondulati tra Corvara e San Cassiano, con vista su Sella, Marmolada e Santa Croce.",
+        "de": "Sanfte Wiesen zwischen Corvara und St. Kassian, mit Blick auf Sella, Marmolata und Heiligkreuzkofel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-marmolada#6",
+      "name": "Punta Rocca (3265 m)",
+      "hub": "Marmolada i Passo Fedaia",
+      "language": "pl",
+      "source": "Taras widokowy pod wierzchołkiem Marmolady, na który wjeżdża kolejka z Malga Ciapela. Najwyższy punkt Dolomitów dostępny bez wspinaczki.",
+      "translations": {
+        "en": "A viewing terrace below the Marmolada summit, reached by cable car from Malga Ciapela. The highest spot in the Dolomites accessible without climbing.",
+        "it": "Una terrazza panoramica sotto la vetta della Marmolada, raggiunta dalla funivia da Malga Ciapela. È il punto più alto delle Dolomiti accessibile senza arrampicare.",
+        "de": "Eine Aussichtsterrasse unter dem Marmolatagipfel, per Seilbahn ab Malga Ciapela erreichbar. Der höchste ohne Klettern zugängliche Punkt der Dolomiten."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-carezza#6",
+      "name": "Rifugio Roda di Vaèl",
+      "hub": "Lago di Carezza i Latemar",
+      "language": "pl",
+      "source": "Schronisko (2283 m) na południowym krańcu Catinaccio, pod czerwoną ścianą Roda di Vaèl. Spokojne podejście z Rifugio Paolina.",
+      "translations": {
+        "en": "A hut (2,283 m) at the southern end of the Catinaccio, below the red wall of the Roda di Vaèl. A gentle approach from Rifugio Paolina.",
+        "it": "Un rifugio (2283 m) all'estremità meridionale del Catinaccio, sotto la parete rossa della Roda di Vaèl. Accesso tranquillo dal Rifugio Paolina.",
+        "de": "Eine Hütte (2283 m) am Südende des Rosengartens, unter der roten Wand der Rotwand. Gemütlicher Zugang von der Paolinahütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-it-dobbiaco#4",
+      "name": "Picco di Vallandro (2839 m)",
+      "hub": "Dobbiaco i Plätzwiese",
+      "language": "pl",
+      "source": "Rozległy szczyt nad Plätzwiese z widokiem na Tre Cime i Cristallo. Długie podejście bez trudności, tuż pod wierzchołkiem krótki eksponowany odcinek.",
+      "translations": {
+        "en": "A broad summit above Plätzwiese with views of the Tre Cime and Cristallo. A long, straightforward climb with a short exposed stretch just below the top.",
+        "it": "Un'ampia cima sopra Prato Piazza con vista su Tre Cime e Cristallo. Salita lunga e senza difficoltà, con un breve tratto esposto appena sotto la vetta.",
+        "de": "Ein breiter Gipfel über der Plätzwiese mit Blick auf Drei Zinnen und Cristallo. Langer, unschwieriger Anstieg mit kurzer ausgesetzter Stelle knapp unter dem Gipfel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tre-cime#11",
+      "name": "Torre di Toblin (2617 m)",
+      "hub": "Tre Cime i Misurina",
+      "language": "pl",
+      "source": "Skalna turnia nad Rifugio Locatelli z drabinami z czasów I wojny światowej. Z góry widok na wprost Tre Cime, potrzebny sprzęt na via ferratę.",
+      "translations": {
+        "en": "A rock tower above Rifugio Locatelli with ladders dating from the First World War. The top looks straight at the Tre Cime; via ferrata gear required.",
+        "it": "Una torre rocciosa sopra il Rifugio Locatelli con scale della Prima guerra mondiale. Dalla cima si guardano le Tre Cime di fronte; serve l'attrezzatura da ferrata.",
+        "de": "Ein Felsturm über der Dreizinnenhütte mit Leitern aus dem Ersten Weltkrieg. Oben blickt man direkt auf die Drei Zinnen; Klettersteigausrüstung nötig."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tre-cime#12",
+      "name": "Monte Paterno (2744 m)",
+      "hub": "Tre Cime i Misurina",
+      "language": "pl",
+      "source": "Szczyt naprzeciw Tre Cime, z tunelami wojennymi wewnątrz skały. Potrzebne latarka, kask i sprzęt na via ferratę.",
+      "translations": {
+        "en": "A peak facing the Tre Cime, with wartime tunnels running through the rock. A torch, helmet and via ferrata gear are needed.",
+        "it": "Una cima di fronte alle Tre Cime, con gallerie di guerra scavate nella roccia. Servono torcia, casco e attrezzatura da ferrata.",
+        "de": "Ein Gipfel gegenüber den Drei Zinnen mit Kriegsstollen im Fels. Stirnlampe, Helm und Klettersteigausrüstung sind nötig."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tre-cime#13",
+      "name": "Rifugio Pian di Cengia",
+      "hub": "Tre Cime i Misurina",
+      "language": "pl",
+      "source": "Małe schronisko (2528 m) na uboczu pętli wokół Tre Cime, zwykle spokojniejsze od Locatelli.",
+      "translations": {
+        "en": "A small hut (2,528 m) off the Tre Cime loop, usually quieter than Locatelli.",
+        "it": "Un piccolo rifugio (2528 m) ai margini del giro delle Tre Cime, di solito più tranquillo del Locatelli.",
+        "de": "Eine kleine Hütte (2528 m) abseits der Drei-Zinnen-Runde, meist ruhiger als die Dreizinnenhütte."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tre-cime#14",
+      "name": "Rifugio Zsigmondy-Comici",
+      "hub": "Tre Cime i Misurina",
+      "language": "pl",
+      "source": "Schronisko (2224 m) pod Croda dei Toni, na podejściu z Val Fiscalina.",
+      "translations": {
+        "en": "A hut (2,224 m) beneath the Croda dei Toni, on the way up from Val Fiscalina.",
+        "it": "Un rifugio (2224 m) sotto la Croda dei Toni, sulla salita dalla Val Fiscalina.",
+        "de": "Eine Hütte (2224 m) unter dem Zwölferkofel, am Aufstieg aus dem Fischleintal."
+      }
     }
   ]
 }

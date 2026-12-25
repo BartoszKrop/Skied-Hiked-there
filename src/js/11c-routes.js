@@ -40,6 +40,7 @@ const rtOwn = k => {
 const rtFind = (r, k) => (k && k[0] === "!" ? rtOwn(k) : rtPool(r).find(x => x.k === k));
 const rtName = (r, p) => {
   const N = p.map(k => ((rtFind(r, k) || {}).n || k.replace(/^@/, "")).replace(/\s*\([^)]*\)/g, ""));
+  if (N.length > 2 && p[0] === p[p.length - 1]) return [N[0], N[N.length >> 1], N[0]].join(" → "); // powrót do startu
   return N.length > 1 ? N[0] + " → " + N[N.length - 1] : N[0] || "Nowa trasa";
 };
 /* planer Mapy.com z gotową metą, start wybiera się tam */
@@ -131,6 +132,13 @@ const rtFrame = (title, sub, body) => {
   ov.innerHTML = `<div class="card hmc rtc"><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}</div>`;
   $("rtcx").onclick = rtDone;
 };
+/* ten sam punkt może być w trasie kilka razy: wszystkie jego numery („1, 5”) */
+const rtNos = (p, k, r) => p.flatMap((q, i) => (q === k ? [r ? rtNum(k, i, r) : i + 1] : [])).join(", ");
+/* stuknięcie: ostatni punkt trasy się cofa, każdy inny dochodzi na końcu, też drugi raz (powrót); null = limit */
+const rtTog = (p, k) =>
+  p[p.length - 1] === k ? p.slice(0, -1) : p.length < RT_MAX ? p.concat(k) : (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), null);
+/* przytrzymanie: usuwa ostatnie wystąpienie punktu; dwa takie same obok siebie zlewają się w jeden */
+const rtDrop = (p, k) => p.filter((_, i) => i !== p.lastIndexOf(k)).filter((q, i, a) => q !== a[i - 1]);
 const rtNum = (k, i, r) => ((rtFind(r, k) || {}).start && i === 0 ? "S" : i + 1);
 /* nazwy przy pinezkach: każda próbuje po prawej, po lewej, nad i pod; bez miejsca chowa się (wróci po przybliżeniu). Wybrane mają pierwszeństwo */
 function rtLabels(map, M, sel) {
@@ -234,7 +242,7 @@ async function rtMap(r, getSel, onPick, edit) {
           v = sVisits[r.id];
         el.classList.toggle("dim", view && i < 0);
         el.classList.toggle("ok", view && i >= 0 && !x.start && !!(v && v.done && v.done[x.i]));
-        el.innerHTML = `<i>${i < 0 ? "" : view ? rtNum(x.k, i, r) : i + 1}</i>${view && i < 0 ? "" : `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`}`;
+        el.innerHTML = `<i>${i < 0 ? "" : rtNos(getSel(), x.k, view && r)}</i>${view && i < 0 ? "" : `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`}`;
       });
       rtLabels(map, M, getSel());
     };

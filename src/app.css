@@ -1250,7 +1250,7 @@ body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 .rtchk{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 12px;border-radius:var(--r2);border:1px solid var(--line);background:var(--glass);cursor:pointer}.rtchk input{width:22px;height:22px;accent-color:var(--ok)}
 .rtpin.on{z-index:2}.rtpin{display:flex;align-items:center;border:0;padding:0;background:none;cursor:pointer}
 .rtpin i{width:16px;height:16px;border-radius:50%;background:var(--lv0);border:2px solid var(--inkw);font:800 var(--t15)/20px var(--fd);font-style:normal;text-align:center;color:var(--inkw)}
-.rtpin.st i{background:var(--blue2);border-radius:999px}.rtpin.on i{width:24px;height:24px;border-radius:50%;background:var(--earth);border:2px solid var(--white)}
+.rtpin.st i{background:var(--blue2);border-radius:999px}.rtpin.on i{min-width:24px;width:auto;padding:0 5px;box-sizing:border-box;height:24px;border-radius:999px;background:var(--earth);border:2px solid var(--white)}
 .rtpin span{position:absolute;white-space:nowrap;line-height:14px;font-size:var(--t13);font-weight:700;color:var(--inkw);text-shadow:0 0 3px var(--white),0 0 3px var(--white);pointer-events:none}
 
 #sheet .offl.offs{min-height:44px;margin:0 0 12px;padding:0 16px;font-size:var(--t15);font-weight:600;background:none;border-radius:var(--r2)}

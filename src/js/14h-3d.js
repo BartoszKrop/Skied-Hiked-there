@@ -29,6 +29,29 @@ const m3Room = (b, L) =>
     (o, x) => (x.ll ? [Math.min(o[0], x.ll[0] - 0.3), Math.min(o[1], x.ll[1] - 0.2), Math.max(o[2], x.ll[0] + 0.3), Math.max(o[3], x.ll[1] + 0.2)] : o),
     b
   );
+/* punkty sąsiednich miejsc do 12 km od punktów tego miejsca (Štrbské Pleso i Zakopane, okolice Selli, Grindelwald i Lauterbrunnen), bez powtórek */
+function m3Near(r) {
+  const own = hkList(r)
+      .filter(([h]) => !h.rt)
+      .map(([h]) => ({ ll: h.ll, n: norm(hkShort(h)) })),
+    C = m3Core(
+      r,
+      own.map(x => x.ll)
+    ),
+    out = [];
+  if (!C.length) return out;
+  R.forEach(q => {
+    if (q.id === r.id || !q.hikes || Math.abs(q.x - r.x) > 1.2 || Math.abs(q.y - r.y) > 0.8) return;
+    hkList(q).forEach(([h, k]) => {
+      if (h.rt || !C.some(c => pinKm(c, h.ll) <= 12)) return;
+      const n = norm(hkShort(h));
+      if (own.some(x => pinKm(x.ll, h.ll) < (x.n === n ? 3 : 0.12))) return;
+      own.push({ ll: h.ll, n });
+      out.push({ r: q, k, ll: h.ll });
+    });
+  });
+  return out;
+}
 function m3Btn(r, hi = null) {
   if (!window.WebGL2RenderingContext || (MODE === "s" && !m3Cfg(r))) return null;
   const b = document.createElement("button");
@@ -326,6 +349,7 @@ function open3d(r, hi = null, back, route, build) {
     t: r.n,
     r,
     back,
+    far: (q, k) => ({ k: q.id + "|" + k, ll: q.hikes[k].ll, n: hkShort(q.hikes[k]), html: () => m3Goal(q, k, q.n), act: s => m3GoalAct(q, k, s) }),
     sel: hi,
     route: rtOn(r) ? route || [] : null,
     build,
@@ -456,10 +480,10 @@ function m3Route(map, r, card, P, back, build) {
         sh.innerHTML = `<b class="trst">${tr("Ułóż trasę")}</b><div class="trss">${tr("Stuknij pierwszy punkt")}</div>`;
         return;
       }
-      p.forEach((k, i) => {
+      new Set(p).forEach(k => {
         const e = document.createElement("div");
         e.className = "m3p rt";
-        e.innerHTML = `<b>${i + 1}</b>`; // na punkcie i bez dotyku: numer na patyku zasłaniał sąsiedni szczyt
+        e.innerHTML = `<b>${rtNos(p, k)}</b>`; // na punkcie i bez dotyku: numer na patyku zasłaniał sąsiedni szczyt
         if (find(k).ll) mk.push(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map));
       });
       line();
@@ -477,11 +501,11 @@ function m3Route(map, r, card, P, back, build) {
       p = q;
       draw();
     },
-    add = (pt, ll) => {
-      if (p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
-      const k = trKey(r, pt, ll, map);
-      set(p[p.length - 1] === k ? p.slice(0, -1) : p.concat(k));
-    };
+    tog = k => {
+      const q = rtTog(p, k);
+      if (q) set(q);
+    },
+    add = (pt, ll) => tog(trPick(r, p, pt, ll, map));
   sh.onclick = e => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -504,10 +528,13 @@ function m3Route(map, r, card, P, back, build) {
     down = e => {
       stop();
       held = false;
-      if (p.length || build || (e.originalEvent.touches && e.originalEvent.touches.length > 1)) return;
+      if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
+      const hit = p.length ? trHit(r, p, e.point, map) : null;
+      if (!hit && (p.length || build)) return;
       at = e.point;
       t = setTimeout(() => {
         held = true;
+        if (hit) return set(rtDrop(p, hit));
         add(at, e.lngLat);
         toast(tr("Stukaj kolejne punkty trasy"));
       }, 550);
@@ -524,8 +551,7 @@ function m3Route(map, r, card, P, back, build) {
   /* stuknięcie w punkt startowy przy układaniu */
   map.rtStart = k => {
     if (held || (!p.length && !build) || !rtPool(r).some(x => x.k === k)) return;
-    if (p.includes(k)) set(p.filter(q => q !== k));
-    else if (p.length < RT_MAX) set(p.concat(k));
+    tog(k);
   };
   p = P.slice();
   draw();
@@ -533,16 +559,7 @@ function m3Route(map, r, card, P, back, build) {
     tap: (pt, ll) => {
       if (held) return true;
       if (!p.length && !build) return false;
-      /* najbliższy punkt huba: dodaj albo zdejmij; własna pinezka: zdejmij, gdy stuknięto w nią */
-      const k = trKey(r, pt, ll, map),
-        i =
-          k[0] !== "!"
-            ? p.indexOf(k)
-            : p.findIndex(x => {
-                const q = x[0] === "!" && map.project(find(x).ll);
-                return q && Math.hypot(q.x - pt.x, q.y - pt.y) < 20;
-              });
-      i >= 0 ? set(p.filter((_, j) => j !== i)) : add(pt, ll);
+      add(pt, ll);
       return true;
     }
   };
@@ -576,6 +593,11 @@ async function m3Open(o) {
     if (!ok()) return;
     const L = await o.cards(D);
     if (!ok()) return;
+    /* punkty sąsiednich miejsc: na mapie od razu, karta dochodzi po stuknięciu */
+    const nb = o.far ? m3Near(r) : [],
+      isNb = (x, k) => x.r.id + "|" + x.k === k,
+      nb0 = nb.find(x => isNb(x, o.sel));
+    if (nb0) L.push(o.far(nb0.r, nb0.k));
     if (o.own) {
       D.p = L.map(x => x.ll);
       D.b = pmBox(D.p, r);
@@ -604,7 +626,7 @@ async function m3Open(o) {
       ...(o.cam ? { center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p } : {}),
       minZoom: o.own ? 6 : 9,
       maxZoom: 15,
-      maxBounds: m3Room(cf.box, L),
+      maxBounds: m3Room(cf.box, L.concat(nb)),
       pixelRatio: Math.min(devicePixelRatio || 1, 1.5), // ostrzej niepotrzebnie grzeje telefon
       attributionControl: false // podpis: .mmat przy górnej krawędzi
     }));
@@ -808,6 +830,12 @@ async function m3Open(o) {
       if (W || o.own || !map.getSource("pt")) return;
       const P = pmPts(r);
       P.features.forEach((f, i) => (f.properties.i = m3Ix(r)[i]));
+      nb.forEach(x => {
+        const f = pmPt(x.r, x.r.hikes[x.k], x.k);
+        f.properties.i = x.r.id + "|" + x.k;
+        f.properties.o += 10; // nazwy tego miejsca mają pierwszeństwo
+        P.features.push(f);
+      });
       map.getSource("pt").setData(P);
     };
     map.on("style.load", () => {
@@ -866,14 +894,26 @@ async function m3Open(o) {
       map.on("click", e => {
         if (RB && RB.tap(e.point, e.lngLat)) return;
         if (!pts) return m3Trail(map, e.point, e.lngLat);
-        const f = map.queryRenderedFeatures(
+        /* najbliższy palca: punkty sąsiednich miejsc bywają gęsto */
+        const far = f => {
+            const q = map.project(f.geometry.coordinates);
+            return Math.hypot(q.x - e.point.x, q.y - e.point.y);
+          },
+          F = map.queryRenderedFeatures(
             [
               [e.point.x - 16, e.point.y - 16],
               [e.point.x + 16, e.point.y + 16]
             ],
             { layers: ["pp", "po", "pn"] }
-          )[0],
-          i = f ? L.findIndex(x => x.k === f.properties.i) : -1;
+          ),
+          f = F.sort((a, b) => far(a) - far(b))[0],
+          x = f && nb.find(x => isNb(x, f.properties.i));
+        if (x && !L.some(c => c.k === f.properties.i)) {
+          L.push(o.far(x.r, x.k));
+          kl.insertAdjacentHTML("beforeend", `<article class="m3kk"></article>`);
+          draw(L.length - 1);
+        }
+        const i = f ? L.findIndex(x => x.k === f.properties.i) : -1;
         if (i >= 0) go(i, true);
         else m3Trail(map, e.point, e.lngLat);
       });
@@ -987,7 +1027,7 @@ function trip3dPick(t, r, day, back) {
 }
 /* trasa: jej punkty po kolei, bez prostych linii między nimi (zasada właściciela) */
 function route3d(r, t, back) {
-  const L = t.p.map((k, i) => ({ q: rtFind(r, k), no: rtNum(k, i, r), i })).filter(x => x.q && (x.q.ll || (x.q.i != null && r.hikes[x.q.i].ll)));
+  const L = t.p.map((k, i) => ({ q: rtFind(r, k), no: rtNos(t.p, k, r), i })).filter(x => x.q && (x.q.ll || (x.q.i != null && r.hikes[x.q.i].ll)));
   if (!L.length) return;
   m3Open({
     t: t.name,
