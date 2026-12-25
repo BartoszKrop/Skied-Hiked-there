@@ -388,6 +388,45 @@ async function m3Pre(map, ll) {
 }
 /* build = otwarte z „Ułóż trasę”: od razu gotowe do stukania, bez kart; po zapisie „wstecz” wraca na stronę miejsca */
 /* układanie trasy w oknie 3D, jak na dużej mapie: przytrzymanie zaczyna, stuknięcia dodają, stuknięcie w zaznaczony punkt go usuwa */
+/* punkty startowe (parkingi, stacje) z okolicy wszystkich kart, widoczne zawsze */
+function m3Starts(map, r, L) {
+  const near = [[r.x, r.y], ...L.map(x => x.ll).filter(Boolean)];
+  Object.values(RT_STARTS)
+    .flat()
+    .filter(([, x, y]) => near.some(([a, b]) => Math.abs(a - x) < 0.2 && Math.abs(b - y) < 0.13))
+    .forEach(([n, x, y]) => {
+      const e = document.createElement("div");
+      e.className = "m3st";
+      e.innerHTML = `<i></i><span>${esc(n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
+      e.onclick = ev => {
+        ev.stopPropagation();
+        if (map.rtStart) map.rtStart("@" + n);
+      };
+      new maplibregl.Marker({ element: e, opacityWhenCovered: "0.5" }).setLngLat([x, y]).addTo(map);
+    });
+}
+/* stuknięcie w szlak: jaki to szlak */
+function m3Trail(map, pt, ll) {
+  if (!map.getLayer("tr")) return;
+  const seen = new Set(),
+    f = map
+      .queryRenderedFeatures(
+        [
+          [pt.x - 10, pt.y - 10],
+          [pt.x + 10, pt.y + 10]
+        ],
+        { layers: ["tr"] }
+      )
+      .filter(x => !seen.has(tnName(x.properties) + x.properties.c) && seen.add(tnName(x.properties) + x.properties.c))
+      .slice(0, 3);
+  if (!f.length) return;
+  new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: "260px", className: "hmpop tnp" })
+    .setLngLat(ll)
+    .setHTML(
+      `<div class="tnpop">${f.map(({ properties: p }) => `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${tr("Szlak")} ${tr(TN_NAME[p.c] || "inny")}${/\p{L}{3}/u.test(p.n || "") ? `<small>${esc(tnName(p))}</small>` : ""}</b></div>`).join("")}</div>`
+    )
+    .addTo(map);
+}
 function m3Route(map, r, card, P, back, build) {
   let p = [],
     H = [],
@@ -482,21 +521,12 @@ function m3Route(map, r, card, P, back, build) {
   ["mousemove", "touchmove"].forEach(n => map.on(n, move));
   ["mouseup", "touchend", "touchcancel"].forEach(n => map.on(n, up));
   ["movestart", "zoomstart"].forEach(n => map.on(n, stop));
-  /* starty (parkingi, stacje) widać tylko przy układaniu */
-  rtPool(r)
-    .filter(x => x.start && x.ll)
-    .forEach(x => {
-      const e = document.createElement("div");
-      e.className = "m3st";
-      e.innerHTML = `<i></i><span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
-      e.onclick = ev => {
-        ev.stopPropagation();
-        if (held) return;
-        if (p.includes(x.k)) set(p.filter(k => k !== x.k));
-        else if (p.length < RT_MAX) set(p.concat(x.k));
-      };
-      new maplibregl.Marker({ element: e, opacityWhenCovered: "0.5" }).setLngLat(x.ll).addTo(map);
-    });
+  /* stuknięcie w punkt startowy przy układaniu */
+  map.rtStart = k => {
+    if (held || (!p.length && !build) || !rtPool(r).some(x => x.k === k)) return;
+    if (p.includes(k)) set(p.filter(q => q !== k));
+    else if (p.length < RT_MAX) set(p.concat(k));
+  };
   p = P.slice();
   draw();
   return {
@@ -829,11 +859,15 @@ async function m3Open(o) {
       if (D.tr) pmLate(map, D, ok);
       else near(cur);
       mark(!!at0 && !o.cam);
-      if (o.own || !map.getSource("pt")) return;
-      put();
-      if (o.route) RB = m3Route(map, r, box.parentNode, o.route, o.back, o.build);
+      m3Starts(map, r, L);
+      const pts = !o.own && !!map.getSource("pt");
+      if (pts) {
+        put();
+        if (o.route) RB = m3Route(map, r, box.parentNode, o.route, o.back, o.build);
+      }
       map.on("click", e => {
         if (RB && RB.tap(e.point, e.lngLat)) return;
+        if (!pts) return m3Trail(map, e.point, e.lngLat);
         const f = map.queryRenderedFeatures(
             [
               [e.point.x - 16, e.point.y - 16],
@@ -843,6 +877,7 @@ async function m3Open(o) {
           )[0],
           i = f ? L.findIndex(x => x.k === f.properties.i) : -1;
         if (i >= 0) go(i, true);
+        else m3Trail(map, e.point, e.lngLat);
       });
     });
   } catch (e) {
