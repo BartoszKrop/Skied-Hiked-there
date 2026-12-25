@@ -65,7 +65,7 @@ setTimeout(function(){app=1;sw=1;mp=1;chk()},4500);
 window.addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__spl.app()})})});
 if(!("serviceWorker" in navigator))sw=1;})()</script>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.790afc25b4.css">
+<link rel="stylesheet" href="assets/app.2c021b21a5.css">
 <header>
   <div class="brand">
 
@@ -132,10 +132,10 @@ if(!("serviceWorker" in navigator))sw=1;})()</script>
 <div id="sheet"></div>
 
 <script src="lib/supabase-js-2.121.0.js"></script>
-<script>window.CTRY_URL="assets/countries.cd4cc9ef9b.json",window.HDESC_URL="assets/hdesc.521335409e.json",window.TRASY_URL="assets/trasy.ca3d163bab.json",window.HGT_URL="assets/wysokosci.52ba06d4e3.json",window.DESC_URL={"en":"assets/desc-en.439636343d.json","it":"assets/desc-it.21aad01b02.json","de":"assets/desc-de.3749060340.json"}</script>
-<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.5d728f5d61.js","de":"assets/i18n-de.e4e61f924c.js","it":"assets/i18n-it.21132aeab3.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
-<script src="assets/data.7858dca79a.js"></script>
-<script src="assets/app.c6920998e0.js"></script>
+<script>window.CTRY_URL="assets/countries.cd4cc9ef9b.json",window.HDESC_URL="assets/hdesc.1cfd5328dd.json",window.TRASY_URL="assets/trasy.ca3d163bab.json",window.HGT_URL="assets/wysokosci.52ba06d4e3.json",window.DESC_URL={"en":"assets/desc-en.fbef8b87ee.json","it":"assets/desc-it.805fd0c1f6.json","de":"assets/desc-de.2533b6d221.json"}</script>
+<script>(function(){var L="";try{L=localStorage.getItem("skibeen.lang")||""}catch(e){}if(!L){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);L=["pl","de","it"].indexOf(n)>=0?n:"en"}if(["pl","en","de","it"].indexOf(L)<0)L="en";var U={"en":"assets/i18n-en.a5f349954c.js","de":"assets/i18n-de.ef4f93d5a8.js","it":"assets/i18n-it.2aaae7f6e2.js"};if(L!=="pl")document.write('<script src="'+U[L]+'"><\/script>')})()</script>
+<script src="assets/data.0cc9600dff.js"></script>
+<script src="assets/app.39fb7d97d0.js"></script>
 
 <script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{const S=window.__spl||{keep(){},sw(){}};const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||rl)return;rl=true;const go=()=>{S.keep();location.reload()};/* nowa wersja: na ekranie startowym od razu, w trakcie używania dopiero po wyjściu z aplikacji */if(document.getElementById("splash"))go();else document.addEventListener("visibilitychange",()=>{if(document.hidden)go()})});
 const ok=()=>S.sw();navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update().then(()=>{const w=r.installing||r.waiting;if(!w)return ok();w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")ok()});setTimeout(ok,3000)})).catch(ok);});else if(window.__spl)__spl.sw();</script></body>

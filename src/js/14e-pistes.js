@@ -163,7 +163,8 @@ async function psLoad() {
   const parts = await Promise.all(keys.map(psCell));
   if (sig !== PS.sig || !ML || !ML.getSource("ps")) return;
   PS.have = new Set(keys);
-  ML.getSource("ps").setData({ type: "FeatureCollection", features: psShare(parts.flat()) });
+  PS.F = psShare(parts.flat());
+  ML.getSource("ps").setData({ type: "FeatureCollection", features: PS.F });
 }
 /* w polu numer|nazwa bywa sam numer („12”, „3a”, „19, 13”) */
 const psIsNum = s => /^\d[\d ,/]*[a-z]?$/i.test(s);
@@ -381,6 +382,39 @@ function psHoldBind() {
 }
 /* dymek trasy: nazwa (numer) i serce z liczbą polubień */
 let psPop = null;
+/* długość trasy w m: najdłuższe przejście po jej odcinkach (ten sam ośrodek, numer i kolor), żeby warianty się nie sumowały */
+function psLen(k, ll) {
+  const A = new Map(),
+    P = new Map(),
+    kx = Math.cos((ll.lat * Math.PI) / 180);
+  (PS.F || []).forEach(f => {
+    if (f.properties.k !== k) return;
+    f.geometry.coordinates.forEach((c, i, L) => {
+      const n = c.join();
+      if (!A.has(n)) (A.set(n, []), P.set(n, c));
+      if (!i) return;
+      const m = L[i - 1].join(),
+        d = rnM(c, L[i - 1]);
+      (A.get(n).push([m, d]), A.get(m).push([n, d]));
+    });
+  });
+  if (!A.size) return 0;
+  const far = from => {
+    const D = new Map([[from, 0]]),
+      Q = [from];
+    while (Q.length) {
+      const n = Q.shift();
+      for (const [m, d] of A.get(n))
+        if (!D.has(m) || D.get(n) + d < D.get(m) - 0.5) {
+          D.set(m, D.get(n) + d);
+          Q.push(m);
+        }
+    }
+    return [...D].reduce((a, b) => (b[1] > a[1] ? b : a));
+  };
+  const dist = n => Math.hypot((P.get(n)[0] - ll.lng) * kx, P.get(n)[1] - ll.lat);
+  return far(far([...A.keys()].reduce((a, b) => (dist(b) < dist(a) ? b : a)))[0])[1];
+}
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
   if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
@@ -404,12 +438,13 @@ function psTap(pt, ll) {
   }
   if (!f) return false;
   const p = f.properties,
+    len = p.k ? psLen(p.k, ll) : 0,
     heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
   if (psPop) psPop.remove();
   psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
     .setLngLat(ll)
     .setHTML(
-      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`
     )
     .addTo(ML);
   const b = psPop.getElement().querySelector(".psh");

@@ -32550,6 +32550,19 @@
         "it": "Un rifugio (2224 m) sotto la Croda dei Toni, sulla salita dalla Val Fiscalina.",
         "de": "Eine Hütte (2224 m) unter dem Zwölferkofel, am Aufstieg aus dem Fischleintal."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-zakopane#56",
+      "name": "Świstówka Roztocka",
+      "hub": "Zakopane",
+      "language": "pl",
+      "source": "Wisząca dolinka nad Doliną Roztoki, przez którą niebieski szlak łączy Dolinę Pięciu Stawów z Morskim Okiem. Widoki na stawy i Tatry Wysokie. Szlak zamknięty od 1 grudnia do 15 maja.",
+      "translations": {
+        "en": "A hanging valley above the Roztoka Valley, crossed by the blue trail linking the Five Polish Lakes Valley with Morskie Oko. Views of the lakes and the High Tatras. The trail is closed from 1 December to 15 May.",
+        "it": "Valle pensile sopra la valle Roztoka, attraversata dal sentiero blu che collega la Valle dei Cinque Laghi Polacchi con il Morskie Oko. Vista sui laghi e sugli Alti Tatra. Il sentiero è chiuso dal 1° dicembre al 15 maggio.",
+        "de": "Ein Hängetal über dem Roztoka-Tal, durch das der blaue Weg vom Fünfseental zum Morskie Oko führt. Blick auf die Seen und die Hohe Tatra. Der Weg ist vom 1. Dezember bis 15. Mai gesperrt."
+      }
     }
   ]
 }

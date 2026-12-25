@@ -475,12 +475,13 @@ const rtDoneable = (r, p) => [...new Set(p)].map(k => rtFind(r, k)).filter(x => 
 const rtCnt = n => n + " " + tr(plur(n, "punkt", "punkty", "punktów"));
 /* „Byłem” i „Planuję” dla całej trasy: przy układaniu, w podglądzie i w zapisanej; trasa z samych startów nie ma czego odhaczyć */
 function rtActs(P, r, t, draft) {
-  if (!P.length) return "";
+  const est = rtEst(r, t.p);
+  if (!P.length) return est;
   const v = sVisits[r.id] || {},
     all = k => P.every(x => v[k] && v[k][x.i]),
     done = all("done"),
     plan = !done && P.every(x => (v.done && v.done[x.i]) || (v.hp && v.hp[x.i]));
-  return `<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.plan}${tr("Planuję")}</button></div>`;
+  return `${est}<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.plan}${tr("Planuję")}</button></div>`;
 }
 function rtSave(r, t, o) {
   t.id = "t" + Date.now().toString(36);

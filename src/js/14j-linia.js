@@ -159,6 +159,8 @@ async function rtLine(r, p) {
     g.catch(() => RN.g.delete(id));
   }
   const g = await RN.g.get(id);
+  let full = true; // czy każdy odcinek dało się poprowadzić po szlakach
+  const path = [];
   return {
     type: "FeatureCollection",
     features: P.slice(1).flatMap((c, i) => {
@@ -167,9 +169,89 @@ async function rtLine(r, p) {
         if (RN.leg.size > 200) RN.leg.clear();
         RN.leg.set(k, rnPath(g, P[i], c));
       }
-      return RN.leg.get(k);
-    })
+      const F = RN.leg.get(k),
+        L = F.flatMap(x => x.geometry.coordinates);
+      if (!L.length) full = false;
+      else path.push(...(rnM(L[0], P[i]) > rnM(L[L.length - 1], P[i]) ? L.reverse() : L));
+      return F;
+    }),
+    path: full ? path : null
   };
+}
+/* szacunek dla trasy: km po szlakach, podejścia z danych terenu, czas 4,5 km/h + 1 h na 600 m w górę; bez pełnej linii nic */
+const RTE = { txt: new Map(), tiles: new Map() };
+function rtEleTile(x, y) {
+  const k = x + "/" + y;
+  if (!RTE.tiles.has(k)) {
+    const g = new Promise((ok, no) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 256;
+        const q = c.getContext("2d", { willReadFrequently: true });
+        q.drawImage(img, 0, 0);
+        ok(q.getImageData(0, 0, 256, 256).data);
+      };
+      img.onerror = no;
+      img.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/${x}/${y}.png`;
+    });
+    RTE.tiles.set(k, g);
+    g.catch(() => RTE.tiles.delete(k));
+  }
+  return RTE.tiles.get(k);
+}
+async function rtEle([lon, lat]) {
+  const n = 4096,
+    s = Math.sin((lat * Math.PI) / 180),
+    x = ((lon + 180) / 360) * n,
+    y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n,
+    d = await rtEleTile(Math.floor(x), Math.floor(y)),
+    i = (Math.floor((y % 1) * 256) * 256 + Math.floor((x % 1) * 256)) * 4;
+  return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;
+}
+async function rtEstText(r, p) {
+  const l = await rtLine(r, p),
+    L = l && l.path;
+  if (!L || !L.length) return "";
+  let m = 0;
+  const S = [L[0]];
+  for (let i = 1; i < L.length; i++) {
+    const a = L[i - 1],
+      b = L[i],
+      d = rnM(a, b),
+      k = Math.ceil(d / 50);
+    m += d;
+    for (let j = 1; j <= k; j++) S.push([a[0] + ((b[0] - a[0]) * j) / k, a[1] + ((b[1] - a[1]) * j) / k]);
+  }
+  const km = `≈ ${(m / 1000).toFixed(1).replace(".", ",")} km`;
+  try {
+    const E = await Promise.all(S.map(rtEle));
+    let up = 0,
+      low = E[0];
+    E.forEach(e => {
+      if (e < low) low = e;
+      else if (e - low > 8) ((up += e - low), (low = e)); // próg 8 m tłumi szum terenu
+    });
+    const min = Math.max(15, Math.round((m / 4500 + up / 600) * 4) * 15);
+    return `${km} · ${Math.round(up / 10) * 10} m ${tr("w górę")} · ≈ ${min < 60 ? min + " min" : Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) + " min" : "")}`;
+  } catch (e) {
+    return km; // bez danych terenu same kilometry
+  }
+}
+/* wiersz z szacunkiem; dopełnia się sam po policzeniu */
+function rtEst(r, p) {
+  const key = r.id + "|" + p.join(";"),
+    had = RTE.txt.get(key);
+  if (had === undefined)
+    setTimeout(async () => {
+      const t = await rtEstText(r, p).catch(() => "");
+      if (t.includes(" · ")) RTE.txt.set(key, t);
+      document.querySelectorAll(".rtest").forEach(el => {
+        if (el.dataset.k === key) el.textContent = t;
+      });
+    });
+  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div>`;
 }
 /* linia na dowolnej mapie MapLibre; null = zdejmij */
 function rtLineOn(map, l, under) {
