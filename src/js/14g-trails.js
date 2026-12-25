@@ -326,10 +326,6 @@ function trDraw() {
     .then(l => {
       if (T !== TR || (TR && TR.p.join() !== P)) return;
       rtLineOn(ML, l, "tr-p");
-      rtLineTxt(l, s => {
-        const e = T === TR && TR && TR.p.join() === P && document.querySelector("#trsh .trss");
-        if (e) e.dataset.km = s;
-      });
     })
     .catch(() => {});
   ["rl-c", "rl-l", "tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));

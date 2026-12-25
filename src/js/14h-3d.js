@@ -392,24 +392,12 @@ function m3Route(map, r, card, P, back) {
   sh.className = "m3rt";
   sh.hidden = true;
   card.append(sh);
-  let txt = "",
-    ln = 0;
-  /* linia po szlakach (14j), dolicza się po dodaniu punktu */
+  let ln = 0;
+  /* pogrubione szlaki między punktami (14j) */
   const line = async () => {
-      const no = ++ln;
-      txt = p.length > 1 && RT_NET[r.id] ? `<div class="m3rl">${tr("Szukam szlaków…")}</div>` : "";
-      const l = await rtLine(r, p).catch(() => null);
-      if (no !== ln || !map.getStyle()) return;
-      rtLineOn(map, l, pmTop(map));
-      if (!l) {
-        const e = sh.querySelector(".m3rl");
-        if (e) e.remove();
-        return;
-      }
-      rtLineTxt(l, t => {
-        const e = no === ln && sh.querySelector(".m3rl");
-        if (e) e.textContent = t;
-      });
+      const no = ++ln,
+        l = await rtLine(r, p).catch(() => null);
+      if (no === ln && map.getStyle()) rtLineOn(map, l, pmTop(map));
     },
     draw = () => {
       mk.splice(0).forEach(m => m.remove());
@@ -426,7 +414,7 @@ function m3Route(map, r, card, P, back) {
       line();
       const url = rtUrl(r, p),
         nm = p.map(k => (find(k).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
-      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button><button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button></div><div class="trss">${esc(nm.join(", "))}</div>${txt}${
+      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button><button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button></div><div class="trss">${esc(nm.join(", "))}</div>${
         p.length > 1
           ? rtActs(rtDoneable(r, p), r, { p }, true).replace(/ id="rt\w+"/g, "") +
             `<div class="rtvbtns">${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}<button type="button" class="btn" data-a="go">${tr("Zobacz trasę")}</button></div>`

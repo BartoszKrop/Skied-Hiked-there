@@ -393,14 +393,6 @@ function rtView(r, id, o) {
 ${rtActs(npt, r, t, o.draft)}
 <div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">3D</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
 <div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
-  rtLine(r, t.p)
-    .then(l =>
-      rtLineTxt(l, s => {
-        const e = ov.querySelector(".rtvinfo");
-        if (e && e.isConnected) e.dataset.km = " · " + s;
-      })
-    )
-    .catch(() => {});
   $("rtcx").onclick = o.back || (o.map ? closeAccount : rtDone); // o.back: trasa układana w oknie 3D wraca do niego
   const keep = o.map || o.back ? { map: o.map, back: o.back } : null;
   if ($("rt3d")) $("rt3d").onclick = () => route3d(r, t, () => rtView(r, id, o));
