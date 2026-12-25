@@ -87,19 +87,32 @@ function meMove() {
     });
   else mapGoTo(ME);
 }
+/* moja kropka: z daleka mała i blada, z bliska wyraźna, zawsze mniejsza niż punkty */
+function meEl(map) {
+  const e = document.createElement("div"),
+    size = () => {
+      const t = Math.max(0, Math.min(1, (map.getZoom() - 6) / 6));
+      e.firstChild.style.cssText = `width:${5 + 5 * t}px;height:${5 + 5 * t}px;opacity:${0.4 + 0.6 * t};border-width:${1 + 0.5 * t}px;box-shadow:0 0 0 ${4 * t}px rgba(26,115,207,.2)`;
+    };
+  e.className = "medot";
+  e.append(document.createElement("i"));
+  size();
+  map.on("zoom", size);
+  e.off = () => map.off("zoom", size);
+  return e;
+}
 function meMark() {
+  if (meMark.m && meMark.m.getElement) meMark.m.getElement().off();
   if (meMark.m) meMark.m.remove();
   meMark.m = null;
   if (!ME) return;
   if (ML) {
-    const e = document.createElement("div");
-    e.className = "medot";
-    meMark.m = new maplibregl.Marker({ element: e }).setLngLat([ME.x, ME.y]).addTo(ML);
+    meMark.m = new maplibregl.Marker({ element: meEl(ML) }).setLngLat([ME.x, ME.y]).addTo(ML);
   } else {
     const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     c.setAttribute("cx", px(ME.x));
     c.setAttribute("cy", py(ME.y));
-    c.setAttribute("r", 0.05);
+    c.setAttribute("r", 0.025);
     c.setAttribute("class", "medots");
     $("map").append(c);
     meMark.m = c;

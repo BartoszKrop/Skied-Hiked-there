@@ -820,9 +820,7 @@ async function m3Open(o) {
         map.jumpTo({ center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p, elevation: o.cam.e, padding: o.cam.d });
       }
       if (ME && Math.abs(ME.x - r.x) < 1 && Math.abs(ME.y - r.y) < 0.7) {
-        const e = document.createElement("div");
-        e.className = "medot";
-        new maplibregl.Marker({ element: e }).setLngLat([ME.x, ME.y]).addTo(map);
+        new maplibregl.Marker({ element: meEl(map) }).setLngLat([ME.x, ME.y]).addTo(map);
       }
       if (W) {
         pmWinter(map, r, D, true);

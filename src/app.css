@@ -2141,7 +2141,7 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 
 /* „Gdzie jestem” (16l) */
 .mapchips2 #mebtn{width:30px;min-width:30px;padding:0;justify-content:center}#mebtn.wait .ic{animation:mewait 1s linear infinite}@keyframes mewait{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#mebtn.wait .ic{animation:none;opacity:.5}}
-.medot{width:18px;height:18px;border-radius:50%;background:#1a73cf;border:3px solid #fff;box-shadow:0 0 0 9px rgba(26,115,207,.22)}.medots{fill:#1a73cf;stroke:#fff;stroke-width:.02}
+.medot{pointer-events:none}.medot i{display:block;box-sizing:content-box;border-radius:50%;background:#1a73cf;border:1px solid #fff}.medots{fill:#1a73cf;stroke:#fff;stroke-width:.01;opacity:.7;pointer-events:none}
 #mepn{position:absolute;left:10px;right:10px;bottom:18px;z-index:6;max-width:430px;margin:0 auto;padding:13px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r3);box-shadow:0 6px 24px rgba(var(--rk),.28)}#mepn[hidden]{display:none}body.meopen :is(.legend,#fabw){display:none}
 #mepn>small{color:var(--acctx);font-size:var(--t13);font-weight:600}#mepn h2{margin:0 34px 0 0;font:800 var(--t22)/1.1 var(--fd)}#mepn>.btn{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px}#mepn>.btn .ic{width:18px;height:18px}
 .mex{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:var(--glass);color:var(--text);cursor:pointer}.mef{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:var(--mute);font-size:var(--t13)}.meok{display:flex;align-items:center;gap:7px;margin-top:9px;color:var(--stv);font-weight:600}.meok .ic{width:18px;height:18px}
