@@ -148,7 +148,9 @@ function rtLabels(map, M, sel) {
         [-w / 2, -14 - h],
         [-w / 2, 13]
       ],
-      at = spots.find(([dx, dy]) => !used.some(u => hit([p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h], u))) || (sel.includes(m.x.k) ? spots[0] : null);
+      inside = ([dx]) => p.x + dx >= 4 && p.x + dx + w <= map.getContainer().clientWidth - 4, // napis nie wychodzi za ekran
+      free = ([dx, dy]) => !used.some(u => hit([p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h], u)),
+      at = spots.find(x => inside(x) && free(x)) || (sel.includes(m.x.k) ? spots.find(inside) || spots[0] : null);
     s.style.visibility = at ? "" : "hidden";
     if (!at) return;
     const el = s.parentNode;
@@ -186,7 +188,10 @@ async function rtMap(r, getSel, onPick, edit) {
       container: box,
       style: await rtStyle(),
       bounds: B,
-      fitBoundsOptions: { padding: box.classList.contains("rtvmap") ? { top: 90, bottom: 250, left: 40, right: 40 } : 36, maxZoom: 13 },
+      fitBoundsOptions: {
+        padding: box.classList.contains("rtvmap") ? { top: 90, bottom: ($("rtsh") ? $("rtsh").offsetHeight : 230) + 24, left: 40, right: 56 } : 36,
+        maxZoom: 13
+      },
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false
@@ -224,7 +229,12 @@ async function rtMap(r, getSel, onPick, edit) {
         el.classList.add("rtpin");
         el.classList.toggle("on", i >= 0);
         el.classList.toggle("st", !!x.start);
-        el.innerHTML = `<i>${i >= 0 ? i + 1 : ""}</i><span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
+        /* podgląd trasy: pozostałe punkty to tylko małe kropki, a numery i kolory jak na liście pod mapą */
+        const view = box.classList.contains("rtvmap"),
+          v = sVisits[r.id];
+        el.classList.toggle("dim", view && i < 0);
+        el.classList.toggle("ok", view && i >= 0 && !x.start && !!(v && v.done && v.done[x.i]));
+        el.innerHTML = `<i>${i < 0 ? "" : view ? rtNum(x.k, i, r) : i + 1}</i>${view && i < 0 ? "" : `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`}`;
       });
       rtLabels(map, M, getSel());
     };

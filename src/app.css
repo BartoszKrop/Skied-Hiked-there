@@ -2222,3 +2222,7 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 .m3kt{display:flex;align-items:center;gap:8px;margin:0 16px 8px;min-width:0}.m3kt .m3kc{flex:none;margin:0}.m3kd{display:flex;min-width:0;padding:3px;border-radius:999px;background:var(--bg2);box-shadow:0 2px 10px rgba(var(--rk),.2);overflow-x:auto;scrollbar-width:none}.m3kd:empty{display:none}.m3kd button{flex:none;min-width:34px;height:34px;padding:0 9px;border:0;border-radius:999px;background:none;color:var(--text);font:700 var(--t15) var(--fb);cursor:pointer}.m3kd button.on{background:var(--accent);color:var(--ink)}
 .m3kb .btn.in{border-color:var(--stv);background:color-mix(in srgb,var(--stv) 14%,var(--bg2));color:var(--stv)}.m3kb .m3rm{flex:none;width:48px;padding:0}
 .tp3d{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px}.tp3d .ic{width:18px;height:18px}
+/* podgląd trasy: punkty spoza trasy przygaszone, lista punktów zawija się zamiast uciekać za ekran */
+.rtvmap .rtpin.dim{pointer-events:none}.rtvmap .rtpin.dim i{width:9px;height:9px;border-width:1.5px;opacity:.55}
+.rtvmap .rtpin.on.st i{background:var(--mute);color:var(--bg2)}.rtvmap .rtpin.on.ok i{background:var(--ok);color:var(--bg2)}
+.rtvl{flex-wrap:wrap;gap:6px;overflow-x:hidden;overflow-y:auto;max-height:118px;margin-bottom:12px;padding-bottom:0}.rtvc{height:34px;max-width:100%;box-sizing:border-box;font-size:var(--t13);gap:6px;padding:0 11px 0 6px}.rtvc span{overflow:hidden;text-overflow:ellipsis}.rtvsh.open .rtvl{flex-wrap:nowrap}
