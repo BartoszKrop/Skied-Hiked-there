@@ -49,6 +49,8 @@ let statRank = { w: "visits", s: "hikerate" },
   fView = "p",
   fWx = "",
   fCat = "",
+  fHd = "" /* lato: trudności celu po przecinku, puste = każda */,
+  fHt = "" /* lato: czas celu: 3 (do 3 h), 6 (3–6 h), d (dłużej) */,
   fFilm = "",
   filmMode = false,
   fWd = 0,
@@ -225,6 +227,14 @@ async function wxAllLoad() {
 }
 const passF = r =>
   passF0(r) && (!RO || showAll || fStat === "no" || marked(r.id)); /* na cudzym profilu filtry zawężają jego miejsca (chyba że pokazujesz wszystkie) */
+/* lista: mapa domyślnie chowa nieodwiedzone („mine”), a lista pokazuje wtedy wszystko, żeby widać było, ile jest w kraju */
+const passL = r => {
+  if (fStat !== "mine") return passF(r);
+  fStat = "all";
+  const x = passF(r);
+  fStat = "mine";
+  return x;
+};
 const nOk = r => {
   const k = fMinN;
   if (MODE === "w") {
@@ -265,10 +275,28 @@ const passF1 = r =>
   (!fMinR || !rateOn() || (((rateOf(r.id) || {}).n || 0) > 0 && rateOf(r.id).a >= fMinR)) &&
   (!fPrice || (MODE === "w" && priceTier(r) === fPrice)) &&
   (!fCat || MODE === "w" || (r.cs || ["g"]).includes(fCat)) &&
+  (!hkFon() || r.hikes.some(h => !h.del && !isLink(h) && hkFok(h))) &&
   (MODE === "w" || (filmMode ? (r.fm || []).length > 0 && (!fFilm || r.fm.includes(fFilm)) : !r.fo)) &&
   wxOk(r);
+/* czas i trudność celu (tylko lato): działają na miejsca, listę szczytów i punkty na mapie; cel bez podanego czasu odpada, gdy wybrano czas */
+const hkFon = () => MODE === "s" && !!(fHd || fHt);
+function hkHours(t) {
+  t = String(t || "").replace(/,/g, ".");
+  const n = (t.match(/\d+(\.\d+)?/g) || []).map(Number);
+  if (!n.length) return 0;
+  return /d(ni|zień)/.test(t) ? 24 : /min/.test(t) && !/h/.test(t) ? Math.max(...n) / 60 : Math.max(...n);
+}
+function hkFok(h) {
+  if (MODE !== "s") return true;
+  if (fHd && !fHd.split(",").includes(h.d)) return false;
+  if (!fHt) return true;
+  const t = hkHours(h.t);
+  return t > 0 && (fHt === "3" ? t <= 3 : fHt === "6" ? t > 3 && t <= 6 : t > 6);
+}
 const filtN = () =>
   !!OUTF +
+  !!fHd +
+  !!fHt +
   !!fCat +
   !!fWx +
   !!fWs +
@@ -474,12 +502,7 @@ function initListControls() {
     document.querySelectorAll("#lview button").forEach(x => x.classList.toggle("on", x === b));
     renderList();
   });
-  $("fmore").onclick = () => {
-    const o = $("fextra").style.display === "none";
-    $("fextra").style.display = o ? "" : "none";
-    $("fmore").classList.toggle("open", o);
-    $("fextra").closest(".toolbar").classList.toggle("xo", o);
-  };
+  $("fopen").onclick = openMapFilters;
   $("fwx").addEventListener("change", e => {
     fWx = e.target.value;
     renderList();
@@ -542,6 +565,14 @@ function initListControls() {
     mapRefresh();
   });
   $("list").addEventListener("click", e => {
+    const lc = e.target.closest(".ctr");
+    if (lc) {
+      const o = LCO[MODE],
+        c = lc.dataset.c;
+      if (o.has(c)) o.delete(c);
+      else o.add(c);
+      return renderList();
+    }
     const ef = e.target.closest("#efix");
     if (ef) {
       if (ef.dataset.q) {
@@ -711,11 +742,11 @@ function renderList() {
     }
   }
   {
-    const n = filtN() - (fStat !== "all" && fStat !== "mine") - !!fCountry;
-    const m = $("fmoren");
-    if (m) m.textContent = n > 0 ? " · " + n : "";
-    const b = $("fmore");
-    if (b) b.classList.toggle("act", n > 0);
+    const n = filtN() - (fStat !== "all" && fStat !== "mine"),
+      b = $("fopen");
+    b.classList.toggle("on", n > 0 || fSort !== "c");
+    b.querySelector("i").textContent = n > 0 ? n : "";
+    lstChips();
   }
   if (wxOn() && !WXL && Date.now() - WXFAIL > 6e4 && R.some(r => r.y != null && !wxa(r.id))) wxAllLoad().then(() => {});
   try {
@@ -724,7 +755,7 @@ function renderList() {
   try {
     fChips();
   } catch (e) {}
-  let a = R.filter(r => passF(r) && matchP(r, fQ));
+  let a = R.filter(r => passL(r) && matchP(r, fQ));
   LISTIDS = a.map(r => r.id);
   const pr = id => (visits[id] && visits[id].s === "p" ? visits[id].pr : -1);
   if (fSort === "k") a.sort((x, y) => y.k - x.k);
@@ -805,6 +836,103 @@ function listRows(rows, end) {
   };
   at >= rows.length ? more() : setTimeout(more, 60);
 }
+/* jeden wiersz listy */
+function listItem(r) {
+  const W = MODE === "w";
+  const v = visits[r.id];
+  let extra = "";
+  const rc = r.c.split(",")[0];
+  if (v && v.s === "v") {
+    const n = v.stays.length;
+    const ly = lastYear(r.id),
+      km = fSort === "mkm" ? Math.round(stayTot(r.id, "km")) : 0,
+      dd = fSort === "mdd" ? stayTot(r.id, "d") : 0;
+    extra =
+      " · " +
+      (ly ? "ostatnio " + ly : "byłem") +
+      (km ? " · " + km + " km" : "") +
+      (dd ? " · " + dd + " " + plur(dd, "dzień", "dni", "dni") : "") +
+      (v.t ? " · tier " + v.t : "");
+    if (!W) {
+      const dn = doneIx(r, v).length;
+      if (dn) extra += " · " + dn + "/" + liveN(r) + " celów";
+    }
+  } else if (v && v.s === "p")
+    extra = " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
+  if (rateOn()) {
+    const q = rateOf(r.id);
+    if (q && q.n) extra += " · ★ " + fmtAvg(q.a);
+  }
+  if (wxOn()) extra += wxChip(r);
+  return `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
+      ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : `<div class="flg">${flag(rc)}</div>`}
+      <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
+        const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
+        const ex = extra || "";
+        /* zimą zamiast flagi jest odcisk: bez nagłówków krajów mała flaga w opisie */
+        const fl = W && fSort !== "c" ? flag(rc) + " " : "";
+        return fl + hd + (hd ? ex : ex.replace(/^ · /, ""));
+      })()}</small>${fQ && !matchR(r, fQ) ? `<small>${IC.pin} ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
+      <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "cel", "cele", "celów")}</div>
+      <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.plan : "✓"}</button>
+    </div>`;
+}
+/* kraje jako zwinięte wiersze z postępem (domyślna kolejność, bez szukania); LCO = rozwinięte, na start pierwszy kraj z listy */
+const LCO = { w: null, s: null };
+function listCtry(a, hdr) {
+  const W = MODE === "w",
+    G = [];
+  a.forEach(r => {
+    const c = r.c.split(",")[0];
+    let g = G[G.length - 1];
+    if (!g || g.c !== c) G.push((g = { c, L: [], n: 0 }));
+    g.L.push(r);
+    if (isVis(r.id)) g.n++;
+  });
+  const o = (LCO[MODE] = LCO[MODE] || new Set([G[0].c])),
+    one = G.length === 1,
+    rows = [],
+    tot = {};
+  R.forEach(r => {
+    const c = r.c.split(",")[0];
+    tot[c] = (tot[c] || 0) + 1;
+  });
+  G.forEach(g => {
+    const on = one || o.has(g.c),
+      all = tot[g.c];
+    rows.push(
+      `<button type="button" class="ctr" data-c="${g.c}" aria-expanded="${on}"><span>${flag(g.c)}</span><span class="ctn"><b>${esc(cname(g.c))}</b><span class="ctp"><i style="width:${g.n ? Math.max(3, (100 * g.n) / all) : 0}%"></i></span></span><span class="ctv"><b class="${g.n ? "ok" : ""}">${g.n}</b> ${tr("z")} ${all}</span>${IC.chev}</button>`
+    );
+    if (on) g.L.forEach(r => rows.push(listItem(r)));
+  });
+  listRows(rows, listEnd);
+  listCnt(a);
+}
+function lstChips() {
+  const box = $("lstat"),
+    on = stSet(),
+    cnt = s => R.filter(r => (s === "v" ? isVis(r.id) : isPlan(r.id))).length,
+    B = (v, t, k) =>
+      `<button type="button" class="fc2${k ? " on" : ""}" data-v="${v}">${tr(t)}${v === "yes" || v === "plan" ? ` <i>${cnt(v === "yes" ? "v" : "p")}</i>` : ""}</button>`;
+  box.innerHTML = B("", "Wszystkie", !on.size) + STK.map(([v, l]) => B(v, l, on.has(v))).join("");
+  box.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.v) return stToggle(b.dataset.v);
+    if (on.size) stClear();
+  };
+}
+function stClear() {
+  lgOff.clear();
+  try {
+    localStorage.setItem("sht-lgoff", "");
+  } catch (e) {}
+  setFStat("all");
+  legSync();
+  renderList();
+  mapRefresh();
+  stPaint();
+}
 function listDraw(a) {
   const W = MODE === "w";
   if (!W && fView === "h") {
@@ -818,60 +946,26 @@ function listDraw(a) {
       hdr[c] = (hdr[c] || 0) + 1;
     });
   let prevC = null;
+  if (a.length && fSort === "c" && !fQ && !filmMode) return listCtry(a, hdr);
   const rows = a.length
     ? a.map(r => {
-        const v = visits[r.id];
-        let extra = "";
         const rc = r.c.split(",")[0],
           head = fSort === "c" && rc !== prevC ? `<div class="lch">${flag(rc)} <span>${esc(cname(rc))}</span><i>${hdr[rc]}</i></div>` : "";
         prevC = rc;
-        if (v && v.s === "v") {
-          const n = v.stays.length;
-          const ly = lastYear(r.id),
-            km = fSort === "mkm" ? Math.round(stayTot(r.id, "km")) : 0,
-            dd = fSort === "mdd" ? stayTot(r.id, "d") : 0;
-          extra =
-            " · " +
-            (ly ? "ostatnio " + ly : "byłem") +
-            (km ? " · " + km + " km" : "") +
-            (dd ? " · " + dd + " " + plur(dd, "dzień", "dni", "dni") : "") +
-            (v.t ? " · tier " + v.t : "");
-          if (!W) {
-            const dn = doneIx(r, v).length;
-            if (dn) extra += " · " + dn + "/" + liveN(r) + " szlaków";
-          }
-        } else if (v && v.s === "p")
-          extra =
-            " · planuję" + (v.pr ? " · priorytet " + v.pr : "") + (v.pd ? " · " + esc(fmtPd(v.pd)) : "") + `<span class="lwx" data-r="${esc(r.id)}"></span>`;
-        if (rateOn()) {
-          const q = rateOf(r.id);
-          if (q && q.n) extra += " · ★ " + fmtAvg(q.a);
-        }
-        if (wxOn()) extra += wxChip(r);
-        return (
-          head +
-          `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
-      ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : `<div class="flg">${flag(rc)}</div>`}
-      <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
-        const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
-        const ex = extra || "";
-        /* zimą zamiast flagi jest odcisk: bez nagłówków krajów mała flaga w opisie */
-        const fl = W && fSort !== "c" ? flag(rc) + " " : "";
-        return fl + hd + (hd ? ex : ex.replace(/^ · /, ""));
-      })()}</small>${fQ && !matchR(r, fQ) ? `<small>${IC.pin} ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
-      <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "szlak", "szlaki", "szlaków")}</div>
-      <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.cal : "✓"}</button>
-    </div>`
-        );
+        return head + listItem(r);
       })
     : [`<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`];
-  listRows(rows, el => {
-    if (!RO && SBC)
-      el.insertAdjacentHTML(
-        "beforeend",
-        `<div class="sugg"><button class="btn sm" id="sgbtn">${MODE === "s" ? "+ Brakuje czegoś? Dodaj" : "+ Brakuje miejsca? Zgłoś"}</button></div>`
-      );
-  });
+  listRows(rows, listEnd);
+  listCnt(a);
+}
+function listEnd(el) {
+  if (!RO && SBC)
+    el.insertAdjacentHTML(
+      "beforeend",
+      `<div class="sugg"><button class="btn sm" id="sgbtn">${MODE === "s" ? "+ Brakuje czegoś? Dodaj" : "+ Brakuje miejsca? Zgłoś"}</button></div>`
+    );
+}
+function listCnt(a) {
   {
     const qb = $("qvadd");
     if (qb) qb.style.display = fQ && !a.length ? "" : "none";
@@ -904,11 +998,12 @@ function hikeFriendsRow(r, i) {
 }
 function renderHikeList() {
   const E = [];
-  R.filter(r => passF(r)).forEach(r => {
+  R.filter(r => passL(r)).forEach(r => {
     const v = visits[r.id] || {};
     (r.hikes || []).forEach((h, i) => {
       if (h.del) return;
       if (fCat && (h.ct || "g") !== fCat) return;
+      if (hkFon() && (isLink(h) || !hkFok(h))) return;
       if (fMinC && comN(r.id) < fMinC) return;
       if (fMinN && !(RATEH[r.id] && RATEH[r.id][i] && RATEH[r.id][i].n >= fMinN)) return;
       if (filmMode && !(h.fm || []).length) return;
@@ -953,7 +1048,7 @@ function renderHikeList() {
     if (qb) qb.style.display = fQ && !E.length ? "" : "none";
   }
   const fc = $("fcount");
-  if (fc) fc.textContent = E.length + " " + plur(E.length, "szlak", "szlaki", "szlaków");
+  if (fc) fc.textContent = E.length + " " + plur(E.length, "cel", "cele", "celów");
 }
 
 /* status: wybór wielokrotny (Byłem / Planuję / Nie byłem), wspólny z legendą mapy; nic nie zaznaczone = wszystkie */

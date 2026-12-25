@@ -467,6 +467,7 @@ function enterFilm() {
   fMinC = 0;
   fPrice = 0;
   fCat = "";
+  fHd = fHt = "";
   fWx = "";
   fWd = 0;
   fWs = 0;
@@ -556,6 +557,7 @@ function setMode(m) {
   exitFilm(true);
   fCountry = "";
   fCat = "";
+  fHd = fHt = "";
   $("fcat").value = "";
   $("frow6").style.display = "none";
   $("frow5").classList.toggle("sm", m !== "w");

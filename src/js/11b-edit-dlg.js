@@ -69,7 +69,7 @@ function stSummary(st) {
 function stayRoHtml(st, i) {
   const t = (+st.m ? MONTHS[+st.m - 1] + " " : "") + (st.y || "—"),
     s = st.dl && st.dl.length ? "" : stSummary(st);
-  return `<div class="stay ro" data-i="${i}"><div class="sti"><b>${esc(t)}</b>${s ? `<span class="sts">${esc(s)}</span>` : ""}</div><button type="button" class="btn sm sgear" data-i="${i}" title="Edytuj wizytę" aria-label="Edytuj wizytę">${GEAR}</button></div>`;
+  return `<div class="stay ro" data-i="${i}"><div class="sti"><b>${esc(t)}</b>${s ? `<span class="sts">${esc(s)}</span>` : ""}</div><button type="button" class="btn sm sgear" data-i="${i}" title="Edytuj wizytę" aria-label="Edytuj wizytę">${IC.edit}</button></div>`;
 }
 // i = -1: nowa wizyta; powstaje dopiero przy pierwszej zmianie w oknie (puste okno nic nie dodaje), potem każda zmiana zapisuje od razu.
 function stayEdit(i) {
@@ -134,7 +134,7 @@ function stayEdit(i) {
 // Notatki: widok tylko do odczytu + zębatka (ośrodek/hub) lub ołówek (szlak, bo karta szlaku ma już zębatkę opcji).
 function noteView(text, key, icon) {
   const t = (text || "").trim();
-  return `<div class="nview"><div class="ntx${t ? "" : " empty"}">${t ? esc(text) : tr("Brak notatki")}</div><button type="button" class="btn sm nedit" data-nk="${key}" title="${tr("Edytuj notatkę")}" aria-label="${tr("Edytuj notatkę")}">${icon || GEAR}</button></div>`;
+  return `<div class="nview"><div class="ntx${t ? "" : " empty"}">${t ? esc(text) : tr("Brak notatki")}</div><button type="button" class="btn sm nedit" data-nk="${key}" title="${tr("Edytuj notatkę")}" aria-label="${tr("Edytuj notatkę")}">${icon || IC.edit}</button></div>`;
 }
 function noteEdit(key) {
   const v = visits[curId];

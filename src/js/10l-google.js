@@ -42,7 +42,7 @@ async function oauthUI() {
     );
     return;
   }
-  const box = document.querySelector("#accbox .sbox");
+  const box = document.querySelector(".setp[data-p=acc] .sbox");
   if (!box) return;
   const r = await store.sb.auth.getUserIdentities().catch(() => null);
   if (!r || r.error || $("oalink")) return;

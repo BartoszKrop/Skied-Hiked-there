@@ -705,6 +705,7 @@ const hkState = (rid, k) => {
 };
 /* status punktu do pokazania; w trybie znajomych kategoria z `FRC`, null = punkt ukryty */
 const hkCat = (rid, k) => {
+  if (hkFon() && byId[rid] && !hkFok(byId[rid].hikes[k])) return null; // filtr czasu i trudności
   if (!frMode) return hkState(rid, k);
   const c = frPt(rid, k);
   return c && !frOff.has(c) ? c : null;

@@ -134,7 +134,7 @@ async function finishTrip(t) {
       "Zapisać u Ciebie: " +
         (W
           ? places.length + " " + plur(places.length, "ośrodek", "ośrodki", "ośrodków") + " jako odwiedzone"
-          : its.length + " " + plur(its.length, "szlak", "szlaki", "szlaków") + " jako zaliczone") +
+          : its.length + " " + plur(its.length, "cel", "cele", "celów") + " jako zaliczone") +
         " (" +
         y +
         (m ? "-" + m : "") +
@@ -245,7 +245,7 @@ function openQuickVisit(pre, st0) {
   const box = ovBox();
   box.innerHTML = `<div class="card" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>MIEJSCE</label><div id="qvch"></div><input id="qvq" class="lin" placeholder="Szukaj ośrodka lub miejscowości…" autocomplete="off"><div id="qvr" style="margin-top:6px;display:grid;gap:4px"></div></div>
-    <div class="seg" id="qvs" style="margin:4px 0 10px;flex:none"><button type="button" data-s="v" class="on">✓ Byłem</button><button type="button" data-s="p">${IC.cal} Planuję</button></div>
+    <div class="seg" id="qvs" style="margin:4px 0 10px;flex:none"><button type="button" data-s="v" class="on">✓ Byłem</button><button type="button" data-s="p">${IC.plan} Planuję</button></div>
     <div class="fld"><label>KIEDY (OPCJONALNIE)</label><div style="display:flex;gap:6px;align-items:center"><div class="dt" id="qvyv" style="flex:1;min-width:0"><select id="qvy" class="sel">${yearOpts(cy, cy, 1980, true)}</select></div><div class="dt" id="qvyp" style="flex:1;min-width:0;display:none"><select id="qvyq" class="sel">${yearOpts("", cy, cy + 3, true)}</select></div><div class="dt" style="flex:1;min-width:0"><select id="qvm" class="sel">${monthOpts(cm)}</select></div>${W ? `<input id="qvd" class="lin sdy" inputmode="numeric" maxlength="2" placeholder="dni" aria-label="Dni na nartach" style="width:58px;flex:none;text-align:center">` : ""}</div></div>
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="qvx" style="flex:1">Anuluj</button><button class="btn pri" id="qvok" style="flex:2">Dodaj</button></div></div>`;
   const chip = () => {
@@ -840,7 +840,7 @@ function openTripPicker(t, pid0, day0) {
         `<div class="fld"><input id="tpq" class="lin" type="search" placeholder="Szukaj miejsca (np. Interlaken)…" value="${esc(q)}"></div>` +
         L.map(
           r =>
-            `<div class="frow tpp" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} ${esc(r.n)} <span class="small">${liveN(r)} szlaków</span></span><span>›</span></div>`
+            `<div class="frow tpp" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} ${esc(r.n)} <span class="small">${liveN(r)} celów</span></span><span>›</span></div>`
         ).join("");
     } else {
       const r = byIdS[pid];

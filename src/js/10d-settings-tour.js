@@ -108,7 +108,7 @@ function openMapSources() {
   $("srclose").onclick = closeAccount;
 }
 let SETBK = null;
-const setSnap = b => ({ top: b.scrollTop, open: [...b.querySelectorAll(".sh")].map(h => h.getAttribute("aria-expanded") === "true") });
+const setSnap = b => ({ top: b.scrollTop });
 /* każde okno: ✕ w rogu zamiast „Zamknij”/„Anuluj” na dole; wygląd to klasa .okw w app.css */
 const OV_X = "#lclose,#srclose,#bcl,#sclose,#hiclose,#aix,#bgc,#outx0,#outatx,#hrc,#rcx,#mgx,#qsx,#qvx,#qcx.okc,#outc";
 function ovDress(ov) {
@@ -311,9 +311,9 @@ const TOUR = [
   {
     v: "mapa",
     pre: () => openMapFilters(),
-    s: ".mfg2",
+    s: ".mfm .mfs",
     t: "Filtry mapy",
-    x: "Kraj, ocena, wielkość, pogoda i inne. Pole <b>Tryb</b> przełącza widok: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."
+    x: "Kraj, ocena, wielkość, pogoda i inne. <b>Widok mapy</b> przełącza: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."
   },
   {
     v: "wyjazdy",
@@ -411,8 +411,7 @@ const TOUR = [
     only: "w",
     pre: () => {
       openSettings();
-      const e = $("hibtn");
-      if (e) e.scrollIntoView({ block: "center", behavior: "instant" });
+      setGo("data");
     },
     s: "#hibtn",
     t: "Import danych",
@@ -809,7 +808,7 @@ function bindSettings() {
       const m = $("instmsg");
       if (!instPrompt && ib) ib.style.display = "none";
     };
-  document.querySelectorAll("#acctov .slang button").forEach(
+  document.querySelectorAll("#acctov .slang2 button").forEach(
     x =>
       (x.onclick = () => {
         if (x.dataset.l === LANG) return;

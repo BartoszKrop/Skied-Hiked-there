@@ -208,6 +208,14 @@ const inRing = (rg, x, y) => {
 };
 function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
   opt = opt || {};
+  const pal = opt.pal || {
+    land: "rgba(255,255,255,.085)",
+    line: "rgba(255,255,255,.32)",
+    hit: "rgba(56,224,160,.2)",
+    hitl: "rgba(56,224,160,.75)",
+    glow: "rgba(56,224,160,.3)",
+    dot: "#38e0a0"
+  };
   c.fillStyle = "rgba(255,255,255,.05)";
   c.beginPath();
   c.roundRect(PX, PY, PW, PH, 26);
@@ -242,8 +250,7 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
     c.lineWidth = 1.6;
     c.lineJoin = "round";
     const hit = new Set(),
-      bb = new Map(),
-      grn = "56,224,160";
+      bb = new Map();
     GG.forEach(rg => {
       let a = 1e9,
         b = -1e9,
@@ -271,8 +278,8 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
       const q = bb.get(rg),
         h = rg.f !== undefined && hit.has(rg.f);
       if (q[1] < lx0 || q[0] > lx1 || q[3] < la0 || q[2] > la1) return;
-      c.fillStyle = h ? `rgba(${grn},.2)` : "rgba(255,255,255,.085)";
-      c.strokeStyle = h ? `rgba(${grn},.75)` : "rgba(255,255,255,.32)";
+      c.fillStyle = h ? pal.hit : pal.land;
+      c.strokeStyle = h ? pal.hitl : pal.line;
       c.beginPath();
       rg.forEach((p, i) => {
         const X = TX(px(p[0])),
@@ -347,11 +354,11 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
   pts.forEach(r => {
     const X = TX(px(r.x)),
       Y = TY(py(r.y));
-    c.fillStyle = "rgba(56,224,160,.3)";
+    c.fillStyle = pal.glow;
     c.beginPath();
     c.arc(X, Y, rad * 2, 0, 7);
     c.fill();
-    c.fillStyle = "#38e0a0";
+    c.fillStyle = pal.dot;
     c.strokeStyle = "#fff";
     c.lineWidth = 3;
     c.beginPath();

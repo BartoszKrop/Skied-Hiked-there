@@ -154,7 +154,7 @@ function stageRangeHtml(r, sec) {
   const opts = (key, sel) => L.map((x, k) => `<option value="${k}"${k === sel ? " selected" : ""}>${x.n} · ${esc(key === "a" ? x.a : x.b)}</option>`).join("");
   return `<div class="stgr" data-sec="${esc(sec)}"><div class="stgt"><b>Zakres etapów</b><span class="small">${done ? done + " z " + L.length + " zrobione" : "Zaznacz naraz wiele etapów"}${plan ? " · " + plan + " planowane" : ""}</span></div>
     <div class="stgs"><label><span class="small">Od etapu</span><select class="sel stga" onchange="stageSet(this,'a')">${opts("a", st.a)}</select></label><label><span class="small">Do etapu</span><select class="sel stgb" onchange="stageSet(this,'b')">${opts("b", st.b)}</select></label></div>
-    <div class="stgbt"><button type="button" class="btn sm" onclick="stageApply(this,'v')">✓ Byłem</button><button type="button" class="btn sm" onclick="stageApply(this,'p')">◷ Planuję</button><button type="button" class="btn sm" onclick="stageApply(this,'x')">Odznacz</button></div></div>`;
+    <div class="stgbt"><button type="button" class="btn sm" onclick="stageApply(this,'v')">✓ Byłem</button><button type="button" class="btn sm" onclick="stageApply(this,'p')">${IC.plan} Planuję</button><button type="button" class="btn sm" onclick="stageApply(this,'x')">Odznacz</button></div></div>`;
 }
 function stageSet(el, k) {
   const box = el.closest(".stgr"),
@@ -515,10 +515,10 @@ function renderSheet0() {
             ? `<button type="button" class="btn sm hkwho" data-h="${i}" title="${esc(tr("Znajomi"))}" aria-label="${esc(tr("Znajomi"))}: ${who}">${IC.users} ${who}</button>`
             : "";
           const hasMenu = !RO && (true || SBC);
-          const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
+          const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
           const tkBtns = RO
             ? ""
-            : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${op ? "◷" : IC.cal}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
+            : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${IC.plan}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
           const metaO = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
           /* zwinięty wiersz: znak miejsca w kolorze trudności, nazwa z wysokością, fakty w jednej linii */
           const hg = hikeNameHgt(h),
@@ -538,7 +538,7 @@ function renderSheet0() {
               ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
               : "";
           if (trvOn && !RO) {
-            const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${GEAR}</button>` : ""}</div>`;
+            const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/route?mapset=outdoor&end=${h.ll[0]},${h.ll[1]}&routeType=foot_hiking">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
             const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
             return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
           }
@@ -582,9 +582,9 @@ function renderSheet0() {
   let body = "",
     top = "";
   if (!v) {
-    top = `<div class="two" style="margin:16px 0 12px"><button class="btn ok" id="sadd">✓ Byłem</button><button class="btn warn" id="splan">${IC.cal} Planuję</button></div>`;
+    top = `<div class="two" style="margin:16px 0 12px"><button class="btn ok" id="sadd">✓ Byłem</button><button class="btn warn" id="splan">${IC.plan} Planuję</button></div>`;
   } else {
-    const seg = `<div class="seg" id="sstat" style="margin:4px 0 2px"><button data-s="v" class="${v.s === "v" ? "on" : ""}">✓ Byłem</button><button data-s="p" class="${v.s === "p" ? "on" : ""}">${IC.cal} Planuję</button></div>`;
+    const seg = `<div class="seg" id="sstat" style="margin:4px 0 2px"><button data-s="v" class="${v.s === "v" ? "on" : ""}">✓ Byłem</button><button data-s="p" class="${v.s === "p" ? "on" : ""}">${IC.plan} Planuję</button></div>`;
     let mid = "";
     if (v.s === "v") {
       mid = `<div class="sect"><div class="sh"><b>${W ? "Wizyty" : "Kiedy byłem"}</b><button class="btn sm pri" id="saddstay">${W ? "+ Dodaj wizytę" : "+ Dodaj rok"}</button></div>
@@ -1346,7 +1346,7 @@ function trvOthers(r, v, i, L) {
     .map(k => {
       const x = r.hikes[k],
         dd = Math.max(0, DIFF.indexOf(x.d)),
-        st = v && v.done && v.done[k] ? `<span class="hms ok">✓</span>` : v && v.hp && v.hp[k] ? `<span class="hms pl">◷</span>` : "";
+        st = v && v.done && v.done[k] ? `<span class="hms ok">✓</span>` : v && v.hp && v.hp[k] ? `<span class="hms pl">${IC.plan}</span>` : "";
       return `<button type="button" class="hmr" onclick="trvOpen(curId, ${k})"><span class="hmn"><b>${esc(x.n)}</b><span class="trvom"><span class="trvdot p${dd}"><u></u><span class="cap">${esc(x.d || "")}</span></span>${x.t ? `<span class="hkti">${IC.clock}${esc(x.t)}</span>` : ""}</span></span>${st}<span class="trvchev">›</span></button>`;
     })
     .join(

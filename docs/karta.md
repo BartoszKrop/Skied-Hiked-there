@@ -64,3 +64,5 @@
 ## Niewidoczne ekrany (v914)
 - `renderAll` nie rysuje ekranów, których nie widać: `viewLater(ekran, fn)` zapamiętuje rysowanie, a `show()` wykonuje je przy wejściu (lista, Tier lista, Wyjazdy; `renderStats` samo sprawdza `viewOn`). `renderList` zawsze liczy `LISTIDS` i filtry, tylko wiersze czekają.
 - Długa lista (`listRows`): od razu 50 wierszy, reszta partiami po 100; gdy lista jest przewinięta, wszystko naraz (nic nie skacze).
+- **Filtry** (`openMapFilters`, „Pokaż mi”): jedno okno dla mapy i listy; przyciski ustawiają ukryte pola `<select>` w `#fhide` i wysyłają `change`. Lato: czas `fHt` i trudność `fHd` celu (`hkFok`) działają na miejsca, listę celów i punkty na mapie (`hkCat`).
+- **Lista** domyślnie: kraje jako wiersze z postępem (`listCtry`, `LCO`), przy szukaniu albo innej kolejności zwykła lista. Gdy mapa chowa nieodwiedzone (`fStat = "mine"`), lista i tak pokazuje wszystko (`passL`).

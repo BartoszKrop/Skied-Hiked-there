@@ -454,7 +454,7 @@ function rtActs(P, r, t, draft) {
     all = k => P.every(x => v[k] && v[k][x.i]),
     done = all("done"),
     plan = !done && P.every(x => (v.done && v.done[x.i]) || (v.hp && v.hp[x.i]));
-  return `<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.cal}${tr("Planuję")}</button></div>`;
+  return `<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.plan}${tr("Planuję")}</button></div>`;
 }
 function rtSave(r, t, o) {
   t.id = "t" + Date.now().toString(36);

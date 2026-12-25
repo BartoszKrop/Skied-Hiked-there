@@ -215,8 +215,9 @@ function trSegIt(s) {
   if ((m = s.match(/^od (\d+) km$/))) return "da " + m[1] + " km";
   if ((m = s.match(/^(\d+) (wizyta|wizyty|wizyt)(?:, (\d+) (?:dzień|dni))?(?:, ostatnio (\S+))?$/)))
     return m[1] + " " + pl(+m[1], "visita", "visite") + (m[3] ? ", " + m[3] + " " + pl(+m[3], "giorno", "giorni") : "") + (m[4] ? ", ultima: " + m[4] : "");
-  if ((m = s.match(/^(\d+)\/(\d+) szlaków$/))) return m[1] + "/" + m[2] + " sentieri";
+  if ((m = s.match(/^(\d+)\/(\d+) (?:szlaków|celów)$/))) return m[1] + "/" + m[2] + " mete";
   if ((m = s.match(/^(\d+) (szlak|szlaki|szlaków)$/))) return m[1] + " " + pl(+m[1], "sentiero", "sentieri");
+  if ((m = s.match(/^(\d+) (cel|cele|celów)$/))) return m[1] + " " + pl(+m[1], "meta", "mete");
   if ((m = s.match(/^(\d+) (miejsce|miejsca|miejsc)$/))) return m[1] + " " + pl(+m[1], "luogo", "luoghi");
   if ((m = s.match(/^z (\d+) (ośrodków|miejsc)$/))) return "su " + m[1] + (m[2] === "miejsc" ? " luoghi" : " comprensori");
   if ((m = s.match(/^(ośrodków|miejsc) z (\d+)$/))) return (m[1] === "miejsc" ? "luoghi" : "comprensori") + " su " + m[2];
@@ -335,8 +336,9 @@ function trSeg(s) {
       (m[3] ? ", " + m[3] + (en ? (+m[3] === 1 ? " day" : " days") : +m[3] === 1 ? " Tag" : " Tage") : "") +
       (m[4] ? (en ? ", last " : ", zuletzt ") + m[4] : "")
     );
-  if ((m = s.match(/^(\d+)\/(\d+) szlaków$/))) return m[1] + "/" + m[2] + (en ? " trails" : " Wanderungen");
+  if ((m = s.match(/^(\d+)\/(\d+) (?:szlaków|celów)$/))) return m[1] + "/" + m[2] + (en ? " goals" : " Ziele");
   if ((m = s.match(/^(\d+) (szlak|szlaki|szlaków)$/))) return m[1] + " " + pl(+m[1], "trail", "trails", "Wanderung", "Wanderungen");
+  if ((m = s.match(/^(\d+) (cel|cele|celów)$/))) return m[1] + " " + pl(+m[1], "goal", "goals", "Ziel", "Ziele");
   if ((m = s.match(/^(\d+) (miejsce|miejsca|miejsc)$/))) return m[1] + " " + pl(+m[1], "place", "places", "Ort", "Orte");
   if ((m = s.match(/^z (\d+) (ośrodków|miejsc)$/)))
     return en ? "of " + m[1] + (m[2] === "miejsc" ? " places" : " resorts") : "von " + m[1] + (m[2] === "miejsc" ? " Orten" : " Skigebieten");

@@ -94,7 +94,7 @@ function placeSum(r, ctry) {
     const n = liveN(r),
       v = visits[r.id],
       d = doneIx(r, v).length;
-    L.push(tr(n + " " + plur(n, "miejsce", "miejsca", "miejsc")));
+    L.push(tr(n + " " + plur(n, "cel", "cele", "celów")));
     if (d && !RO) L.push(tr("byłeś w") + " " + d);
   }
   return L.join(", ");
@@ -178,7 +178,7 @@ function lowDraw() {
       : ""
   }`;
   const B = (s, ic, t) => `<button type="button" data-s="${s}" class="${st === s ? "on" : ""}" aria-pressed="${st === s}">${ic} ${tr(t)}</button>`;
-  c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.cal, "Planuję");
+  c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.plan, "Planuję");
   lowAsk(c, r, st);
   const old = c.querySelector(".m3b"),
     b3 = m3Btn(r, LOWH);

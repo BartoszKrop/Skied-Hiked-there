@@ -212,7 +212,7 @@ async function openHubMap(r, focus) {
     );
   const cnt = [0, 1, 2].map(k => hs.filter(h => dk(h) === k).length);
   const pinHtml = (h, i) => `<i class="hmp d${dk(h)}${st(i) === "v" ? " ok" : st(i) === "p" ? " pl" : ""}">${i + 1}</i>`;
-  ov.innerHTML = `<div class="card hmc"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)}</h3><div class="sub">Mapa szlaków · ${hs.length === total ? total + " " + plur(total, "szlak", "szlaki", "szlaków") : hs.length + " z " + total + " szlaków ma punkt na mapie"}</div>
+  ov.innerHTML = `<div class="card hmc"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)}</h3><div class="sub">Mapa szlaków · ${hs.length === total ? total + " " + plur(total, "cel", "cele", "celów") : hs.length + " z " + total + " szlaków ma punkt na mapie"}</div>
 <div class="hmbar" id="hmf"><button type="button" class="hmf on" data-f="-1" aria-label="Wszystkie"><i class="hmdot d9"></i></button>${[0, 1, 2]
     .filter(k => cnt[k])
     .map(

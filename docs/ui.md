@@ -131,3 +131,7 @@
 - **Brak internetu** (`15b-mgla`): mgła na mapie po 3 s bez sieci, „Pokaż mapę” ją chowa, powrót sieci zdejmuje.
 - Odrzucone: ozdobne pakowanie, rozliczenie w osobnym oknie, zabawne napisy na przyciskach.
 - **Punkty huba** = zwarte kafelki (`metaR`, `.hkic`): znak miejsca (szczyt, jezioro, drogowskaz) w kolorze trudności, wysokość przy nazwie, jedna linia faktów; „byłem” zielonkawy, „planuję” żółtawy. „Ty 4” = własna ocena.
+- **Ikony, jedno znaczenie** (25.12): zębatka = tylko ustawienia, ołówek = edycja wizyty i notatki, `⋯` = więcej opcji, zakładka (`IC.plan`) = „Planuję”, kalendarz = daty i Plany. Liczba nowych rzeczy tylko na dzwonku, przy Znajomych jej nie ma.
+- **Słowa**: Zakopane = „miejsce”, Rysy = „cel”, trasa złożona z celów = „trasa” (ma „punkty”). „Wyjścia” zostają.
+- **Okna** (25.12): strona (ośrodek, wyjazd, profil osoby, powiadomienia, ustawienia) = strzałka z lewej; wysuwane okno = ✕ z prawej; pytanie = dwa przyciski.
+- **Ustawienia** (`setPages`, `setGo`, `SETP` w `10g`): lista wierszy z aktualną wartością, każdy otwiera stronę (look, lang, map, acc, data, help, adm). „Wstecz” ze strony wraca do listy.

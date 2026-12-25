@@ -8,7 +8,7 @@ function renderHeader() {
   $("hstats").innerHTML =
     `<div><b>${s.n}</b><small>z ${R.length} ${W ? "ośrodków" : "miejsc"}</small></div>` +
     `<div><b>${s.countries.size}</b><small>${plur(s.countries.size, "kraj", "kraje", "krajów")}</small></div>` +
-    `<div><b>${W ? Math.round(s.km) : s.hikes}</b><small>${W ? (s.kmSki ? "km przejechane" : "km tras") : plur(s.hikes, "szlak", "szlaki", "szlaków")}</small></div>` +
+    `<div><b>${W ? Math.round(s.km) : s.hikes}</b><small>${W ? (s.kmSki ? "km przejechane" : "km tras") : plur(s.hikes, "cel", "cele", "celów")}</small></div>` +
     (W
       ? s.days > 0
         ? `<div><b>${s.days}</b><small>${plur(s.days, "dzień na nartach", "dni na nartach", "dni na nartach")}</small></div>`

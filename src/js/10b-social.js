@@ -117,13 +117,10 @@ const socNew = () => {
   const f = new Set(SOC.followers);
   return { req: SOC.inReq, fol: [...SOC.newFol].filter(u => f.has(u)) };
 };
+/* przy Znajomych nie ma liczby: prośby i nowi obserwujący są w dzwonku */
 function updFbdg() {
   const g = $("fbdg");
-  if (!g) return;
-  const x = socNew(),
-    n = x.req.length + x.fol.length;
-  g.style.display = n ? "flex" : "none";
-  g.textContent = n > 9 ? "9+" : String(n);
+  if (g) g.style.display = "none";
 }
 function rokTemu() {
   /* rocznica dnia na nartach: tylko dni z datą (z importu), nic nie zgadujemy */
@@ -668,7 +665,7 @@ function friendsCard() {
           } catch (e) {}
           const st = (n, l, t) =>
             `<${t ? "button" : "div"} class="fhs${t && tab === t ? " on" : ""}"${t ? ` data-t="${t}"` : ""}><div class="fhsn">${n}</div><div class="fhsl">${l}</div></${t ? "button" : "div"}>`;
-          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(nh, tr(plur(nh, "szlak", "szlaki", "szlaków")))}${st(np, tr(plur(np, "ośrodek", "ośrodki", "ośrodków")))}${st(F.length, "obserwujesz", "ing")}${st(SOC.followers.length, "obserwujący", "ers")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
+          return `<div class="fhero"><div class="fhtop"><span class="nic na fav fhav go" data-go="${esc(me)}">${esc(me.charAt(0).toUpperCase())}</span><div class="fhst">${st(nh, tr(plur(nh, "cel", "cele", "celów")))}${st(np, tr(plur(np, "ośrodek", "ośrodki", "ośrodków")))}${st(F.length, "obserwujesz", "ing")}${st(SOC.followers.length, "obserwujący", "ers")}</div></div><div class="fhn">@${esc(me)}</div><div class="fhb"><button class="btn sm" id="fmine">Mój profil</button><button class="btn sm" id="fshare">Udostępnij mapę</button></div></div>`;
         })()
       : "";
   const find = `${store.authed ? "" : `<div class="small">Zaloguj się, żeby obserwować.</div>`}

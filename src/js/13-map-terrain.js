@@ -62,6 +62,7 @@ function mapInit() {
     fMinC = 0;
     fPrice = 0;
     fCat = "";
+    fHd = fHt = "";
     fFilm = "";
     fWx = "";
     fWd = 0;
@@ -472,6 +473,17 @@ function fChips() {
     ["fwc", fWc, 0]
   ];
   const out = [];
+  if (hkFon()) {
+    const T = { 3: "do 3 h", 6: "3–6 h", d: "cały dzień", łatwa: "Łatwe", średnia: "Średnie", trudna: "Trudne" };
+    if (fHt) out.push(`<button type="button" class="fc2" data-id="ht">${tr(T[fHt])}<i>×</i></button>`);
+    if (fHd)
+      out.push(
+        `<button type="button" class="fc2" data-id="hd">${fHd
+          .split(",")
+          .map(x => tr(T[x]))
+          .join(", ")}<i>×</i></button>`
+      );
+  }
   if (!filmMode && !frMode)
     L.forEach(([id, v, d]) => {
       if (v === d || v === "" || v == null || (id === "fstat" && v === "mine")) return;
@@ -488,6 +500,12 @@ function fChips() {
     x.querySelectorAll(".fc2").forEach(
       b =>
         (b.onclick = () => {
+          if (b.dataset.id === "ht" || b.dataset.id === "hd") {
+            if (b.dataset.id === "ht") fHt = "";
+            else fHd = "";
+            renderList();
+            return mapRefresh();
+          }
           const el = $(b.dataset.id);
           el.value = b.dataset.d;
           el.dispatchEvent(new Event("change"));
@@ -503,192 +521,193 @@ function updateMapUI() {
   $("mfilt").classList.toggle("on", !!filtN());
   $("mall").style.display = !showAll || lgOff.size || filtN() || fStat !== "all" ? "" : "none";
 }
-function chipify(sl, lab) {
-  const f = sl.closest(".fld");
-  if (!f) return;
-  f.classList.add("chf");
-  sl.style.display = "none";
-  const row = document.createElement("div");
-  row.className = "fchips";
-  [...sl.options].forEach((o, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "fc2" + (o.value === sl.value ? " on" : "");
-    b.dataset.v = o.value;
-    b.textContent = lab(o.textContent.trim(), i);
-    row.append(b);
-  });
-  row.onclick = e => {
-    const b = e.target.closest("button");
-    if (!b || b.dataset.v === sl.value) return;
-    sl.value = b.dataset.v;
-    row.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    sl.dispatchEvent(new Event("change"));
-    row.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === sl.value));
-  };
-  sl.after(row);
-}
 let MFO = ""; // rozwinięty wiersz filtrów
+/* jedno okno dla mapy i listy: przyciski ustawiają ukryte pola `<select>` listy (06-list), więc oba miejsca zawsze pokazują to samo */
 function openMapFilters() {
   MFO = "";
   const W = MODE === "w",
-    cnt = () => R.filter(passF).length;
-  const lab = () => {
-    const T = (id, d) => {
-        const e = $(id);
-        return e && e.value !== e.options[0].value
-          ? ((e.closest(".fld").querySelector(".fc2.on") || {}).textContent || e.options[e.selectedIndex].text).trim()
-          : d;
-      },
-      st = stSet(),
-      V = {
-        st:
-          st.size && st.size < STK.length
-            ? STK.filter(x => st.has(x[0]))
-                .map(x => tr(x[1]))
-                .join(", ")
-            : fStat === "mine"
-              ? tr("Moje")
-              : "",
-        wx: [T("mfwx", ""), T("mfwc", "")].filter(Boolean).join(", ")
-      };
-    document.querySelectorAll("#acctov .mfr").forEach(r => {
-      const k = r.dataset.k,
-        v = k in V ? V[k] : T(k, "");
-      r.querySelector(".mfh b").textContent = v || tr(k === "mfv" ? "Zwykły" : "Wszystkie");
-      r.classList.toggle("set", !!v);
-    });
-    $("mfclr").hidden = !document.querySelector("#acctov .mfr.set");
-  };
-  const draw = () => {
-    const F = (id, inner) => `<div class="fld"><select id="${id}" class="sel" data-dd="0">${inner}</select></div>`,
-      row = (k, lab, inner) =>
-        `<div class="mfr" data-k="${k}"><button type="button" class="mfh" aria-expanded="${MFO === k}"><span>${tr(lab)}</span><b></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfb"${MFO === k ? "" : " hidden"}>${inner}</div></div>`;
-    ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><div class="mft"><h3>Filtry</h3><button type="button" id="mfclr">Wyczyść</button></div>
-      ${row("st", "Status", `<div class="stch"></div>`)}${row("mfc", "Kraj", F("mfc", $("fcountry").innerHTML))}${
-        W ? row("mfk", "Trasy", F("mfk", $("fminkm").innerHTML)) + row("mfe", "Wysokość", F("mfe", $("fminel").innerHTML)) : ""
-      }${row("mfr", "Ocena", F("mfr", $("fminr").innerHTML))}${row("wx", "Pogoda", F("mfwd", $("fwd").innerHTML) + F("mfwx", $("fwx").innerHTML) + F("mfwc", $("fwc").innerHTML))}${
-        W ? row("mfg", "Grupa", F("mfg", $("fgroup").innerHTML)) : ""
-      }${row("mfv", "Widok", F("mfv", `<option value="n">Tryb zwykły</option><option value="f">Tryb znajomi</option><option value="m">Tryb filmowy</option>`) + `<button type="button" class="fc2 on mfnm" id="mfnm">Pokazuj nazwy</button>`)}
-      <div class="mfgo"><button class="btn pri" id="mfok">Pokaż (${cnt()})</button></div></div>`;
-    $("mfv").value = viewVal();
-    $("mfr").value = String(fMinR);
-    $("mfwd").value = String(fWd);
-    $("mfwx").value = fWx;
-    $("mfwc").value = String(fWc);
-    $("mfc").value = fCountry;
-    if (W) {
-      $("mfg").value = fGroup;
-      $("mfk").value = String(fMinKm);
-      $("mfe").value = String(fMinEl);
+    lst = show._t === "lista",
+    cnt = () =>
+      !W && lst && fView === "h"
+        ? R.filter(passL).reduce((n, r) => n + r.hikes.filter(h => !h.del && !isLink(h) && hkFok(h)).length, 0)
+        : R.filter(lst ? passL : passF).length,
+    opt = id => [...$(id).options].filter(o => !o.hidden && !o.disabled && o.style.display !== "none"),
+    chips = (id, L) =>
+      `<div class="fchips" data-s="${id}">${(L || opt(id).map(o => [o.value, o.textContent.trim()])).map(([v, t]) => `<button type="button" class="fc2" data-v="${v}">${esc(tr(t))}</button>`).join("")}</div>`,
+    grp = (t, x) => `<div class="mfs"><span>${tr(t)}</span>${x}</div>`,
+    row = (k, t, x) =>
+      `<div class="mfr" data-k="${k}"><button type="button" class="mfh" aria-expanded="false"><span>${tr(t)}</span><b></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfb" hidden>${x}</div></div>`,
+    any = (id, L) => [[$(id).options[0].value, "każda"], ...L],
+    kinds = [
+      ["", "Wszystkie"],
+      ["g", "Szczyty i szlaki"],
+      ["j", "Jeziora"],
+      ["w", "Wodospady"],
+      ["k", "Kaniony"]
+    ];
+  ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><div class="mft"><h3>${tr("Pokaż mi")}</h3><button type="button" id="mfclr">${tr("Wyczyść")}</button></div>
+    ${RO ? "" : grp("Gdzie", `<div class="fchips" data-s="st"><button type="button" class="fc2" data-v="">${tr("Wszystkie")}</button>${STK.map(([v, l]) => `<button type="button" class="fc2" data-v="${v}">${tr(l)}</button>`).join("")}</div>`)}
+    ${
+      W
+        ? grp(
+            "Wielkość",
+            chips(
+              "fminkm",
+              any("fminkm", [
+                ["50", "50+ km"],
+                ["100", "100+ km"],
+                ["200", "200+ km"]
+              ])
+            )
+          )
+        : grp(
+            "Czas",
+            chips("ht", [
+              ["", "każdy"],
+              ["3", "do 3 h"],
+              ["6", "3–6 h"],
+              ["d", "cały dzień"]
+            ])
+          ) +
+          grp(
+            "Trudność",
+            chips("hd", [
+              ["łatwa", "Łatwe"],
+              ["średnia", "Średnie"],
+              ["trudna", "Trudne"]
+            ])
+          )
     }
-    const upd = () => {
+    ${
+      rateOn()
+        ? grp(
+            "Ocena",
+            chips(
+              "fminr",
+              any("fminr", [
+                ["3.5", "★ 3,5+"],
+                ["4", "★ 4+"],
+                ["4.5", "★ 4,5+"]
+              ])
+            )
+          )
+        : ""
+    }
+    <div class="mfl">${row("ctry", "Kraj", chips("fcountry"))}${row(
+      "wx",
+      W ? "Pogoda i śnieg" : "Pogoda",
+      ["fwd", "fwx", "fwc"]
+        .concat(W ? "fws" : [])
+        .map(id => chips(id))
+        .join("")
+    )}${
+      lst
+        ? row(
+            "sort",
+            "Kolejność",
+            chips(
+              "fsort",
+              opt("fsort")
+                .filter(o => o.value !== "_w")
+                .map(o => [o.value, o.textContent.trim()])
+            ) + chips("fwsort")
+          )
+        : ""
+    }${row("more", "Więcej", (W ? chips("fminel") + chips("fgroup") : chips("fcat", kinds)) + chips("fminn") + chips("fminc"))}${
+      lst
+        ? ""
+        : row(
+            "view",
+            "Widok mapy",
+            chips("fview", [
+              ["n", "Zwykły"],
+              ["f", "Znajomi"],
+              ["m", "Filmowy"]
+            ]) + `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
+          )
+    }</div>
+    <div class="mfgo"><button class="btn pri" id="mfok"></button></div></div>`;
+  const box = document.querySelector("#acctov .mfm"),
+    val = id => (id === "ht" ? fHt : id === "fview" ? viewVal() : $(id).value),
+    paint = () => {
+      const st = stSet();
+      box.querySelectorAll(".fchips").forEach(f => {
+        const id = f.dataset.s;
+        f.querySelectorAll("button").forEach(b => {
+          const v = b.dataset.v,
+            on = id === "st" ? (v ? st.has(v) : !st.size) : id === "hd" ? fHd.split(",").includes(v) : val(id) === v;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      });
+      box.querySelectorAll(".mfr").forEach(r => {
+        const L = [...r.querySelectorAll(".fchips")]
+          .filter(f => {
+            const id = f.dataset.s;
+            return id !== "fwd" && id !== "fview" && f.querySelector(".on") && f.firstElementChild !== f.querySelector(".on");
+          })
+          .map(f => f.querySelector(".on").textContent);
+        if (r.dataset.k === "view" && viewVal() !== "n") L.push(r.querySelector(".fchips .on").textContent);
+        r.querySelector(".mfh b").textContent = L.join(", ");
+        r.classList.toggle("set", !!L.length);
+      });
+      $("mfok").textContent = tr("Pokaż") + " (" + cnt() + ")";
+      $("mfclr").hidden = !(filtN() || (fStat !== "all" && fStat !== "mine") || fSort !== "c" || viewVal() !== "n");
+      if ($("mfnm")) $("mfnm").classList.toggle("on", showNames);
+    },
+    redo = () => {
       renderList();
       mapRefresh();
-      $("mfok").textContent = "Pokaż (" + cnt() + ")";
-      setTimeout(lab);
+      paint();
     };
-    $("mfr").onchange = e => {
-      fMinR = +e.target.value;
-      $("fminr").value = e.target.value;
-      upd();
-    };
-    $("mfv").onchange = e => {
-      const v = e.target.value;
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".fchips button");
+    if (!b) return;
+    const id = b.parentElement.dataset.s,
+      v = b.dataset.v;
+    if (id === "st") v ? stToggle(v) : stClear();
+    else if (id === "ht") fHt = v;
+    else if (id === "hd") {
+      const s = new Set(fHd.split(",").filter(Boolean));
+      s.has(v) ? s.delete(v) : s.add(v);
+      fHd = s.size === 3 ? "" : [...s].join(",");
+    } else if (id === "fview") {
       setView(v);
-      if (v === "m") closeAccount();
-      else {
-        $("mfv").value = viewVal();
-        upd();
-      }
-    };
-    $("mfwd").onchange = e => {
-      fWd = +e.target.value;
-      $("fwd").value = e.target.value;
-      upd();
-    };
-    $("mfwx").onchange = e => {
-      fWx = e.target.value;
-      $("fwx").value = fWx;
-      upd();
-    };
-    $("mfwc").onchange = e => {
-      fWc = +e.target.value;
-      $("fwc").value = e.target.value;
-      upd();
-    };
-    $("mfc").onchange = e => {
-      fCountry = e.target.value;
-      $("fcountry").value = fCountry;
-      upd();
-    };
-    if (W) {
-      $("mfg").onchange = e => {
-        fGroup = e.target.value;
-        $("fgroup").value = fGroup;
-        upd();
-      };
-      $("mfk").onchange = e => {
-        fMinKm = +e.target.value;
-        $("fminkm").value = String(fMinKm);
-        upd();
-      };
-      $("mfe").onchange = e => {
-        fMinEl = +e.target.value;
-        $("fminel").value = String(fMinEl);
-        upd();
-      };
+      if (v === "m") return closeAccount();
+    } else {
+      $(id).value = v;
+      $(id).dispatchEvent(new Event("change"));
     }
-    $("mfclr").onclick = () => {
-      setView("n");
-      mapInit.all();
-      draw();
-    };
-    $("mfok").onclick = closeAccount;
-    {
-      const b = $("mfnm"),
-        p = () => {
-          b.classList.toggle("on", showNames);
-          b.classList.toggle("off", !showNames);
-        };
-      p();
-      b.onclick = () => {
-        $("znames").click();
-        p();
-      };
-    }
-    stPaint();
-    document.querySelector("#acctov .mfm .stch").addEventListener("click", () =>
-      setTimeout(() => {
-        $("mfok") && ($("mfok").textContent = "Pokaż (" + cnt() + ")");
-        lab();
+    redo();
+  });
+  box.querySelectorAll(".mfh").forEach(
+    h =>
+      (h.onclick = () => {
+        const k = h.parentElement.dataset.k;
+        MFO = MFO === k ? "" : k;
+        box.querySelectorAll(".mfr").forEach(r => {
+          const on = r.dataset.k === MFO;
+          r.lastElementChild.hidden = !on;
+          r.firstElementChild.setAttribute("aria-expanded", on);
+        });
       })
-    );
-    document.querySelectorAll("#acctov .mfh").forEach(
-      h =>
-        (h.onclick = () => {
-          const k = h.parentElement.dataset.k;
-          MFO = MFO === k ? "" : k;
-          document.querySelectorAll("#acctov .mfr").forEach(r => {
-            const on = r.dataset.k === MFO;
-            r.lastElementChild.hidden = !on;
-            r.firstElementChild.setAttribute("aria-expanded", on);
-          });
-        })
-    );
-    const SH = {
-      mfr: t => t.replace(/\s*i więcej/, "+"),
-      mfk: t => t.replace(/^od (\d+) km.*/, "$1+ km"),
-      mfe: t => t.replace(/^powyżej (\d+) m/, "$1+ m"),
-      mfwc: t => t.replace(/^Chmury\s*/, "")
-    };
-    ["mfc", "mfg", "mfv", "mfr", "mfk", "mfe", "mfwd", "mfwx", "mfwc"].forEach(id => {
-      const sl = $(id);
-      if (sl) chipify(sl, (t, i) => (i === 0 && !["mfv", "mfwd"].includes(id) ? "Wszystkie" : SH[id] ? SH[id](t) : t));
-    });
-    lab();
+  );
+  $("mfclr").onclick = () => {
+    if (viewVal() !== "n") setView("n");
+    fSort = "c";
+    $("fsort").value = "c";
+    $("fwsort").value = "";
+    mapInit.all();
+    stPaint();
+    redo();
   };
-  draw();
+  $("mfok").onclick = closeAccount;
+  if ($("mfnm"))
+    $("mfnm").onclick = () => {
+      $("znames").click();
+      paint();
+    };
+  paint();
 }
 
 /* tryb znajomych: gdy mapa jest pusta, powiedz dlaczego */
