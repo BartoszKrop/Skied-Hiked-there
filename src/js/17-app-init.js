@@ -219,7 +219,7 @@ function offerTour(fresh) {
     b.classList.add("out");
     setTimeout(() => b.remove(), 200);
     try {
-      if (!sessionStorage.getItem("skibeen.join")) show("mapa");
+      if (!joinGet()) show("mapa");
     } catch (e) {}
     if (go) startTour(true);
     else instAfterOnboarding();

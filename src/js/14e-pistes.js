@@ -247,7 +247,7 @@ const psTitle = p => {
 const PS_OPEN = new Set(),
   PS_ALL = new Set();
 /* trasy i wyciągi z kafelków wokół ośrodka */
-async function psNear(r) {
+function psIdx() {
   if (!PS.idx)
     PS.idx = fetch("pistes/index.json")
       .then(x => (x.ok ? x.json() : Promise.reject(x.status)))
@@ -256,6 +256,10 @@ async function psNear(r) {
         PS.idx = null;
         return new Set();
       });
+  return PS.idx;
+}
+async function psNear(r) {
+  await psIdx();
   const idx = await PS.idx,
     cell = v => Math.floor(v / PS_CELL),
     cells = [];

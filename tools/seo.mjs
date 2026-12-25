@@ -135,11 +135,23 @@ export function buildSeo() {
   const szl = n => `${n} ${plur(n, "szlak", "szlaki", "szlaków")}`;
   /* obraz linku: okładka z nazwą (tools/podglady.py → podglady/); nowe albo zmienione miejsce do czasu uruchomienia skryptu ma samą okładkę */
   const PG = existsSync("podglady/index.json") ? JSON.parse(readFileSync("podglady/index.json", "utf8")) : {},
-    PGL = {};
-  const ogImg = p => {
+    PGL = {},
+    /* obrazy linków z prawdziwymi górami: chcemy (tools/podglady3d.json) i mamy (podglady/3d.json); robi je GitHub Actions (podglady3d.yml) */
+    G3 = existsSync("podglady/3d.json") ? JSON.parse(readFileSync("podglady/3d.json", "utf8")) : {},
+    G3L = {};
+  const og3 = (slug, n) => (G3[slug] === n ? `podglady/${slug}.jpg?v=${createHash("sha256").update("3d|" + n).digest("hex").slice(0, 6)}` : "");
+  const ogImg = (p, h) => {
+    G3L[p.slug] = p.n;
+    if (h && h.ll && p.c0 === "PL" && !isLink(h)) {
+      G3L[h.slug] = h.n;
+      const x = og3(h.slug, h.n);
+      if (x) return x;
+    }
     const k = okladka(p, p.kind),
       key = k + "|" + p.n;
     PGL[p.slug] = key;
+    const x3 = og3(p.slug, p.n);
+    if (x3) return x3;
     return PG[p.slug] === key ? `podglady/${p.slug}.jpg?v=${createHash("sha256").update(key).digest("hex").slice(0, 6)}` : `podglady/${k}.jpg`;
   };
   /* góra strony: okładka, polecający, nazwa, dwa przyciski; h = szlak (nazwa jak w kluczach aplikacji) */
@@ -148,10 +160,10 @@ export function buildSeo() {
       go = `/?p=${encodeURIComponent(p.id)}`;
     return `<header class="cov${OKL_JASNE.includes(k) ? " jn" : ""}"><img src="/okladki/${k}.svg" alt="" fetchpriority="high"><div class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></div></header><section class="hd">${REC_SNIP}<h1${n.length > 20 ? ' class="lg"' : ""}>${esc(n)}</h1><p class="sub">${sub}</p><div class="mks" data-p="${esc(p.id)}"${h ? ` data-h="${esc(h.on || h.n)}"` : ""}><a class="mk f" data-s="v" href="${go}">${IC_V}Też tu byłem</a><a class="mk" data-s="p" href="${go}">${IC_P}Planuję</a></div></section>`;
   };
-  const head = (title, desc, url, ld, md, p) => `<!DOCTYPE html>
+  const head = (title, desc, url, ld, md, p, h) => `<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${HOST}/${p ? ogImg(p) : "og.png?v=2"}">${p ? `<meta property="og:image:width" content="800"><meta property="og:image:height" content="420"><meta property="og:image:alt" content="${esc(p.n)}">` : ""}<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${HOST}/${p ? ogImg(p, h) : "og.png?v=2"}">${p ? `<meta property="og:image:width" content="800"><meta property="og:image:height" content="420"><meta property="og:image:alt" content="${esc(h ? h.n : p.n)}">` : ""}<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${md === "w" ? "#f4f6f9" : "#f8f7f4"}" >
 <link rel="icon" href="/icon.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="/miejsca/strona.css?v=${ver.css}"><script src="/miejsca/strona.js?v=${ver.js}" defer></script>${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}</head><body class="${md || "s"}${p ? " p" : ""}">${THEME_SNIP}<main>${p ? "" : `<header class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></header>`}`;
@@ -290,7 +302,7 @@ export function buildSeo() {
       };
       out(
         h.slug,
-        head(tit, td, tu, [ld2, bcLd(BC2)], "s", p) +
+        head(tit, td, tu, [ld2, bcLd(BC2)], "s", p, h) +
           hero(p, h.n, `<a href="${U(p.slug)}">${esc(p.n)}</a>${esc([h.d, h.t].filter(Boolean).map(x => ", " + x).join(""))}`, h) +
           (isLink(h) ? "" : mapBox(
             h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
@@ -355,5 +367,6 @@ export function buildSeo() {
   writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${HOST}/sitemap.xml\n`);
   writeFileSync("tools/podglady.json", "{\n" + Object.keys(PGL).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(PGL[k])).join(",\n") + "\n}\n");
+  writeFileSync("tools/podglady3d.json", "{\n" + Object.keys(G3L).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(G3L[k])).join(",\n") + "\n}\n");
   return `${P.length} miejsc, ${nT} szlaków${Object.keys(PGL).some(k => PG[k] !== PGL[k]) ? " (brakuje obrazów linków: python3 tools/podglady.py)" : ""}`;
 }

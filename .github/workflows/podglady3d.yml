@@ -1,0 +1,29 @@
+name: Obrazy linków w 3D
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 6 * *"
+  push:
+    branches: [main]
+    paths: [tools/podglady3d.py, .github/workflows/podglady3d.yml]
+permissions:
+  contents: write
+concurrency: podglady3d
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python tools/podglady3d.py 290
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add podglady
+          git diff --cached --quiet || git commit -m "Obrazy linków: prawdziwe góry w 3D"
+          git pull --rebase
+          git push

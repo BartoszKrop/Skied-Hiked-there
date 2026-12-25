@@ -62,7 +62,8 @@ function stageHtml(t, s) {
           : "") +
         (free ? stRow(W ? "mtn" : "foot", tr("Dni bez planu"), free + " " + tr("z") + " " + D, "", "") : "") +
         (pk ? stRow("pack", tr("Pakowanie"), done + " " + tr("z") + " " + pk.items.length, "pack:" + pk.id, "Lista") : "") +
-        (left ? stRow("cart", tr("Do kupienia"), packN(left), "shop", "Lista") : "")
+        (left ? stRow("cart", tr("Do kupienia"), packN(left), "shop", "Lista") : "") +
+        offRow(t)
     );
   }
   if (g === "d") {
@@ -71,11 +72,14 @@ function stageHtml(t, s) {
       r = its.map(i => tripHike(i).r).find(Boolean) || tripBase(t),
       note = (t.dn[d] || "").trim(),
       nm = its.length ? its.map(i => i.n).join(", ") : r ? r.n : "";
-    return `<section class="tgb tgn"><small>${tr("Dziś")}, ${new Date().toLocaleDateString(LOC(), { weekday: "long" })}</small>${nm ? `<h2 class="tgnm">${esc(nm)}</h2>` : ""}${r ? `<div class="tgf">${placeSum(r)}</div>` : ""}${note ? `<div class="tgnt">${esc(note)}</div>` : ""}${
-      r
-        ? `<div class="tg2"><button type="button" class="btn" data-st="open:${esc(r.id)}">${tr(W ? "Trasy" : "Miejsce")}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.y},${r.x}">${tr("Dojazd")}</a></div>`
-        : ""
-    }<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>`;
+    return (
+      `<section class="tgb tgn"><small>${tr("Dziś")}, ${new Date().toLocaleDateString(LOC(), { weekday: "long" })}</small>${nm ? `<h2 class="tgnm">${esc(nm)}</h2>` : ""}${r ? `<div class="tgf">${placeSum(r)}</div>` : ""}${note ? `<div class="tgnt">${esc(note)}</div>` : ""}${
+        r
+          ? `<div class="tg2"><button type="button" class="btn" data-st="open:${esc(r.id)}">${tr(W ? "Trasy" : "Miejsce")}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.y},${r.x}">${tr("Dojazd")}</a></div>`
+          : ""
+      }<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>` +
+      (offAll()[t.id] || !navigator.onLine ? "" : `<section class="tgb">${offRow(t)}</section>`)
+    );
   }
   /* po powrocie: znika, gdy wszystko zrobione */
   const G = tripGoals(t),
@@ -122,6 +126,7 @@ function stageBind(t, box, rr) {
         else if (k === "cost") openQuickCost({ id: 1, tid: t.id });
         else if (k === "went") finishTrip(t);
         else if (k === "img") tripImage(t);
+        else if (k === "off") offSave(t);
       })
   );
   box.querySelectorAll("[data-rt]").forEach(

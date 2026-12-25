@@ -205,7 +205,7 @@ function m3Fly(map, ll, cam, pad, ms, ok) {
   const t0 = performance.now(),
     step = now => {
       if (no !== m3Fly.n || !ok()) return;
-      const t = Math.min(1, (now - t0) / ms);
+      const t = Math.max(0, Math.min(1, (now - t0) / ms)); // znacznik klatki bywa sprzed t0
       put(t);
       t < 1 ? requestAnimationFrame(step) : end();
     };
@@ -261,9 +261,10 @@ function m3RunHtml(p) {
 <div class="m3kb">${RO ? "" : `<button type="button" class="btn m3fv${FAVR[p.k] ? " on" : ""}" data-s="fav" aria-pressed="${!!FAVR[p.k]}">${FAVR[p.k] ? IC.heartf : IC.heart}${tr("Lubię")}</button>`}<button type="button" class="btn" data-s="all">${tr("Wszystkie trasy")}</button></div>`;
 }
 /* 3D ośrodka albo miejsca: karty na dole prowadzą kamerę (lato: cele od najłatwiejszych, zima: ulubione trasy) */
-function open3d(r, hi = null) {
+function open3d(r, hi = null, back) {
   if (MODE === "w")
     return m3Open({
+      back,
       t: r.n,
       r,
       cards: async D =>
@@ -299,7 +300,7 @@ async function m3Open(o) {
     ov = ovBox(),
     quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
   m3Drop();
-  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><span class="m3kc" aria-live="polite"></span><div class="m3kl"></div></div></div>`;
+  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><div class="m3kt"><span class="m3kc" aria-live="polite"></span>${o.bar ? `<div class="m3kd"></div>` : ""}</div><div class="m3kl"></div></div></div>`;
   ov.classList.add("full");
   $("hmx").onclick = () => (o.back ? o.back() : closeAccount());
   const box = ov.querySelector(".m3map"),
@@ -380,6 +381,7 @@ async function m3Open(o) {
           if (pins[0]) pins[0].remove();
           pins[0] = pin(x, cur);
           pins[0].getElement().classList.add("on");
+          bar();
         }
         if (!fly) return;
         moved = true;
@@ -425,8 +427,33 @@ async function m3Open(o) {
         if (!ok()) return;
         draw(i);
         put();
+        o.bar && i === cur ? mark(false) : bar();
       };
     }
+    /* pasek obok licznika (wybór dnia) i numery już zaplanowanych celów */
+    const mk = [],
+      bar = () => {
+        if (!o.bar) return;
+        const b = kb.querySelector(".m3kd");
+        b.innerHTML = o.bar();
+        b.onclick = e => {
+          const x = e.target.closest("button");
+          if (!x) return;
+          o.barAct(x.dataset.d);
+          bar();
+          L.forEach((q, i) => draw(i));
+        };
+        mk.splice(0).forEach(m => m.remove());
+        if (map.isStyleLoaded() || M.ready)
+          o.marks().forEach(q => {
+            if (L[cur] && L[cur].ll === q.ll) return; // wybrany cel ma numer na swojej pinezce
+            const e = document.createElement("div");
+            e.className = "m3p";
+            e.innerHTML = `<b>${esc(q.no)}</b><i></i>`;
+            mk.push(new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(q.ll).addTo(map));
+          });
+      };
+    bar();
     const put = () => {
       if (W || o.own || !map.getSource("pt")) return;
       const P = pmPts(r);
@@ -434,6 +461,8 @@ async function m3Open(o) {
       map.getSource("pt").setData(P);
     };
     map.on("style.load", () => {
+      M.ready = true;
+      bar();
       fit();
       map.once("idle", fit);
       if (ME && Math.abs(ME.x - r.x) < 1 && Math.abs(ME.y - r.y) < 0.7) {
@@ -500,8 +529,8 @@ const trip3dL = t =>
     })
     .filter(Boolean)
     .sort((a, b) => a.d - b.d);
-function trip3d(t) {
-  if (t.mode === "w") return tripBase(t) && open3d(tripBase(t));
+function trip3d(t, back) {
+  if (t.mode === "w") return tripBase(t) && open3d(tripBase(t), null, back);
   const L = trip3dL(t),
     day = d =>
       t.from
@@ -512,6 +541,7 @@ function trip3d(t) {
     t: t.name || tr("Wyjazd"),
     r: L[0].r,
     own: true,
+    back,
     cards: () =>
       L.map(x => ({
         k: x.r.id + "|" + x.k,
@@ -521,6 +551,70 @@ function trip3d(t) {
         html: () => m3Goal(x.r, x.k, day(x.d)),
         act: s => m3GoalAct(x.r, x.k, s)
       }))
+  });
+}
+/* układanie dnia na mapie 3D: karta celu ma „Dodaj na dzień N”, dni wybiera się obok licznika (0 = do ustalenia) */
+function trip3dPick(t, r, day, back) {
+  const n = tripDays(t),
+    has = h => t.items.find(i => i.p === r.id && !i.custom && hkIs(h, i.n));
+  let d = day || (n ? Array.from({ length: n }, (_, i) => i + 1).find(x => !t.items.some(i => i.day === x)) || 1 : 0);
+  const lab = x => (x ? tr("dzień") + " " + x : tr("do ustalenia")),
+    ok = new Set(m3Ix(r));
+  m3Open({
+    t: r.n,
+    r,
+    back,
+    bar: () =>
+      n
+        ? [0, ...Array.from({ length: n }, (_, i) => i + 1)]
+            .map(
+              x =>
+                `<button type="button" data-d="${x}" class="${x === d ? "on" : ""}" aria-pressed="${x === d}" aria-label="${esc(lab(x))}">${x || "?"}</button>`
+            )
+            .join("")
+        : "",
+    barAct: x => (d = +x),
+    marks: () =>
+      r.hikes
+        .map((h, k) => {
+          const i = ok.has(k) && has(h);
+          return i ? { ll: h.ll, no: i.day || "?" } : null;
+        })
+        .filter(Boolean),
+    cards: () =>
+      hikeOrder(r)
+        .filter(k => ok.has(k))
+        .map(k => {
+          const h = r.hikes[k];
+          return {
+            k,
+            ll: h.ll,
+            n: hkShort(h),
+            get no() {
+              const i = has(h);
+              return i ? i.day || "?" : null;
+            },
+            html: () => {
+              const i = has(h),
+                here = i && (i.day || 0) === d,
+                b = i ? (here ? CHK + lab(d) : tr("Przenieś na") + " " + lab(d)) : IC.plus + tr(d ? "Dodaj na" : "Dodaj") + " " + lab(d);
+              return (
+                m3Goal(r, k).replace(/<div class="m3kb stb">[\s\S]*$/, "") +
+                `<div class="m3kb"><button type="button" class="btn${here ? " in" : ""}" data-s="day" aria-pressed="${!!here}">${b}</button>${i ? `<button type="button" class="btn m3rm" data-s="rm" aria-label="${tr("Usuń z wyjazdu")}">${IC.trash}</button>` : ""}</div>`
+              );
+            },
+            act: async s => {
+              if (s === "go") return (closeAccount(), openSheet(r.id), trvOpen(r.id, k));
+              const i = has(h);
+              if (s === "day") {
+                if (i) i.day = d;
+                else t.items.push(Object.assign({ p: r.id, n: h.n, day: d, at: Date.now() }, t.shared ? { by: meName() } : {}));
+              } else t.items = t.items.filter(x => x !== i);
+              tripSave();
+              renderTrips();
+            }
+          };
+        })
   });
 }
 /* trasa: jej punkty po kolei, bez prostych linii między nimi (zasada właściciela) */

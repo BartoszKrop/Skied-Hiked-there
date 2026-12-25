@@ -1,5 +1,11 @@
 const TC = "sht-tiles", C = "sht-__VER__", LC = "sht-lib2", I18 = "__I18N__", LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
 let tn = 0;
+// Mapa zapisana do wyjazdu (16n-bez-zasiegu.js): tylko, gdy sieć zawiedzie; kafelki planety bez numeru wersji.
+const trip = async u => {
+  const k = u.replace(/(tiles\.openfreemap\.org\/planet)\/[^/]+(\/\d+\/\d+\/\d+\.pbf)$/, "$1$2");
+  for (const n of (await caches.keys()).filter(x => x.startsWith("sht-trip-"))) { const m = await caches.open(n).then(c => c.match(k)); if (m) return m; }
+};
+const orTrip = (p, u) => p.catch(async er => { const m = await trip(u); if (m) return m; throw er; });
 // Teksty w innych językach nie są w SHELL (Polacy ich nie pobierają): przy instalacji dociągamy nowy plik tylko dla języka, który był już w starym cache (offline po aktualizacji nie wraca do polskiego).
 const oldLangs = () => caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("sht-v")).map(k => caches.open(k).then(c => c.keys())))).then(L => [...new Set(L.flat().map(q => (q.url.match(/assets\/i18n-(en|de|it)\./) || [])[1]).filter(Boolean))]).catch(() => []);
 // Biblioteki raz na wersję biblioteki, nie przy każdej wersji aplikacji.
@@ -8,7 +14,7 @@ const libs = () => caches.open(LC).then(c => c.keys().then(ks => Promise.all([
   ...LIB.map(l => c.match(new URL(l, location).href).then(m => m || c.add(l))),
 ])));
 self.addEventListener("install", e => { e.waitUntil(Promise.all([libs(), caches.open(C), oldLangs()]).then(([, c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC && !k.startsWith("sht-trip-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
@@ -25,12 +31,12 @@ self.addEventListener("fetch", e => {
           const res = await fetch(k, {cache: "no-store"});
           if (res.ok) { const b = await res.clone().arrayBuffer(); await c.put(k, new Response(b, {headers: {"content-type": "application/json", "x-kiedy": String(Date.now())}})); }
           return res;
-        } catch (er) { if (m) return m; throw er; }
+        } catch (er) { const o = m || await trip(k); if (o) return o; throw er; }
       }));
       return;
     }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
-      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 0) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
+      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || orTrip(fetch(r), r.url).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 0) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
     }
     return;
   }
@@ -46,6 +52,6 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
     const net = fetch(r.url, {cache: "no-store"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
-    return r.mode === "navigate" ? net.catch(() => c.match("./")) : net;
+    return r.mode === "navigate" ? net.catch(() => c.match("./")) : orTrip(net, r.url);
   })));
 });

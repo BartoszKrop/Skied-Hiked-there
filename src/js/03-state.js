@@ -861,6 +861,7 @@ async function saveProf(patch, msgEl) {
     return false;
   }
   Object.assign(store.prof, patch);
+  if (patch.username) setTimeout(tryJoin, 400); // czekające zaproszenie do wyjazdu
   if (msgEl) msgEl.textContent = "Zapisano ✓";
   return true;
 }

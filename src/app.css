@@ -2197,3 +2197,17 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 #sheet .phero:has(.minimap.off){height:calc(224px + var(--safe-t))}
 .phb::before{content:"";position:sticky;top:0;z-index:4;display:block;height:calc(68px + var(--safe-t));margin:0 -16px calc(-68px - var(--safe-t));background:linear-gradient(var(--bg) 78%,transparent);opacity:0;pointer-events:none}#sheet.stk .phb::before{opacity:1}
 .t3r{display:flex;gap:8px;margin:0 0 12px}.t3r .t3d{flex:1;margin:0}.t3i{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}.t3i .ic{width:19px;height:19px}
+
+/* zaproszenie do wyjazdu (16m) */
+#acctov.full:has(.inv){bottom:0;z-index:151}#acctov.full .card.fcard.inv{overflow:auto;background:var(--bg)}
+.invh{position:relative;flex:none;height:min(42vh,340px);overflow:hidden;background:var(--glass2)}.inva,.inv3{position:absolute!important;inset:0}.inva svg{display:block;width:100%;height:100%}.inv3{opacity:0;transition:opacity .8s}.inv3.on{opacity:1}
+#acctov.full .inv .ovx{position:absolute;z-index:3;right:14px;top:calc(10px + var(--safe-t));width:44px;height:44px;border:0;background:var(--bg2);box-shadow:0 2px 10px rgba(var(--rk),.2)}.invh .m3b{z-index:3;bottom:34px;left:auto;right:16px;background:rgba(255,255,255,.92);color:#14203a;border:0}
+.invb{position:relative;z-index:2;flex:1 0 auto;margin-top:-20px;padding:20px 18px 12px;border-radius:var(--r3) var(--r3) 0 0;background:var(--bg)}.invb>small{font:600 var(--t15) var(--fb);color:var(--mute)}.invb h2{margin:3px 0 0;font:800 38px/1.02 var(--fd);overflow-wrap:anywhere;text-wrap:balance}.invd{margin-top:5px;font:var(--t15)/1.4 var(--fb)}
+.invp{display:flex;align-items:center;gap:10px;margin-top:14px;font:var(--t15) var(--fb)}.inva2{display:flex;flex:none}.inva2 i{width:32px;height:32px;box-sizing:border-box;margin-left:-8px;border:2px solid var(--bg);border-radius:50%;background:var(--pc);color:#14203a;font:800 var(--t15)/28px var(--fb);text-align:center}.inva2 i:first-child{margin-left:0}
+.invo{margin-top:16px}.invo b,.invo small{display:block}.invo b{font:700 var(--t17) var(--fb)}.invo small{color:var(--mute);font-size:var(--t13)}
+.invl{margin-top:14px}.invl>div{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.invl span{flex:none;width:52px;font:var(--t15) var(--fb)}.invl span b{display:block;font:800 var(--t17)/1.1 var(--fd)}.invl span small{color:var(--mute);font-size:var(--t13)}.invl p{margin:0;font:var(--t15)/1.4 var(--fb)}
+.invf{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;padding:10px 18px calc(12px + var(--safe-b));background:var(--bg);border-top:1px solid var(--line)}.invf .btn{min-height:48px;flex:1}.invf .btn.pri{flex:1.8}
+/* dzień wyjazdu na mapie 3D */
+.m3kt{display:flex;align-items:center;gap:8px;margin:0 16px 8px;min-width:0}.m3kt .m3kc{flex:none;margin:0}.m3kd{display:flex;min-width:0;padding:3px;border-radius:999px;background:var(--bg2);box-shadow:0 2px 10px rgba(var(--rk),.2);overflow-x:auto;scrollbar-width:none}.m3kd:empty{display:none}.m3kd button{flex:none;min-width:34px;height:34px;padding:0 9px;border:0;border-radius:999px;background:none;color:var(--text);font:700 var(--t15) var(--fb);cursor:pointer}.m3kd button.on{background:var(--accent);color:var(--ink)}
+.m3kb .btn.in{border-color:var(--stv);background:color-mix(in srgb,var(--stv) 14%,var(--bg2));color:var(--stv)}.m3kb .m3rm{flex:none;width:48px;padding:0}
+.tp3d{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px}.tp3d .ic{width:18px;height:18px}

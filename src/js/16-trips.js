@@ -153,54 +153,6 @@ setInterval(() => {
   const v = $("v-wyjazdy");
   if (v && v.classList.contains("on") && !document.hidden && (!SOC.live || ++shTick % 30 === 0)) loadShared(false);
 }, 20000);
-/* zaproszenia linkiem */
-(function () {
-  const m = /^#trip\/([0-9a-f-]{36})\.([0-9a-z]+)$/i.exec(location.hash);
-  if (m) {
-    try {
-      sessionStorage.setItem("skibeen.join", m[1] + "." + m[2]);
-      history.replaceState(null, "", location.pathname + location.search);
-    } catch (e) {}
-  }
-})();
-async function tryJoin() {
-  let j = null;
-  try {
-    j = sessionStorage.getItem("skibeen.join");
-  } catch (e) {}
-  if (!j || !SBC || !store.sb || RO) return;
-  if (!store.authed) return;
-  const [tid, tok] = j.split(".");
-  try {
-    const r = await store.sb.rpc("join_trip", { tid, tok });
-    if (r.error) throw r.error;
-    sessionStorage.removeItem("skibeen.join");
-    await loadShared(true);
-    tripOpen = tid;
-    tripTab = "p";
-    {
-      const tj = SHT.find(x => x.id === tid),
-        mm = (tj && tj.mode) || "s";
-      if (MODE !== mm) setMode(mm);
-    }
-    show("wyjazdy");
-    renderTrips();
-    alert("Dołączyłeś do wyjazdu ✓");
-  } catch (e) {
-    try {
-      sessionStorage.removeItem("skibeen.join");
-    } catch (_) {}
-    alert("Nie udało się dołączyć do wyjazdu: " + String((e && e.message) || e).slice(0, 90) + "\nUstaw nazwę użytkownika w koncie i otwórz link jeszcze raz.");
-  }
-}
-if (SBC)
-  setTimeout(() => {
-    let j = null;
-    try {
-      j = sessionStorage.getItem("skibeen.join");
-    } catch (e) {}
-    if (j && !store.authed && typeof openLogin === "function") openLogin();
-  }, 3500);
 /* pomocnicze */
 const hrs = t => {
   return 0;

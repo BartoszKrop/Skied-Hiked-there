@@ -34,7 +34,7 @@ let wpOn = false; /* wybór albo ekran miejsc jest (lub był) pokazany */
 /* wejście z linku (wyjazd, zakładka, cudza mapa) od razu pokazuje to, co w linku */
 const WP_DEEP = (() => {
   try {
-    return !!sessionStorage.getItem("skibeen.join") || !/^#?(mapa)?$/.test(location.hash);
+    return !!localStorage.getItem("skibeen.join") || /^#trip\//.test(location.hash) || !/^#?(mapa)?$/.test(location.hash);
   } catch (e) {
     return false;
   }

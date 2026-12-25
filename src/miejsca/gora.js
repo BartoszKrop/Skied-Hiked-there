@@ -11,7 +11,9 @@
     quick = matchMedia("(prefers-reduced-motion: reduce)").matches,
     P = D.p.filter(function (p) { return p.l; }).map(function (p) { return p.l; }),
     y = D.h[1],
-    kx = Math.cos((y * Math.PI) / 180);
+    kx = Math.cos((y * Math.PI) / 180),
+    pt = window.__OG ? 150 : 76, // __OG: obraz linku robi tools/podglady3d.py, nazwa stoi u góry
+    pb = window.__OG ? 40 : 50;
   /* górna granica lasu wg szerokości geograficznej (ta sama tabela co m3Las w 14h-3d.js) */
   var T = [[0, 3900], [28, 3700], [42, 2200], [46, 2000], [49.2, 1550], [57, 750], [62, 850], [70, 350]],
     a = Math.min(70, Math.abs(y)),
@@ -54,17 +56,32 @@
     L.forEach(function (p) { X += (p[0] - D.h[0]) * kx; Y += p[1] - D.h[1]; });
     return Math.hypot(X, Y) / L.length < 0.012 ? 0 : (Math.atan2(X, Y) * 180) / Math.PI;
   }
-  /* punkty do kadru: przy wielu celach bez kilku najdalszych */
-  function frame() {
+  /* punkty do kadru: skrajne z 85% najbliższych środka (pojedyncza daleka trasa albo cel nie oddala widoku) */
+  function frame(F) {
     if (D.f) return [D.f];
-    if (D.b) return [D.b[0], D.b[1], [D.b[0][0], D.b[1][1]], [D.b[1][0], D.b[0][1]]];
-    if (P.length < 2) return [P[0] || D.h];
-    var m = [0, 1].map(function (i) { return P.map(function (p) { return p[i]; }).sort(function (u, v) { return u - v; })[P.length >> 1]; });
-    return P.slice().sort(function (u, v) { return Math.hypot((u[0] - m[0]) * kx, u[1] - m[1]) - Math.hypot((v[0] - m[0]) * kx, v[1] - m[1]); }).slice(0, Math.max(2, Math.ceil(P.length * 0.85)));
+    var Q = P;
+    if (D.b) {
+      Q = [];
+      F.forEach(function (f) {
+        var c = f.geometry.coordinates, p = c[0];
+        if (f.properties.t === "r" && p[0] >= D.b[0][0] && p[0] <= D.b[1][0] && p[1] >= D.b[0][1] && p[1] <= D.b[1][1]) Q = Q.concat(c);
+      });
+      if (!Q.length) Q = [D.b[0], D.b[1]];
+    }
+    if (Q.length < 2) return [Q[0] || D.h];
+    var m = [0, 1].map(function (i) { return Q.map(function (p) { return p[i]; }).sort(function (u, v) { return u - v; })[Q.length >> 1]; }),
+      d = function (p) { return Math.hypot((p[0] - m[0]) * kx, p[1] - m[1]); };
+    Q = Q.slice().sort(function (u, v) { return d(u) - d(v); }).slice(0, Math.max(2, Math.ceil(Q.length * 0.85)));
+    var o = [];
+    [function (p) { return p[0]; }, function (p) { return p[1]; }, function (p) { return p[0] + p[1]; }, function (p) { return p[0] - p[1]; }].forEach(function (k) {
+      var S = Q.slice().sort(function (u, v) { return k(u) - k(v); });
+      o.push(S[0], S[S.length - 1]);
+    });
+    return o;
   }
   function go() {
     Promise.all([window.mapLib(), runs()]).then(function (q) {
-      var F = q[1], L = frame(), b = dir(F), el = document.createElement("div"), w0 = cov.clientWidth, h0 = cov.clientHeight;
+      var F = q[1], L = frame(F), b = dir(F), el = document.createElement("div"), w0 = cov.clientWidth, h0 = cov.clientHeight;
       el.className = "g3";
       cov.insertBefore(el, cov.querySelector(".top"));
       var one = L.length === 1,
@@ -92,20 +109,24 @@
           }
         });
       /* wszystkie punkty w kadrze; górny pas zajmują przyciski, dolny zaokrąglona treść */
+      var mid = [0, 1].map(function (i) { var q = L.map(function (p) { return p[i]; }); return (Math.min.apply(0, q) + Math.max.apply(0, q)) / 2; });
       function fit() {
         if (one) return;
-        for (var i = 0; i < 14; i++) {
+        /* od daleka coraz bliżej, dopóki wszystko się mieści; środek mapy stoi (jego wysokość jest znana), a kadr przesuwamy samym marginesem */
+        var H0 = h0 - pt - pb, best = null;
+        for (var z = 8; z <= 12.8; z += 0.1) {
+          m.jumpTo({ center: mid, zoom: z, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
           var Q = L.map(function (p) { return m.project(p); }), X = Q.map(function (p) { return p.x; }), Y = Q.map(function (p) { return p.y; }),
-            x0 = Math.min.apply(0, X), x1 = Math.max.apply(0, X), y0 = Math.min.apply(0, Y), y1 = Math.max.apply(0, Y), w = w0 - 56, h = h0 - 126,
-            dx = (x0 + x1) / 2 - w0 / 2, dy = (y0 + y1) / 2 - (76 + h / 2), z = -Math.log2(Math.max((x1 - x0) / w, (y1 - y0) / h, 0.02));
-          if (Math.abs(dx) + Math.abs(dy) < 4 && Math.abs(z) < 0.03) return;
-          m.panBy([dx, dy], { duration: 0 });
-          m.jumpTo({ zoom: Math.min(13, m.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
+            x0 = Math.min.apply(0, X), x1 = Math.max.apply(0, X), y0 = Math.min.apply(0, Y), y1 = Math.max.apply(0, Y);
+          /* przesunięcie najwyżej o 1/6 ekranu: większe wjeżdża kamerą w stok */
+          var dx = Math.max(-w0 / 6, Math.min(w0 / 6, w0 / 2 - (x0 + x1) / 2)), dy = Math.max(-h0 / 6, Math.min(h0 / 6, pt + H0 / 2 - (y0 + y1) / 2));
+          if (best && (x0 + dx < 28 || x1 + dx > w0 - 28 || y0 + dy < pt || y1 + dy > h0 - pb)) break;
+          best = [z, dx, dy];
         }
+        m.jumpTo({ center: mid, zoom: best[0], padding: { left: Math.max(0, 2 * best[1]), right: Math.max(0, -2 * best[1]), top: Math.max(0, 2 * best[2]), bottom: Math.max(0, -2 * best[2]) } });
       }
       m.on("style.load", function () {
-        if (one) m.setPadding({ top: 40, bottom: 0, left: 0, right: 0 });
-        else m.jumpTo({ center: [L.reduce(function (s, p) { return s + p[0]; }, 0) / L.length, L.reduce(function (s, p) { return s + p[1]; }, 0) / L.length], zoom: 10 });
+        if (one) m.setPadding({ top: window.__OG ? 110 : 40, bottom: 0, left: 0, right: 0 });
         fit();
         m.once("idle", function () {
           if (m.queryTerrainElevation(L[0]) == null) return m.remove(); // brak terenu: zostaje rysunek

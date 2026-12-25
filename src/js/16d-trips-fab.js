@@ -502,15 +502,17 @@ function openTripAdd(t, day0) {
     iso = day0 ? dayISO(t.from, day0) : "",
     r = tripHike((t.items || []).find(i => i.day === day0 && tripHike(i).r) || { custom: 1 }).r || tripBase(t),
     o = day0 && outDayBtn(t, day0),
+    r3 = !W && window.WebGL2RenderingContext && [r, ...(t.items || []).map(i => i.p && !i.custom && byIdS[i.p])].find(x => x && m3Cfg(x)), // dzień jeszcze pusty: miejsce z reszty planu
     note = day0 && !W && !(t.dn || {})[day0];
   ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>${day0 ? tr("Dzień") + " " + day0 + (iso ? ", " + dayDate(t.from, day0) : "") : tr("Dodaj cel")}</h3>${iso && r && r.y != null ? `<div class="twx" data-d="${day0}" data-y="${r.y}" data-x="${r.x}" style="margin:-4px 0 10px"></div>` : ""}
-    <div class="acl"><button type="button" class="aci" id="tapk">${W ? IC.mtn : IC.foot}<span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button><button type="button" class="aci" id="taot">${IC.plus}<span>Dodaj inne</span></button>${note ? `<button type="button" class="aci" id="tanote">${IC.note}<span>Dodaj notatkę</span></button>` : ""}${o ? `<button type="button" class="aci" id="taout">${IC.users}<span>Wyjście publiczne</span></button>` : ""}</div>
+    <div class="acl"><button type="button" class="aci" id="tapk">${W ? IC.mtn : IC.foot}<span>${W ? (day0 ? "Inny ośrodek tego dnia" : "Dodaj ośrodki") : "Dodaj szlaki"}</span></button>${r3 ? `<button type="button" class="aci" id="ta3d">${IC.mtn}<span>${tr("Wybierz na mapie 3D")}</span></button>` : ""}<button type="button" class="aci" id="taot">${IC.plus}<span>Dodaj inne</span></button>${note ? `<button type="button" class="aci" id="tanote">${IC.note}<span>Dodaj notatkę</span></button>` : ""}${o ? `<button type="button" class="aci" id="taout">${IC.users}<span>Wyjście publiczne</span></button>` : ""}</div>
     <button class="btn" id="lclose" style="width:100%;margin-top:14px">Zamknij</button></div>`;
   document.querySelectorAll("#acctov .twx").forEach(e => tripWx(e, t, 1));
   ovCover(t);
   $("lclose").onclick = closeAccount;
   $("tapk").onclick = () => openTripPicker(t, "", day0);
   $("taot").onclick = () => openTripOther(t, day0);
+  if ($("ta3d")) $("ta3d").onclick = () => trip3dPick(t, r3, day0, () => (closeAccount(), renderTrips()));
   if (note)
     $("tanote").onclick = () => {
       closeAccount();
@@ -831,6 +833,13 @@ function openTripPicker(t, pid0, day0) {
         segP +
         cSel(SUMMER.R) +
         `<div class="fld"><input id="tpq" class="lin" type="search" placeholder="Szukaj miejsca (np. Interlaken)…" value="${esc(q)}"></div>` +
+        (window.WebGL2RenderingContext && !q
+          ? [...new Set(t.items.map(i => i.p))]
+              .filter(i => byIdS[i] && byIdS[i].hikes.some(onMap))
+              .slice(0, 3)
+              .map(i => `<button type="button" class="btn tp3d" data-id="${esc(i)}">${IC.mtn}${tr("Wybierz na mapie 3D")}: ${esc(byIdS[i].n)}</button>`)
+              .join("")
+          : "") +
         L.map(
           r =>
             `<div class="frow tpp" data-id="${esc(r.id)}" style="cursor:pointer"><span>${flag((r.c || "").split(",")[0])} ${esc(r.n)} <span class="small">${liveN(r)} celów</span></span><span>›</span></div>`
@@ -838,7 +847,7 @@ function openTripPicker(t, pid0, day0) {
     } else {
       const r = byIdS[pid];
       inner =
-        `<button class="btn sm" id="tpback" style="margin-bottom:8px">← Inne miejsce</button><div class="small" style="font-weight:700;margin:0 0 6px">${esc(r.n)}</div>` +
+        `<button class="btn sm" id="tpback" style="margin-bottom:8px">← Inne miejsce</button>${window.WebGL2RenderingContext && r.hikes.some(onMap) ? `<button type="button" class="btn tp3d" data-id="${esc(r.id)}">${IC.mtn}${tr("Wybierz na mapie 3D")}</button>` : ""}<div class="small" style="font-weight:700;margin:0 0 6px">${esc(r.n)}</div>` +
         (r.hikes || [])
           .filter(h => !h.del)
           .map(h => {
@@ -945,6 +954,14 @@ function openTripPicker(t, pid0, day0) {
         n.setSelectionRange(pos, pos);
       };
     }
+    document.querySelectorAll(".tp3d").forEach(
+      b =>
+        (b.onclick = () =>
+          trip3dPick(t, byIdS[b.dataset.id], day, () => {
+            closeAccount();
+            renderTrips();
+          }))
+    );
     document.querySelectorAll(".tpp").forEach(
       el =>
         (el.onclick = () => {
