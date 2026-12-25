@@ -161,7 +161,7 @@ function askGoals(t, G) {
 }
 /* obraz 9:16 z wyjazdu: jego okładka, nazwa, daty i cele */
 async function tripImage(t) {
-  await openShare("trip", t);
+  await openShare(trip3dOne(t) ? "trip3" : "trip", t);
 }
 async function obrTrip(t) {
   const { cv, c, rnd } = obrNew(okHash(t.id) + 11),

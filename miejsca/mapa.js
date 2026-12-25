@@ -1,9 +1,10 @@
+/* jedna biblioteka mapy dla mapy i dla gór u góry strony (gora.js): własna kopia, ta sama co w aplikacji */
+window.mapLib=function(){return mapLib.p=mapLib.p||(function(C){function add(t,o){return new Promise(function(ok,no){var e=document.createElement(t);for(var k in o)e[k]=o[k];e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+/* mapa dopiero po swoim stylu: inaczej płótno bywa przesunięte */
+return Promise.all([add("link",{rel:"stylesheet",href:C+".css"}),add("script",{src:C+".js"})])})("/lib/maplibre-gl-5.24.2")};
 (function(){
 var box=document.getElementById("map");if(!box)return;
-var D=JSON.parse(box.getAttribute("data-m")),C="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/";
-function load(){if(window.maplibregl)return Promise.resolve();function add(t,o){return new Promise(function(ok,no){var e=document.createElement(t);for(var k in o)e[k]=o[k];e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
-/* mapa dopiero po swoim stylu: inaczej płótno bywa przesunięte */
-return Promise.all([add("link",{rel:"stylesheet",href:C+"maplibre-gl.css"}),add("script",{src:C+"maplibre-gl.js"})])}
+var D=JSON.parse(box.getAttribute("data-m"));
 function pin(cls,txt,lab){var e=document.createElement("div");e.className="pin "+cls;e.innerHTML="<i>"+txt+"</i>"+(lab?"<span>"+lab+"</span>":"");return e}
 /* trasy narciarskie z tych samych plików co mapa w aplikacji (pistes/) */
 function runs(m){
@@ -15,7 +16,7 @@ var rd={"line-cap":"round","line-join":"round"},w=function(a,b){return["interpol
 m.addLayer({id:"ps-l",type:"line",source:"ps",filter:["==",["get","t"],"l"],paint:{"line-color":"#4a5568","line-width":w(.5,1.6)}});
 m.addLayer({id:"ps-c",type:"line",source:"ps",filter:run,layout:rd,paint:{"line-color":"#fff","line-width":w(2,6.5)}});
 m.addLayer({id:"ps-r",type:"line",source:"ps",filter:run,layout:rd,paint:{"line-color":["match",["get","c"],0,"#2fae66",1,"#2b72e0",2,"#e0392f",3,"#1c2430","#8a93a3"],"line-width":w(1.1,4)}})})})}
-function go(){load().then(function(){
+function go(){mapLib().then(function(){
 box.classList.add("on");
 var pts=D.p.filter(function(p){return p.l}),all=pts.map(function(p){return p.l}).concat([D.h]);
 var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;all.forEach(function(c){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])});

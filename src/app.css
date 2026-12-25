@@ -2196,3 +2196,4 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 #sheet.pl .phst .tick{border-radius:var(--r2)!important}#sheet.trv .pha .sh b{font:700 var(--t17) var(--fb);text-transform:none;letter-spacing:0;color:var(--text)}
 #sheet .phero:has(.minimap.off){height:calc(224px + var(--safe-t))}
 .phb::before{content:"";position:sticky;top:0;z-index:4;display:block;height:calc(68px + var(--safe-t));margin:0 -16px calc(-68px - var(--safe-t));background:linear-gradient(var(--bg) 78%,transparent);opacity:0;pointer-events:none}#sheet.stk .phb::before{opacity:1}
+.t3r{display:flex;gap:8px;margin:0 0 12px}.t3r .t3d{flex:1;margin:0}.t3i{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}.t3i .ic{width:19px;height:19px}

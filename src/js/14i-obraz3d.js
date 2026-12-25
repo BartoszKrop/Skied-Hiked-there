@@ -3,7 +3,7 @@
    Mapa rysuje się raz poza ekranem w 1080 × 1920, przepisujemy ją na płótno i od razu usuwamy z pamięci. Bez terenu (brak sieci, stary telefon) obraz nie powstaje. */
 const o3ok = () => !!window.WebGL2RenderingContext;
 /* zdjęcie mapy: { r, mode, i cel | null } → { img, pt(ll) → [x, y] } */
-async function o3Shot(r, W, i) {
+async function o3Shot(r, W, i, pts) {
   await mlLoad();
   const box = document.createElement("div");
   box.className = "o3box";
@@ -13,6 +13,10 @@ async function o3Shot(r, W, i) {
     const C = mlStyle.C,
       [st, D] = await Promise.all([mlDetailStyle(), W ? pmRuns(r) : pmGeo(r)]);
     if (C) mlStyle.C = C;
+    if (pts) {
+      D.p = pts;
+      D.b = pmBox(pts, r);
+    }
     st.layers = st.layers.filter(l => l.type !== "symbol");
     m3Style(st, r.y, 1.45, true, W);
     const h = i != null && r.hikes[i],
@@ -38,7 +42,7 @@ async function o3Shot(r, W, i) {
       fit = () =>
         h
           ? m3Fly(map, h.ll, { zoom: 12.1, pitch: 66 }, { top: 300, bottom: 260 }, 0, () => false)
-          : m3Fit(map, D.p, { top: 330, bottom: 385, left: 40, right: 60 });
+          : m3Fit(map, D.p, { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 });
     if (W) {
       pmWinter(map, r, D, true);
       pmFav(map);
@@ -63,7 +67,14 @@ async function o3Shot(r, W, i) {
       const p = map.project(x.ll);
       P[k] = [p.x * 2, p.y * 2];
     });
-    return { cv, P };
+    return {
+      cv,
+      P,
+      at: (pts || []).map(q => {
+        const p = map.project(q);
+        return [p.x * 2, p.y * 2];
+      })
+    };
   } finally {
     if (map) map.remove();
     box.remove();
@@ -230,6 +241,101 @@ async function obrRok3() {
       o.g ? [String(o.g), tr(plur(o.g, "szczyt i szlak", "szczyty i szlaki", "szczytów i szlaków"))] : null,
       o.w.length && (!o.d || !o.g) ? [String(o.w.length), tr(plur(o.w.length, "ośrodek", "ośrodki", "ośrodków"))] : null,
       [String(o.c.size), tr(plur(o.c.size, "kraj", "kraje", "krajów"))]
+    ]
+      .filter(Boolean)
+      .slice(0, 3),
+    1340
+  );
+  o3Foot(c);
+  return cv;
+}
+/* wyjazd w 3D tylko, gdy cele są blisko siebie (do 35 km między skrajnymi); rozrzucony wyjazd zostaje przy okładce. Zimą jeden ośrodek.
+   Zwraca { r, L: [{ ll, n, d }] } albo null */
+function trip3dOne(t) {
+  if (!o3ok()) return null;
+  if (t.mode === "w") {
+    const G = [...new Set(tripGoals(t).map(g => g.id))],
+      r = G.length === 1 && byIdW[G[0]];
+    return r ? { r, L: [] } : null;
+  }
+  const went = tripMine(t),
+    L = trip3dL(t)
+      .filter(x => !went || goalDone(t, { id: x.r.id, k: x.k }))
+      .map(x => ({ r: x.r, ll: x.r.hikes[x.k].ll, n: hkShort(x.r.hikes[x.k]), d: x.d, h: +hikeNameHgt(x.r.hikes[x.k]) || 0 })),
+    p = q => ({ x: q.ll[0], y: q.ll[1] });
+  /* cel bez pinezki zniknąłby z obrazu, więc wtedy też okładka */
+  if (!L.length || L.length < tripGoals(t).filter(g => !went || goalDone(t, g)).length) return null;
+  return L.every(a => L.every(b => km2(p(a), p(b)) <= 35)) ? { r: L[0].r, L } : null;
+}
+/* numer dnia na pinezce; nazwy tylko tam, gdzie się mieszczą (najpierw najwyższe) */
+function o3Days(c, L, at) {
+  const box = [],
+    hit = q => box.some(b => q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1]);
+  at.forEach(([x, y]) => box.push([x - 32, y - 126, x + 32, y + 8]));
+  L.map((q, i) => i)
+    .sort((a, b) => (at[b][1] < at[a][1] ? 1 : -1))
+    .forEach(i => {
+      const [x, y] = at[i];
+      c.fillStyle = "#fff";
+      c.fillRect(x - 3, y - 70, 6, 70);
+      c.beginPath();
+      c.arc(x, y - 96, 33, 0, 7);
+      c.fill();
+      c.fillStyle = "#0a6a4d";
+      c.beginPath();
+      c.arc(x, y - 96, 28, 0, 7);
+      c.fill();
+      obrTxt(c, String(L[i].d), x, y - 81, 42, 50, { a: "center" });
+    });
+  const seen = {};
+  L.map((q, i) => i)
+    .sort((a, b) => L[b].h - L[a].h)
+    .forEach(i => {
+      const [x, y] = at[i],
+        n = L[i].n;
+      if (seen[n]) return;
+      c.font = `600 36px ${OBR.F}`;
+      const w = c.measureText(n).width + 36;
+      [
+        [x + 42, y - 124],
+        [x - 42 - w, y - 124],
+        [x - w / 2, y - 192]
+      ].some(([a, b]) => {
+        const q = [a, b, a + w, b + 56];
+        if (a < 20 || a + w > OBR.W - 20 || hit(q)) return false;
+        box.push(q);
+        seen[n] = 1;
+        c.fillStyle = "rgba(14,24,42,.86)";
+        c.beginPath();
+        c.roundRect(a, b, w, 56, 20);
+        c.fill();
+        obrTxt(c, n, a + 18, b + 40, 36, w, { w: 600, f: OBR.F });
+        return true;
+      });
+    });
+}
+async function obrTrip3(t) {
+  const q = trip3dOne(t);
+  if (!q) return null;
+  const W = t.mode === "w",
+    { cv, at } = await o3Shot(q.r, W, null, W ? null : q.L.map(x => x.ll)),
+    c = cv.getContext("2d"),
+    n = W ? 0 : new Set(q.L.map(x => x.n)).size,
+    D = tripDays(t);
+  o3Veil(c, W);
+  o3Head(c, t.from ? tripSpan(t) : "", t.name || tr("Wyjazd"));
+  if (!W) o3Days(c, q.L, at);
+  obrTxt(c, W ? q.r.n : [...new Set(q.L.map(x => x.r.n.replace(/\s*\([^)]*\)/g, "").trim()))].slice(0, 3).join(", "), OBR.L, 1210, 44, 876, {
+    w: 600,
+    f: OBR.F
+  });
+  obrRow(
+    c,
+    [
+      D ? [String(D), tr(plur(D, "dzień", "dni", "dni"))] : null,
+      n ? [String(n), tr(plur(n, "cel", "cele", "celów"))] : null,
+      W && q.r.k ? [Math.round(q.r.k) + " km", tr("tras")] : null,
+      (t.members || []).length ? [String(t.members.length + 1), tr(plur(t.members.length + 1, "osoba", "osoby", "osób"))] : null
     ]
       .filter(Boolean)
       .slice(0, 3),

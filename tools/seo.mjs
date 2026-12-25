@@ -155,18 +155,18 @@ export function buildSeo() {
 <meta name="theme-color" content="${md === "w" ? "#f4f6f9" : "#f8f7f4"}" >
 <link rel="icon" href="/icon.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="/miejsca/strona.css?v=${ver.css}"><script src="/miejsca/strona.js?v=${ver.js}" defer></script>${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}</head><body class="${md || "s"}${p ? " p" : ""}">${THEME_SNIP}<main>${p ? "" : `<header class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></header>`}`;
-  const foot = `<footer>Mapa © współtwórcy OpenStreetMap, OpenFreeMap, OpenMapTiles. Opisy Mountained, mogą zawierać błędy: przed wyjściem sprawdź warunki i mapę turystyczną. <a href="/prawne/#zrodla">Źródła danych</a> · <a href="/prawne/#regulamin">Regulamin</a></footer></main></body></html>`;
+  const foot = `<footer>Mapa © współtwórcy OpenStreetMap, OpenFreeMap, OpenMapTiles, teren: Mapzen, AWS. Opisy Mountained, mogą zawierać błędy: przed wyjściem sprawdź warunki i mapę turystyczną. <a href="/prawne/#zrodla">Źródła danych</a> · <a href="/prawne/#regulamin">Regulamin</a></footer></main></body></html>`;
   const bcHtml = L => `<nav class="bc">${L.map((x, i) => (i ? "<span>" : "") + (x[1] ? `<a href="${x[1]}">${esc(x[0])}</a>` : esc(x[0])) + (i ? "</span>" : "")).join(" ")}</nav>`;
   const bcLd = L => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: L.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: HOST + (x[1] || "") })) });
   const mapBox = (m, legend) =>
-    `<div id="map" data-m="${esc(JSON.stringify(m))}"><div id="mapc"></div><div class="mph">Mapa się wczytuje…</div><div id="mapcard"></div></div>${legend ? `<div class="maplegend">${legend}</div>` : ""}<script src="/miejsca/mapa.js?v=${ver.map}" defer></script>`;
+    `<div id="map" data-m="${esc(JSON.stringify(m))}"><div id="mapc"></div><div class="mph">Mapa się wczytuje…</div><div id="mapcard"></div></div>${legend ? `<div class="maplegend">${legend}</div>` : ""}<script src="/miejsca/mapa.js?v=${ver.map}" defer></script><script src="/miejsca/gora.js?v=${ver.gora}" defer></script>`;
   const trRow = h =>
     `<a class="tr" href="${U(h.slug)}"><span class="no ${dk(h.d)}${h.ll && h.no ? " ll" : ""}">${h.no || "↔"}</span><b>${esc(h.n)}</b><em>${esc(h.t || "")}</em><span class="sk"><span class="tag ${dk(h.d)}">${esc(h.d || "")}</span></span>${h.sk ? `<span class="sk">Schronisko: ${esc(h.sk.replace(/^Schronisko\s*/i, ""))}</span>` : ""}${h.o ? `<p>${esc(h.o)}</p>` : ""}</a>`;
 
   if (existsSync("miejsca")) rmSync("miejsca", { recursive: true });
   mkdirSync("miejsca/narty", { recursive: true });
   mkdirSync("miejsca/szlaki");
-  [["css", "strona.css"], ["js", "strona.js"], ["map", "mapa.js"]].forEach(([k, f]) => {
+  [["css", "strona.css"], ["js", "strona.js"], ["map", "mapa.js"], ["gora", "gora.js"]].forEach(([k, f]) => {
     const body = readFileSync("src/miejsca/" + f, "utf8");
     writeFileSync("miejsca/" + f, body);
     ver[k] = createHash("sha256").update(body).digest("hex").slice(0, 8);

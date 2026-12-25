@@ -81,3 +81,6 @@ body.p{--acc:#85552f;--cta:#94623a;overflow-x:hidden}body.p.w{--acc:#1565ba;--ct
 @media(min-width:700px){.cov{height:300px;margin-top:16px;border-radius:22px 22px 0 0}.cov img{object-position:50% 52%}.hd h1,.hd h1.lg{font-size:52px}.mks{max-width:440px}.p #map{margin:18px 0 0;border-width:1px;border-radius:20px;height:400px}}
 .p .list+p a{display:inline-flex;align-items:center;min-height:44px}
 .maplibregl-map .maplibregl-ctrl-attrib,.maplibregl-map .maplibregl-ctrl-attrib a{color:#333}
+/* góry w 3D na okładce (gora.js) */
+.p .cov{height:clamp(250px,42vh,340px)}.cov .g3{position:absolute!important;inset:0;opacity:0;transition:opacity .9s}.cov.on .g3{opacity:1}.cov .top{z-index:2}.cov.on::after{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:1;background:linear-gradient(rgba(12,22,40,.5),transparent);pointer-events:none}.cov.on .brand{color:#fff}
+@media(min-width:700px){.p .cov{height:400px}}@media(prefers-reduced-motion:reduce){.cov .g3{transition:none}}

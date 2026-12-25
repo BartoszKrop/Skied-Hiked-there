@@ -33,3 +33,4 @@
   - Obrazy linków `podglady/` (okładka z nazwą; szlak ma obraz swojego miejsca): po dodaniu lub zmianie nazwy miejsca `npm run build`, `python3 tools/podglady.py`, potem ship; do tego czasu sama okładka.
 
 - Współrzędne szlaków bez `ll` (`tools/geocode.py`, workflow `geocode.yml`): codziennie ok. 1500 zapytań do Nominatim, kolejność wg liczby szlaków w kraju (reszta świata na końcu); wynik w `tools/ll.json`, do `data.js` przez `python3 tools/geocode.py --apply` + ship.
+- Góra strony miejsca w 3D (`src/miejsca/gora.js`): teren i trasy na okładce, dane z `#map[data-m]`; rysowana okładka zostaje, dopóki teren się nie wczyta, i przy braku WebGL2, oszczędzaniu danych albo sieci 2G. Biblioteka mapy wspólna z `mapa.js` (`window.mapLib`, własna kopia z `lib/`, przy zmianie wersji zmień też tam).

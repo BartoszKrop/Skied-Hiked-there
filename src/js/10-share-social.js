@@ -700,6 +700,10 @@ const SHTAB = [
   [
     ["m3", "3D"],
     ["odcisk", "Trasy"]
+  ],
+  [
+    ["trip3", "3D"],
+    ["trip", "Okładka"]
   ]
 ];
 /* kind: "gory" i "period" (Staty, ten sam sezon jako góry albo mapa), "odcisk" (per = ośrodek) */
@@ -734,9 +738,9 @@ async function openShare(kind, per) {
     ov.style.display = "flex";
     await loadGeo();
   }
-  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip, m3: obrM3, rok3: () => obrRok3() }[kind];
+  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip, m3: obrM3, trip3: obrTrip3, rok3: () => obrRok3() }[kind];
   let cv = null;
-  if (kind === "m3" || kind === "rok3") {
+  if (kind === "m3" || kind === "rok3" || kind === "trip3") {
     ov.innerHTML = `<div class="shwait" role="status"><span class="shsp"></span>${tr("Rysuję góry…")}</div>`;
     ov.style.display = "flex";
     ov.onclick = shut;
@@ -748,6 +752,7 @@ async function openShare(kind, per) {
       toast(tr("Nie udało się wczytać gór w 3D"));
       /* zamiast pustego okna zwykły obraz, jeśli jest */
       if (kind === "rok3") return openShare("gory", per);
+      if (kind === "trip3") return openShare("trip", per);
       return per.i == null && (await odcGet(per.r)) ? openShare("odcisk", per.r) : shut();
     }
   } else cv = own ? await own(per) : shareCanvas(kind, per, true);
@@ -755,7 +760,7 @@ async function openShare(kind, per) {
   ov.innerHTML = "";
   const gr = SHTAB.find(g => g.some(x => x[0] === kind)),
     tabs = gr && o3ok() && !(kind === "m3" && per.i != null) ? gr : gr && gr !== SHTAB[1] ? gr.filter(x => x[0] !== "rok3") : null;
-  if (tabs && !RO) {
+  if (tabs && !RO && (gr !== SHTAB[2] || trip3dOne(per))) {
     const sg = document.createElement("div");
     sg.className = "seg big";
     sg.innerHTML = tabs.map(([k, l]) => `<button type="button" class="${k === kind ? "on" : ""}" aria-pressed="${k === kind}">${tr(l)}</button>`).join("");
@@ -776,7 +781,7 @@ async function openShare(kind, per) {
       b =>
         saveBlob(
           "mountained-" +
-            (kind === "trip"
+            (kind === "trip" || kind === "trip3"
               ? "wyjazd"
               : kind === "odcisk"
                 ? "osrodek"
