@@ -326,6 +326,15 @@ function ctryOrder(cs) {
   }
   return { main, rest };
 }
+/* kraje w kolejności jak w filtrze (najpierw główne), w kraju od siebie do siebie */
+function ctryGeo(a) {
+  const c0 = r => r.c.split(",")[0],
+    cc = {};
+  a.forEach(r => (cc[c0(r)] = (cc[c0(r)] || 0) + 1));
+  const co = ctryOrder(cc),
+    o = new Map(co.main.concat(co.rest).map((c, i) => [c, i]));
+  return geoOrder(a).sort((x, y) => o.get(c0(x)) - o.get(c0(y)));
+}
 function buildCountrySelect() {
   const cs = {};
   R.forEach(r => r.c.split(",").forEach(c => (cs[c] = (cs[c] || 0) + ctryCnt(r))));
@@ -494,7 +503,7 @@ function initListControls() {
     mapRefresh();
   });
   $("lview").style.display = MODE === "s" ? "" : "none";
-  $("q").placeholder = tr(MODE === "s" ? "Szukaj szlaku, miejscowości, regionu…" : "Szukaj ośrodka, miejscowości, regionu…");
+  $("q").placeholder = tr(MODE === "s" ? "Szukaj miejsca lub celu" : "Szukaj ośrodka");
   $("lview").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -789,14 +798,7 @@ function renderList() {
     const q = r => stayTot(r.id, fSort === "mkm" ? "km" : "d");
     a.sort((x, y) => q(y) - q(x) || y.k - x.k);
   } else {
-    const cc = {};
-    a.forEach(r => {
-      const c = r.c.split(",")[0];
-      cc[c] = (cc[c] || 0) + 1;
-    });
-    const co = ctryOrder(cc),
-      o = new Map(co.main.concat(co.rest).map((c, i) => [c, i]));
-    a = geoOrder(a).sort((x, y) => o.get(x.c.split(",")[0]) - o.get(y.c.split(",")[0]));
+    a = ctryGeo(a);
   }
   LISTIDS = a.map(r => r.id);
   viewLater("lista", () => listDraw(a));
@@ -924,6 +926,7 @@ function lstChips() {
 }
 function stClear() {
   lgOff.clear();
+  showAll = true;
   try {
     localStorage.setItem("sht-lgoff", "");
   } catch (e) {}
@@ -1026,7 +1029,7 @@ function renderHikeList() {
   else if (fSort === "kom") E.sort((x, y) => comN(y.r.id) - comN(x.r.id) || gn(y) - gn(x));
   else if (fSort === "n") E.sort((x, y) => x.h.n.localeCompare(y.h.n, "pl"));
   else if (fSort === "c") {
-    const o = new Map(geoOrder([...new Set(E.map(e => e.r))]).map((r, i) => [r, i]));
+    const o = new Map(ctryGeo([...new Set(E.map(e => e.r))]).map((r, i) => [r, i]));
     E.sort((x, y) => o.get(x.r) - o.get(y.r) || x.h.n.localeCompare(y.h.n, "pl"));
   } else if (fSort === "p") {
     const pr = r => (visits[r.id] && visits[r.id].s === "p" ? visits[r.id].pr : -1);
@@ -1038,7 +1041,7 @@ function renderHikeList() {
           e => `<div class="item ${e.done ? "v" : ""}" data-id="${esc(e.r.id)}" data-hi="${e.i}">
       <div class="flg">${flag(e.r.c.split(",")[0])}</div>
       <div class="t"><b>${esc(e.h.n)}</b><small>${esc(e.r.n)}${wxOn() ? wxChip(e.r) : ""} · <span class="d${DIFF.indexOf(e.h.d)}">${esc(e.h.d)}</span>${e.h.t ? " · " + esc(e.h.t) : ""}${e.done ? " · <span>zrobiony</span> ✓" : ""}${e.my ? ` · <span>moja</span> <span style="color:var(--warn)">★ ${e.my}</span>` : ""}${e.g ? ` · <span>wszyscy</span> <span style="color:var(--warn)">★ ${fmtAvg(e.g.a)}</span> <span>(${e.g.n})</span>` : ""}</small>${hikeFriendsRow(e.r, e.i)}</div>
-      <div class="kmb"><b>${e.my ? "★ " + e.my : "–"}</b>moja</div>
+      ${e.my ? `<div class="kmb"><b>★ ${e.my}</b>moja</div>` : ""}
     </div>`
         )
       : [`<div class="empty">Nic nie pasuje do filtrów.</div>`]

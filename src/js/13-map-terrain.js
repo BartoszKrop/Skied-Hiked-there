@@ -519,6 +519,7 @@ function updateMapUI() {
   } catch (e) {}
   $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
   $("mfilt").classList.toggle("on", !!filtN());
+  $("mall").textContent = tr(filtN() || (fStat !== "all" && fStat !== "mine") ? "Usuń filtry" : "Pokaż wszystkie");
   $("mall").style.display = !showAll || lgOff.size || filtN() || fStat !== "all" ? "" : "none";
 }
 let MFO = ""; // rozwinięty wiersz filtrów
@@ -527,10 +528,11 @@ function openMapFilters() {
   MFO = "";
   const W = MODE === "w",
     lst = show._t === "lista",
+    mineM = () => !lst && !frMode && (fStat === "mine" || (fStat === "all" && !showAll)) /* mapa domyślnie pokazuje tylko swoje, więc świecą Byłem i Planuję */,
     cnt = () =>
       !W && lst && fView === "h"
         ? R.filter(passL).reduce((n, r) => n + r.hikes.filter(h => !h.del && !isLink(h) && hkFok(h)).length, 0)
-        : R.filter(lst ? passL : passF).length,
+        : R.filter(lst ? passL : mineM() ? r => passF(r) && marked(r.id) : passF).length,
     opt = id => [...$(id).options].filter(o => !o.hidden && !o.disabled && o.style.display !== "none"),
     chips = (id, L) =>
       `<div class="fchips" data-s="${id}">${(L || opt(id).map(o => [o.value, o.textContent.trim()])).map(([v, t]) => `<button type="button" class="fc2" data-v="${v}">${esc(tr(t))}</button>`).join("")}</div>`,
@@ -630,7 +632,7 @@ function openMapFilters() {
   const box = document.querySelector("#acctov .mfm"),
     val = id => (id === "ht" ? fHt : id === "fview" ? viewVal() : $(id).value),
     paint = () => {
-      const st = stSet();
+      const st = mineM() ? new Set(["yes", "plan"]) : stSet();
       box.querySelectorAll(".fchips").forEach(f => {
         const id = f.dataset.s;
         f.querySelectorAll("button").forEach(b => {
@@ -665,8 +667,10 @@ function openMapFilters() {
     if (!b) return;
     const id = b.parentElement.dataset.s,
       v = b.dataset.v;
-    if (id === "st") v ? stToggle(v) : stClear();
-    else if (id === "ht") fHt = v;
+    if (id === "st") {
+      if (v && mineM()) setFStat("yes,plan");
+      v ? stToggle(v) : stClear();
+    } else if (id === "ht") fHt = v;
     else if (id === "hd") {
       const s = new Set(fHd.split(",").filter(Boolean));
       s.has(v) ? s.delete(v) : s.add(v);

@@ -761,7 +761,7 @@ function renderStats() {
             const only = v.stays.length && v.stays.every(x => x.y === yr);
             return q + doneIx(r, v).filter(i => (v.hd && v.hd[i] ? hikeDates(v.hd[i]).some(x => x.startsWith(yr)) : only)).length;
           }, 0),
-          "szlaków w tym roku"
+          "celów w tym roku"
         ],
         [favC ? cCnt[favC] : "–", favC ? "najczęściej: " + esc(cname(favC)) : "ulubiony kraj"],
         [
@@ -770,7 +770,7 @@ function renderStats() {
             const v = visits[r.id];
             return v ? a + liveN(r) - doneIx(r, v).length : a;
           }, 0),
-          "szlaków do zrobienia"
+          "celów do zrobienia"
         ],
         [planned, "w planach"]
       ];

@@ -601,7 +601,7 @@ function setMode(m) {
     so.value = "c";
   }
   $("lview").style.display = m === "s" ? "" : "none";
-  $("q").placeholder = tr(m === "s" ? "Szukaj szlaku, miejscowości, regionu…" : "Szukaj ośrodka, miejscowości, regionu…");
+  $("q").placeholder = tr(m === "s" ? "Szukaj miejsca lub celu" : "Szukaj ośrodka");
   buildCountrySelect();
   buildGroupSelect();
   showAll = autoAll();

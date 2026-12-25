@@ -45,7 +45,7 @@ const DS_EN = {
   "2cbe407409b5340a8a35266314043918b4f7526f":
     "Savognin in Graubünden, a family resort with wide runs and a view of Piz Mitgel. Calmer than the big names in the region.",
   "583dbc4651db7ebcc7875a11180b634ec108ba8a":
-    "Czarna Góra-Pec is a resort in the Czech Giant Mountains, near Pec pod Sněžkou and close to the Polish border. One of the larger resorts in this part of the Sudetes.",
+    "Černá Hora-Pec is a resort in the Czech Giant Mountains, near Pec pod Sněžkou and close to the Polish border. One of the larger resorts in this part of the Sudetes.",
   "c9f7bd1feef91e49dbdae4831ed347243b5dfa33":
     "Scuol-Motta Naluns in the Lower Engadine, above a spa town with hot springs. Lots of sun and views of the Rhaetian Alps.",
   "97e9df8fc8d999cf9e62628866e49af00598fba0":
@@ -84,7 +84,7 @@ const DS_EN = {
   "0f8835a2f4fdcb5d19a63c665a77e9e99f8aa42a":
     "Kotelnica Białczańska in Białka Tatrzańska, one of the more popular resorts below the Tatras. Good runs for beginners and families.",
   "e440360d8662ceeb6c358b6d5ad9f9614014a8a7":
-    "Veľká Rača on the border of Poland, Slovakia and the Czech Republic, in the Żywiec Beskids. A small resort with runs on both sides of the ridge.",
+    "Veľká Rača on the Slovak side of the border with Poland, near Oščadnica. Several linked slopes and a lift up towards the summit.",
   "c2efaa85c65b61e420ad763f405b3e66c8256cb8": "The Pilsko-Jontek complex in the Żywiec Beskids. A resort with runs below the summit of Pilsko.",
   "a12b471bc19ea23fb51bbf32dcc1c37acda7231d":
     "Kasprowy Wierch in the Tatras, reached by cable car from Kuźnice, with high-mountain-style descents. Conditions depend on the weather and the snow on the ridge.",
