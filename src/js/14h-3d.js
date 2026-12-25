@@ -1,7 +1,9 @@
 /* ---------- góry w 3D: mapa u góry każdego huba i ośrodka (m3Style, m3Fit; pmStart w 11f) i duże okno „3D” ----------
    Osobna mapa w oknie; po zamknięciu jest usuwana razem z pamięcią, więc zwykła mapa i start nic nie płacą. */
 const M3_ON = { "h-zakopane": { c: [20.0, 49.232], b: 180, z: 11.4, box: [19.72, 49.1, 20.28, 49.36] } };
-let M3 = null;
+let M3 = null,
+  M3BACK = null, // powrót ze strony szczytu do okna 3D (trvClose)
+  M3MIN = false; // karty zsunięte do paska z nazwą
 /* ustawienia dużego okna: wpis ręczny albo policzone z punktów huba */
 function m3Cfg(r) {
   if (M3_ON[r.id]) return M3_ON[r.id];
@@ -176,6 +178,8 @@ function m3Fit(map, L, pad) {
 /* kamera na punkt. easeTo nie podnosi środka na wysokość terenu (szczyt uciekał u góry z kadru), więc jedziemy sami, klatka po klatce, razem z wysokością;
    dotknięcie mapy przerywa jazdę. Na końcu poprawka, gdy wysokość wczytała się później */
 function m3Fly(map, ll, cam, pad, ms, ok) {
+  let n = 0,
+    t0 = 0;
   const no = (m3Fly.n = (m3Fly.n || 0) + 1),
     a = {
       c: map.getCenter(),
@@ -206,6 +210,7 @@ function m3Fly(map, ll, cam, pad, ms, ok) {
         padding: { top: m(a.d.top, b.d.top), bottom: m(a.d.bottom, b.d.bottom), left: 0, right: 0 }
       });
     },
+    slow = () => n > 8 && (performance.now() - t0) / n > 45 && map.getPixelRatio() > 1 && map.setPixelRatio(1), // telefon nie nadąża: mniej pikseli
     end = () => map.once("idle", () => no === m3Fly.n && ok() && Math.abs(map.getCenterElevation() - up2()) > 15 && put(1));
   map.stop();
   map.setCenterClampedToGround(false);
@@ -215,13 +220,14 @@ function m3Fly(map, ll, cam, pad, ms, ok) {
   };
   ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, free));
   if (!ms) return (put(1), end());
-  const t0 = performance.now(),
-    step = now => {
-      if (no !== m3Fly.n || !ok()) return;
-      const t = Math.max(0, Math.min(1, (now - t0) / ms)); // znacznik klatki bywa sprzed t0
-      put(t);
-      t < 1 ? requestAnimationFrame(step) : end();
-    };
+  t0 = performance.now();
+  const step = now => {
+    if (no !== m3Fly.n || !ok()) return;
+    n++;
+    const t = Math.max(0, Math.min(1, (now - t0) / ms)); // znacznik klatki bywa sprzed t0
+    put(t);
+    t < 1 ? requestAnimationFrame(step) : (slow(), end());
+  };
   requestAnimationFrame(step);
 }
 /* karta celu w oknie 3D: fakty, opis miejsca i oba przyciski (bez opinii: decyzja właściciela) */
@@ -267,9 +273,22 @@ async function m3Runs(r, D) {
   });
   const n = o => PSF.n[o.p.k] || 0,
     g = o => (n(o) || FAVR[o.p.k] ? 0 : pmNum(o.p) ? 1 : psName(o.p) ? 2 : 3);
-  return [...M.values()].sort(
-    (a, b) => g(a) - g(b) || (g(a) === 0 ? n(b) - n(a) : g(a) === 1 ? pmNum(a.p).localeCompare(pmNum(b.p), "pl", { numeric: true }) : 0) || b.l - a.l
+  const all = [...M.values()].sort(
+    (a, b) =>
+      g(a) - g(b) ||
+      (g(a) === 0
+        ? n(b) - n(a)
+        : g(a) === 1
+          ? pmNum(a.p).localeCompare(pmNum(b.p), "pl", { numeric: true })
+          : g(a) === 2
+            ? psName(a.p).localeCompare(psName(b.p), "pl", { numeric: true })
+            : 0) ||
+      b.l - a.l
   );
+  /* bez numeru i nazwy: tylko do dotknięcia na mapie, bez karty (chyba że ośrodek nie ma innych) */
+  const named = all.filter(o => g(o) < 3);
+  D.x = named.length ? all.slice(named.length) : [];
+  return named.length ? named : all;
 }
 function m3RunHtml(p) {
   const n = PSF.n[p.k] || 0;
@@ -288,14 +307,11 @@ function open3d(r, hi = null, back, route) {
         (await m3Runs(r, D)).map(o => ({
           k: o.p.q,
           line: o.c,
+          t: psTitle(o.p),
+          i: () => `<i class="prb" style="background:${PS_COL[o.p.c] || "#8a93a3"}"></i>`,
           html: () => m3RunHtml(o.p),
           act: s => {
             if (s === "fav") return psToggle(o.p.k);
-            PS_OPEN.add(r.id);
-            closeAccount();
-            if (curId !== r.id || LOW) openSheet(r.id);
-            else renderSheet();
-            setTimeout(() => $("favruns") && $("favruns").scrollIntoView({ block: "start" }), 250);
           }
         }))
     });
@@ -376,11 +392,30 @@ function m3Route(map, r, card, P, back) {
   sh.className = "m3rt";
   sh.hidden = true;
   card.append(sh);
-  const draw = () => {
+  let txt = "",
+    ln = 0;
+  /* linia po szlakach (14j), dolicza się po dodaniu punktu */
+  const line = async () => {
+      const no = ++ln;
+      txt = p.length > 1 && RT_NET[r.id] ? `<div class="m3rl">${tr("Szukam szlaków…")}</div>` : "";
+      const l = await rtLine(r, p).catch(() => null);
+      if (no !== ln || !map.getStyle()) return;
+      rtLineOn(map, l, pmTop(map));
+      if (!l) {
+        const e = sh.querySelector(".m3rl");
+        if (e) e.remove();
+        return;
+      }
+      rtLineTxt(l, t => {
+        const e = no === ln && sh.querySelector(".m3rl");
+        if (e) e.textContent = t;
+      });
+    },
+    draw = () => {
       mk.splice(0).forEach(m => m.remove());
       card.classList.toggle("rton", !!p.length);
       sh.hidden = !p.length;
-      if (!p.length) return (H = []);
+      if (!p.length) return (line(), (H = []));
       p.forEach((k, i) => {
         const e = document.createElement("div");
         e.className = "m3p rt";
@@ -388,9 +423,10 @@ function m3Route(map, r, card, P, back) {
         e.onclick = ev => (ev.stopPropagation(), held || set(p.filter((_, j) => j !== i)));
         if (find(k).ll) mk.push(new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map));
       });
+      line();
       const url = rtUrl(r, p),
         nm = p.map(k => (find(k).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
-      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button><button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button></div><div class="trss">${esc(nm.join(", "))}</div>${
+      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button><button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button></div><div class="trss">${esc(nm.join(", "))}</div>${txt}${
         p.length > 1
           ? rtActs(rtDoneable(r, p), r, { p }, true).replace(/ id="rt\w+"/g, "") +
             `<div class="rtvbtns">${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}<button type="button" class="btn" data-a="go">${tr("Zobacz trasę")}</button></div>`
@@ -469,7 +505,7 @@ async function m3Open(o) {
     ov = ovBox(),
     quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
   m3Drop();
-  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><div class="m3kt"><span class="m3kc" aria-live="polite"></span>${o.bar ? `<div class="m3kd"></div>` : ""}</div><div class="m3kl"></div></div><div class="mmat">${m3Src(W)}</div></div>`;
+  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><div class="m3kt"><button type="button" class="m3kc" aria-haspopup="true"></button>${o.bar ? `<div class="m3kd"></div>` : ""}</div><div class="m3kl"></div></div><div class="m3ls" hidden></div><div class="mmat">${m3Src(W)}</div></div>`;
   ov.classList.add("full");
   $("hmx").onclick = () => (o.back ? o.back() : closeAccount());
   const box = ov.querySelector(".m3map"),
@@ -500,7 +536,7 @@ async function m3Open(o) {
         0,
         L.findIndex(x => x.k === o.sel)
       ),
-      moved = false;
+      moved = !!o.cam;
     const at0 = o.sel != null && L[cur] && L[cur].k === o.sel ? L[cur].ll : null;
     m3Style(st, r.y);
     st.layers.forEach(l => {
@@ -514,6 +550,7 @@ async function m3Open(o) {
       bearing: cf.b,
       pitch: 60,
       maxPitch: 80,
+      ...(o.cam ? { center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p } : {}),
       minZoom: o.own ? 6 : 9,
       maxZoom: 15,
       maxBounds: cf.box,
@@ -541,8 +578,8 @@ async function m3Open(o) {
       mark = fly => {
         const x = L[cur];
         if (!x) return;
-        kb.querySelector(".m3kc").textContent = `${cur + 1} ${tr("z")} ${L.length}`;
-        [...kl.children].forEach((c, i) => c.classList.toggle("on", i === cur));
+        kb.querySelector(".m3kc").innerHTML =
+          `${cur + 1} ${tr("z")} ${L.length}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>`;
         if (x.line) {
           if (map.getSource("sel"))
             map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.line } });
@@ -616,11 +653,8 @@ async function m3Open(o) {
         if (kl._skip > Date.now()) return;
         clearTimeout(t);
         t = setTimeout(() => {
-          const x0 = kl.children[0].offsetLeft,
-            i = [...kl.children].reduce(
-              (b, c, k) => (Math.abs(c.offsetLeft - x0 - kl.scrollLeft) < Math.abs(kl.children[b].offsetLeft - x0 - kl.scrollLeft) ? k : b),
-              0
-            );
+          const step = L.length > 1 ? kl.children[1].offsetLeft - kl.children[0].offsetLeft : 1,
+            i = Math.max(0, Math.min(L.length - 1, Math.round(kl.scrollLeft / step)));
           if (ok() && i !== cur) go(i);
         }, 90);
       });
@@ -629,6 +663,10 @@ async function m3Open(o) {
           c = e.target.closest(".m3kk");
         if (!c) return;
         const i = [...kl.children].indexOf(c);
+        if (kl._drag > Date.now()) return;
+        if (M3MIN) return (min(false), i !== cur && go(i, true));
+        if (b && b.dataset.s === "all") return list(true);
+        if (b && b.dataset.s === "go") return away(i);
         if (!b) return i !== cur || !moved ? go(i, i !== cur) : 0;
         L[i].act(b.dataset.s);
         if (!ok()) return;
@@ -637,6 +675,60 @@ async function m3Open(o) {
         o.bar && i === cur ? mark(false) : bar();
       };
     }
+    /* zsuwanie kart: w dół zostaje sam pasek z nazwą, w górę albo dotknięcie wraca */
+    const min = v => {
+      M3MIN = v;
+      kb.classList.toggle("min", v);
+    };
+    min(M3MIN);
+    {
+      let y0 = null,
+        x0 = 0;
+      kl.addEventListener("pointerdown", e => ((y0 = e.clientY), (x0 = e.clientX)));
+      kl.addEventListener("pointercancel", () => (y0 = null)); // przesuwanie w bok przejmuje przeglądarka
+      kl.addEventListener("pointerup", e => {
+        const d = y0 === null ? 0 : e.clientY - y0;
+        y0 = null;
+        if (Math.abs(d) < 30 || Math.abs(d) < Math.abs(e.clientX - x0)) return;
+        kl._drag = Date.now() + 300;
+        min(d > 0);
+      });
+    }
+    /* spis kart pod licznikiem */
+    const ls = ov.querySelector(".m3ls"),
+      list = v => {
+        ls.hidden = !v;
+        if (!v) return (ls.innerHTML = "");
+        ls.innerHTML = `<div class="m3lh"><b>${esc(o.t)}</b><button type="button" class="btn" data-i="x" aria-label="${tr("Zamknij")}">✕</button></div><div class="m3ll">${L.map((x, i) => `<button type="button" data-i="${i}"${i === cur ? ' class="on" aria-current="true"' : ""}>${x.no != null ? `<em>${esc(x.no)}</em>` : x.i ? x.i() : ""}<span>${esc(x.t || x.n)}</span></button>`).join("")}</div>`;
+        const on = ls.querySelector(".on");
+        if (on) ls.lastChild.scrollTop = on.offsetTop - ls.lastChild.offsetTop - 90;
+      };
+    kb.querySelector(".m3kc").onclick = () => list(true);
+    ls.onclick = e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      list(false);
+      if (b.dataset.i !== "x") go(+b.dataset.i, true);
+    };
+    /* nazwa na karcie otwiera stronę szczytu; „wstecz” wraca do tej karty i tego widoku, a pod oknem zostaje to, co było */
+    const away = i => {
+      const c = map.getCenter(),
+        cam = { c: [c.lng, c.lat], z: map.getZoom(), b: map.getBearing(), p: map.getPitch(), e: map.getCenterElevation(), d: map.getPadding() },
+        was = curId && !LOW ? { id: curId, trv: TRV } : null,
+        md = MODE;
+      L[i].act("go");
+      M3BACK = () => {
+        M3BACK = null;
+        TRV = null;
+        if (MODE !== md) return closeSheet();
+        if (was) {
+          if (curId !== was.id) openSheet(was.id);
+          TRV = was.trv;
+          renderSheet();
+        } else closeSheet();
+        m3Open({ ...o, sel: L[i].k, cam });
+      };
+    };
     /* pasek obok licznika (wybór dnia) i numery już zaplanowanych celów */
     const mk = [],
       bar = () => {
@@ -672,6 +764,10 @@ async function m3Open(o) {
       bar();
       fit();
       map.once("idle", fit);
+      if (o.cam) {
+        map.setCenterClampedToGround(false);
+        map.jumpTo({ center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p, elevation: o.cam.e, padding: o.cam.d });
+      }
       if (ME && Math.abs(ME.x - r.x) < 1 && Math.abs(ME.y - r.y) < 0.7) {
         const e = document.createElement("div");
         e.className = "medot";
@@ -695,8 +791,12 @@ async function m3Open(o) {
                 { layers: ["no", "nm", "pf", "pr"].filter(l => map.getLayer(l)) }
               )
               .find(f => f.properties.q),
-            i = f ? L.findIndex(x => x.k === f.properties.q) : -1;
-          if (i >= 0) go(i, true);
+            i = f ? L.findIndex(x => x.k === f.properties.q) : -1,
+            x = f && i < 0 && D.x.find(x => x.p.q === f.properties.q);
+          if (i >= 0) return go(i, true);
+          if (!x) return;
+          map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.c } });
+          kb.querySelector(".m3kc").innerHTML = `<i class="prb" style="background:${PS_COL[x.p.c] || "#8a93a3"}"></i>${tr("Trasa bez numeru i nazwy")}`;
         });
         return;
       }
@@ -704,9 +804,10 @@ async function m3Open(o) {
         pmSummerNet(map, D);
         L.forEach((x, i) => pins.push(pin(x, i)));
       } else pmSummer(map, r, D);
+      if (o.ready) o.ready(map, ok);
       if (D.tr) pmLate(map, D, ok);
       else near(cur);
-      mark(!!at0);
+      mark(!!at0 && !o.cam);
       if (o.own || !map.getSource("pt")) return;
       put();
       if (o.route) RB = m3Route(map, r, box.parentNode, o.route, o.back);
@@ -839,6 +940,10 @@ function route3d(r, t, back) {
     r,
     own: true,
     back,
+    ready: (map, ok) =>
+      rtLine(r, t.p)
+        .then(l => l && ok() && rtLineOn(map, l, pmTop(map)))
+        .catch(() => {}),
     cards: () =>
       L.map(({ q, no, i }) => {
         const g = !q.start && q.i != null && r.hikes[q.i];

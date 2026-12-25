@@ -43,6 +43,7 @@ function openSheet1(id) {
   mapRefresh();
 }
 function closeSheet() {
+  M3BACK = null;
   const was = !!curId;
   if (LOW) lowHide();
   LWFROM = false;
@@ -1213,6 +1214,7 @@ function trvOpen(id, i) {
   if (sh) sh.scrollTop = 0;
 }
 function trvClose() {
+  if (M3BACK) return M3BACK(); // strona otwarta z karty w oknie 3D: z powrotem do tej samej karty
   const b = TRV ? TRV.back : 0;
   TRV = null;
   renderSheet();

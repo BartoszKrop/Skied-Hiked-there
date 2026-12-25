@@ -320,7 +320,19 @@ function trDraw() {
   }
   const C = TR ? TR.p.map(k => (rtFind(TR.r, k) || {}).ll).filter(Boolean) : [],
     F = C.map((c, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: c } }));
-  ["tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
+  const T = TR,
+    P = TR && TR.p.join();
+  Promise.resolve(TR ? rtLine(TR.r, TR.p) : null)
+    .then(l => {
+      if (T !== TR || (TR && TR.p.join() !== P)) return;
+      rtLineOn(ML, l, "tr-p");
+      rtLineTxt(l, s => {
+        const e = T === TR && TR && TR.p.join() === P && document.querySelector("#trsh .trss");
+        if (e) e.dataset.km = s;
+      });
+    })
+    .catch(() => {});
+  ["rl-c", "rl-l", "tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
   tnLoad();
   ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
