@@ -427,5 +427,6 @@ function mapSearch() {
 }
 $("msbtn").onclick = mapSearch;
 $("mebtn").onclick = meLocate;
+meInit();
 $("mall").onclick = () => mapInit.all();
 reopenSettings();

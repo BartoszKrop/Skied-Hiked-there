@@ -309,12 +309,13 @@ async function obrOdcisk(r) {
 async function obrBtn(r, v) {
   const add = $("saddstay");
   if (!add || MODE !== "w" || RO || !v || v.s !== "v") return;
-  if (!(await odcGet(r)) || !add.isConnected || $("sobr")) return;
+  const od = await odcGet(r);
+  if ((!od && !o3ok()) || !add.isConnected || $("sobr")) return;
   const b = document.createElement("button");
   b.id = "sobr";
   b.className = "btn sm";
   b.type = "button";
   b.innerHTML = `${IC.ext}<span>${tr("Udostępnij")}</span>`;
-  b.onclick = () => openShare("odcisk", r);
+  b.onclick = () => (o3ok() ? openShare("m3", { r }) : openShare("odcisk", r));
   add.before(b);
 }

@@ -19,9 +19,9 @@ function skiPass(r, v) {
   const summer = MODE === "s" && !RO && !sh.classList.contains("trv");
   sh.classList.toggle("cl", summer || (!on && MODE === "w" && !RO));
   sh.classList.toggle("sm", summer);
-  sh.classList.toggle("pl", !on && !RO && !sh.classList.contains("trv"));
+  sh.classList.toggle("pl", !on && !RO);
   if (!on) {
-    if (sh.classList.contains("pl")) placeCard(r, v);
+    if (sh.classList.contains("pl") && !sh.classList.contains("trv")) placeCard(r, v);
     return;
   }
   if (SPID !== r.id) {

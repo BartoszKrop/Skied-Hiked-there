@@ -4,7 +4,7 @@ let LOW = false /* otwarta niska karta (curId ustawione, #sheet schowany) */,
   LOWH = null; /* indeks punktu huba (lato, z bliska) albo null = całe miejsce */
 /* stuknięcie w punkt mapy; gdy pełna karta już stoi obok mapy (komputer), podmienia jej treść */
 function mapOpen(id, hi = null) {
-  if (ME) meClose();
+  if (MEP) meClose();
   if (OUTF && OUTF.out && outAt(id)) return;
   if (!byId[id]) return;
   if (curId && !LOW) return hi === null ? openSheet1(id) : goHike(id, hi, true);
@@ -425,7 +425,7 @@ function miniDrop() {
   if (MINI && MINI.map) MINI.map.remove();
   MINI = null;
 }
-function placeMap(r) {
+function placeMap(r, hi = null) {
   const key = [r.id, MODE, document.body.classList.contains("light"), LANG].join("|");
   if (!MINI || MINI.key !== key) {
     miniDrop();
@@ -435,14 +435,26 @@ function placeMap(r) {
     el.className = "minimap";
     el.setAttribute("aria-label", tr("Otwórz mapę"));
     el.innerHTML = `<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
-    el.onclick = () => (MODE === "w" || !byId[curId].hikes.some(onMap) ? openPlaceMap(byId[curId]) : openHubMap(byId[curId]));
+    el.onclick = () => {
+      const r = byId[curId];
+      if (window.WebGL2RenderingContext && (MODE === "w" || m3Cfg(r))) return open3d(r, TRV && TRV.id === r.id ? TRV.i : null);
+      MODE === "w" || !r.hikes.some(onMap) ? openPlaceMap(r) : openHubMap(r);
+    };
+    M.hi = hi;
     MINI = M;
     /* pobieranie rusza od razu, rysowanie dopiero po animacji karty */
     mlLoad().catch(() => {});
     hkStyleLoad().catch(() => {});
     /* dopiero po wjechaniu karty, żeby animacja była płynna */
     setTimeout(() => MINI === M && pmStart(M, el.firstChild, false), 300);
-  } else pmMarks();
+  } else {
+    pmMarks();
+    if (MINI.hi !== hi) {
+      MINI.hi = hi;
+      const M = MINI;
+      if (M.fit) setTimeout(() => M.fit(900), 60);
+    }
+  }
   requestAnimationFrame(() => MINI && MINI.map && MINI.map.resize());
   return MINI.el;
 }
@@ -460,7 +472,7 @@ async function pmStart(M, box, live) {
     });
     /* teren 3D; bez WebGL2, przy oszczędzaniu danych i w większej mapie zostaje płaska */
     const d3 = !live && window.WebGL2RenderingContext && !(navigator.connection || {}).saveData,
-      pad = { top: 62, bottom: 50, left: 36, right: 36 };
+      pad = { top: 66, bottom: 112, left: 34, right: 34 };
     const dir = d3 && (MODE === "w" ? D.up : m3Dir(M.r));
     if (d3) m3Style(st, M.r.y, 1.5);
     const map = (M.map = new maplibregl.Map({
@@ -485,9 +497,29 @@ async function pmStart(M, box, live) {
       if (D.tr) pmLate(map, D, () => (live ? pmBig : MINI) === M);
       pmMarks();
       if (d3) {
-        const fit = () => MINI === M && m3Fit(map, D.p, pad);
-        fit();
-        map.once("idle", fit); // wysokości są znane dopiero po wczytaniu terenu
+        /* cały obszar w kadrze (M.cam), a na stronie szczytu przelot do niego i z powrotem */
+        M.fit = ms => {
+          if (MINI !== M || !M.cam) return;
+          const h = M.hi != null && M.r.hikes[M.hi],
+            t = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms;
+          if (M.pin) M.pin.remove();
+          M.pin = null;
+          if (!h || !h.ll) return m3Fly(map, M.cam.ll, M.cam, {}, t, () => MINI === M && M.hi == null);
+          const e = document.createElement("div");
+          e.className = "m3p on nolab";
+          e.innerHTML = "<i></i>";
+          M.pin = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(h.ll).addTo(map);
+          m3Fly(map, h.ll, { zoom: 12.2, pitch: 60 }, { top: 80, bottom: 90 }, t, () => MINI === M && M.hi != null);
+        };
+        m3Fit(map, D.p, pad);
+        /* wysokości są znane dopiero po wczytaniu terenu */
+        map.once("idle", () => {
+          if (MINI !== M) return;
+          m3Fit(map, D.p, pad);
+          const c = map.getCenter();
+          M.cam = { ll: [c.lng, c.lat], zoom: map.getZoom(), pitch: map.getPitch(), elev: map.getCenterElevation() };
+          if (M.hi != null) M.fit(1000);
+        });
       }
     });
   } catch (e) {
@@ -699,10 +731,14 @@ function pmPts(r) {
       })
   };
 }
-function pmSummer(map, r, D) {
+/* sieć szlaków w kolorach znaków */
+function pmSummerNet(map, D) {
   map.addSource("tn", { type: "geojson", data: { type: "FeatureCollection", features: D.f }, tolerance: 0.8 });
   pmLine(map, "tc", "tn", "#ffffff", pmW(1.6, 5), null, { "line-opacity": 0.7 });
   pmLine(map, "tr", "tn", ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], pmW(0.8, 3));
+}
+function pmSummer(map, r, D) {
+  pmSummerNet(map, D);
   const P = pmPts(r);
   if (!P.features.length) return pmDot(map, r);
   map.addSource("pt", { type: "geojson", data: P });
@@ -809,18 +845,33 @@ function placeCard(r, v) {
   bar.append(back, $("hgear"));
   hero.querySelector(".hbtns").remove();
   top.append(placeMap(r));
-  const b3 = m3Btn(r);
-  if (b3) top.append(b3);
   if (q(".snav")) top.append(q(".snav"));
   sh.prepend(bar, top); // pasek „wstecz” i menu zostaje u góry przy przewijaniu
-  /* nazwa, jedna linia faktów i ocena */
-  meta.innerHTML = `<span>${placeSum(r, true)}</span>${placeRate(r)}`;
-  if (pill) meta.append(pill);
-  fitName(hero.querySelector("h2"));
+  const b3 = m3Btn(r);
+  if (b3) top.append(b3);
+  /* nazwa na obrazie gór */
+  const nm = document.createElement("div"),
+    h2 = hero.querySelector("h2");
+  nm.className = "phn";
+  if (pill) pill.remove();
+  nm.append(h2);
+  nm.insertAdjacentHTML(
+    "beforeend",
+    `<div>${[
+      r.c
+        .split(",")
+        .map(c => esc(tr(cname(c))))
+        .join(", "),
+      pill && esc(pill.textContent)
+    ]
+      .filter(Boolean)
+      .join(" · ")}</div>`
+  );
+  top.append(nm);
+  fitName(h2);
   let desc = hero.nextElementSibling;
   if (desc && !desc.classList.length) {
-    desc.className = "smdesc";
-    desc.onclick = () => desc.classList.toggle("open");
+    desc.className = "smdesc open";
   } else desc = null;
   /* liczby są już w linii faktów, zostaje podział trudności */
   tiles.querySelectorAll(".tile:not(.dbt),.pst").forEach(t => t.remove());
@@ -848,23 +899,216 @@ function placeCard(r, v) {
   }
   /* byłeś: najpierw Twoje wizyty; nie byłeś: najpierw to, co pomaga zdecydować */
   const visit = [sect("#saddstay"), rate, note, q(":scope>.rcat")],
-    facts = [desc, tiles.isConnected ? tiles : null, wx],
+    about = phAbout(desc, tiles.isConnected ? tiles : null, wx),
     who = q("#opfr"),
     act = [q("#sstat") || q(".two"), q(".frwant"), q(".outq")],
     fav = q("#favruns"),
     ops = sect("#opsec"),
     hikes = q(".hks");
-  const order = W
-    ? been
-      ? [...act, ...visit, fav, who, ops, ...facts]
-      : [...act, who, ops, ...facts, fav, ...visit]
-    : been
-      ? [...act, ...visit, ...facts, who, hikes, ops]
-      : [...act, who, ops, ...facts, hikes, ...visit];
+  /* fakty i głos kogoś, kto był; dalej: byłeś = Twoje wizyty, nie byłeś = opinie i opis */
+  const fx = phFacts(placeFacts(r)),
+    lead = phLead();
+  hero.remove();
+  const order = been ? [...act, fx, lead, ...visit, about, W ? fav : hikes, who, ops] : [...act, fx, lead, about, W ? fav : hikes, who, ops, ...visit];
   order.filter(Boolean).forEach(e => close.before(e));
   if (link) close.before(link);
   if (row && row !== link) row.remove();
   obrBtn(r, v);
+  phBody(sh, top, [
+    ["Opinie", ops || who],
+    ["O miejscu", about],
+    [W ? "Trasy" : "Cele", W ? fav : hikes],
+    ["Moje", been ? visit.find(Boolean) : null]
+  ]);
+  phLeadFill(r);
+}
+/* ---------- wspólny układ strony ośrodka, miejsca i szczytu: góry w 3D zostają pod spodem, treść na nie wjeżdża ---------- */
+const phEl = (c, html = "") => {
+    const d = document.createElement("div");
+    d.className = c;
+    d.innerHTML = html;
+    return d;
+  },
+  phLead = () => phEl("phq"),
+  phFacts = L => (L.length ? phEl("phf", L.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")) : null);
+function phAbout(desc, ...x) {
+  const L = [desc, ...x].filter(Boolean);
+  if (!L.length) return null;
+  const d = phEl("sect pha", desc ? `<div class="sh"><b>${tr("O miejscu")}</b></div>` : "");
+  d.append(...L);
+  return d;
+}
+/* do czterech liczb; bez danych = bez pola */
+function placeFacts(r) {
+  const W = MODE === "w",
+    q = W || rateOn() ? rateOf(r.id) : null,
+    L = [],
+    fr = friendsAt(r.id).length;
+  if (W && r.k) L.push([Math.round(r.k) + " km", tr("tras")]);
+  if (W && r.e) L.push([r.e + " m", tr("najwyżej")]);
+  if (!W) {
+    const n = liveN(r),
+      d = doneIx(r, visits[r.id]).length;
+    L.push([d ? d + " " + tr("z") + " " + n : n, tr(d ? "celów za Tobą" : plur(n, "cel", "cele", "celów"))]);
+    const m = Math.max(0, ...r.hikes.filter(h => !h.del).map(h => +hikeNameHgt(h) || 0));
+    if (m) L.push([m + " m", tr("najwyżej")]);
+  }
+  if (q && q.n) L.push([`★ ${fmtAvg(q.a)}`, nRat(q.n)]);
+  if (fr) L.push([fr, tr(plur(fr, "znajomy", "znajomych", "znajomych"))]);
+  return L.slice(0, 4);
+}
+/* najlepszy głos: najpierw znajomy z tekstem, potem najbardziej lubiana opinia */
+function phVoice(r) {
+  const cut = t => (t.length > 170 ? t.slice(0, 168).replace(/\s+\S*$/, "") + "…" : t),
+    X = [];
+  if (TRV && TRV.id === r.id) {
+    const o = hikeOps(r, TRV.i);
+    o.fr.forEach(x => X.push({ u: x.u, st: x.st, t: x.hn, o: x.ord + 1e6 }));
+    o.ot.forEach(x => X.push({ u: x.u, st: x.st, t: x.hn, o: x.ord }));
+  } else {
+    friendsAt(r.id).forEach(x => {
+      const t = (x.e.n || "").trim();
+      if (t) X.push({ u: x.u, st: x.e.r, t, o: 1e6 });
+      if (MODE === "s")
+        Object.keys(x.e.hn || {}).forEach(i => {
+          const h = r.hikes[i],
+            n = (x.e.hn[i] || "").trim();
+          if (h && !h.del && n && x.e.done && x.e.done[i]) X.push({ u: x.u, st: (x.e.hr || {})[i], t: n, w: hkShort(h), o: 1e6 - 1 });
+        });
+    });
+    const fl = frLow();
+    if (MODE === "w" || rateOn())
+      ((OPN[opKey(r.id)] || {}).list || []).forEach(x => {
+        const t = String(x.note || "").trim();
+        if (t && x.author !== store.uid && !fl.includes(String(x.username || "").toLowerCase())) X.push({ u: x.username, st: x.rating, t, o: opOrd(x) });
+      });
+    else
+      ((HOP[r.id] || {}).list || []).forEach(x => {
+        const t = String(x.note || "").trim(),
+          h = r.hikes[+x.hike];
+        if (t && h && !h.del && x.author !== store.uid && !fl.includes(String(x.username || "").toLowerCase()))
+          X.push({ u: x.username, st: +x.rating, t, w: hkShort(h), o: opOrd(x) });
+      });
+  }
+  X.sort((a, b) => b.o - a.o);
+  return X[0] && { ...X[0], t: cut(X[0].t) };
+}
+function phLeadFill(r) {
+  const b = document.querySelector("#sheet .phq");
+  if (!b) return;
+  const x = phVoice(r);
+  b.hidden = !x;
+  if (!x) return;
+  b.innerHTML = `<i aria-hidden="true">${esc((x.u || "?").charAt(0).toUpperCase())}</i><div><p>„${esc(x.t)}”</p><small>${x.u ? `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>` : tr("Anonim")}${x.w ? ", " + esc(x.w) : ""}${x.st ? ` <span class="phs">${"★".repeat(x.st)}</span>` : ""}</small></div>`;
+}
+/* treść w jednym pudełku nad obrazem i przyciski do części strony (zostają u góry przy przewijaniu) */
+function phBody(sh, top, tabs) {
+  const b = phEl("phb"),
+    T = tabs.filter(t => t[1] && t[1].isConnected);
+  while (top.nextSibling) b.append(top.nextSibling);
+  /* tło pod paskiem dopiero, gdy treść wjedzie na samą górę */
+  sh.onscroll = () => sh.classList.toggle("stk", !!top.isConnected && sh.scrollTop > top.offsetHeight - 40);
+  setTimeout(sh.onscroll, 0);
+  sh.append(b);
+  if (T.length < 2) return;
+  const n = phEl("pht");
+  n.setAttribute("role", "navigation");
+  T.forEach(([l, el]) => {
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = tr(l);
+    x.onclick = () => {
+      const y = el.getBoundingClientRect().top - sh.getBoundingClientRect().top + sh.scrollTop - n.offsetHeight - 40;
+      sh.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    n.append(x);
+  });
+  b.prepend(n);
+}
+/* strona szczytu w tym samym układzie: mapa miejsca podjeżdża do niego */
+function trvCard(r, i) {
+  const sh = $("sheet"),
+    h = r.hikes[i],
+    q = s => sh.querySelector(s),
+    bar = q(".trvbar"),
+    head = q(".trvh"),
+    hk = q(".trvb"),
+    T = trasa(r, h),
+    hg = hikeNameHgt(h),
+    rt = (RATEH[r.id] || {})[i],
+    top = phEl("phero trvk"),
+    nm = phEl(
+      "phn",
+      `<h2>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</h2><div>${esc(r.n.replace(/\s*\([^)]*\)/g, "").trim())}${h.sk ? " · " + esc(h.sk) : ""}</div>`
+    ),
+    back = bar.querySelector(".trvback"),
+    gear = q(".trvpills .hkgear"),
+    pb = phEl("phbar trvk"),
+    st = phEl("phst"),
+    set = (e, t) => {
+      e.className =
+        "tick" + (e.classList.contains("plan") ? " plan" : "") + (e.classList.contains("on") ? " on" : "") + (e.classList.contains("pon") ? " pon" : "");
+      e.innerHTML = (e.classList.contains("plan") ? IC.plan : CHK) + tr(t);
+      st.append(e);
+    };
+  back.className = "hclose";
+  back.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  back.setAttribute("aria-label", tr("Wróć") + ": " + r.n);
+  pb.append(back);
+  if (gear) {
+    gear.className = "hgear hkgear";
+    pb.append(gear);
+  }
+  top.append(placeMap(r, h.ll ? i : null), nm);
+  const b3 = h.ll && m3Btn(r, i);
+  if (b3) top.append(b3);
+  const tk = [...hk.querySelectorAll(".tk2 .tick")];
+  if (tk[0]) set(tk[0], "Byłem");
+  if (tk[1]) set(tk[1], "Planuję");
+  const pie = hk.querySelector(".hkpie");
+  if (pie) st.append(pie);
+  const fx = phFacts(
+      [
+        h.t && [esc(h.t), tr("czas")],
+        h.d && [esc(tr(h.d)), tr("trudność")],
+        hg && [hg + " m", tr("wysokość")],
+        rt && rt.n && [`★ ${fmtAvg(rt.a)}`, nRat(rt.n)],
+        T && [String(T.km).replace(".", ",") + " km", tr("długość")],
+        T && ["↑ " + T.up + " m", tr("podejście")]
+      ]
+        .filter(Boolean)
+        .slice(0, 4)
+    ),
+    lead = phLead(),
+    o = hk.querySelector(".hkd"),
+    about = phAbout(o, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt")) : null),
+    sec = hk.querySelectorAll(".trvsec");
+  if (o) o.className = "smdesc open";
+  const hb = hk.querySelector(".hb"),
+    mine = hk.classList.contains("done");
+  /* sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
+  hb.prepend(...[st, fx, lead, ...(mine ? [sec[0], about] : [about, sec[0]])].filter(Boolean));
+  head.remove();
+  if (mine && h.ll && o3ok()) {
+    const b = document.createElement("button"),
+      p = hk.querySelector(".trvpills");
+    b.type = "button";
+    b.innerHTML = IC.img + " " + tr("Obraz 9:16");
+    b.onclick = () => openShare("m3", { r, i });
+    if (p) p.append(b);
+  }
+  const mw = q(".trvmapw");
+  if (mw) mw.remove();
+  sh.prepend(pb, top);
+  phBody(sh, top, [
+    ["Opinie", sec[1]],
+    ["O miejscu", about],
+    ["Moje", mine ? sec[0] : null],
+    ["W pobliżu", q(".trvoth")]
+  ]);
+  sh.querySelectorAll(":scope>.phb>:not(.trvk):not(.pht)").forEach(e => (e.hidden = true));
+  q(".phb").classList.add("trvk");
+  phLeadFill(r);
 }
 /* zima: pasek trudności z procentami (km tras z OpenSkiMap) */
 function pisteBar(r) {

@@ -274,6 +274,7 @@ function paintOpinions(id) {
   const f = $("opfr");
   if (f) f.innerHTML = friendsHtml(id);
   b.innerHTML = opinionsHtml(id);
+  phLeadFill(byId[id]);
   bindOpinions(id);
 }
 async function loadOpinions(id) {

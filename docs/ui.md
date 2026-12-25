@@ -135,3 +135,4 @@
 - **Słowa**: Zakopane = „miejsce”, Rysy = „cel”, trasa złożona z celów = „trasa” (ma „punkty”). „Wyjścia” zostają.
 - **Okna** (25.12): strona (ośrodek, wyjazd, profil osoby, powiadomienia, ustawienia) = strzałka z lewej; wysuwane okno = ✕ z prawej; pytanie = dwa przyciski.
 - **Ustawienia** (`setPages`, `setGo`, `SETP` w `10g`): lista wierszy z aktualną wartością, każdy otwiera stronę (look, lang, map, acc, data, help, adm). „Wstecz” ze strony wraca do listy.
+- Obrazy 9:16 w 3D (`14i-obraz3d.js`): `m3` = ośrodek („Udostępnij” przy wizytach) albo zaliczony cel („Obraz 9:16” na stronie szczytu), `rok3` = ostatni rok z danymi, zima i lato razem (Staty → Udostępnij → 3D). Mapa rysuje się raz poza ekranem (`o3Shot`) i znika; zawsze jasny teren; podpis źródeł na obrazie jest wymagany.

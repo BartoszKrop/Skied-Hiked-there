@@ -690,6 +690,18 @@ function shareCanvas(kind, per, tall) {
   c.textAlign = "left";
   return cv;
 }
+/* zakładki nad obrazem: te same dane, inny rysunek */
+const SHTAB = [
+  [
+    ["gory", "Góry"],
+    ["rok3", "3D"],
+    ["period", "Mapa"]
+  ],
+  [
+    ["m3", "3D"],
+    ["odcisk", "Trasy"]
+  ]
+];
 /* kind: "gory" i "period" (Staty, ten sam sezon jako góry albo mapa), "odcisk" (per = ośrodek) */
 async function openShare(kind, per) {
   const no = (openShare.no = (openShare.no || 0) + 1);
@@ -722,20 +734,33 @@ async function openShare(kind, per) {
     ov.style.display = "flex";
     await loadGeo();
   }
-  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip }[kind],
-    cv = own ? await own(per) : shareCanvas(kind, per, true);
+  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip, m3: obrM3, rok3: () => obrRok3() }[kind];
+  let cv = null;
+  if (kind === "m3" || kind === "rok3") {
+    ov.innerHTML = `<div class="shwait" role="status"><span class="shsp"></span>${tr("Rysuję góry…")}</div>`;
+    ov.style.display = "flex";
+    ov.onclick = shut;
+    try {
+      cv = await own(per);
+    } catch (e) {}
+    if (no !== openShare.no) return;
+    if (!cv) {
+      toast(tr("Nie udało się wczytać gór w 3D"));
+      /* zamiast pustego okna zwykły obraz, jeśli jest */
+      if (kind === "rok3") return openShare("gory", per);
+      return per.i == null && (await odcGet(per.r)) ? openShare("odcisk", per.r) : shut();
+    }
+  } else cv = own ? await own(per) : shareCanvas(kind, per, true);
   if (!cv || no !== openShare.no) return;
   ov.innerHTML = "";
-  if (kind === "gory" || kind === "period") {
+  const gr = SHTAB.find(g => g.some(x => x[0] === kind)),
+    tabs = gr && o3ok() && !(kind === "m3" && per.i != null) ? gr : gr && gr !== SHTAB[1] ? gr.filter(x => x[0] !== "rok3") : null;
+  if (tabs && !RO) {
     const sg = document.createElement("div");
     sg.className = "seg big";
-    sg.innerHTML = [
-      ["gory", "Góry"],
-      ["period", "Mapa"]
-    ]
-      .map(([k, l]) => `<button type="button" class="${k === kind ? "on" : ""}" aria-pressed="${k === kind}">${l}</button>`)
-      .join("");
-    [...sg.children].forEach((b, i) => (b.onclick = () => (i ? kind !== "period" : kind !== "gory") && openShare(i ? "period" : "gory", per)));
+    sg.innerHTML = tabs.map(([k, l]) => `<button type="button" class="${k === kind ? "on" : ""}" aria-pressed="${k === kind}">${tr(l)}</button>`).join("");
+    const rr = kind === "m3" ? per.r : per;
+    [...sg.children].forEach((b, i) => (b.onclick = () => tabs[i][0] !== kind && openShare(tabs[i][0], tabs[i][0] === "m3" ? { r: rr } : rr)));
     ov.append(sg);
   }
   ov.append(cv);
@@ -748,7 +773,24 @@ async function openShare(kind, per) {
   msg.className = "small";
   sv.onclick = () =>
     cv.toBlob(
-      b => saveBlob("mountained-" + (kind === "trip" ? "wyjazd" : kind === "odcisk" ? "osrodek" : kind === "gory" ? "sezon" : kind) + "-9x16.png", b, msg),
+      b =>
+        saveBlob(
+          "mountained-" +
+            (kind === "trip"
+              ? "wyjazd"
+              : kind === "odcisk"
+                ? "osrodek"
+                : kind === "m3"
+                  ? "gory-3d"
+                  : kind === "rok3"
+                    ? "rok-3d"
+                    : kind === "gory"
+                      ? "sezon"
+                      : kind) +
+            "-9x16.png",
+          b,
+          msg
+        ),
       "image/png"
     );
   sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("mountained-" + kind + "-4x5.png", b, msg), "image/png");

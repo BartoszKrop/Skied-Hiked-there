@@ -1,20 +1,72 @@
-/* === „Gdzie jestem”: położenie tylko po dotknięciu, liczone na urządzeniu, nigdzie nie wysyłane ani nie zapisywane ===
-   zima: ośrodek w pobliżu i „Dopisz dzisiejszy dzień”; lato: najbliższe cele z oboma przyciskami */
-let ME = null; // {x, y} ostatnie położenie, tylko w pamięci
+/* === „Gdzie jestem”: położenie liczone na urządzeniu, nigdzie nie wysyłane ani nie zapisywane ===
+   Kropka: widoczna na mapie zawsze, gdy przeglądarka ma już zgodę (`meWatch`); bez zgody pyta dopiero dotknięcie celownika.
+   Panel po dotknięciu celownika: zimą ośrodek w pobliżu i „Dopisz dzisiejszy dzień”, latem najbliższe cele z oboma przyciskami */
+let ME = null, // {x, y} ostatnie położenie, tylko w pamięci
+  MEP = false, // panel otwarty
+  MEW = null; // watchPosition
 const ME_R = 8; // km: tyle od punktu ośrodka może mieć ktoś, kto na nim jest
+const mePos = p => {
+  const o = ME;
+  ME = { x: p.coords.longitude, y: p.coords.latitude };
+  if (!o || !meMark.m || km2(o, ME) > 0.008) meMark();
+  if (MEP && o && km2(o, ME) > 0.25) mePanel();
+};
+/* śledzenie tylko, gdy widać mapę: w tle i na innych ekranach GPS stoi */
+function meWatch() {
+  const on = meWatch.ok && !document.hidden && (show._t === "mapa" || !show._t);
+  if (on && MEW === null) {
+    MEW = navigator.geolocation.watchPosition(
+      mePos,
+      e => {
+        if (e.code !== 1) return;
+        meWatch.ok = false;
+        meWatch();
+        if (MEP) meClose();
+        ME = null;
+        meMark();
+      },
+      { enableHighAccuracy: true, maximumAge: 15000 }
+    );
+  } else if (!on && MEW !== null) {
+    navigator.geolocation.clearWatch(MEW);
+    MEW = null;
+  }
+}
+/* start: bez pytania o zgodę, tylko gdy już jest */
+async function meInit() {
+  try {
+    const q = await navigator.permissions.query({ name: "geolocation" }),
+      f = () => {
+        meWatch.ok = q.state === "granted";
+        meWatch();
+        if (!meWatch.ok && q.state === "denied" && ME) {
+          if (MEP) meClose();
+          ME = null;
+          meMark();
+        }
+      };
+    q.onchange = f;
+    f();
+  } catch (e) {}
+}
 function meLocate() {
   if (!navigator.geolocation) return toast(tr("Ta przeglądarka nie podaje położenia"));
-  const b = $("mebtn");
+  const b = $("mebtn"),
+    go = () => {
+      if (curId) closeSheet();
+      meMove();
+      mePanel();
+    };
   if (b.classList.contains("wait")) return;
+  if (ME && MEW !== null) return go();
   b.classList.add("wait");
   navigator.geolocation.getCurrentPosition(
     p => {
       b.classList.remove("wait");
-      ME = { x: p.coords.longitude, y: p.coords.latitude };
-      if (curId) closeSheet();
-      meMark();
-      meMove();
-      mePanel();
+      mePos(p);
+      meWatch.ok = true;
+      meWatch();
+      go();
     },
     e => {
       b.classList.remove("wait");
@@ -23,6 +75,7 @@ function meLocate() {
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
   );
 }
+addEventListener("visibilitychange", () => meWatch());
 function meMove() {
   const z = MODE === "w" ? 11 : 12;
   if (ML)
@@ -57,8 +110,7 @@ function meClose() {
   const b = $("mepn");
   if (b) b.hidden = true;
   document.body.classList.remove("meopen");
-  ME = null;
-  meMark();
+  MEP = false;
   lwSync();
 }
 const meDayKey = id => "skibeen.dzis." + id;
@@ -99,10 +151,11 @@ function meAddDay(r) {
     } catch (e) {}
     scheduleSave();
     renderAll();
-    if (ME) mePanel();
+    if (MEP) mePanel();
   });
 }
 function mePanel() {
+  MEP = true;
   let b = $("mepn");
   if (!b) {
     b = document.createElement("section");

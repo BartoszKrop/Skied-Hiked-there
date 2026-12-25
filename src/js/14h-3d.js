@@ -82,15 +82,13 @@ function m3Las(y) {
   return p[1] + ((q[1] - p[1]) * (a - p[0])) / (q[0] - p[0]);
 }
 /* styl z terenem: okno „3D” i mapa u góry huba */
-function m3Style(st, y, wys = 1.25) {
+function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("light"), W = MODE === "w") {
   const las = m3Las(y);
   st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
   /* osobne źródło: cieniowanie i teren mają inną gęstość kafelków */
   st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
   /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
   const at = st.layers.findIndex(l => l.id === "hs"),
-    light = document.body.classList.contains("light"),
-    W = MODE === "w",
     H = W
       ? light
         ? ["#dce8e4", "#e6eeee", "#f0f5f9", "#f9fbfd", "#ffffff", "#ffffff"]
@@ -175,29 +173,165 @@ function m3Fit(map, L, pad) {
     map.jumpTo({ zoom: Math.min(13.2, map.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
   }
 }
-async function open3d(r, hi = null) {
+/* kamera na punkt. easeTo nie podnosi środka na wysokość terenu (szczyt uciekał u góry z kadru), więc jedziemy sami, klatka po klatce, razem z wysokością;
+   dotknięcie mapy przerywa jazdę. Na końcu poprawka, gdy wysokość wczytała się później */
+function m3Fly(map, ll, cam, pad, ms, ok) {
+  const no = (m3Fly.n = (m3Fly.n || 0) + 1),
+    a = { c: map.getCenter(), z: map.getZoom(), p: map.getPitch(), e: map.getCenterElevation(), d: { top: 0, bottom: 0, ...map.getPadding() } },
+    b = { z: cam.zoom ?? a.z, p: cam.pitch ?? a.p, d: { top: 0, bottom: 0, left: 0, right: 0, ...pad } },
+    far = Math.hypot((ll[0] - a.c.lng) * 0.7, ll[1] - a.c.lat),
+    up = far > 0.12 ? Math.min(2.5, Math.log2(far / 0.06)) : 0, // daleki cel: po drodze trochę wyżej
+    up2 = () => cam.elev ?? map.queryTerrainElevation(ll) ?? a.e,
+    put = t => {
+      const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+        m = (x, y) => x + (y - x) * k;
+      map.jumpTo({
+        center: [m(a.c.lng, ll[0]), m(a.c.lat, ll[1])],
+        zoom: m(a.z, b.z) - up * Math.sin(Math.PI * k),
+        pitch: m(a.p, b.p),
+        elevation: m(a.e, up2()),
+        padding: { top: m(a.d.top, b.d.top), bottom: m(a.d.bottom, b.d.bottom), left: 0, right: 0 }
+      });
+    },
+    end = () => map.once("idle", () => no === m3Fly.n && ok() && Math.abs(map.getCenterElevation() - up2()) > 15 && put(1));
+  map.stop();
+  map.setCenterClampedToGround(false);
+  const free = () => {
+    if (no === m3Fly.n) m3Fly.n++;
+    map.setCenterClampedToGround(true);
+  };
+  ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, free));
+  if (!ms) return (put(1), end());
+  const t0 = performance.now(),
+    step = now => {
+      if (no !== m3Fly.n || !ok()) return;
+      const t = Math.min(1, (now - t0) / ms);
+      put(t);
+      t < 1 ? requestAnimationFrame(step) : end();
+    };
+  requestAnimationFrame(step);
+}
+/* karta celu w oknie 3D: fakty, opis miejsca i oba przyciski (bez opinii: decyzja właściciela) */
+function m3Goal(r, k, extra = "") {
+  const h = r.hikes[k],
+    s = hkState(r.id, k),
+    hg = hikeNameHgt(h),
+    q = (RATEH[r.id] || {})[k],
+    o = descTr(h.o),
+    B = (c, on, ic, t) => `<button type="button" class="btn${on ? " on" : ""}" data-s="${c}" aria-pressed="${on}">${ic}${tr(t)}</button>`;
+  return `<button type="button" class="m3kn" data-s="go"><b>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<div class="m3km">${[extra, hg ? hg + " m" : "", h.d && tr(h.d), h.t].filter(Boolean).map(esc).join(", ")}${q && q.n ? ` ${rateHtml(q)}` : ""}</div>${o ? `<p>${esc(o)}</p>` : ""}${
+    RO ? "" : `<div class="m3kb stb">${B("v", s === "v", CHK, "Byłem")}${B("p", s === "p", IC.plan, "Planuję")}</div>`
+  }`;
+}
+const m3GoalAct = (r, k, s) => {
+  if (s === "go") return (closeAccount(), openSheet(r.id), trvOpen(r.id, k));
+  const old = curId;
+  curId = r.id;
+  try {
+    s === "v" ? toggleHike(k) : togglePlanHike(k);
+  } finally {
+    curId = old;
+  }
+  if (old != null) renderSheet();
+};
+/* polecane trasy, potem najdłuższe z nazwą; razem do 12 */
+async function m3Runs(r, D) {
+  await psCounts();
+  const M = new Map(),
+    pre = r.id.slice(0, 8) + "|";
+  D.f.forEach(f => {
+    const p = f.properties,
+      c = f.geometry.coordinates;
+    if (p.t !== "r" || !p.k || !p.k.startsWith(pre) || !(psName(p) || pmNum(p))) return;
+    const l = c.reduce((a, q, i) => (i ? a + Math.hypot((q[0] - c[i - 1][0]) * 0.7, q[1] - c[i - 1][1]) : 0), 0),
+      o = M.get(p.k) || { p, l: 0, c: [] };
+    o.l += l;
+    o.c.push(c);
+    if (psName(p)) o.p = p;
+    M.set(p.k, o);
+  });
+  const n = o => PSF.n[o.p.k] || 0;
+  return [...M.values()].sort((a, b) => n(b) - n(a) || !!FAVR[b.p.k] - !!FAVR[a.p.k] || !!psName(b.p) - !!psName(a.p) || b.l - a.l).slice(0, 12);
+}
+function m3RunHtml(p) {
+  const n = PSF.n[p.k] || 0;
+  return `<div class="m3kn"><i class="prb" style="background:${PS_COL[p.c] || "#8a93a3"}"></i><b>${esc(psTitle(p))}</b></div>
+<div class="m3km">${[tr(["zielona", "niebieska", "czerwona", "czarna"][p.c] || ""), n ? tr("ulubiona u") + " " + n + " " + tr(plur(n, "osoby", "osób", "osób")) : ""].filter(Boolean).map(esc).join(", ")}</div>
+<div class="m3kb">${RO ? "" : `<button type="button" class="btn m3fv${FAVR[p.k] ? " on" : ""}" data-s="fav" aria-pressed="${!!FAVR[p.k]}">${FAVR[p.k] ? IC.heartf : IC.heart}${tr("Lubię")}</button>`}<button type="button" class="btn" data-s="all">${tr("Wszystkie trasy")}</button></div>`;
+}
+/* 3D ośrodka albo miejsca: karty na dole prowadzą kamerę (lato: cele od najłatwiejszych, zima: ulubione trasy) */
+function open3d(r, hi = null) {
+  if (MODE === "w")
+    return m3Open({
+      t: r.n,
+      r,
+      cards: async D =>
+        (await m3Runs(r, D)).map(o => ({
+          k: o.p.k,
+          line: o.c,
+          html: () => m3RunHtml(o.p),
+          act: s => {
+            if (s === "fav") return psToggle(o.p.k);
+            PS_OPEN.add(r.id);
+            closeAccount();
+            if (curId !== r.id || LOW) openSheet(r.id);
+            else renderSheet();
+            setTimeout(() => $("favruns") && $("favruns").scrollIntoView({ block: "start" }), 250);
+          }
+        }))
+    });
+  const ok = new Set(m3Ix(r));
+  return m3Open({
+    t: r.n,
+    r,
+    sel: hi,
+    cards: () =>
+      hikeOrder(r)
+        .filter(k => ok.has(k))
+        .map(k => ({ k, ll: r.hikes[k].ll, n: hkShort(r.hikes[k]), html: () => m3Goal(r, k), act: s => m3GoalAct(r, k, s) }))
+  });
+}
+/* okno 3D z kartami: { t tytuł, r miejsce (teren, kierunek, sieć szlaków), cards(D) → [{k, ll | line, n, no, html, act}], sel, own = tylko punkty z kart, po numerach } */
+async function m3Open(o) {
   const W = MODE === "w",
-    pt = !W && hi !== null && r.hikes[hi] && r.hikes[hi].ll, // otwarte z karty punktu: kamera patrzy na niego
-    ov = ovBox();
+    r = o.r,
+    ov = ovBox(),
+    quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
   m3Drop();
-  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(r.n)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button></div>`;
+  ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><span class="m3kc" aria-live="polite"></span><div class="m3kl"></div></div></div>`;
   ov.classList.add("full");
-  $("hmx").onclick = () => closeAccount();
+  $("hmx").onclick = () => (o.back ? o.back() : closeAccount());
   const box = ov.querySelector(".m3map"),
-    M = (M3 = { map: null });
+    kb = ov.querySelector(".m3k"),
+    kl = ov.querySelector(".m3kl"),
+    M = (M3 = { map: null }),
+    ok = () => M3 === M;
   /* każde zamknięcie (✕, tło, „wstecz”, inne okno) zwalnia mapę */
   M.ob = new MutationObserver(() => {
-    if (M3 === M && (!box.isConnected || ov.style.display === "none")) m3Drop();
+    if (ok() && (!box.isConnected || ov.style.display === "none")) m3Drop();
   });
   M.ob.observe(ov, { attributes: true, attributeFilter: ["style"], childList: true });
   try {
     await mlLoad();
     const C = mlStyle.C,
-      [st, D] = await Promise.all([mlDetailStyle(), W ? pmRuns(r) : pmGeo(r)]),
-      o = W ? m3Box(D.b, D.up) : m3Cfg(r);
-    if (!W) D.tr = pmTrails(D.b);
+      [st, D] = await Promise.all([mlDetailStyle(), W ? pmRuns(r) : pmGeo(r)]);
     if (C) mlStyle.C = C;
-    if (M3 !== M) return;
+    if (!ok()) return;
+    const L = await o.cards(D);
+    if (!ok()) return;
+    if (o.own) {
+      D.p = L.map(x => x.ll);
+      D.b = pmBox(D.p, r);
+    }
+    const cf = W || o.own || !m3Cfg(r) ? m3Box(D.b, W ? D.up : m3Dir(r)) : m3Cfg(r);
+    if (!W) D.tr = pmTrails(D.b);
+    let cur = Math.max(
+        0,
+        L.findIndex(x => x.k === o.sel)
+      ),
+      moved = false;
+    const at0 = o.sel != null && L[cur] && L[cur].k === o.sel ? L[cur].ll : null;
     m3Style(st, r.y);
     st.layers.forEach(l => {
       if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
@@ -205,70 +339,212 @@ async function open3d(r, hi = null) {
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
-      center: pt || o.c,
-      zoom: pt ? o.z + 1 : o.z,
-      bearing: o.b,
+      center: at0 || cf.c,
+      zoom: at0 ? Math.min(13, cf.z + 1.2) : cf.z,
+      bearing: cf.b,
       pitch: 60,
       maxPitch: 80,
-      minZoom: 9,
+      minZoom: o.own ? 6 : 9,
       maxZoom: 15,
-      maxBounds: o.box,
+      maxBounds: cf.box,
       pixelRatio: Math.min(devicePixelRatio || 1, 1.5), // ostrzej niepotrzebnie grzeje telefon
       attributionControl: { compact: true }
     }));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-    let pop = null,
-      ruch = false;
-    ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, () => (ruch = true)));
-    /* cały ośrodek w kadrze; po wczytaniu wysokości jeszcze raz, chyba że ktoś już ruszył mapę */
-    const fit = () => M3 === M && !pt && !ruch && m3Fit(map, D.p, { top: 110, bottom: 60, left: 18, right: 18 });
+    ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, () => (moved = true)));
+    const low = () => (kb.hidden ? 40 : kb.offsetHeight + 16),
+      fit = () =>
+        ok() &&
+        !at0 &&
+        !moved &&
+        m3Fit(map, D.p, o.own ? { top: 170, bottom: low() + 30, left: 56, right: 70 } : { top: 110, bottom: low() + 20, left: 18, right: 18 }),
+      /* pinezka wybranego celu; przy planie i trasie każdy punkt ma swój numer */
+      pins = [],
+      pin = (x, i) => {
+        const e = document.createElement("div");
+        e.className = "m3p";
+        e.innerHTML = `<span>${esc(x.n)}</span>${x.no != null ? `<b>${esc(x.no)}</b>` : ""}<i></i>`;
+        e.onclick = ev => (ev.stopPropagation(), go(i, true));
+        return new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(x.ll).addTo(map);
+      },
+      mark = fly => {
+        const x = L[cur];
+        if (!x) return;
+        kb.querySelector(".m3kc").textContent = `${cur + 1} ${tr("z")} ${L.length}`;
+        [...kl.children].forEach((c, i) => c.classList.toggle("on", i === cur));
+        if (x.line) {
+          if (map.getSource("sel"))
+            map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.line } });
+        } else if (o.own) pins.forEach((p, i) => p.getElement().classList.toggle("on", i === cur));
+        else {
+          if (pins[0]) pins[0].remove();
+          pins[0] = pin(x, cur);
+          pins[0].getElement().classList.add("on");
+        }
+        if (!fly) return;
+        moved = true;
+        const c = x.ll || x.line.flat()[Math.floor(x.line.flat().length / 2)],
+          z = Math.max(map.getZoom(), Math.min(13, Math.max(11.6, cf.z + 1)));
+        m3Fly(map, c, { zoom: z, pitch: 62 }, { top: 110, bottom: low() }, quick ? 0 : 1100, () => ok() && L[cur] === x);
+      },
+      /* stuknięcie w punkt przesuwa karty, przesunięcie kart prowadzi kamerę */
+      go = (i, jump) => {
+        cur = i;
+        mark(true);
+        if (jump) {
+          kl._skip = Date.now() + 700;
+          kl.scrollTo({ left: kl.children[i].offsetLeft - kl.children[0].offsetLeft, behavior: "auto" });
+        }
+      },
+      draw = i => (kl.children[i].innerHTML = L[i].html());
+    if (L.length) {
+      kl.innerHTML = L.map(() => `<article class="m3kk"></article>`).join("");
+      L.forEach((x, i) => draw(i));
+      kb.hidden = false;
+      if (cur) kl.scrollLeft = kl.children[cur].offsetLeft - kl.children[0].offsetLeft;
+      let t = 0;
+      kl.addEventListener("scroll", () => {
+        if (kl._skip > Date.now()) return;
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const x0 = kl.children[0].offsetLeft,
+            i = [...kl.children].reduce(
+              (b, c, k) => (Math.abs(c.offsetLeft - x0 - kl.scrollLeft) < Math.abs(kl.children[b].offsetLeft - x0 - kl.scrollLeft) ? k : b),
+              0
+            );
+          if (ok() && i !== cur) go(i);
+        }, 90);
+      });
+      kl.onclick = e => {
+        const b = e.target.closest("button"),
+          c = e.target.closest(".m3kk");
+        if (!c) return;
+        const i = [...kl.children].indexOf(c);
+        if (!b) return i !== cur || !moved ? go(i, i !== cur) : 0;
+        L[i].act(b.dataset.s);
+        if (!ok()) return;
+        draw(i);
+        put();
+      };
+    }
+    const put = () => {
+      if (W || o.own || !map.getSource("pt")) return;
+      const P = pmPts(r);
+      P.features.forEach((f, i) => (f.properties.i = m3Ix(r)[i]));
+      map.getSource("pt").setData(P);
+    };
     map.on("style.load", () => {
       fit();
       map.once("idle", fit);
+      if (ME && Math.abs(ME.x - r.x) < 1 && Math.abs(ME.y - r.y) < 0.7) {
+        const e = document.createElement("div");
+        e.className = "medot";
+        new maplibregl.Marker({ element: e }).setLngLat([ME.x, ME.y]).addTo(map);
+      }
       if (W) {
         pmWinter(map, r, D, true);
-        return pmFav(map);
+        pmFav(map);
+        map.addSource("sel", { type: "geojson", data: mlEmpty() });
+        pmLine(map, "selc", "sel", "#ffffff", pmW(7, 17));
+        pmLine(map, "sell", "sel", ["literal", "#ffb21c"], pmW(4.5, 12));
+        ["pr", "pf"].forEach(l => map.moveLayer(l, pmTop(map)));
+        mark(false);
+        map.on("click", e => {
+          const f = map.queryRenderedFeatures(
+              [
+                [e.point.x - 12, e.point.y - 12],
+                [e.point.x + 12, e.point.y + 12]
+              ],
+              { layers: ["pr", "pf"] }
+            )[0],
+            i = f ? L.findIndex(x => x.k === f.properties.k) : -1;
+          if (i >= 0) go(i, true);
+        });
+        return;
       }
-      pmSummer(map, r, D);
-      pmLate(map, D, () => M3 === M);
-      const put = () => {
-        const P = pmPts(r);
-        P.features.forEach((f, i) => (f.properties.i = m3Ix(r)[i]));
-        map.getSource("pt").setData(P);
-      };
-      if (!map.getSource("pt")) return;
+      if (o.own) {
+        pmSummerNet(map, D);
+        L.forEach((x, i) => pins.push(pin(x, i)));
+      } else pmSummer(map, r, D);
+      pmLate(map, D, ok);
+      mark(!!at0);
+      if (o.own || !map.getSource("pt")) return;
       put();
       map.on("click", e => {
         const f = map.queryRenderedFeatures(
-          [
-            [e.point.x - 16, e.point.y - 16],
-            [e.point.x + 16, e.point.y + 16]
-          ],
-          { layers: ["pp", "po", "pn"] }
-        )[0];
-        if (pop) pop.remove();
-        if (!f) return;
-        const k = f.properties.i,
-          html = () => hkPopHtml(r.id, k, r.hikes[k].n),
-          p = (pop = new maplibregl.Popup({ offset: 14, closeOnClick: false, maxWidth: "260px", className: "hmpop" })
-            .setLngLat(f.geometry.coordinates)
-            .setHTML(html())
-            .addTo(map));
-        map.easeTo({ center: f.geometry.coordinates, offset: [0, 60], duration: 350 }); // dymek w całości na mapie
-        hkPopBind(
-          p,
-          r.id,
-          k,
-          () => (closeAccount(), trvOpen(r.id, k)),
-          () => (p.setHTML(html()), put())
-        );
+            [
+              [e.point.x - 16, e.point.y - 16],
+              [e.point.x + 16, e.point.y + 16]
+            ],
+            { layers: ["pp", "po", "pn"] }
+          )[0],
+          i = f ? L.findIndex(x => x.k === f.properties.i) : -1;
+        if (i >= 0) go(i, true);
       });
     });
   } catch (e) {
-    if (M3 !== M) return;
+    if (!ok()) return;
     m3Drop();
-    box.innerHTML = `<div class="small" style="padding:16px">${tr("Nie udało się wczytać mapy.")}</div>`;
+    kb.hidden = true;
+    box.innerHTML = `<div class="small" style="padding:90px 16px 16px">${tr("Nie udało się wczytać mapy.")}</div>`;
   }
+}
+/* plan letniego wyjazdu: cele po dniach (numer = dzień); zimą jeden ośrodek, więc zwykłe 3D */
+const trip3dL = t =>
+  (t.items || [])
+    .filter(i => i.day && i.p && !i.custom)
+    .map(i => {
+      const r = byId[i.p],
+        k = r ? (r.hikes || []).findIndex(h => hkIs(h, i.n)) : -1;
+      return k >= 0 && onMap(r.hikes[k]) ? { r, k, d: i.day } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.d - b.d);
+function trip3d(t) {
+  if (t.mode === "w") return tripBase(t) && open3d(tripBase(t));
+  const L = trip3dL(t),
+    day = d =>
+      t.from
+        ? new Date(+new Date(t.from + "T12:00") + (d - 1) * 864e5).toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "numeric" })
+        : tr("Dzień") + " " + d;
+  if (!L.length) return;
+  m3Open({
+    t: t.name || tr("Wyjazd"),
+    r: L[0].r,
+    own: true,
+    cards: () =>
+      L.map(x => ({
+        k: x.r.id + "|" + x.k,
+        ll: x.r.hikes[x.k].ll,
+        n: hkShort(x.r.hikes[x.k]),
+        no: x.d,
+        html: () => m3Goal(x.r, x.k, day(x.d)),
+        act: s => m3GoalAct(x.r, x.k, s)
+      }))
+  });
+}
+/* trasa: jej punkty po kolei, bez prostych linii między nimi (zasada właściciela) */
+function route3d(r, t, back) {
+  const L = t.p.map((k, i) => ({ q: rtFind(r, k), no: rtNum(k, i, r), i })).filter(x => x.q && (x.q.ll || (x.q.i != null && r.hikes[x.q.i].ll)));
+  if (!L.length) return;
+  m3Open({
+    t: t.name,
+    r,
+    own: true,
+    back,
+    cards: () =>
+      L.map(({ q, no, i }) => {
+        const g = !q.start && q.i != null && r.hikes[q.i];
+        return {
+          k: i,
+          ll: q.ll || r.hikes[q.i].ll,
+          n: q.n.replace(/\s*\([^)]*\)/g, ""),
+          no,
+          html: () => (g ? m3Goal(r, q.i) : `<div class="m3kn"><b>${esc(q.n)}</b></div><div class="m3km">${tr(q.own ? "Twój punkt" : "Start trasy")}</div>`),
+          act: s => m3GoalAct(r, q.i, s)
+        };
+      })
+  });
 }
 const m3Ix = r =>
   hkList(r)

@@ -653,7 +653,7 @@ function renderSheet0() {
     ${W && r.auto && !RO && SBC ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy. <button class="btn sm" id="sgfix" style="margin-left:4px">Zaproponuj poprawę</button></div>` : W && r.auto ? `<div class="small" style="margin:8px 2px;color:var(--warn)">${IC.warn} Kilometry tras i wysokość dodane automatycznie, możliwe błędy.</div>` : ""}${top}${W ? `<a class="offl offs" target="_blank" rel="noopener" href="${href}">${r.w ? "Oficjalna strona ośrodka" : "Więcej informacji"} <span>${IC.ne}</span></a>` : ""}${friendWant(r.id)}${W && !RO && SBC ? `<button type="button" class="plnk outq" onclick="outQuick(curId)">${IC.users}${tr("Kto ze mną?")}</button>` : ""}${W ? `<div id="favruns">${PSR[r.id] || ""}</div>` : ""}${opblock}${frsec}${hikes}${szsec}${body}
     ${trvOn ? trvFoot(r, TRV.i) : ""}${trvOn ? trvOthers(r, v, TRV.i, trvList(r, TRV.i)) : ""}
     <div style="margin-top:12px"><button class="btn" id="sclose" style="width:100%">Zamknij</button></div>`;
-  if (trvOn) trvFix();
+  if (trvOn) RO ? trvFix() : trvCard(r, TRV.i);
   skiPass(r, v);
   $("sclose").onclick = closeSheet;
   {

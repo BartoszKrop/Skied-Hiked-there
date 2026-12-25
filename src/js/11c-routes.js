@@ -384,9 +384,10 @@ function rtView(r, id, o) {
 <div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
 <div class="rtvl">${pl.map(chip).join("")}</div>
 ${rtActs(npt, r, t, o.draft)}
-<div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">3D</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
 <div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.map ? closeAccount : rtDone;
+  if ($("rt3d")) $("rt3d").onclick = () => route3d(r, t, () => rtView(r, id, o));
   const sh = $("rtsh"),
     flip = () => sh.classList.toggle("open");
   $("rtvh").onclick = flip;

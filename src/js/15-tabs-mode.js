@@ -120,6 +120,7 @@ function show(t) {
       updFbdg();
     }
     show._t = t;
+    meWatch();
   }
   if (t !== "mapa") {
     document.body.classList.remove("mfull");
@@ -522,7 +523,7 @@ $("filmchips").addEventListener("click", e => {
 });
 function setMode(m) {
   if (m === MODE) return;
-  if (ME) meClose();
+  if (MEP) meClose();
   closeSheet();
   MODE = m;
   syncVisits();

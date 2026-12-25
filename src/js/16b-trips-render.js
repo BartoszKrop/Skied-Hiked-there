@@ -396,6 +396,7 @@ function renderTrips() {
       )
       .join("")}</div>
     <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
+    ${window.WebGL2RenderingContext && (W ? base : trip3dL(t).length) ? `<button type="button" class="btn t3d" id="t3d">${IC.mtn}${tr(W ? "Zobacz ośrodek w 3D" : "Zobacz plan w 3D")}</button>` : ""}
     <div class="pdays">${body}</div>
     ${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}
     ${propHtml}
@@ -980,6 +981,7 @@ function renderTrips() {
   /* pogoda */
   box.querySelectorAll(".twx").forEach(el => tripWx(el, t));
   if ($("tbase")) $("tbase").onclick = () => pickTripBase(t);
+  if ($("t3d")) $("t3d").onclick = () => trip3d(t);
   box.querySelectorAll(".hwx").forEach(async el => {
     const it = t.items[+el.dataset.ti],
       hk = it && tripHike(it),
