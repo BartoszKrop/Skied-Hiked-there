@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sieć znakowanych szlaków pieszych (OpenStreetMap, ODbL) → szlaki/<x>_<y>.json (kafelki 0.25°, jak pistes/).
 Uruchamia GitHub Actions (.github/workflows/szlaki-siec.yml). Użycie: python3 tools/szlaki_siec.py [region ...]
-Wiersz kafelka: [kolor, spakowana linia, nazwa, id relacji]; kolor: 0 czerwony, 1 niebieski, 2 zielony, 3 żółty, 4 czarny, 5 inny."""
+Wiersz kafelka: [kolor, spakowana linia, nazwa, id relacji, 1 gdy łańcuchy lub ubezpieczenia]; kolor: 0 czerwony, 1 niebieski, 2 zielony, 3 żółty, 4 czarny, 5 inny."""
 import json, math, os, re, shutil, sys, time, urllib.parse, urllib.request
 
 CELL = 0.25
@@ -93,6 +93,11 @@ def main():
         if rels is None:
             print(rg, "– Overpass nie odpowiada, pomijam"); continue
         print(rg, "relacji:", len(rels))
+        hard = ov('[out:json][timeout:280];relation["route"~"^(hiking|foot)$"](%f,%f,%f,%f);way(r)->.w;(way.w["safety_rope"="yes"];way.w["assisted_trail"="yes"];way.w["via_ferrata_scale"];way.w["highway"="via_ferrata"];);out ids;' % (s, w, n, e))
+        if hard is None:
+            print(rg, "– brak danych o łańcuchach, pomijam region"); continue
+        hard = {x["id"] for x in hard}
+        print(rg, "odcinków z łańcuchami:", len(hard))
         for r in rels:
             tg = r.get("tags", {}); name = (tg.get("name") or tg.get("ref") or "")[:70]; c = colour(tg)
             if tg.get("network") in ("iwn",) : continue
@@ -105,15 +110,15 @@ def main():
                 P = simplify([(p["lon"], p["lat"]) for p in m["geometry"]])
                 if len(P) < 2: continue
                 mid = P[len(P) // 2]; k = f"{math.floor(mid[0] / CELL)}_{math.floor(mid[1] / CELL)}"
-                cells.setdefault(k, []).append([c, pack(P), name, r["id"]])
+                cells.setdefault(k, []).append([c, pack(P), name, r["id"]] + ([1] if m.get("ref") in hard else []))
     tot = sum(len(v) for v in cells.values())
     if tot < 50: sys.exit(f"Za mało odcinków ({tot}) – nie nadpisuję danych.")
     os.makedirs("szlaki", exist_ok=True)
     for k, v in cells.items():
         fp = f"szlaki/{k}.json"
         if os.path.exists(fp):  # kolejne uruchomienia dokładają do istniejących kafelków (bez duplikatów)
-            old = json.load(open(fp, encoding="utf-8"))["t"]; have = {(r[3], tuple(r[1])) for r in old}
-            v = old + [r for r in v if (r[3], tuple(r[1])) not in have]
+            old = json.load(open(fp, encoding="utf-8"))["t"]; new = {(r[3], tuple(r[1])) for r in v}  # nowe wiersze wygrywają
+            v = [r for r in old if (r[3], tuple(r[1])) not in new] + v
         json.dump({"t": v}, open(fp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(sorted(f[:-5] for f in os.listdir("szlaki") if f != "index.json"), open("szlaki/index.json", "w"), separators=(",", ":"))
     print(f"kafelków: {len(cells)}, relacji: {nrel}, odcinków: {tot}")

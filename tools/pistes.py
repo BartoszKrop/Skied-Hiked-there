@@ -64,7 +64,7 @@ def pack(P):
 CELLS = {}
 
 
-def add(kind, col, line, label="", name=""):
+def add(kind, col, line, label="", name="", info=None):
     P = [(float(c[0]), float(c[1])) for c in line]
     if len(P) < 2 or not (near(P[0]) or near(P[-1]) or near(P[len(P) // 2])):
         return
@@ -75,10 +75,11 @@ def add(kind, col, line, label="", name=""):
     if kind == "l":
         cell["l"].append(pack(P))
         cell["n"].append(label)  # nazwy wyciągów w tej samej kolejności co "l"
+        cell.setdefault("i", []).append(info or 0)  # typ i parametry wyciągu, też w tej kolejności
         return
     near_r = [(math.hypot((mid[0] - x) * math.cos(math.radians(y)), mid[1] - y) * 111, i, km) for i, x, y, km in MARKED if abs(mid[1] - y) < 0.3]
     rid = min(((d, i) for d, i, km in near_r if d <= km), default=(0, None))[1]
-    row = [col, pack(P), label, rid or "", name if name != label else ""]
+    row = [col, pack(P), label, rid or "", name if name != label else "", info or ""]
     while len(row) > 2 and not row[-1]:
         row.pop()
     cell["r"].append(row)
@@ -104,16 +105,21 @@ def main():
         col = COL.get(p.get("difficulty"), 4)
         label = str(p.get("ref") or p.get("name") or "")[:60]
         name = str(p.get("name") or "")[:60]
+        info = {}  # oświetlenie (l) i przygotowanie inne niż zwykły ratrak (g)
+        if p.get("lit"): info["l"] = 1
+        if p.get("grooming") in ("mogul", "backcountry"): info["g"] = p["grooming"]
         if g.get("type") == "LineString":
-            add("r", col, g["coordinates"], label, name)
+            add("r", col, g["coordinates"], label, name, info)
         elif g.get("type") == "MultiLineString":
             for l in g["coordinates"]:
-                add("r", col, l, label, name)
+                add("r", col, l, label, name, info)
     for f in features(lifts):
         p, g = f.get("properties") or {}, f.get("geometry") or {}
         if p.get("status") not in (None, "operating") or g.get("type") != "LineString":
             continue
-        add("l", 0, g["coordinates"], str(p.get("name") or p.get("ref") or "")[:60])
+        # t typ, o osób w krzesełku/gondoli, c osób na godzinę, d czas przejazdu w s, h podgrzewane, b osłona
+        info = {k: (1 if v is True else v if k == "t" else int(v)) for k, v in (("t", p.get("liftType")), ("o", p.get("occupancy")), ("c", p.get("capacity")), ("d", p.get("duration")), ("h", p.get("heating")), ("b", p.get("bubble"))) if v}
+        add("l", 0, g["coordinates"], str(p.get("name") or p.get("ref") or "")[:60], info=info)
     n = sum(len(c["r"]) for c in CELLS.values())
     if n < 1000 and not a:
         sys.exit(f"Za mało tras ({n}) – nie nadpisuję danych.")

@@ -94,7 +94,7 @@ function tnCell(k) {
   if (!p) {
     p = fetch("szlaki/" + k + ".json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(j => j.t.map(([c, a, n, i]) => ({ type: "Feature", properties: { c, n, i }, geometry: { type: "LineString", coordinates: tnDecode(a) } })))
+      .then(j => j.t.map(([c, a, n, i, h]) => ({ type: "Feature", properties: { c, n, i, h }, geometry: { type: "LineString", coordinates: tnDecode(a) } })))
       .catch(() => {
         TN.cells.delete(k);
         return [];
@@ -278,8 +278,20 @@ function tnTap(pt, ll) {
     if (!w || !w.full || tnPop !== pop) return;
     let m = 0;
     w.L.forEach(C => C.forEach((c, i) => i && (m += rnM(C[i - 1], c))));
-    if (m)
-      b.querySelector("small").textContent = "≈ " + (m < 950 ? Math.max(50, Math.round(m / 50) * 50) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km");
+    if (!m) return;
+    const small = b.querySelector("small"),
+      h = v => Math.round(v / 10) * 10 + " m";
+    small.textContent = "≈ " + (m < 950 ? Math.max(50, Math.round(m / 50) * 50) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km");
+    /* podejścia: tylko gdy szlak to jedna linia (bez pętli i odnóg); liczone w stronę wyższego końca, w dół odwrotnie */
+    const line = psLongest(w.L, ll);
+    if (Math.abs(line.m - m) > m * 0.1) return;
+    const P = line.path,
+      ends = await Promise.all([P[0], P[P.length - 1]].map(rtEle)).catch(() => null);
+    if (!ends) return;
+    if (ends[0] > ends[1]) P.reverse();
+    const c = await rtClimb(P).catch(() => null);
+    if (!c || tnPop !== pop) return;
+    small.textContent += ` · ↑ ${h(c.up)} ↓ ${h(c.down)} · ${tr("pod górę")} ≈ ${rtTime(m, c.up)}, ${tr("w dół")} ≈ ${rtTime(m, c.down)}`;
   });
   return true;
 }

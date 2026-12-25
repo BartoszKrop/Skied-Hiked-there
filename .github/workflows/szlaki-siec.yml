@@ -5,6 +5,9 @@ on:
       regiony:
         description: "po spacji: nazwy regionów albo grupy @IT, @AT, @CH, @h-bieszczady (puste = stare regiony)"
         default: ""
+  push:
+    branches: [main]
+    paths: [tools/szlaki_siec.py]
 permissions:
   contents: write
 jobs:

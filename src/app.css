@@ -1414,6 +1414,7 @@ body.light #sheet.trv .trvbar .tick.on{background:var(--okv);border-color:transp
 .rtvh{all:unset;cursor:pointer;display:block;padding:10px 0 8px;text-align:center}.rtvh i{display:block;width:40px;height:4px;border-radius:999px;background:var(--line);margin:0 auto}
 .rtvinfo{font-size:var(--t13);color:var(--mute);margin-bottom:10px}
 .rtest{color:var(--mute);margin-bottom:8px}.rtest:empty{display:none}
+.rtwarn{color:var(--warnv);font-weight:700;margin-bottom:8px}.rtwarn:empty{display:none}body.light .rtwarn{color:var(--stp)}
 .rtvl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.rtvl::-webkit-scrollbar{display:none}
 .rtvc{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:600;font-size:var(--t15);white-space:nowrap}.rtvc .rtn{width:22px;height:22px;font-size:var(--t11)}.rtn.ok{background:var(--ok);color:var(--bg2)}.rtn.st{background:var(--mute);color:var(--bg2)}
 .rtvsh.open .rtvl{flex-direction:column;overflow-y:auto;gap:5px;min-height:0;flex:1 1 auto;max-height:46dvh}.rtvsh.open .rtvc{flex:1 0 32px;max-height:44px;border-radius:var(--r2);width:auto}
@@ -1452,6 +1453,7 @@ body.light #sheet.trv .trvbar .tick.on{background:var(--okv);border-color:transp
 .hmpop.psp .tnr b{font-size:var(--t13)}
 .hmpop.psp .tnd{width:8px;height:8px}
 .hmpop.psp .psl{color:var(--mute);font-size:var(--t13);white-space:nowrap}
+.hmpop.psp .psd{color:var(--mute);font-size:var(--t11)}.hmpop.psp .psd:empty{display:none}
 
 /* ulubione / polecane trasy */
 .hmpop.psp .psh{border:0;background:none;color:var(--heart);font:700 var(--t15) var(--fb);padding:2px 0 2px 6px;cursor:pointer;white-space:nowrap}

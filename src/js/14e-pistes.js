@@ -112,9 +112,10 @@ function psDecode(a) {
   return out;
 }
 /* p = skrót id ośrodka (tylko kraje alpejskie), k = klucz trasy (odcinki o tym samym numerze i kolorze to jedna trasa) */
-function psFeature(t, c, a, n, p, m) {
+function psFeature(t, c, a, n, p, m, x) {
   const xy = psDecode(a),
     props = { t, c, n: n || "", m: m || "", num: n && n.length <= 3 && psIsNum(n) ? n : "" };
+  if (x) props.x = JSON.stringify(x);
   if (p) props.k = p + "|" + (n ? n + "|" + c : xy[0].map(v => v.toFixed(4)).join());
   return { type: "Feature", properties: props, geometry: { type: "LineString", coordinates: xy } };
 }
@@ -123,7 +124,11 @@ function psCell(k) {
   if (!p) {
     p = fetch("pistes/" + k + ".json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(j => j.r.map(([c, a, n, p, m]) => psFeature("r", c, a, n, p, m)).concat(j.l.map((a, i) => psFeature("l", 0, a, (j.n || [])[i]))))
+      .then(j =>
+        j.r
+          .map(([c, a, n, p, m, x]) => psFeature("r", c, a, n, p, m, x))
+          .concat(j.l.map((a, i) => psFeature("l", 0, a, (j.n || [])[i], "", "", (j.i || [])[i])))
+      )
       .catch(() => {
         PS.cells.delete(k);
         return [];
@@ -384,20 +389,26 @@ function psHoldBind() {
 let psPop = null;
 /* długość trasy w m: najdłuższe przejście po jej odcinkach (ten sam ośrodek, numer i kolor), żeby warianty się nie sumowały */
 function psLen(k, ll) {
+  return psLongest(
+    (PS.F || []).filter(f => f.properties.k === k).map(f => f.geometry.coordinates),
+    ll
+  );
+}
+/* najdłuższe przejście po zbiorze linii (od części najbliższej stuknięcia): {m, path} */
+function psLongest(lines, ll) {
   const A = new Map(),
     P = new Map(),
     kx = Math.cos((ll.lat * Math.PI) / 180);
-  (PS.F || []).forEach(f => {
-    if (f.properties.k !== k) return;
-    f.geometry.coordinates.forEach((c, i, L) => {
+  lines.forEach(L =>
+    L.forEach((c, i) => {
       const n = c.join();
       if (!A.has(n)) (A.set(n, []), P.set(n, c));
       if (!i) return;
       const m = L[i - 1].join(),
         d = rnM(c, L[i - 1]);
       (A.get(n).push([m, d]), A.get(m).push([n, d]));
-    });
-  });
+    })
+  );
   if (!A.size) return { m: 0, path: [] };
   const far = from => {
     const D = new Map([[from, 0]]),
@@ -453,6 +464,48 @@ function psLine(f, ll) {
     L = (PS.F || []).filter(x => JSON.stringify(x.properties) === same);
   return (L.length ? L.reduce((a, b) => (d(b) < d(a) ? b : a)) : f).geometry.coordinates;
 }
+/* druga linijka dymka: to, co o trasie albo wyciągu jest w OpenStreetMap (czego brak, tego nie pokazujemy) */
+const PS_LIFT = {
+  cable_car: "Kolej linowa",
+  gondola: "Gondola",
+  chair_lift: "Krzesło",
+  mixed_lift: "Kolej mieszana",
+  drag_lift: "Orczyk",
+  "t-bar": "Orczyk",
+  "j-bar": "Orczyk",
+  platter: "Talerzyk",
+  rope_tow: "Wyciągarka",
+  magic_carpet: "Taśma",
+  funicular: "Kolej linowo-terenowa",
+  railway: "Kolej zębata"
+};
+const psInfo = p => (p.x ? JSON.parse(p.x) : {});
+const psLiftText = x =>
+  [
+    x.t && PS_LIFT[x.t] && tr(PS_LIFT[x.t]) + (x.o ? ` ${x.o} ${tr("os.")}` : ""),
+    x.d && `≈ ${Math.max(1, Math.round(x.d / 60))} min`,
+    x.c && `${x.c} ${tr("os./h")}`,
+    x.b && tr("osłona"),
+    x.h && tr("podgrzewane")
+  ]
+    .filter(Boolean)
+    .join(" · ");
+const psRunText = x => [x.l && tr("oświetlona"), x.g === "mogul" && tr("muldy"), x.g === "backcountry" && tr("nieratrakowana")].filter(Boolean);
+/* różnica wysokości i średnie nachylenie zmierzonego przebiegu (z danych terenu) dopisują się do dymka po chwili */
+async function psDrop(pop, path, len) {
+  const S = [];
+  path.forEach((b, i) => {
+    const a = path[i - 1] || b,
+      k = Math.max(1, Math.ceil(rnM(a, b) / 50));
+    for (let j = 1; j <= k; j++) S.push([a[0] + ((b[0] - a[0]) * j) / k, a[1] + ((b[1] - a[1]) * j) / k]);
+  });
+  const E = await Promise.all(S.map(rtEle)).catch(() => null),
+    el = E && pop.isOpen() && pop.getElement().querySelector(".psd");
+  if (!el) return;
+  const h = Math.max(...E) - Math.min(...E);
+  if (h < 10) return;
+  el.textContent = [`↕ ${Math.round(h / 10) * 10} m`, `${tr("śr.")} ${Math.round((h / len) * 100)}%`, el.textContent].filter(Boolean).join(" · ");
+}
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
   if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
@@ -470,7 +523,9 @@ function psTap(pt, ll) {
     if (psPop) psPop.remove();
     psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
       .setLngLat(ll)
-      .setHTML(`<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
+      .setHTML(
+        `<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div><div class="psd">${esc(psLiftText(psInfo(l.properties)))}</div></div>`
+      )
       .addTo(ML);
     psHi(psLine(l, ll));
     psPop.on("close", () => psHi(null));
@@ -485,11 +540,12 @@ function psTap(pt, ll) {
   psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
     .setLngLat(ll)
     .setHTML(
-      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div><div class="psd">${esc(psRunText(psInfo(p)).join(" · "))}</div></div>`
     )
     .addTo(ML);
   psHi(run.path.length > 1 ? run.path : psLine(f, ll));
   psPop.on("close", () => psHi(null));
+  if (len) psDrop(psPop, run.path, len);
   const b = psPop.getElement().querySelector(".psh");
   if (b)
     b.onclick = () => {

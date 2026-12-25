@@ -161,7 +161,7 @@ async function rtLine(r, p) {
   const g = await RN.g.get(id);
   let full = true; // czy każdy odcinek dało się poprowadzić po szlakach
   const path = [];
-  return {
+  const out = {
     type: "FeatureCollection",
     features: P.slice(1).flatMap((c, i) => {
       const k = id + "|" + P[i].join() + ">" + c.join();
@@ -177,9 +177,17 @@ async function rtLine(r, p) {
     }),
     path: full ? path : null
   };
+  /* czy trasa idzie którymś odcinkiem z łańcuchami: porównanie kolejnych par węzłów linii z odcinkami z kafelków */
+  const key = (a, b) => [a.join(), b.join()].sort().join(" "),
+    hard = new Set();
+  (await Promise.all(C.map(tnCell))).flat().forEach(f => {
+    if (f.properties.h) f.geometry.coordinates.forEach((c, i, L) => i && hard.add(key(L[i - 1], c)));
+  });
+  out.chain = hard.size > 0 && out.features.some(f => f.geometry.coordinates.some((c, i, L) => i && hard.has(key(L[i - 1], c))));
+  return out;
 }
 /* szacunek dla trasy: km po szlakach, podejścia z danych terenu, czas 4,5 km/h + 1 h na 600 m w górę; bez pełnej linii nic */
-const RTE = { txt: new Map(), tiles: new Map() };
+const RTE = { txt: new Map(), tiles: new Map(), chain: new Set() };
 function rtEleTile(x, y) {
   const k = x + "/" + y;
   if (!RTE.tiles.has(k)) {
@@ -210,35 +218,51 @@ async function rtEle([lon, lat]) {
     i = (Math.floor((y % 1) * 256) * 256 + Math.floor((x % 1) * 256)) * 4;
   return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;
 }
-async function rtEstText(r, p) {
-  const l = await rtLine(r, p),
-    L = l && l.path;
-  if (!L || !L.length) return "";
-  let m = 0;
+/* punkty co ok. 50 m wzdłuż linii, ich wysokości → {up, down} w metrach */
+async function rtClimb(L) {
   const S = [L[0]];
   for (let i = 1; i < L.length; i++) {
     const a = L[i - 1],
       b = L[i],
-      d = rnM(a, b),
-      k = Math.ceil(d / 50);
-    m += d;
+      k = Math.ceil(rnM(a, b) / 50);
     for (let j = 1; j <= k; j++) S.push([a[0] + ((b[0] - a[0]) * j) / k, a[1] + ((b[1] - a[1]) * j) / k]);
   }
+  const E = await Promise.all(S.map(rtEle));
+  let up = 0,
+    down = 0,
+    at = E[0];
+  E.forEach(e => {
+    if (Math.abs(e - at) > 8) {
+      // próg 8 m tłumi szum terenu
+      if (e > at) up += e - at;
+      else down += at - e;
+      at = e;
+    }
+  });
+  return { up, down };
+}
+/* czas przejścia: 4,5 km/h + 1 h na 600 m w górę, do kwadransa */
+function rtTime(m, up) {
+  const min = Math.max(15, Math.round((m / 4500 + up / 600) * 4) * 15);
+  return min < 60 ? min + " min" : Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) + " min" : "");
+}
+async function rtEstText(r, p) {
+  const l = await rtLine(r, p),
+    L = l && l.path;
+  if (l && l.chain) RTE.chain.add(r.id + "|" + p.join(";"));
+  if (!L || !L.length) return "";
+  let m = 0;
+  for (let i = 1; i < L.length; i++) m += rnM(L[i - 1], L[i]);
   const km = `≈ ${(m / 1000).toFixed(1).replace(".", ",")} km`;
   try {
-    const E = await Promise.all(S.map(rtEle));
-    let up = 0,
-      low = E[0];
-    E.forEach(e => {
-      if (e < low) low = e;
-      else if (e - low > 8) ((up += e - low), (low = e)); // próg 8 m tłumi szum terenu
-    });
-    const min = Math.max(15, Math.round((m / 4500 + up / 600) * 4) * 15);
-    return `${km} · ${Math.round(up / 10) * 10} m ${tr("w górę")} · ≈ ${min < 60 ? min + " min" : Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) + " min" : "")}`;
+    const { up, down } = await rtClimb(L),
+      h = v => Math.round(v / 10) * 10 + " m";
+    return `${km} · ↑ ${h(up)} ↓ ${h(down)} · ≈ ${rtTime(m, up)}`;
   } catch (e) {
     return km; // bez danych terenu same kilometry
   }
 }
+const rtWarn = key => (RTE.chain.has(key) ? "⚠ " + tr("Na trasie są łańcuchy lub inne ubezpieczenia") : "");
 /* wiersz z szacunkiem; dopełnia się sam po policzeniu */
 function rtEst(r, p) {
   const key = r.id + "|" + p.join(";"),
@@ -250,8 +274,11 @@ function rtEst(r, p) {
       document.querySelectorAll(".rtest").forEach(el => {
         if (el.dataset.k === key) el.textContent = t;
       });
+      document.querySelectorAll(".rtwarn").forEach(el => {
+        if (el.dataset.k === key) el.textContent = rtWarn(key);
+      });
     });
-  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div>`;
+  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div><div class="small rtwarn" role="alert" data-k="${esc(key)}">${esc(rtWarn(key))}</div>`;
 }
 /* linia na dowolnej mapie MapLibre; null = zdejmij */
 function rtLineOn(map, l, under) {
