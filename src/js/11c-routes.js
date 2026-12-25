@@ -59,11 +59,13 @@ function rtPanel(r) {
     sug = r.hikes.map((h, i) => ({ h, i })).filter(x => !x.h.del && isLink(x.h));
   return `<button type="button" class="btn pri rtnew" style="width:100%">＋ Ułóż trasę</button>
 ${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => `<div class="rtsw"><button type="button" class="rtdel" data-rd="${esc(t.id)}" aria-label="Usuń">✕</button>${row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)}</div>`).join("")}` : ""}
-${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`)).join("")}<div class="small">Sugerowana trasa otwiera się w kreatorze jako kopia.</div>` : ""}`;
+${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`)).join("")}<div class="small">Sugerowana trasa otwiera się jako kopia.</div>` : ""}`;
 }
 function rtBind(r) {
   const n = document.querySelector("#sheet .rtnew");
-  if (n) n.onclick = () => rtBuild(r, []);
+  /* jedno miejsce do układania: góry w 3D; bez 3D zwykły kreator (zostaje też do edycji zapisanych) */
+  const make = p => (window.WebGL2RenderingContext && m3Cfg(r) ? open3d(r, null, undefined, p, true) : rtBuild(r, p));
+  if (n) n.onclick = () => make([]);
   document
     .querySelectorAll("#sheet [data-rt]")
     .forEach(
@@ -116,10 +118,7 @@ function rtBind(r) {
     b =>
       (b.onclick = () => {
         const h = r.hikes[+b.dataset.sug];
-        rtBuild(
-          r,
-          h.rt.filter(k => rtFind(r, k))
-        );
+        make(h.rt.filter(k => rtFind(r, k)));
       })
   );
 }

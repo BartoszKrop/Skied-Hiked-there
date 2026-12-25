@@ -297,7 +297,7 @@ function m3RunHtml(p) {
 <div class="m3kb">${RO || !p.k ? "" : `<button type="button" class="btn m3fv${FAVR[p.k] ? " on" : ""}" data-s="fav" aria-pressed="${!!FAVR[p.k]}">${FAVR[p.k] ? IC.heartf : IC.heart}${tr("Lubię")}</button>`}<button type="button" class="btn" data-s="all">${tr("Wszystkie trasy")}</button></div>`;
 }
 /* 3D ośrodka albo miejsca: karty na dole prowadzą kamerę (lato: cele od najłatwiejszych, zima: ulubione trasy) */
-function open3d(r, hi = null, back, route) {
+function open3d(r, hi = null, back, route, build) {
   if (MODE === "w")
     return m3Open({
       back,
@@ -322,6 +322,7 @@ function open3d(r, hi = null, back, route) {
     back,
     sel: hi,
     route: rtOn(r) ? route || [] : null,
+    build,
     cards: () =>
       hikeOrder(r)
         .filter(k => ok.has(k))
@@ -379,8 +380,9 @@ async function m3Pre(map, ll) {
   };
   await Promise.all([one(), one(), one()]);
 }
+/* build = otwarte z „Ułóż trasę”: od razu gotowe do stukania, bez kart; po zapisie „wstecz” wraca na stronę miejsca */
 /* układanie trasy w oknie 3D, jak na dużej mapie: przytrzymanie zaczyna, stuknięcia dodają, stuknięcie w zaznaczony punkt go usuwa */
-function m3Route(map, r, card, P, back) {
+function m3Route(map, r, card, P, back, build) {
   let p = [],
     H = [],
     held = false,
@@ -401,20 +403,24 @@ function m3Route(map, r, card, P, back) {
     },
     draw = () => {
       mk.splice(0).forEach(m => m.remove());
-      card.classList.toggle("rton", !!p.length);
-      sh.hidden = !p.length;
-      if (!p.length) return (line(), (H = []));
+      card.classList.toggle("rton", !!(p.length || build));
+      sh.hidden = !p.length && !build;
+      if (!p.length) {
+        line();
+        H = [];
+        sh.innerHTML = `<b class="trst">${tr("Ułóż trasę")}</b><div class="trss">${tr("Stuknij pierwszy punkt")}</div>`;
+        return;
+      }
       p.forEach((k, i) => {
         const e = document.createElement("div");
         e.className = "m3p rt";
-        e.innerHTML = `<b>${i + 1}</b><i></i>`;
-        e.onclick = ev => (ev.stopPropagation(), held || set(p.filter((_, j) => j !== i)));
-        if (find(k).ll) mk.push(new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map));
+        e.innerHTML = `<b>${i + 1}</b>`; // na punkcie i bez dotyku: numer na patyku zasłaniał sąsiedni szczyt
+        if (find(k).ll) mk.push(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map));
       });
       line();
       const url = rtUrl(r, p),
         nm = p.map(k => (find(k).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
-      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button><button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button></div><div class="trss">${esc(nm.join(", "))}</div>${
+      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button>${build ? "" : `<button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button>`}</div><div class="trss">${esc(nm.join(", "))}</div>${
         p.length > 1
           ? rtActs(rtDoneable(r, p), r, { p }, true).replace(/ id="rt\w+"/g, "") +
             `<div class="rtvbtns">${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}<button type="button" class="btn" data-a="go">${tr("Zobacz trasę")}</button></div>`
@@ -440,7 +446,7 @@ function m3Route(map, r, card, P, back) {
       D = rtDoneable(r, q.p);
     let saved = false;
     const draft = { p: q.p, ok: () => (saved = true) },
-      ret = () => open3d(r, null, back, saved ? null : q.p),
+      ret = () => (saved && build ? rtDone() : open3d(r, null, back, saved ? null : q.p, build)),
       save = () => rtSave(r, q, { draft });
     if (b.dataset.a === "go") return rtView(r, "", { draft, back: ret });
     if (b.dataset.s === "v") return rtWent(r, q, D, { draft, save, ret: () => (q.id ? rtView(r, q.id, { back: ret }) : ret()) });
@@ -453,7 +459,7 @@ function m3Route(map, r, card, P, back) {
     down = e => {
       stop();
       held = false;
-      if (p.length || (e.originalEvent.touches && e.originalEvent.touches.length > 1)) return;
+      if (p.length || build || (e.originalEvent.touches && e.originalEvent.touches.length > 1)) return;
       at = e.point;
       t = setTimeout(() => {
         held = true;
@@ -470,16 +476,36 @@ function m3Route(map, r, card, P, back) {
   ["mousemove", "touchmove"].forEach(n => map.on(n, move));
   ["mouseup", "touchend", "touchcancel"].forEach(n => map.on(n, up));
   ["movestart", "zoomstart"].forEach(n => map.on(n, stop));
+  /* starty (parkingi, stacje) widać tylko przy układaniu */
+  rtPool(r)
+    .filter(x => x.start && x.ll)
+    .forEach(x => {
+      const e = document.createElement("div");
+      e.className = "m3st";
+      e.innerHTML = `<i></i><span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
+      e.onclick = ev => {
+        ev.stopPropagation();
+        if (held) return;
+        if (p.includes(x.k)) set(p.filter(k => k !== x.k));
+        else if (p.length < RT_MAX) set(p.concat(x.k));
+      };
+      new maplibregl.Marker({ element: e, opacityWhenCovered: "0.5" }).setLngLat(x.ll).addTo(map);
+    });
   p = P.slice();
   draw();
   return {
     tap: (pt, ll) => {
       if (held) return true;
-      if (!p.length) return false;
-      const i = p.findIndex(k => {
-        const q = find(k).ll && map.project(find(k).ll);
-        return q && Math.hypot(q.x - pt.x, q.y - pt.y) < 20;
-      });
+      if (!p.length && !build) return false;
+      /* najbliższy punkt huba: dodaj albo zdejmij; własna pinezka: zdejmij, gdy stuknięto w nią */
+      const k = trKey(r, pt, ll, map),
+        i =
+          k[0] !== "!"
+            ? p.indexOf(k)
+            : p.findIndex(x => {
+                const q = x[0] === "!" && map.project(find(x).ll);
+                return q && Math.hypot(q.x - pt.x, q.y - pt.y) < 20;
+              });
       i >= 0 ? set(p.filter((_, j) => j !== i)) : add(pt, ll);
       return true;
     }
@@ -798,7 +824,7 @@ async function m3Open(o) {
       mark(!!at0 && !o.cam);
       if (o.own || !map.getSource("pt")) return;
       put();
-      if (o.route) RB = m3Route(map, r, box.parentNode, o.route, o.back);
+      if (o.route) RB = m3Route(map, r, box.parentNode, o.route, o.back, o.build);
       map.on("click", e => {
         if (RB && RB.tap(e.point, e.lngLat)) return;
         const f = map.queryRenderedFeatures(

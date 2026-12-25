@@ -1,8 +1,7 @@
-/* ---------- rysunek trasy po szlakach (próba: Tatry): sieć z kafelków szlaki/ jako graf, najkrótsze przejście między punktami = pogrubione szlaki w ich kolorach ----------
+/* ---------- rysunek trasy po szlakach: sieć z kafelków szlaki/ jako graf, najkrótsze przejście między punktami = pogrubione szlaki w ich kolorach ----------
    Tylko obrazek „tędy mniej więcej”, bez liczb i bez nawigacji (decyzja właściciela); do pójścia służy Mapy.com.
    Gdzie punkt leży za daleko od szlaku albo szlaki się nie łączą, odcinka nie ma (bez prostych linii). */
-const RT_NET = { "h-zakopane": [19.72, 49.1, 20.28, 49.36] };
-const RN = { g: {}, leg: new Map() };
+const RN = { g: new Map(), leg: new Map() };
 const rnM = (a, b) => Math.hypot((a[0] - b[0]) * 111320 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110574);
 function rnBuild(F) {
   const id = new Map(),
@@ -135,20 +134,35 @@ function rnGeo(L, K) {
   });
   return out;
 }
-/* cała trasa jako GeoJSON; null poza obszarem próby */
+/* cała trasa jako GeoJSON; null, gdy nie ma tu sieci szlaków. Graf z kafelków wokół punktów huba (ten sam przy kolejnych punktach),
+   a gdy hub jest rozległy, tylko wokół samej trasy; pamiętane 3 ostatnie */
 async function rtLine(r, p) {
-  const b = RT_NET[r.id],
-    P = p.map(k => (rtFind(r, k) || {}).ll).filter(Boolean);
-  if (!b || P.length < 2) return null;
-  const g = await (RN.g[r.id] ||= pmTrails([
-    [b[0], b[1]],
-    [b[2], b[3]]
-  ]).then(F => (F.length ? rnBuild(F) : ((RN.g[r.id] = null), null))));
-  if (!g) return null;
+  const P = p.map(k => (rtFind(r, k) || {}).ll).filter(Boolean);
+  if (P.length < 2) return null;
+  const idx = await tnIdx(),
+    cells = (L, m) => {
+      const [X, Y] = [0, 1].map(a => L.map(q => q[a])),
+        [x0, x1, y0, y1] = [Math.min(...X) - m, Math.max(...X) + m, Math.min(...Y) - m, Math.max(...Y) + m].map(v => Math.floor(v / TN_CELL)),
+        out = [];
+      for (let a = x0; a <= x1; a++) for (let b = y0; b <= y1; b++) if (idx.has(a + "_" + b)) out.push(a + "_" + b);
+      return out;
+    },
+    hub = cells([...pmGeo(r).p, ...P], 0.02),
+    C = hub.length <= 9 ? hub : cells(P, 0.03);
+  if (!C.length || C.length > 12) return null;
+  const id = C.join();
+  if (!RN.g.has(id)) {
+    RN.leg.clear();
+    if (RN.g.size > 2) RN.g.delete(RN.g.keys().next().value);
+    const g = Promise.all(C.map(tnCell)).then(F => rnBuild(F.flat()));
+    RN.g.set(id, g);
+    g.catch(() => RN.g.delete(id));
+  }
+  const g = await RN.g.get(id);
   return {
     type: "FeatureCollection",
     features: P.slice(1).flatMap((c, i) => {
-      const k = P[i].join() + ">" + c.join();
+      const k = id + "|" + P[i].join() + ">" + c.join();
       if (!RN.leg.has(k)) {
         if (RN.leg.size > 200) RN.leg.clear();
         RN.leg.set(k, rnPath(g, P[i], c));
