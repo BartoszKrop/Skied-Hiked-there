@@ -398,22 +398,60 @@ function psLen(k, ll) {
       (A.get(n).push([m, d]), A.get(m).push([n, d]));
     });
   });
-  if (!A.size) return 0;
+  if (!A.size) return { m: 0, path: [] };
   const far = from => {
     const D = new Map([[from, 0]]),
+      back = new Map(),
       Q = [from];
     while (Q.length) {
       const n = Q.shift();
       for (const [m, d] of A.get(n))
         if (!D.has(m) || D.get(n) + d < D.get(m) - 0.5) {
           D.set(m, D.get(n) + d);
+          back.set(m, n);
           Q.push(m);
         }
     }
-    return [...D].reduce((a, b) => (b[1] > a[1] ? b : a));
+    const [end, len] = [...D].reduce((a, b) => (b[1] > a[1] ? b : a));
+    return { end, len, back };
   };
   const dist = n => Math.hypot((P.get(n)[0] - ll.lng) * kx, P.get(n)[1] - ll.lat);
-  return far(far([...A.keys()].reduce((a, b) => (dist(b) < dist(a) ? b : a)))[0])[1];
+  const F = far(far([...A.keys()].reduce((a, b) => (dist(b) < dist(a) ? b : a))).end),
+    path = [];
+  for (let n = F.end; n !== undefined; n = F.back.get(n)) path.push(P.get(n));
+  return { m: F.len, path };
+}
+/* podświetlenie stukniętej trasy albo wyciągu (dokładnie ten przebieg, którego dotyczy dymek); null = zdejmij */
+function psHi(path) {
+  if (!ML) return;
+  const data = path ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: path } } : mlEmpty();
+  try {
+    if (!ML.getSource("ps-hi")) {
+      if (!path) return;
+      ML.addSource("ps-hi", { type: "geojson", data });
+    } else ML.getSource("ps-hi").setData(data);
+    [
+      ["ps-hc", "#ffc400", 11],
+      ["ps-h", "#ffffff", 3]
+    ].forEach(([id, color, width]) => {
+      if (!ML.getLayer(id))
+        ML.addLayer({
+          id,
+          type: "line",
+          source: "ps-hi",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": color, "line-width": width }
+        });
+    });
+    ["ps-hc", "ps-h", "ps-num"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
+  } catch (e) {}
+}
+/* cały przebieg stukniętej linii (z mapy przychodzi przycięta do kafelka) */
+function psLine(f, ll) {
+  const same = JSON.stringify(f.properties),
+    d = x => Math.min(...x.geometry.coordinates.map(c => rnM(c, [ll.lng, ll.lat]))),
+    L = (PS.F || []).filter(x => JSON.stringify(x.properties) === same);
+  return (L.length ? L.reduce((a, b) => (d(b) < d(a) ? b : a)) : f).geometry.coordinates;
 }
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
@@ -434,11 +472,14 @@ function psTap(pt, ll) {
       .setLngLat(ll)
       .setHTML(`<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div></div>`)
       .addTo(ML);
+    psHi(psLine(l, ll));
+    psPop.on("close", () => psHi(null));
     return true;
   }
   if (!f) return false;
   const p = f.properties,
-    len = p.k ? psLen(p.k, ll) : 0,
+    run = p.k ? psLen(p.k, ll) : { m: 0, path: [] },
+    len = run.m,
     heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
   if (psPop) psPop.remove();
   psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
@@ -447,6 +488,8 @@ function psTap(pt, ll) {
       `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div></div>`
     )
     .addTo(ML);
+  psHi(run.path.length > 1 ? run.path : psLine(f, ll));
+  psPop.on("close", () => psHi(null));
   const b = psPop.getElement().querySelector(".psh");
   if (b)
     b.onclick = () => {
