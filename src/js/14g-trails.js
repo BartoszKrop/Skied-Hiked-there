@@ -289,12 +289,12 @@ const trHub = ll => {
   return b;
 };
 /* punkt huba blisko palca, a gdy go nie ma: osobna pinezka */
-function trKey(r, pt, ll) {
+function trKey(r, pt, ll, map = ML) {
   let best = null,
     bd = 22;
   rtPool(r).forEach(x => {
     if (!x.ll) return;
-    const s = ML.project(x.ll),
+    const s = map.project(x.ll),
       d = Math.hypot(s.x - pt.x, s.y - pt.y);
     if (d < bd) ((bd = d), (best = x.k));
   });

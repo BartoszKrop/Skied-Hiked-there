@@ -33,5 +33,6 @@
 - Zmiana dnia celu: przytrzymanie wiersza (`DRG_MS`) podnosi kafelek i przenosi go na inny dzień, w inną kolejność albo do „Do ustalenia” (`bindTripDrag` w `16c`); na komputerze też uchwyt ⠿.
 - **Co teraz (`16k-etap.js`, 25.12)**: karta nad planem zależy od daty (`tripStage`): przed = „Zostało do ustalenia” (ośrodek, propozycje bez głosu, dni bez planu, pakowanie, zakupy), w trakcie = dzisiejszy dzień i „Dodaj wydatek”, po powrocie = „Zamknij wyjazd” (cele z odznaczaniem `askGoals`, rozliczenie, obraz `obrTrip`, gwiazdki). `finishTrip` pyta teraz o każdy cel osobno.
 - W otwartym wyjeździe nie ma plusa w rogu; w Kosztach na dole jest pasek `.tkbar`: „Wydatek” i „Do kupienia”.
+- Notatka wyjazdu (`#tnoteb`) stoi nad dniami; panel celu latem ma „Trasa w Mapy.com” (`mapyTo`, meta gotowa, start wybiera się tam).
 - **Szybkie wyjście** (`outQuick`): „Kto ze mną?” na stronie ośrodka i szczytu, dzień + wolne miejsca; pełny formularz pod „Godzina, zbiórka i opis”. Baza zna tylko dołączanie od razu albo po zgodzie, nie „tylko znajomi”.
 - **Puste ekrany**: `outEmpty` (przykładowe tabliczki z napisem „przykład”), Pakowanie zaczyna od gotowych list.

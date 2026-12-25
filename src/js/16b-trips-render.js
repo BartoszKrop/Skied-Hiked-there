@@ -133,7 +133,7 @@ function renderTrips() {
         D
           ? `<div class="aci">${IC.cal}<span>Dzień</span><select class="sel tdaysel" data-ti="${idx}" aria-label="Wybierz dzień"><option value="0">${it.day ? "Do ustalenia" : "Wybierz dzień"}</option>${Array.from({ length: D }, (_, k) => `<option value="${k + 1}" data-short="${esc(day(k + 1))}" ${it.day === k + 1 ? "selected" : ""}>${dayName(k + 1)}</option>`).join("")}</select></div>`
           : ""
-      }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a><button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
+      }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a>${!it.custom && h && h.ll ? `<a class="aci" target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map}<span>${tr("Trasa w Mapy.com")}</span>${IC.ne}</a>` : ""}<button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
     return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length && !on ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day && !on ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${on ? panel() : ""}</div>`;
   };
   const body = Array.from({ length: D }, (_, k) => {
@@ -395,14 +395,13 @@ function renderTrips() {
         x => `<button type="button" role="tab" data-k="${x[0]}" class="${tripTab === x[0] ? "on" : ""}" aria-selected="${tripTab === x[0]}">${x[1]}</button>`
       )
       .join("")}</div>
-    <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
+    <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
     ${
       window.WebGL2RenderingContext && (W ? base : trip3dL(t).length)
         ? `<div class="t3r"><button type="button" class="btn t3d" id="t3d">${IC.mtn}${tr(W ? "Zobacz ośrodek w 3D" : "Zobacz plan w 3D")}</button>${trip3dOne(t) ? `<button type="button" class="btn t3i" id="t3i" aria-label="${tr("Obraz 9:16")}" title="${tr("Obraz 9:16")}">${IC.img}</button>` : ""}</div>`
         : ""
     }
     <div class="pdays">${body}</div>
-    ${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}
     ${propHtml}
     </div></div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}</div><div class="tkbar"><button type="button" class="btn pri" id="kadd">${IC.plus}${tr("Wydatek")}</button><button type="button" class="btn" id="kshop">${IC.cart}${tr("Do kupienia")}</button></div></div><div class="tacts">
     ${(() => {
@@ -985,7 +984,11 @@ function renderTrips() {
   /* pogoda */
   box.querySelectorAll(".twx").forEach(el => tripWx(el, t));
   if ($("tbase")) $("tbase").onclick = () => pickTripBase(t);
-  if ($("t3d")) $("t3d").onclick = () => trip3d(t);
+  if ($("t3d")) {
+    $("t3d").onclick = () => trip3d(t);
+    mlLoad().catch(() => {});
+    hkStyleLoad().catch(() => {}); // okno 3D rusza wtedy od razu
+  }
   if ($("t3i")) $("t3i").onclick = () => openShare("trip3", t);
   box.querySelectorAll(".hwx").forEach(async el => {
     const it = t.items[+el.dataset.ti],

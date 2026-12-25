@@ -243,7 +243,7 @@ const OKW = {
       const s = fala(182, 6, 70, 2);
       las(s, 15, 0.7, 1.2, C("#17335f"));
       stok(s, C("#27508c"));
-      for (let i = 0; i < 9; i++)
+      for (let i = 0; i < (g.bezSwiatel ? 0 : 9); i++)
         add(`<circle cx="${f(W * (0.3 + rnd() * 0.42))}" cy="${f(194 + rnd() * 12)}" r="1.9" fill="${noc || g.p === "z" ? "#ffd27a" : C("#dfeafa")}"/>`);
     }
   ],
@@ -872,6 +872,7 @@ const okZbior = m => (m === "w" ? OKW : OKS);
 const okKlucz = (k, m) => (okZbior(m)[k] ? k : OKA[m][k] || "");
 function okSvg(k, o) {
   const g = okTlo(o);
+  g.bezSwiatel = o.bezSwiatel; // światła wioski wychodziły zza przycisku na pustym ekranie
   okZbior(o.m)[k][1](g);
   return g.svg();
 }

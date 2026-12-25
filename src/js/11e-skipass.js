@@ -133,16 +133,17 @@ function skiPass(r, v) {
   if (rb) rb.onclick = () => (SPREC = card.classList.toggle("rec"));
 }
 function fitName(h) {
+  const size = px => h.style.setProperty("font-size", px, h.closest(".phn") ? "important" : ""); // .phn h2 ma rozmiar z !important
   const fit = () => {
     if (!h.clientWidth) return;
     h.style.whiteSpace = "nowrap";
-    h.style.fontSize = "38px";
+    size("38px");
     let px = Math.floor((38 * h.clientWidth) / Math.max(h.scrollWidth, h.clientWidth));
     if (px < 30) {
       h.style.whiteSpace = "normal";
       px = 22;
     } else px = px < 38 ? 30 : 38;
-    h.style.fontSize = px + "px";
+    size(px + "px");
   };
   fit();
   requestAnimationFrame(fit);

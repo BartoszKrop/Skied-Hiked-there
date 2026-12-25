@@ -118,7 +118,7 @@ function pusteHtml() {
     fg = w
       ? `<path d="M-200 138L590 2" stroke="#14223f" stroke-width="3.5"/><path d="M195 70v46M128 206v-90h134v90" fill="none" stroke="#14223f" stroke-width="6" stroke-linejoin="round"/><rect x="125" y="148" width="140" height="37" rx="8" fill="#c23a3a"/><rect x="118" y="190" width="154" height="16" rx="8" fill="#96292e"/><path d="M128 185h134" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>`
       : `<ellipse cx="195" cy="232" rx="120" ry="9" fill="#1f5228"/><path d="M195 96L302 230H88z" fill="#d9632f"/><path d="M195 96L302 230H228z" fill="#b04a20"/><path d="M195 118L233 230H163z" fill="#3a1a10"/><path d="M195 118L163 230H147z" fill="#ffb27a"/><path d="M195 96V84M88 230l-13 6M302 230l13 6" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>`;
-  return `<div class="plpus${w ? "" : " dk"}">${okSvg(w ? "zermatt" : "laki", { m: MODE, p: w ? "z" : "d", W: 390, H: 220, seed: 7 })}<svg class="plpf" viewBox="0 0 390 250" aria-hidden="true">${fg}</svg><h2>${tr(w ? "To krzesełko czeka na Ciebie" : "Namiot stoi, brakuje tylko planu")}</h2><button type="button" class="btn" id="tnew">${tr("Zaplanuj wyjazd")}</button></div>`;
+  return `<div class="plpus${w ? "" : " dk"}">${okSvg(w ? "zermatt" : "laki", { m: MODE, p: w ? "z" : "d", W: 390, H: 220, seed: 7, bezSwiatel: true })}<svg class="plpf" viewBox="0 0 390 250" aria-hidden="true">${fg}</svg><h2>${tr(w ? "To krzesełko czeka na Ciebie" : "Namiot stoi, brakuje tylko planu")}</h2><button type="button" class="btn" id="tnew">${tr("Zaplanuj wyjazd")}</button></div>`;
 }
 
 /* usunięcie wyjazdu bez pytania: 8 s na „Cofnij”; wspólny znika z serwera dopiero potem (albo gdy aplikacja idzie w tło) */

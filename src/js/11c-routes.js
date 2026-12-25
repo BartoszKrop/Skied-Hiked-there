@@ -42,6 +42,8 @@ const rtName = (r, p) => {
   const N = p.map(k => ((rtFind(r, k) || {}).n || k.replace(/^@/, "")).replace(/\s*\([^)]*\)/g, ""));
   return N.length > 1 ? N[0] + " → " + N[N.length - 1] : N[0] || "Nowa trasa";
 };
+/* planer Mapy.com z gotową metą, start wybiera się tam */
+const mapyTo = ll => `https://mapy.com/fnc/v1/route?mapset=outdoor&end=${ll[0]},${ll[1]}&routeType=foot_hiking`;
 function rtUrl(r, p) {
   const L = p.map(k => (rtFind(r, k) || {}).ll).filter(Boolean);
   if (L.length < 2) return "";
@@ -386,7 +388,8 @@ function rtView(r, id, o) {
 ${rtActs(npt, r, t, o.draft)}
 <div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">3D</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
 <div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
-  $("rtcx").onclick = o.map ? closeAccount : rtDone;
+  $("rtcx").onclick = o.back || (o.map ? closeAccount : rtDone); // o.back: trasa układana w oknie 3D wraca do niego
+  const keep = o.map || o.back ? { map: o.map, back: o.back } : null;
   if ($("rt3d")) $("rt3d").onclick = () => route3d(r, t, () => rtView(r, id, o));
   const sh = $("rtsh"),
     flip = () => sh.classList.toggle("open");
@@ -413,12 +416,12 @@ ${rtActs(npt, r, t, o.draft)}
   const go = $("rtwas"),
     pb = $("rtplan"),
     sv = save ? () => rtSave(r, t, o) : null;
-  if (go) go.onclick = () => rtWent(r, t, npt, { draft: o.draft, map: o.map, save: sv });
+  if (go) go.onclick = () => rtWent(r, t, npt, { draft: o.draft, map: o.map, save: sv, ret: o.back && (() => rtView(r, t.id, t.id ? keep : o)) });
   if (pb)
     pb.onclick = () => {
       if (sv) sv();
       rtPlan(r, npt);
-      rtView(r, t.id, t.id ? (o.map ? { map: true } : null) : o);
+      rtView(r, t.id, t.id ? keep : o);
     };
   if (o.draft) {
     const nm0 = $("rtren");
@@ -427,7 +430,7 @@ ${rtActs(npt, r, t, o.draft)}
       $("rtsave2").onclick = () => {
         sv();
         toast(tr("Trasa zapisana ✓"));
-        rtView(r, t.id, o.map ? { map: true } : null);
+        rtView(r, t.id, keep);
       };
     return;
   }
@@ -510,11 +513,13 @@ function rtWent(r, t, P, o) {
       ok.textContent = tr("Odhacz") + " " + rtCnt(n);
     },
     back = () =>
-      o.draft && !t.id
-        ? o.map
-          ? closeAccount()
-          : rtView(r, "", { draft: Object.assign({}, o.draft, { p: t.p, name: t.name }) })
-        : rtView(r, t.id, o.map ? { map: true } : null);
+      o.ret
+        ? o.ret()
+        : o.draft && !t.id
+          ? o.map
+            ? closeAccount()
+            : rtView(r, "", { draft: Object.assign({}, o.draft, { p: t.p, name: t.name }) })
+          : rtView(r, t.id, o.map ? { map: true } : null);
   lab();
   box.classList.add("rtwn");
   box.onchange = lab;

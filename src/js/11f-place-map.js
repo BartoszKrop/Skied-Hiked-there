@@ -582,7 +582,13 @@ async function pmRuns(r) {
   /* p: skrajne punkty tras, żeby pochylona mapa zmieściła cały ośrodek */
   const P = loc.flatMap(f => f.geometry.coordinates),
     by = [p => p[0], p => p[1], p => p[0] + p[1], p => p[0] - p[1]].map(k => P.slice().sort((a, b) => k(a) - k(b)));
-  return { b, p: P.length ? by.flatMap(L => [L[0], L[L.length - 1]]) : [[r.x, r.y]], up: m3Up(loc, r), f: F.filter(f => inB(f.geometry.coordinates[0])) };
+  return {
+    own: own.length ? own : loc,
+    b,
+    p: P.length ? by.flatMap(L => [L[0], L[L.length - 1]]) : [[r.x, r.y]],
+    up: m3Up(loc, r),
+    f: F.filter(f => inB(f.geometry.coordinates[0]))
+  };
 }
 const PM_COL = ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"],
   pmW = (a, b) => ["interpolate", ["linear"], ["zoom"], 9, a, 14, b],
@@ -635,7 +641,7 @@ function pmNums(map, D, big) {
       b = c[i] || a;
     best.set(k, {
       type: "Feature",
-      properties: { n, m, c: p.c, l: L },
+      properties: { n, m, c: p.c, l: L, q: p.q || "" },
       geometry: { type: "Point", coordinates: [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u] }
     });
   });
@@ -702,6 +708,18 @@ function pmGeo(r) {
       .map(([h]) => h.ll)
   );
   return { b: pmBox(core, r), p: core.length ? core : [[r.x, r.y]], f: [] };
+}
+/* sieć szlaków wokół jednego celu (plan wyjazdu bywa rozrzucony po całych Alpach) */
+async function pmTrailsAt(ll, seen) {
+  const idx = await tnIdx(),
+    cell = v => Math.floor(v / TN_CELL),
+    keys = [];
+  for (let i = cell(ll[0] - 0.09); i <= cell(ll[0] + 0.09); i++)
+    for (let j = cell(ll[1] - 0.06); j <= cell(ll[1] + 0.06); j++) {
+      const k = i + "_" + j;
+      if (idx.has(k) && !seen.has(k)) (seen.add(k), keys.push(k));
+    }
+  return (await Promise.all(keys.map(tnCell))).flat();
 }
 /* sieć szlaków tylko z kafelków pod mapą (najwyżej 9); pliki po 200–400 KB, więc mapa na nie nie czeka i linie dochodzą, gdy są gotowe */
 async function pmTrails(b) {
@@ -1106,6 +1124,7 @@ function trvCard(r, i) {
     ["Moje", mine ? sec[0] : null],
     ["W pobliżu", q(".trvoth")]
   ]);
+  fitName(nm.firstChild);
   sh.querySelectorAll(":scope>.phb>:not(.trvk):not(.pht)").forEach(e => (e.hidden = true));
   q(".phb").classList.add("trvk");
   phLeadFill(r);
