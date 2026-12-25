@@ -3,7 +3,7 @@
 Strona statyczna, deploy z gałęzi `main`. Źródła w `src/`; `index.html`, `sw.js`, `assets/` w katalogu głównym **generuje build** (nie czytaj, nie edytuj).
 
 ## Tryb pracy: jak najmniej czytania
-1. Znajdź: `python3 tools/f.py -s "wzorzec"` (trafienia z numerem linii i nazwą funkcji), potem `python3 tools/f.py nazwa` (sama funkcja). `Read` tylko z `offset`/`limit`, nigdy całych plików.
+1. Znajdź: `python3 tools/f.py -s "wzorzec"` (trafienia z numerem linii i nazwą funkcji), potem `python3 tools/f.py nazwa` (sama funkcja; olbrzymia pokazuje spis części). Spis pliku: `f.py -l 16b`, reguły CSS: `f.py -c .klasa`. `Read` tylko z `offset`/`limit`, nigdy całych plików.
 2. Dokumentacja: otwórz tylko plik z tabeli niżej, którego dotyczy zmiana, a najlepiej `grep -n słowo docs/*.md`. Przy drobnej poprawce nie otwieraj żadnego.
 3. Edytuj tylko `src/`. Zmiany hurtowe jednym skryptem pythona.
 4. Opublikuj jednym poleceniem: `tools/ship.sh "opis zmiany"` (format, podbicie `APPV`, build, test zima+lato, commit, push). Nie buduj i nie testuj po każdej edycji.
@@ -25,7 +25,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - `00-boot` tryb, `APPV` · `02-core`, `04-logic` rdzeń · `03-state` stan, zapis, synchronizacja, `03b-kopia` kopia konta i scalanie
 - `05-header`, `05b-sceny` grań, odciski, `05c-okladki` okładki wyjazdów, `05d-sceny-okien` rysunki w wyjazdach i usuwanie z „Cofnij”, `06-list` lista i filtry · `07`–`09` tier lista, grupy, staty (`09c-staty` góry sezonów i ekran Rankingi)
 - `10-share-social`, `10b-social` znajomi, `10c-widgets`, `10d-settings-tour`, `10e-opinions`, `10f-places-admin`, `10g-account-stats` konto i `renderStats`, `10h-health-import`, `10i-person`, `10j-db-import`, `10k-ai`/`10k-import-edit`, `10l-google`/`10l-merge`, `10m-obrazy` obrazy 9:16; `07b-recommend`, `09b-crowns`
-- `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass`, `11f-place-map` niska karta punktu, „wstecz”, mapa i układ pełnego widoku · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie, `14j` linia trasy po szlakach) · `15-tabs-mode`, `15b-mgla` brak internetu
+- `11-sheet` karta miejsca i strona szlaku, `11b-edit-dlg`, `11c-routes` moja trasa, `11d-pins` pinezki (admin), `11e-skipass`, `11f-place-map` niska karta punktu, „wstecz”, mapa i układ pełnego widoku · `12`–`14e` mapy (`14b` trasa, `14c` ślad, `14d` szczegół, `14e` trasy narciarskie, `14f` kolor krajów, `14g` szlaki piesze i trasa z mapy, `14h` góry w 3D, `14i` obrazy z 3D, `14j` linia trasy po szlakach) · `15-tabs-mode`, `15b-mgla` brak internetu
 - `16-trips`, `16b` widok wyjazdu, `16c` narzędzia, `16d` plus z menu, `16e` wyjścia, `16f` kafelki, `16g` paragon, `16h` pierwsze wejście, `16i` pakowanie, `16j` nowy wyjazd, `16k` co teraz w wyjeździe i szybkie wyjście, `16l` „Gdzie jestem” i kropka położenia, `16m` zaproszenie z linku, `16n` mapa wyjazdu bez zasięgu · `17-app-init`
 - `src/app.css` style (rozmiary, rogi i kolory tylko ze zmiennych, wzorce na końcu pliku: `docs/ui.md`), `src/index.html` znaczniki, `src/sw.js` service worker, `lib/` biblioteki z wersją w nazwie (`docs/mapa.md`).
 
@@ -33,6 +33,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - `data.js`: jedno miejsce w linii; zmieniaj przez `tools/data.py` (`load`/`save`/`places`). **Zmieniając nazwę szlaku, ustaw `on` = stara nazwa** (klucz pinezek, edycji, list i wyjazdów); nie usuwaj wpisów (oceny po indeksie), ukrywaj `del:true`.
 - Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json` → `src/i18n/{en,de,it}.json` (nie czytaj; build robi z nich osobny plik na język, ładowany przed aplikacją tylko dla wybranego języka). Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
 - Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`; strony miejsc: `tools/podglady.py` (po dodaniu miejsca, `docs/strona.md`).
+- **Nowe cele, miejsca, pinezki: `tools/cele.py`** (dane i tłumaczenia z jednego pliku JSON), źródła współrzędnych: `docs/gdzie.md`, „Dane miejsc i celów”.
 - Przed dodaniem miejsca sprawdź też dodane ręcznie w apce: `tools/extra.json` (kopia z bazy; odświeża ją Actions po zmianie `tools/extra.py`).
 
 ## Dokumentacja (czytaj tylko potrzebny plik)
@@ -52,4 +53,4 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 | `docs/publikacja.md` | #PRZED-PUBLIKACJĄ |
 
 ## Aktualność (obowiązkowe)
-Zmiana struktury, funkcji, bazy, flagi lub konwencji: w tym samym commicie popraw odpowiedni plik w `docs/` (krótko, usuń nieaktualne). Ten plik ma zostać krótki. Zwykłych poprawek nie opisuj.
+Zmiana struktury, funkcji, bazy, flagi lub konwencji: w tym samym commicie popraw odpowiedni plik w `docs/` (krótko, usuń nieaktualne). Ten plik ma zostać krótki. Zwykłych poprawek nie opisuj. Nowa funkcja od ok. 15 linii: jednolinijkowy komentarz nad nią (pokazuje go `f.py -l`); przerobiony nieopisany fragment opisz przy okazji. Skrypt pisany drugi raz trafia do `tools/`.

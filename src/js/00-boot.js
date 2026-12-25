@@ -1,3 +1,4 @@
+/* === start: dane zima/lato (WINTER, SUMMER), tryb MODE, wersja APPV === */
 let MODE = "w";
 const WINTER = { R: DATA.resorts, G: DATA.groups };
 const SUMMER = {
@@ -28,4 +29,4 @@ SUMMER.R.forEach(r => (byIdS[r.id] = r));
 let R = WINTER.R,
   G = WINTER.G,
   byId = byIdW;
-const APPV = "v957";
+const APPV = "v958";

@@ -1,5 +1,7 @@
 # Gdzie czego szukać (czytaj fragmentarycznie)
 
+**Olbrzymie funkcje** (`renderTrips`, `renderSheet0`, `m3Open`, `renderStats`, `openTripPicker`, `openAdmin`): `f.py nazwa` daje spis części z numerami linii, potem `sed` na jeden fragment.
+
 Zasada: najpierw `python3 tools/f.py -s "wzorzec"` (plik, linia, funkcja), potem `python3 tools/f.py funkcja` albo `sed -n 'A,Bp' plik`. Numerów linii nie zapamiętuj (przesuwają się), szukaj po nazwie funkcji lub komentarzu sekcji.
 Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na ten zakres. Reguły późniejsze w pliku nadpisują wcześniejsze (sprawdź ostatnią).
 
@@ -8,7 +10,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 |---|---|
 | Formularz logowania i rejestracji (znaczniki, pola `#lnick/#lemail/#lpass`) | `10b-social`: `accountCard` |
 | Logowanie, rejestracja, przełącznik „Załóż konto” (`#lsw`), reset hasła | `10g-account-stats`: `bindAccount` (`pw`) |
-| Panel „Profil i ustawienia”, sekcje, zwijanie | `10g`: `openAccount`, `setFold` · `10d-settings-tour`: `settingsCard`, `instSettingsHtml`, `bindSettings` |
+| Panel „Profil i ustawienia”, sekcje, zwijanie | `10g`: `openAccount` · `10d-settings-tour`: `settingsCard`, `instSettingsHtml`, `bindSettings` |
 | Przełącznik języka (PL/EN/DE/IT) | `10d`: `langBar` (klasa `.slang`) |
 | Kolor przycisków, motyw | `10d`: `applyAccent`, `accSwatches` · `16-trips`: `applyTheme`, `syncBars` |
 | Znajomi: lista, zaproszenia, powiadomienia | `10b-social`: `friendsCard`, `bindFriends`, `inboxCard`, `bindInbox`, `socLoad`, `nFmt` · `10g`: `openFriends`, `renderFriends` |
@@ -18,6 +20,11 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Karta miejsca, szlaki, oceny | `11-sheet`: `openSheet`, `renderSheet0`, `hikeOps`, `catHtml` · edycja wizyt: `11b-edit-dlg` |
 | Lista, filtry, sortowanie | `06-list`: `renderList`, `initListControls`, `matchR` |
 | Mapy | `12-map` (SVG), `13-map-terrain`, `14-map-maplibre` (MapLibre), `14b` trasy, `14c` ślad |
+| Góry w 3D | `14h-3d`: okno i karty `m3Open`, wejście `open3d`, układanie trasy `m3Route`, sąsiednie miejsca `m3Near`, kamera `m3Fly`/`m3Fit`, wygląd terenu `m3Style`; wyjazd `trip3d`, trasa `route3d` · mapa u góry karty: `11f` `pmStart` |
+| Punkty i szlaki latem na mapach | `11f`: `pmPts`/`pmPt`, `pmSummer`, `pmTrails` · duża mapa: `14d` (punkty), `14g` (szlaki) |
+| Moja trasa | lista, zapis, widok `11c-routes` (`rtView`, `rtBuild`; dodawanie i usuwanie punktu `rtTog`, `rtDrop`) · z dużej mapy `14g` (`trTap`, `trHoldBind`) · linia po szlakach `14j` (`rtLine`) |
+| Trasy narciarskie, ulubione | `14e-pistes`: `psTap`, `psToggle`, `psCard` · w 3D `m3Runs` |
+| Gdzie jestem | `16l-tutaj` |
 | Statystyki | `10g`: `renderStats` (Staty → Moje) · `09c-staty`: góry `stMountain`, Staty → Rankingi `renderRank`/`rkData` · zakładka Tier lista `07-ranking` (`renderTiers`) |
 | Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
 | Wyjazdy i koszty | `16-trips`, `16b`–`16f` |
@@ -30,7 +37,16 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Tłumaczenia UI | teksty `src/i18n/*.json` (dopisuj przez `tools/add_translations.py`), logika `01-i18n.js` (`tr`, `I18P`, `I18C`) |
 | Import Apple Health/GPX | `10h-health-import` |
 
-## CSS (`src/app.css`, szukaj po komentarzu sekcji)
+## Dane miejsc i celów (gotowe narzędzia, nie pisz skryptów od nowa)
+| Zadanie | Polecenie |
+|---|---|
+| Co już jest w okolicy | `python3 tools/cele.py -p siusi` (nazwa, kraj albo `x1,y1,x2,y2`) |
+| Nowe cele, miejsca i pinezki z tłumaczeniami | `python3 tools/cele.py plik.json` (wzór pliku w nagłówku skryptu) |
+| Współrzędne | 1. `tools/ll.json` (nocne geokodowanie, wynik nie zawsze dobry: sprawdź) · 2. stacje kolejek: `python3 tools/wyciagi.py nazwa` · 3. szczyty i schroniska: wyszukiwarka ograniczona do Wikipedii, kilka nazw w jednym zapytaniu, współrzędne są od razu w wynikach. Nominatim i Overpass są niedostępne z powłoki Claude |
+| Czy pinezki leżą przy szlaku | `node tools/szlaki_test.mjs IT` |
+| Czy działa w 3D | `python3 tools/test3d.py h-seceda s` |
+
+## CSS (`src/app.css`: reguły jednego selektora `python3 tools/f.py -c .klasa`, obszar po komentarzu sekcji)
 | Temat | Szukaj |
 |---|---|
 | Karta osoby | `karta osoby (10i-person.js)`, selektory `#pc`, `#pcbg` |

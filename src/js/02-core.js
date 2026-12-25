@@ -1,3 +1,4 @@
+/* === rdzeń: ikony IC, drobne funkcje wspólne (norm, esc, $ i inne) === */
 const IC = {
   mtns: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.1 15.1c2.6-1.6 5.3-1.4 7.9.4 2.7 1.9 5.5 2 8.2.2"/></svg>',
   board:

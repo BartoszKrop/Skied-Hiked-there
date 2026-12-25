@@ -2,6 +2,7 @@
 
 - `tools/smoke.py` sam uruchamia serwer wewnątrz procesu (wolny port); kod wyjścia 1 przy błędach strony.
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, pierwsze wejście, błędy strony).
+- Mapy i 3D: `python3 tools/test3d.py ID_MIEJSCA [w|s] ["JS"] [plik.png]` (`docs/mapa.md`).
 - Zrzuty ekranów na sztucznych danych (atrapa Supabase, bez sieci): `python3 tools/ekrany.py /tmp/x -m w,s -t light,dark -e lista,karta -l de` → stykówki `arkusz-*.png`; `--audyt` zamiast zrzutów sprawdza rozmiary pisma, rogi, pola dotyku, kontrast, wystający tekst i liczbę pełnych przycisków; `--ml` = mapa interaktywna z lokalnej paczki `maplibre-gl`. Listę ekranów (`S`) uzupełniaj przy nowych widokach. Kontrast „obraz w tle” i `color()` bywa fałszywym alarmem.
 - Przeglądarka testowa ma język angielski: przed `goto` ustaw `localStorage skibeen.lang = "pl"` (`add_init_script`), a `skibeen.tour = "1"` wyłącza poradnik przy starcie.
   Poradnik uruchom przez `startTour()`; karta kroku pojawia się po ok.

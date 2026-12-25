@@ -1,3 +1,4 @@
+/* === mapa SVG: rysowanie krajów, punktów i gestów === */
 let showAll = false;
 function mapInit() {
   gGrat = mk("g", {});
