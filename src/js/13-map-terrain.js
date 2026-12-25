@@ -534,7 +534,7 @@ function openMapFilters() {
     opt = id => [...$(id).options].filter(o => !o.hidden && !o.disabled && o.style.display !== "none"),
     chips = (id, L) =>
       `<div class="fchips" data-s="${id}">${(L || opt(id).map(o => [o.value, o.textContent.trim()])).map(([v, t]) => `<button type="button" class="fc2" data-v="${v}">${esc(tr(t))}</button>`).join("")}</div>`,
-    grp = (t, x) => `<div class="mfs"><span>${tr(t)}</span>${x}</div>`,
+    grp = (t, x) => `<div class="mfgp"><span>${tr(t)}</span>${x}</div>`,
     row = (k, t, x) =>
       `<div class="mfr" data-k="${k}"><button type="button" class="mfh" aria-expanded="false"><span>${tr(t)}</span><b></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfb" hidden>${x}</div></div>`,
     any = (id, L) => [[$(id).options[0].value, "każda"], ...L],

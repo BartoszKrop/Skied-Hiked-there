@@ -722,7 +722,7 @@ async function openShare(kind, per) {
     ov.style.display = "flex";
     await loadGeo();
   }
-  const own = { gory: obrGory, odcisk: obrOdcisk }[kind],
+  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip }[kind],
     cv = own ? await own(per) : shareCanvas(kind, per, true);
   if (!cv || no !== openShare.no) return;
   ov.innerHTML = "";
@@ -747,7 +747,10 @@ async function openShare(kind, per) {
   const msg = document.createElement("div");
   msg.className = "small";
   sv.onclick = () =>
-    cv.toBlob(b => saveBlob("mountained-" + (kind === "odcisk" ? "osrodek" : kind === "gory" ? "sezon" : kind) + "-9x16.png", b, msg), "image/png");
+    cv.toBlob(
+      b => saveBlob("mountained-" + (kind === "trip" ? "wyjazd" : kind === "odcisk" ? "osrodek" : kind === "gory" ? "sezon" : kind) + "-9x16.png", b, msg),
+      "image/png"
+    );
   sq.onclick = () => shareCanvas(kind, per, false).toBlob(b => saveBlob("mountained-" + kind + "-4x5.png", b, msg), "image/png");
   cl.onclick = shut;
   ov.onclick = e => {

@@ -41,8 +41,15 @@ function packList(box) {
           .join("")}${PACK_ORDER()
           .map(k => opt(`data-pre="${k}"`, esc(tr(PACK_PRESETS[k].name)), `${tr("gotowa lista")} · ${packN(PACK_PRESETS[k].items.length)}`))
           .join("")}${opt('id="pkone"', "Pusta lista", packN(0))}</div></div>`
-      : `<button type="button" class="btn pri" id="pknew0">＋ Nowa lista</button>`
-  }<div class="kzh"><h2>Moje szablony</h2></div><div class="acl">${tpls
+      : lists.length
+        ? `<button type="button" class="btn pri" id="pknew0">＋ Nowa lista</button>`
+        : `<div class="emx pke"><h2>${tr("Od czego zacząć?")}</h2>${PACK_ORDER()
+            .map(
+              k =>
+                `<button type="button" data-pre="${k}"><span class="tgi">${{ ski: IC.ski, zima: IC.snow, lato: IC.sun }[k] || IC.pack}</span><span class="tgx"><b>${esc(tr(PACK_PRESETS[k].name))}</b><small>${packN(PACK_PRESETS[k].items.length)}</small></span>${IC.plus}</button>`
+            )
+            .join("")}<button type="button" class="pkz" id="pkone">${IC.plus}${tr("Pusta lista")}</button></div>`
+  }<div class="kzh"${lists.length || tpls.length ? "" : " hidden"}><h2>Moje szablony</h2></div><div class="acl">${tpls
     .map(
       x =>
         `<button type="button" class="aci" data-id="${esc(x.id)}"><span><b>${esc(x.name || tr("Szablon"))}</b><small>${packN((x.items || []).length)}</small></span><i class="acg">${IC.chev}</i></button>`

@@ -358,7 +358,7 @@ function renderTrips() {
       : "";
   const costsHtml = `${settHtml}<section class="kzs kze"><div class="kzh"><h2>Wydatki</h2>${totalC ? `<span>${tr("razem")} ${dm(totalC)}</span>` : ""}</div>
     ${cvm.length ? `<div class="kzwarn">${IC.warn} Brak kursu: ${esc(cvm.join(", "))}. Te wydatki nie są wliczone do sum.</div>` : ""}
-    ${listHtml}<button type="button" class="plnk" id="kadd">＋ Dodaj wydatek</button>
+    ${listHtml}
     ${fxHtml}</section>`;
   const shopHtml = `<section class="kzs kzb"><div class="kzh"><h2>Do kupienia</h2></div>${t.shop
     .map(x => {
@@ -395,11 +395,11 @@ function renderTrips() {
         x => `<button type="button" role="tab" data-k="${x[0]}" class="${tripTab === x[0] ? "on" : ""}" aria-selected="${tripTab === x[0]}">${x[1]}</button>`
       )
       .join("")}</div>
-    <div class="tplan">${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
+    <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
     <div class="pdays">${body}</div>
     ${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}
     ${propHtml}
-    </div></div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}</div></div><div class="tacts">
+    </div></div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}</div><div class="tkbar"><button type="button" class="btn pri" id="kadd">${IC.plus}${tr("Wydatek")}</button><button type="button" class="btn" id="kshop">${IC.cart}${tr("Do kupienia")}</button></div></div><div class="tacts">
     ${(() => {
       const auto = tripAuto(),
         man = actGet() === t.id,
@@ -451,6 +451,7 @@ function renderTrips() {
   box.querySelectorAll(".tkt button").forEach(b => (b.onclick = () => tripTabSet(b.dataset.k)));
   $("tedit").onclick = () => openTripEdit(t);
   ["tdates", "tnoteb"].forEach(i => $(i) && ($(i).onclick = () => openTripEdit(t)));
+  stageBind(t, box, rr);
   $("tprop").onclick = () => openTripPicker(t, "", 0);
   tripArt(t, $("tpc"));
   odcFill(box);
@@ -569,6 +570,7 @@ function renderTrips() {
     return parseFloat(String(el ? el.value : "").replace(",", "."));
   });
   $("kadd").onclick = () => openQuickCost({ id: 1, tid: t.id });
+  $("kshop").onclick = () => openQuickShop(t);
   {
     const sec = box.querySelector(".kzb"),
       inp = $("tsn"),

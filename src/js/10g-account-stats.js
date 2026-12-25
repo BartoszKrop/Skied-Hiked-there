@@ -137,6 +137,7 @@ function setGo(k) {
   ov.querySelectorAll(".setp").forEach(e => (e.hidden = e.dataset.p !== k));
   ov.querySelector(".fhd h3").textContent = tr(k ? SETN[k] : "Ustawienia");
   if (was !== k) ov.querySelector(".fbody").scrollTop = 0;
+  lwSync();
 }
 /* „Zaloguj się”: pełny ekran logowania (loginCard) */
 function openLogin() {

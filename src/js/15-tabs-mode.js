@@ -522,6 +522,7 @@ $("filmchips").addEventListener("click", e => {
 });
 function setMode(m) {
   if (m === MODE) return;
+  if (ME) meClose();
   closeSheet();
   MODE = m;
   syncVisits();

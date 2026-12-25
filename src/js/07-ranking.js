@@ -23,7 +23,7 @@ function tierItems() {
   if (MODE === "w")
     return R.filter(r => isVis(r.id) && inReg(r))
       .sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)
-      .map(r => ({ id: r.id, t: visits[r.id].t, html: esc(r.n) }));
+      .map(r => ({ id: r.id, t: visits[r.id].t || (visits[r.id].nt ? "x" : ""), n: r.n, sub: tr(cname(r.c.split(",")[0])), html: esc(r.n) }));
   const L = [];
   R.forEach(r => {
     const v = visits[r.id];
@@ -33,13 +33,42 @@ function tierItems() {
       L.push({
         id: r.id,
         hi: i,
-        t: (v.ht && v.ht[i]) || "",
+        t: (v.ht && v.ht[i]) || (v.nh && v.nh[i] ? "x" : ""),
+        n: h.n,
+        sub: r.n,
         s: (v.hr && v.hr[i]) || 0,
         html: `${esc(h.n)} <span class="small">${esc(r.n)}</span>`
       });
     });
   });
   return L.sort((x, y) => y.s - x.s);
+}
+/* przypisanie: S–D (v.t / v.ht[i]), "x" = „Nie do oceny” (v.nt / v.nh[i], osobno, żeby nie liczyło się nigdzie jako tier), "" = do ułożenia */
+function tierSet(id, hi, t) {
+  const v = visits[id];
+  if (!v) return;
+  if (hi == null) {
+    v.t = t === "x" ? "" : t;
+    if (t === "x") v.nt = 1;
+    else delete v.nt;
+  } else {
+    v.ht = v.ht || {};
+    v.nh = v.nh || {};
+    if (t && t !== "x") v.ht[hi] = t;
+    else delete v.ht[hi];
+    if (t === "x") v.nh[hi] = 1;
+    else delete v.nh[hi];
+  }
+  scheduleSave();
+  renderAll();
+}
+let TIQ = 0; // które z „Do ułożenia” jest teraz pytane („Później” przesuwa dalej)
+/* jedno pytanie naraz: nazwa i od razu S A B C D */
+function tierAsk(none) {
+  if (!none.length || RO) return "";
+  const x = none[TIQ % none.length],
+    at = `data-id="${esc(x.id)}"${x.hi == null ? "" : ` data-hi="${x.hi}"`}`;
+  return `<section class="tiq" ${at}><div class="tiqh"><span>${tr("Do ułożenia")}</span><i>${none.length}</i></div><button type="button" class="tiqn"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></button><div class="tiqb">${TIERS.map(([t, c]) => `<button type="button" data-ts="${t}" style="background:${c}" aria-label="Tier ${t}">${t}</button>`).join("")}</div><div class="tiqf"><button type="button" data-ts="x">${tr("Nie do oceny")}</button>${none.length > 1 ? `<button type="button" data-ts="next">${tr("Później")}</button>` : ""}</div></section>`;
 }
 function renderTiers() {
   const W = MODE === "w";
@@ -58,7 +87,7 @@ function renderTiers() {
   const none = vis.filter(x => !x.t);
   const plans = W ? R.filter(r => isPlan(r.id)) : [];
   const wish = plans.length
-    ? `<div class="card" style="margin-top:14px"><h3>${IC.cal} Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
+    ? `<div class="card" style="margin-top:14px"><h3>${IC.plan} Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
         .slice()
         .sort((x, y) => y.k - x.k)
         .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(r.n)}</button>`)
@@ -74,17 +103,23 @@ function renderTiers() {
     .join("")}</div><div class="tierhome"><select class="sel" data-az id="tierhome" aria-label="${tr("Twój kraj")}">${ccs
     .map(c => `<option value="${c}" data-short="${flag(c)}"${c === home ? " selected" : ""}>${flag(c)} ${esc(tr(cname(c)))}</option>`)
     .join("")}</select></div></div>`;
+  const skip = vis.filter(x => x.t === "x"),
+    q = tierAsk(none);
   $("tiers").innerHTML =
     reg +
+    q +
     (RO || vis.length
       ? ""
       : `<div class="empty">${W ? 'Oznacz kilka miejsc jako "Byłem", a potem ułożysz je tutaj w tier listę.' : 'Oznacz kilka szlaków jako "Byłem", a potem ułożysz je tutaj w tier listę.'}</div>`) +
     rows +
-    (vis.length && !RO /* cudzy ranking: tylko to, co właściciel sam ułożył */
-      ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="members pool box" data-t="">${none.map(chip).join("") || `<span class="small">Wszystko ułożone ✓</span>`}</div></div>`
+    (none.length > 1 && !RO /* cudzy ranking: tylko to, co właściciel sam ułożył */
+      ? `<div class="card" style="margin-top:14px"><h3>Do ułożenia</h3><div class="members pool box" data-t="">${none.map(chip).join("")}</div></div>`
       : "") +
     wish +
-    recHtml();
+    recHtml() +
+    (vis.length && !RO
+      ? `<div class="card tinx" style="margin-top:14px"><h3>${tr("Nie do oceny")}${skip.length ? ` <i>${skip.length}</i>` : ""}</h3><div class="members box" data-t="x">${skip.map(chip).join("") || `<span class="small">${tr("Dotknij nazwy dwa razy, żeby ją tu przenieść")}</span>`}</div></div>`
+      : "");
   bindRec();
 }
 (function () {
@@ -188,13 +223,7 @@ function renderTiers() {
     host._swallow = true;
     setTimeout(() => (host._swallow = false), 0);
     const b = cancel ? null : boxAt(e.clientX, e.clientY);
-    if (b && visits[d.id]) {
-      const v = visits[d.id];
-      if (d.hi == null) v.t = b.dataset.t;
-      else (v.ht = v.ht || {})[d.hi] = b.dataset.t;
-      scheduleSave();
-      renderAll();
-    }
+    if (b) tierSet(d.id, d.hi, b.dataset.t);
   }
   host.addEventListener("change", e => {
     if (e.target.id !== "tierhome") return;
@@ -224,10 +253,40 @@ function renderTiers() {
         renderTiers();
         return;
       }
+      const open = b => {
+          openSheet(b.dataset.id);
+          if (b.dataset.hi != null) trvOpen(b.dataset.id, +b.dataset.hi);
+        },
+        qs = e.target.closest(".tiq");
+      if (qs) {
+        const t = e.target.closest("[data-ts]");
+        if (!t) return e.target.closest(".tiqn") && open(qs);
+        if (t.dataset.ts === "next") {
+          TIQ++;
+          return renderTiers();
+        }
+        return tierSet(qs.dataset.id, qs.dataset.hi, t.dataset.ts);
+      }
       const b = e.target.closest(".m");
       if (!b) return;
-      openSheet(b.dataset.id);
-      if (b.dataset.hi != null) trvOpen(b.dataset.id, +b.dataset.hi);
+      if (RO || !b.classList.contains("chip")) return open(b);
+      /* dwa dotknięcia: do „Nie do oceny” albo z powrotem do ułożenia; jedno otwiera miejsce */
+      const k = b.dataset.id + "|" + b.dataset.hi;
+      if (host._tap && host._tap.k === k) {
+        clearTimeout(host._tap.t);
+        host._tap = null;
+        const to = b.closest(".box").dataset.t === "x" ? "" : "x";
+        tierSet(b.dataset.id, b.dataset.hi, to);
+        return toast(tr(to ? "Przeniesiono do „Nie do oceny”" : "Wraca do ułożenia"));
+      }
+      if (host._tap) clearTimeout(host._tap.t);
+      host._tap = {
+        k,
+        t: setTimeout(() => {
+          host._tap = null;
+          open(b);
+        }, 290)
+      };
     },
     true
   );

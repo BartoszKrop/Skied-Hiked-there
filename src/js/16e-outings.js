@@ -96,7 +96,11 @@ function renderOutings() {
   outCount();
   plOut();
   if (!outOn()) {
-    el.innerHTML = `<button type="button" class="pladd e" id="outlog0">${IC.users}<span>Zaloguj się</span></button>`;
+    el.innerHTML = outEmpty(true);
+    $("outreg").onclick = () => {
+      openLogin();
+      if ($("lsw")) $("lsw").click();
+    };
     $("outlog0").onclick = openLogin;
     return;
   }
@@ -107,7 +111,7 @@ function renderOutings() {
       ? `<div class="small">Ładowanie…</div>`
       : l.length
         ? `<div class="sgl">${l.map(outCard).join("")}</div><div class="sgf"><button type="button" class="btn" id="outnew">${IC.plus}<span>Nowe wyjście</span></button><button type="button" class="btn" id="outmap">${IC.map}<span>Na mapie</span></button></div>`
-        : `<button type="button" class="pladd e" id="outnew">${IC.plus}<span>Nowe wyjście</span></button>`
+        : outEmpty(false)
   }`;
   if ($("outnew")) $("outnew").onclick = () => outForm();
   if ($("outmap"))
@@ -129,6 +133,22 @@ function renderOutings() {
         else if (b.dataset.a === "open") outOpen(o);
       })
   );
+}
+/* pusty ekran: po co są wyjścia, dwie tabliczki przykładowe (nieklikalne) i pierwszy krok */
+function outEmpty(guest) {
+  const W = MODE === "w",
+    d = k => {
+      const x = new Date();
+      x.setDate(x.getDate() + ((6 - x.getDay() + 7) % 7 || 7) + k);
+      return isoDay(x);
+    },
+    ex = (n, s, day) =>
+      `<div class="sgp"><div class="sga"><div class="sgi"><span class="sgb"><span class="sgd">${outDay({ day })}</span><span class="sgt"><b>${n}</b><small>${s}</small></span></span></div></div></div>`;
+  return `<div class="emx"><h2>${tr("Dołącz do kogoś na jeden dzień")}</h2><div class="sgl exm" aria-hidden="true"><i>${tr("przykład")}</i>${ex(W ? "Szczyrk" : "Rysy", tr("2 wolne miejsca"), d(0))}${ex(W ? "Livigno" : "Tarnica", tr("3 wolne miejsca"), d(1))}</div>${
+    guest
+      ? `<button type="button" class="btn pri" id="outreg">${tr("Załóż konto")}</button><button type="button" class="btn" id="outlog0">${tr("Mam już konto")}</button>`
+      : `<button type="button" class="btn pri" id="outnew">${IC.plus}${tr("Nowe wyjście")}</button>`
+  }</div>`;
 }
 async function outJoin(o) {
   let msg = "";
@@ -176,7 +196,7 @@ function outForm(pre) {
   ov.innerHTML = `<div class="card outf" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>${pre.trip ? "Zaproś innych na ten dzień" : "Stwórz wyjście"}</h3>${pre.trip ? `<div class="sub">Osoby z wyjazdu będą w wyjściu automatycznie; obcy zobaczą tylko wyjście i jego czat, nie wyjazd.</div>` : ""}
     <div class="fld"><label>${M === "s" ? "SZLAK" : "MIEJSCE"}</label><input id="outp" class="lin" placeholder="${M === "s" ? "Szukaj szlaku…" : "Szukaj miejsca…"}" autocomplete="off" value="${esc(hk || (pid ? (at(pid) || {}).n || "" : ""))}"><div id="outpr" class="small" style="margin-top:6px"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>DATA</label><input id="outd" type="date" class="lin" ${pre.trip && pre.day ? `value="${pre.day}" disabled` : `min="${today}" value="${pre.day && pre.day >= today ? pre.day : pre.mode ? "" : today}"`}></div><div class="fld" style="flex:1"><label>LIMIT OSÓB</label><input id="outl" type="number" class="lin" min="2" max="50" value="${pre.lim || 6}"></div></div>
-    <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="sel"><option value="open">Otwarte dla wszystkich</option><option value="approval">Na moje zatwierdzenie</option></select></div>
+    <div class="fld"><label>DOŁĄCZANIE</label><select id="outj" class="sel"><option value="open">Otwarte dla wszystkich</option><option value="approval"${pre.join === "approval" ? " selected" : ""}>Na moje zatwierdzenie</option></select></div>
     <div class="fld"><label>OPIS</label><textarea id="outx" class="lin" rows="2" maxlength="300" placeholder="Plan, tempo, wymagania…"></textarea></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>GODZINA ZBIÓRKI</label><input id="outt" type="time" class="lin" step="300"></div><div class="fld" style="flex:1;min-width:0"><label>PUNKT ZBIÓRKI</label><input id="outm" class="lin" maxlength="180"></div></div><div class="small" style="margin:-4px 0 12px">Godzina i miejsce są widoczne po przyjęciu.</div>
     <div style="display:flex;gap:8px"><button class="btn" id="outc" style="flex:1">Anuluj</button><button class="btn pri" id="outs2" style="flex:1">Stwórz</button></div></div>`;

@@ -4,6 +4,7 @@ let LOW = false /* otwarta niska karta (curId ustawione, #sheet schowany) */,
   LOWH = null; /* indeks punktu huba (lato, z bliska) albo null = całe miejsce */
 /* stuknięcie w punkt mapy; gdy pełna karta już stoi obok mapy (komputer), podmienia jej treść */
 function mapOpen(id, hi = null) {
+  if (ME) meClose();
   if (OUTF && OUTF.out && outAt(id)) return;
   if (!byId[id]) return;
   if (curId && !LOW) return hi === null ? openSheet1(id) : goHike(id, hi, true);
@@ -345,11 +346,13 @@ function lwLayers() {
     if (TRV && !TRV.low) L.push(trvClose);
   }
   has(".view.on #msrch:not(.out)");
+  has("body.meopen #v-mapa.on", meClose);
   has("#fabw.open", fabClose);
   has("#tappick");
   const ov = $("acctov");
   if (ov && ov.classList.contains("in") && ov.style.display !== "none") {
     L.push(closeAccount);
+    if (SETP && SOC.ov === "account") L.push(closeAccount); // strona ustawień: najpierw lista
     if (SETBK) L.push(closeAccount); // okno otwarte z ustawień: najpierw wraca do nich
     if (AI.rb && ov.querySelector(".rtv,.rtc,.outf")) L.push(closeAccount); // trasa albo formularz z czatu
   }
@@ -847,7 +850,7 @@ function placeCard(r, v) {
   const visit = [sect("#saddstay"), rate, note, q(":scope>.rcat")],
     facts = [desc, tiles.isConnected ? tiles : null, wx],
     who = q("#opfr"),
-    act = [q("#sstat") || q(".two"), q(".frwant")],
+    act = [q("#sstat") || q(".two"), q(".frwant"), q(".outq")],
     fav = q("#favruns"),
     ops = sect("#opsec"),
     hikes = q(".hks");

@@ -1,0 +1,204 @@
+/* === „Gdzie jestem”: położenie tylko po dotknięciu, liczone na urządzeniu, nigdzie nie wysyłane ani nie zapisywane ===
+   zima: ośrodek w pobliżu i „Dopisz dzisiejszy dzień”; lato: najbliższe cele z oboma przyciskami */
+let ME = null; // {x, y} ostatnie położenie, tylko w pamięci
+const ME_R = 8; // km: tyle od punktu ośrodka może mieć ktoś, kto na nim jest
+function meLocate() {
+  if (!navigator.geolocation) return toast(tr("Ta przeglądarka nie podaje położenia"));
+  const b = $("mebtn");
+  if (b.classList.contains("wait")) return;
+  b.classList.add("wait");
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      b.classList.remove("wait");
+      ME = { x: p.coords.longitude, y: p.coords.latitude };
+      if (curId) closeSheet();
+      meMark();
+      meMove();
+      mePanel();
+    },
+    e => {
+      b.classList.remove("wait");
+      toast(tr(e.code === 1 ? "Włącz dostęp do położenia w ustawieniach przeglądarki" : "Nie udało się ustalić położenia"));
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+  );
+}
+function meMove() {
+  const z = MODE === "w" ? 11 : 12;
+  if (ML)
+    ML.flyTo({
+      center: [ME.x, ME.y],
+      zoom: Math.max(ML.getZoom(), z),
+      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900,
+      padding: { bottom: 180 }
+    });
+  else mapGoTo(ME);
+}
+function meMark() {
+  if (meMark.m) meMark.m.remove();
+  meMark.m = null;
+  if (!ME) return;
+  if (ML) {
+    const e = document.createElement("div");
+    e.className = "medot";
+    meMark.m = new maplibregl.Marker({ element: e }).setLngLat([ME.x, ME.y]).addTo(ML);
+  } else {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", px(ME.x));
+    c.setAttribute("cy", py(ME.y));
+    c.setAttribute("r", 0.05);
+    c.setAttribute("class", "medots");
+    $("map").append(c);
+    meMark.m = c;
+  }
+}
+const kmTxt = d => (d < 1 ? Math.max(50, Math.round(d * 20) * 50) + " m" : d.toLocaleString(LOC(), { maximumFractionDigits: d < 10 ? 1 : 0 }) + " km");
+function meClose() {
+  const b = $("mepn");
+  if (b) b.hidden = true;
+  document.body.classList.remove("meopen");
+  ME = null;
+  meMark();
+  lwSync();
+}
+const meDayKey = id => "skibeen.dzis." + id;
+const meDone = id => {
+  try {
+    return localStorage.getItem(meDayKey(id)) === isoDay(new Date());
+  } catch (e) {
+    return false;
+  }
+};
+/* jeden dzień więcej w wizycie z tego miesiąca (bez wizyt z importu, żeby późniejszy plik z zegarka nie zniknął jako powtórka) */
+function meAddDay(r) {
+  const n = new Date(),
+    y = String(n.getFullYear()),
+    m = String(n.getMonth() + 1).padStart(2, "0"),
+    bk = visits[r.id] ? JSON.parse(JSON.stringify(visits[r.id])) : null,
+    v = (visits[r.id] = visits[r.id] || newEntry("v"));
+  v.s = "v";
+  v.stays = v.stays || [];
+  let s = v.stays.find(x => !x.dl && String(x.y) === y && String(x.m).padStart(2, "0") === m);
+  if (!s) {
+    s = { y, m, d: 0 };
+    v.stays = sortStays([...v.stays, s]);
+    s = v.stays.find(x => !x.dl && String(x.y) === y && x.m === m);
+  }
+  s.d = (+s.d || 0) + 1;
+  try {
+    localStorage.setItem(meDayKey(r.id), isoDay(n));
+  } catch (e) {}
+  scheduleSave();
+  renderAll();
+  mePanel();
+  toastUndo(tr("Dopisano dzisiejszy dzień") + " ✓", () => {
+    if (bk) visits[r.id] = bk;
+    else delete visits[r.id];
+    try {
+      localStorage.removeItem(meDayKey(r.id));
+    } catch (e) {}
+    scheduleSave();
+    renderAll();
+    if (ME) mePanel();
+  });
+}
+function mePanel() {
+  let b = $("mepn");
+  if (!b) {
+    b = document.createElement("section");
+    b.id = "mepn";
+    $("mapwrap").append(b);
+    b.onclick = e => {
+      const k = e.target.closest("[data-m]");
+      if (!k || !ME) return;
+      const [a, id, i] = k.dataset.m.split("|"),
+        r = byId[id];
+      if (a === "x") return meClose();
+      if (a === "day") return meAddDay(r);
+      if (a === "open") {
+        meClose();
+        return mapOpen(id, i === undefined || i === "" ? null : +i);
+      }
+      const v = (visits[id] = visits[id] || newEntry(a === "v" ? "v" : "p"));
+      if (a === "v") {
+        v.s = "v";
+        v.done = v.done || {};
+        if (v.done[i]) {
+          if ((v.hr && v.hr[i]) || (v.hn && v.hn[i])) return toast(tr("Ten cel ma ocenę albo notatkę, odznaczysz go na jego stronie"));
+          delete v.done[i];
+          if (v.hd) delete v.hd[i];
+        } else {
+          v.done[i] = 1;
+          if (v.hp) delete v.hp[i];
+          v.hd = v.hd || {};
+          v.hd[i] = isoDay(new Date());
+        }
+      } else {
+        v.hp = v.hp || {};
+        if (v.done && v.done[i]) return;
+        if (v.hp[i]) delete v.hp[i];
+        else v.hp[i] = 1;
+      }
+      scheduleSave();
+      renderAll();
+      mePanel();
+    };
+  }
+  const W = MODE === "w",
+    x = `<button type="button" class="mex" data-m="x" aria-label="${tr("Zamknij")}">✕</button>`;
+  let h = "";
+  if (W) {
+    const L = R.map(r => ({ r, d: km2(ME, r) })).sort((a, c) => a.d - c.d),
+      n = L[0];
+    if (n && n.d <= ME_R) {
+      const r = n.r,
+        v = visits[r.id],
+        now = new Date(),
+        s0 = now.getFullYear() - (now.getMonth() >= 6 ? 0 : 1),
+        sea = Object.values(visits).reduce(
+          (q, e) =>
+            q + (e && e.s === "v" ? (e.stays || []).reduce((z, s) => z + (+s.y && (+s.m && +s.m >= 7 ? +s.y : +s.y - 1) === s0 ? +s.d || 0 : 0), 0) : 0),
+          0
+        ),
+        here = v ? (v.stays || []).reduce((z, s) => z + (+s.d || 0), 0) : 0,
+        dn = k => tr(k + " " + plur(k, "dzień", "dni", "dni"));
+      h = `<small>${tr("Jesteś tutaj")}</small><h2>${esc(r.n)}</h2>${
+        RO
+          ? ""
+          : meDone(r.id)
+            ? `<div class="meok">${IC.check}${tr("Dzisiejszy dzień dopisany")}</div>`
+            : `<button type="button" class="btn pri" data-m="day|${esc(r.id)}">${IC.plus}${tr("Dopisz dzisiejszy dzień")}</button>`
+      }<div class="mef"><span>${here ? tr("Tutaj") + ": " + dn(here) : ""}</span><span>${sea ? tr("Sezon") + ": " + dn(sea) : ""}</span></div><button type="button" class="plnk" data-m="open|${esc(r.id)}">${tr("Zobacz ośrodek")}</button>`;
+    } else
+      h = `<h2>${tr("Najbliżej Ciebie")}</h2>${L.slice(0, 4)
+        .map(
+          z =>
+            `<div class="mer"><button type="button" class="meb" data-m="open|${esc(z.r.id)}"><b>${esc(z.r.n)}</b><small>${kmTxt(z.d)}, ${tr(Math.round(z.r.k) + " km tras")}</small></button></div>`
+        )
+        .join("")}`;
+  } else {
+    const L = [];
+    R.forEach(r => {
+      if (Math.abs(r.y - ME.y) > 1.5) return;
+      (r.hikes || []).forEach((g, i) => onMap(g) && L.push({ r, g, i, d: km2(ME, { x: g.ll[0], y: g.ll[1] }) }));
+    });
+    L.sort((a, c) => a.d - c.d);
+    h = `<h2>${tr("Najbliżej Ciebie")}</h2>${
+      L.slice(0, 4)
+        .map(z => {
+          const st = hkState(z.r.id, z.i),
+            k = esc(z.r.id) + "|" + z.i;
+          return `<div class="mer"><button type="button" class="meb" data-m="open|${k}"><b>${esc(z.g.n)}</b><small>${[kmTxt(z.d), z.g.d && tr(z.g.d), z.g.t].filter(Boolean).map(esc).join(", ")}</small></button>${
+            RO
+              ? ""
+              : `<button type="button" class="tick${st === "v" ? " on" : ""}" data-m="v|${k}" aria-label="${tr("Byłem")}" aria-pressed="${st === "v"}">✓</button><button type="button" class="tick plan${st === "p" ? " pon" : ""}" data-m="p|${k}" aria-label="${tr("Planuję")}" aria-pressed="${st === "p"}">${IC.plan}</button>`
+          }</div>`;
+        })
+        .join("") || `<div class="mef">${tr("W pobliżu nie ma celów z bazy")}</div>`
+    }`;
+  }
+  b.innerHTML = x + h;
+  b.hidden = false;
+  document.body.classList.add("meopen");
+  lwSync();
+}

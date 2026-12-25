@@ -311,7 +311,7 @@ const TOUR = [
   {
     v: "mapa",
     pre: () => openMapFilters(),
-    s: ".mfm .mfs",
+    s: ".mfm .mfgp",
     t: "Filtry mapy",
     x: "Kraj, ocena, wielkość, pogoda i inne. <b>Widok mapy</b> przełącza: zwykły, znajomi (gdzie byli i co planują) i trzeci, który zostawiam Tobie do odkrycia."
   },
@@ -371,13 +371,6 @@ const TOUR = [
     s: ".tcur",
     t: "Aktywny wyjazd",
     x: "Wyjazd w trakcie swojego terminu staje się aktywny sam, a tutaj możesz ustawić to ręcznie. Aktywny wyjazd ma w rogu ekranu własny przycisk: otwiera wyjazd, dodaje wydatek albo rzecz do kupienia."
-  },
-  {
-    v: "wyjazdy",
-    demo: 1,
-    s: "#fabx",
-    t: "Plus",
-    x: "Plus w rogu wyjazdu dodaje wydatek, rzecz do kupienia albo propozycję."
   },
   {
     v: "wyjscia",

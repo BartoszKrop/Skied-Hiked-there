@@ -72,23 +72,20 @@ function fabClose() {
   w.classList.remove("open");
   $("fabx").setAttribute("aria-expanded", "false");
 }
-/* co jest w rogu: "trip" = plus w otwartym wyjeździe, "act" = „Aktywny wyjazd” na Mapie, Liście, w Planach i Znajomych, "" = nic (kartę miejsca i pełny ekran chowa CSS) */
+/* co jest w rogu (w otwartym wyjeździe nic, przyciski są w Kosztach): "act" = „Aktywny wyjazd” na Mapie, Liście, w Planach i Znajomych, "" = nic (kartę miejsca i pełny ekran chowa CSS) */
 function fabKind() {
   if (RO) return "";
-  if (show._t === "wyjazdy" && fabRound()) return "trip";
+  if (show._t === "wyjazdy" && fabRound()) return "";
   return ["mapa", "lista", "wyjazdy", "wyjscia", "znajomi"].includes(show._t) && curTrip() ? "act" : "";
 }
 function fabActs() {
-  const trip = fabKind() === "trip",
-    t = trip ? allTrips().find(x => x.id === tripOpen) : curTrip();
+  const t = curTrip();
   if (!t) return [];
-  const A = [
-    [IC.wallet, "Nowy wydatek", () => (trip && tripTabSet("k"), openQuickCost({ id: 1, tid: t.id }))],
-    [IC.cart, "Rzecz do kupienia", () => (trip && tripTabSet("k"), openQuickShop(t))]
+  return [
+    [IC.map, "Otwórz wyjazd", () => goTrip(t)],
+    [IC.wallet, "Nowy wydatek", () => openQuickCost({ id: 1, tid: t.id })],
+    [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)]
   ];
-  return trip
-    ? [...A, [t.mode === "w" ? IC.mtn : IC.foot, "Propozycja", () => (tripTabSet("p"), openTripPicker(t, "", 0))]]
-    : [[IC.map, "Otwórz wyjazd", () => goTrip(t)], ...A];
 }
 const tripClosed = t => !!(t.closed || (!t.shared && t.fin));
 const tripEnded = t => !!t.from && (t.to && t.to > t.from ? t.to : t.from) < isoDay(new Date());
@@ -129,52 +126,48 @@ async function finishTrip(t) {
     bs = W ? tripBase(t) : null, // ośrodek wyjazdu też się zapisuje, w dni bez innego ośrodka
     places = [...new Set([...(bs ? [bs.id] : []), ...its.map(i => i.p)])];
   if (!places.length) return;
-  if (
-    !(await appConfirm(
-      "Zapisać u Ciebie: " +
-        (W
-          ? places.length + " " + plur(places.length, "ośrodek", "ośrodki", "ośrodków") + " jako odwiedzone"
-          : its.length + " " + plur(its.length, "cel", "cele", "celów") + " jako zaliczone") +
-        " (" +
-        y +
-        (m ? "-" + m : "") +
-        ")?"
-    ))
-  )
-    return;
+  const G = tripGoals(t),
+    sel = await askGoals(t, G);
+  if (!sel) return;
+  const pOk = pid => G.some(g => g.id === pid && sel.has(g.key)),
+    hOk = (pid, k) => !G.some(g => g.id === pid && g.k === k && !sel.has(g.key));
   let add = 0;
-  places.forEach(pid => {
-    const r = byId[pid],
-      e = store_[pid] || (store_[pid] = newEntry("v"));
-    e.s = "v";
-    e.done = e.done || {};
-    e.hp = e.hp || {};
-    e.stays = e.stays || [];
-    if (W) {
-      const on = f => new Set(its.filter(i => i.day && f(i)).map(i => i.day)),
-        own = on(i => i.p === pid),
-        oth = on(i => i.p !== pid),
-        days =
-          bs && bs.id === pid && t.from && t.to ? Array.from({ length: tripDays(t) }, (_, k) => k + 1).filter(d => own.has(d) || !oth.has(d)).length : own.size;
-      if (!e.stays.some(k => String(k.y) === y && (!k.m || k.m === m))) {
-        e.stays.push({ y, m, d: days });
-        e.stays = sortStays(e.stays);
-        add++;
+  places
+    .filter(pid => !G.length || pOk(pid))
+    .forEach(pid => {
+      const r = byId[pid],
+        e = store_[pid] || (store_[pid] = newEntry("v"));
+      e.s = "v";
+      e.done = e.done || {};
+      e.hp = e.hp || {};
+      e.stays = e.stays || [];
+      if (W) {
+        const on = f => new Set(its.filter(i => i.day && f(i)).map(i => i.day)),
+          own = on(i => i.p === pid),
+          oth = on(i => i.p !== pid),
+          days =
+            bs && bs.id === pid && t.from && t.to
+              ? Array.from({ length: tripDays(t) }, (_, k) => k + 1).filter(d => own.has(d) || !oth.has(d)).length
+              : own.size;
+        if (!e.stays.some(k => String(k.y) === y && (!k.m || k.m === m))) {
+          e.stays.push({ y, m, d: days });
+          e.stays = sortStays(e.stays);
+          add++;
+        }
+      } else {
+        its
+          .filter(i => i.p === pid)
+          .forEach(i => {
+            const k = (r.hikes || []).findIndex(h => hkIs(h, i.n));
+            if (k >= 0 && !e.done[k] && hOk(pid, k)) {
+              e.done[k] = 1;
+              delete e.hp[k];
+              add++;
+            }
+          });
+        if (!e.stays.some(k => String(k.y) === y)) e.stays.push({ y, m: "" });
       }
-    } else {
-      its
-        .filter(i => i.p === pid)
-        .forEach(i => {
-          const k = (r.hikes || []).findIndex(h => hkIs(h, i.n));
-          if (k >= 0 && !e.done[k]) {
-            e.done[k] = 1;
-            delete e.hp[k];
-            add++;
-          }
-        });
-      if (!e.stays.some(k => String(k.y) === y)) e.stays.push({ y, m: "" });
-    }
-  });
+    });
   t.finBy = t.finBy || {};
   t.finBy[me] = Date.now();
   tripSave();
