@@ -251,7 +251,7 @@ function tnTap(pt, ll) {
   const at = ll.lng.toFixed(5) + "," + ll.lat.toFixed(5),
     link = (href, t) => `<a target="_blank" rel="noopener" href="${href}">${t}${IC.ne}</a>`,
     row = ({ properties: p }) =>
-      `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}</b></button><button type="button" class="tnx" data-gpx="${p.i}" data-n="${esc(tnName(p))}" aria-label="${tr("Pobierz GPX")}: ${esc(tnName(p))}" title="GPX">${IC.dl}</button></div>`;
+      `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}<small></small></b></button><button type="button" class="tnx" data-gpx="${p.i}" data-n="${esc(tnName(p))}" aria-label="${tr("Pobierz GPX")}: ${esc(tnName(p))}" title="GPX">${IC.dl}</button></div>`;
   if (tnPop) tnPop.remove();
   const pop = (tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp" })
       .setLngLat(ll)
@@ -272,6 +272,15 @@ function tnTap(pt, ll) {
   el.querySelectorAll(".tnn").forEach(b => (b.onclick = () => pick(+b.dataset.i)));
   el.querySelectorAll(".tnx").forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
   pick(L[0].properties.i);
+  /* długość każdego szlaku z okienka (ten sam przebieg co podświetlenie); bez całości nic */
+  el.querySelectorAll(".tnn").forEach(async b => {
+    const w = await tnWhole(+b.dataset.i).catch(() => null);
+    if (!w || !w.full || tnPop !== pop) return;
+    let m = 0;
+    w.L.forEach(C => C.forEach((c, i) => i && (m += rnM(C[i - 1], c))));
+    if (m)
+      b.querySelector("small").textContent = "≈ " + (m < 950 ? Math.max(50, Math.round(m / 50) * 50) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km");
+  });
   return true;
 }
 
