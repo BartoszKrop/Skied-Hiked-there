@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v972", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.ccd501f458.js","de":"assets/i18n-de.e314632487.js","it":"assets/i18n-it.69882c84b7.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.8f21f22827.js", "assets/data.8ceb4d6d32.js", "assets/app.d3ab10a60a.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.c2afa581cf.json", "assets/trasy.ca3d163bab.json"];
+const TC = "sht-tiles", C = "sht-v973", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.ccd501f458.js","de":"assets/i18n-de.e314632487.js","it":"assets/i18n-it.69882c84b7.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.89d882b528.js", "assets/data.8ceb4d6d32.js", "assets/app.d3ab10a60a.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.c2afa581cf.json", "assets/trasy.ca3d163bab.json"];
 let tn = 0;
 // Mapa zapisana do wyjazdu (16n-bez-zasiegu.js): tylko, gdy sieć zawiedzie; kafelki planety bez numeru wersji.
 const trip = async u => {
@@ -50,6 +50,7 @@ self.addEventListener("fetch", e => {
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
+    if (m && /\/assets\/[^/]+\.[0-9a-f]{10}\.(js|css|json)$/.test(u.pathname)) return m; // odcisk treści w nazwie: plik się nie zmienia, bez sieci
     const net = fetch(r.url, {cache: "no-store"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
     return r.mode === "navigate" ? net.catch(() => c.match("./")) : orTrip(net, r.url);

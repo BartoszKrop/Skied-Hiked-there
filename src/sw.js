@@ -50,6 +50,7 @@ self.addEventListener("fetch", e => {
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
   e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
+    if (m && /\/assets\/[^/]+\.[0-9a-f]{10}\.(js|css|json)$/.test(u.pathname)) return m; // odcisk treści w nazwie: plik się nie zmienia, bez sieci
     const net = fetch(r.url, {cache: "no-store"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
     return r.mode === "navigate" ? net.catch(() => c.match("./")) : orTrip(net, r.url);

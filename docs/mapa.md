@@ -37,6 +37,7 @@
 - „Więcej informacji” (hub i szlak, lato) to zwykły link do wyszukiwania w Google; okno z Komoot/AllTrails itd. (`openHubLinks`) usunięto na prośbę właściciela (12.2026).
 - W okienku punktu mapki huba nazwa jest linkiem: zamyka mapkę, rozwija ten szlak na karcie (`hkOpen`) i przewija do niego (`ix` = indeks szlaku w `r.hikes`).
 - Biblioteki (MapLibre, supabase-js) są w `lib/` z wersją w nazwie, w osobnym cache `sht-lib2` (pobierane raz na wersję biblioteki). Podbicie wersji: nowy plik w `lib/`, potem `ML_SRC`, `src/index.html` (skrypt i preload) i `LIB` w `src/sw.js`; plik tłumaczeń (`assets/i18n-xx`) nie jest w SHELL, ale przy instalacji nowej wersji SW dociąga go dla języka znalezionego w starym cache (`oldLangs` w `src/sw.js`).
+- Pliki `assets/` z odciskiem treści w nazwie: `src/sw.js` po trafieniu w pamięci nie pyta sieci; nową wersję przynosi nowy `sw.js` (instalacja pobiera całą `SHELL`).
 - Mapa szlaków huba (`openHubMap(r, focus)` w `14c-track.js`, style `/* mapa szlaków huba */`): punkty `ll` w kolorach trudności (#2fbf87/#e8a93a/#e0566a jak `.db0-2`), ✓ = byłem, przerywana obwódka = planuję, filtr trudności, lista pod mapą (1. klik = pokaż, 2. klik = otwórz na karcie), okienko z opisem (nazwa = link do szlaku na karcie; bez przycisków); przycisk „Na mapie” przy szlaku (`hkmap1`) otwiera mapę z tym szlakiem. Publiczne strony (`tools/seo.mjs`) używają tych samych kolorów, numerów i zachowania (klik w punkt = karta na mapie).
 
 ## Trasy szlaków (v586)
