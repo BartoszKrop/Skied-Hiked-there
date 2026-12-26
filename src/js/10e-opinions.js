@@ -221,27 +221,30 @@ function friendsHtml(id) {
   const meV = !!(v && v.s === "v"),
     n = fa.length;
   const lkOf = u => ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(u).toLowerCase());
+  /* osoba: nagłówek (nick, ile i kiedy), pod nim ocenione lub opisane cele, reszta jedną szarą linijką */
+  const clip = t => esc(t.length > 160 ? t.slice(0, 159) + "…" : t) + tlBtn(t),
+    note = t => `<div class="kbt" data-nt>${clip(t)}</div>`,
+    stars = k => (k ? `<span class="kbs">${"★".repeat(k)}</span>` : ""),
+    short = h => esc(h.n.replace(/\s*\([^)]*\)/g, ""));
   const rows = fa
     .slice()
     .sort((a, b) => opOrd(lkOf(b.u)) - opOrd(lkOf(a.u)))
     .map(x => {
       const lk = lkOf(x.u),
         ys = [...new Set((x.e.stays || []).map(k => k.y).filter(Boolean))].sort().join(", "),
-        who = [frWho(r, x.e, x.u), ys].filter(Boolean).join(" · "),
-        nt = (x.e.n || "").trim();
-      return `<div class="frp"><div class="frm"><div><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b> <span class="small">${esc(who)}</span>${x.e.r && (W || rateOn()) ? ` <span style="color:var(--warn)">${"★".repeat(x.e.r)}</span>` : ""}</div>${nt ? `<div class="small" data-nt style="white-space:pre-wrap;margin-top:2px">${IC.note} ${esc(nt.length > 160 ? nt.slice(0, 159) + "…" : nt)}${tlBtn(nt)}</div>` : ""}${
-        W
-          ? ""
+        nt = (x.e.n || "").trim(),
+        done = W
+          ? []
           : Object.keys(x.e.done || {})
-              .map(i => {
-                const h = r.hikes[i];
-                if (!h) return "";
-                const st = (x.e.hr && x.e.hr[i]) || 0,
-                  hn = ((x.e.hn && x.e.hn[i]) || "").trim();
-                return `<div class="small" style="margin-top:4px"><b>${esc(h.n)}</b> ${st ? `<span style="color:var(--warn)">${"★".repeat(st)}</span>` : ""}${hn ? `<div data-nt style="white-space:pre-wrap">${IC.note} ${esc(hn.length > 160 ? hn.slice(0, 159) + "…" : hn)}</div>` : ""}</div>`;
-              })
-              .join("")
-      }</div>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}" style="flex:none">${IC.heart} ${lk.likes}</button>` : ""}</div>`;
+              .filter(i => r.hikes[i])
+              .map(i => ({ h: r.hikes[i], st: (x.e.hr && +x.e.hr[i]) || 0, hn: ((x.e.hn && x.e.hn[i]) || "").trim() })),
+        top = done.filter(d => d.st || d.hn).sort((a, b) => b.st - a.st),
+        rest = done.filter(d => !d.st && !d.hn),
+        count = W ? frWho(r, x.e, x.u) : done.length ? done.length + " " + plur(done.length, "cel", "cele", "celów") : "",
+        who = [count, ys].filter(Boolean).join(" · ");
+      return `<div class="kbp"><div class="kbh"><b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>${x.e.r && (W || rateOn()) ? stars(x.e.r) : ""}<span class="kbw">${esc(who)}</span>${lk ? `<button class="btn sm opl ${lk.liked ? "pri" : ""}" data-a="${esc(lk.author)}">${IC.heart} ${lk.likes}</button>` : ""}</div>${nt ? note(nt) : ""}${top
+        .map(d => `<div class="kbg"><span>${short(d.h)}</span>${stars(d.st)}</div>${d.hn ? note(d.hn) : ""}`)
+        .join("")}${rest.length ? `<div class="kbr">${rest.map(d => short(d.h)).join(" · ")}</div>` : ""}</div>`;
     })
     .join("");
   const inner = rows;

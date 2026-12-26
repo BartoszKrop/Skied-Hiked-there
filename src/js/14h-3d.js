@@ -3,7 +3,7 @@
 const M3_ON = { "h-zakopane": { c: [20.0, 49.232], b: 180, z: 11.4, box: [19.72, 49.1, 20.28, 49.36] } };
 let M3 = null,
   M3BACK = null, // powrót ze strony szczytu do okna 3D (trvClose)
-  M3MIN = false; // karty zsunięte do paska z nazwą
+  M3MIN = true; // karty zsunięte do paska z nazwą (domyślnie)
 /* ustawienia dużego okna: wpis ręczny albo policzone z punktów huba */
 function m3Cfg(r) {
   if (M3_ON[r.id]) return M3_ON[r.id];
@@ -429,28 +429,6 @@ function m3Starts(map, r, L) {
       new maplibregl.Marker({ element: e, opacityWhenCovered: "0.5" }).setLngLat([x, y]).addTo(map);
     });
 }
-/* stuknięcie w szlak: jaki to szlak */
-function m3Trail(map, pt, ll) {
-  if (!map.getLayer("tr")) return;
-  const seen = new Set(),
-    f = map
-      .queryRenderedFeatures(
-        [
-          [pt.x - 10, pt.y - 10],
-          [pt.x + 10, pt.y + 10]
-        ],
-        { layers: ["tr"] }
-      )
-      .filter(x => !seen.has(tnName(x.properties) + x.properties.c) && seen.add(tnName(x.properties) + x.properties.c))
-      .slice(0, 3);
-  if (!f.length) return;
-  new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: "260px", className: "hmpop tnp" })
-    .setLngLat(ll)
-    .setHTML(
-      `<div class="tnpop">${f.map(({ properties: p }) => `<div class="tnr"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${tr("Szlak")} ${tr(TN_NAME[p.c] || "inny")}${/\p{L}{3}/u.test(p.n || "") ? `<small>${esc(tnName(p))}</small>` : ""}</b></div>`).join("")}</div>`
-    )
-    .addTo(map);
-}
 function m3Route(map, r, card, P, back, build) {
   let p = [],
     H = [],
@@ -575,6 +553,14 @@ async function m3Open(o) {
   ov.innerHTML = `<div class="card hmc fcard m3c"><div class="m3map"></div><h3>${esc(o.t)}</h3><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><div class="m3k" hidden><div class="m3kt"><button type="button" class="m3kc" aria-haspopup="true"></button>${o.bar ? `<div class="m3kd"></div>` : ""}</div><div class="m3kl"></div></div><div class="m3ls" hidden></div><div class="mmat">${m3Src(W)}</div></div>`;
   ov.classList.add("full");
   $("hmx").onclick = () => (o.back ? o.back() : closeAccount());
+  /* nazwa miejsca w nagłówku otwiera jego stronę (nie w oknie wyjazdu i trasy: tam nagłówek to ich nazwa) */
+  if (!o.own) {
+    const h = ov.querySelector(".m3c h3");
+    h.style.cursor = "pointer";
+    h.setAttribute("role", "button");
+    h.tabIndex = 0;
+    h.onclick = () => (closeAccount(), openSheet(r.id));
+  }
   const box = ov.querySelector(".m3map"),
     kb = ov.querySelector(".m3k"),
     kl = ov.querySelector(".m3kl"),
@@ -870,6 +856,20 @@ async function m3Open(o) {
               .find(f => f.properties.q),
             i = f ? L.findIndex(x => x.k === f.properties.q) : -1,
             x = f && i < 0 && D.x.find(x => x.p.q === f.properties.q);
+          if (f) {
+            /* to samo okienko co na zwykłej mapie: nazwa, długość, różnica wysokości */
+            const F = D.own.filter(g => g.properties.q === f.properties.q);
+            if (F.length)
+              psCardPop(
+                map,
+                (F.find(g => psName(g.properties)) || F[0]).properties,
+                e.lngLat,
+                psLongest(
+                  F.map(g => g.geometry.coordinates),
+                  e.lngLat
+                )
+              );
+          }
           if (i >= 0) return go(i, true);
           if (!x) return;
           map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.c } });
@@ -893,7 +893,7 @@ async function m3Open(o) {
       }
       map.on("click", e => {
         if (RB && RB.tap(e.point, e.lngLat)) return;
-        if (!pts) return m3Trail(map, e.point, e.lngLat);
+        if (!pts) return tnTap(e.point, e.lngLat, map);
         /* najbliższy palca: punkty sąsiednich miejsc bywają gęsto */
         const far = f => {
             const q = map.project(f.geometry.coordinates);
@@ -915,7 +915,7 @@ async function m3Open(o) {
         }
         const i = f ? L.findIndex(x => x.k === f.properties.i) : -1;
         if (i >= 0) go(i, true);
-        else m3Trail(map, e.point, e.lngLat);
+        else tnTap(e.point, e.lngLat, map);
       });
     });
   } catch (e) {

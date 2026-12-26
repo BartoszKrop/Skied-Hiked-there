@@ -506,6 +506,26 @@ async function psDrop(pop, path, len) {
   if (h < 10) return;
   el.textContent = [`↕ ${Math.round(h / 10) * 10} m`, `${tr("śr.")} ${Math.round((h / len) * 100)}%`, el.textContent].filter(Boolean).join(" · ");
 }
+/* dymek trasy narciarskiej: ten sam na zwykłej mapie i w oknie 3D */
+function psCardPop(map, p, ll, run) {
+  const len = run.m,
+    heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
+  if (psPop) psPop.remove();
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
+    .setLngLat(ll)
+    .setHTML(
+      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div><div class="psd">${esc(psRunText(psInfo(p)).join(" · "))}</div></div>`
+    )
+    .addTo(map);
+  if (len) psDrop(psPop, run.path, len);
+  const b = psPop.getElement().querySelector(".psh");
+  if (b)
+    b.onclick = () => {
+      psToggle(p.k);
+      b.innerHTML = heart();
+    };
+  return psPop;
+}
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
   if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
@@ -533,24 +553,9 @@ function psTap(pt, ll) {
   }
   if (!f) return false;
   const p = f.properties,
-    run = p.k ? psLen(p.k, ll) : { m: 0, path: [] },
-    len = run.m,
-    heart = () => `${FAVR[p.k] ? IC.heartf : IC.heart}${PSF.n[p.k] ? " " + PSF.n[p.k] : ""}`;
-  if (psPop) psPop.remove();
-  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
-    .setLngLat(ll)
-    .setHTML(
-      `<div class="tnpop"><div class="tnr"><span class="tnd" style="background:${PS_COL[p.c] || "#8a93a3"}"></span><b>${esc(psTitle(p))}</b>${len ? `<span class="psl">≈ ${len < 950 ? Math.round(len / 50) * 50 + " m" : (len / 1000).toFixed(1).replace(".", ",") + " km"}</span>` : ""}${p.k && !RO ? `<button type="button" class="psh" aria-label="${esc(tr("Ulubione"))}">${heart()}</button>` : ""}</div><div class="psd">${esc(psRunText(psInfo(p)).join(" · "))}</div></div>`
-    )
-    .addTo(ML);
+    run = p.k ? psLen(p.k, ll) : { m: 0, path: [] };
+  const pop = psCardPop(ML, p, ll, run);
   psHi(run.path.length > 1 ? run.path : psLine(f, ll));
-  psPop.on("close", () => psHi(null));
-  if (len) psDrop(psPop, run.path, len);
-  const b = psPop.getElement().querySelector(".psh");
-  if (b)
-    b.onclick = () => {
-      psToggle(p.k);
-      b.innerHTML = heart();
-    };
+  pop.on("close", () => psHi(null));
   return true;
 }

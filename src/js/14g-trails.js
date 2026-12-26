@@ -162,37 +162,38 @@ async function tnLoad1() {
   ML.getSource("tn").setData({ type: "FeatureCollection", features: parts.flat() });
 }
 /* stuknięty szlak: ta sama linia, tylko grubsza, z białym brzegiem (jak ulubione trasy narciarskie); null = zdejmij */
-function tnHi(id) {
-  if (!ML || !ML.getSource("tn")) return;
+function tnHi(id, map = ML) {
+  const src = map === ML ? "tn" : "thi";
+  if (!map || !map.getSource(src)) return;
   try {
     [
       ["tn-hc", "#ffffff", tnW(6.5, 11, 18)],
       ["tn-h", TN_LCOL, tnW(3.6, 6.6, 11.5)]
     ].forEach(([l, color, width]) => {
-      if (!ML.getLayer(l)) {
+      if (!map.getLayer(l)) {
         if (id == null) return;
-        ML.addLayer({
+        map.addLayer({
           id: l,
           type: "line",
-          source: "tn",
+          source: src,
           layout: { "line-cap": "round", "line-join": "round" },
           paint: { "line-color": color, "line-width": width }
         });
       }
-      ML.setFilter(l, ["==", ["get", "i"], id == null ? -1 : id]);
+      map.setFilter(l, ["==", ["get", "i"], id == null ? -1 : id]);
     });
-    mlRaise();
+    if (map === ML) mlRaise();
   } catch (e) {}
 }
 /* wszystkie odcinki szlaku: od wczytanych kafelków dalej po sąsiadach, dopóki linia dochodzi do ich brzegu (najwyżej 30 kafelków).
    Zwraca {L, full}; full = false, gdy zabrakło limitu albo kafelek się nie wczytał */
-async function tnWhole(id) {
+async function tnWhole(id, at) {
   const idx = await tnIdx(),
     pad = 0.03,
     seen = new Set(),
     L = [],
     cell = v => Math.floor(v / TN_CELL);
-  let todo = (TN.sig || "").split(",").filter(Boolean),
+  let todo = [...new Set([...(TN.sig || "").split(","), at && cell(at.lng) + "_" + cell(at.lat)].filter(k => k && idx.has(k)))],
     full = true,
     n = 0;
   while (todo.length) {
@@ -216,82 +217,74 @@ async function tnWhole(id) {
   }
   return { L, full };
 }
-/* GPX całego szlaku do aplikacji nawigacyjnych: OsmAnd, Komoot, Mapy.com, Garmin… */
-async function tnGpx(id, name) {
-  const { L, full } = await tnWhole(id),
-    X = s => String(s).replace(/[<>&"]/g, ""),
-    body = L.map(l => "<trkseg>" + l.map(p => `<trkpt lat="${p[1].toFixed(5)}" lon="${p[0].toFixed(5)}"/>`).join("") + "</trkseg>").join("");
-  if (!body) return toast(tr("Brak danych szlaku"));
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mountained" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${X(name)}</name>${body}</trk></gpx>`,
-    a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
-  a.download = (name || "szlak").replace(/[^\p{L}\p{N} ._-]/gu, "") + ".gpx";
-  document.body.append(a);
-  a.click();
-  setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 1500);
-  if (!full) toast(tr("Zapisano część szlaku: reszta się nie wczytała"));
-}
 /* „A - B” → „A – B” (półpauza między końcami szlaku) */
 const tnName = p => (p.n ? String(p.n).replace(/\s+(?:-|—|=>|<=>|→)\s+/g, " – ") : tr("Szlak") + " " + tr(TN_NAME[p.c] || "inny"));
 /* szerokość okienka na mapie: tyle, żeby przy każdym ustawieniu strzałki zmieściło się na wąskim ekranie */
 const tnPopW = () => Math.min(270, Math.floor((ML.getContainer().clientWidth - 16) / 1.5)) + "px";
 let tnPop = null;
 /* true = stuknięcie zużyte (szlak bez pinezki obok) */
-function tnTap(pt, ll) {
-  if (MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return false;
+function tnTap(pt, ll, map = ML) {
+  const main = map === ML,
+    layer = main ? "tn-r" : "tr"; // okno 3D ma własną warstwę szlaków
+  if (MODE !== "s" || !map.getLayer(layer) || (main && map.getZoom() < TN_Z)) return false;
   const box = d => [
     [pt.x - d, pt.y - d],
     [pt.x + d, pt.y + d]
   ];
-  if (ML.getLayer("pm-p") && ML.queryRenderedFeatures(box(22), { layers: ["pm-p", "pu-p"].filter(l => ML.getLayer(l)) }).length) return false;
-  const f = ML.queryRenderedFeatures(box(10), { layers: ["tn-r"] });
+  if (main && ML.getLayer("pm-p") && ML.queryRenderedFeatures(box(22), { layers: ["pm-p", "pu-p"].filter(l => ML.getLayer(l)) }).length) return false;
+  const f = map.queryRenderedFeatures(box(10), { layers: [layer] });
   if (!f.length) return false;
   const seen = new Set(),
     L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
-  const at = ll.lng.toFixed(5) + "," + ll.lat.toFixed(5),
-    link = (href, t) => `<a target="_blank" rel="noopener" href="${href}">${t}${IC.ne}</a>`,
-    row = ({ properties: p }) =>
-      `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}<small></small></b></button><button type="button" class="tnx" data-gpx="${p.i}" data-n="${esc(tnName(p))}" aria-label="${tr("Pobierz GPX")}: ${esc(tnName(p))}" title="GPX">${IC.dl}</button></div>`;
+  const row = ({ properties: p }) =>
+    `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}<small></small></b></button></div>`;
   if (tnPop) tnPop.remove();
   const pop = (tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp" })
       .setLngLat(ll)
       .setHTML(
-        `<div class="tnpop">${L.slice(0, 3).map(row).join("")}<div class="tnl">${link(`https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${at}&zoom=15&marker=true`, "Mapy.com")}${link(`https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking`, tr("Nawiguj"))}</div></div>`
+        `<div class="tnpop">${L.slice(0, 3).map(row).join("")}<div class="tnl"><a class="tnav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking" aria-label="${tr("Nawiguj")}" title="${tr("Nawiguj")}">${IC.plane}</a></div></div>`
       )
-      .addTo(ML)),
+      .addTo(map)),
     el = pop.getElement(),
     pick = i => {
       el.querySelectorAll(".tnn").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
-      tnHi(i);
+      if (main) return tnHi(i);
+      /* w 3D podświetlenie dostaje własne źródło z całym szlakiem */
+      tnWhole(i, ll).then(w => {
+        if (tnPop !== pop) return;
+        const data = {
+          type: "Feature",
+          properties: { i, c: L.find(x => x.properties.i === i).properties.c },
+          geometry: { type: "MultiLineString", coordinates: w.L }
+        };
+        if (map.getSource("thi")) map.getSource("thi").setData(data);
+        else map.addSource("thi", { type: "geojson", data });
+        tnHi(i, map);
+      });
     };
   pop.on("close", () => {
     if (tnPop !== pop) return;
     tnPop = null;
-    tnHi(null);
+    tnHi(null, map);
   });
   el.querySelectorAll(".tnn").forEach(b => (b.onclick = () => pick(+b.dataset.i)));
-  el.querySelectorAll(".tnx").forEach(b => (b.onclick = () => tnGpx(+b.dataset.gpx, b.dataset.n)));
   pick(L[0].properties.i);
   /* długość każdego szlaku z okienka (ten sam przebieg co podświetlenie); bez całości nic */
   el.querySelectorAll(".tnn").forEach(async b => {
-    const w = await tnWhole(+b.dataset.i).catch(() => null);
+    const w = await tnWhole(+b.dataset.i, ll).catch(() => null);
     if (!w || !w.full || tnPop !== pop) return;
     let m = 0;
     w.L.forEach(C => C.forEach((c, i) => i && (m += rnM(C[i - 1], c))));
     if (!m) return;
-    const small = b.querySelector("small"),
-      h = v => Math.round(v / 10) * 10 + " m";
-    small.textContent = "≈ " + (m < 950 ? Math.max(50, Math.round(m / 50) * 50) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km");
-    /* podejścia: tylko gdy szlak to jedna linia (bez pętli i odnóg); liczone w stronę wyższego końca, w dół odwrotnie */
+    const small = b.querySelector("small");
+    small.textContent = m < 950 ? Math.max(50, Math.round(m / 50) * 50) + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km";
+    /* różnica wysokości między końcami (kierunek bez znaczenia): tylko gdy szlak to jedna linia, bez pętli i odnóg */
     const line = psLongest(w.L, ll);
     if (Math.abs(line.m - m) > m * 0.1) return;
-    const P = line.path,
-      ends = await Promise.all([P[0], P[P.length - 1]].map(rtEle)).catch(() => null);
-    if (!ends) return;
-    if (ends[0] > ends[1]) P.reverse();
-    const c = await rtClimb(P).catch(() => null);
-    if (!c || tnPop !== pop) return;
-    small.textContent += ` · ↑ ${h(c.up)} ↓ ${h(c.down)} · ${tr("pod górę")} ≈ ${rtTime(m, c.up)}, ${tr("w dół")} ≈ ${rtTime(m, c.down)}`;
+    const E = await Promise.all([line.path[0], line.path[line.path.length - 1]].map(rtEle)).catch(() => null);
+    if (!E || tnPop !== pop) return;
+    const d = Math.round(Math.abs(E[0] - E[1]) / 10) * 10;
+    if (d) small.textContent += ` · ↕ ${d} m`;
   });
   return true;
 }

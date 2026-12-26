@@ -16,6 +16,7 @@ Strona statyczna, deploy z gałęzi `main`. Źródła w `src/`; `index.html`, `s
 - Dwie mapy (SVG `12`/`13` i MapLibre `14`): zachowanie mapy zmieniaj w obu.
 - Nie nazywaj lokalnych zmiennych `tr` (zasłania tłumaczenie `tr()`).
 - Opisy miejsc uniwersalne (bez odległości od miejsc właściciela).
+- **Ikony, nie emoji**: w interfejsie tylko liniowe ikony `IC` z `02-core.js` (te same co ikony wyjazdów), np. nawigacja `IC.plane`. Brakującą dorysuj do `IC` w tym samym stylu.
 - Nowe dane lub usługi zewnętrzne: zaktualizuj `prawne/index.html`. Nowa osobna podstrona: wyjątek w `src/sw.js`.
 - Nowy `social*.sql` (kolejny numer, idempotentny): przypomnij właścicielowi o uruchomieniu w Supabase → SQL Editor.
 - Gdy właściciel pyta „co mogę zmienić / co jeszcze zrobić”: przypomnij listę z `docs/publikacja.md` (#PRZED-PUBLIKACJĄ).
