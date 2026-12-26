@@ -433,20 +433,20 @@ function psLongest(lines, ll) {
   return { m: F.len, path };
 }
 /* podświetlenie stukniętej trasy albo wyciągu (dokładnie ten przebieg, którego dotyczy dymek); null = zdejmij */
-function psHi(path) {
-  if (!ML) return;
+function psHi(path, map = ML) {
+  if (!map) return;
   const data = path ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: path } } : mlEmpty();
   try {
-    if (!ML.getSource("ps-hi")) {
+    if (!map.getSource("ps-hi")) {
       if (!path) return;
-      ML.addSource("ps-hi", { type: "geojson", data });
-    } else ML.getSource("ps-hi").setData(data);
+      map.addSource("ps-hi", { type: "geojson", data });
+    } else map.getSource("ps-hi").setData(data);
     [
       ["ps-hc", "#ffc400", 11],
       ["ps-h", "#ffffff", 3]
     ].forEach(([id, color, width]) => {
-      if (!ML.getLayer(id))
-        ML.addLayer({
+      if (!map.getLayer(id))
+        map.addLayer({
           id,
           type: "line",
           source: "ps-hi",
@@ -454,14 +454,14 @@ function psHi(path) {
           paint: { "line-color": color, "line-width": width }
         });
     });
-    ["ps-hc", "ps-h", "ps-num"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
+    ["ps-hc", "ps-h", "ps-num"].forEach(l => map.getLayer(l) && map.moveLayer(l));
   } catch (e) {}
 }
 /* cały przebieg stukniętej linii (z mapy przychodzi przycięta do kafelka) */
-function psLine(f, ll) {
+function psLine(f, ll, list = PS.F) {
   const same = JSON.stringify(f.properties),
     d = x => Math.min(...x.geometry.coordinates.map(c => rnM(c, [ll.lng, ll.lat]))),
-    L = (PS.F || []).filter(x => JSON.stringify(x.properties) === same);
+    L = (list || []).filter(x => JSON.stringify(x.properties) === same);
   return (L.length ? L.reduce((a, b) => (d(b) < d(a) ? b : a)) : f).geometry.coordinates;
 }
 /* druga linijka dymka: to, co o trasie albo wyciągu jest w OpenStreetMap (czego brak, tego nie pokazujemy) */
@@ -526,6 +526,18 @@ function psCardPop(map, p, ll, run) {
     };
   return psPop;
 }
+/* dymek wyciągu z podświetleniem przebiegu (płaska mapa i okno 3D) */
+function psLiftPop(map, l, ll, list) {
+  if (psPop) psPop.remove();
+  psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
+    .setLngLat(ll)
+    .setHTML(
+      `<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div><div class="psd">${esc(psLiftText(psInfo(l.properties)))}</div></div>`
+    )
+    .addTo(map);
+  psHi(psLine(l, ll, list), map);
+  psPop.on("close", () => psHi(null, map));
+}
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu
   if (MODE !== "w" || !ML.getLayer("ps-r") || ML.getZoom() < PS_Z) return false;
@@ -540,15 +552,7 @@ function psTap(pt, ll) {
     f = F.find(x => x.properties.n) || F[0],
     l = lift(5) || (!f && lift(11)); // wyciąg wygrywa tylko, gdy stuknięto prosto w niego albo obok nie ma trasy
   if (l) {
-    if (psPop) psPop.remove();
-    psPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp psp" })
-      .setLngLat(ll)
-      .setHTML(
-        `<div class="tnpop"><div class="tnr">${IC.lift}<b>${esc(l.properties.n || tr("Wyciąg bez nazwy"))}</b></div><div class="psd">${esc(psLiftText(psInfo(l.properties)))}</div></div>`
-      )
-      .addTo(ML);
-    psHi(psLine(l, ll));
-    psPop.on("close", () => psHi(null));
+    psLiftPop(ML, l, ll);
     return true;
   }
   if (!f) return false;

@@ -845,6 +845,17 @@ async function m3Open(o) {
         ["pr", "pf"].forEach(l => map.moveLayer(l, pmTop(map)));
         mark(false);
         map.on("click", e => {
+          /* wyciąg jak na płaskiej mapie: wygrywa, gdy stuknięto prosto w niego albo obok nie ma trasy */
+          const at = (d, layers) =>
+              map.queryRenderedFeatures(
+                [
+                  [e.point.x - d, e.point.y - d],
+                  [e.point.x + d, e.point.y + d]
+                ],
+                { layers: layers.filter(l => map.getLayer(l)) }
+              )[0],
+            lift = at(6, ["no", "nm"]) ? null : at(6, ["pl"]) || (!at(12, ["pf", "pr"]) && at(12, ["pl"]));
+          if (lift) return psLiftPop(map, lift, e.lngLat, D.f);
           const f = map
               .queryRenderedFeatures(
                 [
