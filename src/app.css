@@ -2260,3 +2260,5 @@ body.summer #msnow{display:none}
 /* dymek przy pierwszym wejściu (10d) */
 #tip{position:fixed;z-index:9000;width:max-content;max-width:min(300px,calc(100vw - 20px));padding:10px 12px;background:var(--bg2);border:1px solid var(--accent);border-radius:var(--r2);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:var(--t13);line-height:1.45;color:var(--text);animation:xfade .16s ease-out both}
 #tip b{display:block;font-size:var(--t15);margin-bottom:2px}#tip::before{content:"";position:absolute;left:var(--ax);top:-6px;width:10px;height:10px;background:var(--bg2);border:solid var(--accent);border-width:1px 0 0 1px;transform:rotate(45deg)}#tip.up::before{top:auto;bottom:-6px;transform:rotate(225deg)}
+/* powód i pasek tras w „Gdzie jechać dalej” (07b) */
+#rec .rcw{color:var(--text)}#rec .dbar{max-width:220px;height:7px;margin:5px 0 3px}

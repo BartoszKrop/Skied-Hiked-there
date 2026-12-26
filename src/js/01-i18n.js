@@ -35,6 +35,28 @@ const I18R = [
   [/^(\d+) rzeczy do ustalenia$/, "$1 things to sort out", "$1 offene Punkte", "$1 cose da definire"],
   [/^Wróciła Twoja ocena z (\d{4})$/, "Your rating from $1 is back", "Deine Bewertung von $1 ist zurück", "La tua valutazione del $1 è tornata"],
   [/^Wróciła Twoja notatka z (\d{4})$/, "Your note from $1 is back", "Deine Notiz von $1 ist zurück", "La tua nota del $1 è tornata"],
+  [/^Jak (.+), tylko wyżej: do (\d+) m$/, "Like $1, but higher: up to $2 m", "Wie $1, nur höher: bis $2 m", "Come $1, ma più in alto: fino a $2 m"],
+  [/^Jak (.+), tylko niżej: do (\d+) m$/, "Like $1, but lower: up to $2 m", "Wie $1, nur tiefer: bis $2 m", "Come $1, ma più in basso: fino a $2 m"],
+  [
+    /^Jak (.+), tylko większy: ([\d.,]+) km tras$/,
+    "Like $1, but bigger: $2 km of runs",
+    "Wie $1, nur größer: $2 km Pisten",
+    "Come $1, ma più grande: $2 km di piste"
+  ],
+  [
+    /^Jak (.+), tylko mniejszy: ([\d.,]+) km tras$/,
+    "Like $1, but smaller: $2 km of runs",
+    "Wie $1, nur kleiner: $2 km Pisten",
+    "Come $1, ma più piccolo: $2 km di piste"
+  ],
+  [/^Jak (.+), z tego samego regionu$/, "Like $1, from the same region", "Wie $1, aus derselben Region", "Come $1, della stessa regione"],
+  [
+    /^Jak (.+), ale z większą liczbą czarnych tras$/,
+    "Like $1, but with more black runs",
+    "Wie $1, aber mit mehr schwarzen Pisten",
+    "Come $1, ma con più piste nere"
+  ],
+  [/^Podobny do (.+)$/, "Similar to $1", "Ähnlich wie $1", "Simile a $1"],
   [/^Zdejmij: (.+) → (\d+)$/, "Remove: $1 → $2", "Entfernen: $1 → $2", "Rimuovi: $1 → $2"],
   [/^ostatnio (\d{4})$/, "last $1", "zuletzt $1", "ultima $1"],
   [/^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień) (\d{4})$/, "$1 $2", "$1 $2", "$1 $2"],

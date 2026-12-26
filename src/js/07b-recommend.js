@@ -101,33 +101,39 @@ function recList(n) {
     })
     .sort((a, b) => b.score - a.score || b.r.k - a.r.k);
   const items = L.slice(0, n);
-  return { liked: liked.length, items };
+  return { liked: liked.length, fav: liked, items };
 }
-// liczby pod nazwą: trasy wg trudności i ocena użytkowników (bez zgadywania, jak Ty byś ocenił)
-function recInfo(x) {
+/* powód jednym zdaniem: najbardziej podobny z lubianych i jedna cecha, która go odróżnia (kolejno wg wagi: wysokość, wielkość, region, czarne) */
+function recWhy(r, liked) {
+  const s = liked.slice().sort((a, b) => recSim(r, b).s - recSim(r, a).s)[0];
+  if (!s) return "";
+  const black = x => (Array.isArray(x.d) ? x.d[3] / (x.d.reduce((a, b) => a + b, 0) || 1) : null),
+    X = s.n;
+  if (r.e && s.e && Math.abs(r.e - s.e) >= 250) return `Jak ${X}, tylko ${r.e > s.e ? "wyżej" : "niżej"}: do ${r.e} m`;
+  if (r.k && s.k && (r.k > s.k * 1.3 || r.k < s.k * 0.75)) return `Jak ${X}, tylko ${r.k > s.k ? "większy" : "mniejszy"}: ${r.k} km tras`;
+  if (recSim(r, s).reg) return `Jak ${X}, z tego samego regionu`;
+  if (black(r) != null && black(s) != null && black(r) - black(s) >= 0.06) return `Jak ${X}, ale z większą liczbą czarnych tras`;
+  return `Podobny do ${X}`;
+}
+// pod nazwą: powód, pasek tras wg trudności (jak na karcie ośrodka) i ocena użytkowników
+function recInfo(x, liked) {
   const r = x.r,
     d = r.d,
     T = Array.isArray(d) ? d.reduce((a, b) => a + b, 0) : 0,
-    pct = v => Math.round((v / T) * 100),
     q = (RATE.w || {})[r.id],
-    lines = [];
-  if (T)
-    lines.push(
-      `<span class="pdot" style="background:${PS_COL[1]}"></span>&nbsp;${pct(d[0] + d[1])}% · <span class="pdot" style="background:${PS_COL[2]}"></span>&nbsp;${pct(d[2])}% · <span class="pdot" style="background:${PS_COL[3]}"></span>&nbsp;${pct(d[3])}%`
-    );
-  if (q && q.n) lines.push(`${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})`);
-  return lines.map(l => `<div class="tm">${l}</div>`).join("");
+    why = recWhy(r, liked);
+  return `${why ? `<div class="tm rcw">${esc(why)}</div>` : ""}${T ? `<span class="dbar">${d.map((n, k) => (n ? `<i class="sb${k}" style="flex:${n}"></i>` : "")).join("")}</span>` : ""}${q && q.n ? `<div class="tm">${tr("Użytkownicy")}: ★&nbsp;${q.a.toFixed(1)} (${q.n})</div>` : ""}`;
 }
 function recHtml() {
   if (MODE !== "w" || RO) return "";
-  const { liked, items } = recList(REC.all ? 10 : 3);
+  const { liked, fav, items } = recList(REC.all ? 10 : 3);
   const rows = items
     .map(
       x =>
         `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.c
           .split(",")
           .map(c => tr(cname(c)))
-          .join(" / ")} · ${x.r.k} km · ${x.r.e} m</div>${recInfo(x)}</div></div>`
+          .join(" / ")} · ${x.r.k} km · ${x.r.e} m</div>${recInfo(x, fav)}</div></div>`
     )
     .join("");
   const pick =
