@@ -2161,15 +2161,19 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 .pcok{flex:none;color:var(--stv);font-size:var(--t13);font-weight:600}.pcpl{flex:none;gap:5px}.pcpl .ic{width:15px;height:15px}.pcpl.on{border-color:var(--gold2)!important;background:color-mix(in srgb,var(--warnv) 34%,var(--bg2))!important;color:var(--stp)!important}body:not(.light) .pcpl.on{background:color-mix(in srgb,var(--warnv) 16%,var(--bg2))!important}
 
 /* ustawienia: lista z wartościami, każdy wiersz otwiera stronę */
-#acctov .setf .fhd h3{font:800 var(--t22)/1.1 var(--fd)}#acctov.full .setf .fbody{display:block;padding:12px 16px 28px}.setroot[hidden],.setp[hidden]{display:none}
-.setroot,.setp{display:grid;gap:14px;align-content:start}
+#acctov .setf .fhd h3{font:800 var(--t22)/1.1 var(--fd)}#acctov.full .setf .fbody{display:block;padding:0 16px calc(20px + var(--safe-b))}
+.setjump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:var(--bg2)}.setjump::-webkit-scrollbar{display:none}
+.setjump button{flex:1 0 auto;min-height:var(--gb);padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font:600 var(--t13) var(--fb);cursor:pointer}
+.setpage{display:grid;gap:22px;align-content:start;padding-top:4px}.setsec{display:grid;gap:10px;align-content:start;min-width:0}
+.setpage>*,.setsec>*{min-width:0}.setsec .sbox>.swrow+.fld{margin-top:14px}.setsec .ulink span{overflow-wrap:anywhere}
+.seth{margin:0;font:700 var(--t17)/1.25 var(--fb)}.seth2{margin-top:6px;font:700 var(--t15) var(--fb)}
 #acctov .setf .setlist{display:block;overflow:hidden;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2)}.setf .setlist:empty{display:none}
 #acctov .setf .setrow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;border:0;border-radius:0;background:none;color:var(--text);font:600 16px var(--fb);text-align:left;text-decoration:none;cursor:pointer}#acctov .setf .setrow+.setrow{border-top:1px solid var(--line)}
 .setf .sri{flex:none;display:grid;width:20px;color:var(--acctx)}.setf .sri .ic{width:20px;height:20px}.setf .srt{flex:1;min-width:0}.setf .srv{color:var(--mute);font-weight:400}.setf .sra{color:var(--mute);display:grid}.setf .sra .ic{width:17px;height:17px}.slang2 .sra{color:var(--acctx)}
 .setme{display:flex;align-items:center;gap:13px;width:100%;min-height:72px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2);color:var(--text);font:inherit;text-align:left;cursor:pointer}.setme .pav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--white);font:800 var(--t22) var(--fb);text-transform:uppercase}.setme b{display:block;font:800 var(--t22)/1.15 var(--fd)}.setme small{color:var(--mute);font-size:var(--t13)}
 .setout2{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2);color:var(--text);font:600 var(--t15) var(--fb);text-align:left;cursor:pointer}
-.setver{text-align:center;padding-top:4px}.seth{margin:6px 0 -6px;font:700 var(--t15) var(--fb)}
-#acctov .setf .setp .sbox{padding:14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2)}#acctov .setf .setp .setdel{justify-self:start;padding:10px 2px;color:var(--bad)}
+.setver{text-align:center}.setdelrow{border-top:1px solid var(--line);margin-top:-8px}
+#acctov .setf .setsec .sbox{padding:14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2)}#acctov .setf .setsec .sbox>.fld+.fld{margin-top:14px}#acctov .setf .setdelrow .setdel{display:block;padding:14px 2px 4px;color:var(--bad)}
 
 /* lista: szukanie z filtrem w środku, status w jednym rzędzie, kraje z postępem */
 #fopen{position:relative;flex:none;width:var(--gf);height:var(--gf);margin-left:-4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);color:var(--text);display:grid;place-items:center;cursor:pointer}#fopen .ic{width:20px;height:20px}#fopen.on{border-color:var(--accent);color:var(--acctx);background:var(--accentbg)}

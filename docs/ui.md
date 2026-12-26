@@ -56,11 +56,7 @@
 - v525: domyślny kolor to błękit (zima) i ziemisty brąz (lato);
   palety „Kolor przycisków” są osobne dla trybów i mają własne odcienie dla jasnego i ciemnego (`ACCM`, `accSwatches` w `10d`).
   Kafelki nagłówka (`#hstats`) mają podpisy w jednej linii.
-- v528: „Profil i ustawienia” ma sekcje `.sh`+`.sbox`: profil, Wygląd (`#lookbox`: kolor, motyw, język;
-  `openAccount` przenosi go pod `.prow`), Konto i prywatność (`#accbox`, przełącznik `#upriv.swrow`), Mapa, Narzędzia i dane, aplikacja.
-  Sekcje się zwijają (`openAccount` w `10g`, zawsze zwinięte przy wejściu (widok ogólny; logowanie też w sekcji „Logowanie i konto”)).
-- Profil i ustawienia: język to przełącznik PL/EN/DE/IT (`langBar` w `10d`, jak na `start/`) w karcie profilu `.prow` (bez konta nad logowaniem), nie w „Wyglądzie”;
-  po przeładowaniu `reopenSettings` wraca do ustawień. Nagłówki sekcji to wiersze-karty; opisu o zapisie danych na koncie nie dodawaj.
+- Język: segment w sekcji „Wygląd” (`.slang2`), bez konta też; po przeładowaniu `reopenSettings` wraca do ustawień. Opisu o zapisie danych na koncie nie dodawaj.
 - v548: pełnoekranowe „Profil i ustawienia” (`#acctov.full`) kończą się nad dolnym menu (`bottom:var(--navh)`); klik w menu zamyka ekran (`closeAccount` w handlerze `#nav`) i przełącza zakładkę.
 
 - Duże monitory (v550): `html{zoom}` w ostatnim bloku `src/app.css` (1,25× od 2200×1150, 1,4× od 2560×1300, 1,7× od 3000×1600, 2× od 3600×1900; tylko mysz). Układ liczy się wtedy w pomniejszonych pikselach.
@@ -117,12 +113,12 @@
 - Liczby tylko z wizyt; niewpisane dni, km i prędkość znikają (bez dni: liczba wizyt). Najwyżej 10 sezonów, zawsze z wybranym. Góry przez `granSvg` z `pw` (szczyty tylko w tej szerokości).
 
 ## Systemowe „wstecz” (`lwLayers`, `lwSync` w `11f`)
-- Jedna lista otwartych warstw od spodu do wierzchu: wyjazd, lista pakowania, karta (niska, pełna, szlak), lupka, menu „Aktywny wyjazd”, okna `#acctov` (ustawienia → podokno = dwie warstwy), obraz, karta osoby, zdjęcie, menu ⋮, `#appdlg`, lista wyboru; w przewodniku tylko on. Na warstwę przypada jeden wpis historii `{lw: n}`; „wstecz” zamyka wierzchnią, zamknięcie przyciskiem zdejmuje wpis.
+- Jedna lista otwartych warstw od spodu do wierzchu: wyjazd, lista pakowania, karta (niska, pełna, szlak), lupka, menu „Aktywny wyjazd”, okna `#acctov` (okno otwarte z ustawień = dwie warstwy), obraz, karta osoby, zdjęcie, menu ⋮, `#appdlg`, lista wyboru; w przewodniku tylko on. Na warstwę przypada jeden wpis historii `{lw: n}`; „wstecz” zamyka wierzchnią, zamknięcie przyciskiem zdejmuje wpis.
 - Nowe okno przez `ovBox()` działa samo. `#appdlg` i inne własne okna: ustaw na elemencie `_x` (funkcja zamykająca), a nowy rodzaj dopisz w `lwLayers`. Nie wołaj `pushState` ani `history.back()` przy oknach (wyjątek: `openFriends`).
 - Cudza mapa (`RO`): warstwami są tylko okna, karta jak dawniej nie ma wpisu.
 
 ## Powrót do ustawień (v885)
-- Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie, rozwinięte sekcje), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
+- Okno otwarte z „Profil i ustawienia” (też `#acctov`, przez `ovBox()`) po zamknięciu wraca do ustawień w to samo miejsce: `SETBK` (przewinięcie), zdejmuje go `closeAccount()`. Gdy z okna ma się wyjść do aplikacji (miejsce, wyjazd, przewodnik, dolne menu), wołaj `leaveAccount()`.
 - Logowanie w tle po starcie nie zamyka ustawień (`attachDone` w `03-state`). Po `history.back()` adres zakładki jest poprawiany (`lwHash` w `11f`), inaczej klik w dolne menu z ustawień cofał na starą zakładkę.
 
 ## Staty (v897, CSS „Staty: góry sezonów, tier lista zwinięta, podium i ranking”)
@@ -143,7 +139,7 @@
 - **Ikony, jedno znaczenie** (25.12): zębatka = tylko ustawienia, ołówek = edycja wizyty i notatki, `⋯` = więcej opcji, zakładka (`IC.plan`) = „Planuję”, kalendarz = daty i Plany. Liczba nowych rzeczy tylko na dzwonku, przy Znajomych jej nie ma.
 - **Słowa**: Zakopane = „miejsce”, Rysy = „cel”, trasa złożona z celów = „trasa” (ma „punkty”). „Wyjścia” zostają.
 - **Okna** (25.12): strona (ośrodek, wyjazd, profil osoby, powiadomienia, ustawienia) = strzałka z lewej; wysuwane okno = ✕ z prawej; pytanie = dwa przyciski.
-- **Ustawienia** (`setPages`, `setGo`, `SETP` w `10g`): lista wierszy z aktualną wartością, każdy otwiera stronę (look, lang, map, acc, data, help, adm). „Wstecz” ze strony wraca do listy.
+- **Ustawienia** (`setPages` w `10g`, 26.12): jedna przewijana strona bez podstron. Sekcje `.setsec[data-sec]` (Wygląd z językiem, Mapa, Konto, Dane, Pomoc, admin też Admin) z nagłówkiem 17 px, u góry przyklejone skróty `.setjump`; `setGo(klucz)` przewija do sekcji. Na dole Wyloguj, źródła, wersja i za linią „Usuń konto”.
 - Obrazy 9:16 w 3D (`14i-obraz3d.js`): `m3` = ośrodek („Udostępnij” przy wizytach) albo zaliczony cel („Obraz 9:16” na stronie szczytu), `rok3` = ostatni rok z danymi, zima i lato razem (Staty → Udostępnij → 3D). Mapa rysuje się raz poza ekranem (`o3Shot`) i znika; zawsze jasny teren; podpis źródeł na obrazie jest wymagany.
 - Obraz wyjazdu w 3D (`trip3`, `obrTrip3`): tylko gdy wszystkie cele mają pinezki i mieszczą się w 35 km (`trip3dOne`), zimą gdy jest jeden ośrodek; inaczej zostaje obraz z okładką. Przycisk obok „Zobacz plan w 3D” i „Obrazek z wyjazdu” po powrocie.
 - **Zaproszenie do wyjazdu** (`16m-zaproszenie.js`): `#trip/<id>.<kod>` → podgląd (`trip_preview`) z planem w 3D, „Dołącz” / „Nie teraz”; bez konta logowanie dopiero po „Dołącz”. Zaproszenie w localStorage 14 dni (`skibeen.join`, `go` = kliknięto Dołącz), więc przeżywa nową kartę i brak nicku (`saveProf` → `tryJoin`).

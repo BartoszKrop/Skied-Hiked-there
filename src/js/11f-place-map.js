@@ -474,7 +474,6 @@ function lwLayers() {
   const ov = $("acctov");
   if (ov && ov.classList.contains("in") && ov.style.display !== "none") {
     L.push(closeAccount);
-    if (SETP && SOC.ov === "account") L.push(closeAccount); // strona ustawień: najpierw lista
     if (SETBK) L.push(closeAccount); // okno otwarte z ustawień: najpierw wraca do nich
     if (ov.querySelector(":scope>.okpick")) L.push(closeAccount); // wybór okładki: najpierw wraca do edycji
     if (AI.rb && ov.querySelector(".rtv,.rtc,.outf")) L.push(closeAccount); // trasa albo formularz z czatu

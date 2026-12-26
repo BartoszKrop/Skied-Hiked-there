@@ -21,126 +21,114 @@ function openFriends() {
   $("v-znajomi").scrollTop = 0;
 }
 /* „Profil i ustawienia”: pełny ekran ze stałym nagłówkiem (wyjście zawsze widoczne), przewija się tylko treść; systemowe „wstecz” zamyka */
-/* ustawienia: lista wierszy z aktualną wartością (`.setroot`), każdy otwiera własną stronę (`.setp[data-p]`). Treść stron to te same pola i id co dawniej,
-   tylko poprzenoszone, więc obsługa z bindAccount/bindSettings zostaje. SETP = otwarta strona ("" = lista) */
-let SETP = "";
+/* ustawienia: jedna przewijana strona z sekcjami (`.setsec[data-sec]`) i przyklejonym rzędem skrótów. Treść to te same pola i id co dawniej,
+   tylko poprzenoszone, więc obsługa z bindAccount/bindSettings zostaje. SETN = nazwy dla wyszukiwarki, SETH = nagłówki sekcji */
 const SETN = { look: "Wygląd", lang: "Język", map: "Mapa", acc: "Konto i prywatność", data: "Import i eksport", help: "Pomoc", adm: "Admin" };
+const SETH = { look: "Wygląd", map: "Mapa", acc: "Konto", data: "Dane", help: "Pomoc", adm: "Admin" };
 function setPages(ov) {
   const b = ov.querySelector(".fbody"),
     q = s => b.querySelector(s),
     on = !!(store.mode === "sb" || store.authed) && !!q("#lout"),
     p = store.prof || {},
     nick = p.username || store.name || "",
-    P = {},
-    page = k => {
-      const e = document.createElement("div");
-      e.className = "setp";
-      e.dataset.p = k;
-      return (P[k] = e);
+    el = (tag, cls, html) => {
+      const e = document.createElement(tag);
+      e.className = cls;
+      if (html) e.innerHTML = html;
+      return e;
     },
     box = s => {
       const e = q(s);
       return e && e.closest(".sbox");
     },
-    L = document.createElement("div"),
-    row = (k, ic, val, txt) =>
-      `<button type="button" class="setrow" data-go="${k}"><span class="sri">${IC[ic] || ""}</span><span class="srt">${tr(txt || SETN[k])}</span><span class="srv">${esc(tr(val || ""))}</span><span class="sra">›</span></button>`,
-    list = (...x) => (x.filter(Boolean).length ? `<div class="setlist">${x.filter(Boolean).join("")}</div>` : "");
-  let th = "light";
-  try {
-    th = localStorage.getItem("skibeen.theme") || "light";
-  } catch (e) {}
-  page("look").append(box("#accsw"));
-  page("lang").append(
-    (() => {
-      const d = document.createElement("div");
-      d.className = "setlist slang2";
-      d.innerHTML = [
-        ["pl", "Polski"],
-        ["en", "English"],
-        ["de", "Deutsch"],
-        ["it", "Italiano"]
-      ]
-        .map(
-          ([l, n]) =>
-            `<button type="button" class="setrow" data-l="${l}" aria-pressed="${l === LANG}"><span class="srt">${n}</span><span class="sra">${l === LANG ? CHK : ""}</span></button>`
-        )
-        .join("");
-      return d;
-    })()
+    mk = ids => {
+      const d = el("div", "setlist");
+      ids.forEach(i => q("#" + i) && d.append(q("#" + i)));
+      return d.children.length ? d : null;
+    },
+    sec = (k, ...parts) => {
+      const x = parts.filter(Boolean);
+      if (!x.length) return null;
+      const e = el("section", "setsec");
+      e.dataset.sec = k;
+      e.append(el("h4", "seth", tr(SETH[k])), ...x);
+      return e;
+    };
+  const lang = el(
+    "div",
+    "fld",
+    `<label>${tr("Język")}</label><div class="seg big slang2">${[
+      ["pl", "Polski"],
+      ["en", "English"],
+      ["de", "Deutsch"],
+      ["it", "Italiano"]
+    ]
+      .map(([l, n]) => `<button type="button" data-l="${l}" class="${l === LANG ? "on" : ""}" aria-pressed="${l === LANG}">${n}</button>`)
+      .join("")}</div>`
   );
-  page("map").append(box("#mlseg"));
-  if (q("#accbox .sbox")) page("acc").append(q("#accbox .sbox"));
-  const mk = ids => {
-    const d = document.createElement("div");
-    d.className = "setlist";
-    ids.forEach(i => q("#" + i) && d.append(q("#" + i)));
-    return d;
-  };
-  const inst = q("#instmsg") && q("#instmsg").closest(".sbox");
-  page("data").append(mk(["hibtn", "exkml", "exgpx", "exjson"]), mk(["lrfsh"]), q("#exmsg"));
-  page("help").append(mk(["tourbtn", "bugbtn"]));
-  if (inst) {
-    const h = document.createElement("h4");
-    h.className = "seth";
-    h.textContent = tr("Aplikacja na telefonie");
-    P.help.append(h, inst);
-  }
-  page("adm").append(mk(["ladm", "lpins", "lai"]));
-  if (q("#ldel") && P.acc) P.acc.append(q("#ldel"));
-  L.className = "setroot";
-  L.innerHTML =
-    (on
-      ? `<button type="button" class="setme"><span class="pav">${esc(String(nick || "?").charAt(0))}</span><span class="srt"><b>${esc(p.username ? "@" + nick : nick)}</b><small>${tr("Mój profil")}</small></span><span class="sra">›</span></button>`
-      : "") +
-    list(
-      row(
-        "look",
-        "sun",
-        (th === "dark" ? tr("ciemny") : th === "auto" ? tr("jak w telefonie") : tr("jasny")) +
-          ", " +
-          tr(ACCM[MODE].find(o => o[0] === accKey())[1]).toLowerCase()
-      ),
-      row("lang", "globe", { pl: "polski", en: "English", de: "Deutsch", it: "italiano" }[LANG]),
-      row("map", "map", mlOn ? "interaktywna" : "klasyczna")
-    ) +
-    list(P.acc && row("acc", "lock", p.is_public === false ? "prywatne" : "publiczne"), row("data", "ref")) +
-    list(
-      row("help", "chat"),
+  lang.dataset.sec = "lang";
+  const look = box("#accsw");
+  if (look) look.append(lang);
+  const inst = q("#instmsg") && q("#instmsg").closest(".sbox"),
+    data = mk(["hibtn", "exkml", "exgpx", "exjson"]),
+    help = mk(["tourbtn", "bugbtn"]),
+    exmsg = q("#exmsg"),
+    ldel = q("#ldel"),
+    lg = q("#lgopen"),
+    out = q("#lout");
+  if (help)
+    help.insertAdjacentHTML(
+      "beforeend",
       `<a class="setrow" href="prawne/#regulamin" target="_blank" rel="noopener"><span class="sri">${IC.note}</span><span class="srt">${tr("Regulamin i prywatność")}</span><span class="sra">${IC.ne}</span></a>`
-    ) +
-    list(on && store.admin && row("adm", "tool"));
-  const lg = q("#lgopen"),
-    out = q("#lout"),
-    ver = document.createElement("div");
-  ver.className = "small setver";
-  ver.innerHTML = `<a href="prawne/#zrodla" target="_blank" rel="noopener">${tr("Źródła danych")}</a> · ${tr("Wersja")} ${APPV}`;
-  if (lg) L.prepend(lg);
+    );
+  const secs = [
+    sec("look", look),
+    sec("map", box("#mlseg")),
+    sec("acc", q("#accbox .sbox")),
+    sec("data", data, mk(["lrfsh"]), exmsg),
+    sec("help", help, inst && el("div", "seth2", tr("Aplikacja na telefonie")), inst),
+    on && store.admin ? sec("adm", mk(["ladm", "lpins", "lai"])) : null
+  ].filter(Boolean);
+  const jump = el("nav", "setjump", secs.map(e => `<button type="button" data-go="${e.dataset.sec}">${tr(SETH[e.dataset.sec])}</button>`).join(""));
+  jump.onclick = e => {
+    const r = e.target.closest("[data-go]");
+    if (r) setGo(r.dataset.go, true);
+  };
+  const L = el("div", "setpage");
+  if (lg) L.append(lg);
+  else if (on) {
+    const me = el(
+      "button",
+      "setme",
+      `<span class="pav">${esc(String(nick || "?").charAt(0))}</span><span class="srt"><b>${esc(p.username ? "@" + nick : nick)}</b><small>${tr("Mój profil")}</small></span><span class="sra">›</span>`
+    );
+    me.type = "button";
+    me.onclick = () => openPerson(nick);
+    L.append(me);
+  }
+  L.append(...secs);
   if (out) {
     out.className = "setout2";
     L.append(out);
   }
-  L.append(ver);
-  b.replaceChildren(L, ...Object.values(P));
-  L.onclick = e => {
-    const r = e.target.closest("[data-go]");
-    if (r) return setGo(r.dataset.go);
-    if (e.target.closest(".setme")) openPerson(nick);
-  };
-  setGo(SETP && P[SETP] ? SETP : "");
-}
-function setGo(k) {
-  const ov = $("acctov"),
-    was = SETP;
-  SETP = k;
-  ov.querySelector(".setroot").hidden = !!k;
-  ov.querySelectorAll(".setp").forEach(e => (e.hidden = e.dataset.p !== k));
-  ov.querySelector(".fhd h3").textContent = tr(k ? SETN[k] : "Ustawienia");
-  if (was !== k) {
-    ov.querySelector(".fbody").scrollTop = 0;
-    xfade(ov.querySelector(k ? `.setp[data-p="${k}"]` : ".setroot"));
+  L.append(el("div", "small setver", `<a href="prawne/#zrodla" target="_blank" rel="noopener">${tr("Źródła danych")}</a> · ${tr("Wersja")} ${APPV}`));
+  if (ldel) {
+    const d = el("div", "setdelrow");
+    d.append(ldel); /* usuwanie konta na samym dole, za linią */
+    L.append(d);
   }
-  lwSync();
+  b.replaceChildren(jump, L);
+}
+/* przewija stronę ustawień do sekcji (skrót u góry, wyszukiwarka, przewodnik, zaproszenie) */
+function setGo(k, smooth) {
+  const b = document.querySelector("#acctov .setf .fbody"),
+    s = b && b.querySelector(`[data-sec="${k}"]`);
+  if (!s) return;
+  const j = b.querySelector(".setjump");
+  b.scrollTo({
+    top: b.scrollTop + s.getBoundingClientRect().top - b.getBoundingClientRect().top - (j ? j.offsetHeight : 0) - 4,
+    behavior: smooth ? "smooth" : "auto"
+  });
 }
 /* „Zaloguj się”: pełny ekran logowania (loginCard) */
 function openLogin() {
@@ -160,23 +148,17 @@ function openAccount() {
   const ov = ovBox();
   SETBK = null;
   SOC.ov = "account";
-  ov.innerHTML = `<div class="card fcard setf ok-str"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3></h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
-  if (!was && !bk) SETP = "";
+  ov.innerHTML = `<div class="card fcard setf ok-str"><div class="fhd"><button type="button" class="fback ovx" aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>${tr("Ustawienia")}</h3></div><div class="fbody">${accountCard()}${settingsCard()}</div></div>`;
   ov.classList.add("full");
   setPages(ov);
   bindAccount();
   bindSettings();
-  ov.querySelector(".fhd .fback").onclick = () => {
-    if (!SETP) return closeAccount();
-    setGo("");
-    openAccount(); // wartości w wierszach po zmianach na stronie
-  };
+  ov.querySelector(".fhd .fback").onclick = closeAccount;
   if (st) ov.querySelector(".fbody").scrollTop = st;
   lwSync();
 }
 /* wyjście z ustawień i okien nad nimi od razu do aplikacji (dolne menu, przewodnik, przejście do miejsca, wylogowanie) */
 function leaveAccount() {
-  SETP = "";
   AI.rb = null;
   if (SETBK) {
     SETBK = null;
@@ -187,10 +169,6 @@ function leaveAccount() {
 function closeAccount() {
   const sub = $("acctov") && $("acctov").style.display === "flex" && document.querySelector("#acctov>.card");
   if (sub && sub._back) return sub._back(); // pod-strona okna (wybór okładki): piętro wyżej
-  if (SOC.ov === "account" && SETP && $("acctov") && $("acctov").style.display === "flex") {
-    setGo("");
-    return openAccount(); // „wstecz” ze strony ustawień: do listy
-  }
   if (AI.rb && aiBack()) return; // trasa albo formularz otwarte z czatu: z powrotem do czatu
   if (SETBK) return openAccount(); // zamknięte okno otwarte z ustawień: z powrotem do ustawień
   lwSync();

@@ -10,7 +10,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 |---|---|
 | Formularz logowania i rejestracji (znaczniki, pola `#lnick/#lemail/#lpass`) | `10b-social`: `accountCard` |
 | Logowanie, rejestracja, przełącznik „Załóż konto” (`#lsw`), reset hasła | `10g-account-stats`: `bindAccount` (`pw`) |
-| Panel „Profil i ustawienia”, sekcje, zwijanie | `10g`: `openAccount` · `10d-settings-tour`: `settingsCard`, `instSettingsHtml`, `bindSettings` |
+| Panel „Profil i ustawienia”, sekcje | `10g`: `openAccount`, `setPages`, `setGo` · `10d-settings-tour`: `settingsCard`, `instSettingsHtml`, `bindSettings` |
 | Przełącznik języka (PL/EN/DE/IT) | `10d`: `langBar` (klasa `.slang`) |
 | Kolor przycisków, motyw | `10d`: `applyAccent`, `accSwatches` · `16-trips`: `applyTheme`, `syncBars` |
 | Znajomi: lista, zaproszenia, powiadomienia | `10b-social`: `friendsCard`, `bindFriends`, `inboxCard`, `bindInbox`, `socLoad`, `nFmt` · `10g`: `openFriends`, `renderFriends` |
