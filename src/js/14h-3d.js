@@ -684,6 +684,8 @@ async function m3Open(o) {
     st.layers.forEach(l => {
       if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
     });
+    /* po wejściu nic nie jest zaznaczone, chyba że okno otwarto na konkretnym celu */
+    let picked = o.sel != null && !!L[cur] && L[cur].k === o.sel;
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
@@ -724,7 +726,9 @@ async function m3Open(o) {
         if (!x) return;
         kb.querySelector(".m3kc").innerHTML =
           `${cur + 1} ${tr("z")} ${L.length}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>`;
-        if (x.line) {
+        picked = picked || !!fly;
+        if (!picked) bar();
+        else if (x.line) {
           if (map.getSource("sel"))
             map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.line } });
         } else if (o.own) pins.forEach((p, i) => p.getElement().classList.toggle("on", i === cur));
@@ -824,7 +828,7 @@ async function m3Open(o) {
         if (M3MIN) return (min(false), i !== cur && go(i, true));
         if (b && b.dataset.s === "all") return list(true);
         if (b && b.dataset.s === "go") return away(i);
-        if (!b) return i !== cur || !moved ? go(i, i !== cur) : 0;
+        if (!b) return i !== cur || !moved || !picked ? go(i, i !== cur) : 0;
         L[i].act(b.dataset.s);
         if (!ok()) return;
         draw(i);
@@ -902,7 +906,7 @@ async function m3Open(o) {
         mk.splice(0).forEach(m => m.remove());
         if (map.isStyleLoaded() || M.ready)
           o.marks().forEach(q => {
-            if (L[cur] && L[cur].ll === q.ll) return; // wybrany cel ma numer na swojej pinezce
+            if (picked && L[cur] && L[cur].ll === q.ll) return; // wybrany cel ma numer na swojej pinezce
             const e = document.createElement("div");
             e.className = "m3p";
             e.innerHTML = `<b>${esc(q.no)}</b><i></i>`;

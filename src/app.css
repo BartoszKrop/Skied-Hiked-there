@@ -1728,6 +1728,15 @@ body:not(.wide) #sheet.pl{height:100%;max-height:none;border:0;border-radius:0;b
 .phero{position:relative;height:calc(262px + var(--safe-t));margin:0 -16px;background:var(--glass2);overflow:hidden}
 .minimap{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 .mmpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .25s}.mmpost.out{opacity:0}
+.mmload{position:absolute;inset:0;background:linear-gradient(#22345c,#3d5486)}body.light .mmload{background:linear-gradient(#a9cdea,#e6f0f8)}
+.mmhill{position:absolute;left:50%;top:43%;width:200px;height:170px;margin:-85px 0 0 -100px}
+.mmhill svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:mmbuild 2.6s cubic-bezier(.3,1.3,.5,1) infinite both}
+.mmhill :is(.l0,.l1){--t:#6f9a62;--s:#4c7047}.mmhill :is(.l2,.l3){--t:#93ab75;--s:#687f52}.mmhill :is(.l4,.l5){--t:#a99f8e;--s:#7b7264}.mmhill :is(.l6,.l7){--t:#fff;--s:#c3d2e4}
+body:not(.summer) .mmhill :is(.l0,.l1){--t:#8ba6cb;--s:#647fa6}body:not(.summer) .mmhill :is(.l2,.l3){--t:#adc2de;--s:#839bbd}body:not(.summer) .mmhill :is(.l4,.l5){--t:#d3e0ef;--s:#a6bbd6}
+.mmhill .t{fill:var(--t)}.mmhill .s{fill:var(--s)}
+@keyframes mmbuild{0%{opacity:0;transform:translateY(-22px)}16%,78%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.mmhill svg{animation:none;opacity:1}}.minimap.on .mmload{display:none}
+.minimap .mmbox{opacity:0}.minimap.on .mmbox{opacity:1}
 .minimap .mmbox{position:absolute!important;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .mmat{position:absolute;right:8px;bottom:24px;color:#14203a;font:500 9px/10px var(--fb);opacity:.62;text-shadow:0 0 2px #fff,0 0 3px #fff;white-space:nowrap}.mmat a{color:inherit;text-decoration:none}.minimap.off .mmat{display:none}.phero:has(.minimap.off){height:calc(84px + var(--safe-t))}body.wide #sheet.pl .phero:has(.minimap.off){height:84px}
 #sheet.pl div:has(>#sclose){display:none}

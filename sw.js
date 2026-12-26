@@ -1,4 +1,4 @@
-const TC = "sht-tiles", C = "sht-v1018", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.f8b43fc52b.js","de":"assets/i18n-de.68b6c87204.js","it":"assets/i18n-it.d7655da869.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.e63726d62e.js", "assets/data.3ed9e86982.js", "assets/app.eceb9f90c1.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.c2afa581cf.json", "assets/trasy.ca3d163bab.json"];
+const TC = "sht-tiles", C = "sht-v1019", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.f8b43fc52b.js","de":"assets/i18n-de.68b6c87204.js","it":"assets/i18n-it.d7655da869.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.d555b467f2.js", "assets/data.3ed9e86982.js", "assets/app.7d5cb82f5e.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.c2afa581cf.json", "assets/trasy.ca3d163bab.json"];
 let tn = 0;
 // Mapa zapisana do wyjazdu (16n-bez-zasiegu.js): tylko, gdy sieć zawiedzie; kafelki planety bez numeru wersji.
 const trip = async u => {
@@ -14,7 +14,7 @@ const libs = () => caches.open(LC).then(c => c.keys().then(ks => Promise.all([
   ...LIB.map(l => c.match(new URL(l, location).href).then(m => m || c.add(l))),
 ])));
 self.addEventListener("install", e => { e.waitUntil(Promise.all([libs(), caches.open(C), oldLangs()]).then(([, c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC && !k.startsWith("sht-trip-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC && k !== "sht-mm" && !k.startsWith("sht-trip-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;

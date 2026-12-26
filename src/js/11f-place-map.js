@@ -548,6 +548,28 @@ function miniDrop() {
   if (MINI && MINI.map) MINI.map.remove();
   MINI = null;
 }
+/* ekran wczytywania mapki: górka układa się warstwami jak model terenu. Każda warstwa to osobny element animowany samym transform/opacity,
+   więc rusza się także wtedy, gdy telefon jest zajęty budowaniem mapy */
+function mmHill() {
+  const jag = [1, 0.86, 1.08, 0.92, 1.04, 0.84, 1.1, 0.9, 1.02, 0.88, 1.06, 0.94],
+    N = 8;
+  let h = "";
+  for (let k = 0; k < N; k++) {
+    const R = 88 * (1 - k / (N + 0.6)),
+      cx = 100 + k * 2.2,
+      cy = 122 - k * 12.5,
+      pts = dy =>
+        jag
+          .map((_, i) => {
+            const t = (i / jag.length) * 2 * Math.PI,
+              q = R * jag[(i + k * 5) % jag.length];
+            return (cx + q * Math.cos(t)).toFixed(1) + "," + (cy + dy + q * 0.36 * Math.sin(t)).toFixed(1);
+          })
+          .join(" ");
+    h += `<svg class="l${k}" style="animation-delay:${(k * 0.16).toFixed(2)}s" viewBox="0 0 200 170"><polygon class="s" points="${pts(9)}"/><polygon class="t" points="${pts(0)}"/></svg>`;
+  }
+  return `<span class="mmload" aria-hidden="true"><span class="mmhill">${h}</span></span>`;
+}
 function placeMap(r, hi = null) {
   const key = [r.id, MODE, document.body.classList.contains("light"), LANG].join("|");
   if (!MINI || MINI.key !== key) {
@@ -557,7 +579,7 @@ function placeMap(r, hi = null) {
     el.type = "button";
     el.className = "minimap";
     el.setAttribute("aria-label", tr("Otwórz mapę"));
-    el.innerHTML = `<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
+    el.innerHTML = `${mmHill()}<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
     el.onclick = () => {
       const r = byId[curId];
       if (window.WebGL2RenderingContext && (MODE === "w" || m3Cfg(r))) return open3d(r, TRV && TRV.id === r.id ? TRV.i : null);
@@ -570,7 +592,7 @@ function placeMap(r, hi = null) {
     mlLoad().catch(() => {});
     hkStyleLoad().catch(() => {});
     /* dopiero po wjechaniu karty, żeby animacja była płynna */
-    setTimeout(() => MINI === M && pmStart(M, el.firstChild, false), 300);
+    setTimeout(() => MINI === M && pmStart(M, el.querySelector(".mmbox"), false), 300);
   } else {
     pmMarks();
     if (MINI.hi !== hi) {
@@ -583,7 +605,7 @@ function placeMap(r, hi = null) {
   return MINI.el;
 }
 /* ostatni widok mapki 3D zapamiętany jako obraz: przy kolejnym wejściu widać go od razu, a żywa mapa wczytuje się pod spodem.
-   Nowa wersja aplikacji czyści pamięć (sw.js usuwa nieznane cache) */
+   Zostaje po aktualizacji aplikacji (sw.js ma "sht-mm" na liście) */
 const mmKey = M => "/mm/" + encodeURIComponent(M.key);
 async function mmShow(M) {
   try {
@@ -594,18 +616,24 @@ async function mmShow(M) {
     img.alt = "";
     img.src = URL.createObjectURL(await hit.blob());
     img.onload = () => URL.revokeObjectURL(img.src);
-    if (!M.done) M.el.firstChild.after(img);
+    if (!M.done) M.el.querySelector(".mmbox").after(img);
   } catch (e) {}
 }
-/* mapa gotowa: zdejmij obraz i zapisz świeży (najwyżej 30 miejsc) */
+/* mapa gotowa: pokaż ją łagodnie zamiast ekranu wczytywania (mmShown), potem zapisz świeży obraz (najwyżej 30 miejsc) */
+const mmShown = M => M.el && M.el.classList.add("on");
 function mmKeep(M, map, save) {
   M.done = true;
+  mmShown(M);
   const img = M.el.querySelector(".mmpost");
   if (img) {
     img.classList.add("out");
     setTimeout(() => img.remove(), 300);
   }
   if (!save) return;
+  /* odczyt obrazu chwilę później, żeby nie przyciął pojawienia się mapy */
+  setTimeout(() => MINI === M && M.hi == null && mmSnap(M, map), 1500);
+}
+function mmSnap(M, map) {
   map.once("render", () =>
     map.getCanvas().toBlob(
       async b => {
@@ -666,6 +694,8 @@ async function pmStart(M, box, live) {
       (MODE === "w" ? pmWinter : pmSummer)(map, M.r, D);
       if (D.tr) pmLate(map, D, () => (live ? pmBig : MINI) === M);
       pmMarks();
+      if (!d3) map.once("idle", () => mmShown(M));
+      else setTimeout(() => mmShown(M), 8000); // słaba sieć: nie trzymaj ekranu wczytywania w nieskończoność
       if (d3) {
         /* cały obszar w kadrze (M.cam), a na stronie szczytu przelot do niego i z powrotem */
         M.fit = ms => {
