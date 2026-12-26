@@ -603,7 +603,7 @@ async function pmStart(M, box, live) {
       style: st,
       bounds: D.b,
       fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: dir } : {}) },
-      ...(d3 ? { bearing: dir, pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 2) } : {}),
+      ...(d3 ? { bearing: dir, pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 1.5) } : {}),
       interactive: live,
       dragRotate: false,
       pitchWithRotate: false,
@@ -779,7 +779,7 @@ function pmNums(map, D, big) {
     g.stroke();
     map.addImage("no" + i, g.getImageData(0, 0, 54, 54), { pixelRatio: 3 });
   });
-  map.addSource("nr", { type: "geojson", data: { type: "FeatureCollection", features: [...best.values()] } });
+  map.addSource("nr", { type: "geojson", maxzoom: 11, data: { type: "FeatureCollection", features: [...best.values()] } });
   const light = document.body.classList.contains("light"),
     sort = { "symbol-sort-key": ["-", 0, ["get", "l"]] };
   map.addLayer({
@@ -856,7 +856,8 @@ async function pmTrails(b, seen = new Set()) {
   return (await Promise.all(keys.map(tnCell))).flat();
 }
 const pmLate = (map, D, ok) =>
-  D.tr.then(f => {
+  D.tr.then(async f => {
+    await m3Still(map);
     if (f.length && ok()) map.getSource("tn")?.setData({ type: "FeatureCollection", features: f });
   });
 const PM_PT = ["match", ["get", "s"], "v", "#2f8f2a", "p", "#e8940c", ["match", ["get", "g"], "t", "#7a5a3c", "j", "#2f86bd", "#a98a5f"]];
@@ -886,7 +887,7 @@ function pmSummer(map, r, D) {
   pmSummerNet(map, D);
   const P = pmPts(r);
   if (!P.features.length) return pmDot(map, r);
-  map.addSource("pt", { type: "geojson", data: P });
+  map.addSource("pt", { type: "geojson", data: P, maxzoom: 10 }); // punktów nie trzeba ciąć na drobne kafelki
   ["#2f8f2a", "#e8940c", "#7a5a3c"].forEach((c, i) => {
     const g = document.createElement("canvas").getContext("2d");
     g.canvas.width = g.canvas.height = 48;

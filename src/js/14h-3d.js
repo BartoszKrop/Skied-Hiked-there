@@ -204,11 +204,88 @@ function m3Fit(map, L, pad) {
     map.jumpTo({ zoom: Math.min(13.2, map.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
   }
 }
+/* znaczniki na terenie: MapLibre przy ruchu czyta z karty graficznej, czy góra ich nie zasłania, i to przycina animację.
+   Nie sprawdzamy wcale (przy tej gęstości pikseli odczyt i tak się mylił), więc mają pełne krycie */
+function m3Calm(m) {
+  m._updateOpacity = () => {};
+  return m;
+}
+/* przy każdym ruchu palca MapLibre liczy punkt na terenie (blokujący odczyt z karty graficznej), którego nikt nie czyta:
+   w czasie ruchu liczymy go bez terenu; stuknięcie i przytrzymanie dostają dokładny */
+function m3Light(map) {
+  const full = map.unproject;
+  let mv = false;
+  ["touchmove", "mousemove"].forEach(e =>
+    map.getCanvasContainer().addEventListener(e, () => ((mv = true), setTimeout(() => (mv = false))), { capture: true, passive: true })
+  );
+  map.unproject = p => (mv ? map.transform.screenPointToLocation(maplibregl.Point.convert(p)) : full.call(map, p));
+}
+/* teren: dalekie kafelki z siatką o połowę rzadszą (ok. 1/4 mniej trójkątów); wolny telefon (map.m3slow) ma rzadszą wszędzie.
+   Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
+function m3Mesh(map) {
+  const t = map.terrain;
+  if (!t || !t.getTerrainMesh || !t.meshSize) return;
+  const full = t.getTerrainMesh,
+    size = t.meshSize,
+    low = {};
+  t.getTerrainMesh = function (id) {
+    if (!map.m3slow && id.overscaledZ >= Math.max(...this.tileManager.getRenderableTiles().map(x => x.tileID.overscaledZ))) return full.call(this, id);
+    const keep = this._meshCache;
+    this._meshCache = low;
+    this.meshSize = size / 2;
+    try {
+      return full.call(this, id);
+    } finally {
+      this._meshCache = keep;
+      this.meshSize = size;
+    }
+  };
+}
+/* telefon nie nadąża: mniej pikseli i rzadsza siatka, do zamknięcia okna. Tylko gdy nikt nie dotyka mapy (resize przerywa gest) */
+function m3Slow(map) {
+  map.m3slow = true;
+  if (map.getPixelRatio() > 1) map.setPixelRatio(1);
+  /* po zmianie gęstości bufor głębi jest pusty (znikają nazwy, stuknięcia trafiają obok): przerysuj od razu */
+  if (map.painter.terrainFacilitator) map.painter.terrainFacilitator.depthDirty = true;
+  map.redraw();
+}
+/* klatki przesuwania palcem: 30 klatek średnio ponad 45 ms = wolny; zmiana dopiero po puszczeniu i zatrzymaniu mapy */
+function m3Pace(map) {
+  let last = 0,
+    sum = 0,
+    n = 0,
+    bad = false,
+    down = false;
+  const el = map.getCanvasContainer();
+  el.addEventListener("touchstart", () => (down = true), { passive: true });
+  ["touchend", "touchcancel"].forEach(e => el.addEventListener(e, ev => (down = !!ev.touches.length), { passive: true }));
+  map.on("render", () => {
+    if (map.m3slow || !map.isMoving()) return (last = 0);
+    const t = performance.now(),
+      d = t - last;
+    if (last && d < 200) {
+      sum += d;
+      if (++n === 30) {
+        bad = bad || sum / n > 45;
+        sum = n = 0;
+      }
+    }
+    last = t;
+  });
+  map.on("idle", () => bad && !down && !map.m3slow && m3Slow(map));
+}
+/* czeka, aż skończy się lot kamery i ruch palcem: ciężkie dokładanie danych nie przycina animacji */
+async function m3Still(map) {
+  while (performance.now() < (map.m3end || 0) || map.isMoving()) await new Promise(k => setTimeout(k, 120));
+}
 /* kamera na punkt. easeTo nie podnosi środka na wysokość terenu (szczyt uciekał u góry z kadru), więc jedziemy sami, klatka po klatce, razem z wysokością;
    dotknięcie mapy przerywa jazdę. Na końcu poprawka, gdy wysokość wczytała się później */
 function m3Fly(map, ll, cam, pad, ms, ok) {
   let n = 0,
-    t0 = 0;
+    t0 = 0,
+    last = 0,
+    el = null, // wysokość celu wygładzona w czasie: teren doczytany w locie nie szarpie kamerą
+    dt = 16;
   const no = (m3Fly.n = (m3Fly.n || 0) + 1),
     a = {
       c: map.getCenter(),
@@ -230,32 +307,38 @@ function m3Fly(map, ll, cam, pad, ms, ok) {
     put = t => {
       const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
         m = (x, y) => x + (y - x) * k;
+      const h = up2();
+      el = el === null ? h : el + (h - el) * (1 - Math.exp(-dt / 100));
       map.jumpTo({
         center: [m(a.c.lng, ll[0]), m(a.c.lat, ll[1])],
         zoom: m(a.z, b.z) - up * Math.sin(Math.PI * k),
         pitch: m(a.p, b.p),
         bearing: m(a.r, b.r),
-        elevation: m(a.e, up2()),
+        elevation: m(a.e, el),
         padding: { top: m(a.d.top, b.d.top), bottom: m(a.d.bottom, b.d.bottom), left: 0, right: 0 }
       });
     },
-    slow = () => n > 8 && (performance.now() - t0) / n > 45 && map.getPixelRatio() > 1 && map.setPixelRatio(1), // telefon nie nadąża: mniej pikseli
-    end = () => map.once("idle", () => no === m3Fly.n && ok() && Math.abs(map.getCenterElevation() - up2()) > 15 && put(1));
+    slow = () => n > 8 && (performance.now() - t0) / n > 45 && !map.m3slow && m3Slow(map),
+    end = () => map.once("idle", () => no === m3Fly.n && ok() && Math.abs(map.getCenterElevation() - up2()) > 15 && ((el = null), put(1)));
   map.stop();
   map.setCenterClampedToGround(false);
   const free = () => {
     if (no === m3Fly.n) m3Fly.n++;
+    map.m3end = 0;
     map.setCenterClampedToGround(true);
   };
   ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, free));
   if (!ms) return (put(1), end());
   t0 = performance.now();
+  map.m3end = t0 + ms + 300;
   const step = now => {
     if (no !== m3Fly.n || !ok()) return;
     n++;
+    dt = last ? Math.min(100, now - last) : 16;
+    last = now;
     const t = Math.max(0, Math.min(1, (now - t0) / ms)); // znacznik klatki bywa sprzed t0
     put(t);
-    t < 1 ? requestAnimationFrame(step) : (slow(), end());
+    t < 1 || (now - t0 < ms + 300 && Math.abs(up2() - el) > 2) ? requestAnimationFrame(step) : (slow(), end());
   };
   requestAnimationFrame(step);
 }
@@ -426,7 +509,7 @@ function m3Starts(map, r, L) {
         ev.stopPropagation();
         if (map.rtStart) map.rtStart("@" + n);
       };
-      new maplibregl.Marker({ element: e, opacityWhenCovered: "0.5" }).setLngLat([x, y]).addTo(map);
+      m3Calm(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat([x, y]).addTo(map));
     });
 }
 function m3Route(map, r, card, P, back, build) {
@@ -462,7 +545,7 @@ function m3Route(map, r, card, P, back, build) {
         const e = document.createElement("div");
         e.className = "m3p rt";
         e.innerHTML = `<b>${rtNos(p, k)}</b>`; // na punkcie i bez dotyku: numer na patyku zasłaniał sąsiedni szczyt
-        if (find(k).ll) mk.push(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map));
+        if (find(k).ll) mk.push(m3Calm(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map)));
       });
       line();
       const url = rtUrl(r, p),
@@ -608,7 +691,7 @@ async function m3Open(o) {
       zoom: at0 ? Math.min(13, Math.max(o.own ? 12 : 0, cf.z + 1.2)) : cf.z,
       bearing: cf.b,
       pitch: 60,
-      maxPitch: 80,
+      maxPitch: 70, // płycej przy horyzoncie = mniej kafelków terenu
       ...(o.cam ? { center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p } : {}),
       minZoom: o.own ? 6 : 9,
       maxZoom: 15,
@@ -617,6 +700,8 @@ async function m3Open(o) {
       attributionControl: false // podpis: .mmat przy górnej krawędzi
     }));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    m3Light(map);
+    m3Pace(map);
     m3Flat(map, box, cf.b, quick ? 0 : 700, ok, () => (moved = true));
     ["mousedown", "touchstart", "wheel"].forEach(e => map.once(e, () => (moved = true)));
     const low = () => (kb.hidden ? 40 : kb.offsetHeight + 16),
@@ -632,7 +717,7 @@ async function m3Open(o) {
         e.className = "m3p";
         e.innerHTML = `<span>${esc(x.n)}</span>${x.no != null ? `<b>${esc(x.no)}</b>` : ""}<i></i>`;
         e.onclick = ev => (ev.stopPropagation(), RB && RB.tap(map.project(x.ll), { lng: x.ll[0], lat: x.ll[1] }) ? 0 : go(i, true));
-        return new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(x.ll).addTo(map);
+        return m3Calm(new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(x.ll).addTo(map));
       },
       mark = fly => {
         const x = L[cur];
@@ -656,7 +741,8 @@ async function m3Open(o) {
         const at = map.getCenter(),
           ride = ms => m3Fly(map, c, { zoom: z, pitch: map.getPitch() < 20 ? 0 : 62 }, { top: 110, bottom: low() }, ms, () => ok() && L[cur] === x);
         if (o.own) near(cur);
-        else if (!W) D.tr.then(() => ok() && net(c)); // szlaki przy celu poza kadrem huba
+        if (!o.own && !W) ahead(cur);
+        if (!o.own && !W) D.tr.then(() => ok() && net(c)); // szlaki przy celu poza kadrem huba
         /* cel w innych górach: krótkie przygaszenie zamiast przelotu nad niewczytaną mapą */
         if (Math.hypot((at.lng - c[0]) * 0.7, at.lat - c[1]) > 0.4) {
           box.classList.add("m3go");
@@ -675,6 +761,8 @@ async function m3Open(o) {
         const f = await pmTrailsAt(ll, seen);
         if (!f.length || !ok()) return;
         D.f = D.f.concat(f);
+        await m3Still(map);
+        if (!ok()) return;
         if (map.getSource("tn")) map.getSource("tn").setData({ type: "FeatureCollection", features: D.f });
       },
       near = async i => {
@@ -691,6 +779,16 @@ async function m3Open(o) {
           await m3Pre(map, L[j].ll);
         }
       };
+    /* po dolocie w tle teren i mapa sąsiednich kart, żeby następny lot nie doczytywał */
+    const ahead = async i => {
+      const lite = navigator.connection || {};
+      if (lite.saveData || /2g/.test(lite.effectiveType || "")) return;
+      await m3Still(map);
+      for (const j of [i + 1, i - 1]) {
+        if (!ok() || cur !== i) return;
+        if (L[j] && L[j].ll) await m3Pre(map, L[j].ll);
+      }
+    };
     let RB = null; // układanie trasy
     const /* stuknięcie w punkt przesuwa karty, przesunięcie kart prowadzi kamerę */
       go = (i, jump) => {
@@ -808,7 +906,7 @@ async function m3Open(o) {
             const e = document.createElement("div");
             e.className = "m3p";
             e.innerHTML = `<b>${esc(q.no)}</b><i></i>`;
-            mk.push(new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(q.ll).addTo(map));
+            mk.push(m3Calm(new maplibregl.Marker({ element: e, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(q.ll).addTo(map)));
           });
       };
     bar();
@@ -826,6 +924,7 @@ async function m3Open(o) {
     };
     map.on("style.load", () => {
       M.ready = true;
+      m3Mesh(map);
       bar();
       fit();
       map.once("idle", fit);
@@ -834,7 +933,7 @@ async function m3Open(o) {
         map.jumpTo({ center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p, elevation: o.cam.e, padding: o.cam.d });
       }
       if (ME && Math.abs(ME.x - r.x) < 1 && Math.abs(ME.y - r.y) < 0.7) {
-        new maplibregl.Marker({ element: meEl(map) }).setLngLat([ME.x, ME.y]).addTo(map);
+        m3Calm(new maplibregl.Marker({ element: meEl(map), opacityWhenCovered: "1" }).setLngLat([ME.x, ME.y]).addTo(map));
       }
       if (W) {
         pmWinter(map, r, D, true);

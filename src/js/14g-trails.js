@@ -111,7 +111,7 @@ function tnWanted() {
   R.forEach(r => {
     const v = visits[r.id] || {},
       mine = v.s === "v" || v.s === "p" || [v.done, v.hp].some(o => o && Object.values(o).some(Boolean));
-    if (!mine && !(TR && TR.r.id === r.id)) return;
+    if (!mine && !rtOn(r) && !(TR && TR.r.id === r.id)) return; // trasę można układać wszędzie, bez „byłem/planuję”
     const P = [[r.x, r.y], ...(r.hikes || []).filter(h => h.ll && !h.del).map(h => h.ll)],
       X = P.map(p => p[0]),
       Y = P.map(p => p[1]);
@@ -172,14 +172,19 @@ function tnHi(id, map = ML) {
     ].forEach(([l, color, width]) => {
       if (!map.getLayer(l)) {
         if (id == null) return;
-        map.addLayer({
-          id: l,
-          type: "line",
-          source: src,
-          layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": color, "line-width": width }
-        });
+        map.addLayer(
+          {
+            id: l,
+            type: "line",
+            source: src,
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": color, "line-width": width }
+          },
+          /* w 3D pod nazwami: nad nimi teren rysowałby się dodatkowy raz w każdej klatce */
+          map === ML ? undefined : pmTop(map)
+        );
       }
+      if (id == null && map !== ML) return map.removeLayer(l);
       map.setFilter(l, ["==", ["get", "i"], id == null ? -1 : id]);
     });
     if (map === ML) mlRaise();
