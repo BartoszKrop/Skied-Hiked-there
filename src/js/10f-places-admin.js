@@ -383,6 +383,20 @@ function pinMapWire(boxId, yId, xId, base) {
     }
   };
 }
+/* mapka i współrzędne zwinięte do „Pokaż na mapie (opcjonalnie)”; mapa rusza dopiero po rozwinięciu */
+function xyFold(label, r, open) {
+  return `<div class="fld">${open ? "" : `<button type="button" class="btn xyopen" id="xyopen">${IC.pin} Pokaż na mapie (opcjonalnie)</button>`}<div id="xybox"${open ? "" : " hidden"}><label>${label}</label>${xyHTML(r)}</div></div>`;
+}
+function xyUnfold(pick, done) {
+  const b = $("xyopen");
+  if (!b) return pick.show();
+  b.onclick = () => {
+    $("xybox").hidden = false;
+    b.remove();
+    pick.show();
+    done && done();
+  };
+}
 function xyHTML(r) {
   return `<div id="xymap" style="height:200px;border-radius:var(--r2);overflow:hidden;margin-bottom:6px;background:#8883"></div><div style="display:flex;gap:8px"><input id="xyy" class="lin" inputmode="decimal" placeholder="szerokość, np. 46.02" style="flex:1;min-width:0"><input id="xyx" class="lin" inputmode="decimal" placeholder="długość, np. 7.74" style="flex:1;min-width:0"></div><button type="button" class="btn sm" id="xyfind" style="margin-top:6px;width:100%">Sprawdź po nazwie</button><div class="small" id="xyres" style="min-height:16px;margin-top:6px">Teraz: <a href="https://www.google.com/maps/search/?api=1&query=${r.y},${r.x}" target="_blank" rel="noopener" style="color:var(--acctx)">${(+r.y).toFixed(4)}, ${(+r.x).toFixed(4)} ${IC.ne}</a></div>`;
 }
@@ -544,7 +558,7 @@ function openEditPlace(r, pre) {
   ovBox().innerHTML = `<div class="card ok-str"><h3>Edytuj: ${esc(r.n)}</h3><div class="sub">Zmiana jest widoczna u wszystkich użytkowników.</div>
     <div class="fld"><label>NAZWA</label><input id="epn" class="lin" value="${esc(p.n || r.n)}"></div>
     ${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="epk" class="lin" inputmode="decimal" value="${p.k !== "" && p.k != null ? p.k : Math.round(r.k * 10) / 10}"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M</label><input id="epe" class="lin" inputmode="numeric" value="${p.e !== "" && p.e != null ? p.e : r.e || ""}"></div></div><div class="fld"><label>STRONA OŚRODKA (URL)</label><input id="epw" class="lin" value="${esc(r.w || "")}" placeholder="https://…"></div><div class="fld"><label>KATEGORIA CEN</label><select id="ept" class="sel"><option value="0">Automatyczna (szacunek)</option>${[1, 2, 3, 4].map(i => `<option value="${i}" ${r.pt === i ? "selected" : ""}>${"$".repeat(i)} ${PT_NAMES[i]}</option>`).join("")}</select></div>` : ""}
-    <div class="fld"><label>WSPÓŁRZĘDNE</label>${xyHTML(r)}</div>
+    ${xyFold("WSPÓŁRZĘDNE", r, p.x != null && p.x !== "")}
     <div class="small" id="epm" style="min-height:16px"></div>
     <div style="display:flex;gap:8px"><button class="btn pri" id="epsave" style="flex:1">Zapisz</button><button class="btn" id="lclose" style="flex:1">Anuluj</button></div>
     <button class="btn sm" id="eprev" style="margin-top:8px;width:100%">Przywróć oryginalne dane</button></div>`;
@@ -571,7 +585,7 @@ function openEditPlace(r, pre) {
     $("xyy").value = p.y;
     $("xyx").value = p.x;
   }
-  xyWire(() => $("epn").value.trim(), r).show();
+  xyUnfold(xyWire(() => $("epn").value.trim(), r));
   $("epsave").onclick = async () => {
     const m = $("epm"),
       n = $("epn").value.trim().slice(0, 120);
@@ -651,6 +665,7 @@ function openAddSummer(q, rr) {
     fresh = "",
     xyPick = null;
   const picked = new Set();
+  let mapOpen = false; /* mapka zostaje rozwinięta po przerysowaniu */
   ovBox().innerHTML = `<div class="card ok-str" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
     <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="nwk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="nwkh" style="margin-top:4px"></div></div>
     <div class="fld"><label>NAZWA</label><input id="nwn" class="lin" maxlength="70" value="${esc(q || "")}"></div>
@@ -671,15 +686,14 @@ function openAddSummer(q, rr) {
     /* współrzędne i mapka zawsze: punkt, szlak, istniejące i nowe miejsce */
     const keep = keep0,
       base = place ? { x: place.x, y: place.y } : { x: 10, y: 47, z: 4 };
-    $("nwpts").innerHTML +=
-      `<div class="fld"><label>${kind === "p" ? "MIEJSCE NA MAPIE (OPCJONALNIE)" : "START SZLAKU NA MAPIE (OPCJONALNIE)"}</label>${xyHTML(base)}</div>`;
+    $("nwpts").innerHTML += xyFold(kind === "p" ? "MIEJSCE NA MAPIE (OPCJONALNIE)" : "START SZLAKU NA MAPIE (OPCJONALNIE)", base, mapOpen);
     $("xyres").textContent = "";
     if (keep) {
       $("xyy").value = keep[0];
       $("xyx").value = keep[1];
     }
     xyPick = xyWire(() => [$("nwn").value.trim(), place ? place.n : fresh].filter(Boolean).join(" "), base);
-    xyPick.show();
+    xyUnfold(xyPick, () => (mapOpen = true));
     $("nwpts")
       .querySelectorAll("[data-i]")
       .forEach(
@@ -832,26 +846,23 @@ function openSuggest(q, fix) {
     $("lclose").onclick = closeAccount;
     return;
   }
-  ovBox().innerHTML = `<div class="card ok-str"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div></div>${fix ? "" : `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML({ x: 10, y: 47, z: 4 })}</div>`}<div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
+  ovBox().innerHTML = `<div class="card ok-str"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div></div>${fix ? "" : xyFold("MIEJSCE NA MAPIE (OPCJONALNIE)", { x: 10, y: 47, z: 4 })}<div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
   let xyPick = null;
   if (!fix) {
     $("xyres").textContent = "";
     xyPick = xyWire(() => $("sgn").value.trim(), { x: 10, y: 47, z: 4 });
-    xyPick.show();
+    xyUnfold(xyPick);
   }
   if (fix) {
     const f = document.createElement("div");
     f.className = "fld";
     f.innerHTML = `<label>NOWA NAZWA (OPCJONALNIE)</label><input id="sgnn" class="lin" placeholder="np. poprawna nazwa ośrodka">`;
     $("sgt").parentElement.before(f);
-    const g = document.createElement("div");
-    g.className = "fld";
-    g.innerHTML = `<label>PINEZKA NA MAPIE (KLIKNIJ ALBO PRZECIĄGNIJ, JEŚLI JEST OBOK)</label>${xyHTML(fix)}`;
-    $("sgt").parentElement.before(g);
+    $("sgt").parentElement.insertAdjacentHTML("beforebegin", xyFold("PINEZKA NA MAPIE (KLIKNIJ ALBO PRZECIĄGNIJ, JEŚLI JEST OBOK)", fix));
     xyPick = xyWire(() => fix.n, fix);
     $("xyy").value = (+fix.y).toFixed(5);
     $("xyx").value = (+fix.x).toFixed(5);
-    xyPick.show();
+    xyUnfold(xyPick);
   }
   $("lclose").onclick = closeAccount;
   let xy = null;
@@ -1307,7 +1318,7 @@ function openAddPlace(sg) {
   const w0 = !(sg && sg.mode === "s");
   ovBox().innerHTML = `<div class="card ok-str"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>TRYB</label><select class="sel" id="apm"><option value="w">Zima (ośrodek)</option><option value="s">Lato (miejsce do chodzenia)</option></select></div>
-    <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apmap" target="_blank" rel="noopener" style="color:var(--acctx)" href="#">Szukaj w Google Maps ${IC.ne}</a></div>
+    <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apgm" target="_blank" rel="noopener" style="color:var(--acctx)" href="#">Szukaj w Google Maps ${IC.ne}</a></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KRAJ (KOD)</label><input id="apc" class="lin" maxlength="2" placeholder="IT" value=""></div><div class="fld" style="flex:2"><label>REGION</label><input id="apr" class="lin"></div></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>SZEROKOŚĆ (LAT)</label><input id="apy" class="lin" inputmode="decimal"></div><div class="fld" style="flex:1"><label>DŁUGOŚĆ (LON)</label><input id="apx" class="lin" inputmode="decimal"></div></div>
     <div id="apprev" style="margin:0 0 10px"><div id="apmap" style="height:220px;border-radius:var(--r2);overflow:hidden;background:#8883"></div><div class="small" style="margin-top:4px">Kliknij na mapie albo przeciągnij pinezkę, żeby ją ustawić.</div><div class="small" id="apsrc" style="margin-top:4px"></div></div>
@@ -1407,7 +1418,7 @@ function openAddPlace(sg) {
   {
     const upd = () => {
       const q = $("apn").value.trim();
-      $("apmap").href = "https://www.google.com/maps/search/" + encodeURIComponent(q + " " + ($("apc").value || ""));
+      $("apgm").href = "https://www.google.com/maps/search/" + encodeURIComponent(q + " " + ($("apc").value || ""));
     };
     $("apn").addEventListener("input", upd);
     upd();

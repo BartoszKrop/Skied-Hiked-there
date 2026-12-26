@@ -73,6 +73,8 @@
   - `.ok-pyt` pytanie: na środku, 300 px, tytuł i dwa przyciski (`dlgBox`, więc `appConfirm` i `appPrompt`).
   - `.ok-form` formularz: arkusz od dołu z uchwytem, przycisk główny przyklejony na dole (wydatek, wizyta i jej edycja, szybkie dodanie, wyjście, „Kto ze mną”, do kupienia, filtry, uczestnicy, zgłoszenie i edycja szlaku).
   - `.ok-str` duża rzecz: cała strona ze strzałką „Wróć” z lewej, od 720 px zwykłe okno (edycja wyjazdu, ustawienia, powiadomienia, zgłoszenie, dodawanie i edycja miejsca).
+  - **Okładka wyjazdu** w edycji to jeden wiersz (miniatura, scena i pora, „Zmień”); wybór jest osobną stroną (`openCoverPick`, `16c`: podgląd, pora, 2 kolumny). Pod-strona okna ma na karcie `_back` (`closeAccount` i „wstecz” wracają piętro wyżej).
+  - **Mapa w formularzach miejsc** jest zwinięta do „Pokaż na mapie (opcjonalnie)” (`xyFold`/`xyUnfold`, `10f`).
   - **Klawiatura**: `vvSync` (`10c`) ustawia `--vvh`, `--vvt`, `--kb` i klasę `html.kbon`; okna kończą się wtedy nad klawiaturą, stopka z przyciskiem jedzie razem, aktywne pole przewija się do widoku.
   - Stopkę pod przyciskiem robi `okFoot` (`10d`); przy `#acctov` nakładka dostaje `.okbot` albo `.okpg` (nie `.bot`/`.pg`: te nazwy są zajęte).
 

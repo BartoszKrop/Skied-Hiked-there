@@ -125,34 +125,58 @@ function tripSwapDays(t, a, b) {
     if (x !== undefined) o[b] = x;
   });
 }
-/* ołówek na okładce: nazwa, daty, notatki, okładka */
-function openTripEdit(t) {
+/* okładka wyjazdu do wiersza w edycji i strony wyboru: wybrana ("" = dobrana sama), pora dnia, lista scen i ich rysunki */
+function okOpcje(t) {
   const m = t.mode === "w" ? "w" : "s",
-    /* okładki w wybranej porze dnia; pierwsza = dobrana sama */
-    draw = () => {
-      const w = okWybor(t),
-        o = { m, p: w.p, W: 210, H: 220, seed: okHash(t.id) + 11 },
-        sel = okKlucz((TCOV[t.id] || {}).o, m);
+    w = okWybor(t),
+    o = { m, p: w.p, W: 210, H: 220, seed: okHash(t.id) + 11 },
+    auto = () => (m === "w" ? okSvg(okWybor({ ...t, id: t.id, _auto: 1 }).k, o) : granDni(okDni(t), { W: 210, H: 220, top: 104, seed: o.seed, pora: w.p })),
+    all = [["", m === "w" ? "Z miejsca" : "Szczyty z planu"], ...Object.entries(okZbior(m)).map(([k, x]) => [k, x[0]])];
+  return { sel: okKlucz((TCOV[t.id] || {}).o, m), p: w.p, all, svg: k => (k ? okSvg(k, o) : auto()) };
+}
+/* wybór okładki na całej stronie: duży podgląd, pora dnia, sceny w 2 kolumnach; „Wróć” i „Gotowe” wracają (back) do edycji */
+function openCoverPick(t, back) {
+  ovBox().innerHTML = `<div class="card okpick ok-str" style="width:min(520px,100%)"><h3>Okładka wyjazdu</h3><div class="tpc okbig" id="okbig"></div><div class="seg" id="okpora">${Object.entries(
+    PORY
+  )
+    .map(([k, n]) => `<button type="button" data-p="${k}">${n}</button>`)
+    .join("")}</div><div class="oklg" id="okg"></div><button type="button" class="btn pri" id="okdone" style="width:100%">Gotowe</button></div>`;
+  const draw = () => {
+      const c = okOpcje(t);
       $("okpora")
         .querySelectorAll("button")
         .forEach(b => {
-          b.classList.toggle("on", b.dataset.p === w.p);
-          b.setAttribute("aria-pressed", b.dataset.p === w.p);
+          b.classList.toggle("on", b.dataset.p === c.p);
+          b.setAttribute("aria-pressed", b.dataset.p === c.p);
         });
-      const auto = m === "w" ? okSvg(okWybor({ ...t, id: t.id, _auto: 1 }).k, o) : granDni(okDni(t), { W: 210, H: 220, top: 104, seed: o.seed, pora: w.p });
-      $("okg").innerHTML = [["", m === "w" ? "Z miejsca" : "Szczyty z planu", auto], ...Object.entries(okZbior(m)).map(([k, x]) => [k, x[0], okSvg(k, o)])]
-        .map(([k, n, svg]) => `<button type="button" data-k="${k}" aria-pressed="${sel === k}"><span class="tpc">${svg}</span><b>${n}</b></button>`)
+      $("okbig").innerHTML = c.svg(c.sel);
+      $("okg").innerHTML = c.all
+        .map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${c.sel === k}"><span class="tpc">${c.svg(k)}</span><b>${n}</b></button>`)
         .join("");
+    },
+    zmien = f => e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      f(myCover(t), b.dataset);
+      scheduleSave();
+      draw();
+      renderTrips();
     };
+  $("okg").onclick = zmien((c, d) => (c.o = d.k));
+  $("okpora").onclick = zmien((c, d) => (c.p = d.p));
+  document.querySelector("#acctov>.okpick")._back = back; /* pod-strona: closeAccount i „wstecz” wracają do edycji */
+  $("okdone").onclick = back;
+  draw();
+}
+/* ołówek na okładce: nazwa, daty, notatki, okładka */
+function openTripEdit(t) {
+  const c = okOpcje(t);
   ovBox().innerHTML = `<div class="card tedit ok-str" style="width:min(520px,100%)"><h3>Wyjazd</h3>
     <div class="fld"><label>NAZWA WYJAZDU</label><input id="tname" class="lin" maxlength="80" value="${esc(t.name || "")}"></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>OD</label><input id="tfrom" type="date" class="lin" value="${esc(t.from || "")}"></div><div class="fld" style="flex:1;min-width:0"><label>DO</label><input id="tto" type="date" class="lin" value="${esc(t.to || "")}"></div></div>
     <div class="fld"><label>NOTATKI</label><textarea id="tnote" class="lin" rows="2" maxlength="1000" placeholder="Nocleg, dojazd, kto co bierze…">${esc(t.note || "")}</textarea></div>
-    <div class="tflab">Okładka</div><div class="seg" id="okpora">${Object.entries(PORY)
-      .map(([k, n]) => `<button type="button" data-p="${k}">${n}</button>`)
-      .join("")}</div><div class="oklg" id="okg"></div>
+    <div class="tflab">Okładka</div><button type="button" class="okrow" id="okrow"><span class="tpc">${c.svg(c.sel)}</span><span class="okrn"><b>${c.all.find(x => x[0] === c.sel)[1]}</b><i>${PORY[c.p]}</i></span><span class="okzm">Zmień</span></button>
     <button class="btn" id="tcovl" style="width:100%;margin:12px 0 8px">Kolor i ikona na liście</button><button class="btn pri" id="teok" style="width:100%">Gotowe</button></div>`;
-  draw();
   const upd = () => {
     tripSave();
     renderTrips();
@@ -175,17 +199,13 @@ function openTripEdit(t) {
     if (t.from && t.to && t.to < t.from) $("tfrom").value = t.from = t.to;
     upd();
   };
-  const zmien = f => e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    f(myCover(t), b.dataset);
-    scheduleSave();
-    draw();
-    ovCover(t);
-    renderTrips();
+  $("okrow").onclick = () => {
+    const y = document.querySelector("#acctov>.tedit").scrollTop;
+    openCoverPick(t, () => {
+      openTripEdit(t);
+      document.querySelector("#acctov>.tedit").scrollTop = y; /* z powrotem w to samo miejsce */
+    });
   };
-  $("okg").onclick = zmien((c, d) => (c.o = d.k));
-  $("okpora").onclick = zmien((c, d) => (c.p = d.p));
   $("tcovl").onclick = () => openTripCover(t);
   ovCover(t);
   $("teok").onclick = closeAccount;

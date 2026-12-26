@@ -185,6 +185,8 @@ function leaveAccount() {
   closeAccount();
 }
 function closeAccount() {
+  const sub = $("acctov") && $("acctov").style.display === "flex" && document.querySelector("#acctov>.card");
+  if (sub && sub._back) return sub._back(); // pod-strona okna (wybór okładki): piętro wyżej
   if (SOC.ov === "account" && SETP && $("acctov") && $("acctov").style.display === "flex") {
     setGo("");
     return openAccount(); // „wstecz” ze strony ustawień: do listy

@@ -1667,6 +1667,9 @@ body:not(.wide).intrip .tpc#tpc{--tpt:var(--safe-t);height:calc(220px + var(--sa
 body.wide .tpc#tpc{height:260px}
 /* okno pod ołówkiem */
 .oklg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.oklg button{min-width:0;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.okrow{display:flex;align-items:center;gap:12px;width:100%;height:60px;box-sizing:border-box;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);color:var(--text);text-align:left;cursor:pointer}
+.okrow .tpc{flex:none;width:72px;height:48px;border-radius:var(--r1);overflow:hidden}.okrn{flex:1;min-width:0;display:flex;flex-direction:column}.okrn b{font:600 16px/1.25 var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.okrn i{font:400 var(--t13)/1.3 var(--fb);color:var(--mute)}.okzm{flex:none;font:700 var(--t15) var(--fb);color:var(--acctx)}
+.okbig{position:sticky;top:0;z-index:2;height:auto!important;aspect-ratio:210/140;margin-bottom:10px;overflow:hidden;border-radius:var(--r2);box-shadow:0 calc(-16px - var(--safe-t)) 0 var(--r2) var(--bg2)}.okpick .oklg{grid-template-columns:repeat(2,minmax(0,1fr))}
 .oklg{margin-top:12px}#okpora button{min-height:44px;padding:6px 2px}.oklg .tpc{height:auto;aspect-ratio:210/140;overflow:hidden;border-radius:var(--r2)}.oklg b{display:block;margin-top:4px;font-size:var(--t13);font-weight:600}.oklg [aria-pressed=true] .tpc{box-shadow:0 0 0 3px var(--accent)}.oklg [aria-pressed=true] b{color:var(--acctx)}
 .tedit .tflab{margin-top:4px}
 
