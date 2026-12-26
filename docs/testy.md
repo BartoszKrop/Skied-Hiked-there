@@ -9,7 +9,7 @@
   2–3 klatkach (do 450 ms), więc przed odczytem poczekaj ~1 s.
   Przykładowy wyjazd: `TOURDEMO=tourDemo(); TOURME="test1"; tripOpen="tour-demo";
   show("wyjazdy"); renderTrips()`.
-- Splash (ekran startowy, najkrócej 0,3 s, potem `fly()` w `src/index.html`: góry wjeżdżają pod nagłówek) pokazuje się tylko przy wejściu do aplikacji;
+- Splash (ekran startowy, najkrócej 0,3 s, potem zwykłe wygaszenie `.out` w `src/index.html`) pokazuje się tylko przy wejściu do aplikacji;
   przeładowania własne (`openProfile`, „Wróć” z cudzej mapy) wołają przed `location.reload()` funkcję `noSplash()` (flaga `sessionStorage skibeen.nosplash`, zużywana na początku `src/index.html`), więc ich nie pokazują.
   Nowe celowe przeładowania strony też powinny ją wołać.
 - Strona ma splash do czasu załadowania (bez sieci do 4,5 s): po `goto` czekaj ~5 s. Pierwsze wejście (wybór w `#splash.pick`, potem `#wpick`) blokuje kliknięcia: w teście ustaw przed `goto` `skibeen.picked` albo `skibeen.tour` = "1", ewentualnie usuń `#splash`, `#wpick` i klasę `spl` z `<html>`.

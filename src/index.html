@@ -49,12 +49,6 @@ try{if(localStorage.getItem("skibeen.ml")!=="0"){var mp=document.createElement("
 #splash .sg{margin-top:.3em;font-size:max(18px,.44em);letter-spacing:.04em;opacity:.92;text-shadow:0 1px 10px rgba(40,20,10,.45)}
 #splash .sb{margin:max(29px,.72em) auto 0;width:56%;height:max(5px,.1em);border-radius:5px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 2px rgba(20,10,5,.25);overflow:hidden}
 #splash .sb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.75),#fff);box-shadow:0 0 10px rgba(255,255,255,.55);transform-origin:0 50%;animation:spbar 1.2s cubic-bezier(.25,.6,.3,1) both}
-/* koniec ładowania (telefon): niebo gaśnie, góry trybu wjeżdżają pod nagłówek i stają się pasmami za liczbami */
-#splash.fly{pointer-events:none}
-#splash.fly::before,#splash.fly .st,#splash.fly .sw,#splash.fly .cut,#splash.fly .sun,#splash.fly .cl,#splash.fly .su::before,#splash.fly .su::after{opacity:0;transition:opacity .3s}
-#splash.fly:not(.sum) .su,#splash.fly.sum svg.rw{opacity:0;transition:opacity .3s}
-#splash.fly.sum .su{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .3s}
-#splash.fly .fm{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .22s .34s;opacity:0}
 @keyframes spbar{from{transform:scaleX(0)}to{transform:scaleX(.94)}}
 
 </style>
@@ -64,10 +58,7 @@ try{if(localStorage.getItem("skibeen.ml")!=="0"){var mp=document.createElement("
 <script>(function(){var sp=document.getElementById("splash"),h=document.documentElement;if(!sp)return;window.__sph=sp.outerHTML;if(!h.classList.contains("spl")){sp.remove();return}
 var t0=Date.now(),app=0,sw=0,mp=window.__mapRdy?1:0,done=0,again=0;try{again=sessionStorage.getItem("skibeen.spl")==="1";sessionStorage.removeItem("skibeen.spl")}catch(e){}
 if(again)sp.classList.add("again");
-function fly(){var hd=document.querySelector("header"),B=document.body;if(!hd||innerWidth>=720||matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
-var su=B.classList.contains("summer"),m=sp.querySelector(su?".su svg":"svg.rw"),r=hd.getBoundingClientRect(),b=m&&m.getBoundingClientRect(),th=parseFloat(getComputedStyle(hd,"::after").height);if(!r.height||!b||!b.height||!th)return false;
-m.classList.add("fm");m.getBoundingClientRect();sp.classList.add("fly");if(su)sp.classList.add("sum");m.style.transform="translateY("+(r.bottom-b.bottom)+"px) scaleY("+th/b.height+")";setTimeout(function(){sp.remove()},620);return true}
-function hide(){if(done)return;done=1;/* pasek dobiega do końca z miejsca, w którym jest */var bar=sp.querySelector(".sb i");if(bar){bar.style.transform=getComputedStyle(bar).transform;bar.style.animation="none";bar.offsetWidth;bar.style.transition="transform .2s ease-out";bar.style.transform="scaleX(1)"}setTimeout(function(){/* nowa osoba: ekran startowy zamienia się w wybór zima/lato (16h-wejscie.js) */try{if(__spl.first&&__spl.first(sp))return}catch(e){}h.classList.remove("spl");if(fly())return;sp.classList.add("out");setTimeout(function(){sp.remove()},800)},200)}
+function hide(){if(done)return;done=1;/* pasek dobiega do końca z miejsca, w którym jest */var bar=sp.querySelector(".sb i");if(bar){bar.style.transform=getComputedStyle(bar).transform;bar.style.animation="none";bar.offsetWidth;bar.style.transition="transform .2s ease-out";bar.style.transform="scaleX(1)"}setTimeout(function(){/* nowa osoba: ekran startowy zamienia się w wybór zima/lato (16h-wejscie.js) */try{if(__spl.first&&__spl.first(sp))return}catch(e){}h.classList.remove("spl");sp.classList.add("out");setTimeout(function(){sp.remove()},800)},200)}
 function chk(){if(done||!app||!sw||!mp)return;var w=Math.max(0,300-(Date.now()-t0));setTimeout(hide,w)}
 window.__spl={map:function(){mp=1;chk()},app:function(){app=1;chk()},sw:function(){sw=1;chk()},keep:function(){try{sessionStorage.setItem("skibeen.spl","1")}catch(e){}}};
 setTimeout(function(){app=1;sw=1;mp=1;chk()},4500);

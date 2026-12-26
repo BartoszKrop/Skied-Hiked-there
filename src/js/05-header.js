@@ -31,7 +31,7 @@ function renderHeader() {
       if (from === undefined || from === to || Math.abs(to - from) > 400) return;
       const t0 = performance.now();
       const step = t => {
-        const k = Math.min(1, (t - t0) / 550),
+        const k = Math.max(0, Math.min(1, (t - t0) / 550)) /* czas klatki bywa wcześniejszy niż t0: bez tego liczby mrugały na minusie */,
           e = 1 - Math.pow(1 - k, 3);
         b.textContent = Math.round(from + (to - from) * e);
         if (k < 1) requestAnimationFrame(step);
