@@ -43,3 +43,4 @@
 - Zapis (`acctPush`) nadpisuje wiersz tylko, gdy `updated_at` zgadza się z `store.rev`. Inaczej `merge3` scala: zmiana po jednej stronie zostaje, przy zmianie tego samego pola po obu stronach wygrywa urządzenie, które zapisuje. Tak samo wspólne wyjazdy w `loadShared`. Nowe pole w `profiles.data`: dopisz w `acctData`, `acctNorm` i `acctSet`.
 - Pusta sesja bez zdarzenia `SIGNED_OUT` to brak sieci, nie wylogowanie. Wylogowanie kasuje kopię, chyba że zostały w niej niewysłane zmiany (dołączą po zalogowaniu na to samo konto).
 - `social24.sql`: `trip_preview(tid, tok)`: podgląd wyjazdu z linku zaproszenia, także bez konta: nazwa, daty, cele z bazy na dni, nicki. Bez kosztów, notatek, zakupów i wpisów własnych. Uruchomione w bazie 25.12.
+- `social25.sql`: `leave_trip(tid)`: uczestnik wychodzi z cudzego wyjazdu (zwykły UPDATE `members` odrzuca RLS). Uruchomione w bazie 26.12.

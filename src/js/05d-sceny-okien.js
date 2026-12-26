@@ -153,7 +153,7 @@ function tripDelete(t) {
       if (!t.shared) return;
       try {
         const q = store.sb.from("shared_trips"),
-          r = await (own ? q.delete().eq("id", t.id) : q.update({ members: (t.members || []).filter(x => x !== meName()) }).eq("id", t.id));
+          r = await (own ? q.delete().eq("id", t.id) : store.sb.rpc("leave_trip", { tid: t.id }));
         if (r && r.error) throw r.error;
         SHT = SHT.filter(x => x.id !== t.id);
       } catch (e) {
