@@ -32563,6 +32563,665 @@
         "it": "Valle pensile sopra la valle Roztoka, attraversata dal sentiero blu che collega la Valle dei Cinque Laghi Polacchi con il Morskie Oko. Vista sui laghi e sugli Alti Tatra. Il sentiero è chiuso dal 1° dicembre al 15 maggio.",
         "de": "Ein Hängetal über dem Roztoka-Tal, durch das der blaue Weg vom Fünfseental zum Morskie Oko führt. Blick auf die Seen und die Hohe Tatra. Der Weg ist vom 1. Dezember bis 15. Mai gesperrt."
       }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-smokovec",
+      "name": "Starý Smokovec",
+      "language": "pl",
+      "source": "Najlepsza baza w doliny Wielicką i Staroleśną, pod Gerlachem. Z kolejki na Hrebienok idzie się do schronisk, stawów i na wysokie przełęcze.",
+      "translations": {
+        "en": "The best base for the Velická and Great Cold valleys below Gerlach. The Hrebienok funicular leads to huts, lakes and high passes.",
+        "it": "La base migliore per le valli Velická e Studená sotto il Gerlach. La funicolare di Hrebienok porta a rifugi, laghi e alti valichi.",
+        "de": "Der beste Ausgangspunkt für das Velická-Tal und das Kalte Tal unter dem Gerlach. Die Standseilbahn Hrebienok führt zu Hütten, Seen und hohen Pässen."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-zdiar",
+      "name": "Ždiar",
+      "language": "pl",
+      "source": "Góralska wieś pod Tatrami Bielskimi, wapiennym i najbardziej zielonym fragmentem Tatr. Spokojniejsza niż główne kurorty.",
+      "translations": {
+        "en": "A highland village below the Belianske Tatras, the limestone and greenest part of the range. Quieter than the main resorts.",
+        "it": "Un villaggio di montagna sotto i Tatra Belianske, la parte calcarea e più verde della catena. Più tranquillo delle località principali.",
+        "de": "Ein Bergdorf unter der Belaer Tatra, dem kalkigen und grünsten Teil des Gebirges. Ruhiger als die großen Ferienorte."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-podbanske",
+      "name": "Podbanské",
+      "language": "pl",
+      "source": "Ciche wejście w Dolinę Koprową i Tichą oraz w południowe Tatry Zachodnie. Długie dojścia i mało ludzi.",
+      "translations": {
+        "en": "A quiet gateway to the Kôprová and Tichá valleys and the southern Western Tatras. Long approaches and few people.",
+        "it": "Un accesso tranquillo alle valli Kôprová e Tichá e ai Tatra Occidentali meridionali. Lunghi avvicinamenti e poca gente.",
+        "de": "Ein stiller Zugang zum Kôprová- und Tichá-Tal und zur südlichen Westtatra. Lange Zustiege und wenig Betrieb."
+      }
+    },
+    {
+      "type": "mountain_place",
+      "id": "h-ziarska",
+      "name": "Žiarska dolina",
+      "language": "pl",
+      "source": "Dolina w Tatrach Zachodnich po liptowskiej stronie, ze schroniskiem w środku. Punkt wyjścia na Baraniec i Żarską Przełęcz.",
+      "translations": {
+        "en": "A valley on the Liptov side of the Western Tatras with a hut halfway up. Starting point for Baranec and the Žiarske saddle.",
+        "it": "Una valle sul versante di Liptov dei Tatra Occidentali, con un rifugio a metà. Punto di partenza per il Baranec e la sella di Žiar.",
+        "de": "Ein Tal auf der Liptauer Seite der Westtatra mit einer Hütte in der Mitte. Ausgangspunkt für Baranec und Žiarske-Sattel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#7",
+      "name": "Koprowy Wierch (2367 m)",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Szczyt z jedną z najlepszych panoram Tatr Wysokich, dostępny znakowanym szlakiem przez Dolinę Hińczową.",
+      "translations": {
+        "en": "A summit with one of the finest panoramas of the High Tatras, reached by a marked trail through the Hincova valley.",
+        "it": "Una cima con uno dei panorami più belli degli Alti Tatra, raggiungibile su sentiero segnato dalla valle Hincova.",
+        "de": "Ein Gipfel mit einem der schönsten Panoramen der Hohen Tatra, auf markiertem Weg durch das Hincov-Tal erreichbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#8",
+      "name": "Bystra Ławka (2315 m)",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Skalna przełęcz z łańcuchami między dolinami Furkotną i Młynicką.",
+      "translations": {
+        "en": "A rocky saddle with chains between the Furkotská and Mlynická valleys.",
+        "it": "Una sella rocciosa con catene tra le valli Furkotská e Mlynická.",
+        "de": "Eine felsige Scharte mit Ketten zwischen dem Furkota- und dem Mlynica-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#9",
+      "name": "Wodospad Skok",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Wysoki wodospad w Dolinie Młynickiej, jeden z najładniejszych celów na krótszy dzień.",
+      "translations": {
+        "en": "A tall waterfall in the Mlynická valley, a lovely goal for a shorter day.",
+        "it": "Un'alta cascata nella valle Mlynická, bella meta per una giornata breve.",
+        "de": "Ein hoher Wasserfall im Mlynica-Tal, ein schönes Ziel für einen kürzeren Tag."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#10",
+      "name": "Osterwa (1984 m)",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Niewysoki szczyt nad Popradzkim Stawem, z widokiem prosto w dół na taflę wody.",
+      "translations": {
+        "en": "A modest summit above Popradské pleso, looking straight down onto the water.",
+        "it": "Una cima modesta sopra il Popradské pleso, con vista a picco sull'acqua.",
+        "de": "Ein bescheidener Gipfel über dem Poppersee mit Blick direkt hinunter aufs Wasser."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#11",
+      "name": "Wielki Żabi Staw Mięguszowiecki",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Staw przy szlaku na Rysy od słowackiej strony, w surowym skalnym otoczeniu.",
+      "translations": {
+        "en": "A lake on the Slovak route to Rysy, set among bare rock.",
+        "it": "Un lago lungo la via slovacca ai Rysy, tra rocce nude.",
+        "de": "Ein See am slowakischen Weg auf die Rysy, inmitten kahler Felsen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#12",
+      "name": "Chata pod Rysmi (2250 m)",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Najwyżej położone schronisko w Tatrach, na drodze na Rysy.",
+      "translations": {
+        "en": "The highest mountain hut in the Tatras, on the way to Rysy.",
+        "it": "Il rifugio più alto dei Tatra, lungo la salita ai Rysy.",
+        "de": "Die höchstgelegene Hütte der Tatra, am Weg auf die Rysy."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#13",
+      "name": "Chata pod Soliskom",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Schronisko przy górnej stacji wyciągu nad Szczyrbskim Jeziorem, z szerokim widokiem na Liptów.",
+      "translations": {
+        "en": "A hut by the top chairlift station above Štrbské Pleso, with wide views over Liptov.",
+        "it": "Un rifugio alla stazione alta della seggiovia sopra Štrbské Pleso, con ampia vista sul Liptov.",
+        "de": "Eine Hütte an der Bergstation der Sesselbahn über Štrbské Pleso mit weitem Blick über die Liptau."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-strbske#14",
+      "name": "Jamské pleso",
+      "hub": "Štrbské Pleso",
+      "language": "pl",
+      "source": "Leśny staw na drodze w stronę Krywania, dobry cel spaceru ze Szczyrbskiego Jeziora.",
+      "translations": {
+        "en": "A forest lake on the way towards Kriváň, a good walk from Štrbské Pleso.",
+        "it": "Un lago nel bosco sulla via per il Kriváň, buona passeggiata da Štrbské Pleso.",
+        "de": "Ein Waldsee auf dem Weg zum Kriváň, ein guter Spaziergang von Štrbské Pleso."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#0",
+      "name": "Gerlachovský štít (2655 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Najwyższy szczyt Tatr i Słowacji. Wejście tylko z licencjonowanym przewodnikiem.",
+      "translations": {
+        "en": "The highest peak of the Tatras and of Slovakia. Ascent only with a licensed mountain guide.",
+        "it": "La vetta più alta dei Tatra e della Slovacchia. Si sale solo con una guida alpina autorizzata.",
+        "de": "Der höchste Gipfel der Tatra und der Slowakei. Besteigung nur mit staatlich geprüftem Bergführer."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#1",
+      "name": "Mała Wysoka (2429 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Jeden z najwyższych szczytów Tatr dostępnych znakowanym szlakiem, z widokiem na Gerlach.",
+      "translations": {
+        "en": "One of the highest Tatra summits with a marked trail, facing Gerlach.",
+        "it": "Una delle cime più alte dei Tatra con sentiero segnato, di fronte al Gerlach.",
+        "de": "Einer der höchsten Tatragipfel mit markiertem Weg, gegenüber dem Gerlach."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#2",
+      "name": "Polski Grzebień (2200 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Przełęcz z łańcuchami między Doliną Wielicką a Białej Wody.",
+      "translations": {
+        "en": "A pass with chains between the Velická and Bielovodská valleys.",
+        "it": "Un valico con catene tra le valli Velická e Bielovodská.",
+        "de": "Ein Pass mit Ketten zwischen dem Velická- und dem Bielovodská-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#3",
+      "name": "Rohatka (2288 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Stroma przełęcz z łańcuchami i klamrami nad Doliną Staroleśną.",
+      "translations": {
+        "en": "A steep pass with chains and iron rungs above the Veľká Studená valley.",
+        "it": "Un valico ripido con catene e staffe sopra la valle Veľká Studená.",
+        "de": "Ein steiler Pass mit Ketten und Eisenklammern über dem Großen Kalten Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#4",
+      "name": "Czerwona Ławka (2352 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Jedno z najtrudniejszych miejsc na znakowanych szlakach Tatr: pionowe łańcuchy, ruch jednokierunkowy.",
+      "translations": {
+        "en": "One of the hardest spots on marked Tatra trails: steep chains and one-way traffic.",
+        "it": "Uno dei punti più difficili dei sentieri segnati dei Tatra: catene ripide e senso unico.",
+        "de": "Eine der schwierigsten Stellen auf markierten Tatrawegen: steile Ketten, Einbahnverkehr."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#5",
+      "name": "Lodowa Przełęcz (2372 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Najwyższa przełęcz w Tatrach, przez którą prowadzi znakowany szlak.",
+      "translations": {
+        "en": "The highest Tatra pass crossed by a marked trail.",
+        "it": "Il valico più alto dei Tatra attraversato da un sentiero segnato.",
+        "de": "Der höchste Tatrapass mit markiertem Weg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#6",
+      "name": "Sliezsky dom",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Górski hotel nad Wielickim Stawem, pod ścianami Gerlacha.",
+      "translations": {
+        "en": "A mountain hotel by Velické pleso beneath the walls of Gerlach.",
+        "it": "Un albergo alpino sul Velické pleso, sotto le pareti del Gerlach.",
+        "de": "Ein Berghotel am Velické pleso unter den Wänden des Gerlach."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#7",
+      "name": "Wielicki Staw",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Staw u progu Doliny Wielickiej, tuż obok Śląskiego Domu.",
+      "translations": {
+        "en": "A lake at the threshold of the Velická valley, right by Sliezsky dom.",
+        "it": "Un lago alla soglia della valle Velická, accanto allo Sliezsky dom.",
+        "de": "Ein See am Eingang des Velická-Tals, direkt beim Sliezsky dom."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#8",
+      "name": "Wielicka Siklawa",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Wodospad spadający z progu nad Wielickim Stawem.",
+      "translations": {
+        "en": "A waterfall dropping from the rock step above Velické pleso.",
+        "it": "Una cascata che scende dal gradino roccioso sopra il Velické pleso.",
+        "de": "Ein Wasserfall von der Felsstufe über dem Velické pleso."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#9",
+      "name": "Długi Staw Wielicki",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Wysokogórski staw w górnej części Doliny Wielickiej, na drodze na Polski Grzebień.",
+      "translations": {
+        "en": "A high lake in the upper Velická valley on the way to the Polish Saddle.",
+        "it": "Un lago d'alta quota nell'alta valle Velická, verso la Sella Polacca.",
+        "de": "Ein Hochgebirgssee im oberen Velická-Tal am Weg zum Polnischen Kamm."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#10",
+      "name": "Batyżowiecki Staw",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Staw na Magistrali Tatrzańskiej, z widokiem na południową ścianę Gerlacha.",
+      "translations": {
+        "en": "A lake on the Tatranská magistrála with a view of Gerlach's south face.",
+        "it": "Un lago sulla Tatranská magistrála con vista sulla parete sud del Gerlach.",
+        "de": "Ein See an der Tatra-Magistrale mit Blick auf die Südwand des Gerlach."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#11",
+      "name": "Zbojnícka chata (1960 m)",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Schronisko pośród stawów w górnej części Doliny Staroleśnej.",
+      "translations": {
+        "en": "A hut among the lakes of the upper Veľká Studená valley.",
+        "it": "Un rifugio tra i laghi dell'alta valle Veľká Studená.",
+        "de": "Eine Hütte zwischen den Seen im oberen Großen Kalten Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-smokovec#12",
+      "name": "Bilíkova chata",
+      "hub": "Starý Smokovec",
+      "language": "pl",
+      "source": "Schronisko kilka minut od Hrebienoka, pierwszy przystanek w drodze do dolin.",
+      "translations": {
+        "en": "A hut a few minutes from Hrebienok, the first stop on the way into the valleys.",
+        "it": "Un rifugio a pochi minuti da Hrebienok, prima sosta verso le valli.",
+        "de": "Eine Hütte wenige Minuten vom Hrebienok, erste Rast auf dem Weg in die Täler."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tlomnica#8",
+      "name": "Jagnięcy Szczyt (2229 m)",
+      "hub": "Tatranská Lomnica",
+      "language": "pl",
+      "source": "Szczyt nad Doliną Kieżmarską z łańcuchami w końcówce i dużym widokiem na Tatry Bielskie.",
+      "translations": {
+        "en": "A summit above the Kežmarská valley with chains near the top and big views of the Belianske Tatras.",
+        "it": "Una cima sopra la valle di Kežmarok con catene in alto e grande vista sui Tatra Belianske.",
+        "de": "Ein Gipfel über dem Kesmarker Tal mit Ketten im oberen Teil und weitem Blick auf die Belaer Tatra."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tlomnica#9",
+      "name": "Rakuska Czuba (2037 m)",
+      "hub": "Tatranská Lomnica",
+      "language": "pl",
+      "source": "Łagodnie dostępny szczyt nad Łomnickim Stawem z panoramą Doliny Kieżmarskiej.",
+      "translations": {
+        "en": "An accessible summit above Skalnaté pleso overlooking the Kežmarská valley.",
+        "it": "Una cima accessibile sopra lo Skalnaté pleso con vista sulla valle di Kežmarok.",
+        "de": "Ein gut erreichbarer Gipfel über dem Steinbachsee mit Blick ins Kesmarker Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tlomnica#10",
+      "name": "Wielki Biały Staw",
+      "hub": "Tatranská Lomnica",
+      "language": "pl",
+      "source": "Staw w górnej części Doliny Kieżmarskiej, na styku Tatr Wysokich i Bielskich.",
+      "translations": {
+        "en": "A lake in the upper Kežmarská valley where the High and Belianske Tatras meet.",
+        "it": "Un lago nell'alta valle di Kežmarok, dove si incontrano Alti Tatra e Tatra Belianske.",
+        "de": "Ein See im oberen Kesmarker Tal, wo Hohe und Belaer Tatra zusammentreffen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tlomnica#11",
+      "name": "Skalnatá chata",
+      "hub": "Tatranská Lomnica",
+      "language": "pl",
+      "source": "Małe, klimatyczne schronisko tuż obok Łomnickiego Stawu.",
+      "translations": {
+        "en": "A small, atmospheric hut next to Skalnaté pleso.",
+        "it": "Un piccolo rifugio d'atmosfera accanto allo Skalnaté pleso.",
+        "de": "Eine kleine, stimmungsvolle Hütte neben dem Skalnaté pleso."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-tlomnica#12",
+      "name": "Wodospad Olbrzymi",
+      "hub": "Tatranská Lomnica",
+      "language": "pl",
+      "source": "Efektowny wodospad w Dolinie Zimnej Wody, przy drodze z Hrebienoka.",
+      "translations": {
+        "en": "An impressive waterfall in the Cold Water valley on the way from Hrebienok.",
+        "it": "Una bella cascata nella valle dell'Acqua Fredda, sulla via da Hrebienok.",
+        "de": "Ein eindrucksvoller Wasserfall im Kohlbachtal am Weg vom Hrebienok."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zdiar#0",
+      "name": "Szeroka Przełęcz Bielska (1825 m)",
+      "hub": "Ždiar",
+      "language": "pl",
+      "source": "Najciekawsze miejsce widokowe Tatr Bielskich, dostępne przez Dolinę Monkową.",
+      "translations": {
+        "en": "The finest viewpoint of the Belianske Tatras, reached through the Monkova valley.",
+        "it": "Il miglior punto panoramico dei Tatra Belianske, raggiungibile dalla valle Monková.",
+        "de": "Der schönste Aussichtspunkt der Belaer Tatra, erreichbar durch das Monková-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zdiar#1",
+      "name": "Przełęcz pod Kopą (1750 m)",
+      "hub": "Ždiar",
+      "language": "pl",
+      "source": "Przełęcz oddzielająca Tatry Bielskie od Wysokich, z łąkami pełnymi kwiatów.",
+      "translations": {
+        "en": "The pass separating the Belianske and High Tatras, with flower-filled meadows.",
+        "it": "Il valico che separa i Tatra Belianske dagli Alti Tatra, tra prati fioriti.",
+        "de": "Der Pass zwischen Belaer und Hoher Tatra mit blumenreichen Wiesen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zdiar#2",
+      "name": "Jaskinia Bielska",
+      "hub": "Ždiar",
+      "language": "pl",
+      "source": "Udostępniona turystom jaskinia naciekowa w Tatrzańskiej Kotlinie.",
+      "translations": {
+        "en": "A show cave with rich dripstone formations in Tatranská Kotlina.",
+        "it": "Una grotta turistica ricca di concrezioni a Tatranská Kotlina.",
+        "de": "Eine Schauhöhle mit reichem Tropfsteinschmuck in Tatranská Kotlina."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zdiar#3",
+      "name": "Schronisko pod Szarotką (1290 m)",
+      "hub": "Ždiar",
+      "language": "pl",
+      "source": "Plesnivec: spokojne schronisko w lesie pod Tatrami Bielskimi.",
+      "translations": {
+        "en": "Plesnivec: a quiet hut in the forest below the Belianske Tatras.",
+        "it": "Plesnivec: un rifugio tranquillo nel bosco sotto i Tatra Belianske.",
+        "de": "Plesnivec: eine ruhige Hütte im Wald unter der Belaer Tatra."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#6",
+      "name": "Siwy Wierch (1805 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Wapienny szczyt ze skalnymi turniczkami na zachodnim krańcu Tatr.",
+      "translations": {
+        "en": "A limestone summit with rock pinnacles at the western end of the Tatras.",
+        "it": "Una cima calcarea con pinnacoli all'estremità occidentale dei Tatra.",
+        "de": "Ein Kalkgipfel mit Felstürmchen am Westende der Tatra."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#7",
+      "name": "Brestowa (1934 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Pierwszy duży szczyt grani Salatynów, z widokiem na Orawę i Rohacze.",
+      "translations": {
+        "en": "The first big summit of the Salatín ridge, overlooking Orava and the Roháče.",
+        "it": "La prima grande cima della cresta del Salatín, con vista su Orava e Roháče.",
+        "de": "Der erste große Gipfel des Salatin-Kamms mit Blick auf Orava und Rohatsche."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#8",
+      "name": "Salatyński Wierch (2048 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Szczyt w grani Tatr Zachodnich nad Doliną Rohacką.",
+      "translations": {
+        "en": "A summit on the Western Tatra ridge above the Roháčska valley.",
+        "it": "Una cima sulla cresta dei Tatra Occidentali sopra la valle di Roháče.",
+        "de": "Ein Gipfel im Westtatra-Kamm über dem Rohatschtal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#9",
+      "name": "Pachoł (2167 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Skalisty szczyt obok Banówki, na eksponowanym odcinku grani.",
+      "translations": {
+        "en": "A rocky peak next to Baníkov on an exposed stretch of the ridge.",
+        "it": "Una cima rocciosa accanto al Baníkov, su un tratto esposto di cresta.",
+        "de": "Ein felsiger Gipfel neben dem Baníkov auf einem ausgesetzten Kammstück."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#10",
+      "name": "Hruba Kopa (2166 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Szczyt w grani między Banówką a Rohaczami.",
+      "translations": {
+        "en": "A summit on the ridge between Baníkov and the Roháče.",
+        "it": "Una cima sulla cresta tra Baníkov e Roháče.",
+        "de": "Ein Gipfel im Kamm zwischen Baníkov und Rohatschen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#11",
+      "name": "Trzy Kopy (2136 m)",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Poszarpany odcinek grani z łańcuchami, przed Smutną Przełęczą.",
+      "translations": {
+        "en": "A jagged ridge section with chains before the Smutné saddle.",
+        "it": "Un tratto di cresta frastagliato con catene prima della sella Smutné.",
+        "de": "Ein zerklüftetes Kammstück mit Ketten vor dem Smutné-Sattel."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#12",
+      "name": "Rohackie Wodospady",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Wodospady w Dolinie Rohackiej, po drodze do stawów.",
+      "translations": {
+        "en": "Waterfalls in the Roháčska valley on the way to the lakes.",
+        "it": "Cascate nella valle di Roháče, sulla via dei laghi.",
+        "de": "Wasserfälle im Rohatschtal am Weg zu den Seen."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-zuberec#13",
+      "name": "Ťatliakova chata",
+      "hub": "Zuberec",
+      "language": "pl",
+      "source": "Bufet górski nad stawkiem w głębi Doliny Rohackiej, dostępny szeroką drogą.",
+      "translations": {
+        "en": "A mountain snack hut by a small lake deep in the Roháčska valley, reached by a wide road.",
+        "it": "Un punto ristoro presso un laghetto in fondo alla valle di Roháče, su strada larga.",
+        "de": "Eine Berghütte mit Imbiss an einem kleinen See tief im Rohatschtal, über einen breiten Weg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-podbanske#0",
+      "name": "Bystra (2248 m)",
+      "hub": "Podbanské",
+      "language": "pl",
+      "source": "Najwyższy szczyt Tatr Zachodnich.",
+      "translations": {
+        "en": "The highest peak of the Western Tatras.",
+        "it": "La vetta più alta dei Tatra Occidentali.",
+        "de": "Der höchste Gipfel der Westtatra."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-podbanske#1",
+      "name": "Jakubina (2194 m)",
+      "hub": "Podbanské",
+      "language": "pl",
+      "source": "Długa, widokowa grań nad Doliną Raczkową.",
+      "translations": {
+        "en": "A long, scenic ridge above the Račkova valley.",
+        "it": "Una lunga cresta panoramica sopra la valle Račkova.",
+        "de": "Ein langer, aussichtsreicher Grat über dem Račkova-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-podbanske#2",
+      "name": "Ciemnosmreczyński Staw",
+      "hub": "Podbanské",
+      "language": "pl",
+      "source": "Odludny staw w Dolinie Koprowej, otoczony ciemnymi ścianami.",
+      "translations": {
+        "en": "A remote lake in the Kôprová valley surrounded by dark walls.",
+        "it": "Un lago isolato nella valle Kôprová, circondato da pareti scure.",
+        "de": "Ein abgelegener See im Kôprová-Tal, umgeben von dunklen Wänden."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-podbanske#3",
+      "name": "Kmeťov vodopád",
+      "hub": "Podbanské",
+      "language": "pl",
+      "source": "Jeden z najwyższych wodospadów w Tatrach, ukryty w Dolinie Koprowej.",
+      "translations": {
+        "en": "One of the tallest waterfalls in the Tatras, hidden in the Kôprová valley.",
+        "it": "Una delle cascate più alte dei Tatra, nascosta nella valle Kôprová.",
+        "de": "Einer der höchsten Wasserfälle der Tatra, versteckt im Kôprová-Tal."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-podbanske#4",
+      "name": "Gładka Przełęcz (1994 m)",
+      "hub": "Podbanské",
+      "language": "pl",
+      "source": "Łagodne siodło na granicy, łączące słowackie doliny z Doliną Pięciu Stawów.",
+      "translations": {
+        "en": "A gentle saddle on the border above the Polish Five Lakes valley.",
+        "it": "Una sella dolce sul confine, sopra la valle polacca dei Cinque Laghi.",
+        "de": "Ein sanfter Grenzsattel über dem polnischen Fünfseental."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ziarska#0",
+      "name": "Baraniec (2182 m)",
+      "hub": "Žiarska dolina",
+      "language": "pl",
+      "source": "Potężny szczyt Liptowa z panoramą całych Tatr Zachodnich. Długie, strome podejście.",
+      "translations": {
+        "en": "A massive Liptov summit overlooking the whole Western Tatras. A long, steep climb.",
+        "it": "Una cima imponente del Liptov con vista su tutti i Tatra Occidentali. Salita lunga e ripida.",
+        "de": "Ein mächtiger Liptauer Gipfel mit Blick über die ganze Westtatra. Langer, steiler Aufstieg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ziarska#1",
+      "name": "Žiarska chata (1325 m)",
+      "hub": "Žiarska dolina",
+      "language": "pl",
+      "source": "Schronisko w środku doliny, dostępne asfaltową drogą, także rowerem.",
+      "translations": {
+        "en": "A hut in the middle of the valley, reached by a paved road, also by bike.",
+        "it": "Un rifugio a metà valle, raggiungibile su strada asfaltata, anche in bici.",
+        "de": "Eine Hütte mitten im Tal, über eine Asphaltstraße auch mit dem Rad erreichbar."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ziarska#2",
+      "name": "Żarska Przełęcz (1917 m)",
+      "hub": "Žiarska dolina",
+      "language": "pl",
+      "source": "Przełęcz między Żarską a Jamnicką doliną, pod Rohaczem Płaczliwym.",
+      "translations": {
+        "en": "A pass between the Žiarska and Jamnícka valleys below Plačlivé.",
+        "it": "Un valico tra le valli Žiarska e Jamnícka, sotto il Plačlivé.",
+        "de": "Ein Pass zwischen Žiarska- und Jamnícka-Tal unter dem Plačlivé."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-ziarska#3",
+      "name": "Šarafiový vodopád",
+      "hub": "Žiarska dolina",
+      "language": "pl",
+      "source": "Niewielki wodospad niedaleko Żarskiej Chaty.",
+      "translations": {
+        "en": "A small waterfall near Žiarska chata.",
+        "it": "Una piccola cascata vicino alla Žiarska chata.",
+        "de": "Ein kleiner Wasserfall nahe der Žiarska chata."
+      }
     }
   ]
 }

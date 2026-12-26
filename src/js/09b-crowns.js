@@ -80,12 +80,12 @@ const KTT = [
   ["Rysy (szczyt słowacki)", 2503, "Słowacja", [["h-strbske", "Rysy ze strony słowackiej"]]],
   ["Rysy", 2499, "Polska", [["h-zakopane", "Rysy"]]],
   ["Krywań", 2494, "Słowacja", [["h-strbske", "Krywań (2494 m)"]]],
-  ["Sławkowski Szczyt", 2452, "Słowacja", []],
-  ["Mała Wysoka", 2429, "Słowacja", []],
-  ["Lodowa Przełęcz", 2372, "Słowacja", []],
-  ["Koprowy Wierch", 2367, "Słowacja", []],
-  ["Czerwona Ławka", 2352, "Słowacja", []],
-  ["Bystry Przechód", 2314, "Słowacja", []],
+  ["Sławkowski Szczyt", 2452, "Słowacja", [["h-tlomnica", "Slavkovský štít (2452 m)"]]],
+  ["Mała Wysoka", 2429, "Słowacja", [["h-smokovec", "Mała Wysoka (2429 m)"]]],
+  ["Lodowa Przełęcz", 2372, "Słowacja", [["h-smokovec", "Lodowa Przełęcz (2372 m)"]]],
+  ["Koprowy Wierch", 2367, "Słowacja", [["h-strbske", "Koprowy Wierch (2367 m)"]]],
+  ["Czerwona Ławka", 2352, "Słowacja", [["h-smokovec", "Czerwona Ławka (2352 m)"]]],
+  ["Bystry Przechód", 2314, "Słowacja", [["h-strbske", "Bystra Ławka (2315 m)"]]],
   ["Przełęcz pod Chłopkiem", 2307, "Polska", [["h-zakopane", "Przełęcz pod Chłopkiem (2307 m)"]]],
   ["Świnica", 2301, "Polska", [["h-zakopane", "Świnica (2301 m)"]]],
   [
@@ -97,12 +97,12 @@ const KTT = [
       ["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]
     ]
   ],
-  ["Rohatka", 2288, "Słowacja", []],
+  ["Rohatka", 2288, "Słowacja", [["h-smokovec", "Rohatka (2288 m)"]]],
   ["Kozie Czuby", 2266, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
-  ["Bystra", 2248, "Słowacja", []],
+  ["Bystra", 2248, "Słowacja", [["h-podbanske", "Bystra (2248 m)"]]],
   ["Zadni Granat", 2240, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
   ["Pośredni Granat", 2234, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
-  ["Jagnięcy Szczyt", 2229, "Słowacja", []],
+  ["Jagnięcy Szczyt", 2229, "Słowacja", [["h-tlomnica", "Jagnięcy Szczyt (2229 m)"]]],
   ["Mały Kozi Wierch", 2228, "Polska", [["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]]],
   [
     "Skrajny Granat",
@@ -113,16 +113,16 @@ const KTT = [
       ["h-zakopane", "Orla Perć (Zawrat – Krzyżne)"]
     ]
   ],
-  ["Raczkowa Czuba", 2194, "Słowacja", []],
-  ["Baraniec", 2184, "Słowacja", []],
-  ["Banówka", 2178, "Słowacja", []],
+  ["Raczkowa Czuba", 2194, "Słowacja", [["h-podbanske", "Jakubina (2194 m)"]]],
+  ["Baraniec", 2184, "Słowacja", [["h-ziarska", "Baraniec (2182 m)"]]],
+  ["Banówka", 2178, "Słowacja", [["h-zuberec", "Baníkov (2178 m)"]]],
   ["Starorobociański Wierch", 2176, "Polska", []],
   ["Szpiglasowy Wierch", 2172, "Polska", [["h-zakopane", "Szpiglasowy Wierch (2172 m)"]]],
-  ["Pachola", 2166, "Słowacja", []],
-  ["Hruba Kopa", 2163, "Słowacja", []],
+  ["Pachola", 2166, "Słowacja", [["h-zuberec", "Pachoł (2167 m)"]]],
+  ["Hruba Kopa", 2163, "Słowacja", [["h-zuberec", "Hruba Kopa (2166 m)"]]],
   ["Błyszcz", 2159, "Polska", []],
   ["Kościelec", 2155, "Polska", [["h-zakopane", "Kościelec (2155 m)"]]],
-  ["Trzy Kopy", 2150, "Słowacja", []],
+  ["Trzy Kopy", 2150, "Słowacja", [["h-zuberec", "Trzy Kopy (2136 m)"]]],
   ["Wyżni Przysłop", 2145, "Słowacja", []],
   ["Jarząbczy Wierch", 2137, "Polska", [["h-zakopane", "Jarząbczy Wierch (2137 m)"]]],
   ["Rohacz Płaczliwy", 2126, "Słowacja", [["h-zuberec", "Rohacz Płaczliwy (2125 m)"]]],
@@ -136,7 +136,7 @@ const KTT = [
       ["h-zakopane", "Czerwone Wierchy z Doliny Kościeliskiej"]
     ]
   ],
-  ["Skrajne Solisko", 2117, "Słowacja", []],
+  ["Skrajne Solisko", 2117, "Słowacja", [["h-strbske", "Predné Solisko (2093 m)"]]],
   [
     "Małołączniak",
     2096,
@@ -169,8 +169,8 @@ const KTT = [
       ["h-zuberec", "Wołowiec z Zubercu"]
     ]
   ],
-  ["Salatyn", 2050, "Słowacja", []],
-  ["Rakuska Czuba", 2037, "Słowacja", []],
+  ["Salatyn", 2050, "Słowacja", [["h-zuberec", "Salatyński Wierch (2048 m)"]]],
+  ["Rakuska Czuba", 2037, "Słowacja", [["h-tlomnica", "Rakuska Czuba (2037 m)"]]],
   ["Wrota Chałubińskiego", 2022, "Polska", []],
   ["Beskid", 2012, "Polska", []],
   [
@@ -185,8 +185,8 @@ const KTT = [
   ],
   ["Kończysty Wierch", 2002, "Polska", []],
   ["Kasprowy Wierch", 1987, "Polska", [["h-zakopane", "Kasprowy Wierch (1987 m)"]]],
-  ["Osterwa", 1984, "Słowacja", []],
-  ["Brestowa", 1934, "Słowacja", []],
+  ["Osterwa", 1984, "Słowacja", [["h-strbske", "Osterwa (1984 m)"]]],
+  ["Brestowa", 1934, "Słowacja", [["h-zuberec", "Brestowa (1934 m)"]]],
   [
     "Giewont",
     1895,
@@ -206,7 +206,7 @@ const KTT = [
     ]
   ],
   ["Ornak", 1854, "Polska", [["h-zakopane", "Ornak (1854 m)"]]],
-  ["Siwy Wierch", 1805, "Słowacja", []],
+  ["Siwy Wierch", 1805, "Słowacja", [["h-zuberec", "Siwy Wierch (1805 m)"]]],
   ["Świstowa Czuba", 1763, "Polska", []],
   ["Trzydniowiański Wierch", 1758, "Polska", []],
   ["Grześ", 1653, "Polska", [["h-zakopane", "Grześ (1653 m)"]]],

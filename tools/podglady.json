@@ -889,6 +889,7 @@
 "szlaki/pl-roztocze":"beskidy|Roztocze",
 "szlaki/pl-sokoliki":"beskidy|Jura Krakowsko-Częstochowska",
 "szlaki/plitvice":"jezioro|Jeziora Plitwickie",
+"szlaki/podbanske":"tatry|Podbanské",
 "szlaki/pontresina":"laki|Pontresina i St. Moritz",
 "szlaki/pt-geres":"beskidy|Peneda-Gerês",
 "szlaki/rabka":"beskidy|Gorce, Beskid Wyspowy",
@@ -912,6 +913,7 @@
 "szlaki/skye":"beskidy|Skye",
 "szlaki/slezanie":"beskidy|Ślęża i Łysica",
 "szlaki/slovensky-raj":"alpy|Słowacki Raj",
+"szlaki/smokovec":"tatry|Starý Smokovec",
 "szlaki/snaefellsnes":"alpy|Snæfellsnes",
 "szlaki/snowdonia":"beskidy|Snowdonia",
 "szlaki/sowie":"beskidy|Góry Sowie",
@@ -1041,7 +1043,9 @@
 "szlaki/za-table":"alpy|Góra Stołowa",
 "szlaki/zakopane":"tatry|Zakopane",
 "szlaki/zawoja":"beskidy|Zawoja",
+"szlaki/zdiar":"tatry|Ždiar",
 "szlaki/zell-kaprun":"jezioro|Zell am See i Kaprun",
 "szlaki/zermatt":"zermatt|Zermatt",
+"szlaki/ziarska":"tatry|Žiarska dolina",
 "szlaki/zuberec":"beskidy|Zuberec"
 }

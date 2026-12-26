@@ -886,5 +886,9 @@ const DS_EN = {
   "h-it-arabba":
     "A village between the Sella massif and the Marmolada, on the Sellaronda. The ridges look onto the Marmolada glacier, and Col di Lana still bears traces of the First World War.",
   "h-it-canazei": "A Ladin valley between the Sella, Sassolungo and Catinaccio massifs, on the Sellaronda. The closest base for Passo Pordoi and Piz Boè.",
-  "h-it-selva": "The highest village in Val Gardena, on the Sellaronda. The Sassolungo rises above it, with the Gardena and Sella passes close by."
+  "h-it-selva": "The highest village in Val Gardena, on the Sellaronda. The Sassolungo rises above it, with the Gardena and Sella passes close by.",
+  "h-smokovec": "The best base for the Velická and Great Cold valleys below Gerlach. The Hrebienok funicular leads to huts, lakes and high passes.",
+  "h-zdiar": "A highland village below the Belianske Tatras, the limestone and greenest part of the range. Quieter than the main resorts.",
+  "h-podbanske": "A quiet gateway to the Kôprová and Tichá valleys and the southern Western Tatras. Long approaches and few people.",
+  "h-ziarska": "A valley on the Liptov side of the Western Tatras with a hut halfway up. Starting point for Baranec and the Žiarske saddle."
 };
