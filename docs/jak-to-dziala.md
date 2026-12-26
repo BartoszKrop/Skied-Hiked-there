@@ -57,7 +57,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | Karta miejsca | wjeżdża od dołu na cały ekran, zjeżdża przy zamykaniu (na komputerze panel z lewej); u góry prawdziwa mapa z trasami albo punktami; „wstecz” wraca do niskiej karty | wiadomo, skąd przyszła i jak ją zamknąć |
 | Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
 | „Byłem” | pierścień, iskry/konfetti, puls na mapie, licznik „podskakuje” | mała nagroda i potwierdzenie |
-| Nagłówek | liczby doliczają się, pasek postępu rośnie i błyszczy | postęp |
+| Nagłówek | liczby doliczają się, (bez paska postępu) | postęp |
 | Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |
 | Zima / lato | przejście kolorem przez ekran; śnieg albo słońce i chmury w nagłówku | od razu widać tryb |
 | Zakładki, okna, menu | krótkie przesunięcie lub zanikanie | mniej „drewniane” przełączanie |

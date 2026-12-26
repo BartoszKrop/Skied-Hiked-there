@@ -130,8 +130,8 @@ function saveSharedSoon() {
         acctKeep();
         setSaveState("wyjazd zapisany ✓");
       } catch (e) {
-        setSaveState("nie udało się zapisać wyjazdu");
-        if (!t._warned && navigator.onLine && !/fetch|network|load failed/i.test(String((e && e.message) || e))) {
+        setSaveState(netErr(e) ? "" : "nie udało się zapisać wyjazdu");
+        if (!t._warned && !netErr(e)) {
           t._warned = 1;
           alert(
             "Nie udało się zapisać zmian we wspólnym wyjeździe: " +

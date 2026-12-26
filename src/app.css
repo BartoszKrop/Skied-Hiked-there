@@ -58,7 +58,6 @@ body.summer .mode::before{transform:translateX(calc(100% + 2px))}
 .mode button{position:relative;flex:1;background:none;border:0;color:var(--mute);padding:6px 11px;border-radius:var(--r1);font-size:var(--t13);font-weight:700;cursor:pointer;transition:color .25s;white-space:nowrap}
 .mode button.on{color:var(--ink)}.mode button:not(.on):hover{color:var(--text)}
 .savel{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:var(--t11);color:var(--faint);margin-top:4px;min-height:14px}
-.savel + .prog{margin-top:5px}
 .savel #saveState{text-align:right}
 .acct{border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:999px;padding:6px 9px;font-size:var(--t11);font-weight:600;cursor:pointer;min-width:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 @media(max-width:430px){.brand h1{font-size:var(--t17);white-space:nowrap}.mode button{padding:6px 7px;font-size:var(--t13)}.rt .acct{padding:6px 7px!important}.brand{gap:5px}.mode .em{display:none}.mode button{padding:6px 9px}.rt{gap:6px}}
@@ -72,8 +71,6 @@ body.summer .mode::before{transform:translateX(calc(100% + 2px))}
 .hstats div{display:flex;flex-direction:column;line-height:1.1}
 .hstats b{font-size:var(--t22);font-weight:800;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hstats small{font-size:var(--t11);color:var(--mute);margin-top:3px}
-.prog{height:5px;background:var(--glass2);border-radius:999px;margin-top:11px;overflow:hidden}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));width:0;border-radius:999px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
 
 main{flex:1;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -305,9 +302,6 @@ nav button{font-family:var(--fd);font-size:var(--t13);font-weight:800;letter-spa
 @keyframes cf{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 30px)) scale(1) rotate(var(--rot));opacity:0}}
 @keyframes selp{0%{transform:scale(.7);opacity:.5}100%{transform:scale(1.5);opacity:0}}
 .selp{transform-box:fill-box;transform-origin:center;animation:selp 1.6s ease-out infinite}
-.prog{height:6px}
-.prog i{background:linear-gradient(90deg,var(--accent),var(--accent2));position:relative;overflow:hidden}
-.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(var(--rw),.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:no-preference){
 .hike,.frow{transition:transform .15s,background .2s}.hike:active{transform:scale(.99)}
@@ -382,7 +376,7 @@ body.light span.d1{background:rgba(var(--rwarnl2),.17)!important;color:var(--lt1
 body.light span.d2{background:rgba(var(--rbadl),.15)!important;color:var(--lt2)!important;box-shadow:inset 0 0 0 1px rgba(var(--rbadl),.4)}
 #fx.sun::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(var(--rx37),.22),transparent 65%),repeating-conic-gradient(from 200deg at 100% 0%,rgba(var(--rx38),.09) 0 5deg,transparent 5deg 14deg);-webkit-mask-image:radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);mask-image:radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);animation:sunb 9s ease-in-out infinite alternate}
 /* ozdoby nagłówka nie liczą się pod ekranem startowym ani (chmury, słońce) w czasie ruchu mapy: fxHold */
-html.spl #fx i,html.spl #fx b,html.spl #fx::before,html.spl .prog i::after,#fx.hold b,#fx.hold::before,body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx :is(i,b),body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx::before{animation-play-state:paused!important}
+html.spl #fx i,html.spl #fx b,html.spl #fx::before,#fx.hold b,#fx.hold::before,body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx :is(i,b),body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx::before{animation-play-state:paused!important}
 @keyframes sunb{from{opacity:.65}to{opacity:1}}
 #fx b{position:absolute;display:block;left:-90px;height:11px;width:44px;border-radius:var(--r2);background:rgba(var(--rw),.1);animation:cloudf linear infinite;will-change:transform}
 #fx b::before,#fx b::after{content:"";position:absolute;border-radius:50%;background:inherit}#fx b::before{width:19px;height:19px;left:7px;bottom:3px}#fx b::after{width:14px;height:14px;left:23px;bottom:3px}
@@ -469,7 +463,7 @@ svg text{font-family:var(--fb);letter-spacing:.01em;text-transform:none;word-spa
 .stars button.on:not(:has(+ button.on)){animation:starpop .28s cubic-bezier(.3,1.6,.5,1)}
 .item,.hike,.tile{transition:transform .12s ease-out,box-shadow .15s,border-color .12s,background .12s}
 .seg button,.mapchips .btn,.mapchips2 .btn,.chip,.fc,.legend span{transition:background .12s,color .12s,opacity .15s,transform .1s,border-color .12s}
-.bar i,.prog i{transition:width .35s ease-out}
+.bar i{transition:width .35s ease-out}
 table tr{transition:background .12s}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -531,7 +525,6 @@ body.hcomp .hstats{gap:14px;margin-top:6px;flex-wrap:nowrap;overflow:hidden;whit
 body.hcomp .hstats div{flex-direction:row;align-items:baseline;gap:4px}
 body.hcomp .hstats b{font-size:var(--t17)}
 body.hcomp .hstats small{margin-top:0;font-size:var(--t11);letter-spacing:.06em}
-body.hcomp .prog{display:none}
 .hstats b,.hstats small{transition:font-size .2s ease}
 @media (prefers-reduced-motion:reduce){.hstats b,.hstats small{transition:none}}
 #v-lista .toolbar{background:linear-gradient(180deg,var(--bg) calc(100% - 12px),transparent)}
@@ -1621,11 +1614,8 @@ body.wide .mapchips{left:48px}
 .legend{bottom:16px;transition:opacity .2s}
 body.shopen:not(.wide) .legend{opacity:0;pointer-events:none}
 /* postęp pod liczbami: grań z czterema szczytami, po jednym pod każdą liczbą */
-.prog{height:18px;margin-top:4px;border-radius:0;background:var(--glass2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20v-4l18-4 10 2L50 2l13 7 9-3 17 9 13-2 14 2 34-14 11 6 9-3 20 11 14-2 12 2 34-14 9 5 13-3 20 12 14-2 12 2 32-14 12 7 10-2 21 9 15 3v3z'/%3E%3C/svg%3E") left bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20v-4l18-4 10 2L50 2l13 7 9-3 17 9 13-2 14 2 34-14 11 6 9-3 20 11 14-2 12 2 34-14 9 5 13-3 20 12 14-2 12 2 32-14 12 7 10-2 21 9 15 3v3z'/%3E%3C/svg%3E") left bottom/100% 100% no-repeat}
-.prog i{border-radius:0}
-@media (min-width:700px){.prog{-webkit-mask-size:400px 100%;mask-size:400px 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}}
 /* grań stoi wprost na treści pod nagłówkiem (mapie), od krawędzi do krawędzi */
-header{padding-bottom:0;border-bottom:0}header .prog,header .savel+.prog{margin:4px -16px 0}
+header{padding-bottom:8px;border-bottom:0}
 /* ===== wyjazd: okładka, plan dni, „Do ustalenia” ===== */
 @media(max-width:1099px){body.intrip:not(.wide) header{display:none}}
 .tpc{display:block;position:relative;height:220px;border-radius:var(--r3);overflow:hidden;color:var(--white)}

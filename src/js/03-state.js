@@ -177,6 +177,8 @@ function wipeLocal(frd) {
     if (!frd) localStorage.removeItem("sht-frd"); // frd = zostaw kopię danych obserwowanych (to samo konto)
   } catch (e) {}
 }
+let saveFails = 0;
+const netErr = e => !navigator.onLine || /fetch|network|load failed|abort|timeout/i.test(String((e && e.message) || e));
 function setSaveState(t) {
   /* pokazujemy tylko problemy i tryb podglądu; zwykłe "zapisano" nie jest potrzebne */
   if (/^odświeżono/.test(t)) {
@@ -218,10 +220,12 @@ async function flush() {
   if (store.mode === "sb") {
     try {
       await acctPush();
+      saveFails = 0;
       setSaveState("zapisano ✓ · konto");
     } catch (e) {
       dirty = true;
-      setSaveState(navigator.onLine ? "błąd zapisu, spróbuję ponownie" : ""); // bez sieci to nie błąd: zmiany czekają w kopii
+      /* zerwane połączenie (słaby zasięg, apka w tle) to nie błąd: zmiany czekają w kopii; komunikat dopiero, gdy serwer odrzuca 3 razy z rzędu */
+      setSaveState(!netErr(e) && ++saveFails >= 3 ? "błąd zapisu, spróbuję ponownie" : "");
       writing = false;
       acctKeep();
       clearTimeout(saveTimer);
