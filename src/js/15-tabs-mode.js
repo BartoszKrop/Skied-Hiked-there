@@ -86,6 +86,17 @@ function navPill(anim) {
     pl.style.transition = "";
   }
 }
+/* po starcie, gdy telefon nic nie robi: zaległe ekrany (Plany, Tier lista) rysują się z wyprzedzeniem, po jednym */
+function viewsWarm() {
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60)),
+    next = () => {
+      const k = Object.keys(VLATER).find(k => k !== "lista");
+      if (!k) return;
+      VLATER[k]();
+      idle(next, { timeout: 2000 });
+    };
+  idle(next, { timeout: 4000 });
+}
 /* niewidoczne ekrany nie rysują się przy każdej zmianie danych: VLATER pamięta, co narysować przy wejściu (show) */
 const VLATER = {},
   viewOn = t => $("v-" + t).classList.contains("on");
@@ -171,12 +182,23 @@ document.querySelectorAll(".mtabs").forEach(m =>
     if (b) show(b.dataset.v);
   })
 );
+/* stuknięcie w zakładkę: znak i kolor reagują w tej samej klatce, ekran rysuje się w następnej */
+function navMark(k) {
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+  navPill(true);
+}
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
+  navMark(b.dataset.t);
+  cancelAnimationFrame(navGo.f);
+  clearTimeout(navGo.t);
+  navGo.f = requestAnimationFrame(() => (navGo.t = setTimeout(navGo, 0, b.dataset.t)));
+});
+function navGo(k) {
   if (SETBK || SOC.ov === "account") leaveAccount(); // ustawienia zostawiają dolne menu, klik w nie zamyka ekran
-  const same = navOf(show._t) === b.dataset.t,
-    t = same && b.dataset.t !== "mapa" ? show._t : NAVG[b.dataset.t][0]; // ponowny klik zostaje na otwartej zakładce ekranu
+  const same = navOf(show._t) === k,
+    t = same && k !== "mapa" ? show._t : NAVG[k][0]; // ponowny klik zostaje na otwartej zakładce ekranu
   if (t === "mapa" && (filmMode || frMode)) setView("n");
   if (same) {
     try {
@@ -197,7 +219,7 @@ $("nav").addEventListener("click", e => {
     } catch (err) {}
   }
   show(t);
-});
+}
 window.addEventListener("hashchange", () => {
   if (RO || location.hash.slice(1) !== show._t) show(location.hash.slice(1));
 });

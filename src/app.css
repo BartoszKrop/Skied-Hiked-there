@@ -335,10 +335,8 @@ body.light #fx.snow i{background:var(--snowl)}
 @keyframes snowf{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,60px) rotate(90deg)}100%{transform:translate(-6px,130px) rotate(180deg)}}
 header>*:not(#fx){position:relative;z-index:1}header{position:relative;overflow:hidden}
 .view.on{animation:none}
-.view.sl-r{animation:slr .34s cubic-bezier(.2,.8,.3,1)}
-.view.sl-l{animation:sll .34s cubic-bezier(.2,.8,.3,1)}
-@keyframes slr{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@keyframes sll{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.view.sl-r,.view.sl-l{animation:vfade .14s ease-out}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.view.sl-r,.view.sl-l{animation:none}#fx i,#fx b{display:none}#fx.sun::before{animation:none}}
 body.light .hike .bd .d0{background:rgba(var(--rokl),.14);color:var(--lt0)}body.light .hike .bd .d1{background:rgba(var(--rwarnl),.14);color:var(--lt1)}body.light .hike .bd .d2{background:rgba(var(--rbadl),.12);color:var(--lt2)}
 .lin,textarea{background:var(--bg2)!important;border:1px solid var(--line)!important;box-shadow:none}

@@ -242,6 +242,7 @@ if (mlOn)
     if (mlOn) mlStart();
   }, 50);
 show(location.hash.slice(1) || "mapa");
+setTimeout(viewsWarm, 2500);
 if (RO && ROM && ROM !== MODE) setTimeout(() => setMode(ROM), 0);
 {
   const ws = () => (document.getElementById("splash") ? setTimeout(ws, 250) : setTimeout(welcomePick, 500));
