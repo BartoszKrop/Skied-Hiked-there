@@ -244,7 +244,7 @@ function dlgBox(msg, btns) {
     };
     btns.forEach(b => {
       const x = document.createElement("button");
-      x.className = "btn" + (b.pri ? " pri" : "");
+      x.className = "btn" + (b.pri ? " pri" : "") + (b.bad ? " bad" : "");
       x.textContent = b.t;
       x.onclick = () => fin(b.v);
       bb.append(x);
@@ -255,7 +255,7 @@ function dlgBox(msg, btns) {
     document.addEventListener("keydown", kd, true);
     o._x = () => fin(false);
     document.body.append(o);
-    bb.lastChild.focus();
+    (btns.some(b => b.bad) ? bb.firstChild : bb.lastChild).focus(); // przy groźnym Enter nie usuwa
   });
 }
 window.alert = m => {
@@ -309,11 +309,15 @@ const appCode = (m, code) =>
     document.body.append(o);
     setTimeout(() => inp.focus(), 50);
   });
-const appConfirm = m =>
-  dlgBox(String(m), [
-    { t: "Anuluj", v: false },
-    { t: "Potwierdź", pri: 1, v: true }
+/* pytanie: przycisk mówi, co zrobi (ok), rezygnacja no, bad = groźne (czerwony, obok „Zostaw”) */
+const appConfirm = (m, { ok = "Potwierdź", bad = false, no = bad ? "Zostaw" : "Anuluj" } = {}) => {
+  const p = dlgBox(String(m), [
+    { t: tr(no), v: false },
+    { t: tr(ok), pri: 1, bad, v: true }
   ]);
+  $("appdlg").querySelector(".dlgm").classList.add("dlgq");
+  return p;
+};
 const CALI =
   '<svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 function dpEnh(inp) {

@@ -165,7 +165,8 @@ function packOne(box, p) {
     };
   if ($("pkuse")) $("pkuse").onclick = () => packNew(p.name, packCopy(p.items));
   $("pkdel").onclick = async () => {
-    if (!(await appConfirm((p.tpl ? "Usunąć szablon „" : "Usunąć listę „") + (p.name || "") + "”?"))) return;
+    if (!(await appConfirm((p.tpl ? "Usunąć szablon „" : "Usunąć listę „") + (p.name || "") + "”?", { ok: p.tpl ? "Usuń szablon" : "Usuń listę", bad: true })))
+      return;
     PACKS = PACKS.filter(x => x !== p);
     scheduleSave();
     back();

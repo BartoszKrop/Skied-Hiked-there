@@ -470,8 +470,8 @@ ${rtActs(npt, r, t, o.draft)}
     scheduleSave();
     if (curId) renderSheet();
   });
-  $("rtrm").onclick = () => {
-    if (!confirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."))) return;
+  $("rtrm").onclick = async () => {
+    if (!(await appConfirm(tr("Usunąć trasę?") + " „" + t.name + "”. " + tr("Zaliczone punkty zostaną."), { ok: "Usuń trasę", bad: true }))) return;
     ROUTES[r.id] = rtList(r.id).filter(x => x !== t);
     scheduleSave();
     rtDone();

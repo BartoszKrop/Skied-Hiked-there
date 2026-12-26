@@ -635,7 +635,7 @@ function openEditPlace(r, pre) {
     }
   };
   $("eprev").onclick = async () => {
-    if (!(await appConfirm("Usunąć wszystkie Twoje zmiany tego miejsca? Po odświeżeniu wróci oryginał."))) return;
+    if (!(await appConfirm("Usunąć wszystkie Twoje zmiany tego miejsca? Po odświeżeniu wróci oryginał.", { ok: "Przywróć oryginał", bad: true }))) return;
     try {
       await store.sb
         .from("extra_places")
@@ -995,7 +995,12 @@ async function openAdmin() {
       document.querySelectorAll(".aexdel").forEach(
         b =>
           (b.onclick = async () => {
-            if (!confirm(b.dataset.ov ? "Cofnąć tę zmianę? Oryginalne dane wrócą po odświeżeniu strony." : "Usunąć to miejsce z bazy? Zniknie u wszystkich."))
+            if (
+              !(await appConfirm(
+                b.dataset.ov ? "Cofnąć tę zmianę? Oryginalne dane wrócą po odświeżeniu strony." : "Usunąć to miejsce z bazy? Zniknie u wszystkich.",
+                { ok: b.dataset.ov ? "Cofnij zmianę" : "Usuń miejsce", bad: true }
+              ))
+            )
               return;
             b.disabled = true;
             const d = await store.sb.from("extra_places").delete().eq("id", b.dataset.id);
@@ -1107,7 +1112,7 @@ async function openAdmin() {
           rr = byIdS[pidOf(x)];
         if (!f || !rr) throw new Error("brak szlaku");
         if (f.del) {
-          if (!(await appConfirm("Zamknąć i ukryć ten szlak u wszystkich?"))) return false;
+          if (!(await appConfirm("Zamknąć i ukryć ten szlak u wszystkich?", { ok: "Ukryj szlak", bad: true }))) return false;
           await ovrApply(rr, "s", d => {
             d.delHikes = [...(d.delHikes || []), f.k];
             return d;

@@ -82,7 +82,12 @@ function arSay(x) {
 /* „Usuń na stałe” z menu ⋮: cel (i) albo całe miejsce */
 async function arForget(id, i) {
   const one = i !== undefined;
-  if (!(await appConfirm(one ? "Usunąć ocenę, datę i notatkę na stałe?" : "Usunąć to miejsce z Twoich danych na stałe? Znikną oceny, notatki i wizyty.")))
+  if (
+    !(await appConfirm(one ? "Usunąć ocenę, datę i notatkę na stałe?" : "Usunąć to miejsce z Twoich danych na stałe? Znikną oceny, notatki i wizyty.", {
+      ok: "Usuń na stałe",
+      bad: true
+    }))
+  )
     return;
   if (one) {
     const v = visits[id];

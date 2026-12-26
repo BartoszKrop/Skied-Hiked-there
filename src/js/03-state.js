@@ -552,7 +552,12 @@ function renderRoBar() {
   const f = $("rofr");
   if (f)
     f.onclick = async () => {
-      if (f.dataset.a === "un" && SOC.friends.includes(low) && !(await appConfirm("Przestać obserwować @" + RO.username + "?"))) return;
+      if (
+        f.dataset.a === "un" &&
+        SOC.friends.includes(low) &&
+        !(await appConfirm("Przestać obserwować @" + RO.username + "?", { ok: "Przestań obserwować", bad: true }))
+      )
+        return;
       f.disabled = true;
       if (f.dataset.a === "un") await socAct("remove_friend", { uname: low });
       else await sendFriendReq(low);

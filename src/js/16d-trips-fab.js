@@ -104,7 +104,12 @@ async function finishTrip(t) {
         toast("Cofnięto zgodę");
         return;
       }
-      if (!(await appConfirm("Wyjazd jeszcze się nie skończył. Zamknie się u wszystkich dopiero, gdy zgodzą się wszyscy uczestnicy. Zgadzasz się?"))) return;
+      if (
+        !(await appConfirm("Wyjazd jeszcze się nie skończył. Zamknie się u wszystkich dopiero, gdy zgodzą się wszyscy uczestnicy. Zgadzasz się?", {
+          ok: "Zgadzam się"
+        }))
+      )
+        return;
       t.fv = t.fv || {};
       t.fv[me] = 1;
       if (!ppl.every(p => t.fv[p])) {
@@ -113,7 +118,12 @@ async function finishTrip(t) {
         toast("Zgoda zapisana, czekamy na resztę");
         return;
       }
-    } else if (!(await appConfirm(t.shared ? "Zamknąć wyjazd u wszystkich uczestników? Trafi do minionych." : "Zakończyć wyjazd? Trafi do minionych."))) return;
+    } else if (
+      !(await appConfirm(t.shared ? "Zamknąć wyjazd u wszystkich uczestników? Trafi do minionych." : "Zakończyć wyjazd? Trafi do minionych.", {
+        ok: t.shared ? "Zamknij wyjazd" : "Zakończ wyjazd"
+      }))
+    )
+      return;
     t.closed = Date.now();
     tripSave();
     renderTrips();
