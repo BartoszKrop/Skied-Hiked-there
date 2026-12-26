@@ -889,11 +889,10 @@ function renderStats() {
     top = view.scrollTop;
   $("stats").innerHTML =
     `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div><div class="smt-h"><b>${cur ? cur.head : "Brak sezonów"}</b>${cur ? `<span>${cur.sub}</span>` : ""}</div>${per || (!W && cur && !RO) ? `<button type="button" class="smt-share">${IC.ext}<span>Udostępnij</span></button>` : ""}</div>
-    ${cur ? `<div class="sline"></div>` : ""}${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
+    ${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
     <h2 class="st-t">Od początku</h2><div class="st-grid">${cards.map(c => cell(c[0], c[1])).join("")}</div>
     <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
   stMountain();
-  stLine();
   view.scrollTop = top;
   renderRank();
 }
