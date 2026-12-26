@@ -141,6 +141,9 @@ function show(t) {
   }
   document.body.classList.toggle("wtr", navOf(t) === "plany");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
+  const scn = t === "statystyki" || t === "ranking";
+  document.body.classList.toggle("scn", scn); // Staty: nagłówek leży na niebie krajobrazu
+  if (scn) scHeader($("v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
   tipHide();

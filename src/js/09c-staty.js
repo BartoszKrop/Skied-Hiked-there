@@ -19,22 +19,214 @@ function rkOpen(k) {
 }
 
 /* ---------- góry sezonów ---------- */
-const SMT_H = 240,
-  SMT_TOP = 112,
+/* ---------- krajobraz Statów (wariant A): niebo, słońce, pasma za mgłą, szczyty i lasy; wybrany szczyt bliżej, z chorągiewką ---------- */
+const SC_K = {
+  s: {
+    nie: ["#8fc3d0", "#bfdcd8", "#f6e7cd", "#ffd9a8"],
+    sl: "#fff4d8",
+    p1: ["#a9c6c6", "#dfe2cd"],
+    p2: ["#8bb3ae", "#d3dcc3"],
+    dj: ["#cfd3bd", "#a9c7ae", "#cddcc2"],
+    dc: ["#9fb5aa", "#8ab09f", "#bcd2ba"],
+    bj: ["#fdebcf", "#e9cfa8", "#7fb387", "#4f9a78"],
+    bc: ["#a98f7c", "#8d8a72", "#3f8068", "#2c6b57"],
+    h1: ["#2f7a61", "#226552"],
+    h2: ["#175044", "#0f3f37"],
+    fl: "#e4532f",
+    cy: "#1d2f35"
+  },
+  sd: {
+    nie: ["#141b33", "#33345a", "#85586a", "#d99a6c"],
+    sl: "#ffd9a8",
+    p1: ["#5d5470", "#8a6f72"],
+    p2: ["#47495e", "#6b635f"],
+    dj: ["#76807a", "#4a6656", "#647868"],
+    dc: ["#5b6a62", "#3f5a4c", "#526858"],
+    bj: ["#ffe3bd", "#d9b48c", "#548664", "#326f53"],
+    bc: ["#8d7564", "#6a6d58", "#2a5a4c", "#1e4b3f"],
+    h1: ["#1f5040", "#163f33"],
+    h2: ["#0f2f27", "#0a231d"],
+    fl: "#ff7a50",
+    cy: "#fff"
+  },
+  w: {
+    nie: ["#12244f", "#3a5597", "#a88fb9", "#f6bfa8"],
+    sl: "#ffe2cf",
+    p1: ["#7f86b8", "#c3a5bb"],
+    p2: ["#6478b4", "#a89dc2"],
+    dj: ["#b9b6d6", "#8fa0d0", "#a9a6cd"],
+    dc: ["#7d8cc2", "#6a80bb", "#908fc0"],
+    bj: ["#fff3ee", "#f4e3ea", "#c9d8f5", "#8fb0e6"],
+    bc: ["#a9b3e0", "#8ba2da", "#5f86cc", "#4270bb"],
+    h1: ["#2c5aa6", "#1f4688"],
+    h2: ["#17366f", "#0f2856"],
+    fl: "#ffb45e",
+    cy: "#fff"
+  }
+};
+const scKol = () => SC_K[MODE === "w" ? "w" : document.body.classList.contains("light") ? "s" : "sd"];
+let scN = 0;
+/* o: {W, H, vals, k: wybrany (-1 = wszystkie w pełnym kolorze), lab: [podpisy nad szczytami], top: ile px zajmuje nagłówek i to, co na niebie} */
+function scSvg(o) {
+  const W = o.W,
+    H = o.H,
+    K = scKol(),
+    v = o.vals,
+    n = v.length,
+    k = o.k,
+    mx = Math.max(...v) || 1,
+    id = "sc" + ++scN,
+    B = H - 32,
+    top = o.top + 62,
+    f = x => Math.round(x * 10) / 10,
+    pt = a => a.map(p => f(p[0]) + " " + f(p[1])).join("L");
+  let z = 1;
+  const los = () => (z = (z * 16807) % 2147483647) / 2147483647,
+    sie = s => (z = s * 7919 + 13);
+  const pasmo = (y, a, kr, s) => {
+    sie(s);
+    const fa = [
+      [kr, 1],
+      [kr * 0.46, 0.45],
+      [kr * 0.2, 0.2],
+      [kr * 0.09, 0.08]
+    ].map(([q, w]) => ({ q, w, t: Array.from({ length: Math.ceil(W / q) + 4 }, los) }));
+    const p = [];
+    for (let x = -4; x <= W + 8; x += 4) {
+      let sum = 0;
+      fa.forEach(({ q, w, t }) => {
+        const u = (x + 8) / q,
+          i = Math.floor(u),
+          r = u - i;
+        sum += w * (t[i] + (t[i + 1] - t[i]) * r);
+      });
+      p.push([x, y - (sum / 1.73 - 0.5) * 2 * a]);
+    }
+    return p;
+  };
+  const pole = p => `M-4 ${H}L${pt(p)}L${W + 4} ${H}z`;
+  const lam = (a, b, lv, s) => {
+    if (!lv) return [b];
+    const t = 0.38 + los() * 0.24,
+      d = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      c = [a[0] + (b[0] - a[0]) * t + (los() - 0.5) * d * s, a[1] + (b[1] - a[1]) * t + (los() - 0.5) * d * s];
+    return [...lam(a, c, lv - 1, s), ...lam(c, b, lv - 1, s)];
+  };
+  const drz = (x, y, h) => {
+    const w = h * 0.23;
+    return `M${f(x)} ${f(y - h)}q${f(w * 0.25)} ${f(h * 0.2)} ${f(w * 0.62)} ${f(h * 0.32)}l${f(-w * 0.26)} ${f(-h * 0.03)}q${f(w * 0.25)} ${f(h * 0.18)} ${f(w * 0.56)} ${f(h * 0.29)}l${f(-w * 0.32)} ${f(-h * 0.03)}q${f(w * 0.2)} ${f(h * 0.18)} ${f(w * 0.5)} ${f(h * 0.33)}l${f(-w * 2.2)} 0q${f(w * 0.3)} ${f(-h * 0.15)} ${f(w * 0.5)} ${f(-h * 0.33)}l${f(-w * 0.32)} ${f(h * 0.03)}q${f(w * 0.31)} ${f(-h * 0.11)} ${f(w * 0.56)} ${f(-h * 0.29)}l${f(-w * 0.26)} ${f(h * 0.03)}q${f(w * 0.37)} ${f(-h * 0.12)} ${f(w * 0.62)} ${f(-h * 0.32)}z`;
+  };
+  const yna = (p, x) => p[Math.max(0, Math.min(p.length - 2, Math.floor((x + 4) / 4)))][1];
+  const las = (p, gest, h0, h1, s) => {
+    sie(s);
+    let d = "";
+    for (let x = -6; x < W + 8; x += gest * (0.5 + los())) d += drz(x, yna(p, x) + 3, h0 + los() * los() * (h1 - h0));
+    return d;
+  };
+  const szczyt = (x, y, w, s, c, moc) => {
+    sie(s);
+    const L = [x - w, B],
+      R = [x + w * 1.05, B],
+      A = [x, y],
+      l = lam(L, A, 4, 0.13),
+      r = lam(A, R, 4, 0.13),
+      h = B - y,
+      g = [A];
+    for (let j = 1; j <= 6; j++) g.push([x + w * (0.02 + 0.035 * j) + (j % 2 ? 1 : -1) * w * 0.05 * (0.5 + los()), y + (h * j) / 6]);
+    let zl = "",
+      ja = "";
+    if (moc) {
+      [0.2, 0.42, 0.63].forEach(t => {
+        const q = l[Math.round((1 - t) * (l.length - 1))],
+          u = h * (0.2 + los() * 0.12);
+        zl += `M${pt([
+          [q[0] + w * 0.05, q[1] + h * 0.03],
+          [q[0] + w * 0.13, q[1] + u * 0.62],
+          [q[0] + w * 0.1, q[1] + u * 1.25],
+          [q[0] + w * 0.03, q[1] + u * 0.7]
+        ])}z`;
+      });
+      [0.24, 0.5].forEach(t => {
+        const q = r[Math.round(t * (r.length - 1))],
+          u = h * 0.24;
+        ja += `M${pt([
+          [q[0] - w * 0.04, q[1] + h * 0.04],
+          [q[0] - w * 0.02, q[1] + u * 0.7],
+          [q[0] - w * 0.11, q[1] + u * 1.3],
+          [q[0] - w * 0.1, q[1] + u * 0.6]
+        ])}z`;
+      });
+    }
+    return `<path d="M${pt([L, ...l, ...r])}z" fill="url(#${id}${c}j)"/><path d="M${pt([A, ...r])}L${pt(g.slice(1).reverse())}z" fill="url(#${id}${c}c)"/>${moc ? `<path d="${zl}" fill="url(#${id}${c}c)" opacity=".5"/><path d="${ja}" fill="url(#${id}${c}j)" opacity=".3"/>` : ""}`;
+  };
+  const gra = (s, c, y1, y2) =>
+    `<linearGradient id="${id}${s}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${f(y1)}" y2="${f(y2)}">${c.map((x, i) => `<stop offset="${f((i / (c.length - 1)) * 100)}%" stop-color="${x}"/>`).join("")}</linearGradient>`;
+  const sel = k < 0 ? 0 : k,
+    X = i => (W * (i + 0.5)) / n,
+    Y = i => B - (B - top) * (i === k || k < 0 ? 0.62 + (0.38 * v[i]) / mx : 0.34 + (0.56 * v[i]) / mx),
+    yk = Y(sel);
+  const p1 = pasmo(H - 182, 26, 96, MODE === "w" ? 9 : 5),
+    p2 = pasmo(H - 150, 24, 74, 21),
+    h1 = pasmo(H - 68, 9, 130, 31),
+    h2 = pasmo(H - 38, 7, 170, 12),
+    sx = sel > (n - 1) / 2 ? W * 0.21 : W * 0.77,
+    sy = H - 214;
+  let gwiazdy = "";
+  if (MODE === "w") {
+    sie(3);
+    gwiazdy = Array.from(
+      { length: Math.round(W / 11) },
+      () => `<circle cx="${f(los() * W)}" cy="${f(los() * (H - 300))}" r="${f(0.5 + los() * 0.8)}" fill="#fff" opacity="${f(0.35 + los() * 0.5)}"/>`
+    ).join("");
+  }
+  const w2 = Math.min(122, Math.max(60, (W / n) * 1.55)),
+    wd = Math.min(76, Math.max(40, W / n));
+  const szczyty =
+    k < 0
+      ? [0, ...v.map((_, i) => i).slice(1)]
+          .sort((a, b) => v[a] - v[b])
+          .map(i => szczyt(X(i), Y(i), w2 * 0.9, i * 5 + 40, "b", 1))
+          .join("")
+      : v.map((_, i) => (i === k ? "" : szczyt(X(i), Y(i), wd, i * 5 + 3, "d", 0))).join("") + szczyt(X(k), yk, w2, k * 5 + 40, "b", 1);
+  const flaga =
+    k < 0
+      ? ""
+      : `<path d="M${f(X(sel))} ${f(Y(sel) + 3)}v-27" stroke="${K.cy}" stroke-width="2" stroke-linecap="round"/><path d="M${f(X(sel) + 1)} ${f(Y(sel) - 24)}l17 5.5-17 6z" fill="${K.fl}"/>`;
+  const txt = (o.lab || [])
+    .map((t, i) => {
+      if (!t) return "";
+      const big = i === k,
+        px = big ? Math.max(70, Math.min(W - 70, X(i))) : X(i);
+      return `<text x="${f(px)}" y="${f(big ? Math.max(o.top + 36, Math.min(Y(i) - 32, ...[i - 1, i + 1].filter(j => j >= 0 && j < n).map(j => Y(j) - 34))) : Y(i) - 8)}" text-anchor="middle" fill="${K.cy}" style="font:800 ${big ? 38 : 19}px var(--fd)" opacity="${big ? 1 : 0.78}">${esc(t)}</text>`;
+    })
+    .join("");
+  const g2 = h2.map(p => [p[0], p[1] + (Math.abs(p[0] - W / 2) < W * 0.38 ? 4 : -10)]);
+  return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs>${gra("n", K.nie, 0, H - 120)}${gra("p", K.p1, H - 214, H - 100)}${gra("q", K.p2, H - 180, H - 80)}${gra("dj", K.dj, top, H - 60)}${gra("dc", K.dc, top, H - 60)}${gra("bj", K.bj, yk, B - 6)}${gra("bc", K.bc, yk, B - 6)}${gra("h", K.h1, H - 80, H - 22)}${gra("g", K.h2, H - 52, H)}<radialGradient id="${id}s"><stop offset="0" stop-color="${K.sl}" stop-opacity=".95"/><stop offset=".3" stop-color="${K.sl}" stop-opacity=".4"/><stop offset="1" stop-color="${K.sl}" stop-opacity="0"/></radialGradient></defs><path fill="url(#${id}n)" d="M0 0h${W}v${H}H0z"/>${gwiazdy}<circle cx="${f(sx)}" cy="${sy}" r="120" fill="url(#${id}s)"/><circle cx="${f(sx)}" cy="${sy}" r="25" fill="${K.sl}"/><path d="${pole(p1)}" fill="url(#${id}p)"/><path d="${pole(p2)}" fill="url(#${id}q)"/>${szczyty}<path d="${las(h1, 7, 8, 19, 8)}${pole(h1)}" fill="url(#${id}h)"/><path d="${las(g2, 11, 12, 20, 5)}${drz(8, H - 28, 74)}${drz(27, H - 24, 50)}${drz(W - 11, H - 28, 66)}${drz(W - 29, H - 24, 42)}${pole(h2)}" fill="url(#${id}g)"/>${flaga}${txt}</svg>`;
+}
+/* wysokość sceny: pod nagłówkiem (na telefonie nagłówek leży na niebie) */
+const scHead = () => (matchMedia("(max-width:699px)").matches ? document.querySelector("header").offsetHeight : 0);
+const SC_H = 340,
   SMT_COL = 58; /* najmniej tyle na szczyt; przy większej liczbie sezonów góry przewija się w bok */
 function stMountain() {
-  const host = $("stats").querySelector(".smt-scroll");
+  const host = $("stsc").querySelector(".smt-scroll");
   if (!host || !STM) return;
   const cw = host.clientWidth,
     L = STM.list,
-    W = Math.round(Math.max(cw || 390, L.length * SMT_COL));
+    hd = scHead(),
+    n = L.length || 3,
+    W = Math.round(Math.max(cw || 390, n * SMT_COL)),
+    H = SC_H + hd;
   STM.cw = cw;
-  host.innerHTML = `<div class="smt-in" style="width:${W}px">${granSvg(
-    L.map(x => ({ v: x.val, t: x.peak })),
-    { m: MODE, W, H: SMT_H, top: SMT_TOP, seed: 4 }
-  )}<div class="smt-cols">${L.map(
-    x => `<button type="button" data-sk="${x.k}" aria-pressed="${x.k === STM.sel}" aria-label="${x.aria}"><span>${x.lab}</span></button>`
-  ).join("")}</div></div>`;
+  STM.hd = hd;
+  $("stsc").style.setProperty("--sc-h", H + "px");
+  host.innerHTML = `<div class="smt-in" style="width:${W}px">${scSvg({
+    W,
+    H,
+    top: hd,
+    vals: L.length ? L.map(x => x.val) : [6, 10, 7],
+    k: L.length ? L.findIndex(x => x.k === STM.sel) : -1,
+    lab: L.map(x => (x.k === STM.sel ? tr(x.head) : x.peak))
+  })}<div class="smt-cols">${L.map(x => `<button type="button" data-sk="${x.k}" aria-pressed="${x.k === STM.sel}" aria-label="${x.aria}"><span>${x.lab}</span></button>`).join("")}</div></div>`;
   if (cw) {
     host.scrollLeft = STX[MODE] ?? host.scrollWidth;
     host.onscroll = () => (STX[MODE] = host.scrollLeft);
@@ -235,25 +427,32 @@ function rkData(pick) {
       );
 }
 
-const RKP_H = 264,
-  RKP_TOP = 120;
-/* podium: trzy szczyty (2., 1., 3.), wysokość = miejsce, podpis nad szczytem */
+/* podium: trzy szczyty (2., 1., 3.) w tym samym krajobrazie, wysokość = miejsce, podpis nad szczytem */
 function rkPodium() {
-  const host = $("comrank").querySelector(".rks-art");
+  const host = $("rksc").querySelector(".rks-art");
   if (!host) return;
   const cw = host.clientWidth,
     W = Math.round(cw || 390),
     T = host._top || [],
     ord = [1, 0, 2].filter(i => T[i]),
-    vals = ord.map(i => [10, 7.4, 5.6][i]);
+    vals = ord.length ? ord.map(i => [10, 7.4, 5.6][i]) : [7.4, 10, 5.6],
+    hd = scHead(),
+    top = hd + 66 /* rząd wyboru rankingu */,
+    H = SC_H + hd + 20,
+    mx = Math.max(...vals),
+    B = H - 32;
   host._cw = cw;
+  host._hd = hd;
+  const box = $("rksc").firstElementChild;
+  box.style.setProperty("--sc-h", H + "px");
+  box.style.setProperty("--sc-top", hd + 4 + "px");
   host.innerHTML =
-    granSvg(ord.length ? vals : [7.4, 10, 5.6], { m: MODE, W, H: RKP_H, top: RKP_TOP, seed: 8 }) +
+    scSvg({ W, H, top, vals, k: -1 }) +
     `<div class="rks-pk">${ord
       .map((i, k) => {
         const x = T[i],
-          y = RKP_H - (RKP_H - RKP_TOP) * (0.34 + (0.66 * vals[k]) / 10); /* jak yOf w granSvg */
-        return `<button type="button"${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.hi != null ? ` data-hi="${x.hi}"` : ""}><span class="rks-lab" style="bottom:${Math.round(RKP_H - y + 3)}px"><b>${esc(x.n)}</b>${x.at ? `<em>${esc(x.at)}</em>` : ""}<span>${x.val}${x.vis ? ` <span class="rkok" role="img" aria-label="Byłeś tu">${IC.check}</span>` : ""}</span></span><i>${i + 1}</i></button>`;
+          y = B - (B - top - 62) * (0.62 + (0.38 * vals[k]) / mx); /* jak Y w scSvg */
+        return `<button type="button"${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.hi != null ? ` data-hi="${x.hi}"` : ""}><span class="rks-lab" style="bottom:${Math.round(H - y + 6)}px"><b>${esc(x.n)}</b>${x.at ? `<em>${esc(x.at)}</em>` : ""}<span>${x.val}${x.vis ? ` <span class="rkok" role="img" aria-label="Byłeś tu">${IC.check}</span>` : ""}</span></span><i>${i + 1}</i></button>`;
       })
       .join("")}</div>`;
 }
@@ -287,7 +486,7 @@ function renderRank() {
   };
   const v = $("v-ranking"),
     y = v.scrollTop;
-  el.innerHTML = `<div class="rks rks-${md}"><div class="rks-art"></div>${
+  $("rksc").innerHTML = `<div class="rks rks-${md}"><div class="rks-art"></div>${
     ok
       ? `<div class="rks-kinds">${main
           .map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === pick}"><span>${l}</span></button>`)
@@ -297,18 +496,18 @@ function renderRank() {
           .map(([k, l]) => `<option value="${k}"${k === pick ? " selected" : ""}>${l}</option>`)
           .join("")}</select></label></div>`
       : ""
-  }</div>
-  <div class="rks-body">${other ? `<h2 class="st-t">${other[1]}</h2>` : ""}${
+  }</div>`;
+  el.innerHTML = `<div class="rks-body">${other ? `<h2 class="st-t">${other[1]}</h2>` : ""}${
     ok && !W && (pick === "cv" || pick === "cp")
       ? `<div class="seg" id="rkkind"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>`
       : ""
   }${d.wait ? `<div class="rks-msg">${skel(6)}</div>` : d.msg ? `<div class="rks-msg">${d.msg}</div>` : rows.map(row).join("") + rkMoreBtn(key, L.length)}</div>`;
-  el.querySelector(".rks-art")._top = L.slice(0, 3);
+  $("rksc").querySelector(".rks-art")._top = L.slice(0, 3);
   rkPodium();
   v.scrollTop = y;
 }
 
-$("comrank").addEventListener("click", e => {
+$("v-ranking").addEventListener("click", e => {
   const k = e.target.closest("[data-kind]");
   if (k) {
     RKSEL[MODE] = k.dataset.kind;
@@ -329,19 +528,24 @@ $("comrank").addEventListener("click", e => {
   }
   rkOpen(e.target.closest("[data-id]"));
 });
-$("comrank").addEventListener("change", e => {
+$("v-ranking").addEventListener("change", e => {
   if (e.target.id !== "rkx" || !e.target.value) return;
   RKSEL[MODE] = e.target.value;
   renderRank();
 });
-/* rysunki mają szerokość ekranu: po pokazaniu zakładki albo zmianie rozmiaru okna rysujemy je na nowo */
+/* rysunki mają szerokość ekranu i wysokość nagłówka: po pokazaniu zakładki, zmianie rozmiaru albo nagłówka rysujemy je na nowo */
+function scRedraw() {
+  const h = $("stsc").querySelector(".smt-scroll");
+  if (h && h.clientWidth && STM && (h.clientWidth !== STM.cw || scHead() !== STM.hd)) stMountain();
+  const r = $("rksc").querySelector(".rks-art");
+  if (r && r.clientWidth && (r.clientWidth !== r._cw || scHead() !== r._hd)) rkPodium();
+}
 if (window.ResizeObserver) {
-  new ResizeObserver(() => {
-    const h = $("stats").querySelector(".smt-scroll");
-    if (h && h.clientWidth && STM && h.clientWidth !== STM.cw) stMountain();
-  }).observe($("stats"));
-  new ResizeObserver(() => {
-    const h = $("comrank").querySelector(".rks-art");
-    if (h && h.clientWidth && h.clientWidth !== h._cw) rkPodium();
-  }).observe($("comrank"));
+  const ro = new ResizeObserver(scRedraw);
+  [$("stats"), $("comrank"), document.querySelector("header")].forEach(e => ro.observe(e));
+}
+/* po przewinięciu poza niebo nagłówek na Statach dostaje tło */
+["v-statystyki", "v-ranking"].forEach(id => $(id).addEventListener("scroll", () => scHeader($(id)), { passive: true }));
+function scHeader(v) {
+  document.body.classList.toggle("scx", v.scrollTop > 24);
 }

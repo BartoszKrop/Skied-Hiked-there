@@ -486,7 +486,7 @@ const TOUR = [
   {
     v: "ranking",
     cond: () => SBC && store && store.sb && !RO,
-    s: "#comrank .rks-kinds",
+    s: "#v-ranking .rks-kinds",
     t: "Ranking społeczności",
     x: () =>
       MODE === "s"

@@ -444,6 +444,37 @@ function szCard() {
     `</table></div>`
   );
 }
+/* trzy liczby wybranego roku pod krajobrazem: czego nie ma na szczycie, plus różnica do poprzedniego */
+function stFacts(list, sel, W, SE, YE) {
+  const i = list.findIndex(x => x.k === sel),
+    o = W ? SE[sel] : YE[sel],
+    ids = Object.keys(o.p),
+    num = n => Math.round(n).toLocaleString("pl-PL"),
+    out = [];
+  if (W) {
+    const km = Object.values(o.p)
+      .flat()
+      .reduce((q, x) => q + (+x.km || 0), 0);
+    if (km) out.push([num(km), "km"]);
+    out.push([ids.length, plur(ids.length, "ośrodek", "ośrodki", "ośrodków")]);
+  } else {
+    const c = new Set(ids.map(id => (byId[id] || {}).c).filter(Boolean)).size;
+    out.push([ids.length, plur(ids.length, "miejsce", "miejsca", "miejsc")]);
+    out.push([c, plur(c, "kraj", "kraje", "krajów")]);
+    if (o.km) out.push([num(o.km), "km"]);
+  }
+  const prev = list[i - 1],
+    same = prev && (!W || !!SE[sel].d === !!SE[prev.k].d);
+  if (same) {
+    const d = list[i].val - prev.val;
+    out.push([(d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d), `${tr("niż w")} ${prev.lab}`]);
+  } else out.push([W ? ids.length && o.d : list[i].val, W ? plur(o.d, "dzień", "dni", "dni") : plur(list[i].val, "cel", "cele", "celów")]);
+  return out
+    .filter(x => x[0] !== 0 && x[0] !== undefined)
+    .slice(0, 3)
+    .map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`)
+    .join("");
+}
 function renderStats() {
   if (!viewOn("statystyki")) return renderRank(); // rysuje je show() przy wejściu
   const s = stats(),
@@ -863,7 +894,7 @@ function renderStats() {
       perDay = both.length ? both.reduce((q, x) => q + +x.km, 0) / both.reduce((q, x) => q + +x.d, 0) : 0,
       n = Object.keys(o.p).length,
       pl = R.filter(r => o.p[r.id]).sort((a, b) => Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl"));
-    season = `<div class="smt-row">${cell(n, plur(n, "ośrodek", "ośrodki", "ośrodków"))}${cell(o.n, plur(o.n, "wyjazd", "wyjazdy", "wyjazdów"))}${o.km ? cell(num(o.km), "km") : ""}${perDay ? cell(num(perDay), "km dziennie") : ""}</div><div class="smt-list">${pl
+    season = `<div class="smt-list">${pl
       .map(r =>
         place(
           r,
@@ -879,25 +910,26 @@ function renderStats() {
     const o = YE[sel],
       n = Object.keys(o.p).length,
       pl = R.filter(r => r.id in o.p).sort((a, b) => o.p[b.id] - o.p[a.id] || a.n.localeCompare(b.n, "pl"));
-    season = `<div class="smt-row">${cell(n, plur(n, "miejsce", "miejsca", "miejsc"))}${cell(o.n, plur(o.n, "cel", "cele", "celów"))}${o.km ? cell(num(o.km), "km") : ""}</div><div class="smt-list">${pl
-      .map(r => place(r, [], o.p[r.id] ? trailsTxt(o.p[r.id]) : ""))
-      .join("")}</div>`;
+    season = `<div class="smt-list">${pl.map(r => place(r, [], o.p[r.id] ? trailsTxt(o.p[r.id]) : "")).join("")}</div>`;
   }
   const noYear = W ? seNoY : noDate,
     mine = !!RKOPEN.mine,
     view = $("v-statystyki"),
     top = view.scrollTop;
+  $("stsc").innerHTML =
+    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div>${cur ? "" : `<div class="smt-h"><b>Brak sezonów</b></div>`}</div>`;
+  const facts = cur ? `<div class="smt-row">${stFacts(list, sel, W, SE, YE)}</div>` : "";
   $("stats").innerHTML =
-    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div><div class="smt-h"><b>${cur ? cur.head : "Brak sezonów"}</b>${cur ? `<span>${cur.sub}</span>` : ""}</div>${per || (!W && cur && !RO) ? `<button type="button" class="smt-share">${IC.ext}<span>Udostępnij</span></button>` : ""}</div>
-    ${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
-    <h2 class="st-t">Od początku</h2><div class="st-grid">${cards.map(c => cell(c[0], c[1])).join("")}</div>
+    `${per || (!W && cur && !RO) ? `<button type="button" class="smt-share" aria-label="Udostępnij" title="Udostępnij">${IC.ext}</button>` : ""}
+    ${facts}${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
+    <h2 class="st-t">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>
     <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
   stMountain();
   view.scrollTop = top;
   renderRank();
 }
 /* przyciski w „Moje”: jeden nasłuch, dane z STM */
-$("stats").addEventListener("click", e => {
+$("v-statystyki").addEventListener("click", e => {
   const hit = s => e.target.closest(s);
   const k = hit("[data-sk]");
   if (k) {
