@@ -253,7 +253,7 @@ function outQuick(pid, hike) {
   const h = hike === "" || hike === undefined ? null : r.hikes[hike],
     ov = ovBox();
   SOC.ov = "outform";
-  ov.innerHTML = `<div class="card oqk"><h3>${tr("Kto ze mną?")}</h3><div class="sub">${esc(h ? h.n + ", " + r.n : r.n)}</div>
+  ov.innerHTML = `<div class="card oqk ok-form"><h3>${tr("Kto ze mną?")}</h3><div class="sub">${esc(h ? h.n + ", " + r.n : r.n)}</div>
     <div class="oqd">${D.map(d => `<button type="button" data-d="${iso(d)}"><i>${d.toLocaleDateString(LOC(), { weekday: "short" })}</i><b>${d.getDate()}</b><i>${d.toLocaleDateString(LOC(), { month: "short" })}</i></button>`).join("")}<label class="oqx"><i>${tr("inny")}</i><b>…</b><i></i><input type="date" data-dd="0" min="${iso(now)}" aria-label="${tr("Inny dzień")}"></label></div>
     <div class="oqr"><span>${tr("Wolne miejsca")}</span><span class="oqs"><button type="button" data-n="-1" aria-label="${tr("Mniej")}">−</button><b id="oqn">3</b><button type="button" data-n="1" aria-label="${tr("Więcej")}">+</button></span></div>
     <div class="oqr"><span>${tr("Dołączanie")}</span><span class="fchips"><button type="button" class="fc2" data-j="open">${tr("od razu")}</button><button type="button" class="fc2" data-j="approval">${tr("po mojej zgodzie")}</button></span></div>

@@ -34,7 +34,7 @@ function openQuickShop(t) {
   t.shop = t.shop || [];
   const qppl = tripPeople(t),
     qshared = t.shared && qppl.length > 1;
-  ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Do kupienia</h3>
+  ovBox().innerHTML = `<div class="card ok-form" style="width:min(420px,94vw)"><h3>Do kupienia</h3>
     <div class="fld"><label>CO KUPIĆ</label><input id="qsn" class="lin" maxlength="60" placeholder="np. makaron"></div>${qshared ? forChips(qppl) : ""}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="qsx" style="flex:1">Anuluj</button><button class="btn pri" id="qsa" style="flex:2">Dodaj</button></div></div>`;
   const go = () => {
@@ -236,7 +236,7 @@ function openQuickVisit(pre, st0) {
   let sel = pre ? R.find(x => x.id === pre) : null,
     st = st0 || "v";
   const box = ovBox();
-  box.innerHTML = `<div class="card" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj miejsce</h3>
+  box.innerHTML = `<div class="card ok-form" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>MIEJSCE</label><div id="qvch"></div><input id="qvq" class="lin" placeholder="Szukaj ośrodka lub miejscowości…" autocomplete="off"><div id="qvr" style="margin-top:6px;display:grid;gap:4px"></div></div>
     <div class="seg" id="qvs" style="margin:4px 0 10px;flex:none"><button type="button" data-s="v" class="on">✓ Byłem</button><button type="button" data-s="p">${IC.plan} Planuję</button></div>
     <div class="fld"><label>KIEDY (OPCJONALNIE)</label><div style="display:flex;gap:6px;align-items:center"><div class="dt" id="qvyv" style="flex:1;min-width:0"><select id="qvy" class="sel">${yearOpts(cy, cy, 1980, true)}</select></div><div class="dt" id="qvyp" style="flex:1;min-width:0;display:none"><select id="qvyq" class="sel">${yearOpts("", cy, cy + 3, true)}</select></div><div class="dt" style="flex:1;min-width:0"><select id="qvm" class="sel">${monthOpts(cm)}</select></div>${W ? `<input id="qvd" class="lin sdy" inputmode="numeric" maxlength="2" placeholder="dni" aria-label="Dni na nartach" style="width:58px;flex:none;text-align:center">` : ""}</div></div>
@@ -405,7 +405,7 @@ function openQuickCost(st) {
     ],
     all = allC(t);
   /* najpierw kwota; kategorie pod nią; płacący i podział w jednym zdaniu, rozwijanym */
-  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>
+  ovBox().innerHTML = `<div class="card qcd ok-form" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>
     <div class="qcamt"><input id="qca" class="qcbig" inputmode="decimal" placeholder="0" aria-label="Kwota" value="${esc(st.a || "")}"><button type="button" id="qccub" class="qccub" aria-label="${esc(tr("Waluta"))}" ${all.length > 1 ? "" : "disabled"}></button><input type="hidden" id="qccu" data-all="${esc(all.join(","))}" value="${esc(cu0)}"></div>
     <div class="small qcconv" id="qcconv"></div>
     <div class="qccats"${st.shop ? " hidden" : ""}>${chips.map(([c, ic]) => `<button type="button" class="qccat" data-c="${c}" aria-pressed="false">${ic}<span>${c}</span></button>`).join("")}</div>
@@ -1066,7 +1066,7 @@ function openTripShare(t) {
         )}</span>`,
       row = (u, extra, act) => `<div class="tmr">${av(u)}<span class="tmn">@${esc(u)}${extra ? `<small>${extra}</small>` : ""}</span>${act || ""}</div>`,
       link = t.shared && t.invite;
-    ovBox().innerHTML = `<div class="card tmw" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Uczestnicy</h3>
+    ovBox().innerHTML = `<div class="card tmw ok-form" style="width:min(480px,94vw);max-height:88vh;overflow:auto"><h3>Uczestnicy</h3>
       <div class="tml">${row(t.shared ? t.owner_name : meName() || "ty", "", `<span class="small">właściciel</span>`)}${members.map(m => row(m, "", owner ? `<button type="button" class="tmq2 tmrm" data-u="${esc(m)}">Usuń</button>` : "")).join("")}${pend.map(i => row(i.to_name, "zaproszono, czeka na akceptację", owner ? `<button type="button" class="tmq2 tmcx" data-id="${esc(i.id)}">Anuluj</button>` : "")).join("")}</div>
       ${link ? `<button class="btn pri" id="tmlink">${IC.link} ${navigator.share ? "Wyślij link zaproszenia" : "Skopiuj link zaproszenia"}</button>` : ""}
       ${owner ? `<div class="odh">Zaproś po nazwie użytkownika</div><div class="tmadd"><input id="tmu" class="lin" placeholder="np. kropek" autocapitalize="off"><button class="btn${link ? "" : " pri"}" id="tmadd">Zaproś</button></div>${fr.length ? `<div class="odh">Obserwowani</div><div class="tmfr">${fr.map(f => `<button type="button" class="tmq" data-u="${esc(f)}">${av(f)}<span>@${esc(f)}</span><i>+</i></button>`).join("")}</div>` : ""}` : ""}

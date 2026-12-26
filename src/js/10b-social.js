@@ -550,7 +550,7 @@ function inboxCard() {
     prev = notes.filter(n => !today.includes(n)),
     all = SOC.nall || prev.length < 16,
     sec = (t, x) => (x ? `<h4 class="nh4">${tr(t)}</h4><div class="nsec">${x}</div>` : "");
-  return `<div class="card fcard npg"><div class="fhd"><button type="button" class="fback" id="lclose" aria-label="${tr("Wróć")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div><div class="fbody">
+  return `<div class="card fcard npg ok-str"><div class="fhd"><button type="button" class="fback" id="lclose" aria-label="${tr("Wróć")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Powiadomienia</h3><select class="sel" id="nflt" aria-label="Filtr">${[["", "Wszystkie"], ...Object.keys(NCAT).map(k => [k, NCAT[k][0]])].map(([k, l]) => `<option value="${k}"${k === cat ? " selected" : ""}>${l}</option>`).join("")}</select></div><div class="fbody">
     ${SOC.err ? `<div class="small">Powiadomienia nie działają: ${esc(SOC.err.slice(0, 90))}. Uruchom w Supabase plik social.sql.</div>` : ""}
     ${sec("Czeka na Ciebie", acts.join(""))}${sec("Dziś", rokRow + today.map(row).join(""))}${sec("Wcześniej", (all ? prev : prev.slice(0, 12)).map(row).join("") + (all ? "" : `<button type="button" class="nmore">${tr("Pokaż wszystkie")} (${prev.length})</button>`))}
     ${acts.length || notes.length || rok ? "" : fEmpty("note", tr("Na razie cicho"))}</div></div>`;

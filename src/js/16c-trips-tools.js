@@ -144,7 +144,7 @@ function openTripEdit(t) {
         .map(([k, n, svg]) => `<button type="button" data-k="${k}" aria-pressed="${sel === k}"><span class="tpc">${svg}</span><b>${n}</b></button>`)
         .join("");
     };
-  ovBox().innerHTML = `<div class="card tedit" style="width:min(520px,100%)"><h3>Wyjazd</h3>
+  ovBox().innerHTML = `<div class="card tedit ok-str" style="width:min(520px,100%)"><h3>Wyjazd</h3>
     <div class="fld"><label>NAZWA WYJAZDU</label><input id="tname" class="lin" maxlength="80" value="${esc(t.name || "")}"></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>OD</label><input id="tfrom" type="date" class="lin" value="${esc(t.from || "")}"></div><div class="fld" style="flex:1;min-width:0"><label>DO</label><input id="tto" type="date" class="lin" value="${esc(t.to || "")}"></div></div>
     <div class="fld"><label>NOTATKI</label><textarea id="tnote" class="lin" rows="2" maxlength="1000" placeholder="Nocleg, dojazd, kto co bierze…">${esc(t.note || "")}</textarea></div>

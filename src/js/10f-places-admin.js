@@ -15,7 +15,7 @@ function openHikeReport(r, h) {
     ],
     DF = ["łatwa", "średnia", "trudna"],
     hb = h.ll ? { x: h.ll[0], y: h.ll[1] } : { x: r.x, y: r.y };
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Zgłoś błąd w szlaku</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
+  ovBox().innerHTML = `<div class="card ok-form" style="width:min(440px,94vw)"><h3>Zgłoś błąd w szlaku</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
     <div class="fld"><label>CO JEST NIE TAK</label><select id="hrt" class="sel">${T.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select></div>
     <div id="hrf"></div>
     <div class="fld"><label id="hrxl">DODATKOWA UWAGA (OPCJONALNIE)</label><textarea id="hrx" class="lin" rows="2" maxlength="80" placeholder="np. zimą szlak bywa zamknięty"></textarea></div><div class="small" id="hrm" style="min-height:16px"></div>
@@ -128,7 +128,7 @@ function openHikeReport(r, h) {
 function openHikeEdit(r, h) {
   const inp = (id, label, v, max) => `<div class="fld"><label>${label}</label><input id="${id}" class="lin" value="${esc(v)}" maxlength="${max}"></div>`,
     hb = h.ll ? { x: h.ll[0], y: h.ll[1] } : { x: r.x, y: r.y };
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Edytuj szlak</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
+  ovBox().innerHTML = `<div class="card ok-form" style="width:min(440px,94vw)"><h3>Edytuj szlak</h3><div class="sub"><b>${esc(h.n)}</b> · ${esc(r.n)}</div>
     ${inp("he_n", "NAZWA", h.n, 70)}
     <div class="fld"><label>TRUDNOŚĆ</label><select id="he_d" class="sel">${["łatwa", "średnia", "trudna"].map(x => `<option value="${x}" ${x === h.d ? "selected" : ""}>${x}</option>`).join("")}</select></div>
     <div style="display:flex;gap:8px">${inp("he_t", "CZAS", h.t || "", 20)}${inp("he_km", "DYSTANS (KM)", h.km || "", 5)}</div>
@@ -238,7 +238,7 @@ async function ovrApply(r, mode, mutate) {
 function openAddHike(r, pre) {
   const p = pre || {},
     adm = !!store.admin;
-  ovBox().innerHTML = `<div class="card"><h3>Dodaj szlak: ${esc(r.n)}</h3><div class="sub">${adm ? "Jako admin dodajesz od razu, bez zatwierdzania." : "Zgłoszenie trafi do zatwierdzenia."}</div>
+  ovBox().innerHTML = `<div class="card ok-str"><h3>Dodaj szlak: ${esc(r.n)}</h3><div class="sub">${adm ? "Jako admin dodajesz od razu, bez zatwierdzania." : "Zgłoszenie trafi do zatwierdzenia."}</div>
     <div class="fld"><label>NAZWA SZLAKU</label><input id="ahn" class="lin" value="${esc(p.n || "")}"></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>TRUDNOŚĆ</label><select id="ahd" class="sel"><option>łatwa</option><option ${p.d === "średnia" || !p.d ? "selected" : ""}>średnia</option><option ${p.d === "trudna" ? "selected" : ""}>trudna</option></select></div><div class="fld" style="flex:1"><label>CZAS</label><input id="aht" class="lin" placeholder="np. 3–4 h" value="${esc(p.t || "")}"></div></div>
     <div class="fld"><label>KRÓTKI OPIS (OPCJONALNIE)</label><textarea id="aho" class="lin" rows="2">${esc(p.o || "")}</textarea></div>
@@ -541,7 +541,7 @@ function xyWire(name, r) {
 function openEditPlace(r, pre) {
   const W = MODE === "w",
     p = pre || {};
-  ovBox().innerHTML = `<div class="card"><h3>Edytuj: ${esc(r.n)}</h3><div class="sub">Zmiana jest widoczna u wszystkich użytkowników.</div>
+  ovBox().innerHTML = `<div class="card ok-str"><h3>Edytuj: ${esc(r.n)}</h3><div class="sub">Zmiana jest widoczna u wszystkich użytkowników.</div>
     <div class="fld"><label>NAZWA</label><input id="epn" class="lin" value="${esc(p.n || r.n)}"></div>
     ${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS</label><input id="epk" class="lin" inputmode="decimal" value="${p.k !== "" && p.k != null ? p.k : Math.round(r.k * 10) / 10}"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M</label><input id="epe" class="lin" inputmode="numeric" value="${p.e !== "" && p.e != null ? p.e : r.e || ""}"></div></div><div class="fld"><label>STRONA OŚRODKA (URL)</label><input id="epw" class="lin" value="${esc(r.w || "")}" placeholder="https://…"></div><div class="fld"><label>KATEGORIA CEN</label><select id="ept" class="sel"><option value="0">Automatyczna (szacunek)</option>${[1, 2, 3, 4].map(i => `<option value="${i}" ${r.pt === i ? "selected" : ""}>${"$".repeat(i)} ${PT_NAMES[i]}</option>`).join("")}</select></div>` : ""}
     <div class="fld"><label>WSPÓŁRZĘDNE</label>${xyHTML(r)}</div>
@@ -651,7 +651,7 @@ function openAddSummer(q, rr) {
     fresh = "",
     xyPick = null;
   const picked = new Set();
-  ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
+  ovBox().innerHTML = `<div class="card ok-str" style="width:min(440px,94vw)"><h3>Dodaj brakujące</h3>
     <div class="fld"><label>CO DODAJESZ?</label><div class="seg" id="nwk"><button type="button" data-k="p" class="on">Punkt</button><button type="button" data-k="r">Szlak</button></div><div class="small" id="nwkh" style="margin-top:4px"></div></div>
     <div class="fld"><label>NAZWA</label><input id="nwn" class="lin" maxlength="70" value="${esc(q || "")}"></div>
     <div class="fld"><label>GDZIE?</label><div id="nww"></div></div>
@@ -832,7 +832,7 @@ function openSuggest(q, fix) {
     $("lclose").onclick = closeAccount;
     return;
   }
-  ovBox().innerHTML = `<div class="card"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div></div>${fix ? "" : `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML({ x: 10, y: 47, z: 4 })}</div>`}<div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
+  ovBox().innerHTML = `<div class="card ok-str"><h3>${fix ? "Zaproponuj poprawę" : "Zgłoś brakujące miejsce"}</h3><div class="sub">${fix ? "Podaj poprawne wartości dla: <b>" + esc(fix.n) + "</b>. Obecnie: " + (W ? Math.round(fix.k || 0) + " km tras, " + (fix.e || "?") + " m." : "") : "Nie ma " + (W ? "ośrodka" : "miejsca") + ", którego szukasz? Napisz, co dodać. Zobaczę to i dopiszę."}</div><div class="fld"${fix ? ' style="display:none"' : ""}><label>NAZWA</label><div style="display:flex;gap:8px"><input id="sgn" class="lin" style="flex:1" value="${esc(q || "")}" placeholder="${W ? "np. nazwa ośrodka" : "np. nazwa miejscowości"}">${fix ? "" : `<button type="button" class="btn" id="sgfind">Znajdź</button>`}</div><div class="small" id="sgres" style="min-height:16px;margin-top:6px"></div></div>${fix ? "" : `<div class="fld"><label>MIEJSCE NA MAPIE (OPCJONALNIE)</label>${xyHTML({ x: 10, y: 47, z: 4 })}</div>`}<div class="fld"${fix ? ' style="display:none"' : ""}><label>KRAJ / REGION</label><input id="sgc" class="lin" placeholder="np. Włochy, Dolomity"></div>${W ? `<div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KM TRAS (OPCJONALNIE)</label><input id="sgk" class="lin" inputmode="decimal" placeholder="np. 120"></div><div class="fld" style="flex:1"><label>MAX WYSOKOŚĆ M (OPC.)</label><input id="sge" class="lin" inputmode="numeric" placeholder="np. 2800"></div></div>` : ""}<div class="fld"><label>UWAGA (OPCJONALNIE)</label><textarea id="sgt" class="lin" rows="2" placeholder="np. link do strony, ile km tras"></textarea></div><div class="small" id="sgm" style="min-height:16px"></div><div style="display:flex;gap:8px"><button class="btn pri" id="sgsend" style="flex:1">Wyślij</button><button class="btn" id="lclose" style="flex:1">Zamknij</button></div></div>`;
   let xyPick = null;
   if (!fix) {
     $("xyres").textContent = "";
@@ -1305,7 +1305,7 @@ function skiAreasNear(L, name, y, x) {
 }
 function openAddPlace(sg) {
   const w0 = !(sg && sg.mode === "s");
-  ovBox().innerHTML = `<div class="card"><h3>Dodaj miejsce</h3>
+  ovBox().innerHTML = `<div class="card ok-str"><h3>Dodaj miejsce</h3>
     <div class="fld"><label>TRYB</label><select class="sel" id="apm"><option value="w">Zima (ośrodek)</option><option value="s">Lato (miejsce do chodzenia)</option></select></div>
     <div class="fld"><label>NAZWA</label><div style="display:flex;gap:8px"><input id="apn" class="lin" value="${esc((sg && sg.name) || "")}" style="flex:1"><button class="btn pri" id="apg">Znajdź</button></div><div class="small" id="apmsg" style="min-height:16px">„Znajdź" wypełni kraj, region i współrzędne z OpenStreetMap. Możesz też wkleić „46.85, 9.53" w pole szerokości.</div><a class="small" id="apmap" target="_blank" rel="noopener" style="color:var(--acctx)" href="#">Szukaj w Google Maps ${IC.ne}</a></div>
     <div style="display:flex;gap:8px"><div class="fld" style="flex:1"><label>KRAJ (KOD)</label><input id="apc" class="lin" maxlength="2" placeholder="IT" value=""></div><div class="fld" style="flex:2"><label>REGION</label><input id="apr" class="lin"></div></div>

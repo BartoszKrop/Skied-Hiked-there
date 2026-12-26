@@ -69,6 +69,11 @@
 
 ## Okna (`.okw`, `ovDress` w `10d`)
 - Decyzja właściciela (24.12): okna mają wyglądać jak reszta aplikacji, nie jak domyślne formularze. Tytuł `--fd` 800, ✕ w rogu; okna należące do wyjazdu (uczestnicy, dzień, edycja, do kupienia) mają na górze jego okładkę (`ovCover(t)`), w edycji zmienia się od razu przy wyborze; poza tym bez gór w tle; dolnego „Zamknij”/„Anuluj” nie ma (nowy przycisk tego typu: dopisz jego id do `OV_X`, a `ovDress` go schowa i podepnie pod ✕). Podpisy pól zwykłym pismem, bez wersalików; osoby z kolorowym awatarem, bez zdań tłumaczących oczywiste.
+- **Trzy rodzaje, trzy miejsca** (klasy w `app.css`, wybór właściciela 26.12). Rodzaj mówi, czego się spodziewać; nowemu oknu daj jedną z klas:
+  - `.ok-pyt` pytanie: na środku, 300 px, tytuł i dwa przyciski (`dlgBox`, więc `appConfirm` i `appPrompt`).
+  - `.ok-form` formularz: arkusz od dołu z uchwytem, przycisk główny przyklejony na dole (wydatek, wizyta i jej edycja, szybkie dodanie, wyjście, „Kto ze mną”, do kupienia, filtry, uczestnicy, zgłoszenie i edycja szlaku).
+  - `.ok-str` duża rzecz: cała strona ze strzałką „Wróć” z lewej, od 720 px zwykłe okno (edycja wyjazdu, ustawienia, powiadomienia, zgłoszenie, dodawanie i edycja miejsca).
+  - Stopkę pod przyciskiem robi `okFoot` (`10d`); przy `#acctov` nakładka dostaje `.okbot` albo `.okpg` (nie `.bot`/`.pg`: te nazwy są zajęte).
 
 ## Rysunki w wyjazdach (`05d-sceny-okien.js`, wybór właściciela 24.12)
 - Uczestnicy: gondole zimą, ekipa na grani latem (`ovEkipa`); zaproszeni bez odpowiedzi mają przerywane kółko, pełna lista jest pod rysunkiem.

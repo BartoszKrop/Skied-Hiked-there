@@ -6,8 +6,10 @@ function editDlg(o) {
   if (old) old.remove();
   const bg = document.createElement("div");
   bg.id = "appdlg";
-  bg.innerHTML = `<div class="dlgc edc" role="dialog"><div class="edt"></div><div class="edb">${o.html}</div><div class="edh">${tr("Zmiany zapisują się automatycznie")} ✓</div><div class="dlgb edf">${o.del ? `<button type="button" class="btn edel">${tr("Usuń")}</button>` : ""}<button type="button" class="btn pri" data-a="ok">${tr("Zapisz")}</button></div></div>`;
+  bg.className = "okbot";
+  bg.innerHTML = `<div class="dlgc edc ok-form" role="dialog"><button type="button" class="ovx edx" aria-label="${tr("Zamknij")}">✕</button><div class="edt"></div><div class="edb">${o.html}</div><div class="edh">${tr("Zmiany zapisują się automatycznie")} ✓</div><div class="dlgb edf">${o.del ? `<button type="button" class="btn edel">${tr("Usuń")}</button>` : ""}<button type="button" class="btn pri" data-a="ok">${tr("Zapisz")}</button></div></div>`;
   bg.querySelector(".edt").textContent = o.title;
+  bg.querySelector(".edx").onclick = () => close();
   const box = bg.querySelector(".edb");
   let done = false;
   const close = () => {

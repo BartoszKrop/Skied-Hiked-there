@@ -586,7 +586,7 @@ function openMapFilters() {
       ["w", "Wodospady"],
       ["k", "Kaniony"]
     ];
-  ovBox().innerHTML = `<div class="card mfm" style="width:min(460px,94vw)"><div class="mft"><h3>${tr("Pokaż mi")}</h3><button type="button" id="mfclr">${tr("Wyczyść")}</button></div>
+  ovBox().innerHTML = `<div class="card mfm ok-form" style="width:min(460px,94vw)"><div class="mft"><h3>${tr("Pokaż mi")}</h3><button type="button" id="mfclr">${tr("Wyczyść")}</button></div>
     ${RO ? "" : grp("Gdzie", `<div class="fchips" data-s="st"><button type="button" class="fc2" data-v="">${tr("Wszystkie")}</button>${STK.map(([v, l]) => `<button type="button" class="fc2" data-v="${v}">${tr(l)}</button>`).join("")}</div>`)}
     ${
       W

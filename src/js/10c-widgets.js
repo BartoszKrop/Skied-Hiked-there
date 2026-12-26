@@ -203,7 +203,7 @@ function dlgBox(msg, btns) {
     if (old) old.remove();
     const o = document.createElement("div");
     o.id = "appdlg";
-    o.innerHTML = '<div class="dlgc" role="alertdialog"><div class="dlgm"></div><div class="dlgb"></div></div>';
+    o.innerHTML = '<div class="dlgc ok-pyt" role="alertdialog"><div class="dlgm"></div><div class="dlgb"></div></div>';
     o.querySelector(".dlgm").textContent = msg;
     const bb = o.querySelector(".dlgb");
     const fin = v => {

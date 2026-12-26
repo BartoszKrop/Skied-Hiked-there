@@ -112,6 +112,10 @@ const setSnap = b => ({ top: b.scrollTop });
 /* każde okno: ✕ w rogu zamiast „Zamknij”/„Anuluj” na dole; wygląd to klasa .okw w app.css */
 const OV_X = "#lclose,#srclose,#bcl,#sclose,#hiclose,#aix,#bgc,#outx0,#outatx,#hrc,#rcx,#mgx,#qsx,#qvx,#qcx.okc,#outc";
 function ovDress(ov) {
+  /* rodzaj okna: formularz od dołu (.ok-form), duże rzeczy całą stroną (.ok-str); przycisk główny przyklejony na dole */
+  ov.classList.toggle("okbot", !!ov.querySelector(":scope>.card.ok-form:not(.fcard)"));
+  ov.classList.toggle("okpg", !!ov.querySelector(":scope>.card.ok-str:not(.fcard)"));
+  ov.querySelectorAll(":scope>.card:is(.ok-form,.ok-str):not(.fcard):not(.mfm)").forEach(okFoot);
   ov.querySelectorAll(":scope>.card:not(.fcard):not(.rtv):not(.odw):not(.hmc)").forEach(c => {
     c.classList.add("okw");
     if (c.querySelector(":scope>.okx")) return;
@@ -121,7 +125,11 @@ function ovDress(ov) {
     b.type = "button";
     b.className = "ovx okx";
     b.setAttribute("aria-label", tr("Zamknij"));
-    b.textContent = "✕";
+    if (c.classList.contains("ok-str")) {
+      b.classList.add("okbk"); /* cała strona: strzałka z lewej zamiast ✕ */
+      b.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
+      b.setAttribute("aria-label", tr("Wróć"));
+    } else b.textContent = "✕";
     b.onclick = () => {
       const t = c.querySelector(OV_X) || c.querySelector("#teok,#cvok");
       t ? t.click() : closeAccount();
@@ -146,6 +154,25 @@ function ovCover(t) {
     c.classList.add("okc");
   }
   tripArt(t, b);
+}
+/* przycisk główny formularza (albo jego rząd z „Anuluj”) przykleja się do dołu okna */
+function okFoot(c) {
+  const p = [...c.querySelectorAll(".btn.pri:not(.sm):not(.fch)")]
+    .filter(b => !(b.previousElementSibling && b.previousElementSibling.matches("input,.lin,.dd")))
+    .pop();
+  if (!p) return;
+  const up = p.parentElement,
+    row = up !== c && [...up.children].every(x => x.matches("button,a.btn")) ? up : p;
+  if (row.parentElement !== c) return;
+  if (row !== p) return row.classList.add("okft");
+  /* sam przycisk (i drobne linki pod nim) dostaje stopkę z tłem, żeby treść pod nim nie prześwitywała */
+  const tail = [];
+  for (let n = row.nextElementSibling; n; n = n.nextElementSibling) tail.push(n);
+  if (tail.length > 2 || !tail.every(x => x.matches("button,a,small,.sub"))) return;
+  const f = document.createElement("div");
+  f.className = "okft";
+  row.before(f);
+  f.append(row, ...tail);
 }
 function ovBox() {
   let ov = $("acctov");
