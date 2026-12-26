@@ -30,25 +30,17 @@ const ACCM = {
     ["lake", "Jezioro", ["#3b7d84", "#2e666d"], ["#92d0d3", "#5fa5ab"]]
   ]
 };
-const accKey = () => {
+const accKey = (m = MODE) => {
   try {
-    const k = localStorage.getItem("skibeen.acc." + MODE) || "";
-    return ACCM[MODE].some(o => o[0] === k) ? k : "";
+    const k = localStorage.getItem("skibeen.acc." + m) || "";
+    return ACCM[m].some(o => o[0] === k) ? k : "";
   } catch (e) {
     return "";
   }
 };
-function applyAccent() {
-  const b = document.body,
-    k = accKey(),
-    o = ACCM[MODE].find(x => x[0] === k),
-    P = ["--accent", "--accent2", "--grad", "--accentbg", "--ctryf", "--ctrys"];
-  if (!k) {
-    P.forEach(p => b.style.removeProperty(p));
-    return;
-  }
-  const light = b.classList.contains("light"),
-    mix = (h, k) =>
+/* zmienne CSS koloru przycisków z wpisu ACCM (jasny albo ciemny motyw) */
+function accVars(o, light) {
+  const mix = (h, k) =>
       "#" +
       [1, 3, 5]
         .map(i =>
@@ -57,18 +49,63 @@ function applyAccent() {
             .padStart(2, "0")
         )
         .join(""),
-    rgba = (h, a) => "rgba(" + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(",") + "," + a + ")";
-  const [c, c2] = o[light ? 2 : 3];
-  [c, c2, "linear-gradient(135deg," + (light ? mix(c, 0.16) + "," + c2 : c + "," + c2) + ")", rgba(c, 0.12), rgba(c, 0.2), rgba(c, 0.55)].forEach((v, i) =>
-    b.style.setProperty(P[i], v)
-  );
+    rgba = (h, a) => "rgba(" + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(",") + "," + a + ")",
+    [c, c2] = o[light ? 2 : 3];
+  return {
+    "--accent": c,
+    "--accent2": c2,
+    "--grad": "linear-gradient(135deg," + (light ? mix(c, 0.16) + "," + c2 : c + "," + c2) + ")",
+    "--accentbg": rgba(c, 0.12),
+    "--ctryf": rgba(c, 0.2),
+    "--ctrys": rgba(c, 0.55)
+  };
 }
-function accSwatches() {
+function applyAccent() {
+  const b = document.body,
+    k = accKey(),
+    v = accVars(
+      ACCM[MODE].find(x => x[0] === k),
+      b.classList.contains("light")
+    );
+  Object.entries(v).forEach(([p, x]) => (k ? b.style.setProperty(p, x) : b.style.removeProperty(p)));
+}
+function accDots(m) {
   const t = document.body.classList.contains("light") ? 2 : 3;
-  return ACCM[MODE].map(
-    o =>
-      `<button type="button" data-a="${o[0]}" class="${accKey() === o[0] ? "on" : ""}" aria-pressed="${accKey() === o[0]}"><i style="background:linear-gradient(135deg,${o[t][0]},${o[t][1]})"></i><span>${tr(o[1])}</span></button>`
-  ).join("");
+  return `<div class="accdots">${ACCM[m]
+    .map(
+      o =>
+        `<button type="button" data-a="${o[0]}" class="${accKey(m) === o[0] ? "on" : ""}" aria-pressed="${accKey(m) === o[0]}" aria-label="${tr(o[1])}" title="${tr(o[1])}" style="--c1:${o[t][0]};--c2:${o[t][1]}"></button>`
+    )
+    .join("")}</div>`;
+}
+/* rząd zimowy i letni z nazwą wybranego koloru pod spodem */
+const accRows = () =>
+  ["w", "s"]
+    .map(
+      m =>
+        `<div class="lkrow" data-m="${m}"><div class="lklab">${tr(m === "w" ? "Zima" : "Lato")}</div>${accDots(m)}<div class="lkname">${tr(ACCM[m].find(o => o[0] === accKey(m))[1])}</div></div>`
+    )
+    .join("");
+/* podgląd na stronie „Wygląd”: liczby nagłówka, grań i dwa przyciski w kolorze wybranego trybu (także tego, który nie jest włączony) */
+function lkDraw(m) {
+  const e = $("lkprev");
+  if (!e) return;
+  const light = document.body.classList.contains("light"),
+    W = m === "w",
+    T = W ? WINTER : SUMMER,
+    V = W ? wVisits : sVisits,
+    been = T.R.filter(r => V[r.id] && V[r.id].s === "v"),
+    nc = new Set(been.flatMap(r => r.c.split(","))).size,
+    plan = T.R.filter(r => V[r.id] && V[r.id].s === "p").length,
+    vars = accVars(
+      ACCM[m].find(o => o[0] === accKey(m)),
+      light
+    );
+  Object.entries(vars).forEach(([p, x]) => e.style.setProperty(p, x));
+  e.style.setProperty("--acctx", light ? `color-mix(in srgb,${vars["--accent"]} 86%,black)` : vars["--accent"]);
+  e.innerHTML = `<div class="hstats"><div><b>${been.length}</b><small>z ${T.R.length} ${W ? "ośrodków" : "miejsc"}</small></div><div><b>${nc}</b><small>${plur(nc, "kraj", "kraje", "krajów")}</small></div><div><b>${plan}</b><small>w planach</small></div></div>
+    <svg class="lkr" viewBox="0 0 400 40" preserveAspectRatio="none"><path opacity=".16" d="M0 40V24L34 12 52 18 92 4 126 20 150 15 196 30 232 10 252 16 280 2 322 22 346 16 400 26V40Z"/><path opacity=".24" d="M0 40V34L44 22 70 30 118 18 160 34 206 24 244 36 300 20 338 32 372 24 400 34V40Z"/></svg>
+    <div class="lkbtns"><span class="btn pri">Gotowe</span><span class="fc2 on">Byłem</span></div>`;
 }
 function langBar() {
   return `<div class="slang" role="group" aria-label="Język / Language">${["pl", "en", "de", "it"]
@@ -91,7 +128,7 @@ function settingsCard() {
   const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)),
     row = (id, ic, t, x) =>
       `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
-  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><button type="button" class="swrow" id="dayopen" role="switch" aria-checked="${localStorage.getItem("sht_dayoff") !== "1"}"><span><b>W czasie wyjazdu zaczynaj od planu dnia</b><span class="small">Pierwsze otwarcie dnia pokaże dzisiejszy plan zamiast mapy.</span></span><i></i></button></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pełny przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
+  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div id="lkprev" class="lkprev" aria-hidden="true"></div><div id="accsw">${accRows()}</div><div class="small lkhint">Kolor i motyw zmienisz też bez ustawień: przytrzymaj przełącznik zima/lato u góry.</div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><button type="button" class="swrow" id="dayopen" role="switch" aria-checked="${localStorage.getItem("sht_dayoff") !== "1"}"><span><b>W czasie wyjazdu zaczynaj od planu dnia</b><span class="small">Pierwsze otwarcie dnia pokaże dzisiejszy plan zamiast mapy.</span></span><i></i></button></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pełny przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
 }
 /* lista źródeł mapy (przycisk #mattr w rogu); pełna: prawne/#zrodla */
 function openMapSources() {
@@ -780,6 +817,13 @@ function startTour(force, full) {
 function openSettings() {
   openAccount();
 }
+let lkMode = "w";
+function accPick(m, k) {
+  try {
+    localStorage.setItem("skibeen.acc." + m, k);
+  } catch (e) {}
+  if (m === MODE) syncBars(); // syncBars nakłada kolor i pasek przeglądarki
+}
 function bindSettings() {
   {
     const sp = $("spseg");
@@ -828,7 +872,8 @@ function bindSettings() {
         applyTheme();
         mark();
         const sw = $("accsw");
-        if (sw) sw.innerHTML = accSwatches();
+        if (sw) sw.innerHTML = accRows();
+        lkDraw(lkMode);
       };
     }
   }
@@ -891,16 +936,16 @@ function bindSettings() {
   }
   {
     const a = $("accsw");
+    lkMode = MODE;
+    lkDraw(lkMode);
     if (a)
       a.onclick = e => {
         const b = e.target.closest("button");
         if (!b) return;
-        try {
-          localStorage.setItem("skibeen.acc." + MODE, b.dataset.a);
-        } catch (x) {}
-        applyAccent();
-        syncBars();
-        a.innerHTML = accSwatches();
+        lkMode = b.closest("[data-m]").dataset.m;
+        accPick(lkMode, b.dataset.a);
+        a.innerHTML = accRows();
+        lkDraw(lkMode);
       };
   }
   document.querySelectorAll("#acctov .ovx").forEach(b => (b.onclick = closeAccount));

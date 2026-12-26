@@ -484,6 +484,7 @@ function lwLayers() {
   shown("nickpop", hideNickPop);
   has("#appdlg");
   has("body > .ddm", ddClose);
+  has("#modepop");
   return L;
 }
 let lwT = 0,

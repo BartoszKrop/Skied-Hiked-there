@@ -692,3 +692,70 @@ $("mode").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (b) setMode(b.dataset.m);
 });
+/* przytrzymanie przełącznika zima/lato (450 ms): dymek z kolorami bieżącego trybu i jasnym/ciemnym; zmiana od razu, stuknięcie obok zamyka */
+function modePop() {
+  if ($("modepop")) return;
+  const o = document.createElement("div"),
+    draw = () => {
+      const light = document.body.classList.contains("light");
+      o.firstChild.innerHTML = `${accDots(MODE)}<div class="lkname">${tr(ACCM[MODE].find(x => x[0] === accKey())[1])}</div><div class="seg big"><button type="button" data-v="light" class="${light ? "on" : ""}">${tr("Jasny")}</button><button type="button" data-v="dark" class="${light ? "" : "on"}">${tr("Ciemny")}</button></div>`;
+    };
+  o.id = "modepop";
+  o.innerHTML = `<div class="mpb" role="dialog" aria-label="${tr("Kolor i motyw")}"></div>`;
+  let down = false; /* puszczenie palca po przytrzymaniu nie zamyka */
+  o.addEventListener("pointerdown", e => (down = e.target === o));
+  o.addEventListener("click", e => {
+    if (e.target === o) return down && o._x();
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.v) {
+      try {
+        localStorage.setItem("skibeen.theme", b.dataset.v);
+      } catch (x) {}
+      applyTheme();
+    } else accPick(MODE, b.dataset.a);
+    draw();
+  });
+  o._x = () => {
+    o.remove();
+    lwSync();
+  };
+  draw();
+  document.body.append(o);
+  const r = $("mode").getBoundingClientRect(),
+    p = o.firstChild;
+  p.style.top = r.bottom + 8 + "px";
+  p.style.left = Math.max(12, Math.min(r.left, window.innerWidth - p.offsetWidth - 12)) + "px";
+  lwSync();
+}
+{
+  let t = 0,
+    held = false,
+    x = 0,
+    y = 0;
+  const M = $("mode"),
+    stop = () => clearTimeout(t);
+  M.addEventListener("pointerdown", e => {
+    held = false;
+    stop();
+    if (e.button || RO) return;
+    x = e.clientX;
+    y = e.clientY;
+    t = setTimeout(() => {
+      held = true;
+      modePop();
+    }, 450);
+  });
+  M.addEventListener("pointermove", e => Math.hypot(e.clientX - x, e.clientY - y) > 10 && stop());
+  ["pointerup", "pointercancel", "pointerleave"].forEach(n => M.addEventListener(n, stop));
+  M.addEventListener("contextmenu", e => e.preventDefault());
+  M.addEventListener(
+    "click",
+    e => {
+      if (!held) return;
+      held = false;
+      e.stopPropagation(); // po przytrzymaniu tryb się nie przełącza
+    },
+    true
+  );
+}
