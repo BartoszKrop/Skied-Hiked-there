@@ -241,6 +241,7 @@ if (mlOn)
   setTimeout(() => {
     if (mlOn) mlStart();
   }, 50);
+const BARE = !location.hash && !location.search; /* start bez adresu: można zacząć od planu dnia */
 show(location.hash.slice(1) || "mapa");
 setTimeout(viewsWarm, 2500);
 if (RO && ROM && ROM !== MODE) setTimeout(() => setMode(ROM), 0);
@@ -281,6 +282,7 @@ $("frbtn").onclick = () => {
 };
 document.querySelector('#nav button[data-t="plany"]').style.display = RO ? "none" : "";
 initStore();
+setTimeout(() => appShortcut() || dayStart(), 0); /* po całym pliku: potrzebują tego, co zdefiniowane niżej */
 if (!authPending) markApply();
 startI18n();
 loadDesc();
@@ -590,3 +592,45 @@ meInit();
 pendInit();
 $("mall").onclick = () => mapInit.all();
 reopenSettings();
+
+/* w dniach wyjazdu pierwsze otwarcie dnia (bez adresu) pokazuje dzisiejszy plan zamiast mapy; „wstecz” wraca na mapę */
+function dayStart() {
+  try {
+    if (RO || PLINK || !BARE) return;
+    const td = isoDay(new Date());
+    if (localStorage.getItem("sht_dayseen") === td) return;
+    localStorage.setItem("sht_dayseen", td);
+    if (localStorage.getItem("sht_dayoff") === "1") return;
+    const t = curTrip();
+    if (!t || t.demo || tripStage(t) !== "d") return;
+    goTrip(t);
+    DAYOPEN = t.id;
+  } catch (e) {}
+}
+/* skróty po przytrzymaniu ikony (manifest.webmanifest): ?a=dzien | wydatek | wyjazd; parametr od razu znika z adresu */
+function appShortcut() {
+  let a = "";
+  try {
+    const p = new URLSearchParams(location.search);
+    a = p.get("a") || "";
+    if (!a) return false;
+    p.delete("a");
+    history.replaceState(null, "", location.pathname + (String(p) ? "?" + p : "") + location.hash);
+  } catch (e) {}
+  if (RO || !["dzien", "wydatek", "wyjazd"].includes(a)) return false;
+  let n = 0;
+  const go = () => {
+    /* bez wyjazdu w pamięci telefonu czekamy chwilę na dane z konta */
+    if (document.getElementById("splash") || (a !== "dzien" && !curTrip() && store.sb && !SY.att && n++ < 24)) return setTimeout(go, 250);
+    if (a === "dzien") return openQuickVisit();
+    const t = curTrip();
+    if (t) goTrip(t);
+    else {
+      show("wyjazdy");
+      toast("Nie masz teraz aktywnego wyjazdu");
+    }
+    if (a === "wydatek" && allTrips().length) openQuickCost(t ? { tid: t.id } : {});
+  };
+  setTimeout(go, 300);
+  return true;
+}

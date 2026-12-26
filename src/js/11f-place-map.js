@@ -424,6 +424,7 @@ function hkSel() {
 /* ---------- „wstecz” w przeglądarce: jeden mechanizm dla wszystkiego, co się otwiera ----------
    lwLayers() mówi, co jest teraz otwarte (od spodu do wierzchu), i czym zamknąć każdą warstwę. Historia ma na każdą warstwę jeden wpis {lw: 1, 2…}; dokłada je i zdejmuje tylko lwSync, z opóźnieniem. „Wstecz” zdejmuje warstwy z wierzchu, aż zostanie ich tyle, ile wpisów. Nowe okno: dopisz je tutaj; nic innego nie rusza historii (wyjątek: Znajomi, openFriends). */
 const lwTop = () => (history.state && history.state.lw) || 0;
+let DAYOPEN = ""; /* wyjazd otwarty sam na starcie dnia: „wstecz” prowadzi z niego na mapę, nie na listę wyjazdów */
 function lwLayers() {
   const tour = $("tour");
   if (tour) return [() => tour._x()]; // przewodnik sam otwiera i zamyka ekrany: liczy się tylko on
@@ -437,7 +438,17 @@ function lwLayers() {
       if (e) L.push(fn || (() => e._x()));
     };
   if (!RO) {
-    if (tripOpen && show._t === "wyjazdy") L.push(() => $("tback") && $("tback").click()); // otwarty wyjazd → lista wyjazdów
+    if (tripOpen && show._t === "wyjazdy")
+      L.push(
+        DAYOPEN === tripOpen
+          ? () => {
+              DAYOPEN = tripOpen = "";
+              renderTrips();
+              show("mapa");
+              navMark("mapa");
+            }
+          : () => $("tback") && $("tback").click() // otwarty wyjazd → lista wyjazdów
+      );
     if (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) L.push(() => $("pkback") && $("pkback").click());
     if (MSBACK && $("msrch") && show._t !== "mapa")
       L.push(() => {

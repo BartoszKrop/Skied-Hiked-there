@@ -124,6 +124,7 @@ async function loadShared(force) {
         renderTrips();
       }
     }
+    appBadge();
     acctKeep();
   } catch (e) {}
   shBusy = false;

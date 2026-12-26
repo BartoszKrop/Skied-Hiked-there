@@ -26,6 +26,8 @@
   rzecz z listy zakupów znika po dodaniu do kosztów, a wydatek dodany oknem „Dodaj wydatek” usuwa rzecz o tej samej nazwie z listy;
   wybór szlaku), `16e-outings` (wyjścia: `loadOutings`, `outForm`, `outOpen`, czat odpytywany co 7 s tylko przy otwartym oknie;
   filtr mapy/listy `OUTF` w `passF0`), `17-app-init` (`renderAll`, instalacja PWA, powitanie, `mapSearch`).
+- **Start w czasie wyjazdu** (`dayStart`, 17): pierwsze otwarcie dnia bez `#`/`?` pokazuje dzisiejszy plan (`curTrip` w etapie „d”); wyłącznik w Ustawienia → Wygląd (`sht_dayoff`), dzień w `sht_dayseen`. „Wstecz” z tego widoku prowadzi na mapę (`DAYOPEN` w `lwLayers`).
+- **Ikona aplikacji**: `appBadge` (10b) pokazuje liczbę pozycji „Czeka na Ciebie” (prośby, zaproszenia, `tripWaits`: propozycje bez mojego głosu i nierozliczone koszty po powrocie). Skróty po przytrzymaniu (`shortcuts` w manifeście, `icon-sc-*.png`): `?a=dzien|wydatek|wyjazd` → `appShortcut` (17).
   Instalacja PWA: `instEnv`/`installInfo`/`instStepsHtml` rozpoznają system i przeglądarkę (UA) i dają kroki instalacji (osobne teksty = klucze tłumaczeń);
   pokazują je pasek `#instbar` (40 s po zakończeniu/odrzuceniu poradnika) i sekcja APLIKACJA w Ustawieniach (`instSettingsHtml` w `10d-settings-tour.js`, bez zależności od Supabase).
 

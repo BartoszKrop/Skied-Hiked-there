@@ -145,10 +145,58 @@ function rokTemu() {
   return { t, today, names: [...names].join(", "), km: Math.round(km * 10) / 10 };
 }
 const rokNew = r => !!r && localStorage.getItem("skibeen.rok") !== r.today;
+/* mój bilans w wyjeździe (dodatni = dostaję), w walucie wyjazdu; wydatek bez kursu się nie liczy */
+function tripMyBal(t, me) {
+  const ppl = tripPeople(t);
+  let bal = 0;
+  (t.costs || []).forEach(c => {
+    const a = convC(t, c) || 0;
+    if (c.by === me) bal += a;
+    if (c.sh) {
+      const ks = Object.keys(c.sh).filter(p => ppl.includes(p)),
+        sm = ks.reduce((q, p) => q + c.sh[p], 0) || 1;
+      if (ks.includes(me)) bal -= (a * c.sh[me]) / sm;
+    } else {
+      const sp = (c.sp && c.sp.length ? c.sp : ppl).filter(p => ppl.includes(p));
+      if (sp.includes(me)) bal -= a / sp.length;
+    }
+  });
+  (t.settle || []).forEach(z => {
+    if (z.from === me) bal += z.a;
+    if (z.to === me) bal -= z.a;
+  });
+  return bal;
+}
+/* co czeka w wspólnych wyjazdach: propozycje bez Twojego głosu (przed końcem) i nierozliczone koszty (po powrocie) */
+function tripWaits() {
+  const me = meName(),
+    out = [];
+  if (!me || RO) return out;
+  allTrips().forEach(t => {
+    if (!t.shared || t.demo) return;
+    if (tripEnded(t) || tripClosed(t)) {
+      const a = tripMyBal(t, me);
+      if (Math.abs(a) >= 0.01) out.push({ t, a });
+    } else {
+      const n = (t.items || []).filter(i => !i.day && !(i.v || {})[me]).length;
+      if (n) out.push({ t, n });
+    }
+  });
+  return out;
+}
+/* liczba na ikonie aplikacji = liczba pozycji „Czeka na Ciebie”; bez pytania o zgodę (gdzie jej brak, nic się nie dzieje) */
+function appBadge() {
+  if (!navigator.setAppBadge) return;
+  try {
+    const n = store.authed && !RO ? SOC.inReq.length + SOC.inInv.length + tripWaits().length : 0;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  } catch (e) {}
+}
 function updateBell() {
   try {
     updFbdg();
   } catch (e) {}
+  appBadge();
   const b = $("bell");
   if (!b) return;
   const on = !!(SBC && window.supabase && store && store.authed && !RO);
@@ -478,6 +526,14 @@ function inboxCard() {
       ...(inCat("friend_req") ? SOC.inReq : []).map(r => ask("friend_req", r.from_name, "prosi o możliwość obserwowania Cię", r.id, "fra", "frd", "Akceptuj")),
       ...(inCat("trip_inv") ? SOC.inInv : []).map(r =>
         ask("trip_inv", r.from_name, `zaprasza Cię do wyjazdu <b class="ntr">„${esc(r.trip_name || "Wyjazd")}”</b>`, r.id, "tia", "tid", "Dołącz")
+      ),
+      ...(inCat("trip_edit") ? tripWaits() : []).map(
+        w =>
+          `<div class="nrow go nw" data-k="${w.n ? "trip_item" : "trip_cost"}" data-r="${esc(w.t.id)}"${w.n ? "" : ' data-tab="k"'}>${nIcon(w.n ? "trip_item" : "trip_cost", "")}<div class="nbd"><div class="ntx">${
+            w.n
+              ? `${tr("Propozycje bez Twojego głosu")}: ${w.n}`
+              : `${tr(w.a > 0 ? "Do rozliczenia, dostajesz" : "Do rozliczenia, oddajesz")} ${money(Math.abs(w.a), baseC(w.t))}`
+          }</div><div class="tm"><b class="ntr">${esc(w.t.name || tr("Wyjazd"))}</b></div></div></div>`
       )
     ],
     notes = groupNotes(SOC.notes.filter(n => n.kind !== "friend_req" && n.kind !== "trip_inv" && inCat(n.kind))),
@@ -571,7 +627,7 @@ function bindInbox() {
             if (tj) {
               if (MODE !== (tj.mode || "s")) setMode(tj.mode || "s");
               tripOpen = id;
-              tripTab = "p";
+              tripTab = r.dataset.tab || "p";
             }
             show("wyjazdy");
             renderTrips();

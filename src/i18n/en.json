@@ -2453,4 +2453,10 @@
 "ośrodki narastająco":"resorts, cumulative",
 "cele narastająco":"goals, cumulative",
 "miejsca narastająco":"places, cumulative",
-"bez miesiąca":"no month"}
+"bez miesiąca":"no month",
+"W czasie wyjazdu zaczynaj od planu dnia":"During a trip, start with the day plan",
+"Pierwsze otwarcie dnia pokaże dzisiejszy plan zamiast mapy.":"The first launch of the day shows today's plan instead of the map.",
+"Nie masz teraz aktywnego wyjazdu":"You have no active trip now",
+"Propozycje bez Twojego głosu":"Proposals without your vote",
+"Do rozliczenia, dostajesz":"To settle, you get back",
+"Do rozliczenia, oddajesz":"To settle, you owe"}

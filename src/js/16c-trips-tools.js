@@ -2,6 +2,7 @@
 function openTrip(id) {
   const t = allTrips().find(x => x.id === id);
   tripOpen = id;
+  DAYOPEN = "";
   cmOpen.clear();
   tnOpen = "";
   tripTab = "p";
