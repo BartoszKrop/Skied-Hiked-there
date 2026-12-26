@@ -1516,6 +1516,7 @@ body{--gorka:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 #navpill{position:absolute;left:0;top:-11px;height:11px;pointer-events:none;opacity:0;transition:transform .3s cubic-bezier(.2,.8,.3,1),width .3s cubic-bezier(.2,.8,.3,1),opacity .2s}
 #navpill::before,.mtabs .on::before,.ftabs .on::before{content:"";position:absolute;left:50%;bottom:0;width:34px;height:11px;margin-left:-17px;background:var(--accent);-webkit-mask:var(--gorka) center/100% 100% no-repeat;mask:var(--gorka) center/100% 100% no-repeat}
 @media (prefers-reduced-motion:reduce){#navpill{transition:none}}
+body:has(#acctov.full.in) #navpill,body:not(.wide):has(.view.on .tcols.kz .tkbar) #navpill{opacity:0!important} /* pod stroną na cały ekran i paskiem Kosztów zostawała niebieska kreska z górki */
 #nav button{min-height:48px}
 #frbtn{position:relative;overflow:visible!important}#frbtn.on{background:var(--accentbg);border-color:var(--accent);color:var(--acctx)}
 .mtabs{display:flex;margin:0 14px;border-bottom:1px solid var(--line)}
