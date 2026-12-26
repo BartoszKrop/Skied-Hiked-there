@@ -387,19 +387,17 @@ function lowDrag(c) {
 addEventListener("keydown", e => {
   if (e.key === "Escape" && LOW && !document.querySelector("#msrch,#fabw.open")) closeSheet();
 });
-/* „Byłem” / „Planuję”: wybór albo zdjęcie zaznaczenia (z pytaniem, gdy zniknęłyby oceny i wizyty) */
+/* „Byłem” / „Planuję”: wybór albo zdjęcie zaznaczenia (dane czekają w ARCH, „Cofnij” przywraca od razu) */
 async function statusTap(s) {
   const v = visits[curId];
   if (!v || s !== v.s) {
     setStatus(curId, s);
     return renderSheet();
   }
-  const has = (v.stays && v.stays.length) || v.r || (v.n || "").trim() || v.t || ["done", "hr", "hp", "hn", "sz"].some(k => Object.keys(v[k] || {}).length);
-  if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
-  if (!curId || visits[curId] !== v) return;
   const bk = JSON.parse(JSON.stringify(v)),
     bid = curId,
     V = MODE === "w" ? "w" : "s";
+  arPlace(bid, v);
   delete visits[curId];
   scheduleSave();
   renderAll();
@@ -407,6 +405,8 @@ async function statusTap(s) {
   const hiked = Object.keys(bk.done || {}).length;
   (hiked ? undoBar : toastUndo)(hiked ? "Odznaczono" : "Usunięto z mapy", () => {
     (V === "w" ? wVisits : sVisits)[bid] = bk;
+    if (ARCH[arKey(bid, V)]) delete ARCH[arKey(bid, V)].e;
+    arTidy(bid, V);
     scheduleSave();
     renderAll();
     if (curId === bid) renderSheet();

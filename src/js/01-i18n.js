@@ -33,6 +33,8 @@ const I18R = [
   [/^Płaci @(.+), po kwotach$/, "@$1 pays, custom amounts", "@$1 zahlt, nach Beträgen", "Paga @$1, per importi"],
   [/^1 rzecz do ustalenia$/, "1 thing to sort out", "1 offener Punkt", "1 cosa da definire"],
   [/^(\d+) rzeczy do ustalenia$/, "$1 things to sort out", "$1 offene Punkte", "$1 cose da definire"],
+  [/^Wróciła Twoja ocena z (\d{4})$/, "Your rating from $1 is back", "Deine Bewertung von $1 ist zurück", "La tua valutazione del $1 è tornata"],
+  [/^Wróciła Twoja notatka z (\d{4})$/, "Your note from $1 is back", "Deine Notiz von $1 ist zurück", "La tua nota del $1 è tornata"],
   [/^Zdejmij: (.+) → (\d+)$/, "Remove: $1 → $2", "Entfernen: $1 → $2", "Rimuovi: $1 → $2"],
   [/^ostatnio (\d{4})$/, "last $1", "zuletzt $1", "ultima $1"],
   [/^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień) (\d{4})$/, "$1 $2", "$1 $2", "$1 $2"],

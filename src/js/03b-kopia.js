@@ -11,7 +11,8 @@ const acctData = () => ({
   tcov: TCOV,
   routes: ROUTES,
   runs: RUNS,
-  favr: FAVR
+  favr: FAVR,
+  arch: ARCH
 });
 /* dane z bazy w tej samej postaci, w jakiej trzyma je aplikacja */
 const acctNorm = d => {
@@ -27,7 +28,8 @@ const acctNorm = d => {
     tcov: o(d.tcov),
     routes: o(d.routes),
     runs: o(d.runs),
-    favr: o(d.favr)
+    favr: o(d.favr),
+    arch: o(d.arch)
   };
 };
 function acctSet(d) {
@@ -40,6 +42,7 @@ function acctSet(d) {
   ROUTES = d.routes;
   RUNS = d.runs;
   FAVR = d.favr;
+  ARCH = d.arch;
   syncVisits();
 }
 /* równość bez względu na kolejność kluczy (baza je przestawia) */

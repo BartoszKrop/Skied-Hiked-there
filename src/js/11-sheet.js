@@ -95,6 +95,7 @@ function hikeUndo(id, idx, v, keys) {
       (e[k] = e[k] || {})[i] = x;
       if (k === "done" && e.hp) delete e.hp[i];
     });
+    [].concat(idx).forEach(i => arDrop(id, i));
     scheduleSave();
     renderAll();
     if (curId === id) [].concat(idx).forEach(hikeRedraw);
@@ -107,35 +108,33 @@ function toggleHike(i) {
   v.s = "v";
   v.hr = v.hr || {};
   v.hp = v.hp || {};
+  let back = null;
   if (v.done[i]) {
-    hikeUndo(curId, i, v, ["done", "hr", "hd"]);
-    delete v.done[i];
-    delete v.hr[i];
-    if (v.hd) delete v.hd[i];
+    hikeUndo(curId, i, v, ARK);
+    arHikes(curId, v, [i]);
+    ARK.forEach(k => v[k] && delete v[k][i]);
   } else {
     v.done[i] = 1;
     delete v.hp[i];
+    back = arBackHike(curId, v, i);
   }
   scheduleSave();
   renderAll();
   hikeRedraw(i);
+  if (back) arSay(back);
 }
-async function togglePlanHike(i) {
+function togglePlanHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("p");
   const id = curId,
-    v = visits[id],
-    has = k => v[k] && v[k][i];
-  /* „Planuję” na zaliczonym punkcie kasuje ocenę i notatkę, więc najpierw pytanie */
-  if (has("done") && (has("hr") || has("hn")) && (!(await appConfirm(tr("Zmienić na „Planuję”? Twoja ocena i notatka znikną."))) || curId !== id)) return;
+    v = visits[id];
   v.hp = v.hp || {};
   if (v.hp[i]) delete v.hp[i];
   else {
     v.hp[i] = 1;
     if (v.done[i]) {
-      hikeUndo(id, i, v, ["done", "hr", "hn", "hd"]);
-      delete v.done[i];
-      if (v.hr) delete v.hr[i];
-      if (v.hn) delete v.hn[i];
+      hikeUndo(id, i, v, ARK);
+      arHikes(id, v, [i]);
+      ARK.forEach(k => v[k] && delete v[k][i]);
     }
   }
   scheduleSave();
@@ -205,24 +204,27 @@ function stageApply(el, mode) {
     const gone = L.slice(a, b + 1)
       .map(x => x.i)
       .filter(i => v.done[i]);
-    if (gone.length) hikeUndo(curId, gone, v, ["done", "hr", "hd"]);
+    if (gone.length) hikeUndo(curId, gone, v, ARK);
+    arHikes(curId, v, gone);
   }
+  let back = null;
   L.slice(a, b + 1).forEach(x => {
     if (mode === "v") {
       v.done[x.i] = 1;
       delete v.hp[x.i];
+      back = arBackHike(curId, v, x.i) || back;
     } else if (mode === "p") {
       if (!v.done[x.i]) v.hp[x.i] = 1;
     } else {
-      delete v.done[x.i];
+      ARK.forEach(k => v[k] && delete v[k][x.i]);
       delete v.hp[x.i];
-      delete v.hr[x.i];
     }
   });
   if (mode === "v") v.s = "v";
   scheduleSave();
   renderAll();
   renderSheet();
+  if (back) arSay(back);
 }
 const hkOpen = new Set(),
   hkN = {},
@@ -596,8 +598,11 @@ function hikeBind(root, r) {
           p.id = "nickpop";
           document.body.append(p);
         }
-        const canRep = SBC && store.sb;
-        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}`;
+        const canRep = SBC && store.sb,
+          i = +b.dataset.h,
+          v = visits[r.id],
+          kept = arHas(r.id, i) || (!!v && ARK.some(k => v[k] && v[k][i]));
+        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}${kept ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const bb = b.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -607,6 +612,7 @@ function hikeBind(root, r) {
           if (!bt) return;
           hideNickPop();
           if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
+          else if (bt.dataset.a === "x") arForget(r.id, i);
           else if (bt.dataset.a === "e") openHikeReport(r, h);
           else if (bt.dataset.a === "d") hikeDel(h);
           else if (bt.dataset.a === "f") openHikeEdit(r, h);
@@ -953,7 +959,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}`;
+        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}${!RO && (visits[r.id] || ARCH[arKey(r.id)]) ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - b.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -962,7 +968,8 @@ function renderSheet0() {
           const bt = ev.target.closest("button");
           if (!bt) return;
           hideNickPop();
-          if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
+          if (bt.dataset.a === "x") arForget(r.id);
+          else if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
           else if (bt.dataset.a === "m") {
             closeSheet();
             show("mapa");

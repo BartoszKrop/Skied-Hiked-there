@@ -33,6 +33,10 @@ let FAVR = {}; /* ulubione trasy zjazdowe: { ośrodek|numer|kolor: 1 } (14e-pist
 try {
   FAVR = JSON.parse(localStorage.getItem("skibeen.favr") || "{}") || {};
 } catch (e) {}
+let ARCH = {}; /* odznaczone „Byłem”: ocena, data i notatka czekają na ponowne zaznaczenie (04-logic.js) */
+try {
+  ARCH = JSON.parse(localStorage.getItem("skibeen.arch") || "{}") || {};
+} catch (e) {}
 let ROUTES = {}; /* własne trasy: {idHuba: [{id,name,p}]} (11c-routes.js) */
 try {
   ROUTES = JSON.parse(localStorage.getItem("skibeen.routes") || "{}") || {};
@@ -161,6 +165,7 @@ function saveLocal() {
     localStorage.setItem("skibeen.tcov", JSON.stringify(TCOV));
     localStorage.setItem("skibeen.runs", JSON.stringify(RUNS));
     localStorage.setItem("skibeen.favr", JSON.stringify(FAVR));
+    localStorage.setItem("skibeen.arch", JSON.stringify(ARCH));
     localStorage.setItem("skibeen.routes", JSON.stringify(ROUTES));
   } catch (e) {}
 }
@@ -174,6 +179,7 @@ function wipeLocal(frd) {
     localStorage.removeItem("skibeen.runs");
     localStorage.removeItem("skibeen.routes");
     localStorage.removeItem("skibeen.favr");
+    localStorage.removeItem("skibeen.arch");
     if (!frd) localStorage.removeItem("sht-frd"); // frd = zostaw kopię danych obserwowanych (to samo konto)
   } catch (e) {}
 }
@@ -340,6 +346,7 @@ async function attachUser1(user) {
       if (rd.routes) ROUTES = Object.assign({}, ROUTES, rd.routes);
       if (rd.runs) RUNS = Object.assign({}, RUNS, rd.runs);
       if (rd.favr) FAVR = Object.assign({}, FAVR, rd.favr);
+      if (rd.arch) ARCH = Object.assign({}, ARCH, rd.arch);
     }
     syncVisits();
     store.mode = "sb";
@@ -419,6 +426,7 @@ async function refreshSb() {
       if (rd.routes) ROUTES = rd.routes;
       if (rd.runs) RUNS = rd.runs;
       if (rd.favr) FAVR = rd.favr;
+      if (rd.arch) ARCH = rd.arch;
       syncVisits();
       store.rev = r.data.updated_at;
       SY.base = acctNorm(rd);
@@ -448,6 +456,7 @@ async function pullSb() {
     if (rd.routes) ROUTES = rd.routes;
     if (rd.runs) RUNS = rd.runs;
     if (rd.favr) FAVR = rd.favr;
+    if (rd.arch) ARCH = rd.arch;
     syncVisits();
     store.rev = r.data.updated_at;
     SY.base = acctNorm(rd);
@@ -970,6 +979,7 @@ async function initSb() {
       wipeLocal();
       wVisits = {};
       sVisits = {};
+      ARCH = {};
       syncVisits();
       closeSheet();
       setSaveState("wylogowano · bez konta dane zapisują się tylko w tej przeglądarce");

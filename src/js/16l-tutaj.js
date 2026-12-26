@@ -192,13 +192,16 @@ function mePanel() {
         if (v.done[i]) {
           if ((v.hr && v.hr[i]) || (v.hn && v.hn[i])) return toast(tr("Ten cel ma ocenę albo notatkę, odznaczysz go na jego stronie"));
           hikeUndo(id, i, v, ["done", "hd"]);
+          arHikes(id, v, [i]);
           delete v.done[i];
           if (v.hd) delete v.hd[i];
         } else {
           v.done[i] = 1;
           if (v.hp) delete v.hp[i];
+          const back = arBackHike(id, v, i);
           v.hd = v.hd || {};
-          v.hd[i] = isoDay(new Date());
+          v.hd[i] = v.hd[i] || isoDay(new Date());
+          if (back) arSay(back);
         }
       } else {
         v.hp = v.hp || {};

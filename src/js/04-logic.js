@@ -11,10 +11,97 @@ const hasPlanTrail = id =>
 const planView = () => fStat === "plan" || (lgOff.has("v") && !lgOff.has("p"));
 const asPlan = id => planView() && hasPlanTrail(id);
 const newEntry = st => ({ s: st, stays: [], pd: "", pr: 0, r: 0, t: "", n: "", done: {}, sz: {}, hr: {}, hn: {} });
+/* odznaczone „Byłem” nie kasuje: dane czekają w ARCH pod kluczem „w|id” / „s|id” (poza visits, więc nigdzie się nie liczą i nie widzą ich inni); h = cele szlaków, e = cały wpis miejsca */
+const ARK = ["done", "hr", "hd", "hn"];
+const arKey = (id, m = MODE) => m + "|" + id;
+const arBlank = x => !x || (typeof x === "object" && !Object.keys(x).length);
+const arAt = (id, m) => (ARCH[arKey(id, m)] = ARCH[arKey(id, m)] || {});
+function arTidy(id, m) {
+  const a = ARCH[arKey(id, m)];
+  if (a && arBlank(a.h) && !a.e) delete ARCH[arKey(id, m)];
+}
+/* cele, z których zaraz zniknie „Byłem”: odkłada te z oceną, datą albo notatką */
+function arHikes(id, v, ids) {
+  ids.forEach(i => {
+    if (!["hr", "hd", "hn"].some(k => v[k] && v[k][i])) return;
+    const a = arAt(id, "s");
+    (a.h = a.h || {})[i] = Object.fromEntries(ARK.filter(k => v[k] && v[k][i] !== undefined).map(k => [k, v[k][i]]));
+  });
+}
+/* zapomina odłożone dane jednego celu */
+function arDrop(id, i) {
+  const a = ARCH[arKey(id, "s")];
+  if (!a) return;
+  if (a.h) delete a.h[i];
+  if (a.e) ARK.forEach(k => a.e[k] && delete a.e[k][i]);
+  arTidy(id, "s");
+}
+const arHas = (id, i) => {
+  const a = ARCH[arKey(id, "s")];
+  return !!a && !!((a.h && a.h[i]) || (a.e && ARK.some(k => a.e[k] && a.e[k][i] !== undefined)));
+};
+/* ponowne „Byłem” na celu: oddaje odłożone (nowsze dane mają pierwszeństwo); zwraca, co wróciło, dla arSay */
+function arBackHike(id, v, i) {
+  const a = ARCH[arKey(id, "s")];
+  if (!a) return null;
+  const x = (a.h && a.h[i]) || Object.fromEntries(ARK.filter(k => a.e && a.e[k] && a.e[k][i] !== undefined).map(k => [k, a.e[k][i]]));
+  ["hr", "hd", "hn"].forEach(k => {
+    if (x[k] !== undefined && !(v[k] && v[k][i])) (v[k] = v[k] || {})[i] = x[k];
+  });
+  arDrop(id, i);
+  return x.hr || x.hn ? { r: x.hr, d: x.hd } : null;
+}
+/* odkłada cały wpis miejsca przed usunięciem z mapy */
+function arPlace(id, v) {
+  const has = (v.stays && v.stays.length) || v.r || (v.n || "").trim() || v.t || ["done", "hr", "hp", "hn", "sz"].some(k => !arBlank(v[k]));
+  if (has) arAt(id).e = cloneJ(v);
+}
+/* ponowne „Byłem” na miejscu: uzupełnia wpis odłożonymi danymi */
+function arBackPlace(id) {
+  const a = ARCH[arKey(id)],
+    v = visits[id];
+  if (!a || !a.e || !v) return null;
+  const e = a.e;
+  Object.keys(e).forEach(k => {
+    if (k !== "s" && arBlank(v[k])) v[k] = e[k];
+  });
+  delete a.e;
+  arTidy(id);
+  const rated = e.r || !arBlank(e.hr),
+    noted = (e.n || "").trim() || !arBlank(e.hn);
+  if (!rated && !noted) return null;
+  const days = [...(e.stays || []).map(x => String(x.y || "")), ...Object.values(e.hd || {})].filter(Boolean).sort();
+  return { r: rated, d: days.pop() };
+}
+/* „Wróciła Twoja ocena z 2025” */
+function arSay(x) {
+  const y = (String(x.d || "").match(/^\d{4}/) || [])[0];
+  $("udbar") && $("udbar").remove(); // „Cofnij” po ponownym zaznaczeniu nie ma już czego cofać
+  toast("Wróciła Twoja " + (x.r ? "ocena" : "notatka") + (y ? " z " + y : ""));
+}
+/* „Usuń na stałe” z menu ⋮: cel (i) albo całe miejsce */
+async function arForget(id, i) {
+  const one = i !== undefined;
+  if (!(await appConfirm(one ? "Usunąć ocenę, datę i notatkę na stałe?" : "Usunąć to miejsce z Twoich danych na stałe? Znikną oceny, notatki i wizyty.")))
+    return;
+  if (one) {
+    const v = visits[id];
+    if (v) ARK.forEach(k => v[k] && delete v[k][i]);
+    arDrop(id, i);
+  } else {
+    delete visits[id];
+    delete ARCH[arKey(id)];
+  }
+  scheduleSave();
+  renderAll();
+  if (curId === id) one ? hikeRedraw(i) : renderSheet();
+  toast("Usunięto na stałe");
+}
 function setStatus(id, st) {
   const was = visits[id] && visits[id].s;
   if (!visits[id]) visits[id] = newEntry(st);
   else visits[id].s = st;
+  const back = st === "v" && arBackPlace(id);
   scheduleSave();
   renderAll();
   if (st !== was) {
@@ -27,6 +114,7 @@ function setStatus(id, st) {
       if (!LOW) toast("Zapisano na mapie ✓ · " + R.filter(r => isVis(r.id)).length + " z " + R.length);
     } else if (st === "p" && !LOW) toast("Dodano do planów");
   }
+  if (back) arSay(back);
 }
 /* huby z podziałem: wpisy z `rt` to trasy (lista nazw punktów), reszta to punkty do odhaczania i liczenia */
 const hkIs = (h, n) => h.n === n || h.on === n; /* nazwa obecna albo stara (zapisane listy, wyjazdy) */
