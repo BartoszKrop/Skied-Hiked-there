@@ -19,6 +19,7 @@
 - Oceny: `RATE[MODE][id] = {a, n}` (miejsce), `RATEH[hubId][hikeIdx] = {a, n}` (szlak), `rateOf(id)`.
   Oceny hubów latem ukryte flagą `HUBRATE=false` (`02-core.js`, `rateOn()`).
 - Karta miejsca: `11-sheet.js` (`openSheet`, `renderSheet`; w sekcji „Opinie” znajomi są pierwsi na zwykłej liście (`friendRows` w `opinionsHtml`; osobne `friendsHtml` tylko bez tej sekcji, np. po wizycie);
+- Lato: stuknięcie w cel (Byłem, Planuję, gwiazdki, zwijanie) podmienia tylko jego wiersz i liczby (`hikeRedraw`, przyciski w `hikeBind`); oceny z serwera zmieniają same liczby (`hikeRefresh`, `sheetRatings`), bez zmiany kolejności. Pełny `renderSheet` przy otwarciu, sortowaniu i zmianie układu.
   latem `hikeOps`), a „Chcą tu pojechać/Planujecie razem” to jedna skromna linia pod przyciskami Byłem/Planuję (`friendWant` w `03-state.js`), `noteUi`, szlaki `hikeOps`);
   przycisk szarlotki 🥧 (`hkpie`, pole `sk` szlaku) pojawia się dopiero po „Byłem” przy szlaku, a stan jest wspólny dla wszystkich szlaków z tą samą chatą (`v.sz[sk]`).
   Wizyty zimą i notatki (ośrodek, hub, szlak) są tylko do odczytu: wiersz wizyty (`stayRoHtml`) i widok notatki (`noteView`) mają zębatkę (szlak: ołówek), która otwiera mini okno `editDlg` (`stayEdit` – rok, miesiąc, dni, km, max km/h, Usuń;

@@ -95,7 +95,7 @@ function hikeUndo(id, idx, v, keys) {
     });
     scheduleSave();
     renderAll();
-    if (curId === id) renderSheet();
+    if (curId === id) [].concat(idx).forEach(hikeRedraw);
     if (MEP) mePanel();
   });
 }
@@ -116,7 +116,7 @@ function toggleHike(i) {
   }
   scheduleSave();
   renderAll();
-  renderSheet();
+  hikeRedraw(i);
 }
 async function togglePlanHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("p");
@@ -138,7 +138,7 @@ async function togglePlanHike(i) {
   }
   scheduleSave();
   renderAll();
-  renderSheet();
+  hikeRedraw(i);
 }
 function setHikeRating(i, n) {
   if (!visits[curId]) visits[curId] = newEntry("v");
@@ -150,7 +150,7 @@ function setHikeRating(i, n) {
   else v.hr[i] = n;
   scheduleSave();
   renderAll();
-  renderSheet();
+  hikeRedraw(i);
 }
 /* zakres etapów trasy wielodniowej (Camino): „od etapu – do etapu” zaznacza wiele szlaków naraz */
 const STG = {};
@@ -237,8 +237,42 @@ async function loadHikeOps(pid) {
     const r = await store.sb.rpc("get_hike_opinions", { pid });
     if (r.error) throw r.error;
     HOP[pid] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { ord: +x.likes || 0 })) };
-    if (curId === pid) renderSheet();
+    if (curId === pid) hikeRefresh([...new Set(HOP[pid].list.map(x => +x.hike))]);
   } catch (e) {}
+}
+/* świeże oceny: w wierszu celu podmienia nagłówek i opinie; przyciski i przewinięcie zostają */
+function hikeRefresh(list) {
+  const r = byId[curId],
+    C = renderSheet0.c;
+  if (LOW || !r || !C || !C.card) return;
+  list.forEach(i => {
+    const el = document.querySelector(`#sheet .hike[data-hk="${i}"]:not(.trvb)`);
+    if (!el || !C.vis(i)) return;
+    const t = document.createElement("div");
+    t.innerHTML = C.card(i);
+    const head = el.querySelector(".hkhead"),
+      nh = t.querySelector(".hkhead");
+    if (head && nh) head.innerHTML = nh.innerHTML;
+    const ops = el.querySelector(".hops"),
+      no = t.querySelector(".hops"),
+      x = el.querySelector(".hkx");
+    if (no && (ops || x)) {
+      if (ops) ops.replaceWith(no);
+      else x.prepend(no);
+      hikeBind(no, r);
+    }
+  });
+}
+/* świeże średnie z serwera: na otwartej karcie zmieniają się tylko liczby, kolejność celów zostaje */
+function sheetRatings() {
+  const r = byId[curId],
+    sh = $("sheet");
+  if (LOW || !r || (!sh.querySelector(".phf") && placeFacts(r).length)) return renderSheet();
+  hikeCounts(r);
+  const o = $("opsec"),
+    h = o && o.closest(".sect") && o.closest(".sect").querySelector(".sh");
+  if (h) h.innerHTML = `<b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}`;
+  if (MODE === "s") hikeRefresh(Object.keys(RATEH[r.id] || {}).map(Number));
 }
 function hikeOps(r, i) {
   const me = String((store.prof && store.prof.username) || "").toLowerCase(),
@@ -309,7 +343,7 @@ async function likeHikeOp(k, author) {
   const was = !!x.liked;
   x.liked = !was;
   x.likes = (+x.likes || 0) + (x.liked ? 1 : -1);
-  renderSheet();
+  hikeRedraw(hs);
   try {
     const r = x.liked
       ? await store.sb.from("hike_opinion_likes").insert({ author, place_id: pid, hike: hs, liker: store.uid })
@@ -318,7 +352,7 @@ async function likeHikeOp(k, author) {
   } catch (e) {
     x.liked = was;
     x.likes = (+x.likes || 0) + (was ? 1 : -1);
-    renderSheet();
+    hikeRedraw(hs);
   }
 }
 function toggleSz(sk) {
@@ -434,6 +468,195 @@ const HK_IC = {
   j: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11 10 5l3 3.5L15 7l4 4z"/><path d="M3 14.5q2.250-1.800 4.5 0t4.5 0 4.5 0 4.5 0M5 18.5q1.750-1.400 3.5 0t3.5 0 3.5 0 3.5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   o: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v2h5l3 2.5L18 10h-5v1.5h-2V10H5V5h6zM11 13h2v8h-2z"/></svg>'
 };
+/* liczby celów w bieżącej zakładce huba: ile oznaczonych, ile wszystkich, czy działa „Tylko moje” */
+function hkStat(r, v) {
+  if (MODE === "w" || !r) return { marked: 0, total: 0, filt: false };
+  const split = r.hikes.some(isLink) || rtOn(r),
+    inTab = h => !h.del && (!split || isLink(h) === (hkTab === "r"));
+  const marked = r.hikes.filter((h, i) => inTab(h) && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length,
+    total = r.hikes.filter(inTab).length;
+  return { marked, total, filt: !RO && store.authed && marked > 0 && marked < total && hkMine.has(r.id) };
+}
+function hkHeadBtns(r, v) {
+  const s = hkStat(r, v);
+  return `${!RO && store.authed && s.marked > 0 && s.marked < s.total ? `<button type="button" class="btn sm hkall">${s.filt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${r.id === "h-camino" || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}`;
+}
+/* układ karty: gdy się nie zmienia, po stuknięciu w cel wystarczy podmienić sam cel i liczniki */
+const hikeShape = (r, v) => [curId, MODE, hkTab, !!v, v && v.s, hkStat(r, v).filt, !!TRV].join("|");
+function hikeRedraw(i) {
+  const sh = $("sheet"),
+    r = byId[curId],
+    C = renderSheet0.c,
+    el = sh && sh.querySelector(`.hike[data-hk="${i}"]:not(.trvb)`);
+  if (LOW || !el || !C || !C.card || r.id === "h-camino" || C.shape !== hikeShape(r, visits[curId]) || !C.vis(i)) return renderSheet();
+  el.insertAdjacentHTML("beforebegin", C.card(i));
+  const nw = el.previousElementSibling;
+  el.remove();
+  hikeBind(nw, r);
+  hikeCounts(r);
+}
+function hikeCounts(r) {
+  const v = visits[curId],
+    f = document.querySelector("#sheet .phf"),
+    h = document.querySelector("#sheet .hks .hkh");
+  if (f)
+    f.innerHTML = placeFacts(r)
+      .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`)
+      .join("");
+  if (h) {
+    h.innerHTML = hkHeadBtns(r, v);
+    hkAllBind(h, r);
+  }
+}
+function hkAllBind(root, r) {
+  root.querySelectorAll(".hkall").forEach(
+    b =>
+      (b.onclick = () => {
+        if (hkMine.has(r.id)) hkMine.delete(r.id);
+        else hkMine.add(r.id);
+        renderSheet();
+      })
+  );
+}
+/* przyciski jednego celu (root = cała karta albo sam podmieniony cel) */
+function hikeBind(root, r) {
+  const hikeDel = async h => {
+    if (!askTosia("Usunięcie szlaku „" + h.n + "” (" + r.n + ")")) return;
+    try {
+      const ins = await store.sb.from("suggestions").insert({
+        user_id: store.uid,
+        username: (store.prof && store.prof.username) || store.name || "",
+        mode: "s",
+        name: ("Usunięcie szlaku: " + r.n).slice(0, 120),
+        country: "",
+        note: ("#id:" + r.id + " · usuń szlak: " + h.n).slice(0, 500)
+      });
+      if (ins && ins.error) throw ins.error;
+      alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
+    } catch (e) {
+      alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
+    }
+  };
+  root.querySelectorAll(".fgo3").forEach(b => (b.onclick = () => openPerson(b.dataset.u)));
+  const grow = t => {
+    t.style.height = "auto";
+    t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * 0.4)) + "px";
+  };
+  root.querySelectorAll("textarea").forEach(t => {
+    grow(t);
+    t.addEventListener("input", () => grow(t));
+  });
+  root.querySelectorAll(".nedit").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        noteEdit(b.dataset.nk);
+      })
+  );
+  root.querySelectorAll(".hkmap1").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        openHubMap(r, +b.dataset.h);
+      })
+  );
+  root.querySelectorAll(".hktrk").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        const h = r.hikes[+b.dataset.h];
+        if (h && h.rid) openTrack(h.rid, h.n);
+      })
+  );
+  root.querySelectorAll(".hkwho").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        openHikeWho(r, +b.dataset.h);
+      })
+  );
+  root.querySelectorAll(".hkdate").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        hikeDateEdit(+b.dataset.h);
+      })
+  );
+  root.querySelectorAll(".hkgear").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        const h = r.hikes[+b.dataset.h];
+        if (!h) return;
+        let p = $("nickpop");
+        if (!p) {
+          p = document.createElement("div");
+          p.id = "nickpop";
+          document.body.append(p);
+        }
+        const canRep = SBC && store.sb;
+        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}`;
+        p.style.display = "flex";
+        const bb = b.getBoundingClientRect();
+        p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
+        p.style.top = bb.bottom + 6 + "px";
+        p.onclick = ev => {
+          const bt = ev.target.closest("button");
+          if (!bt) return;
+          hideNickPop();
+          if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
+          else if (bt.dataset.a === "e") openHikeReport(r, h);
+          else if (bt.dataset.a === "d") hikeDel(h);
+          else if (bt.dataset.a === "f") openHikeEdit(r, h);
+        };
+      })
+  );
+  root.querySelectorAll(".hopmore").forEach(
+    b =>
+      (b.onclick = () => {
+        hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4;
+        hikeRedraw(+b.dataset.k.slice(b.dataset.k.lastIndexOf(":") + 1));
+      })
+  );
+  root.querySelectorAll(".hopl").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        likeHikeOp(b.dataset.k, b.dataset.a);
+      })
+  );
+  root.querySelectorAll(".tick[data-h]").forEach(
+    b =>
+      (b.onclick = () => {
+        const i = +b.dataset.h,
+          k = curId + ":" + i;
+        if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k);
+        toggleHike(i);
+      })
+  );
+  root.querySelectorAll(".hkhead").forEach(
+    b =>
+      (b.onclick = e => {
+        const k = curId + ":" + b.dataset.o;
+        if (TRV && TRV.id === curId) return;
+        if (hkOpen.has(k) && e.target.closest(".hkn")) {
+          trvOpen(curId, +b.dataset.o);
+          return;
+        }
+        if (hkOpen.has(k)) hkOpen.delete(k);
+        else hkOpen.add(k);
+        hikeRedraw(+b.dataset.o);
+      })
+  );
+  root.querySelectorAll(".tick[data-p]").forEach(
+    b =>
+      (b.onclick = () => {
+        togglePlanHike(+b.dataset.p);
+      })
+  );
+  root.querySelectorAll(".hkpie:not([disabled])").forEach(b => (b.onclick = () => openSzPop(b.dataset.sk)));
+  root.querySelectorAll(".hs button").forEach(b => (b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i)));
+}
 function renderSheet() {
   if (LOW) return lowDraw();
   setTimeout(() => $("trvmap") && trvMap(), 0);
@@ -476,22 +699,21 @@ function renderSheet0() {
   const inTab = h => !split || isLink(h) === (hkTab === "r");
   let lastSec = null,
     lastDf = -2;
-  const hkMarked = W ? 0 : r.hikes.filter((h, i) => !h.del && inTab(h) && v && ((v.done && v.done[i]) || (v.hp && v.hp[i]))).length,
-    hkTotal = W ? 0 : r.hikes.filter(h => !h.del && inTab(h)).length;
-  const hkFilt = !W && !RO && store.authed && hkMarked > 0 && hkMarked < hkTotal && hkMine.has(r.id);
+  const { marked: hkMarked, total: hkTotal, filt: hkFilt } = hkStat(r, v);
   const trvOn = !W && !!TRV && TRV.id === curId && !!r.hikes[TRV.i] && !r.hikes[TRV.i].del;
+  const hikeVis = i => {
+    const h = r.hikes[i];
+    if (h.del || (trvOn && TRV.i !== i) || (!trvOn && !inTab(h))) return false;
+    const d = !!(v && v.done[i]),
+      pl = !!(v && v.hp && v.hp[i]);
+    return !(RO && !d) && !(hkFilt && !d && !pl && !trvOn);
+  };
   const hikeCards = W
     ? ""
     : hikeOrder(r)
         .map(i => {
+          if (!hikeVis(i)) return "";
           const h = r.hikes[i];
-          if (h.del) return "";
-          if (trvOn && TRV.i !== i) return "";
-          if (!trvOn && !inTab(h)) return "";
-          const d = !!(v && v.done[i]),
-            pl = !!(v && v.hp && v.hp[i]);
-          if (RO && !d) return "";
-          if (hkFilt && !d && !pl && !trvOn) return "";
           const dfi = DIFF.indexOf(h.d),
             dfh =
               !trvOn && !secOn && dfi !== lastDf && r.hikes.length > 3
@@ -504,87 +726,92 @@ function renderSheet0() {
               ? `<div class="small" style="margin:12px 0 6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">${esc(h.s)}</div>${RO ? "" : stageRangeHtml(r, h.s)}`
               : "");
           if (secOn && h.s) lastSec = h.s;
-          const note = (v && v.hn && v.hn[i]) || "";
-          const noteUi = RO
-            ? note
-              ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>`
-              : ""
-            : d || v
-              ? trvOn && !note.trim()
-                ? `<button type="button" class="nview h nedit nvempty" data-nk="h${i}">${IC.edit}<span>${esc(tr("Notatka"))}</span></button>`
-                : noteView(note, "h" + i, IC.edit)
-              : "";
-          const hk = curId + ":" + i,
-            op = hkOpen.has(hk) || trvOn;
-          const q = RATEH[r.id] && RATEH[r.id][i],
-            avg = q && q.n ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
-          const myR = d && v.hr && v.hr[i] ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
-          const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
-          const frH = hikeFriends(r, i, v),
-            ho = hikeOps(r, i),
-            nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
-          const pieBtn =
-            h.sk && (RO ? ate : d)
-              ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>${IC.pie}</button>`
-              : "";
-          const stars =
-            d && !RO
-              ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1, 2, 3, 4, 5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${v.hr && v.hr[i] >= k ? "on" : ""}">★</button>`).join("")}</div></div>`
-              : "";
-          const dtLbl = d && v.hd && v.hd[i] ? `${tr("Kiedy byłem")}: ${fmtDays(v.hd[i])}` : tr("Kiedy byłem");
-          const dateBtn =
-            d && !RO ? `<button type="button" class="btn sm hkdate" data-h="${i}" title="${esc(dtLbl)}" aria-label="${esc(dtLbl)}">${IC.cal}</button>` : "";
-          const dateTxt = d && !RO && v.hd && v.hd[i] ? `<div class="small hkwhen">${esc(tr("Kiedy byłem"))}: ${fmtDays(v.hd[i])}</div>` : "";
-          const who = hikeWho(r, i).length;
-          const whoBtn = who
-            ? `<button type="button" class="btn sm hkwho" data-h="${i}" title="${esc(tr("Znajomi"))}" aria-label="${esc(tr("Znajomi"))}: ${who}">${IC.users} ${who}</button>`
-            : "";
-          const hasMenu = !RO && (true || SBC);
-          const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
-          const tkBtns = RO
-            ? ""
-            : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${IC.plan}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
-          const metaO = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
-          /* zwinięty wiersz: znak miejsca w kolorze trudności, nazwa z wysokością, fakty w jednej linii */
-          const hg = hikeNameHgt(h),
-            metaR = `<span class="hkic d${dfi < 0 ? 1 : dfi}">${HK_IC[pkKind(h)]}</span><span class="hkt"><span class="hkn"><span>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}${hg ? ` <small>${hg} m</small>` : ""}</span>${frH || who || nN ? `<span class="hkns">${frH || who ? IC.users : ""}${nN ? IC.note + nN : ""}</span>` : ""}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${q && q.n ? `<span class="hkavg" title="${esc(nRat(q.n))}">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : ""}${myR ? `<span class="hkmy" title="Twoja ocena">${tr("Ty")} ${v.hr[i]}</span>` : ""}</span></span>`,
-            metaH = op || RO ? metaO : metaR;
-          const hd = descTr(h.o),
-            descH =
-              (h.rt
-                ? `<div class="small" style="margin:6px 0 0">${h.rt
-                    .map(n => {
-                      const j = r.hikes.findIndex(x => !x.rt && (x.on || x.n) === n);
-                      return (v && v.done && v.done[j] ? "✓ " : "") + esc(n);
-                    })
-                    .join(" · ")}</div>`
-                : "") + (hd ? `<p class="hkd">${esc(hd)}</p>` : ""),
-            exH = op
-              ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
-              : "";
-          if (trvOn && !RO) {
-            const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${!RO && SBC ? `<button type="button" onclick="outQuick(curId,${i})">${IC.users} ${tr("Kto ze mną?")}</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
-            const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
-            return `<div class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
-          }
-          return (
-            sh +
-            (RO
-              ? `<div class="hike hk2 ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
-      <button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Zrobiłem">✓</button>
-      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}${pieBtn ? `<div class="tk2">${pieBtn}</div>` : ""}${exH}</div></div>`
-              : `<div class="hike hk2 ng ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
-      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}<div class="tk2">${tkBtns}</div>${exH}</div></div>`)
-          );
+          return sh + hikeCard(i);
         })
         .join("");
+  /* karta jednego celu; po stuknięciu hikeRedraw podmienia tylko ją */
+  function hikeCard(i) {
+    const h = r.hikes[i],
+      d = !!(v && v.done[i]),
+      pl = !!(v && v.hp && v.hp[i]),
+      dfi = DIFF.indexOf(h.d);
+    const note = (v && v.hn && v.hn[i]) || "";
+    const noteUi = RO
+      ? note
+        ? `<div class="hnro" data-nt>${IC.note} ${esc(note)}</div>`
+        : ""
+      : d || v
+        ? trvOn && !note.trim()
+          ? `<button type="button" class="nview h nedit nvempty" data-nk="h${i}">${IC.edit}<span>${esc(tr("Notatka"))}</span></button>`
+          : noteView(note, "h" + i, IC.edit)
+        : "";
+    const hk = curId + ":" + i,
+      op = hkOpen.has(hk) || trvOn;
+    const q = RATEH[r.id] && RATEH[r.id][i],
+      avg = q && q.n ? `<span class="hkavg">★ ${fmtAvg(q.a)} <i>(${nRat(q.n)})</i></span>` : "";
+    const myR = d && v.hr && v.hr[i] ? `<span class="hkmy" title="Twoja ocena">★ ${v.hr[i]}</span>` : "";
+    const ate = !!(h.sk && v && v.sz && v.sz[h.sk]);
+    const frH = hikeFriends(r, i, v),
+      ho = hikeOps(r, i),
+      nN = [...ho.fr, ...ho.ot].filter(x => x.hn).length + (!RO && note ? 1 : 0);
+    const pieBtn =
+      h.sk && (RO ? ate : d)
+        ? `<button type="button" class="hkpie${ate ? " on" : ""}" data-sk="${esc(h.sk)}" aria-label="Szarlotka: ${esc(h.sk)}" title="${esc(h.sk)}"${RO ? " disabled" : ""}>${IC.pie}</button>`
+        : "";
+    const stars =
+      d && !RO
+        ? `<div class="hkrl"><span class="small">Twoja ocena</span><div class="szs hs">${[1, 2, 3, 4, 5].map(k => `<button data-h="${i}" data-i="${k}" aria-label="${k} z 5" class="${v.hr && v.hr[i] >= k ? "on" : ""}">★</button>`).join("")}</div></div>`
+        : "";
+    const dtLbl = d && v.hd && v.hd[i] ? `${tr("Kiedy byłem")}: ${fmtDays(v.hd[i])}` : tr("Kiedy byłem");
+    const dateBtn =
+      d && !RO ? `<button type="button" class="btn sm hkdate" data-h="${i}" title="${esc(dtLbl)}" aria-label="${esc(dtLbl)}">${IC.cal}</button>` : "";
+    const dateTxt = d && !RO && v.hd && v.hd[i] ? `<div class="small hkwhen">${esc(tr("Kiedy byłem"))}: ${fmtDays(v.hd[i])}</div>` : "";
+    const who = hikeWho(r, i).length;
+    const whoBtn = who
+      ? `<button type="button" class="btn sm hkwho" data-h="${i}" title="${esc(tr("Znajomi"))}" aria-label="${esc(tr("Znajomi"))}: ${who}">${IC.users} ${who}</button>`
+      : "";
+    const hasMenu = !RO && (true || SBC);
+    const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
+    const tkBtns = RO
+      ? ""
+      : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${IC.plan}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
+    const metaO = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
+    /* zwinięty wiersz: znak miejsca w kolorze trudności, nazwa z wysokością, fakty w jednej linii */
+    const hg = hikeNameHgt(h),
+      metaR = `<span class="hkic d${dfi < 0 ? 1 : dfi}">${HK_IC[pkKind(h)]}</span><span class="hkt"><span class="hkn"><span>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}${hg ? ` <small>${hg} m</small>` : ""}</span>${frH || who || nN ? `<span class="hkns">${frH || who ? IC.users : ""}${nN ? IC.note + nN : ""}</span>` : ""}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${q && q.n ? `<span class="hkavg" title="${esc(nRat(q.n))}">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : ""}${myR ? `<span class="hkmy" title="Twoja ocena">${tr("Ty")} ${v.hr[i]}</span>` : ""}</span></span>`,
+      metaH = op || RO ? metaO : metaR;
+    const hd = descTr(h.o),
+      descH =
+        (h.rt
+          ? `<div class="small" style="margin:6px 0 0">${h.rt
+              .map(n => {
+                const j = r.hikes.findIndex(x => !x.rt && (x.on || x.n) === n);
+                return (v && v.done && v.done[j] ? "✓ " : "") + esc(n);
+              })
+              .join(" · ")}</div>`
+          : "") + (hd ? `<p class="hkd">${esc(hd)}</p>` : ""),
+      exH = op
+        ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
+        : "";
+    if (trvOn && !RO) {
+      const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${!RO && SBC ? `<button type="button" onclick="outQuick(curId,${i})">${IC.users} ${tr("Kto ze mną?")}</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
+      const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
+      return `<div data-hk="${i}" class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
+    }
+    return RO
+      ? `<div data-hk="${i}" class="hike hk2 ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
+      <button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Zrobiłem">✓</button>
+      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}${pieBtn ? `<div class="tk2">${pieBtn}</div>` : ""}${exH}</div></div>`
+      : `<div data-hk="${i}" class="hike hk2 ng ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
+      <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}<div class="tk2">${tkBtns}</div>${exH}</div></div>`;
+  }
   const rtTab = rtOn(r) && hkTab === "r" && !trvOn;
   const frsec = !showOp && !RO && friendsHtml(r.id) ? `<div id="opfr">${friendsHtml(r.id)}</div>` : "";
   const hikes = W
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${!RO && store.authed && hkMarked > 0 && hkMarked < hkTotal ? `<button type="button" class="btn sm hkall" >${hkFilt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${secOn || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()" >${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}</span></div>${
+      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${hkHeadBtns(r, v)}</span></div>${
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
@@ -685,22 +912,6 @@ function renderSheet0() {
     const hc = $("hclose");
     if (hc) hc.onclick = sheetBack;
   }
-  document.querySelectorAll("#sheet .fgo3").forEach(b => (b.onclick = () => openPerson(b.dataset.u)));
-  const grow = t => {
-    t.style.height = "auto";
-    t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * 0.4)) + "px";
-  };
-  document.querySelectorAll("#sheet textarea").forEach(t => {
-    grow(t);
-    t.addEventListener("input", () => grow(t));
-  });
-  document.querySelectorAll("#sheet .nedit").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        noteEdit(b.dataset.nk);
-      })
-  );
   {
     const fx = $("sgfix");
     if (fx)
@@ -776,43 +987,11 @@ function renderSheet0() {
   }
   if (!RO && SBC && store.sb && $("opsec")) loadOpinions(r.id);
   if (!W) loadHikeOps(r.id);
-  const hikeDel = async h => {
-    if (!askTosia("Usunięcie szlaku „" + h.n + "” (" + r.n + ")")) return;
-    try {
-      const ins = await store.sb.from("suggestions").insert({
-        user_id: store.uid,
-        username: (store.prof && store.prof.username) || store.name || "",
-        mode: "s",
-        name: ("Usunięcie szlaku: " + r.n).slice(0, 120),
-        country: "",
-        note: ("#id:" + r.id + " · usuń szlak: " + h.n).slice(0, 500)
-      });
-      if (ins && ins.error) throw ins.error;
-      alert("Dodano do propozycji zmian. Usunięcie zatwierdzisz w panelu admina.");
-    } catch (e) {
-      alert("Nie udało się: " + String((e && e.message) || e).slice(0, 90));
-    }
-  };
   document.querySelectorAll("#sheet .hkmap").forEach(
     b =>
       (b.onclick = e => {
         e.stopPropagation();
         openHubMap(r);
-      })
-  );
-  document.querySelectorAll("#sheet .hkmap1").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        openHubMap(r, +b.dataset.h);
-      })
-  );
-  document.querySelectorAll("#sheet .hktrk").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        const h = r.hikes[+b.dataset.h];
-        if (h && h.rid) openTrack(h.rid, h.n);
       })
   );
   rtBind(r);
@@ -824,49 +1003,6 @@ function renderSheet0() {
         renderSheet();
       })
   );
-  document.querySelectorAll("#sheet .hkwho").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        openHikeWho(r, +b.dataset.h);
-      })
-  );
-  document.querySelectorAll("#sheet .hkdate").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        hikeDateEdit(+b.dataset.h);
-      })
-  );
-  document.querySelectorAll("#sheet .hkgear").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        const h = r.hikes[+b.dataset.h];
-        if (!h) return;
-        let p = $("nickpop");
-        if (!p) {
-          p = document.createElement("div");
-          p.id = "nickpop";
-          document.body.append(p);
-        }
-        const canRep = SBC && store.sb;
-        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}`;
-        p.style.display = "flex";
-        const bb = b.getBoundingClientRect();
-        p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
-        p.style.top = bb.bottom + 6 + "px";
-        p.onclick = ev => {
-          const bt = ev.target.closest("button");
-          if (!bt) return;
-          hideNickPop();
-          if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
-          else if (bt.dataset.a === "e") openHikeReport(r, h);
-          else if (bt.dataset.a === "d") hikeDel(h);
-          else if (bt.dataset.a === "f") openHikeEdit(r, h);
-        };
-      })
-  );
   document.querySelectorAll("#sheet .hkmiss").forEach(
     b =>
       (b.onclick = () => {
@@ -874,28 +1010,7 @@ function renderSheet0() {
         openAddSummer("", r);
       })
   );
-  document.querySelectorAll("#sheet .hkall").forEach(
-    b =>
-      (b.onclick = () => {
-        if (hkMine.has(r.id)) hkMine.delete(r.id);
-        else hkMine.add(r.id);
-        renderSheet();
-      })
-  );
-  document.querySelectorAll("#sheet .hopmore").forEach(
-    b =>
-      (b.onclick = () => {
-        hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4;
-        renderSheet();
-      })
-  );
-  document.querySelectorAll("#sheet .hopl").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        likeHikeOp(b.dataset.k, b.dataset.a);
-      })
-  );
+  hkAllBind($("sheet"), r);
   trvPhotos();
   {
     const wb = $("wxn");
@@ -905,38 +1020,9 @@ function renderSheet0() {
           wb.innerHTML = `<span style="opacity:.7">Teraz:</span> ${wxNowHtml(r, w)} · <a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>`;
       });
   }
-  document.querySelectorAll("#sheet .hike .tick[data-h], #sheet .trvbar .tick[data-h]").forEach(
-    b =>
-      (b.onclick = () => {
-        const i = +b.dataset.h,
-          k = curId + ":" + i;
-        if (!(visits[curId] && visits[curId].done[i])) hkOpen.add(k);
-        toggleHike(i);
-      })
-  );
-  document.querySelectorAll("#sheet .hkhead").forEach(
-    b =>
-      (b.onclick = e => {
-        const k = curId + ":" + b.dataset.o;
-        if (TRV && TRV.id === curId) return;
-        if (hkOpen.has(k) && e.target.closest(".hkn")) {
-          trvOpen(curId, +b.dataset.o);
-          return;
-        }
-        if (hkOpen.has(k)) hkOpen.delete(k);
-        else hkOpen.add(k);
-        renderSheet();
-      })
-  );
-  document.querySelectorAll("#sheet .hike .tick[data-p], #sheet .trvbar .tick[data-p]").forEach(
-    b =>
-      (b.onclick = () => {
-        togglePlanHike(+b.dataset.p);
-      })
-  );
+  renderSheet0.c = { shape: hikeShape(r, v), card: W ? null : hikeCard, vis: hikeVis };
+  hikeBind($("sheet"), r);
   document.querySelectorAll("#sheet .szb").forEach(b => (b.onclick = () => toggleSz(b.dataset.sk)));
-  document.querySelectorAll("#sheet .hkpie:not([disabled])").forEach(b => (b.onclick = () => openSzPop(b.dataset.sk)));
-  document.querySelectorAll("#sheet .hs button").forEach(b => (b.onclick = () => setHikeRating(+b.dataset.h, +b.dataset.i)));
   document.querySelectorAll("#sheet .szs:not(.hs) button").forEach(b => (b.onclick = () => setSzRating(b.dataset.sk, +b.dataset.i)));
   if (!v) {
     $("sadd").onclick = () => statusTap("v");

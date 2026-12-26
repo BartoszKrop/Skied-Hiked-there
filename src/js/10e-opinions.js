@@ -56,7 +56,7 @@ async function loadRatings(force) {
     RATEH = oh;
     renderRank();
     renderList();
-    if (curId) renderSheet();
+    if (curId) sheetRatings();
   } catch (e) {}
 }
 const RKOPEN = {};

@@ -250,7 +250,7 @@ function hikeDateEdit(i) {
       b.querySelector("#edhadd").onclick = () => add("").scrollIntoView({ block: "nearest" });
     },
     close: () => {
-      renderSheet();
+      hikeRedraw(i);
     }
   });
 }
