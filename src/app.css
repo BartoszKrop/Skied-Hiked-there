@@ -1611,6 +1611,8 @@ body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body
 .mapchips #mall::after{top:0;transform:translateX(-50%)} /* pole dotyku tylko w dół: nad nim podpis map */
 .mapchips #mfilt.on{color:var(--acctx);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,rgba(var(--pn),.72))}
 body.wide .mapchips{left:48px}
+/* telefon: podpis map drobny, w dwóch wierszach, w jednej linii z Listą, Filtrami i „Pokaż wszystkie” */
+@media (max-width:719px){#mattr{top:20px;flex-direction:column;align-items:flex-end;gap:0;font:500 8px/9px var(--fb)}body.mfs #mattr{top:calc(20px + env(safe-area-inset-top,0px))}#mattr::after{top:-13px}}
 .legend{bottom:16px;transition:opacity .2s}
 body.shopen:not(.wide) .legend{opacity:0;pointer-events:none}
 /* postęp pod liczbami: grań z czterema szczytami, po jednym pod każdą liczbą */
