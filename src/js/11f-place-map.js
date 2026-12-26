@@ -565,6 +565,7 @@ function placeMap(r, hi = null) {
     };
     M.hi = hi;
     MINI = M;
+    mmShow(M);
     /* pobieranie rusza od razu, rysowanie dopiero po animacji karty */
     mlLoad().catch(() => {});
     hkStyleLoad().catch(() => {});
@@ -580,6 +581,48 @@ function placeMap(r, hi = null) {
   }
   requestAnimationFrame(() => MINI && MINI.map && MINI.map.resize());
   return MINI.el;
+}
+/* ostatni widok mapki 3D zapamiętany jako obraz: przy kolejnym wejściu widać go od razu, a żywa mapa wczytuje się pod spodem.
+   Nowa wersja aplikacji czyści pamięć (sw.js usuwa nieznane cache) */
+const mmKey = M => "/mm/" + encodeURIComponent(M.key);
+async function mmShow(M) {
+  try {
+    const hit = await (await caches.open("sht-mm")).match(mmKey(M));
+    if (!hit || MINI !== M || M.done) return;
+    const img = new Image();
+    img.className = "mmpost";
+    img.alt = "";
+    img.src = URL.createObjectURL(await hit.blob());
+    img.onload = () => URL.revokeObjectURL(img.src);
+    if (!M.done) M.el.firstChild.after(img);
+  } catch (e) {}
+}
+/* mapa gotowa: zdejmij obraz i zapisz świeży (najwyżej 30 miejsc) */
+function mmKeep(M, map, save) {
+  M.done = true;
+  const img = M.el.querySelector(".mmpost");
+  if (img) {
+    img.classList.add("out");
+    setTimeout(() => img.remove(), 300);
+  }
+  if (!save) return;
+  map.once("render", () =>
+    map.getCanvas().toBlob(
+      async b => {
+        try {
+          if (!b) return;
+          const c = await caches.open("sht-mm");
+          await c.delete(mmKey(M));
+          await c.put(mmKey(M), new Response(b));
+          const K = await c.keys();
+          await Promise.all(K.slice(0, -30).map(k => c.delete(k)));
+        } catch (e) {}
+      },
+      "image/jpeg",
+      0.82
+    )
+  );
+  map.triggerRepaint();
 }
 async function pmStart(M, box, live) {
   try {
@@ -597,7 +640,11 @@ async function pmStart(M, box, live) {
     const d3 = !live && window.WebGL2RenderingContext && !(navigator.connection || {}).saveData,
       pad = { top: 66, bottom: 112, left: 34, right: 34 };
     const dir = d3 && (MODE === "w" ? D.up : m3Dir(M.r));
-    if (d3) m3Style(st, M.r.y, 1.5);
+    if (d3) {
+      m3Style(st, M.r.y, 1.5);
+      /* mapka u góry karty: teren z ok. 4× mniejszej liczby kafelków, żeby pokazała się szybciej (duże okno ma pełny) */
+      st.sources.dem3 = { ...st.sources.dem3, tileSize: 512, maxzoom: 11 };
+    }
     const map = (M.map = new maplibregl.Map({
       container: box,
       style: st,
@@ -635,6 +682,15 @@ async function pmStart(M, box, live) {
           m3Fly(map, h.ll, { zoom: 12.2, pitch: 60 }, { top: 80, bottom: 90 }, t, () => MINI === M && M.hi != null);
         };
         m3Fit(map, D.p, pad);
+        let bad = false;
+        map.on("error", () => (bad = true));
+        Promise.resolve(D.tr).then(() =>
+          setTimeout(() => {
+            if (MINI !== M) return;
+            map.once("idle", () => MINI === M && mmKeep(M, map, !bad && M.hi == null));
+            map.triggerRepaint();
+          })
+        );
         /* wysokości są znane dopiero po wczytaniu terenu */
         map.once("idle", () => {
           if (MINI !== M) return;

@@ -1727,6 +1727,7 @@ body:not(.wide) #sheet.pl{height:100%;max-height:none;border:0;border-radius:0;b
 #sheet.pl,body.wide #sheet.pl{padding-top:0}#sheet.pl>.grab{display:none}
 .phero{position:relative;height:calc(262px + var(--safe-t));margin:0 -16px;background:var(--glass2);overflow:hidden}
 .minimap{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.mmpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .25s}.mmpost.out{opacity:0}
 .minimap .mmbox{position:absolute!important;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .mmat{position:absolute;right:8px;bottom:24px;color:#14203a;font:500 9px/10px var(--fb);opacity:.62;text-shadow:0 0 2px #fff,0 0 3px #fff;white-space:nowrap}.mmat a{color:inherit;text-decoration:none}.minimap.off .mmat{display:none}.phero:has(.minimap.off){height:calc(84px + var(--safe-t))}body.wide #sheet.pl .phero:has(.minimap.off){height:84px}
 #sheet.pl div:has(>#sclose){display:none}
