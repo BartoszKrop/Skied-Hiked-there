@@ -97,6 +97,13 @@ function viewsWarm() {
     };
   idle(next, { timeout: 4000 });
 }
+/* przenikanie przy zmianie treści w miejscu (.xf, ten sam czas co zmiana ekranu) */
+function xfade(el) {
+  if (!el) return;
+  el.classList.remove("xf");
+  void el.offsetWidth;
+  el.classList.add("xf");
+}
 /* niewidoczne ekrany nie rysują się przy każdej zmianie danych: VLATER pamięta, co narysować przy wejściu (show) */
 const VLATER = {},
   viewOn = t => $("v-" + t).classList.contains("on");
@@ -119,12 +126,7 @@ function show(t) {
   if (NAVG[t]) t = NAVG[t][0];
   if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "pakowanie", "tier", "znajomi"].includes(t) || (navOf(t) === "plany" && RO)) t = "mapa";
   {
-    const ord = [...Object.values(NAVG).flat(), "znajomi"],
-      np = ord.indexOf(t),
-      pp = ord.indexOf(show._t);
     const same = !!show._t && show._t !== t && navOf(t) === navOf(show._t) && t !== "lista" && t !== "mapa";
-    if (show._t && show._t !== t && !same) show._dir = np > pp ? "sl-r" : "sl-l";
-    else show._dir = "";
     $("v-" + t).classList.toggle("sg", same); // zakładki w obrębie ekranu: pasek stoi, zmienia się tylko treść
     if (show._t === "znajomi" && t !== "znajomi") {
       SOC.newFol.clear();
@@ -145,15 +147,6 @@ function show(t) {
   Object.keys(VLATER).forEach(k => viewOn(k) && VLATER[k]());
   if (t === "statystyki") renderStats(); // rysunki miejsc dociągają się dopiero na otwartym ekranie
   if (window.__hc) window.__hc();
-  if (show._dir) {
-    const vw = $("v-" + t);
-    if (vw) {
-      vw.classList.remove("sl-l", "sl-r");
-      void vw.offsetWidth;
-      vw.classList.add(show._dir);
-      setTimeout(() => vw.classList.remove("sl-l", "sl-r"), 420);
-    }
-  }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === navOf(t)));
   $("frbtn").classList.toggle("on", t === "znajomi");
   $("frbtn").setAttribute("aria-pressed", t === "znajomi");

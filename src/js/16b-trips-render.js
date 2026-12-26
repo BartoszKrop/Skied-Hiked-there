@@ -12,6 +12,7 @@ function tripTabSet(v) {
     tripTabY[tripTab] = y;
     tripTab = v;
     c.classList.toggle("kz", v === "k");
+    xfade(c);
     c.querySelectorAll(".tkt button").forEach(b => {
       b.classList.toggle("on", b.dataset.k === v);
       b.setAttribute("aria-selected", b.dataset.k === v);
@@ -45,6 +46,10 @@ function renderTrips() {
   if (!box) return;
   updateFab();
   lwSync();
+  if (renderTrips.k !== (tripOpen || "")) {
+    renderTrips.k = tripOpen || "";
+    xfade(box);
+  }
   if (RO) {
     box.innerHTML = "";
     return;

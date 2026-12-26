@@ -10,6 +10,10 @@ function renderPacks(top) {
   if (!box || !sc.classList.contains("on")) return;
   const y = top === true ? 0 : sc.scrollTop,
     p = PACKS.find(x => x.id === packOpen);
+  if (renderPacks.k !== packOpen) {
+    renderPacks.k = packOpen;
+    xfade(box);
+  }
   p ? packOne(box, p) : packList(box);
   lwSync();
   sc.scrollTop = y;

@@ -61,7 +61,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | Nagłówek | liczby doliczają się, (bez paska postępu) | postęp |
 | Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |
 | Zima / lato | przejście kolorem przez ekran; śnieg albo słońce i chmury w nagłówku | od razu widać tryb |
-| Zakładki, okna, menu | krótkie przesunięcie lub zanikanie | mniej „drewniane” przełączanie |
+| Zmiana ekranu (strony, zakładki w ekranie, okna, ustawienia, Koszty) | jedno przenikanie 0,16 s bez przesunięcia (`xfade` w `src/app.css`, `xfade()` przy zmianie treści w miejscu); znak i kolor dolnej zakładki reagują w tej samej klatce co palec, menu i listy wyboru mają własne krótkie pojawienie | spokojnie i od razu |
 | Ładowanie | szare migoczące paski | wiadomo, że coś się wczytuje |
 
 Przy włączonym w telefonie „ogranicz ruch” przelot punktów i część animacji są wyłączone.
