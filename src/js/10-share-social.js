@@ -489,7 +489,15 @@ function shareCanvasBase(kind, per) {
     c.fillText(String(x[0]), px0 + 22, 262);
     c.fillStyle = "#9db0d0";
     c.font = `500 24px ${F}`;
-    c.fillText(tr(x[1]), px0 + 22, 295);
+    const f = {
+      ośrodków: ["ośrodek", "ośrodki"],
+      krajów: ["kraj", "kraje"],
+      miejsc: ["miejsce", "miejsca"],
+      szlaków: ["szlak", "szlaki"],
+      wizyt: ["wizyta", "wizyty"],
+      "dni na nartach": ["dzień na nartach", "dni na nartach"]
+    }[x[1]];
+    c.fillText(tr(f ? plur(x[0], ...f, x[1]) : x[1]), px0 + 22, 295); // „1 kraj”, „2 kraje”
   });
   const vis = R.filter(r => isVis(r.id));
   if (kind === "ranking") {
