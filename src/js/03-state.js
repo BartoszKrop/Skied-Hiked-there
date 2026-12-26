@@ -198,6 +198,7 @@ function setSaveState(t) {
   $("saveState").textContent = t;
   const r = $("saveState").parentElement;
   if (r) r.style.display = t ? "" : "none";
+  pendSoon();
 }
 function scheduleSave() {
   if (RO) return;
@@ -229,9 +230,11 @@ async function flush() {
     try {
       await acctPush();
       saveFails = 0;
+      SY.fail = false;
       setSaveState("zapisano ✓ · konto");
     } catch (e) {
       dirty = true;
+      SY.fail = true;
       /* zerwane połączenie (słaby zasięg, apka w tle) to nie błąd: zmiany czekają w kopii; komunikat dopiero, gdy serwer odrzuca 3 razy z rzędu */
       setSaveState(!netErr(e) && ++saveFails >= 3 ? "błąd zapisu, spróbuję ponownie" : "");
       writing = false;

@@ -1,7 +1,7 @@
 /* ---------- kopia konta w telefonie: szybki start, działanie bez zasięgu, scalanie zmian z kilku urządzeń (docs/supabase.md) ---------- */
 const ACK = "skibeen.acct";
 /* uid = czyje dane są wczytane; att = konto połączone z bazą w tej sesji; base = ostatni wspólny stan z bazą (punkt odniesienia przy scalaniu) */
-const SY = { uid: null, att: false, busy: false, base: null, tm: 0 };
+const SY = { uid: null, att: false, busy: false, fail: false, base: null, tm: 0 };
 const acctData = () => ({
   visits: wVisits,
   hvisits: sVisits,
@@ -178,4 +178,65 @@ async function acctPush() {
     return;
   }
   throw new Error("konflikt zapisu");
+}
+/* ----- niewysłane wpisy (bez zasięgu albo po nieudanym zapisie): mały zegar „czeka” przy wizycie, celu i wydatku ----- */
+const pendOn = () => !RO && store.mode === "sb" && (!navigator.onLine || SY.fail || (!SY.att && dirty));
+/* bez i: status i pobyty otwartego miejsca, z i: jeden cel; porównanie z ostatnim stanem z bazy */
+function pendVisit(i) {
+  const b = ((SY.base || {})[MODE === "w" ? "visits" : "hvisits"] || {})[curId],
+    v = visits[curId],
+    pick = e =>
+      e
+        ? i === undefined
+          ? ["s", "stays", "r", "t", "n", "pd", "pr"].map(k => e[k] || "")
+          : ["done", "hp", "hr", "hn", "hd"].map(k => (e[k] || {})[i] || "")
+        : null,
+    a = pick(b),
+    c = pick(v);
+  if (i !== undefined && !a) return !!c && c.some(x => x);
+  return !same3(a, c);
+}
+function pendCost(id) {
+  const t = allTrips().find(x => x.id === tripOpen);
+  if (!t) return false;
+  const base = t.shared ? (t._snap ? JSON.parse(t._snap) : null) : ((SY.base || {}).trips || []).find(x => x.id === t.id),
+    b = base && (base.costs || []).find(x => x.id === id);
+  return !same3(
+    b,
+    (t.costs || []).find(x => x.id === id)
+  );
+}
+/* dopisuje i zdejmuje znaki bez przerysowywania widoku; wołane po każdej zmianie karty, wyjazdu i stanu zapisu */
+function pendMarks() {
+  const on = pendOn(),
+    html = `<span class="pend">${IC.clock}<span>czeka</span></span>`,
+    set = (el, yes) => {
+      const p = el.querySelector(":scope > .pend");
+      if (yes && !p) el.insertAdjacentHTML("beforeend", html);
+      else if (!yes && p) p.remove();
+    },
+    st = document.querySelector("#sheet #sstat, #sheet .two");
+  if (st) {
+    const n = st.nextElementSibling,
+      has = !!n && n.classList.contains("pend"),
+      yes = on && !!curId && pendVisit();
+    if (yes && !has) st.insertAdjacentHTML("afterend", html);
+    else if (!yes && has) n.remove();
+  }
+  document.querySelectorAll("#sheet .hike[data-hk]").forEach(el => set(el.querySelector(".hkm") || el, on && !!curId && pendVisit(+el.dataset.hk)));
+  document.querySelectorAll("#trips .kzx[data-id]").forEach(el => set(el.querySelector(".kzm") || el, on && pendCost(el.dataset.id)));
+}
+/* funkcja, nie const: setSaveState z 03-state może ją wołać, zanim ten plik się wykona */
+function pendSoon() {
+  if (!pendSoon.t)
+    pendSoon.t = requestAnimationFrame(() => {
+      pendSoon.t = 0;
+      pendMarks();
+    });
+}
+function pendInit() {
+  const o = new MutationObserver(pendSoon);
+  ["sheet", "trips"].forEach(id => $(id) && o.observe($(id), { childList: true, subtree: true }));
+  addEventListener("online", pendSoon);
+  addEventListener("offline", pendSoon);
 }

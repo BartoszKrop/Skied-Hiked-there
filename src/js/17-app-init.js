@@ -587,5 +587,6 @@ document.querySelectorAll(".legend [data-sk]").forEach(
     })
 );
 meInit();
+pendInit();
 $("mall").onclick = () => mapInit.all();
 reopenSettings();
