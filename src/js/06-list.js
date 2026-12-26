@@ -843,6 +843,13 @@ function listRows(rows, end) {
   at >= rows.length ? more() : setTimeout(more, 60);
 }
 /* jeden wiersz listy */
+/* lato, sortowanie krajami: zamiast flagi (kraj jest w nagłówku) pierścień postępu — zdobyte cele i łuk; przy zerze liczba wszystkich */
+function ringHtml(r, v) {
+  const n = liveN(r),
+    d = doneIx(r, v).length,
+    o = 2 * Math.PI * 16;
+  return `<div class="flg ring" role="img" aria-label="${d}/${n}"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16"/>${d ? `<circle class="on" cx="19" cy="19" r="16" stroke-dasharray="${(o * Math.min(1, d / n)).toFixed(1)} ${o.toFixed(1)}" transform="rotate(-90 19 19)"/>` : ""}<text x="19" y="19" text-anchor="middle" dominant-baseline="central"${d ? "" : ' class="z"'}>${d || n}</text></svg></div>`;
+}
 function listItem(r) {
   const W = MODE === "w";
   const v = visits[r.id];
@@ -871,7 +878,7 @@ function listItem(r) {
   }
   if (wxOn()) extra += wxChip(r);
   return `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
-      ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : `<div class="flg">${flag(rc)}</div>`}
+      ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : fSort === "c" ? ringHtml(r, v) : `<div class="flg">${flag(rc)}</div>`}
       <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
@@ -879,7 +886,7 @@ function listItem(r) {
         const fl = W && fSort !== "c" ? flag(rc) + " " : "";
         return fl + hd + (hd ? ex : ex.replace(/^ · /, ""));
       })()}</small>${fQ && !matchR(r, fQ) ? `<small>${IC.pin} ${esc(pointHit(r, fQ))}</small>` : ""}${friendChips(r.id)}</div>
-      <div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "cel", "cele", "celów")}</div>
+      ${!W && fSort === "c" && doneIx(r, v).length ? "" : `<div class="kmb"><b>${W ? Math.round(r.k) : liveN(r)}</b>${W ? "km" : plur(liveN(r), "cel", "cele", "celów")}</div>`}
       <button class="tick ${isVis(r.id) && !asPlan(r.id) ? "on" : isPlan(r.id) || asPlan(r.id) ? "plan" : ""}" aria-label="Byłem">${isPlan(r.id) || asPlan(r.id) ? IC.plan : "✓"}</button>
     </div>`;
 }

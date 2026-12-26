@@ -107,6 +107,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}@media(hover:n
 .item.v{border-color:rgba(var(--rok),.28);background:linear-gradient(90deg,rgba(var(--rok),.08),var(--glass) 60%)}
 .item.p{border-color:rgba(var(--rwarn),.28)}
 .flg{width:38px;height:38px;border-radius:var(--r2);background:var(--glass2);display:flex;align-items:center;justify-content:center;font-size:var(--t22);flex:none}
+.flg.ring{background:none}.ring svg{width:38px;height:38px}.ring circle{fill:none;stroke:var(--line);stroke-width:3.5}.ring circle.on{stroke:var(--okv);stroke-linecap:round}.ring text{fill:var(--text);font:700 var(--t15) var(--fd)}.ring text.z{fill:var(--mute)}
 .item .t{flex:1;min-width:0}
 .item .t b{display:block;font-weight:600;font-size:var(--t15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .t small{display:block;color:var(--mute);font-size:var(--t13);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
