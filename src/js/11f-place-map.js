@@ -80,8 +80,8 @@ function sheetBack() {
   LOW = true;
   LWFROM = false;
   document.body.classList.remove("shopen");
-  sheetOut();
-  lowShow(true);
+  lowShow(!growOk());
+  sheetToLow();
 }
 const starSvg =
   '<svg class="stt" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
@@ -130,7 +130,7 @@ function lowDraw() {
     c.id = "lowc";
     c.innerHTML = `<button type="button" class="lwh"><i class="lwg"></i><span class="lwt"></span><span class="lwz"></span><svg class="ic lwv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="lwb"></div><div class="lwq"></div>`;
     $("mapwrap").append(c);
-    c.querySelector(".lwh").onclick = () => (lowDrag.on ? 0 : lowFull());
+    c.querySelector(".lwh").onclick = () => (lowDrag.on ? 0 : lowGrow());
     c.querySelector(".lwb").onclick = e => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -251,32 +251,119 @@ function lowAskBind(c) {
   box.addEventListener("change", e => e.target.value && setY(e.target.value));
 }
 const CHK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-/* przeciągnięcie: w górę pełny widok, w dół zamknięcie; zwykłe stuknięcie w nagłówek też otwiera */
+/* niska karta rośnie w pełną: pełna zaczyna w miejscu niskiej, jedzie za palcem 1:1 i przenika się z nią; po puszczeniu decyduje prędkość albo połowa drogi.
+   Komputer i „ogranicz ruch”: pełna otwiera się od razu */
+let GROW = null;
+const growOk = () => !document.body.classList.contains("wide") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function growStart() {
+  const c = $("lowc"),
+    top = c.getBoundingClientRect().top,
+    sh = $("sheet"),
+    bg = $("sheetbg");
+  c.style.transform = "";
+  c.classList.remove("in");
+  lowFull();
+  c.style.display = "block"; // zostaje pod spodem na czas ruchu
+  sh.classList.remove("open");
+  sh.style.animation = bg.style.animation = "none";
+  GROW = { c, sh, bg, from: Math.max(1, top - sh.getBoundingClientRect().top) };
+  growSet(0);
+}
+function growSet(p) {
+  const { sh, bg, from } = GROW;
+  sh.style.transform = `translateY(${from * (1 - p)}px)`;
+  sh.style.opacity = Math.min(1, p * 4);
+  bg.style.opacity = p;
+}
+function growEnd(open) {
+  if (!GROW) return;
+  const { c, sh, bg, from } = GROW;
+  GROW = null;
+  if (!open) return sheetBack(); // rozmyślony: z miejsca, w którym puścił palec, wraca do niskiej
+  sh.style.transition = "transform .26s cubic-bezier(.2,.8,.3,1), opacity .18s";
+  bg.style.transition = "opacity .26s";
+  sh.style.transform = `translateY(0)`;
+  sh.style.opacity = bg.style.opacity = "1";
+  setTimeout(() => {
+    if (!LOW) c.style.display = "none";
+    sheetClean();
+  }, 280);
+}
+function sheetClean() {
+  const sh = $("sheet"),
+    bg = $("sheetbg");
+  sh.style.transition = sh.style.transform = sh.style.opacity = sh.style.animation = "";
+  bg.style.transition = bg.style.opacity = bg.style.animation = "";
+}
+function lowGrow() {
+  if (!growOk()) return lowFull();
+  growStart();
+  requestAnimationFrame(() => requestAnimationFrame(() => growEnd(true)));
+}
+/* pełna karta zjeżdża w dół w miejsce niskiej (która jest już pod spodem) i się z nią przenika */
+function sheetToLow() {
+  const sh = $("sheet"),
+    bg = $("sheetbg"),
+    c = $("lowc");
+  if (sh.style.display !== "block" || !growOk() || !c.offsetParent) return sheetOut();
+  const now = new DOMMatrix(getComputedStyle(sh).transform).m42,
+    to = c.getBoundingClientRect().top - (sh.getBoundingClientRect().top - now);
+  sh.classList.remove("open");
+  sh.classList.add("out", "tolow");
+  bg.classList.add("tolow");
+  sh.style.animation = bg.style.animation = "none";
+  sh.style.transition = "transform .26s cubic-bezier(.3,.7,.3,1), opacity .18s .09s";
+  bg.style.transition = "opacity .24s";
+  requestAnimationFrame(() => {
+    sh.style.transform = `translateY(${to}px)`;
+    sh.style.opacity = bg.style.opacity = "0";
+  });
+  clearTimeout(closeSheet._t);
+  closeSheet._t = setTimeout(() => {
+    sh.style.display = bg.style.display = "none";
+    sh.classList.remove("out", "tolow");
+    bg.classList.remove("tolow");
+    sheetClean();
+  }, 290);
+}
+/* przeciągnięcie: w górę pełny widok za palcem, w dół zamknięcie; zwykłe stuknięcie w nagłówek też otwiera */
 function lowDrag(c) {
   let g = null;
   c.addEventListener("pointerdown", e => {
     lowDrag.on = false;
-    if (e.button || e.target.closest(".lwb,.lwq")) return;
-    g = { y: e.clientY, id: e.pointerId, d: 0 };
+    if (e.button || GROW || e.target.closest(".lwb,.lwq")) return;
+    g = { y: e.clientY, id: e.pointerId, d: 0, v: 0, t: e.timeStamp, ly: e.clientY, grow: false };
   });
   addEventListener("pointermove", e => {
     if (!g || e.pointerId !== g.id) return;
     g.d = e.clientY - g.y;
     if (Math.abs(g.d) < 8 && !lowDrag.on) return;
     lowDrag.on = true;
+    const dt = e.timeStamp - g.t;
+    if (dt > 8) {
+      g.v = (e.clientY - g.ly) / dt;
+      g.t = e.timeStamp;
+      g.ly = e.clientY;
+    }
+    if (!g.grow && g.d < 0 && growOk() && LOW) {
+      g.grow = true;
+      growStart();
+    }
+    if (g.grow) return GROW && growSet(Math.min(1, Math.max(0, -g.d / GROW.from)));
     c.classList.remove("in");
     c.style.transform = `translateY(${g.d < 0 ? g.d * 0.5 : g.d}px)`;
   });
   const end = e => {
     if (!g || e.pointerId !== g.id) return;
-    const d = g.d;
+    const { d, v, grow } = g;
     g = null;
     if (!lowDrag.on) return;
     setTimeout(() => (lowDrag.on = false), 60);
-    c.style.transform = "";
-    if (e.type === "pointercancel" || !LOW) return;
+    if (grow) return GROW && growEnd(e.type !== "pointercancel" && (v < -0.35 || (-d > GROW.from / 2 && v < 0.35)));
+    if (e.type === "pointercancel" || !LOW) return void (c.style.transform = "");
     if (d < -36) lowFull();
     else if (d > 44) closeSheet();
+    else c.style.transform = "";
   };
   addEventListener("pointerup", end);
   addEventListener("pointercancel", end);

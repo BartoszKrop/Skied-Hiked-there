@@ -54,7 +54,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | Gdzie | Co | Po co |
 |---|---|---|
 | Ekran startowy | trwa tyle, ile ładowanie (najmniej 0,3 s); potem na telefonie niebo gaśnie, a góry trybu wjeżdżają pod nagłówek i stają się pasmami za liczbami | nie każe czekać, łączy start z aplikacją |
-| Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; przeciągnięcie w górę lub stuknięcie otwiera całość, w dół zamyka |
+| Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; niska karta rośnie za palcem w pełną (można się rozmyślić w połowie), „wstecz” i przeciągnięcie w dół składają ją z powrotem |
 | Karta miejsca | wjeżdża od dołu na cały ekran, zjeżdża przy zamykaniu (na komputerze panel z lewej); u góry prawdziwa mapa z trasami albo punktami; „wstecz” wraca do niskiej karty | wiadomo, skąd przyszła i jak ją zamknąć |
 | Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
 | „Byłem” | pierścień, iskry/konfetti, puls na mapie, licznik „podskakuje” | mała nagroda i potwierdzenie |

@@ -29,7 +29,9 @@ function openSheet1(id) {
   bg.style.display = "block";
   const sh = $("sheet");
   const was = sh.style.display === "block" && !sh.classList.contains("out");
-  sh.classList.remove("out");
+  sh.classList.remove("out", "tolow");
+  bg.classList.remove("tolow");
+  sheetClean();
   sh.style.display = "block";
   if (was) {
     sh.scrollTop = 0;
@@ -1950,6 +1952,7 @@ function sheetSwipe() {
     reset = () => {
       sh.style.transition = sh.style.transform = sh.style.opacity = sh.style.animation = "";
     },
+    toLow = () => LWFROM && $("lowc") && $("v-mapa").classList.contains("on") && growOk(),
     neighbour = dir => {
       const r = TRV && byId[TRV.id];
       if (!r) return null;
@@ -1994,6 +1997,20 @@ function sheetSwipe() {
       if (g.axis === "y") {
         g.d = Math.max(0, dy);
         move(`translateY(${g.d}px)`);
+        if (toLow()) {
+          const c = $("lowc");
+          if (c.style.display === "none") {
+            LOWH = TRV && LOWH !== null ? TRV.i : LOWH;
+            lowDraw();
+            c.style.display = "block";
+            c.classList.remove("in");
+            c.style.transform = "";
+          }
+          const q = Math.min(1, g.d / Math.max(1, c.getBoundingClientRect().top));
+          sh.style.opacity = 1 - Math.max(0, q - 0.55) * 1.4;
+          $("sheetbg").style.animation = "none";
+          $("sheetbg").style.opacity = 1 - q;
+        }
       } else {
         g.d = dx;
         move(`translateX(${neighbour(dx < 0 ? 1 : -1) == null ? dx * 0.15 : dx * 0.6}px)`);
@@ -2007,6 +2024,17 @@ function sheetSwipe() {
       fast = Math.abs(d) / Math.max(1, e.timeStamp - g.t) > 0.5 && Math.abs(d) > 30,
       go = e.type === "touchend" && (fast || Math.abs(d) > (axis === "y" ? 110 : 80));
     g = null;
+    if (axis === "y" && toLow()) {
+      if (go) return sheetBack(); // zjeżdża z tego miejsca w niską kartę
+      move("", 200);
+      $("sheetbg").style.transition = "opacity .2s";
+      sh.style.opacity = $("sheetbg").style.opacity = "1";
+      return void setTimeout(() => {
+        if (!LOW) $("lowc").style.display = "none";
+        reset();
+        sheetClean();
+      }, 210);
+    }
     if (go && axis === "y") {
       move("translateY(100%)", still() ? 0 : 180);
       setTimeout(
