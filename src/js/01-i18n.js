@@ -27,6 +27,8 @@ const I18P = [
 I18P.push(["najwyżej: ", "highest: ", "am höchsten: "], ["największy: ", "biggest: ", "größtes: "], ["najczęściej: ", "most often: ", "am häufigsten: "]);
 /* zdania z wstawką w środku: [wzór, en, de, it]; $1 = wstawka */
 const I18R = [
+  [/^1 rzecz do ustalenia$/, "1 thing to sort out", "1 offener Punkt", "1 cosa da definire"],
+  [/^(\d+) rzeczy do ustalenia$/, "$1 things to sort out", "$1 offene Punkte", "$1 cose da definire"],
   [/^Zdejmij: (.+) → (\d+)$/, "Remove: $1 → $2", "Entfernen: $1 → $2", "Rimuovi: $1 → $2"],
   [/^ostatnio (\d{4})$/, "last $1", "zuletzt $1", "ultima $1"],
   [/^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień) (\d{4})$/, "$1 $2", "$1 $2", "$1 $2"],

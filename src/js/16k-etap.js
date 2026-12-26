@@ -34,6 +34,14 @@ const goalDone = (t, g) => {
 /* wiersz zadania: ikona, co, szczegół i jeden przycisk; zrobione = ptaszek zamiast przycisku */
 const stRow = (ic, a, b, act, lab, ok) =>
   `<div class="tgw${ok ? " ok" : ""}"><span class="tgi">${ok ? IC.check : IC[ic]}</span><span class="tgx"><b>${a}</b>${b ? `<small>${b}</small>` : ""}</span>${act ? `<button type="button" class="btn sm" data-st="${act}">${tr(lab)}</button>` : ""}</div>`;
+/* czy lista „do ustalenia” tego wyjazdu jest rozwinięta (pamięć tej przeglądarki) */
+const tgOpen = id => {
+  try {
+    return localStorage.getItem("skibeen.tgp." + id) === "1";
+  } catch (e) {
+    return false;
+  }
+};
 /* s = { my: moje saldo, n: liczba osób w moich przelewach, dm: kwota, me, shared } z renderTrips */
 function stageHtml(t, s) {
   const g = tripStage(t);
@@ -48,10 +56,9 @@ function stageHtml(t, s) {
       done = pk ? pk.items.filter(i => i.ok).length : 0,
       D = tripDays(t),
       free = W ? 0 : Array.from({ length: D }, (_, k) => k + 1).filter(d => !t.items.some(i => i.day === d) && !(t.dn[d] || "").trim()).length;
-    return box(
-      "Zostało do ustalenia",
-      (W && !tripBase(t) ? stRow("mtn", tr("Ośrodek"), tr("jeszcze nie wybrany"), "base", "Wybierz") : "") +
-        (pr.length
+    const rows = [
+        W && !tripBase(t) ? stRow("mtn", tr("Ośrodek"), tr("jeszcze nie wybrany"), "base", "Wybierz") : "",
+        pr.length
           ? stRow(
               "chat",
               tr("Propozycje"),
@@ -59,12 +66,17 @@ function stageHtml(t, s) {
               "props",
               s.shared && mine ? "Zagłosuj" : "Zobacz"
             )
-          : "") +
-        (free ? stRow(W ? "mtn" : "foot", tr("Dni bez planu"), free + " " + tr("z") + " " + D, "", "") : "") +
-        (pk ? stRow("pack", tr("Pakowanie"), done + " " + tr("z") + " " + pk.items.length, "pack:" + pk.id, "Lista") : "") +
-        (left ? stRow("cart", tr("Do kupienia"), packN(left), "shop", "Lista") : "") +
-        offRow(t)
-    );
+          : "",
+        free ? stRow(W ? "mtn" : "foot", tr("Dni bez planu"), free + " " + tr("z") + " " + D, "", "") : "",
+        pk ? stRow("pack", tr("Pakowanie"), done + " " + tr("z") + " " + pk.items.length, "pack:" + pk.id, "Lista") : "",
+        left ? stRow("cart", tr("Do kupienia"), packN(left), "shop", "Lista") : ""
+      ].filter(Boolean),
+      off = offRow(t),
+      n = rows.length;
+    if (!n) return off ? `<section class="tgb">${off}</section>` : "";
+    /* wszystko w jednym wierszu z liczbą; rozwinięcie pamiętane na wyjazd */
+    const open = tgOpen(t.id);
+    return `<section class="tgb tgp"><button type="button" class="aci tgpb" data-st="tgp" aria-expanded="${open}">${IC.flag}<span><b>${tr(n + " " + plur(n, "rzecz", "rzeczy", "rzeczy") + " do ustalenia")}</b></span>${IC.chev}</button><div class="tgpl"${open ? "" : " hidden"}>${rows.join("")}${off}</div></section>`;
   }
   if (g === "d") {
     const d = Math.round((new Date(isoDay(new Date())) - new Date(t.from)) / 864e5) + 1,
@@ -115,7 +127,15 @@ function stageBind(t, box, rr) {
     b =>
       (b.onclick = () => {
         const [k, x] = b.dataset.st.split(":");
-        if (k === "base") $("tbase") && $("tbase").click();
+        if (k === "tgp") {
+          const l = box.querySelector(".tgpl"),
+            on = l.hidden;
+          l.hidden = !on;
+          b.setAttribute("aria-expanded", on);
+          try {
+            localStorage.setItem("skibeen.tgp." + t.id, on ? "1" : "");
+          } catch (e) {}
+        } else if (k === "base") $("tbase") && $("tbase").click();
         else if (k === "props") box.querySelector(".pday.t0").scrollIntoView({ behavior: "smooth", block: "center" });
         else if (k === "pack") {
           packOpen = x;

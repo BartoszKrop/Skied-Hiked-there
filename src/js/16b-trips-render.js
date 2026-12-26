@@ -41,6 +41,22 @@ const forRead = (root, ppl) => {
 };
 const swapRow = {}; /* ostatnia podpowiedź zamiany dni (html) na wyjazd: przebudowa widoku nie mruga i nie skacze */
 let tnOpen = ""; /* dzień („id|nr”), w którym latem pokazujemy puste pole notatki */
+/* nagłówek planu w jednym wierszu: zimą ośrodek (stuknięcie nazwy otwiera kartę, „Zmień” obok liczb), po prawej 3D i obraz; latem „Plan w 3D” */
+function tripHead(t, W, base, rb) {
+  const gl = window.WebGL2RenderingContext && (W ? base : trip3dL(t).length),
+    img =
+      gl && trip3dOne(t) ? `<button type="button" class="t3i" id="t3i" aria-label="${tr("Obraz 9:16")}" title="${tr("Obraz 9:16")}">${IC.img}</button>` : "",
+    d3 = gl ? `<button type="button" class="t3i t3d" id="t3d" aria-label="${tr(W ? "Zobacz ośrodek w 3D" : "Zobacz plan w 3D")}">3D</button>` : "";
+  if (!W)
+    return gl
+      ? `<div class="tpr ts"><span class="tgi">${IC.mtn}</span><button type="button" class="tprb tp3" id="t3dn"><b>${tr("Zobacz plan w 3D")}</b></button>${img}${d3}</div>`
+      : "";
+  if (!base) return `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`;
+  const facts = [base.k ? tr(Math.round(base.k) + " km tras") : "", base.e ? tr("do " + base.e + " m") : "", rb && rb.n ? `★ <b>${fmtAvg(rb.a)}</b>` : ""]
+    .filter(Boolean)
+    .join(" · ");
+  return `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div><span>${facts}</span><button type="button" class="plnk" id="tbase">Zmień</button></div></div>${img}${d3}</div>`;
+}
 function renderTrips() {
   const box = $("trips");
   if (!box) return;
@@ -401,12 +417,7 @@ function renderTrips() {
         x => `<button type="button" role="tab" data-k="${x[0]}" class="${tripTab === x[0] ? "on" : ""}" aria-selected="${tripTab === x[0]}">${x[1]}</button>`
       )
       .join("")}</div>
-    <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${t.note ? `<button class="ptn" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button>` : ""}${W ? (base ? `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div>${tr(base.k + " km tras")}${base.e ? ", " + tr("do " + base.e + " m") : ""}</div>${rb && rb.n ? `<div class="tprs">★ <b>${fmtAvg(rb.a)}</b> (${rb.n})</div>` : ""}</div><button class="plnk" id="tbase">Zmień</button></div>` : `<button class="btn tprw" id="tbase">${IC.ski} <span>Wybierz ośrodek</span></button>`) : ""}
-    ${
-      window.WebGL2RenderingContext && (W ? base : trip3dL(t).length)
-        ? `<div class="t3r"><button type="button" class="btn t3d" id="t3d">${IC.mtn}${tr(W ? "Zobacz ośrodek w 3D" : "Zobacz plan w 3D")}</button>${trip3dOne(t) ? `<button type="button" class="btn t3i" id="t3i" aria-label="${tr("Obraz 9:16")}" title="${tr("Obraz 9:16")}">${IC.img}</button>` : ""}</div>`
-        : ""
-    }
+    <div class="tplan">${stageHtml(t, { my: myB, n: xfer.filter(isMy).length, dm, me: me || "ja", shared })}${tripHead(t, W, base, rb)}${t.note ? `<div class="ptn"><button type="button" class="ptnt" id="tnoteb" aria-label="Notatki">${IC.note}<span>${esc(t.note)}</span></button><button type="button" class="ptnm" hidden>więcej</button></div>` : ""}
     <div class="tswap">${navigator.onLine === false ? "" : swapRow[t.id] || ""}</div>
     <div class="pdays">${body}</div>
     ${propHtml}
@@ -503,6 +514,17 @@ function renderTrips() {
   tripArt(t, $("tpc"));
   odcFill(box);
   box.querySelectorAll(".tpro,.tprn").forEach(b => (b.onclick = () => openSheet(base.id)));
+  if ($("t3dn")) $("t3dn").onclick = () => $("t3d").click();
+  const ptm = box.querySelector(".ptnm");
+  if (ptm) {
+    const sp = box.querySelector(".ptnt span");
+    ptm.hidden = sp.scrollHeight <= sp.clientHeight + 2;
+    ptm.onclick = () => {
+      const on = !sp.classList.contains("all");
+      sp.classList.toggle("all", on);
+      ptm.textContent = tr(on ? "mniej" : "więcej");
+    };
+  }
   box.querySelectorAll(".pitb").forEach(
     b =>
       (b.onclick = () => {
