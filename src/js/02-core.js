@@ -1,5 +1,8 @@
 /* === rdzeń: ikony IC, drobne funkcje wspólne (norm, esc, $ i inne) === */
 const IC = {
+  fuel: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6"/><path d="M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
+  bed: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.8"/></svg>',
+  park: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16.5v-9h2.7a2.7 2.7 0 0 1 0 5.4H10"/></svg>',
   mtns: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.1 15.1c2.6-1.6 5.3-1.4 7.9.4 2.7 1.9 5.5 2 8.2.2"/></svg>',
   board:
     '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(38 12 12)"><rect x="8.2" y="1" width="7.6" height="22" rx="3.8"/><path d="M8.2 8.5h7.6M8.2 15.5h7.6"/></g></svg>',

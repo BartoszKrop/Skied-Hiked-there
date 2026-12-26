@@ -324,6 +324,45 @@ function openQuickVisit(pre, st0) {
     toast("Dodano: " + sel.n);
   };
 }
+/* szybki wydatek: kategoria wypełnia „Co”, stuknięcie w walutę przełącza, a wiersz „Płacisz Ty, na N osób” mówi, co jest w rozwinięciu */
+function qcWire(root, t, shared, me) {
+  const inp = $("qccu"),
+    btn = $("qccub"),
+    all = inp.dataset.all.split(",").filter(Boolean),
+    cur = () => (btn.textContent = CSYM[inp.value] || inp.value);
+  cur();
+  inp.addEventListener("change", cur);
+  btn.onclick = () => {
+    inp.value = all[(all.indexOf(inp.value) + 1) % all.length];
+    inp.dispatchEvent(new Event("change"));
+    $("qca").focus();
+  };
+  const w = $("qcw"),
+    mark = () => root.querySelectorAll(".qccat").forEach(b => b.setAttribute("aria-pressed", tr(b.dataset.c) === w.value));
+  root.querySelectorAll(".qccat").forEach(
+    b =>
+      (b.onclick = () => {
+        w.value = tr(b.dataset.c);
+        mark();
+        if (!$("qca").value) $("qca").focus();
+      })
+  );
+  w.addEventListener("input", mark);
+  mark();
+  if (!shared) return;
+  const d = root.querySelector(".qcsp"),
+    sum = () => {
+      const by = $("qcby").value,
+        blk = d.querySelector(".spblk"),
+        am = blk.querySelector(".spm .on").dataset.m === "am",
+        n = am ? 0 : blk.querySelectorAll(".spc:checked").length,
+        who = by === me ? "Płacisz Ty" : "Płaci @" + by;
+      $("qcsum").textContent = tr(am ? who + ", po kwotach" : who + ", na " + n + " " + plur(n, "osobę", "osoby", "osób"));
+    };
+  d.addEventListener("change", sum);
+  d.addEventListener("click", () => setTimeout(sum));
+  setTimeout(sum);
+}
 function openQuickCost(st) {
   const L = allTrips();
   if (!L.length) return;
@@ -355,20 +394,33 @@ function openQuickCost(st) {
   const cu0 = st.cu && allC(t).includes(st.cu) ? st.cu : lc && allC(t).includes(lc) ? lc : cur;
   const opts = (arr, f) => arr.map(f).join("");
   const multi = L.length > 1 && !st.shop /* rzecz z „Do kupienia” należy do tego wyjazdu */,
-    chips = ["Jedzenie", "Paliwo", "Nocleg", "Parking", t.mode === "w" ? "Karnet" : "Bilety", "Zakupy"];
-  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>${multi || st.shop ? "" : `<div class="sub">${esc(t.name || "Wyjazd")}</div>`}
-    ${rcptOn() ? `<button type="button" class="btn" id="rcbtn" style="width:100%;margin-bottom:10px">${IC.cam} Skanuj paragon</button><input type="file" id="rcfile" accept="image/*" hidden>` : ""}
-    <div class="fld"><label>Kwota</label><div class="qcrow"><input id="qca" class="lin qcbig" inputmode="decimal" placeholder="0" value="${esc(st.a || "")}"><select id="qccu" class="sel">${opts(allC(t), k => `<option value="${esc(k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div><div class="small qcconv" id="qcconv"></div></div>
-    <div class="fld"><label>Co</label><input id="qcw" class="lin" placeholder="Co (np. obiad)" maxlength="80" value="${esc(st.w || "")}"><div class="qcchips"${st.shop ? " hidden" : ""}>${chips.map(c => `<button type="button" class="qcc">${c}</button>`).join("")}</div></div>
+    ski = t.mode === "w",
+    chips = [
+      ["Jedzenie", IC.soup],
+      ["Paliwo", IC.fuel],
+      ["Nocleg", IC.bed],
+      ["Parking", IC.park],
+      [ski ? "Karnet" : "Bilety", IC.tag],
+      ["Zakupy", IC.cart]
+    ],
+    all = allC(t);
+  /* najpierw kwota; kategorie pod nią; płacący i podział w jednym zdaniu, rozwijanym */
+  ovBox().innerHTML = `<div class="card qcd" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>
+    <div class="qcamt"><input id="qca" class="qcbig" inputmode="decimal" placeholder="0" aria-label="Kwota" value="${esc(st.a || "")}"><button type="button" id="qccub" class="qccub" aria-label="${esc(tr("Waluta"))}" ${all.length > 1 ? "" : "disabled"}></button><input type="hidden" id="qccu" data-all="${esc(all.join(","))}" value="${esc(cu0)}"></div>
+    <div class="small qcconv" id="qcconv"></div>
+    <div class="qccats"${st.shop ? " hidden" : ""}>${chips.map(([c, ic]) => `<button type="button" class="qccat" data-c="${c}" aria-pressed="false">${ic}<span>${c}</span></button>`).join("")}</div>
+    <input id="qcw" class="lin qcw" placeholder="Co (np. obiad)" aria-label="Co" maxlength="80" value="${esc(st.w || "")}">
     ${multi ? `<div class="fld"><label>Wyjazd</label><select id="qct" class="sel">${opts(L, x => `<option value="${esc(x.id)}" ${x.id === t.id ? "selected" : ""}>${esc((x.name || "Wyjazd") + (tripRange(x) ? " · " + tripRange(x) : ""))}</option>`)}</select></div>` : ""}
     ${
       shared
-        ? `<div class="fld"><label>KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
-    <div id="rclist"></div>
-    ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}`
-        : `<div id="rclist"></div>`
+        ? `<details class="qcsp"><summary><span id="qcsum"></span>${IC.chev}</summary><div class="fld"><label>KTO ZAPŁACIŁ</label><select id="qcby" class="sel">${opts(ppl, p => `<option value="${esc(p)}" ${p === (st.by || me) ? "selected" : ""}>@${esc(p)}${p === me ? " (ja)" : ""}</option>`)}</select></div>
+    ${splitBlock("qc", ppl, p => (st.sp ? st.sp.includes(p) : t.rsvp[p] !== "n"), "Dzielimy na:")}</details>`
+        : ""
     }
+    <div id="rclist"></div>
+    ${rcptOn() ? `<button type="button" class="btn qcscan" id="rcbtn">${IC.cam} Skanuj paragon</button><input type="file" id="rcfile" accept="image/*" hidden>` : ""}
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn${st.shop ? "" : " okc"}" id="qcx" style="flex:1">${st.shop ? "Pomiń" : "Anuluj"}</button><button class="btn pri" id="qcadd" style="flex:2">Dodaj wydatek</button></div></div>`;
+  qcWire(ovBox(), t, shared, me);
   const cur_ = () => ({
     w: $("qcw").value,
     a: $("qca").value,
@@ -391,14 +443,6 @@ function openQuickCost(st) {
     $("qca").addEventListener("input", conv);
     $("qccu").addEventListener("change", conv);
     conv();
-    ovBox()
-      .querySelectorAll(".qcc")
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            $("qcw").value = b.textContent;
-          })
-      );
     $("qcw").addEventListener("keydown", e => {
       if (e.key === "Enter") {
         e.preventDefault();

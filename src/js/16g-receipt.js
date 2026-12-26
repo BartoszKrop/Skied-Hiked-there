@@ -185,9 +185,8 @@ function rcptWire(root, ppl) {
     $("qca").value = String(d.total).replace(".", ",");
     if (d.shop) $("qcw").value = d.shop;
     const sel = $("qccu"),
-      cu = d.currency && cNorm(d.currency),
-      opt = cu && [...sel.options].find(o => o.value === cu);
-    if (opt) sel.value = cu;
+      cu = d.currency && cNorm(d.currency);
+    if (cu && sel.dataset.all.split(",").includes(cu)) sel.value = cu;
     else if (cu) toast("Sprawdź walutę");
     $("qca").dispatchEvent(new Event("input", { bubbles: true }));
     sel.dispatchEvent(new Event("change"));
