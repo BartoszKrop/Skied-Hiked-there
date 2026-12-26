@@ -197,6 +197,31 @@ async function shareLink(title, text, url) {
     prompt("Skopiuj link:", url);
   }
 }
+/* klawiatura ekranowa: --vvh = widoczna wysokość, --kb = ile zasłania od dołu; html.kbon: okna kończą się nad nią, a aktywne pole przewija się do widoku */
+function vvSync(v = window.visualViewport) {
+  if (!v) return;
+  const r = document.documentElement,
+    zoom = v.scale > 1.02,
+    kb = zoom ? 0 : Math.round(window.innerHeight - v.height - v.offsetTop),
+    on = kb > 80,
+    was = vvSync._k || 0;
+  vvSync._k = on ? kb : 0;
+  r.classList.toggle("kbon", on);
+  r.style.setProperty("--vvh", Math.round(v.height) + "px");
+  r.style.setProperty("--vvt", Math.round(v.offsetTop) + "px");
+  r.style.setProperty("--kb", (on ? kb : 0) + "px");
+  if (on && kb !== was) vvShow();
+}
+function vvShow() {
+  const e = document.activeElement;
+  if (e && e.matches("input:not([type=checkbox],[type=radio],[type=file],[type=button],[type=range]),textarea") && e.closest("#acctov,#appdlg"))
+    e.scrollIntoView({ block: "nearest" });
+}
+if (window.visualViewport) {
+  for (const n of ["resize", "scroll"]) window.visualViewport.addEventListener(n, () => vvSync());
+  document.addEventListener("focusin", () => setTimeout(vvShow, 320));
+  document.addEventListener("focusout", () => setTimeout(vvSync, 320));
+}
 function dlgBox(msg, btns) {
   return new Promise(res => {
     const old = $("appdlg");
