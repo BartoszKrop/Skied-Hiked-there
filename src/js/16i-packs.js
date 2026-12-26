@@ -148,8 +148,16 @@ function packOne(box, p) {
   box.querySelectorAll(".pkdl").forEach(
     b =>
       (b.onclick = () => {
-        p.items = p.items.filter(z => z.id !== b.dataset.id);
+        const i = p.items.findIndex(z => z.id === b.dataset.id),
+          x = p.items[i];
+        if (!x) return;
+        p.items = p.items.filter(z => z !== x);
         save();
+        toastUndo(tr("Usunięto") + ": " + x.n, () => {
+          if (p.items.some(z => z.id === x.id)) return;
+          p.items.splice(i, 0, x); // z powrotem na to samo miejsce
+          save();
+        });
       })
   );
   if ($("pkreset"))
