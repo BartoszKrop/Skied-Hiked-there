@@ -83,6 +83,22 @@ $("sheetbg").addEventListener("click", closeSheet);
 function emptyMapTap() {
   if (curId && (LOW || document.body.classList.contains("wide"))) closeSheet();
 } // klik w puste miejsce mapy zamyka niską kartę, a w trybie szerokim też pełną
+/* zapamiętuje to, co zaraz zniknie przy zdejmowaniu „Byłem”, i daje „Cofnij” (przywraca bez „Planuję”) */
+function hikeUndo(id, idx, v, keys) {
+  const old = [].concat(idx).flatMap(i => keys.filter(k => v[k] && v[k][i] !== undefined).map(k => [k, i, v[k][i]]));
+  undoBar("Odznaczono", () => {
+    const e = sVisits[id] || (sVisits[id] = newEntry("v"));
+    e.s = "v";
+    old.forEach(([k, i, x]) => {
+      (e[k] = e[k] || {})[i] = x;
+      if (k === "done" && e.hp) delete e.hp[i];
+    });
+    scheduleSave();
+    renderAll();
+    if (curId === id) renderSheet();
+    if (MEP) mePanel();
+  });
+}
 function toggleHike(i) {
   if (!visits[curId]) visits[curId] = newEntry("v");
   const v = visits[curId];
@@ -90,6 +106,7 @@ function toggleHike(i) {
   v.hr = v.hr || {};
   v.hp = v.hp || {};
   if (v.done[i]) {
+    hikeUndo(curId, i, v, ["done", "hr", "hd"]);
     delete v.done[i];
     delete v.hr[i];
     if (v.hd) delete v.hd[i];
@@ -113,6 +130,7 @@ async function togglePlanHike(i) {
   else {
     v.hp[i] = 1;
     if (v.done[i]) {
+      hikeUndo(id, i, v, ["done", "hr", "hn", "hd"]);
       delete v.done[i];
       if (v.hr) delete v.hr[i];
       if (v.hn) delete v.hn[i];
@@ -181,6 +199,12 @@ function stageApply(el, mode) {
   const v = visits[curId];
   v.hr = v.hr || {};
   v.hp = v.hp || {};
+  if (mode !== "v" && mode !== "p") {
+    const gone = L.slice(a, b + 1)
+      .map(x => x.i)
+      .filter(i => v.done[i]);
+    if (gone.length) hikeUndo(curId, gone, v, ["done", "hr", "hd"]);
+  }
   L.slice(a, b + 1).forEach(x => {
     if (mode === "v") {
       v.done[x.i] = 1;
@@ -1288,14 +1312,17 @@ function trvHead(r, v, i) {
 <div class="trvpl">${pills}${sunPill}</div>${extra ? `<div class="trvx">${extra}</div>` : ""}</div>`;
 }
 /* zachód jako mały znacznik: ikona w stylu pozostałych + godzina */
-function sunTag(lat, lon, cls, bare) {
-  const t = sunset(lat, lon);
+function sunTag(lat, lon, cls, bare, h) {
+  const t = sunset(lat, lon),
+    go = h && MODE === "s" ? startBy(h, lat, lon) : null;
+  if (go && !go.at) return `<span class="${cls} go short">${IC.warn}<span>${esc(tr("Dziś dzień jest za krótki na tę trasę"))}</span></span>`;
+  const label = go ? `<span>${esc(tr("Wyjdź najpóźniej o"))} ${go.at}, ${esc(tr("zachód o"))} ${t}</span>` : (bare ? "" : esc(tr("Zachód")) + " ") + t;
   return t
-    ? `<span class="${cls}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${bare ? "" : esc(tr("Zachód")) + " "}${t}</span>`
+    ? `<span class="${cls}${go ? " go" : ""}" title="${esc(tr("zachód słońca dzisiaj"))}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5 12 10l2.5-2.5M4.5 14.5 6 15.5M19.5 14.5 18 15.5"/></svg>${label}</span>`
     : "";
 }
 /* godzina zachodu słońca (równanie NOAA, liczone w telefonie). Godzina zawsze według zegara telefonu (decyzja właściciela) */
-function sunset(lat, lon, now = new Date()) {
+function sunTimes(lat, lon, now = new Date()) {
   const R = Math.PI / 180,
     n = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12) / 864e5 - 10957.5),
     J = n - lon / 360,
@@ -1305,9 +1332,26 @@ function sunset(lat, lon, now = new Date()) {
     transit = J + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R),
     d = Math.asin(Math.sin(L * R) * Math.sin(23.4397 * R)),
     w = (Math.sin(-0.833 * R) - Math.sin(lat * R) * Math.sin(d)) / (Math.cos(lat * R) * Math.cos(d));
-  if (Math.abs(w) > 1) return "";
-  const t = new Date((transit + Math.acos(w) / R / 360 + 10957.5) * 864e5);
-  return t.getHours() + ":" + String(t.getMinutes()).padStart(2, "0");
+  if (Math.abs(w) > 1) return null;
+  const at = k => new Date((transit + (k * Math.acos(w)) / R / 360 + 10957.5) * 864e5);
+  return { rise: at(-1), set: at(1) };
+}
+const hm = d => d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+function sunset(lat, lon, now = new Date()) {
+  const s = sunTimes(lat, lon, now);
+  return s ? hm(s.set) : "";
+}
+/* o której najpóźniej wyjść: zachód − górna granica czasu szlaku − 30 min, w dół do kwadransa; `at` null = przed wschodem.
+   Bez czasu, przy czasie w dniach i przy trasie w jedną stronę / z wjazdem zwraca null */
+function startBy(h, lat, lon, now = new Date()) {
+  const t = String(h.t || "").replace(/(\d+):(\d+)/g, (_, a, b) => (+a + b / 60).toFixed(2)),
+    s = sunTimes(lat, lon, now);
+  if (!s || /dni|dzień|tyg|tydz|etap|wjazd|w górę|w jedną stronę/i.test(t)) return null;
+  const hrs = t.split("+").reduce((q, x) => q + hkHours(x), 0);
+  if (!hrs) return null;
+  const at = new Date(s.set - (hrs + 0.5) * 36e5);
+  at.setMinutes(Math.floor(at.getMinutes() / 15) * 15, 0, 0);
+  return { at: at < s.rise ? null : hm(at), set: hm(s.set) };
 }
 /* po wyrenderowaniu strony szlaku: zębatka opcji przechodzi do górnego paska (obok licznika) */
 function trvFix() {

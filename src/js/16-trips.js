@@ -27,7 +27,10 @@ const shData = t => ({
   cover: t.cover || null,
   ar: t.ar ? 1 : 0,
   mode: t.mode === "w" ? "w" : "s",
-  base: t.base || ""
+  base: t.base || "",
+  closed: t.closed || 0,
+  fv: t.fv || {},
+  finBy: t.finBy || {}
 });
 const shNorm = r => {
   const d = r.data || {},
@@ -61,10 +64,26 @@ const shNorm = r => {
       cover: d.cover || null,
       ar: d.ar ? 1 : 0,
       mode: d.mode === "w" ? "w" : "s",
-      base: d.base || ""
+      base: d.base || "",
+      closed: d.closed || 0,
+      fv: d.fv || {},
+      finBy: d.finBy || {}
     };
   t._snap = JSON.stringify(shData(t));
   return t;
+};
+/* zgody fv obu (różnych) osób po scaleniu: komplet zamyka wyjazd, choć żaden telefon nie widział wcześniej obu */
+const tripAgree = t => {
+  if (!t.closed && t.fv && tripPeople(t).every(p => t.fv[String(p).toLowerCase()])) t.closed = Date.now();
+};
+/* moje niewysłane zmiany + to, co w międzyczasie zapisali inni (trzy strony: ostatnio widziane, moje, serwerowe) */
+const tripMerge = (t, n) => {
+  if (n._snap === t._snap) return false;
+  const fv = JSON.stringify(n.fv);
+  Object.assign(t, merge3(JSON.parse(t._snap), JSON.parse(JSON.stringify(shData(t))), JSON.parse(n._snap)));
+  t._snap = n._snap;
+  if (JSON.stringify(t.fv) !== fv || Object.keys(n.fv).length) tripAgree(t);
+  return true;
 };
 async function loadShared(force) {
   if (!SBC || !store.sb || !store.authed || RO || shBusy) return;
@@ -81,10 +100,8 @@ async function loadShared(force) {
       if (!o) return n;
       if (JSON.stringify(shData(o)) !== o._snap) {
         /* ktoś zmienił wyjazd, gdy moje zmiany czekały na wysłanie: scal, zamiast nadpisać */
-        if (n._snap !== o._snap) {
-          Object.assign(o, merge3(JSON.parse(o._snap), JSON.parse(JSON.stringify(shData(o))), JSON.parse(n._snap)));
-          o._snap = n._snap;
-        }
+        tripMerge(o, n);
+        o._upd = n._upd;
         saveSharedSoon();
         o.members = n.members;
         o.invite = n.invite;
@@ -116,16 +133,29 @@ function saveSharedSoon() {
   acctKeep();
   shTimer = setTimeout(async () => {
     if (store.mode === "sb" && !SY.att) return; // bez zasięgu: zmiany w kopii, wyśle je loadShared po połączeniu
+    let merged = false;
     for (const t of SHT) {
-      const js = JSON.stringify(shData(t));
-      if (js === t._snap) continue;
+      if (JSON.stringify(shData(t)) === t._snap) continue;
       try {
-        const r = await store.sb
+        /* przed zapisem czytamy wiersz i scalamy; zapis tylko, gdy od odczytu nikt go nie zmienił (updated_at) */
+        const g = await store.sb.from("shared_trips").select("*").eq("id", t.id);
+        if (g && g.error) throw g.error;
+        const row = g.data && g.data[0];
+        if (row && tripMerge(t, shNorm(row))) merged = true;
+        const js = JSON.stringify(shData(t));
+        let q = store.sb
           .from("shared_trips")
           .update({ data: Object.assign(shData(t), { ed: meName() }) })
           .eq("id", t.id);
+        if (row && row.updated_at) q = q.eq("updated_at", row.updated_at);
+        const r = await q.select("updated_at");
         if (r && r.error) throw r.error;
+        if (row && r.data && !r.data.length) {
+          saveSharedSoon();
+          continue;
+        }
         t._snap = js;
+        t._upd = (r.data && r.data[0] && r.data[0].updated_at) || t._upd;
         t.ed = meName();
         acctKeep();
         setSaveState("wyjazd zapisany ✓");
@@ -141,6 +171,10 @@ function saveSharedSoon() {
         }
         setTimeout(saveSharedSoon, 8000);
       }
+    }
+    if (merged) {
+      shPend = true;
+      loadShared(false);
     }
   }, 700);
 }

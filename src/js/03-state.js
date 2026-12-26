@@ -570,6 +570,18 @@ try {
   lgOff = new Set((localStorage.getItem("sht-lgoff") || "").split(",").filter(Boolean));
 } catch (e) {}
 let frMode = false;
+/* zimowy widok mapy „Śnieg”: zamiast kropek pigułki z cm; snowKind "d" = leży, "s" = spadnie w 7 dni */
+let snowMode = false,
+  snowKind = "d";
+const snowCm = id => {
+  const w = WXA["w:" + id];
+  if (!w) return null;
+  if (snowKind === "d") return w.d ?? null;
+  return w.s && w.s.length ? Math.round(w.s.reduce((q, x) => q + x, 0)) : null;
+};
+const SNOW_BG = ["#dcebff", "#8fbdf5", "#2f66c9"],
+  SNOW_FG = ["#14223f", "#14223f", "#ffffff"];
+const snowTier = n => (n < 50 ? 0 : n <= 100 ? 1 : 2);
 const frOff = new Set(),
   FRC = { A: "#b56bff", E: "#ff4fa3", B: "#e6f46a", C: "#22d3ee", D: "#ff6b4a" };
 /* wspólne dla miejsc i punktów: ja byłem / planuję, znajomi planują / byli.
@@ -617,6 +629,7 @@ function setFrMode(v) {
   }
   frMode = v;
   if (frMode) {
+    snowMode = false;
     showAll = false;
   }
   legSync();
@@ -632,6 +645,14 @@ function legSync() {
   });
   {
     const fm = frMode;
+    {
+      const lg = document.querySelector(".legend");
+      if (lg) lg.classList.toggle("sn", snowMode);
+      document.querySelectorAll(".legend [data-sk]").forEach(e => {
+        e.classList.toggle("on", e.dataset.sk === snowKind);
+        e.setAttribute("aria-pressed", String(e.dataset.sk === snowKind));
+      });
+    }
     {
       const lg = document.querySelector(".legend");
       if (lg) lg.classList.toggle("fm", !!fm);

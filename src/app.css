@@ -1989,11 +1989,11 @@ body.light .rtvbtns .rtvok{color:var(--white)}
 .plpus h2{position:relative;max-width:300px;margin:26px auto 0;font:800 var(--t30)/1.08 var(--fd);text-wrap:balance}
 .plpus:not(.dk)::before{content:"";position:absolute;z-index:1;inset:0 0 55%;background:linear-gradient(#46356f 40%,transparent)}.plpus:not(.dk) h2{z-index:1}
 .plpus .btn{position:absolute;z-index:1;left:16px;right:16px;bottom:16px;border:0;background:var(--white);color:#14223f}
-#tdelbar{position:fixed;z-index:390;left:12px;right:12px;bottom:calc(74px + var(--safe-b));max-width:460px;height:60px;margin:0 auto;display:flex;align-items:center;border-radius:var(--r3);overflow:hidden;background:#14223f;color:var(--white);box-shadow:0 12px 32px rgba(var(--rk),.35);animation:dpop .18s ease both}
+#tdelbar,#udbar{position:fixed;z-index:390;left:12px;right:12px;bottom:calc(74px + var(--safe-b));max-width:460px;height:60px;margin:0 auto;display:flex;align-items:center;border-radius:var(--r3);overflow:hidden;background:#14223f;color:var(--white);box-shadow:0 12px 32px rgba(var(--rk),.35);animation:dpop .18s ease both}
 .tdp{flex:none;align-self:stretch;width:92px;overflow:hidden}.tdp svg{filter:brightness(.6) saturate(.6)}.tdt{flex:1;padding-left:12px;font-size:var(--t15);font-weight:600}
-#tdelbar button{align-self:stretch;padding:0 18px;border:0;background:none;color:#ffd36b;font:700 var(--t15) var(--fb);cursor:pointer}
-#tdelbar i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#ffd36b;transform-origin:0 50%;animation:tdl 8s linear forwards}@keyframes tdl{to{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){#tdelbar,#tdelbar i{animation:none}}
+#tdelbar button,#udbar button{align-self:stretch;padding:0 18px;border:0;background:none;color:#ffd36b;font:700 var(--t15) var(--fb);cursor:pointer}
+#tdelbar i,#udbar i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#ffd36b;transform-origin:0 50%;animation:tdl 8s linear forwards}@keyframes tdl{to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){#tdelbar,#tdelbar i,#udbar,#udbar i{animation:none}}
 /* ===== nowy wyjazd: bilet (16j) ===== */
 #acctov>.card.okw.nwt{padding:0!important;overflow:visible;width:min(420px,94vw)}#acctov>.card.okw.nwt .okb{margin:0;height:118px;border-radius:15px 15px 0 0}
 .nwb{display:grid;gap:12px;padding:14px 18px 18px;border-bottom:1.5px dashed var(--line);position:relative}
@@ -2230,3 +2230,28 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 .rtvmap .rtpin.dim{pointer-events:none}.rtvmap .rtpin.dim i{width:9px;height:9px;border-width:1.5px;opacity:.55}
 .rtvmap .rtpin.on.st i{background:var(--mute);color:var(--bg2)}.rtvmap .rtpin.on.ok i{background:var(--ok);color:var(--bg2)}
 .rtvl{flex-wrap:wrap;gap:6px;overflow-x:hidden;overflow-y:auto;max-height:118px;margin-bottom:12px;padding-bottom:0}.rtvc{height:34px;max-width:100%;box-sizing:border-box;font-size:var(--t13);gap:6px;padding:0 11px 0 6px}.rtvc span{overflow:hidden;text-overflow:ellipsis}.rtvsh.open .rtvl{flex-wrap:nowrap}
+#udbar .tdt{flex:1;padding:0 16px;font-weight:700;font-size:var(--t15)}
+body:has(#tdelbar) #udbar{bottom:calc(142px + var(--safe-b))}
+.sunt.go{white-space:normal;text-align:left}
+.sunt.go .ic{flex:none}
+.sunt.short{color:var(--stp)}
+.tswap .pwarn{display:flex;align-items:center;gap:8px;margin:8px 0}
+.tswap .pwarn>span{flex:1;min-width:0}
+.tswap .pwarn .ic,.tswap .pwarn .btn{flex:none}
+/* widok „Śnieg”: kafelek obok lupki (tylko zimą) i legenda z przełącznikiem */
+body.summer #msnow{display:none}
+#msnow .ic{fill:none;stroke:currentColor}
+.mapchips2 #msnow{width:30px;min-width:30px;padding:0;justify-content:center}
+.legend .lgw{display:none}
+.legend.sn{flex-wrap:wrap}
+.legend.sn .lgn,.legend.sn .lgf{display:none!important}
+.legend.sn .lgw{display:inline-block}
+.legend button.lgw{border:1px solid var(--line);background:none;color:var(--mute);border-radius:var(--r1);padding:3px 8px;font:600 var(--t11) var(--fb);cursor:pointer}
+.legend button.lgw.on{color:var(--acctx);border-color:var(--accent)}
+.legend a.lgw{color:inherit;text-decoration:underline}
+.legend.sn{row-gap:8px;left:12px;right:12px;width:max-content;margin-right:auto}
+.legend.sn::before{content:"";order:1;width:100%;margin-bottom:-8px}
+.legend.sn button.lgw{order:0}
+.legend.sn .lgw:not(button){order:2}
+.legend .lgw i{width:8px;height:8px;border:1px solid #2f66c9}
+.mapchips2 #m3chip{min-width:30px;padding:0 6px}

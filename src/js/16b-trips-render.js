@@ -38,6 +38,7 @@ const forRead = (root, ppl) => {
   const L = [...root.querySelectorAll(".fch.pri")].map(b => b.dataset.p).filter(Boolean);
   return L.length && L.length < ppl.length ? L : undefined;
 };
+const swapRow = {}; /* ostatnia podpowiedź zamiany dni (html) na wyjazd: przebudowa widoku nie mruga i nie skacze */
 let tnOpen = ""; /* dzień („id|nr”), w którym latem pokazujemy puste pole notatki */
 function renderTrips() {
   const box = $("trips");
@@ -401,6 +402,7 @@ function renderTrips() {
         ? `<div class="t3r"><button type="button" class="btn t3d" id="t3d">${IC.mtn}${tr(W ? "Zobacz ośrodek w 3D" : "Zobacz plan w 3D")}</button>${trip3dOne(t) ? `<button type="button" class="btn t3i" id="t3i" aria-label="${tr("Obraz 9:16")}" title="${tr("Obraz 9:16")}">${IC.img}</button>` : ""}</div>`
         : ""
     }
+    <div class="tswap">${navigator.onLine === false ? "" : swapRow[t.id] || ""}</div>
     <div class="pdays">${body}</div>
     ${propHtml}
     </div></div><div class="tcol2"><div class="tc2a">${costsHtml}</div><div class="tc2b">${shopHtml}</div><div class="tkbar"><button type="button" class="btn pri" id="kadd">${IC.plus}${tr("Wydatek")}</button><button type="button" class="btn" id="kshop">${IC.cart}${tr("Do kupienia")}</button></div></div><div class="tacts">
@@ -436,6 +438,42 @@ function renderTrips() {
       if (Math.abs(sc.scrollTop - keep) > 2) sc.scrollTop = keep;
     });
   };
+  {
+    const row = box.querySelector(".tswap"),
+      wire = a => {
+        const b = row.querySelector("button");
+        if (!b || !a) return;
+        b.onclick = () => {
+          if (outForDay(t, a.a) || outForDay(t, a.b)) return rr(); // wyjścia mogły się doczytać po podpowiedzi
+          const swap = () => {
+            tripSwapDays(t, a.a, a.b);
+            swapRow[t.id] = "";
+            cmOpen.clear();
+            tripSave();
+            rr();
+          };
+          swap();
+          toastUndo("Zamieniono dni", swap);
+        };
+      };
+    if (row && !TOURDEMO)
+      tripSwapTip(t).then(a => {
+        if (!row.isConnected) return;
+        const html = a
+          ? `<div class="pwarn">${IC.warn}<span><b>${esc(dayName(a.a))}</b>: ${esc(tr(a.why))}. ${esc(tr("Trudniejszy szlak lepiej przenieść na"))} <b>${esc(dayName(a.b))}</b>.</span><button type="button" class="btn sm">${tr("Zamień dni")}</button></div>`
+          : "";
+        if (html !== swapRow[t.id] || !row.firstChild) {
+          const sc = $("v-wyjazdy"),
+            below = row.nextElementSibling,
+            y = below.getBoundingClientRect().top,
+            above = y < sc.getBoundingClientRect().top;
+          row.innerHTML = html;
+          if (above) sc.scrollTop += below.getBoundingClientRect().top - y;
+        }
+        swapRow[t.id] = html;
+        wire(a);
+      });
+  }
   {
     const fb = $("tfin");
     if (fb) fb.onclick = () => finishTrip(t);

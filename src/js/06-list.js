@@ -161,7 +161,7 @@ const fixWxOpts = m => {
   } else if (m !== "w" && so) so.remove();
 };
 async function wxAllLoad() {
-  const key = "sht-wxa3-" + MODE,
+  const key = "sht-wxa4-" + MODE,
     list = R.filter(r => r.y != null && r.x != null);
   try {
     const c = JSON.parse(localStorage.getItem(key) || "null");
@@ -172,12 +172,16 @@ async function wxAllLoad() {
   if (WXL) return WXL;
   const M = MODE;
   WXL = (async () => {
-    for (let i = 0; i < need.length; i += 50) {
-      const ch = need.slice(i, i + 50);
+    /* wysokość ośrodka jak w wxNow (śnieg na górze, nie w dolinie); zapytanie ma ją dla wszystkich albo dla żadnego */
+    const chunks = [];
+    [need.filter(r => r.e > 0), need.filter(r => !(r.e > 0))].forEach(L => {
+      for (let i = 0; i < L.length; i += 50) chunks.push(L.slice(i, i + 50));
+    });
+    for (const ch of chunks) {
       try {
         const j = await (
           await fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${ch.map(r => r.y.toFixed(3)).join(",")}&longitude=${ch.map(r => r.x.toFixed(3)).join(",")}&daily=precipitation_probability_max,snowfall_sum&hourly=snow_depth,cloud_cover&forecast_days=7&timezone=auto`
+            `https://api.open-meteo.com/v1/forecast?latitude=${ch.map(r => r.y.toFixed(3)).join(",")}&longitude=${ch.map(r => r.x.toFixed(3)).join(",")}${ch[0].e > 0 ? "&elevation=" + ch.map(r => Math.round(r.e)).join(",") : ""}&daily=precipitation_probability_max,snowfall_sum&hourly=snow_depth,cloud_cover&forecast_days=7&timezone=auto`
           )
         ).json();
         (Array.isArray(j) ? j : [j]).forEach((o, k) => {
@@ -216,7 +220,7 @@ async function wxAllLoad() {
       Object.keys(WXA).forEach(k => {
         if (k.startsWith(M + ":")) dd[k] = WXA[k];
       });
-      localStorage.setItem("sht-wxa3-" + M, JSON.stringify({ t: Date.now(), d: dd }));
+      localStorage.setItem("sht-wxa4-" + M, JSON.stringify({ t: Date.now(), d: dd }));
     } catch (e) {}
     if (need.some(r => !wxa(r.id))) WXFAIL = Date.now();
   })().finally(() => {

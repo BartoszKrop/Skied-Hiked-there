@@ -374,9 +374,15 @@ function vbHeavy(full) {
         sel = id === curId,
         fc = frMode ? frCat(id) : null,
         on = frMode ? !!fc : v || pl;
-      let show = frMode ? (!!fc && !frOff.has(fc) && (!fn || passF(d.r))) || sel : filmMode ? passF(d.r) || sel : fn ? passF(d.r) || sel : showAll || on || sel;
+      let show = frMode
+        ? (!!fc && !frOff.has(fc) && (!fn || passF(d.r))) || sel
+        : filmMode || snowMode
+          ? passF(d.r) || sel
+          : fn
+            ? passF(d.r) || sel
+            : showAll || on || sel;
       if (d.r.fo && !filmMode && !on && !sel) show = false;
-      if (show && !sel && lgOff.size && !frMode) {
+      if (show && !sel && lgOff.size && !frMode && !snowMode) {
         const cat = v ? "v" : pl ? "p" : "u";
         if (lgOff.has(cat)) show = false;
       }
@@ -385,6 +391,7 @@ function vbHeavy(full) {
       d._sel = sel;
       d._pulse = fc === "D";
       d._col = frMode ? (fc ? FRC[fc] : "#7aa8ff") : v ? "#38e0a0" : pl ? "#ffc65c" : "#7aa8ff";
+      d._snow = snowMode ? snowCm(id) : null;
       d._s = 0;
       if (MLON) return;
       d.c.style.display = show ? "" : "none";
@@ -432,6 +439,7 @@ function vbHeavy(full) {
       d._lab = false;
     }
   });
+  snowSvg(s, X0, X1, Y0, Y1);
   /* etykiety: bez nakładania się, ważniejsze pierwsze */
   const boxes = [];
   cand.sort((a, b) => (b.r.id === curId) - (a.r.id === curId) || marked(b.r.id) - marked(a.r.id) || (b.r.k || 0) - (a.r.k || 0));
@@ -453,6 +461,36 @@ function vbHeavy(full) {
       d._lab = true;
     }
   });
+}
+/* pigułki śniegu na starej mapie SVG: przy tłoku wygrywa większa liczba (wybrane miejsce zawsze) */
+let gSnow = null;
+function snowSvg(s, X0, X1, Y0, Y1) {
+  if (!gSnow) {
+    if (!snowMode) return;
+    gSnow = mk("g", { "pointer-events": "none" });
+    svg.append(gSnow);
+  }
+  gSnow.replaceChildren();
+  if (!snowMode) return;
+  const boxes = [];
+  dots
+    .filter(d => d._show && d._snow != null)
+    .sort((a, b) => b._sel - a._sel || b._snow - a._snow)
+    .forEach(d => {
+      const X = px(d.r.x) + (d._k || 0) * WW,
+        Y = py(d.r.y) + (d._ky || 0) * WH;
+      if (X < X0 || X > X1 || Y < Y0 || Y > Y1) return;
+      const txt = String(d._snow),
+        w = (txt.length * 7.5 + 12) / s,
+        h = 18 / s,
+        bx = [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2];
+      if (boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) return;
+      boxes.push(bx);
+      const t = snowTier(d._snow),
+        txtEl = mk("text", { x: X, y: Y + 4 / s, "text-anchor": "middle", "font-size": 12 / s, "font-weight": 700, fill: SNOW_FG[t] });
+      txtEl.textContent = txt;
+      gSnow.append(mk("rect", { x: bx[0], y: bx[1], width: w, height: h, rx: h / 2, fill: SNOW_BG[t], stroke: d._col, "stroke-width": 2 / s }), txtEl);
+    });
 }
 let LISTIDS = [];
 function fChips() {
@@ -521,7 +559,7 @@ function updateMapUI() {
   $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
   $("mfilt").classList.toggle("on", !!filtN());
   $("mall").textContent = tr(filtN() || (fStat !== "all" && fStat !== "mine") ? "Usuń filtry" : "Pokaż wszystkie");
-  $("mall").style.display = !showAll || lgOff.size || filtN() || fStat !== "all" ? "" : "none";
+  $("mall").style.display = (!showAll && !snowMode) || (lgOff.size && !snowMode) || filtN() || fStat !== "all" ? "" : "none";
 }
 let MFO = ""; // rozwinięty wiersz filtrów
 /* jedno okno dla mapy i listy: przyciski ustawiają ukryte pola `<select>` listy (06-list), więc oba miejsca zawsze pokazują to samo */
@@ -622,11 +660,8 @@ function openMapFilters() {
         : row(
             "view",
             "Widok mapy",
-            chips("fview", [
-              ["n", "Zwykły"],
-              ["f", "Znajomi"],
-              ["m", "Filmowy"]
-            ]) + `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
+            chips("fview", [["n", "Zwykły"], ["f", "Znajomi"], ["m", "Filmowy"], ...(W ? [["z", "Śnieg"]] : [])]) +
+              `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
           )
     }</div>
     <div class="mfgo"><button class="btn pri" id="mfok"></button></div></div>`;

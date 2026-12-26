@@ -73,6 +73,56 @@ async function tripWx(el, t, est) {
   const bad = !w.est && (w.c >= 95 || w.p >= 60 || w.w >= 50);
   el.innerHTML = `${WXI(w.c)} ${Math.round(w.lo)}–${Math.round(w.hi)}°C${w.est ? (w.mm != null ? " · opady " + w.mm + " mm" : "") : " · opady " + (w.p == null ? "?" : w.p) + "%"} · wiatr ${Math.round(w.w)} km/h${w.est ? " <span>(rok temu)</span>" : ""}${bad ? ` <span style="color:var(--warn)">${IC.warn} ${w.c >= 95 ? "ryzyko burzy" : w.p >= 60 ? "duże ryzyko opadów" : "silny wiatr"}</span>` : ""}`;
 }
+/* „Zamień dni”: trudniejszy szlak wypada w dzień ze złą prognozą, a łatwiejszy (do 40 km) w lepszy.
+   Tylko prawdziwa prognoza od dziś do 7 dni naprzód (próg jak w tripWx), bez dni z publicznym wyjściem */
+async function tripSwapTip(t) {
+  if (!t.from || t.mode === "w" || navigator.onLine === false) return null;
+  const rank = { łatwa: 1, średnia: 2, trudna: 3 },
+    today = dtNow().slice(0, 10),
+    last = dayISO(today, 8),
+    days = [];
+  for (let d = 1; d <= tripDays(t); d++) {
+    const iso = dayISO(t.from, d);
+    if (iso < today || iso > last || outForDay(t, d)) continue;
+    const L = (t.items || [])
+      .filter(i => i.day === d)
+      .map(tripHike)
+      .filter(x => x.r && x.r.y != null);
+    const top = L.filter(x => x.h && rank[x.h.d]).sort((a, b) => rank[b.h.d] - rank[a.h.d])[0];
+    if (!top) continue;
+    const w = await wxFor(+top.r.y, +top.r.x, iso);
+    if (!w || w.est) continue;
+    const why = w.c >= 95 ? "ryzyko burzy" : w.p >= 60 ? "duże ryzyko opadów" : w.w >= 50 ? "silny wiatr" : "";
+    days.push({ d, why, rank: rank[top.h.d], places: L.map(x => x.r) });
+  }
+  let best = null;
+  days
+    .filter(a => a.why)
+    .forEach(a =>
+      days
+        .filter(b => !b.why && a.rank > b.rank && a.places.every(p => b.places.every(q => km2(p, q) <= 40)))
+        .forEach(b => {
+          if (!best || a.rank - b.rank > best.gap) best = { a: a.d, b: b.d, why: a.why, gap: a.rank - b.rank };
+        })
+    );
+  return best;
+}
+/* wymienia dni celów i notatki (z autorami); drugie wywołanie cofa */
+function tripSwapDays(t, a, b) {
+  (t.items || []).forEach(i => {
+    if (i.day === a) i.day = b;
+    else if (i.day === b) i.day = a;
+  });
+  ["dn", "dnb"].forEach(k => {
+    const o = (t[k] = t[k] || {}),
+      x = o[a],
+      y = o[b];
+    delete o[a];
+    delete o[b];
+    if (y !== undefined) o[a] = y;
+    if (x !== undefined) o[b] = x;
+  });
+}
 /* ołówek na okładce: nazwa, daty, notatki, okładka */
 function openTripEdit(t) {
   const m = t.mode === "w" ? "w" : "s",

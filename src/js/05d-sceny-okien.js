@@ -142,6 +142,7 @@ function tripDelete(t) {
   b.setAttribute("role", "status");
   b.innerHTML = `<span class="tdp">${okSvg(m === "w" ? "wioska" : "tatry", { m, p: "n", W: 390, H: 220, seed: 7 })}</span><span class="tdt">${tr(own ? "Wyjazd usunięty" : "Opuszczono wyjazd")}</span><button type="button">${tr("Cofnij")}</button><i></i>`;
   document.body.append(b);
+  swipeAway(b, () => done()); // zsunięcie w dół = „nie cofam”
   const hide = () => {
       document.removeEventListener("visibilitychange", bg);
       clearTimeout(tm);
@@ -174,5 +175,22 @@ function tripDelete(t) {
     tripSave();
     renderTrips();
     updateFab();
+  };
+}
+
+/* pasek „Odznaczono · Cofnij” na 8 s (wygląd #tdelbar); zsunięcie w dół zamyka od razu */
+function undoBar(msg, fn) {
+  $("udbar") && $("udbar").remove();
+  clearTimeout(undoBar._t);
+  const b = document.createElement("div");
+  b.id = "udbar";
+  b.setAttribute("role", "status");
+  b.innerHTML = `<span class="tdt">${tr(msg)}</span><button type="button">${tr("Cofnij")}</button><i></i>`;
+  document.body.append(b);
+  swipeAway(b, () => b.remove());
+  undoBar._t = setTimeout(() => b.remove(), 8000);
+  b.querySelector("button").onclick = () => {
+    b.remove();
+    fn();
   };
 }

@@ -191,6 +191,7 @@ function mePanel() {
         v.done = v.done || {};
         if (v.done[i]) {
           if ((v.hr && v.hr[i]) || (v.hn && v.hn[i])) return toast(tr("Ten cel ma ocenę albo notatkę, odznaczysz go na jego stronie"));
+          hikeUndo(id, i, v, ["done", "hd"]);
           delete v.done[i];
           if (v.hd) delete v.hd[i];
         } else {

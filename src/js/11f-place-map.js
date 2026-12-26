@@ -295,13 +295,15 @@ async function statusTap(s) {
   if (has && !(await appConfirm("Odznaczyć? Twoje oceny, notatki i wizyty dla tego miejsca zostaną usunięte."))) return;
   if (!curId || visits[curId] !== v) return;
   const bk = JSON.parse(JSON.stringify(v)),
-    bid = curId;
+    bid = curId,
+    V = MODE === "w" ? "w" : "s";
   delete visits[curId];
   scheduleSave();
   renderAll();
   renderSheet();
-  toastUndo("Usunięto z mapy", () => {
-    visits[bid] = bk;
+  const hiked = Object.keys(bk.done || {}).length;
+  (hiked ? undoBar : toastUndo)(hiked ? "Odznaczono" : "Usunięto z mapy", () => {
+    (V === "w" ? wVisits : sVisits)[bid] = bk;
     scheduleSave();
     renderAll();
     if (curId === bid) renderSheet();
@@ -1103,7 +1105,7 @@ function trvCard(r, i) {
     ),
     lead = phLead(),
     o = hk.querySelector(".hkd"),
-    about = phAbout(o, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt")) : null),
+    about = phAbout(o, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt", false, h)) : null),
     sec = hk.querySelectorAll(".trvsec");
   if (o) o.className = "smdesc open";
   const hb = hk.querySelector(".hb"),

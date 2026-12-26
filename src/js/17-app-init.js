@@ -162,6 +162,10 @@ function showInstBar() {
     b = document.createElement("div");
     b.id = "instbar";
     document.body.append(b);
+    swipeAway(b, () => {
+      b.style.transform = b.style.transition = b.style.opacity = "";
+      $("instx").click();
+    });
   }
   b.innerHTML = `<div class="t"><b>${IC.phone} Dodaj do ekranu głównego</b>${instPrompt ? "Dzięki temu strona będzie działała jak aplikacja: na pełnym ekranie, także bez zasięgu." : "Dzięki temu strona będzie działała jak aplikacja." + instStepsHtml()}</div>${instPrompt ? `<button class="btn pri sm" id="instgo">Zainstaluj</button>` : isIOS() && !isIOSSafari() ? `<button class="btn pri sm" id="instcp">Kopiuj link</button>` : ""}<button class="btn sm" id="instx" aria-label="Zamknij">✕</button>`;
   b.style.display = "flex";
@@ -427,6 +431,14 @@ function mapSearch() {
 }
 $("msbtn").onclick = mapSearch;
 $("mebtn").onclick = meLocate;
+$("msnow").onclick = () => setView(snowMode ? "n" : "z");
+document.querySelectorAll(".legend [data-sk]").forEach(
+  b =>
+    (b.onclick = () => {
+      snowKind = b.dataset.sk;
+      mapRefresh();
+    })
+);
 meInit();
 $("mall").onclick = () => mapInit.all();
 reopenSettings();

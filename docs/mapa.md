@@ -85,3 +85,6 @@
 - Test 3D bez sieci: `python3 tools/test3d.py ID_MIEJSCA [w|s] ["JS"] [plik.png]` (sztuczny teren, prawdziwe szlaki i punkty).
 - Układanie dnia w 3D (`trip3dPick` w `14h`): te same karty co `open3d`, zamiast statusu „Dodaj na dzień N”; dni obok licznika (`o.bar`, `o.barAct`), numery zaplanowanych celów (`o.marks`). Tylko lato (zimą wyjazd ma jeden ośrodek).
 - Mapa wyjazdu bez zasięgu (`16n-bez-zasiegu.js`, wiersz `offRow` w karcie wyjazdu): cache `sht-trip-<id>`, kafelki wektorowe z6–13 i teren z7–12 wokół celów, komórki `szlaki/` albo `pistes/`, czcionki. `src/sw.js` sięga tam dopiero po błędzie sieci (`trip()`), wersja planety w adresie jest pomijana. Sprzątanie 14 dni po powrocie (`offClean`).
+
+## Widok „Śnieg” (zima)
+Kafelek `#msnow` obok lupki albo Filtry → Widok mapy (`setView("z")`, `snowMode`). Pokazuje wszystkie ośrodki pasujące do filtrów; liczba cm z `WXA` w pigułce (progi 50 i 100, obwódka = status), przy tłoku wygrywa większa; bez danych kropka. Legenda przełącza „leży” / „spadnie w 7 dni” (`snowKind`). MapLibre: źródło `sn`, warstwa `sn-p`; SVG: `snowSvg`. `wxAllLoad` pyta z wysokością ośrodka (pamięć `sht-wxa4-`). Lato i `setMode` wyłączają widok.

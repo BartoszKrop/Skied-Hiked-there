@@ -286,6 +286,36 @@ function mlMoving(on) {
   else mlMoving.t = setTimeout(set, 180, false);
 }
 const mlEmpty = () => ({ type: "FeatureCollection", features: [] });
+/* pigułka śniegu jako obrazek (tło = stopień, obwódka = status), rysowana raz na kombinację i styl */
+function snowFeature(d) {
+  const n = d._snow,
+    t = snowTier(n),
+    img = `sn|${t}|${d._col}|${n}`;
+  if (!ML.hasImage(img)) {
+    const k = 3,
+      w = Math.round(String(n).length * 7.5 + 16),
+      h = 22,
+      c = document.createElement("canvas");
+    c.width = w * k;
+    c.height = h * k;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.scale(k, k);
+    g.beginPath();
+    g.roundRect(1.5, 1.5, w - 3, h - 3, (h - 3) / 2);
+    g.fillStyle = SNOW_BG[t];
+    g.fill();
+    g.lineWidth = 2;
+    g.strokeStyle = d._col;
+    g.stroke();
+    g.fillStyle = SNOW_FG[t];
+    g.font = "700 12px system-ui,sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(String(n), w / 2, h / 2 + 0.5);
+    ML.addImage(img, g.getImageData(0, 0, c.width, c.height), { pixelRatio: k });
+  }
+  return { type: "Feature", geometry: { type: "Point", coordinates: [d.r.x, d.r.y] }, properties: { id: d.r.id, img, o: d._sel ? -1e6 : -n } };
+}
 function mlData(noHeavy) {
   if (!ML || !ML.getSource("pm")) return;
   try {
@@ -300,13 +330,15 @@ function mlData(noHeavy) {
     } catch (e) {}
   const on = [],
     off = [],
+    sn = [],
     sg = [];
   try {
     hkData();
   } catch (e) {}
   dots.forEach(d => {
     if (!d._show || hkHides(d.r)) return;
-    sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : ""));
+    sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : "") + (d._snow ?? ""));
+    if (d._snow != null) sn.push(snowFeature(d));
     const f = {
       type: "Feature",
       geometry: { type: "Point", coordinates: [d.r.x, d.r.y] },
@@ -321,6 +353,7 @@ function mlData(noHeavy) {
   mlData._src = ML.getSource("pm");
   ML.getSource("pm").setData({ type: "FeatureCollection", features: on });
   ML.getSource("pu").setData({ type: "FeatureCollection", features: off });
+  if (ML.getSource("sn")) ML.getSource("sn").setData({ type: "FeatureCollection", features: sn });
   ["pm-l", "pu-l"].forEach(l => {
     if (ML.getLayer(l)) ML.setLayoutProperty(l, "visibility", showNames ? "visible" : "none");
   });
@@ -443,6 +476,13 @@ function mlLayers() {
     }
   });
   hkLayers();
+  ML.addSource("sn", { type: "geojson", data: mlEmpty() });
+  ML.addLayer({
+    id: "sn-p",
+    type: "symbol",
+    source: "sn",
+    layout: { "icon-image": ["get", "img"], "icon-padding": 0, "symbol-sort-key": ["get", "o"] }
+  });
   mlData();
 }
 async function mlStart() {
@@ -560,7 +600,7 @@ async function mlStart() {
           [p.x - 22, p.y - 22],
           [p.x + 22, p.y + 22]
         ],
-        { layers: ["pm-p", "pu-p"] }
+        { layers: ["sn-p", "pm-p", "pu-p"].filter(l => ML.getLayer(l)) }
       );
     if (!f.length) {
       emptyMapTap();
@@ -575,7 +615,7 @@ async function mlStart() {
         const q = ML.project(x.geometry.coordinates);
         d = Math.hypot(q.x - p.x, q.y - p.y);
       } catch (er) {}
-      seen.set(id, { id, d, pm: x.layer.id === "pm-p" });
+      seen.set(id, { id, d, pm: x.layer.id !== "pu-p" });
     });
     const c = [...seen.values()].sort((a, b) => a.d - b.d),
       L = c.filter(x => x.d < c[0].d + 12).slice(0, 5);
@@ -651,7 +691,8 @@ const ML_TOP = [
   "hk-p",
   "hk-ah",
   "hk-a",
-  "rt-n"
+  "rt-n",
+  "sn-p"
 ];
 function mlRaise() {
   try {
@@ -707,11 +748,12 @@ function mlEnsure() {
       "ps-r",
       "ps-c",
       "tn-hc",
-      "tn-h"
+      "tn-h",
+      "sn-p"
     ].forEach(l => {
       if (ML.getLayer(l)) ML.removeLayer(l);
     });
-    ["pm", "pu", "hk", "ps"].forEach(x => {
+    ["pm", "pu", "hk", "ps", "sn"].forEach(x => {
       if (ML.getSource(x)) ML.removeSource(x);
     });
     mlLayers();
@@ -738,11 +780,12 @@ function mlEnsure() {
         "ps-r",
         "ps-c",
         "tn-hc",
-        "tn-h"
+        "tn-h",
+        "sn-p"
       ].forEach(l => {
         if (ML.getLayer(l)) ML.removeLayer(l);
       });
-      ["pm", "pu", "hk", "ps"].forEach(x => {
+      ["pm", "pu", "hk", "ps", "sn"].forEach(x => {
         if (ML.getSource(x)) ML.removeSource(x);
       });
     } catch (e2) {}

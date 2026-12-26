@@ -215,10 +215,17 @@ function toast(msg) {
     t = document.createElement("div");
     t.id = "toast";
     document.body.appendChild(t);
-    toastSwipe(t);
+    swipeAway(
+      t,
+      () => {
+        clearTimeout(toast._t);
+        t.classList.remove("on", "u");
+        t.style.transform = t.style.transition = t.style.opacity = "";
+      },
+      "translate(-50%,0)"
+    );
   }
-  t.style.transform = "";
-  t.style.transition = "";
+  t.style.transform = t.style.transition = t.style.opacity = "";
   t.textContent = msg;
   t.classList.remove("on");
   void t.offsetWidth;
@@ -227,33 +234,36 @@ function toast(msg) {
   toast._t = setTimeout(() => t.classList.remove("on"), 2200);
 }
 /* dymek znika po przesunięciu w dół (palcem lub myszą) */
-function toastSwipe(t) {
-  let y0 = null;
+/* zsunięcie chmurki w dół: spada i znika (toast, paski „Cofnij”); `base` to jej stałe przesunięcie */
+function swipeAway(t, gone, base = "") {
+  let y0 = null,
+    dy = 0;
+  const at = y => `${base} translateY(${y}px)`;
   const end = e => {
     if (y0 === null) return;
-    const dy = e.clientY - y0;
     y0 = null;
-    t.style.transition = "";
-    if (dy > 24) {
-      clearTimeout(toast._t);
-      t.style.transform = "translate(-50%,70px)";
-      t.classList.remove("on", "u");
-      setTimeout(() => {
-        if (!t.classList.contains("on")) t.style.transform = "";
-      }, 400);
-    } else t.style.transform = "";
+    t.style.transition = "transform .25s ease-in,opacity .25s ease-in";
+    if (dy > 24 && e.type === "pointerup") {
+      t.style.transform = at(dy + 140);
+      t.style.opacity = "0";
+      setTimeout(() => t.isConnected && t.style.opacity === "0" && gone(), 250);
+    } else t.style.transform = at(0);
   };
+  t.style.touchAction = "none";
   t.addEventListener("pointerdown", e => {
     if (e.target.closest("button")) return; // przechwycenie wskaźnika zabierało klik przyciskowi „Cofnij”
     y0 = e.clientY;
+    dy = 0;
     try {
       t.setPointerCapture(e.pointerId);
     } catch (x) {}
   });
   t.addEventListener("pointermove", e => {
     if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    t.style.animation = "none";
     t.style.transition = "none";
-    t.style.transform = `translate(-50%,${Math.max(0, e.clientY - y0)}px)`;
+    t.style.transform = at(dy);
   });
   t.addEventListener("pointerup", end);
   t.addEventListener("pointercancel", end);
@@ -422,9 +432,28 @@ function dname(r) {
   return f ? f + " (" + r.n.replace(/\s*\(.*\)$/, "") + ")" : r.n;
 }
 function viewVal() {
-  return filmMode ? "m" : frMode ? "f" : "n";
+  return filmMode ? "m" : frMode ? "f" : snowMode ? "z" : "n";
+}
+/* dane śniegu dla całej mapy; bez sieci komunikat (kropki zostają zwykłe) */
+async function snowLoad() {
+  const have = () => R.some(r => wxa(r.id));
+  await wxAllLoad();
+  if (snowMode && R.some(r => r.y != null && !wxa(r.id))) await wxAllLoad();
+  if (snowMode && !have()) toast("Brak internetu: nie można pobrać danych o śniegu");
 }
 function setView(v) {
+  if (v === "z") {
+    if (MODE !== "w" || snowMode) return viewSync();
+    exitFilm();
+    setFrMode(false);
+    snowMode = true;
+    snowLoad();
+    mapRefresh();
+    return;
+  }
+  const wasSnow = snowMode;
+  snowMode = false;
+  if (wasSnow) mapRefresh();
   if (v === "m") {
     if (filmMode) return;
     setFrMode(false);
@@ -451,6 +480,11 @@ function viewSync() {
     const e = $(i);
     if (e) e.value = viewVal();
   });
+  const b = $("msnow");
+  if (b) {
+    b.classList.toggle("on", snowMode);
+    b.setAttribute("aria-pressed", String(snowMode));
+  }
 }
 function filmBar() {
   $("filmchips").innerHTML = FILMS.map(([v, l]) => `<button data-f="${v}" class="${fFilm === v ? "on" : ""}">${l}</button>`).join("");
@@ -458,6 +492,7 @@ function filmBar() {
 function enterFilm() {
   if (MODE === "w") setMode("s");
   filmMode = true;
+  snowMode = false;
   fFilm = "";
   fCountry = "";
   fGroup = "";
@@ -525,6 +560,7 @@ function setMode(m) {
   if (m === MODE) return;
   if (MEP) meClose();
   closeSheet();
+  snowMode = false;
   MODE = m;
   syncVisits();
   const T = m === "w" ? WINTER : SUMMER;
