@@ -23,7 +23,7 @@
   latem `hikeOps`), a „Chcą tu pojechać/Planujecie razem” to jedna skromna linia pod przyciskami Byłem/Planuję (`friendWant` w `03-state.js`), `noteUi`, szlaki `hikeOps`);
   przycisk szarlotki 🥧 (`hkpie`, pole `sk` szlaku) pojawia się dopiero po „Byłem” przy szlaku, a stan jest wspólny dla wszystkich szlaków z tą samą chatą (`v.sz[sk]`).
   Wizyty zimą i notatki (ośrodek, hub, szlak) są tylko do odczytu: wiersz wizyty (`stayRoHtml`) i widok notatki (`noteView`) mają zębatkę (szlak: ołówek), która otwiera mini okno `editDlg` (`stayEdit` – rok, miesiąc, dni, km, max km/h, Usuń;
-  `noteEdit`; plik `11b-edit-dlg.js`); zmiany zapisują się na bieżąco przy każdym wpisaniu/zmianie pola (przycisk „Zapisz” tylko zamyka okno), a każde zamknięcie (przycisk, Esc, tło) odświeża widok i wymusza zapis;
+  `noteEdit`; plik `11b-edit-dlg.js`); zmiany zapisują się na bieżąco przy każdym wpisaniu/zmianie pola (przycisk „Gotowe” tylko zamyka okno), a każde zamknięcie (przycisk, Esc, tło) odświeża widok i wymusza zapis;
   nie ma „Anuluj”; nowa wizyta powstaje przy pierwszej zmianie w oknie (zasada: nic nie może zginąć, gdy ktoś wyjdzie bez klikania).
   Latem „Kiedy byłem” (rok/miesiąc) zostaje edytowane w wierszu.
   Etapy tras wielodniowych: sekcja szlaków z wpisami „Etap N: A → B” (min.

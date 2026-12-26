@@ -1,5 +1,5 @@
 /* === mini okno edycji: wizyty zimą i notatki (ośrodek, hub, szlak) są tylko do odczytu; zębatka/ołówek otwiera okno ze „Zatwierdź” === */
-// editDlg({title, html, mount(box), close(), del()}): zmiany zapisują się NA BIEŻĄCO (obsługuje to `mount`: każdy input/change od razu zapisuje do `visits`); przycisk „Zapisz” jest tylko formalnością i zamknięciem okna.
+// editDlg({title, html, mount(box), close(), del()}): zmiany zapisują się NA BIEŻĄCO (obsługuje to `mount`: każdy input/change od razu zapisuje do `visits`); przycisk „Gotowe” tylko zamyka okno.
 // Każde zamknięcie (przycisk, Esc, kliknięcie w tło) woła `close()` (odświeżenie widoku + wymuszony zapis), więc nic nie ginie. Anuluj nie istnieje.
 function editDlg(o) {
   const old = $("appdlg");
@@ -7,7 +7,7 @@ function editDlg(o) {
   const bg = document.createElement("div");
   bg.id = "appdlg";
   bg.className = "okbot";
-  bg.innerHTML = `<div class="dlgc edc ok-form" role="dialog"><button type="button" class="ovx edx" aria-label="${tr("Zamknij")}">✕</button><div class="edt"></div><div class="edb">${o.html}</div><div class="edh">${tr("Zmiany zapisują się automatycznie")} ✓</div><div class="dlgb edf">${o.del ? `<button type="button" class="btn edel">${tr("Usuń")}</button>` : ""}<button type="button" class="btn pri" data-a="ok">${tr("Zapisz")}</button></div></div>`;
+  bg.innerHTML = `<div class="dlgc edc ok-form" role="dialog"><button type="button" class="ovx edx" aria-label="${tr("Zamknij")}">✕</button><div class="edt"></div><div class="edb">${o.html}</div><div class="dlgb edf">${o.del ? `<button type="button" class="btn edel">${tr("Usuń")}</button>` : ""}<button type="button" class="btn pri" data-a="ok">${tr("Gotowe")}</button></div></div>`;
   bg.querySelector(".edt").textContent = o.title;
   bg.querySelector(".edx").onclick = () => close();
   const box = bg.querySelector(".edb");
