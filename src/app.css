@@ -1713,7 +1713,7 @@ body.wide .tpc#tpc{height:260px}
 
 /* ===== mapa: niska karta punktu (11f-place-map.js) ===== */
 #lowc{display:none;position:absolute;left:10px;right:10px;bottom:10px;z-index:6;max-width:430px;margin:0 auto;padding:0 14px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r3);box-shadow:0 6px 24px rgba(var(--rk),.28);touch-action:none}
-#sheet.tolow,#sheetbg.tolow{pointer-events:none}#lowc.in{animation:lowin .24s cubic-bezier(.2,.8,.2,1)}@keyframes lowin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#sheet.tolow,#sheetbg.tolow{pointer-events:none}#lowc.bye{pointer-events:none;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .2s}#lowc.in{animation:lowin .24s cubic-bezier(.2,.8,.2,1)}@keyframes lowin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#lowc.in,.selp{animation:none}}
 body.lowopen .legend{opacity:0;pointer-events:none}body.lowopen #fabw{display:none!important}
 .lwh{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:92px;padding:20px 0 0;border:0;background:none;color:var(--text);text-align:left;font:500 var(--t15)/1.35 var(--fb);cursor:pointer}

@@ -47,7 +47,7 @@ function openSheet1(id) {
 function closeSheet() {
   M3BACK = null;
   const was = !!curId;
-  if (LOW) lowHide();
+  if (LOW) lowHide(true);
   LWFROM = false;
   LOWH = null;
   curId = null;

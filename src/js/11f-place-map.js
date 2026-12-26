@@ -25,8 +25,10 @@ function lowShow(anim) {
   document.body.classList.add("lowopen");
   lowDraw();
   const c = $("lowc");
+  clearTimeout(lowHide.t);
+  c.classList.remove("bye");
   c.style.display = "block";
-  c.style.transform = "";
+  c.style.transform = c.style.opacity = "";
   c.classList.toggle("in", !!anim);
   mapRefresh();
   hkSel();
@@ -55,12 +57,26 @@ function lowNudge() {
     applyVB();
   }
 }
-function lowHide() {
+/* zamknięcie (bye): zjeżdża w dół od miejsca, w którym puścił palec; przy zamianie na pełną znika od razu */
+function lowHide(bye) {
   LOW = false;
   document.body.classList.remove("lowopen");
   const c = $("lowc");
-  if (c) c.style.display = "none";
+  clearTimeout(lowHide.t);
+  if (c && bye && c.style.display === "block" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    c.classList.remove("in");
+    c.classList.add("bye");
+    void c.offsetWidth;
+    c.style.transform = `translateY(${c.offsetHeight + 80}px)`;
+    c.style.opacity = "0";
+    lowHide.t = setTimeout(() => lowGone(c), 210);
+  } else if (c) lowGone(c);
   hkSel();
+}
+function lowGone(c) {
+  c.style.display = "none";
+  c.classList.remove("bye");
+  c.style.transform = c.style.opacity = "";
 }
 function lowFull() {
   const id = curId,
