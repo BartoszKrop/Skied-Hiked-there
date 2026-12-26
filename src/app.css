@@ -584,10 +584,7 @@ body.light .seg button.on{box-shadow:0 1px 3px rgba(var(--rx46),.16)}
 .hkd{margin:5px 0 0;color:var(--mute);font-size:var(--t13);line-height:1.45}
 #sheet .hike.hk2:has(.hkd){align-items:flex-start}#sheet .hike.hk2:has(.hkd) .tk2{margin-top:2px}
 /* moment „Byłem” */
-.vbst{position:fixed;width:0;height:0;pointer-events:none;z-index:99999}
-.vbst i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;opacity:0;animation:vbst .75s cubic-bezier(.15,.7,.3,1) forwards}
-.vbst i.sq{border-radius:999px;width:6px;height:9px}
-@keyframes vbst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 26px)) rotate(var(--r)) scale(1)}}
+.vdot{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--okv);box-shadow:0 0 0 3px color-mix(in srgb,var(--okv) 30%,transparent);pointer-events:none;z-index:99999;transition:transform .55s cubic-bezier(.55,-.25,.6,1)}
 #hstats b.vpop{animation:vpop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes vpop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
 #hstats b{display:inline-block;transform-origin:left bottom}

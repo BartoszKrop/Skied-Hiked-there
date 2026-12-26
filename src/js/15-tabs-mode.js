@@ -299,39 +299,38 @@ function toastUndo(msg, fn) {
   toast._t = setTimeout(() => t.classList.remove("on", "u"), 6000);
 }
 let _vPulse = null;
+/* „Byłem”: pierścień przy palcu, a zielona kropka leci z niego w pierwszą liczbę nagłówka (gdy nagłówek widać) */
 function burst(id) {
   try {
     navigator.vibrate && navigator.vibrate(18);
   } catch (e) {}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const W = MODE === "w",
-    x = lastPt.x,
+  const x = lastPt.x,
     y = lastPt.y,
-    cols = W ? ["#38e0a0", "#7fd3ff", "#ffffff", "#5ad1ff"] : ["#38e0a0", "#ffc65c", "#ff9f5c", "#ffe29a"];
-  const ring = document.createElement("i");
+    ring = document.createElement("i");
   ring.className = "vring";
   ring.style.cssText = `left:${x}px;top:${y}px`;
   document.body.appendChild(ring);
   setTimeout(() => ring.remove(), 700);
-  const box = document.createElement("div");
-  box.className = "vbst";
-  box.style.cssText = `left:${x}px;top:${y}px`;
-  for (let i = 0; i < 14; i++) {
-    const p = document.createElement("i"),
-      a = (i / 14) * Math.PI * 2 + Math.random() * 0.4,
-      d = 46 + Math.random() * 42;
-    p.style.cssText = `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 18}px;--r:${(Math.random() * 360) | 0}deg;background:${cols[i % cols.length]};animation-delay:${Math.random() * 60}ms`;
-    if (i % 3 === 0) p.className = "sq";
-    box.appendChild(p);
-  }
-  document.body.appendChild(box);
-  setTimeout(() => box.remove(), 900);
-  const hb = document.querySelector("#hstats b");
-  if (hb) {
-    hb.classList.remove("vpop");
-    void hb.offsetWidth;
-    hb.classList.add("vpop");
-    setTimeout(() => hb.classList.remove("vpop"), 600);
+  const hb = document.querySelector("#hstats b"),
+    hr = hb && hb.getBoundingClientRect(),
+    seen = hr && hr.width && document.querySelector("header").contains(document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2));
+  if (seen) {
+    const d = document.createElement("i");
+    d.className = "vdot";
+    d.style.cssText = `left:${x}px;top:${y}px`;
+    document.body.appendChild(d);
+    d.getBoundingClientRect();
+    d.style.transform = `translate(${hr.left + hr.width / 2 - x}px,${hr.top + hr.height / 2 - y}px) scale(.6)`;
+    setTimeout(() => {
+      d.remove();
+      const h = document.querySelector("#hstats b"); // nagłówek mógł się w tym czasie przerysować
+      if (!h) return;
+      h.classList.remove("vpop");
+      void h.offsetWidth;
+      h.classList.add("vpop");
+      setTimeout(() => h.classList.remove("vpop"), 600);
+    }, 550);
   }
   if (id) {
     _vPulse = { id, t: Date.now() };
