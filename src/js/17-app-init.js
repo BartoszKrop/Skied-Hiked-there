@@ -393,7 +393,10 @@ function mapSearch() {
   lwSync();
   const pick = (id, hi) => {
     track("szukaj");
-    if (hi != null && MODE !== "s") setMode("s");
+    if (hi != null && MODE !== "s") {
+      setMode("s");
+      toast(tr("Przełączono na lato"));
+    }
     const r = byId[id];
     if (!r) return;
     close();
