@@ -325,6 +325,51 @@ function mapGoTo(r) {
     } else applyVB();
   })(t0);
 }
+/* odległość edycyjna z przestawieniem liter; powyżej max przerywa */
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = null,
+    p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i];
+    let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c[j] = v;
+      low = Math.min(low, v);
+    }
+    if (low > max) return max + 1;
+    p2 = p;
+    p = c;
+  }
+  return p[b.length];
+}
+/* ile błędów ma zapytanie względem nazwy (słowo do słowa, także niedokończone); od 4 liter wolno 1, od 7 dwa; -1 = to nie to */
+function typoScore(name, words) {
+  const W = name.split(/[^a-z0-9]+/).filter(Boolean);
+  let sum = 0;
+  for (const q of words) {
+    const max = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+    let best = max + 1;
+    for (const w of W) {
+      for (const cut of w.length > q.length + 1 ? [w.slice(0, q.length - 1), w.slice(0, q.length), w.slice(0, q.length + 1)] : [w])
+        best = Math.min(best, editDist(q, cut, max));
+      if (!best) break;
+    }
+    if (best > max) return -1;
+    sum += best;
+  }
+  return sum;
+}
+/* lupka wyszła z mapy (do wyjazdu): „wstecz” wraca do wyników */
+let MSBACK = false;
+function msDrop() {
+  if (!MSBACK) return;
+  MSBACK = false;
+  const p = $("msrch");
+  if (p) p.remove();
+}
 function mapSearch() {
   let p = $("msrch");
   if (p) {
@@ -377,33 +422,131 @@ function mapSearch() {
       document.body.classList.contains("wide") ? 0 : 450
     );
   };
+  const row = r =>
+      `<button data-id="${esc(r.id)}"><span class="msf">${flag(r.c.split(",")[0])}</span><span class="msn"><b>${esc(r.n)}</b><small>${esc(r.c.split(",").map(cname).join(", "))}</small></span>${marked(r.id) ? `<i class="msd ${isVis(r.id) ? "v" : "p"}"></i>` : ""}</button>`,
+    hrow = z =>
+      `<button data-id="${esc(z.r.id)}" data-h="${z.i}"><span class="msf msh">${IC.foot}</span><span class="msn"><b>${esc(z.h.n)}</b><small>${tr("Szlak")} · ${esc(z.r.n)}</small></span>${z.h.d ? `<span class="msdf">${esc(z.h.d)}</span>` : ""}</button>`,
+    go = (kind, key, ic, name, sub) =>
+      `<button data-go="${kind}" data-k="${esc(key)}"><span class="msf msh">${ic}</span><span class="msn"><b>${esc(name)}</b><small>${esc(sub)}</small></span></button>`,
+    head = t => `<div class="msg">${tr(t)}</div>`;
+  const goals = () => {
+    const L = [];
+    SUMMER.R.forEach(r => (r.hikes || []).forEach((h, i) => !h.del && L.push({ r, h, i, n: norm(h.n) })));
+    return L;
+  };
+  /* przed wpisaniem: ostatnio oglądane, zaplanowane i (gdy położenie jest już znane) najbliższe */
+  const hints = () => {
+    const seen = new Set(),
+      take = (L, n) =>
+        L.filter(r => r && !seen.has(r.id))
+          .slice(0, n)
+          .map(r => (seen.add(r.id), r)),
+      sec = (t, L) => (L.length ? head(t) + L.map(row).join("") : ""),
+      inMode = new Map(R.map(r => [r.id, r]));
+    return (
+      sec(
+        "Ostatnio oglądane",
+        take(
+          recentIds().map(id => inMode.get(id)),
+          3
+        )
+      ) +
+      sec(
+        "Planowane",
+        take(
+          R.filter(r => isPlan(r.id)),
+          3
+        )
+      ) +
+      sec(
+        "Najbliżej",
+        ME
+          ? take(
+              R.filter(r => r.y != null).sort((a, b) => km2(ME, a) - km2(ME, b)),
+              2
+            )
+          : []
+      )
+    );
+  };
+  const groups = q => {
+    const hit = n => (n.startsWith(q) ? 2 : 1),
+      G = [],
+      add = (t, L, key, html) => {
+        const top = L.filter(x => key(x).includes(q)).sort((a, b) => key(b).startsWith(q) - key(a).startsWith(q) || (b.k || 0) - (a.k || 0));
+        if (top.length) G.push({ t, s: hit(key(top[0])), h: top.slice(0, 3).map(html).join("") });
+      };
+    add("Miejsca", R, r => norm(r.n + " " + r.c.split(",").map(cname).join(" ")), row);
+    add("Cele", goals(), z => z.n, hrow);
+    if (!RO) {
+      add(
+        "Wyjazdy",
+        allTrips(),
+        t => norm([t.name, ...Object.values(t.dn || {}), ...(t.items || []).map(i => i.n || (byId[i.p] || {}).n)].join(" ")),
+        t => go("trip", t.id, IC.cal, t.name || tr("Wyjazd"), tripRange(t))
+      );
+      add(
+        "Znajomi",
+        frLow(),
+        u => norm(u),
+        u => go("fr", u, IC.users, "@" + u, tr("Znajomy"))
+      );
+      add(
+        "Ustawienia",
+        Object.keys(SETN).filter(k => (k !== "acc" || store.mode === "sb" || store.authed) && (k !== "adm" || store.admin)),
+        k => norm(tr(SETN[k])),
+        k => go("set", k, IC.flag, tr(SETN[k]), tr("Ustawienia"))
+      );
+    }
+    return G.sort((a, b) => b.s - a.s);
+  };
+  /* literówka: cztery najbliższe nazwy miejsc i celów */
+  const near = q => {
+    const words = q.split(/[^a-z0-9]+/).filter(Boolean),
+      L = [];
+    R.forEach(r => {
+      const d = typoScore(norm(r.n), words);
+      if (d >= 0) L.push({ d, k: r.k || 0, h: row(r) });
+    });
+    goals().forEach(z => {
+      const d = typoScore(z.n, words);
+      if (d >= 0) L.push({ d, k: 0, h: hrow(z) });
+    });
+    return L.sort((a, b) => a.d - b.d || b.k - a.k)
+      .slice(0, 4)
+      .map(x => x.h)
+      .join("");
+  };
   const draw = () => {
     const q = norm(inp.value.trim());
     if (q.length < 2) {
-      res.innerHTML = "";
+      res.innerHTML = hints();
       return;
     }
-    const L = R.filter(r => norm(r.n + " " + r.c.split(",").map(cname).join(" ")).includes(q))
-      .sort((a, b) => norm(b.n).startsWith(q) - norm(a.n).startsWith(q) || (b.k || 0) - (a.k || 0))
-      .slice(0, 5);
-    const H = [];
-    SUMMER.R.forEach(r =>
-      (r.hikes || []).forEach((h, i) => {
-        if (!h.del && norm(h.n).includes(q)) H.push({ r, h, i, st: norm(h.n).startsWith(q) });
-      })
-    );
-    H.sort((a, b) => b.st - a.st);
-    const row = r =>
-      `<button data-id="${esc(r.id)}"><span class="msf">${flag(r.c.split(",")[0])}</span><span class="msn"><b>${esc(r.n)}</b><small>${esc(r.c.split(",").map(cname).join(", "))}</small></span>${marked(r.id) ? `<i class="msd ${isVis(r.id) ? "v" : "p"}"></i>` : ""}</button>`;
-    const hrow = z =>
-      `<button data-id="${esc(z.r.id)}" data-h="${z.i}"><span class="msf msh">${IC.foot}</span><span class="msn"><b>${esc(z.h.n)}</b><small>${tr("Szlak")} · ${esc(z.r.n)}</small></span>${z.h.d ? `<span class="msdf">${esc(z.h.d)}</span>` : ""}</button>`;
-    const out =
-      L.map(row).join("") +
-      H.slice(0, Math.max(3, 8 - L.length))
-        .map(hrow)
-        .join("");
-    res.innerHTML =
-      out || `<div class="mse">${tr("Nic nie znaleziono")}${RO ? "" : `<button class="btn sm pri" data-add>${tr("Dodaj to miejsce")}</button>`}</div>`;
+    const G = groups(q);
+    let out = G.map(g => head(g.t) + g.h).join("");
+    if (!G.length) {
+      const n = near(q);
+      if (n) out += head("Czy chodziło o") + n;
+      if (!RO)
+        out += `<div class="mse">${n ? "" : tr("Nic nie znaleziono")}<button class="btn sm${n ? "" : " pri"}" data-add>${tr("Dodaj to miejsce")}</button></div>`;
+      else if (!n) out = `<div class="mse">${tr("Nic nie znaleziono")}</div>`;
+    }
+    res.innerHTML = out;
+  };
+  /* wynik spoza mapy: znajomy i ustawienia otwierają się nad lupką, do wyjazdu trzeba przejść, więc „wstecz” wraca tutaj (lwLayers) */
+  const open = (kind, key) => {
+    track("szukaj");
+    inp.blur();
+    if (kind === "fr") return openPerson(key);
+    if (kind === "set") {
+      openSettings();
+      return setGo(key);
+    }
+    MSBACK = true;
+    show("wyjazdy");
+    navMark("plany");
+    openTrip(key);
   };
   /* nic nie ma: Enter albo przycisk prowadzi prosto do dodawania tego miejsca */
   const add = () => {
@@ -417,17 +560,20 @@ function mapSearch() {
   inp.onkeydown = e => {
     if (e.key === "Escape") close();
     if (e.key === "Enter") {
-      const b = res.querySelector("button");
-      if (b) pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
+      const b = res.querySelector("button[data-id],button[data-go]");
+      if (b) b.click();
       else if (res.querySelector("[data-add]")) add();
     }
   };
   res.onclick = e => {
     if (e.target.closest("[data-add]")) return add();
-    const b = e.target.closest("button[data-id]");
-    if (b) pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
+    const b = e.target.closest("button[data-id],button[data-go]");
+    if (!b) return;
+    if (b.dataset.go) open(b.dataset.go, b.dataset.k);
+    else pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
   };
   p.querySelector(".msx").onclick = close;
+  draw();
   requestAnimationFrame(() => inp.focus());
 }
 $("msbtn").onclick = mapSearch;

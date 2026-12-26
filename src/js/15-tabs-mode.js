@@ -192,6 +192,7 @@ $("nav").addEventListener("click", e => {
   navGo.f = requestAnimationFrame(() => (navGo.t = setTimeout(navGo, 0, b.dataset.t)));
 });
 function navGo(k) {
+  msDrop(); // zakładka z menu: nie wracamy już do wyników lupki
   if (SETBK || SOC.ov === "account") leaveAccount(); // ustawienia zostawiają dolne menu, klik w nie zamyka ekran
   const same = navOf(show._t) === k,
     t = same && k !== "mapa" ? show._t : NAVG[k][0]; // ponowny klik zostaje na otwartej zakładce ekranu

@@ -439,6 +439,12 @@ function lwLayers() {
   if (!RO) {
     if (tripOpen && show._t === "wyjazdy") L.push(() => $("tback") && $("tback").click()); // otwarty wyjazd → lista wyjazdów
     if (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) L.push(() => $("pkback") && $("pkback").click());
+    if (MSBACK && $("msrch") && show._t !== "mapa")
+      L.push(() => {
+        MSBACK = false;
+        show("mapa");
+        navMark("mapa");
+      });
   }
   has("body.mfull", () => {
     document.body.classList.remove("mfull");
