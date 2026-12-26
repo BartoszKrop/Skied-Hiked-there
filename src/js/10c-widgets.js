@@ -310,15 +310,15 @@ function dpEnh(inp) {
       const t = new Date();
       return iso(t.getFullYear(), t.getMonth(), t.getDate());
     };
+  /* bieżący rok: „sob., 26 gru”, inny: „2 sty 2027” — żeby data mieściła się w jednej linii */
+  const dayLab = v => {
+    const d = new Date(v + "T12:00:00"),
+      now = d.getFullYear() === new Date().getFullYear();
+    return d.toLocaleDateString(LOC(), { weekday: now ? "short" : undefined, day: "numeric", month: "short", year: now ? undefined : "numeric" });
+  };
   const lab = () => {
     const v = inp.value;
-    b.innerHTML =
-      '<span style="' +
-      (v ? "" : "color:var(--mute)") +
-      '">' +
-      esc(v ? new Date(v + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Wybierz datę") +
-      "</span>" +
-      CALI;
+    b.innerHTML = '<span style="' + (v ? "" : "color:var(--mute)") + '">' + esc(v ? dayLab(v) : "Wybierz datę") + "</span>" + CALI;
   };
   let vy = 0,
     vm = 0;
