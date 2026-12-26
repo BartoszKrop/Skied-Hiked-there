@@ -173,7 +173,7 @@ function openTripEdit(t) {
   const c = okOpcje(t);
   ovBox().innerHTML = `<div class="card tedit ok-str" style="width:min(520px,100%)"><h3>Wyjazd</h3>
     <div class="fld"><label>NAZWA WYJAZDU</label><input id="tname" class="lin" maxlength="80" value="${esc(t.name || "")}"></div>
-    <div style="display:flex;gap:8px"><div class="fld" style="flex:1;min-width:0"><label>OD</label><input id="tfrom" type="date" class="lin" value="${esc(t.from || "")}"></div><div class="fld" style="flex:1;min-width:0"><label>DO</label><input id="tto" type="date" class="lin" value="${esc(t.to || "")}"></div></div>
+    <div class="fld"><label>KIEDY</label><button type="button" class="ddb kiedy" id="twhen"></button></div>
     <div class="fld"><label>NOTATKI</label><textarea id="tnote" class="lin" rows="2" maxlength="1000" placeholder="Nocleg, dojazd, kto co bierze…">${esc(t.note || "")}</textarea></div>
     <div class="tflab">Okładka</div><button type="button" class="okrow" id="okrow"><span class="tpc">${c.svg(c.sel)}</span><span class="okrn"><b>${c.all.find(x => x[0] === c.sel)[1]}</b><i>${PORY[c.p]}</i></span><span class="okzm">Zmień</span></button>
     <button class="btn" id="tcovl" style="width:100%;margin:12px 0 8px">Kolor i ikona na liście</button><button class="btn pri" id="teok" style="width:100%">Gotowe</button></div>`;
@@ -189,16 +189,11 @@ function openTripEdit(t) {
     t.note = e.target.value.slice(0, 1000);
     upd();
   };
-  $("tfrom").onchange = e => {
-    t.from = e.target.value;
-    if (t.to && t.to < t.from) $("tto").value = t.to = t.from;
+  rangeField($("twhen"), t.from || "", t.to || "", (a, z) => {
+    t.from = a;
+    t.to = z;
     upd();
-  };
-  $("tto").onchange = e => {
-    t.to = e.target.value;
-    if (t.from && t.to && t.to < t.from) $("tfrom").value = t.from = t.to;
-    upd();
-  };
+  });
   $("okrow").onclick = () => {
     const y = document.querySelector("#acctov>.tedit").scrollTop;
     openCoverPick(t, () => {

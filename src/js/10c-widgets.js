@@ -320,6 +320,114 @@ const appConfirm = (m, { ok = "Potwierdź", bad = false, no = bad ? "Zostaw" : "
 };
 const CALI =
   '<svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+/* „29–31 gru” (inny rok niż bieżący: z rokiem) i liczba dni */
+function rangeTxt(a, b, month) {
+  const A = new Date(a + "T12:00:00"),
+    B = new Date((b || a) + "T12:00:00"),
+    y = new Date().getFullYear(),
+    f = new Intl.DateTimeFormat(LOC(), { day: "numeric", month, year: A.getFullYear() !== y || B.getFullYear() !== y ? "numeric" : undefined });
+  return f.formatRange ? f.formatRange(A, B) : f.format(A) + " – " + f.format(B);
+}
+const rangeDays = (a, b) => {
+  const n = Math.round((new Date(b || a) - new Date(a)) / 864e5) + 1;
+  return tr(n + " " + plur(n, "dzień", "dni", "dni"));
+};
+/* jedno pole „Kiedy” (zamiast Od i Do): przycisk z zakresem, stuknięcie otwiera kalendarz zakresu */
+function rangeField(b, from, to, onSet) {
+  const lab = () => {
+    b.innerHTML = `<span${from ? "" : ' style="color:var(--mute)"'}>${esc(from ? rangeTxt(from, to, "short") + " · " + rangeDays(from, to) : tr("Wybierz daty"))}</span>${CALI}`;
+  };
+  b.onclick = e => {
+    e.preventDefault();
+    dpRange(from, to, (a, z) => {
+      from = a;
+      to = z;
+      lab();
+      onSet(a, z);
+    });
+  };
+  lab();
+}
+/* kalendarz zakresu: pierwsze stuknięcie = początek, drugie = koniec, wcześniejszy dzień zaczyna od nowa; miesiące przewijane w pionie */
+function dpRange(from, to, onSet) {
+  const old = $("appdlg");
+  if (old) old.remove();
+  const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"),
+    now = new Date(),
+    today = iso(now),
+    at = s => new Date(s + "T12:00:00"),
+    mIdx = d => d.getFullYear() * 12 + d.getMonth(),
+    m0 = Math.min(mIdx(now) - 12, from ? mIdx(at(from)) : Infinity),
+    m1 = Math.max(mIdx(now) + 18, to ? mIdx(at(to)) + 6 : 0);
+  let a = from || "",
+    z = a ? to || from : "";
+  let months = "";
+  for (let k = m0; k <= m1; k++) {
+    const first = new Date(Math.floor(k / 12), k % 12, 1),
+      dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    let g = "<span></span>".repeat((first.getDay() + 6) % 7);
+    for (let d = 1; d <= dim; d++) {
+      const s = iso(new Date(first.getFullYear(), first.getMonth(), d));
+      g += `<button type="button" data-d="${s}"${s === today ? ' class="td"' : ""}>${d}</button>`;
+    }
+    months += `<div class="rcm" data-m="${k}"><h5>${first.toLocaleDateString(LOC(), { month: "long", year: "numeric" })}</h5><div class="rcg">${g}</div></div>`;
+  }
+  const o = document.createElement("div");
+  o.id = "appdlg";
+  o.className = "okbot";
+  o.innerHTML = `<div class="dlgc rcal ok-form" data-nt role="dialog" aria-label="${tr("Kiedy")}"><div class="rchd"><h3>${tr("Kiedy")}</h3><button type="button" class="ovx edx" aria-label="${tr("Zamknij")}">✕</button></div>
+    <div class="rcwd">${["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"].map(x => `<i>${tr(x)}</i>`).join("")}</div><div class="rcsc">${months}</div>
+    <div class="rcft"><b class="rcsum" aria-live="polite"></b><button type="button" class="rccl">${tr("Wyczyść")}</button><button type="button" class="btn pri rcok">${tr("Gotowe")}</button></div></div>`;
+  const sc = o.querySelector(".rcsc"),
+    paint = () => {
+      sc.querySelectorAll("[data-d]").forEach(x => {
+        const d = x.dataset.d,
+          c = x.classList;
+        c.toggle("a", d === a);
+        c.toggle("b", d === (z || a));
+        c.toggle("in", !!(a && z && d > a && d < z));
+        x.setAttribute("aria-pressed", String(d === a || d === z || (a && z && d > a && d < z)));
+      });
+      o.querySelector(".rcsum").textContent = a ? rangeDays(a, z) + ", " + rangeTxt(a, z, "long") : tr("Stuknij pierwszy dzień");
+    },
+    close = () => {
+      o.remove();
+      document.removeEventListener("keydown", kd, true);
+      lwSync();
+    },
+    kd = e => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        close();
+      }
+    };
+  o.addEventListener("click", e => {
+    if (e.target === o) return close();
+    const x = e.target.closest("button");
+    if (!x) return;
+    if (x.dataset.d) {
+      const d = x.dataset.d;
+      if (!a || z || d < a) {
+        a = d;
+        z = "";
+      } else z = d;
+      paint();
+    } else if (x.classList.contains("rccl")) {
+      a = z = "";
+      paint();
+    } else if (x.classList.contains("rcok")) {
+      close();
+      onSet(a, a ? z || a : "");
+    } else if (x.classList.contains("edx")) close();
+  });
+  o._x = close;
+  document.addEventListener("keydown", kd, true);
+  document.body.append(o);
+  paint();
+  const m = sc.querySelector(`[data-m="${mIdx(a ? at(a) : now)}"]`);
+  sc.scrollTop = m.offsetTop - sc.offsetTop;
+  lwSync();
+}
 function dpEnh(inp) {
   if (inp.dataset.dd) return;
   inp.dataset.dd = "1";

@@ -26,7 +26,7 @@ function newTrip() {
     fld = (l, h) => `<label class="nwf"><span>${tr(l)}</span>${h}</label>`;
   ovBox().innerHTML = `<div class="card nwt"><h3>Nowy wyjazd</h3><div class="nwb">
     <label class="nwf nwd"><span>${tr("Dokąd")}</span><input id="nwq" autocomplete="off" maxlength="60" placeholder="${tr(W ? "Ośrodek" : "Miejsce")}"></label><div id="nwr" class="nwr" hidden></div>
-    <div class="nw2">${fld("Od", `<input id="nwo1" type="date" class="lin">`)}${fld("Do", `<input id="nwo2" type="date" class="lin">`)}</div>
+    ${fld("Kiedy", `<button type="button" class="ddb kiedy" id="nwwhen"></button>`)}
     ${fld("Nazwa (opcjonalnie)", `<input id="nwn1" maxlength="80">`)}</div>
     <div class="nws">${fr.length ? `<div class="nwe">${fr.map(u => `<button type="button" data-u="${esc(u)}" aria-pressed="false"><span class="odav" style="--pc:${pc(u)}">${esc(u.charAt(0).toUpperCase())}</span>@${esc(u)}</button>`).join("")}</div>` : ""}
     <button type="button" class="btn pri" id="nwok">Utwórz</button></div></div>`;
@@ -60,18 +60,10 @@ function newTrip() {
     res.hidden = true;
     art();
   };
-  const nwSet = (id, v) => {
-    $(id).value = v;
-    $(id).dispatchEvent(new Event("change"));
-  };
-  $("nwo1").onchange = e => {
-    x.from = e.target.value;
-    if (x.from && (!x.to || x.to < x.from)) nwSet("nwo2", x.from);
-  };
-  $("nwo2").onchange = e => {
-    x.to = e.target.value;
-    if (x.to && x.from && x.to < x.from) nwSet("nwo1", x.to);
-  };
+  rangeField($("nwwhen"), x.from || "", x.to || "", (a, z) => {
+    x.from = a;
+    x.to = z;
+  });
   card.querySelectorAll(".nwe button").forEach(
     b =>
       (b.onclick = () => {
