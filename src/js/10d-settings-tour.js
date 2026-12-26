@@ -148,11 +148,29 @@ let SETBK = null;
 const setSnap = b => ({ top: b.scrollTop });
 /* każde okno: ✕ w rogu zamiast „Zamknij”/„Anuluj” na dole; wygląd to klasa .okw w app.css */
 const OV_X = "#lclose,#srclose,#bcl,#sclose,#hiclose,#aix,#bgc,#outx0,#outatx,#hrc,#rcx,#mgx,#qsx,#qvx,#qcx.okc,#outc";
+/* rząd pigułek w oknie: przy otwarciu wybrana wjeżdża do widoku, potem rząd stoi, gdzie go zostawiono */
+function pillShow(c) {
+  c.querySelectorAll(".fchips,.tspl,.fchs>div").forEach(r => {
+    if (r._seen || !r.clientWidth) return;
+    r._seen = 1;
+    const on = r.querySelector(".on,.pri,[aria-pressed=true],:checked");
+    if (!on) return;
+    const k = [...r.children].find(x => x.contains(on)),
+      a = k.getBoundingClientRect(),
+      b = r.getBoundingClientRect();
+    if (a.right > b.right - 8 || a.left < b.left) r.scrollLeft += a.left - b.left - parseFloat(getComputedStyle(r).paddingLeft);
+  });
+}
 function ovDress(ov) {
   /* rodzaj okna: formularz od dołu (.ok-form), duże rzeczy całą stroną (.ok-str); przycisk główny przyklejony na dole */
   ov.classList.toggle("okbot", !!ov.querySelector(":scope>.card.ok-form:not(.fcard)"));
   ov.classList.toggle("okpg", !!ov.querySelector(":scope>.card.ok-str:not(.fcard)"));
   ov.querySelectorAll(":scope>.card:is(.ok-form,.ok-str):not(.fcard):not(.mfm)").forEach(okFoot);
+  ov.querySelectorAll(":scope>.card:not(.fcard)").forEach(c => {
+    requestAnimationFrame(() => pillShow(c));
+    if (!c._pills) c.addEventListener("click", e => e.target.closest(".mfh,summary") && requestAnimationFrame(() => pillShow(c)));
+    c._pills = 1;
+  });
   ov.querySelectorAll(":scope>.card:not(.fcard):not(.rtv):not(.odw):not(.hmc)").forEach(c => {
     c.classList.add("okw");
     if (c.querySelector(":scope>.okx")) return;
