@@ -1262,20 +1262,27 @@ function trvRoute(map, r, h, marks) {
       ["rt1", "rt0"].forEach(i => map.getLayer(i) && map.removeLayer(i));
       if (map.getSource("rt")) map.removeSource("rt");
       map.addSource("rt", { type: "geojson", data: trvLine(t.line) });
-      map.addLayer({
-        id: "rt0",
-        type: "line",
-        source: "rt",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#fff", "line-width": 7, "line-opacity": 0.9 }
-      });
-      map.addLayer({
-        id: "rt1",
-        type: "line",
-        source: "rt",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": col, "line-width": 4 }
-      });
+      const under = map.getLayer("hm-lab") ? "hm-lab" : undefined; // linia szlaku pod nazwami z mapy huba
+      map.addLayer(
+        {
+          id: "rt0",
+          type: "line",
+          source: "rt",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": "#fff", "line-width": 7, "line-opacity": 0.9 }
+        },
+        under
+      );
+      map.addLayer(
+        {
+          id: "rt1",
+          type: "line",
+          source: "rt",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": col, "line-width": 4 }
+        },
+        under
+      );
       trvGrow(map, t.line, r.id + "|" + h.n);
     };
   map.loaded() || map.isStyleLoaded() ? draw() : map.once("load", draw);

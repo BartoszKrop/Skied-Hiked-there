@@ -181,6 +181,7 @@ async function openHubMap(r, focus) {
     total = (r.hikes || []).filter(h => h && !h.del && (MAP_LINKS || !isLink(h))).length;
   if (!hs.length) return;
   trasyLoad();
+  hgtLoad();
   const dk = h => Math.max(0, DIFF.indexOf(h.d)),
     st = i => {
       const v = visits[r.id] || {};
@@ -310,6 +311,7 @@ async function openHubMap(r, focus) {
       HM.sel = i;
       labs.forEach((l, k) => l.el.classList.toggle("on", k === i));
       document.querySelectorAll("#hml .hmr").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+      lay();
     };
     /* po zaznaczeniu w dymku: punkty i lista pod mapą */
     const paint = () => {
@@ -352,40 +354,63 @@ async function openHubMap(r, focus) {
     const labs = hs.map((h, i) => {
       const el = document.createElement("div");
       el.className = "hmk";
-      el.innerHTML = pinHtml(h, i) + `<span>${esc(h.n)}</span>`;
+      el.title = h.n;
+      el.innerHTML = pinHtml(h, i);
       el.onclick = ev => {
         ev.stopPropagation();
         show(i);
       };
-      const mk = new maplibregl.Marker({ element: el, anchor: "left", offset: [-13, 0] }).setLngLat(h.ll).addTo(map);
-      return { el, sp: el.lastChild, ll: h.ll, mk, k: dk(h) };
+      const mk = new maplibregl.Marker({ element: el }).setLngLat(h.ll).addTo(map);
+      return { el, ll: h.ll, mk, k: dk(h) };
     });
-    /* Nazwy: pokazuj, dopóki nie nachodzą na siebie ani na inne punkty; po przybliżeniu pojawiają się kolejne. */
+    /* Nazwy to warstwa MapLibre z kolizjami: tylko tam, gdzie jest miejsce, po przybliżeniu przybywa. Pierwszeństwo: zaznaczony, Twoje, częściej opisywane, wyższe.
+       Niewidoczne kwadraty (hm-blk) rezerwują miejsce pod pinezkami; warstwy wyżej w stylu są rozmieszczane pierwsze. */
     const lay = () => {
-      const vis = labs.map(l => HM.f < 0 || l.k === HM.f),
-        used = labs.map((l, i) => {
-          if (!vis[i]) return null;
-          const p = map.project(l.ll);
-          return { x: p.x - 13, y: p.y - 13, w: 26, h: 26 };
-        }),
-        hit = (a, b) => a && b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-      labs.forEach((l, i) => {
-        l.el.style.display = vis[i] ? "" : "none";
-        if (!vis[i]) return;
-        l.sp.style.display = "";
-        const p = map.project(l.ll),
-          rc = { x: p.x + 15, y: p.y - 10, w: l.sp.offsetWidth + 4, h: 20 },
-          bad = used.some((u, j) => (j !== i && hit(rc, u)) || (j < i && u && u.lab && hit(rc, u.lab)));
-        if (bad && i !== HM.sel) l.sp.style.display = "none";
-        else used[i].lab = rc;
+      labs.forEach((l, i) => (l.el.style.display = HM.f < 0 || l.k === HM.f ? "" : "none"));
+      if (!map.getLayer("hm-lab")) return;
+      const f = HM.f < 0 ? ["literal", true] : ["==", ["get", "k"], HM.f];
+      map.setFilter("hm-lab", ["all", f, ["!=", ["get", "i"], HM.sel]]);
+      map.setFilter("hm-blk", f);
+      map.setFilter("hm-sel", ["all", f, ["==", ["get", "i"], HM.sel]]);
+    };
+    const names = () => {
+      const ops = (HOP[r.id] || {}).list || [],
+        pop = i => ops.filter(x => +x.hike === ix[i]).length,
+        order = hs.map((_, i) => i).sort((a, b) => !st(a) - !st(b) || pop(b) - pop(a) || hikeHgt(r, hs[b]) - hikeHgt(r, hs[a])),
+        txt = {
+          "text-field": ["get", "n"],
+          "text-font": ["Noto Sans Bold"],
+          "text-size": 13,
+          "text-max-width": 9,
+          "text-variable-anchor": ["left", "right", "top", "bottom"],
+          "text-radial-offset": 1.2,
+          "text-justify": "auto"
+        },
+        paint = { "text-color": "#1b2430", "text-halo-color": "#fff", "text-halo-width": 2 };
+      map.addImage("hmblk", { width: 28, height: 28, data: new Uint8Array(28 * 28 * 4) });
+      map.addSource("hm", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: hs.map((h, i) => ({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: h.ll },
+            properties: { i, n: h.n.replace(/\s*\(\d{3,4}\s?m\)/, ""), k: dk(h), s: order.indexOf(i) }
+          }))
+        }
       });
+      map.addLayer({ id: "hm-lab", type: "symbol", source: "hm", layout: { ...txt, "symbol-sort-key": ["get", "s"] }, paint });
+      map.addLayer({ id: "hm-blk", type: "symbol", source: "hm", layout: { "icon-image": "hmblk", "icon-allow-overlap": true, "icon-padding": 0 } });
+      map.addLayer({ id: "hm-sel", type: "symbol", source: "hm", layout: { ...txt, "text-allow-overlap": true }, paint });
+      map.on("click", "hm-lab", e => show(e.features[0].properties.i));
+      map.on("mouseenter", "hm-lab", () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", "hm-lab", () => (map.getCanvas().style.cursor = ""));
+      lay();
     };
     map.on("load", () => {
-      lay();
+      names();
       if (focus != null && ix.indexOf(focus) >= 0) show(ix.indexOf(focus), true);
     });
-    map.on("zoomend", lay);
-    map.on("moveend", lay);
     document.querySelectorAll("#hml .hmr").forEach(
       b =>
         (b.onclick = () => {

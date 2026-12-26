@@ -145,20 +145,27 @@ function rtLabels(map, M, sel) {
   const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1],
     rank = m => (sel.includes(m.x.k) ? 0 : m.x.start ? 1 : 2),
     P = M.map(m => ({ m, p: map.project(m.x.ll), s: m.el.querySelector("span") })),
-    used = P.map(({ p }) => [p.x - 10, p.y - 10, p.x + 10, p.y + 10]);
+    box = ({ p }) => [p.x - 10, p.y - 10, p.x + 10, p.y + 10],
+    used = P.filter(q => sel.includes(q.m.x.k)).map(box), // nazwy punktów trasy mają pierwszeństwo przed kropkami pozostałych
+    rest = P.filter(q => !sel.includes(q.m.x.k)).map(box);
   P.sort((a, b) => rank(a.m) - rank(b.m)).forEach(({ m, p, s }) => {
     if (!s) return;
     const w = s.offsetWidth,
       h = s.offsetHeight,
+      mine = sel.includes(m.x.k),
       spots = [
         [14, -h / 2],
         [-14 - w, -h / 2],
         [-w / 2, -14 - h],
-        [-w / 2, 13]
+        [-w / 2, 13],
+        [11, -h - 6],
+        [11, 6],
+        [-11 - w, -h - 6],
+        [-11 - w, 6]
       ],
       inside = ([dx]) => p.x + dx >= 4 && p.x + dx + w <= map.getContainer().clientWidth - 4, // napis nie wychodzi za ekran
-      free = ([dx, dy]) => !used.some(u => hit([p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h], u)),
-      at = spots.find(x => inside(x) && free(x)) || (sel.includes(m.x.k) ? spots.find(inside) || spots[0] : null);
+      free = ([dx, dy]) => !used.concat(mine ? [] : rest).some(u => hit([p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h], u)),
+      at = spots.find(x => inside(x) && free(x)); // bez wolnego miejsca nazwa się chowa (jest na liście pod mapą), po przybliżeniu wraca
     s.style.visibility = at ? "" : "hidden";
     if (!at) return;
     const el = s.parentNode;
