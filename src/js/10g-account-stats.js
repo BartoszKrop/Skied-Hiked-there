@@ -849,6 +849,7 @@ function renderStats() {
           const o = yOf(y);
           o.p[r.id] = (o.p[r.id] || 0) + 1;
           o.n++;
+          (o.c = o.c || []).push({ r, i });
         });
       });
     });
@@ -873,7 +874,7 @@ function renderStats() {
   const sel = list.some(x => x.k === STSEL[MODE]) ? STSEL[MODE] : list.length ? list[list.length - 1].k : null,
     cur = list.find(x => x.k === sel),
     per = cur && W ? periodOptions().find(x => x.v === "s" + sel) : null;
-  STM = { list, sel, SE, per };
+  STM = { list, sel, SE, YE, per };
   let season = "";
   if (cur && W) {
     const o = SE[sel],
@@ -907,7 +908,7 @@ function renderStats() {
     view = $("v-statystyki"),
     top = view.scrollTop;
   $("stats").innerHTML =
-    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div><div class="smt-h"><b>${cur ? cur.head : "Brak sezonów"}</b>${cur ? `<span>${cur.sub}</span>` : ""}</div>${per ? `<button type="button" class="smt-share">${IC.ext}<span>Udostępnij</span></button>` : ""}</div>
+    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div><div class="smt-h"><b>${cur ? cur.head : "Brak sezonów"}</b>${cur ? `<span>${cur.sub}</span>` : ""}</div>${per || (!W && cur && !RO) ? `<button type="button" class="smt-share">${IC.ext}<span>Udostępnij</span></button>` : ""}</div>
     ${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
     <h2 class="st-t">Od początku</h2><div class="st-grid">${cards.map(c => cell(c[0], c[1])).join("")}</div>
     <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
@@ -924,7 +925,7 @@ $("stats").addEventListener("click", e => {
     renderStats();
     return;
   }
-  if (hit(".smt-share")) return void openShare("gory", STM.per);
+  if (hit(".smt-share")) return void (MODE === "w" ? openShare("gory", STM.per) : openShare("rok", STM.sel));
   if (hit(".smt-add")) return void openQuickVisit();
   if (hit(".st-fold")) {
     RKOPEN.mine = !RKOPEN.mine;

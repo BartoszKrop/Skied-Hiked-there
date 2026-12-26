@@ -704,6 +704,11 @@ const SHTAB = [
   [
     ["trip3", "3D"],
     ["trip", "Okładka"]
+  ],
+  [
+    ["rok", "Góry"],
+    ["kolekcja", "Kolekcja"],
+    ["mapa", "Mapa"]
   ]
 ];
 /* kind: "gory" i "period" (Staty, ten sam sezon jako góry albo mapa), "odcisk" (per = ośrodek) */
@@ -738,7 +743,17 @@ async function openShare(kind, per) {
     ov.style.display = "flex";
     await loadGeo();
   }
-  const own = { gory: obrGory, odcisk: obrOdcisk, trip: obrTrip, m3: obrM3, trip3: obrTrip3, rok3: () => obrRok3() }[kind];
+  const own = {
+    gory: obrGory,
+    odcisk: obrOdcisk,
+    trip: obrTrip,
+    m3: obrM3,
+    trip3: obrTrip3,
+    rok3: () => obrRok3(),
+    rok: obrRok,
+    kolekcja: obrKolekcja,
+    mapa: obrMapa
+  }[kind];
   let cv = null;
   if (kind === "m3" || kind === "rok3" || kind === "trip3") {
     ov.innerHTML = `<div class="shwait" role="status"><span class="shsp"></span>${tr("Rysuję góry…")}</div>`;
@@ -791,7 +806,9 @@ async function openShare(kind, per) {
                     ? "rok-3d"
                     : kind === "gory"
                       ? "sezon"
-                      : kind) +
+                      : kind === "rok" || kind === "kolekcja" || kind === "mapa"
+                        ? "lato-" + kind
+                        : kind) +
             "-9x16.png",
           b,
           msg

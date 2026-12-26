@@ -102,7 +102,8 @@
 - Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek). Zimowa lista ośrodków ma odcisk zamiast flagi (`.flg.oi`; przy sortowaniu innym niż krajami mała flaga przed opisem w wierszu), długie listy przez `odcLazy(kontener)` (tylko widoczne wiersze).
 - Wysokości punktów letnich: `hikeNameHgt(h)` = liczba z nazwy miejsca, **jedyna, którą wolno pokazać jako tekst**. `hikeHgt(r, h)` = ta sama, a gdy jej nie ma, `src/wysokosci.json` (z Colaba `tools/wysokosci.ipynb` → `tools/wysokosci.py`; `hgtLoad()` pobiera przy pierwszym użyciu), brak = 0. Wartości z pliku służą tylko do kształtu rysowanych gór: część jest bardzo błędna (niedokładne pinezki), więc nigdy ich nie wypisuj. Nigdy nie szacujemy.
 
-## Obrazy 9:16 (`10m-obrazy.js`, tylko zima)
+## Obrazy 9:16 (`10m-obrazy.js`)
+- Lato (Staty → Moje → „Udostępnij”, rok wybrany na górach): zakładki `rok` (do 5 najwyższych celów roku w grani o wschodzie słońca; liczby tylko z `hikeNameHgt`), `kolekcja` (znaczki `punktSvg` 3×4, puste pola kreskowane, powyżej 12 najwyżej ocenione i „+N”) i `mapa` (jasna mapa przybliżona do odwiedzonych; ląd z `loadGeo`, kraje z `countries.json`). Dane: `STM.YE[rok]` (`p` miejsca, `c` cele).
 - `openShare("gory", okres)` z „Udostępnij” na górach sezonów (Staty → Moje; druga zakładka okna = dawna mapa, `"period"`) i `openShare("odcisk", ośrodek)` z „Udostępnij” przy „Wizyty” na karcie ośrodka (`obrBtn`: tylko „Byłem”, własny profil i ośrodek z odciskiem).
 - Treść w polu x 64–940, y 170–1510, reszta to miejsce na opis i przyciski TikToka (tam tylko las). Adres `mountained.pl` na stałe.
 - Liczby tylko z wizyt; niewpisane dni, km i prędkość znikają (bez dni: liczba wizyt). Najwyżej 10 sezonów, zawsze z wybranym. Góry przez `granSvg` z `pw` (szczyty tylko w tej szerokości).
