@@ -17,6 +17,7 @@ function openSheet1(id) {
   if (LOW) lowHide();
   if (!LWFROM) LOWH = null;
   curId = id;
+  recentAdd(id);
   confirmDel = false;
   armedStay = -1;
   document.body.classList.add("shopen");
@@ -959,7 +960,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}${!RO && (visits[r.id] || ARCH[arKey(r.id)]) ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
+        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${RO ? "" : `<button class="aci" data-a="c">${IC.compare}<span>Porównaj z…</span></button>`}${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}${!RO && (visits[r.id] || ARCH[arKey(r.id)]) ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - b.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -969,6 +970,7 @@ function renderSheet0() {
           if (!bt) return;
           hideNickPop();
           if (bt.dataset.a === "x") arForget(r.id);
+          else if (bt.dataset.a === "c") openCompare(r.id);
           else if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
           else if (bt.dataset.a === "m") {
             closeSheet();

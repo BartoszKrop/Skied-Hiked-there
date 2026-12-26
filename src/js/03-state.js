@@ -180,6 +180,8 @@ function wipeLocal(frd) {
     localStorage.removeItem("skibeen.routes");
     localStorage.removeItem("skibeen.favr");
     localStorage.removeItem("skibeen.arch");
+    localStorage.removeItem("skibeen.recent.w");
+    localStorage.removeItem("skibeen.recent.s");
     if (!frd) localStorage.removeItem("sht-frd"); // frd = zostaw kopię danych obserwowanych (to samo konto)
   } catch (e) {}
 }

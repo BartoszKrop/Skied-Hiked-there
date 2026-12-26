@@ -2251,3 +2251,7 @@ body.summer #msnow{display:none}
 .legend.sn .lgw:not(button){order:2}
 .legend .lgw i{width:8px;height:8px;border:1px solid #2f66c9}
 .mapchips2 #m3chip{min-width:30px;padding:0 6px}
+/* porównanie dwóch miejsc (11g) */
+.cmp .cmps{margin:12px 2px 4px}.cmp .cmpo{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.cmp .cmpo .odc{width:44px;flex:none}.cmp .cmpo small{display:block;color:var(--mute)}
+.cmph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmph button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);color:var(--text);font:inherit}.cmph .odc{width:64px}.cmph b{font-size:var(--t15);line-height:1.25;overflow-wrap:anywhere}.cmph small{color:var(--mute)}
+.cmpr{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);text-align:center}.cmpl{font-size:var(--t13);color:var(--mute);line-height:1.3}.cmpv{min-width:0;font-size:var(--t15);line-height:1.35;overflow-wrap:anywhere}.cmpv.best{color:var(--accent);font-weight:700}.cmpv.less{color:var(--mute)}.cmpv .dbar{margin:0 0 5px}.cmpv small{color:var(--mute);font-weight:400}
