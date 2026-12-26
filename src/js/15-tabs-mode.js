@@ -143,6 +143,9 @@ function show(t) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
+  tipHide();
+  if (t === "tier") tip("tier");
+  if (t === "wyjazdy") tip(tripOpen ? "wyjazd" : "plany");
   if (t === "ranking") renderRank();
   Object.keys(VLATER).forEach(k => viewOn(k) && VLATER[k]());
   if (t === "statystyki") renderStats(); // rysunki miejsc dociągają się dopiero na otwartym ekranie

@@ -10,6 +10,7 @@ function openTrip(id) {
   if (t) seenSet(id, Date.now());
   renderTrips();
   $("v-wyjazdy").scrollTop = 0;
+  tip("wyjazd");
 }
 /* ośrodek zimowego wyjazdu: wybrany, a bez wyboru jedyny ośrodek rozłożony na dni */
 function tripBase(t) {

@@ -20,6 +20,7 @@ function tripTabSet(v) {
     sc.scrollTop = y < top ? y : Math.max(top, tripTabY[v]);
   }
   tripTab = v;
+  if (v === "k") tip("koszty");
 }
 /* „Dla kogo?” przy rzeczy do kupienia: „Wszyscy” albo wybrane osoby */
 const forChips = ppl =>

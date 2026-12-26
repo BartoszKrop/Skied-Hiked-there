@@ -18,6 +18,7 @@ function openSheet1(id) {
   if (!LWFROM) LOWH = null;
   curId = id;
   recentAdd(id);
+  tip("karta");
   confirmDel = false;
   armedStay = -1;
   document.body.classList.add("shopen");

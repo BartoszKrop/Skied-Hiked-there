@@ -91,7 +91,7 @@ function settingsCard() {
   const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)),
     row = (id, ic, t, x) =>
       `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
-  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pokaż przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
+  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><div class="fld"><label>KOLOR PRZYCISKÓW (${MODE === "s" ? "LATO" : "ZIMA"})</label><div class="accsw" id="accsw">${accSwatches()}</div></div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pełny przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
 }
 /* lista źródeł mapy (przycisk #mattr w rogu); pełna: prawne/#zrodla */
 function openMapSources() {
@@ -268,18 +268,22 @@ const TOUR = [
   { t: "Witaj", x: "Pokażę to, czego nie widać na pierwszy rzut oka, przede wszystkim planer wyjazdów. Możesz pominąć w każdej chwili." },
   {
     v: "mapa",
+    kr: 1,
     s: "#mode",
     t: "Zima i lato",
     x: "Ten przełącznik zmienia tryb: <b>Skied there</b> to ośrodki narciarskie zimą, <b>Hiked there</b> to miejsca i szlaki górskie latem. Każdy tryb ma własną mapę, listę, statystyki i oceny."
   },
   {
     v: "mapa",
+    kr: 1,
     s: ".legend",
     t: "Legenda to przełącznik",
     x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kliknij kolor w legendzie, żeby ukryć albo pokazać punkty tego rodzaju</b>, na przykład tylko Twoje plany albo same nieodwiedzone."
   },
   {
     v: "mapa",
+    kr: 1,
+    tip: "karta",
     sh: 1,
     pre: () => {
       TOURSA = showAll;
@@ -310,6 +314,7 @@ const TOUR = [
   },
   {
     v: "mapa",
+    kr: 1,
     pre: () => openMapFilters(),
     s: ".mfm .mfgp",
     t: "Filtry mapy",
@@ -317,6 +322,9 @@ const TOUR = [
   },
   {
     v: "wyjazdy",
+    kr: 1,
+    tip: "plany",
+    xk: "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów.",
     s: '#nav button[data-t="plany"]',
     t: "Wyjazdy",
     x: "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów. Pokażę to na przykładowym wyjeździe."
@@ -330,6 +338,7 @@ const TOUR = [
   {
     v: "wyjazdy",
     demo: 1,
+    tip: "wyjazd",
     s: '.pday[data-d="1"]',
     t: "Cele w dniach",
     x: "To przykładowy wyjazd, nic się z niego nie zapisuje. Dotknij celu, żeby zobaczyć pogodę i komentarze albo przenieść go na inny dzień. Cele bez dnia czekają na dole w sekcji Do ustalenia."
@@ -345,6 +354,7 @@ const TOUR = [
     v: "wyjazdy",
     demo: 1,
     k: 1,
+    tip: "koszty",
     s: ".kze",
     t: "Wydatki",
     x: "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli. Swoje wydatki edytujesz lub usuwasz, a nowy dodasz pod listą."
@@ -384,6 +394,7 @@ const TOUR = [
   },
   {
     v: "tier",
+    tip: "tier",
     s: '#nav button[data-t="tier"]',
     t: "Tier lista",
     x: () => (MODE === "s" ? "Przeciągnij przebyte szlaki do poziomów od S do D." : "Przeciągnij odwiedzone ośrodki do poziomów od S do D.")
@@ -414,12 +425,86 @@ const TOUR = [
         : "W profilu, w sekcji Ustawienia, wczytasz dni narciarskie z eksportu Apple Health (<b>export.zip</b>, np. z aplikacji Ski Tracks). Plik czyta tylko Twoja przeglądarka. Ośrodki rozpoznają się po nazwie lub trasie GPS, kolejne dni sklejają się w jedną wizytę, a przed zapisem widzisz podgląd."
   }
 ];
-function startTour(force) {
-  const STEPS = TOUR.filter(q => (!q.only || q.only === MODE) && (!q.cond || q.cond()));
+/* dymek przy pierwszym wejściu w ekran: bez przyciemnienia, znika po stuknięciu gdziekolwiek; każdy raz (skibeen.tip.<nazwa>), najwyżej jeden na uruchomienie */
+const TIPS = {
+  karta: ["#sheet #sstat, #sheet .two", "Karta miejsca", "Tu zaznaczysz wizytę lub plan, ocenisz miejsce, odhaczysz szlaki i przeczytasz opinie innych."],
+  plany: [
+    '#nav button[data-t="plany"]',
+    "Wyjazdy",
+    "Planer wyjazdów. Dodajesz nowy wyjazd, a w środku układasz cele w dni, liczysz koszty i robisz listę zakupów."
+  ],
+  wyjazd: [
+    "#trips .pday",
+    "Cele w dniach",
+    "Dotknij celu, żeby zobaczyć pogodę i komentarze albo przenieść go na inny dzień. Cele bez dnia czekają na dole w sekcji Do ustalenia."
+  ],
+  koszty: [
+    "#trips .kze",
+    "Wydatki",
+    "Wydatki możesz rozliczać w różnych walutach, a kursy same pobierają się z internetu. Przy każdym widać, kto zapłacił i na kogo się dzieli."
+  ],
+  tier: [
+    '#nav button[data-t="tier"]',
+    "Tier lista",
+    () => (MODE === "s" ? "Przeciągnij przebyte szlaki do poziomów od S do D." : "Przeciągnij odwiedzone ośrodki do poziomów od S do D.")
+  ]
+};
+let tipDone = false;
+const tipSeen = n => {
+  try {
+    localStorage.setItem("skibeen.tip." + n, "1");
+  } catch (e) {}
+};
+function tipHide() {
+  const t = $("tip");
+  if (!t) return;
+  t.remove();
+  removeEventListener("pointerdown", tipHide, true);
+  removeEventListener("scroll", tipHide, true);
+}
+function tip(name) {
+  try {
+    if (tipDone || RO || localStorage.getItem("skibeen.tip." + name)) return;
+  } catch (e) {
+    return;
+  }
+  clearTimeout(tip._t);
+  tip._t = setTimeout(() => {
+    const [sel, title, text] = TIPS[name],
+      el = document.querySelector(sel),
+      q = el && el.getBoundingClientRect(),
+      ov = $("acctov");
+    if (tipDone || !q || !q.width || q.bottom < 0 || q.top > innerHeight - 40) return;
+    if ($("tour") || $("tourask") || $("splash") || $("appdlg") || (ov && ov.style.display === "flex")) return;
+    tipDone = true;
+    tipSeen(name);
+    const b = document.createElement("div");
+    b.id = "tip";
+    b.setAttribute("role", "status");
+    b.innerHTML = `<b>${title}</b><span>${typeof text === "function" ? text() : text}</span>`;
+    document.body.append(b);
+    const w = b.offsetWidth,
+      h = b.offsetHeight,
+      x = Math.max(10, Math.min(innerWidth - w - 10, q.left + q.width / 2 - w / 2)),
+      up = q.bottom + h + 14 > innerHeight;
+    b.classList.toggle("up", up);
+    b.style.left = x + "px";
+    b.style.top = (up ? q.top - h - 10 : q.bottom + 10) + "px";
+    b.style.setProperty("--ax", Math.max(12, Math.min(w - 22, q.left + q.width / 2 - x - 5)) + "px");
+    addEventListener("pointerdown", tipHide, true);
+    addEventListener("scroll", tipHide, true);
+  }, 800);
+}
+/* force = na życzenie; full = wszystkie kroki (Ustawienia → Pomoc), inaczej tylko te z kr */
+function startTour(force, full) {
+  const STEPS = TOUR.filter(q => (full || q.kr) && (!q.only || q.only === MODE) && (!q.cond || q.cond())).map(q => (!full && q.xk ? { ...q, x: q.xk } : q));
   try {
     if (!force && (localStorage.getItem("skibeen.tour") === "1" || RO || Object.keys(wVisits).length + Object.keys(sVisits).length)) return;
   } catch (e) {}
   if ($("tour")) return;
+  tipHide();
+  tipDone = true; // po przewodniku w tym uruchomieniu bez dymków
+  STEPS.forEach(q => q.tip && tipSeen(q.tip));
   let i = 0;
   const ov = document.createElement("div");
   ov.id = "tour";
@@ -714,7 +799,7 @@ function bindSettings() {
     if (tb)
       tb.onclick = () => {
         leaveAccount();
-        startTour(true);
+        startTour(true, true);
       };
   }
   {
