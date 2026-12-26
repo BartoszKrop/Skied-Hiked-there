@@ -733,7 +733,7 @@ function renderStats() {
                 : `<div class="card">${rankBody}</div>`;
   const planned = R.filter(r => isPlan(r.id)).length;
   const mx = (L, f) => L.reduce((m, r) => (!m || f(r) > f(m) ? r : m), null),
-    shortN = r => esc(r.n.length > 22 ? r.n.slice(0, 21) + "…" : r.n);
+    shortN = r => esc(sname(r).length > 22 ? sname(r).slice(0, 21) + "…" : sname(r));
   const cCnt = {};
   vis.forEach(r =>
     r.c.split(",").forEach(c => {
@@ -799,7 +799,7 @@ function renderStats() {
   const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`,
     num = n => Math.round(n).toLocaleString("pl-PL"),
     place = (r, lines, val) =>
-      `<button type="button" class="smt-li rkl" data-id="${esc(r.id)}"><span><b>${esc(r.n)}</b>${lines.map(l => `<small>${l}</small>`).join("")}</span>${val ? `<i>${val}</i>` : ""}</button>`;
+      `<button type="button" class="smt-li rkl" data-id="${esc(r.id)}"><span><b>${esc(sname(r))}</b>${mrest(r) ? `<small>${esc(mrest(r))}</small>` : ""}${lines.map(l => `<small>${l}</small>`).join("")}</span>${val ? `<i>${val}</i>` : ""}</button>`;
   const resortsTxt = n => `${n} ${plur(n, "ośrodek", "ośrodki", "ośrodków")}`,
     placesTxt = n => `${n} ${plur(n, "miejsce", "miejsca", "miejsc")}`,
     trailsTxt = n => `${n} ${plur(n, "cel", "cele", "celów")}`,

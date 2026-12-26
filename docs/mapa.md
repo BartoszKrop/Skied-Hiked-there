@@ -14,6 +14,7 @@
   pełna nazwa jest w karcie/liście; nowe miejsce z nawiasem oceń tak samo);
   w MapLibre kolejność warstw to etykiety pod kropkami (`pu-l`, `pm-l`, potem `pu-p`, `pm-h`, `pm-p`), priorytet etykiety = zaznaczone > byłem/planuję > reszta, potem `k`;
   kolizje załatwia `text-variable-anchor` + `text-padding`.
+  Od v993 `mn` mają też ośrodki o nazwie dłuższej niż 24 znaki (nazwa, której się używa; musi być fragmentem `n`): listy, plan wyjazdu, staty i rankingi pokazują `sname(r)`, a w drugiej linii `mrest(r)` (reszta członów). Karta i szukanie: pełne `n`.
 - Wydajność MapLibre: etykiety miast przy kropkach znikają dzięki warstwom kolizji `pu-b`/`pm-b` (przezroczysta ikona 60×60 px przy każdej kropce, `minzoom` 5, tuż nad `wname`, więc układają się przed miastami, a po górach i wodach); `setFilter` i `setPaintProperty` z wyrażeniem zależnym od danych przeładowują kafelki, więc nie używać ich do ukrywania miast.
 - Nazwy z podkładu (MapLibre, warstwy `city`/`peak`) wchodzą później niż ośrodki: stolice i największe miasta od 5, mniejsze miasta od ok. 8–9,5, miasteczka od 10,5, szczyty od 12,5.
 - `14c-track.js` (**wyłączone** flagą `TRK_ON = false`, przycisk ukryty;

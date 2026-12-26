@@ -56,7 +56,7 @@ function tripHead(t, W, base, rb) {
   const facts = [base.k ? tr(Math.round(base.k) + " km tras") : "", base.e ? tr("do " + base.e + " m") : "", rb && rb.n ? `★ <b>${fmtAvg(rb.a)}</b>` : ""]
     .filter(Boolean)
     .join(" · ");
-  return `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(base.n)}</span></button><div><span>${facts}</span><button type="button" class="plnk" id="tbase">Zmień</button></div></div>${img}${d3}</div>`;
+  return `<div class="tpr"><button class="tpro" aria-label="${esc(base.n)}">${odcHtml(base)}</button><div class="tprb"><button class="tprn"><span>${esc(sname(base))}</span></button>${mrest(base) ? `<small class="mrest">${esc(mrest(base))}</small>` : ""}<div><span>${facts}</span><button type="button" class="plnk" id="tbase">Zmień</button></div></div>${img}${d3}</div>`;
 }
 function renderTrips() {
   const box = $("trips");
@@ -121,12 +121,12 @@ function renderTrips() {
     if (it.custom) return "";
     if (!r) return tr("(miejsce usunięte)");
     if (it.m === "w")
-      return [it.day && base && r !== base ? tr("inny ośrodek") : "", tr(r.k + " km tras"), r.e && !it.day ? tr("do " + r.e + " m") : ""]
+      return [mrest(r), it.day && base && r !== base ? tr("inny ośrodek") : "", tr(r.k + " km tras"), r.e && !it.day ? tr("do " + r.e + " m") : ""]
         .filter(Boolean)
         .join(", ");
     if (!h) return tr("szlak nie jest już dostępny");
     const v = hikeNameHgt(h);
-    return [v && !String(it.n).includes(v) ? v + " m" : "", h.d ? tr(h.d) : "", r.n].filter(Boolean).join(", ");
+    return [v && !String(it.n).includes(v) ? v + " m" : "", h.d ? tr(h.d) : "", sname(r)].filter(Boolean).join(", ");
   };
   /* cel w dniu albo propozycja: dotknięcie rozwija resztę (pogoda, komentarze, zmiana dnia, usunięcie) */
   const row = (it, idx) => {
@@ -157,7 +157,7 @@ function renderTrips() {
           ? `<div class="aci">${IC.cal}<span>Dzień</span><select class="sel tdaysel" data-ti="${idx}" aria-label="Wybierz dzień"><option value="0">${it.day ? "Do ustalenia" : "Wybierz dzień"}</option>${Array.from({ length: D }, (_, k) => `<option value="${k + 1}" data-short="${esc(day(k + 1))}" ${it.day === k + 1 ? "selected" : ""}>${dayName(k + 1)}</option>`).join("")}</select></div>`
           : ""
       }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a>${!it.custom && h && h.ll ? `<a class="aci" target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map}<span>${tr("Trasa w Mapy.com")}</span>${IC.ne}</a>` : ""}<button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
-    return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length && !on ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day && !on ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${on ? panel() : ""}</div>`;
+    return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.m === "w" && !it.custom && r ? sname(r) : it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length && !on ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day && !on ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${on ? panel() : ""}</div>`;
   };
   const body = Array.from({ length: D }, (_, k) => {
     const d = k + 1,

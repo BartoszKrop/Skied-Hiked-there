@@ -439,6 +439,25 @@ const FILMS = [
   ["int", "Interstellar"],
   ["sm", "Dźwięki muzyki"]
 ];
+/* listy, wyjazd, staty i rankingi: krótka nazwa (`mn`), a `mrest` = pozostałe człony pełnej na drugą linię */
+function sname(r) {
+  return filmMode && r.fl ? dname(r) : r.mn || r.n;
+}
+function mrest(r) {
+  if (!r.mn || (filmMode && r.fl)) return "";
+  return r.n
+    .replace(/\u200b/g, "")
+    .split(r.mn)
+    .join("|")
+    .replace(
+      /Skicircus|Skigebiet|Ski Area|Skiarea(?!l)|Skiarena|Skiareál|Smučišča|Mountain Resort|Ośrodek Narciarski|Estació d'Esquí|Estación de Esquí y Montaña de/g,
+      "|"
+    )
+    .split(/\s*[|/():–]\s*|\s+-\s+/)
+    .map(x => x.replace(/^[\s-]+|[\s-]+$/g, ""))
+    .filter(x => x && x !== "Ski")
+    .join(" · ");
+}
 function mname(r) {
   const n = dname(r);
   return filmMode && r.fl ? n : r.mn || n;

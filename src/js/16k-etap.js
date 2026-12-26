@@ -83,7 +83,7 @@ function stageHtml(t, s) {
       its = t.items.filter(i => i.day === d),
       r = its.map(i => tripHike(i).r).find(Boolean) || tripBase(t),
       note = (t.dn[d] || "").trim(),
-      nm = its.length ? its.map(i => i.n).join(", ") : r ? r.n : "";
+      nm = its.length ? its.map(i => (i.m === "w" && !i.custom && byIdW[i.p] ? sname(byIdW[i.p]) : i.n)).join(", ") : r ? sname(r) : "";
     return (
       `<section class="tgb tgn"><small>${tr("Dziś")}, ${new Date().toLocaleDateString(LOC(), { weekday: "long" })}</small>${nm ? `<h2 class="tgnm">${esc(nm)}</h2>` : ""}${r ? `<div class="tgf">${placeSum(r)}</div>` : ""}${note ? `<div class="tgnt">${esc(note)}</div>` : ""}${
         r

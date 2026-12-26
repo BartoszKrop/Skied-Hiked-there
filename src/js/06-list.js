@@ -879,7 +879,7 @@ function listItem(r) {
   if (wxOn()) extra += wxChip(r);
   return `<div class="item ${v ? (v.s === "v" && !asPlan(r.id) ? "v" : "p") : ""}" data-id="${esc(r.id)}">
       ${W ? `<div class="flg oi">${odcHtml({ id: r.id, c: rc })}</div>` : fSort === "c" ? ringHtml(r, v) : `<div class="flg">${flag(rc)}</div>`}
-      <div class="t"><b>${esc(dname(r))}</b><small>${(() => {
+      <div class="t"><b>${esc(sname(r))}</b>${mrest(r) ? `<small class="mrest">${esc(mrest(r))}</small>` : ""}<small>${(() => {
         const hd = W ? (r.e ? "do " + r.e + " m" : "") : esc(r.r || "");
         const ex = extra || "";
         /* zimą zamiast flagi jest odcisk: bez nagłówków krajów mała flaga w opisie */

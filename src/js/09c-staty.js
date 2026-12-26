@@ -5,7 +5,7 @@ const STX = {}; /* przewinięcie gór w bok, osobno zima i lato */
 const RKSEL = { w: "cr", s: "ch" }; /* wybrany ranking społeczności */
 let comKind = { cv: "h", cp: "h" }; /* lato, „Popularne” i „Planowane”: h = szlaki (domyślnie), p = miejsca */
 
-const rkNm = r => `<span class="rkl" data-id="${esc(r.id)}">${esc(r.n)}</span>`;
+const rkNm = r => `<span class="rkl" data-id="${esc(r.id)}">${esc(sname(r))}</span>${mrest(r) ? `<div class="small mrest">${esc(mrest(r))}</div>` : ""}`;
 const rkStars = n => (n ? `<span style="color:var(--warn)">${"★".repeat(n)}</span>` : `<span class="small">bez oceny</span>`);
 const rkMoreBtn = (key, tot) =>
   tot > 10
@@ -183,7 +183,7 @@ function slnTap(e) {
           : ev.x && +ev.x.m
             ? `${tr(MONTHS[+ev.x.m - 1])} ${ev.x.y}`
             : tr("bez miesiąca");
-      return `<button type="button" class="smt-li rkl" data-id="${esc(r.id)}"${hk ? ` data-hi="${ev.i}"` : ""}><span><b>${esc(hk ? hk.n : r.n)}</b><small>${hk ? esc(r.n) + " · " : ""}${when}</small></span>${unit === "d" ? `<i>${ev.n} ${tr(plur(ev.n, "dzień", "dni", "dni"))}</i>` : ""}</button>`;
+      return `<button type="button" class="smt-li rkl" data-id="${esc(r.id)}"${hk ? ` data-hi="${ev.i}"` : ""}><span><b>${esc(hk ? hk.n : sname(r))}</b><small>${hk ? esc(sname(r)) + " · " : ""}${when}</small></span>${unit === "d" ? `<i>${ev.n} ${tr(plur(ev.n, "dzień", "dni", "dni"))}</i>` : ""}</button>`;
     })
     .join("");
 }
@@ -234,10 +234,17 @@ function rkData(pick) {
     star = a => "★ " + fmtAvg(a),
     cc = r => r.c.split(",")[0],
     seen = id => !RO && isVis(id),
-    place = (r, val, sub) => ({ n: r.n, sub: sub ?? esc(cname(cc(r))), val, id: r.id, vis: seen(r.id) }),
+    place = (r, val, sub) => ({
+      n: sname(r),
+      sub: sub ?? [mrest(r), cname(cc(r))].filter(Boolean).map(esc).join(" · "),
+      at: mrest(r),
+      val,
+      id: r.id,
+      vis: seen(r.id)
+    }),
     hike = (x, val) => ({
       n: x.h.n,
-      sub: esc(x.r.n),
+      sub: esc(sname(x.r)),
       val,
       id: x.r.id,
       hi: x.i,
@@ -266,8 +273,8 @@ function rkData(pick) {
           name = !nr ? "Trasa bez numeru i nazwy" : psIsNum(nr) ? "Trasa " + nr : nr;
         return {
           n: name,
-          at: r.n /* numer trasy bez ośrodka nic nie mówi: na podium dopisujemy ośrodek */,
-          sub: (p.length === 3 ? `<i class="rkps ps${p[2]}"></i>` : "") + esc(r.n),
+          at: sname(r) /* numer trasy bez ośrodka nic nie mówi: na podium dopisujemy ośrodek */,
+          sub: (p.length === 3 ? `<i class="rkps ps${p[2]}"></i>` : "") + esc(sname(r)),
           val: `${n} ${IC.heart}`,
           id: r.id,
           vis: seen(r.id),
@@ -355,7 +362,7 @@ function rkData(pick) {
         .sort((a, b) => (a.a == null) - (b.a == null) || (b.a || 0) - (a.a || 0) || b.nr - a.nr || b.ate - a.ate || a.n.localeCompare(b.n, "pl"))
         .map(x => ({
           n: x.n,
-          sub: `${byId[x.pid] ? esc(byId[x.pid].n) + " · " : ""}<span>jadło: ${x.ate}</span>`,
+          sub: `${byId[x.pid] ? esc(sname(byId[x.pid])) + " · " : ""}<span>jadło: ${x.ate}</span>`,
           val: x.a == null ? "<small>bez ocen</small>" : `${star(x.a)} <small>(${x.nr})</small>`,
           vis: !RO && !!(visits[x.pid] && visits[x.pid].sz && visits[x.pid].sz[x.n])
         })),
