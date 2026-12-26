@@ -593,8 +593,29 @@ $("filmchips").addEventListener("click", e => {
     fit();
   } catch (e) {}
 });
+/* stan listy (szukanie, status, kraj, sortowanie, filtry) osobno dla zimy i lata: zapamiętany przy wyjściu z trybu, przywracany po powrocie */
+const FMEM = {},
+  FIDS = ["q", "fcat", "fminr", "fminc", "fminkm", "fminel", "fwc", "fwx", "fwd", "fws", "fwsort", "fsort"];
+function fSave(m) {
+  FMEM[m] = {
+    v: [fCountry, fCat, fHd, fHt, fQ, fSort, fMinKm, fMinEl, fGroup, fMinR, fMinN, fMinC, fPrice, fWx, fWd, fWs, fWc, fStat],
+    dom: FIDS.map(i => $(i).value),
+    row6: $("frow6").style.display,
+    mine: mineDone[m]
+  };
+}
+function fLoad(m) {
+  const s = FMEM[m];
+  if (!s) return;
+  [fCountry, fCat, fHd, fHt, fQ, fSort, fMinKm, fMinEl, fGroup, fMinR, fMinN, fMinC, fPrice, fWx, fWd, fWs, fWc] = s.v;
+  setFStat(s.v[17]);
+  FIDS.forEach((i, k) => ($(i).value = s.dom[k]));
+  $("frow6").style.display = s.row6;
+  mineDone[m] = s.mine;
+}
 function setMode(m) {
   if (m === MODE) return;
+  fSave(MODE);
   if (MEP) meClose();
   closeSheet();
   snowMode = false;
@@ -674,9 +695,11 @@ function setMode(m) {
     });
     so.value = "c";
   }
+  fLoad(m);
   $("lview").style.display = m === "s" ? "" : "none";
   $("q").placeholder = tr(m === "s" ? "Szukaj miejsca lub celu" : "Szukaj ośrodka");
   buildCountrySelect();
+  $("fcountry").value = fCountry;
   buildGroupSelect();
   showAll = autoAll();
   buildDots();

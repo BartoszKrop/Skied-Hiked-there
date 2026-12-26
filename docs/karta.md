@@ -30,6 +30,7 @@
   3; dziś Camino Francés) dostaje pod nagłówkiem narzędzie „Zakres etapów” (`stageList`/`stageRangeHtml`/`stageApply` w `11-sheet.js`: od etapu – do etapu → Byłem/Planuję/Odznacz, zapis do `done`/`hp` jak przy pojedynczych szlakach;
   wybór zakresu w pamięci `STG`). Kolejność państw we wszystkich listach wyboru (filtr, powitanie, wybór celu wyjazdu) daje `ctryOrder(liczby)` w `06-list.js`: Polska, Szwajcaria, Włochy, Austria, Islandia, Norwegia, Nowa Zelandia, Kirgistan, Kazachstan, Kanada, Portugalia, USA, Gruzja, potem reszta wg liczby (Liechtenstein wymuszony po Chile, przed Rumunią);
   bez linii oddzielającej w filtrze miejsc (`ctryCnt`: zimą ośrodki, latem szlaki, nie huby).
+  Stan listy (szukanie, status, kraj, sortowanie, filtry) jest osobny dla zimy i lata (`fSave`/`fLoad` w `15`, w pamięci do przeładowania).
   Lista i filtry: `06-list.js` (`passF0`, `fMinR`, `fMinN`, `fView`);
   chipy aktywnych filtrów i reset: `13-map-terrain.js`, `15-tabs-mode.js`.
 
