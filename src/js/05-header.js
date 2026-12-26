@@ -3,7 +3,6 @@ function renderHeader() {
   const s = stats(),
     W = MODE === "w";
   document.title = (W ? "Skied there" : "Hiked there") + " · Mountained";
-  countUp();
   $("hstats").innerHTML =
     `<div><b>${s.n}</b><small>z ${R.length} ${W ? "ośrodków" : "miejsc"}</small></div>` +
     `<div><b>${s.countries.size}</b><small>${plur(s.countries.size, "kraj", "kraje", "krajów")}</small></div>` +
@@ -25,6 +24,7 @@ function renderHeader() {
       window.__hsk = key;
       return;
     }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     bs.forEach((b, i) => {
       const to = +b.textContent,
         from = prev[i];

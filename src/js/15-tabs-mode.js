@@ -405,24 +405,6 @@ function flipUI() {
   requestAnimationFrame(() => [a, h].forEach(e => e && e.classList.add("flip")));
   setTimeout(() => [a, h].forEach(e => e && e.classList.remove("flip")), 300);
 }
-function countUp() {
-  document.querySelectorAll("#hstats b").forEach(b => {
-    const to = parseFloat(b.textContent);
-    if (!isFinite(to) || to <= 0 || to > 99999 || b.dataset.cu === String(to)) return;
-    const from = parseFloat(b.dataset.cu) || 0;
-    b.dataset.cu = String(to);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t0 = performance.now(),
-      dur = 700,
-      txt = b.textContent;
-    (function f(t) {
-      const k = Math.min(1, (t - t0) / dur),
-        e = 1 - Math.pow(1 - k, 3);
-      b.textContent = k < 1 ? String(Math.round(from + (to - from) * e)) : txt;
-      if (k < 1) requestAnimationFrame(f);
-    })(t0);
-  });
-}
 const FILMS = [
   ["", "Wszystkie"],
   ["sw", "Star Wars"],
