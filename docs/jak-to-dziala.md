@@ -61,7 +61,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | „Byłem” | pierścień, zielona kropka leci z przycisku w pierwszą liczbę nagłówka, która podskakuje (przy zasłoniętym nagłówku sam pierścień), puls na mapie | mała nagroda i potwierdzenie, bez konfetti |
 | Nagłówek | liczby doliczają się, (bez paska postępu) | postęp |
 | Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |
-| Zima / lato | przejście kolorem przez ekran; śnieg albo słońce i chmury w nagłówku | od razu widać tryb |
+| Zima / lato | przejście kolorem przez ekran; śnieg albo promienie słońca w nagłówku (chmurki zdjęte: wchodziły na liczby) | od razu widać tryb |
 | Zmiana ekranu (strony, zakładki w ekranie, okna, ustawienia, Koszty) | jedno przenikanie 0,16 s bez przesunięcia (`xfade` w `src/app.css`, `xfade()` przy zmianie treści w miejscu); znak i kolor dolnej zakładki reagują w tej samej klatce co palec, menu i listy wyboru mają własne krótkie pojawienie | spokojnie i od razu |
 | Ładowanie | szare migoczące paski | wiadomo, że coś się wczytuje |
 

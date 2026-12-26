@@ -26,7 +26,7 @@
   aplikacja; Wyloguj/Usuń konto na dole), `openSettings()` = `openAccount()`.
   Kolor przycisków: `ACC`/`applyAccent` (`10d`), `skibeen.acc.w|s`, stosowany w `syncBars`.
   Sekcje „Udostępnij i eksportuj” i „Kopia zapasowa” usunięte ze statystyk (obrazy rankingu/mapy/roku ukryte do dopracowania;
-  został „Obraz sezonu”). Na ≥900 px śnieg/chmury na całej szerokości nagłówka i sylwetka gór (`header::after`).
+  został „Obraz sezonu”). Na ≥900 px śnieg/słońce na całej szerokości nagłówka i sylwetka gór (`header::after`).
   Obraz podglądu linku `og.png` generuje `python3 tools/og.py` (po zmianie podbij `?v=` w meta `og:image`).
 - v517: lista domyślnie „Krajami” (`fSort="c"`, nagłówki `.lch`, kolejność `ctryOrder`, w kraju `geoOrder`);
   wiersz pokazuje tylko „ostatnio RRRR”; zimą sortowania `mkm`/`mdd` (`stayTot`).
@@ -98,6 +98,7 @@
 - **Małe przyciski na mapie (decyzja właściciela, świadome odstępstwo od widocznych 44 px)**: „Aktywny wyjazd” (`#fabx.fabact`) ma wysokość 27 px, pismo i linię legendy; Lista, Filtry, „Usuń filtry” i lupka 30 px; pole dotyku do 44 px daje niewidoczne `::after`. Te przyciski, legenda i „Aktywny wyjazd” to jedna rodzina: półprzezroczyste z rozmyciem (`--pn` 62%, mniej nie, bo napis traci kontrast), cienka ramka, prawie bez cienia, pismo 600; „Aktywny wyjazd” ma pulsującą kropkę akcentu, pełny kolor akcentu właściciel odrzucił; włączony filtr ma ramkę i napis akcentu. Podpis map `#mattr`: 9 px (poza skalą pisma), jedna linia, bez tła, półprzezroczysty, przy samej krawędzi nad rzędem przycisków; jego pole dotyku sięga pod przyciski (`z-index` 2 wobec 3). Okrągły plus w wyjeździe bez zmian.
 - Mapa (układ sprzed v886, na życzenie właściciela): rząd Lista, Filtry i „Usuń filtry” (`#mall`, tylko gdy coś filtruje; `mapInit.all`), pod nim sama lupka (`.mapchips2`). Legenda znika pod kartą miejsca.
 - Nagłówek bez paska postępu (usunięty na życzenie właściciela: przy setkach miejsc nic nie mówi, a zabiera miejsce). Na telefonie za liczbami dwa delikatne pasma gór (`header::after`, bez dodatkowej wysokości; wariant A z 26.12).
+- Jedno tło nagłówka i ekranu (bez poświaty na `body`), pasma gór za liczbami rozpływają się ku dołowi, obrazki w Statach (`.smt`, `.rks`) to karty z rogiem `--r3` i odstępem od boków, jak okładka wyjazdu (decyzja właściciela: „żeby pasowało do siebie”).
 
 ## Klocki przebudowy (`src/js/05b-sceny.js`, CSS `/* sceny górskie */`; grań i okładki na liście wyjazdów i w otwartym wyjeździe, odcisk przy ośrodku wyjazdu)
 - Grań: `granSvg(wartości, {m,W,H,top,seed,las,pora})`: szczyt na wartość, tło w warstwach, schronisko zawsze w siodle, podpisy na wierzchu, słońce z dala od najwyższych szczytów; ten sam `seed` = ten sam rysunek. Letni wyjazd: `granDni(dni)` (najwyższy punkt dnia; `ct:"j"` = niższa góra z jeziorem w niecce za pierwszym wzgórzem). **Najwyżej 5 szczytów**: dłuższy wyjazd łączy dni w grupy, podpis wtedy tylko nad najwyższym.

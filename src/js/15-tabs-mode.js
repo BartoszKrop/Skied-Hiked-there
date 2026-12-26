@@ -374,17 +374,8 @@ function buildFx() {
     f.appendChild(p);
   }
   f.className = W ? "snow" : "sun";
-  if (!W) {
-    const w = f.offsetWidth + 180;
-    for (let i = 0, N = Math.max(4, Math.min(11, Math.round(h.offsetWidth / 170))); i < N; i++) {
-      const c = document.createElement("b"),
-        d = 80 + Math.random() * 60;
-      c.style.cssText = `top:${8 + Math.random() * 62}%;--w:${w}px;transform:scale(${0.7 + Math.random() * 0.7});animation-duration:${d}s;animation-delay:-${Math.random() * d}s;opacity:${0.55 + Math.random() * 0.4}`;
-      f.appendChild(c);
-    }
-  }
 }
-/* chmury i słońce w nagłówku stoją, gdy mapa się rusza (przeliczanie ich w każdej klatce zabierało czas mapie) */
+/* słońce w nagłówku stoi, gdy mapa się rusza (przeliczanie ich w każdej klatce zabierało czas mapie) */
 function fxHold(on) {
   clearTimeout(fxHold.t);
   const f = $("fx"),
