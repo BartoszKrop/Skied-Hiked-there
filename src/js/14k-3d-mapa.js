@@ -1,17 +1,19 @@
-/* ---------- wersja próbna: główna mapa sama przechodzi w 3D ----------
-   Włączenie: adres ?ml3d=1 (zapamiętane w skibeen.ml3d), wyłączenie: ?ml3d=0. Bez flagi nic stąd nie działa i nic się nie pobiera.
+/* ---------- główna mapa sama przechodzi w 3D ----------
+   Włączone dla wszystkich. COFNIĘCIE dla wszystkich: M3M_ALL = false. Na jednym urządzeniu: ?ml3d=0 wyłącza, ?ml3d=1 włącza (zapamiętane
+   w skibeen.ml3d, ważniejsze niż M3M_ALL). Wyłączone: przycisk otwiera dawne okno 3D, nic stąd nie działa i nic się nie pobiera.
    Stan trzyma funkcja m3m (jak mlDet): on = ma być 3D, out = trwa powrót na płasko, park = teren zdjęty na czas karty albo okna 3D,
    k = ile gór już wyrosło (0–1), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
-const M3M_IN = 9.5, // od tego zoomu widać przycisk (styl szczegółowy jest już wtedy włączony, więc w 3D się nie podmienia)
+const M3M_ALL = true,
+  M3M_IN = 9.5, // od tego zoomu widać przycisk (styl szczegółowy jest już wtedy włączony, więc w 3D się nie podmienia)
   M3M_OUT = 9, // oddalenie poniżej: samo wraca na płasko
   M3M_UP = 1.25, // przewyższenie jak w oknie 3D
   M3M_LINES = new Set(["background", "fill", "line", "raster", "hillshade", "color-relief"]); // to MapLibre kładzie na terenie
+m3m.flag = M3M_ALL;
 try {
   const q = new URLSearchParams(location.search).get("ml3d");
-  if (q === "1") m3m.flag = true;
-  if (q === "1") localStorage.setItem("skibeen.ml3d", "1");
-  if (q === "0") localStorage.removeItem("skibeen.ml3d");
-  m3m.flag = localStorage.getItem("skibeen.ml3d") === "1";
+  if (q === "1" || q === "0") localStorage.setItem("skibeen.ml3d", q);
+  const w = localStorage.getItem("skibeen.ml3d");
+  if (w === "1" || w === "0") m3m.flag = w === "1";
 } catch (e) {}
 /* telefon i sieć dadzą radę; inaczej przycisk otwiera dawne okno 3D */
 function m3mCan() {
