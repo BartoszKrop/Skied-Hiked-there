@@ -54,6 +54,7 @@ Kolorowe linie szlaków wczytują się tylko przy miejscach z „byłem”/„pl
   - Po co: przed wyjściem widać, jak się idzie i gdzie skręca, a przy okazji jest to po prostu ładne. Trwa 10–40 s zależnie od trasy, bo ma być krótką zapowiedzią.
   - Skąd zakręty: tylko z miejsc, gdzie szlaki się rozchodzą. Zakosy na ścieżce nie są zakrętami. To podgląd, nie nawigacja, i tak jest podpisany.
   - Przycisk jest tylko wtedy, gdy wszystkie punkty łączą znakowane szlaki i są dane o wysokości.
+- **„Jesteś przy punkcie”:** gdy latem stoisz z otwartą mapą przy szczycie albo jeziorze, w którym jeszcze nie byłeś, pojawia się karta z „Byłem” i „Nie teraz”. Nic nie zapisuje się samo. Przy zablokowanym telefonie to nie zadziała: strona nie zna wtedy położenia.
 - Pomysł na prowadzenie w terenie i nagrywanie: `nawigacja.md` (sam plan).
 
 ## Informacje o szlaku

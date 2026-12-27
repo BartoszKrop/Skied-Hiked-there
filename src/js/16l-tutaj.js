@@ -1,5 +1,6 @@
 /* === „Gdzie jestem”: położenie liczone na urządzeniu, nigdzie nie wysyłane ani nie zapisywane ===
    Kropka: widoczna na mapie zawsze, gdy przeglądarka ma już zgodę (`meWatch`); bez zgody pyta dopiero dotknięcie celownika.
+   Przy celu, którego nie masz jako „Byłem”, sama pojawia się karta „Jesteś przy punkcie” (`ptNear`).
    Panel po dotknięciu celownika: zimą ośrodek w pobliżu i „Dopisz dzisiejszy dzień”, latem najbliższe cele z oboma przyciskami */
 let ME = null, // {x, y} ostatnie położenie, tylko w pamięci
   MEP = false, // panel otwarty
@@ -10,6 +11,7 @@ const mePos = p => {
   ME = { x: p.coords.longitude, y: p.coords.latitude };
   if (!o || !meMark.m || km2(o, ME) > 0.008) meMark();
   if (MEP && o && km2(o, ME) > 0.25) mePanel();
+  ptNear(p.coords.accuracy);
 };
 /* śledzenie tylko, gdy widać mapę: w tle i na innych ekranach GPS stoi */
 function meWatch() {
@@ -167,7 +169,97 @@ function meAddDay(r) {
     if (MEP) mePanel();
   });
 }
+/* „Byłem” z dzisiejszą datą; zwraca to, co wróciło z archiwum (ocena, notatka) */
+function meTick(v, id, i) {
+  v.s = "v";
+  (v.done = v.done || {})[i] = 1;
+  if (v.hp) delete v.hp[i];
+  const back = arBackHike(id, v, i);
+  v.hd = v.hd || {};
+  v.hd[i] = v.hd[i] || isoDay(new Date());
+  return back;
+}
+/* ----- „Jesteś przy punkcie”: lato, do 60 m od celu, którego nie mam jeszcze jako „Byłem”; zapisuje dopiero potwierdzenie ----- */
+const PT = { no: new Set(), at: null, t: 0, show: null }; // no: „Nie teraz” do zamknięcia aplikacji (tylko w pamięci), at: czeka na potwierdzenie, show: na ekranie
+const PT_IN = 0.06, // km
+  PT_OUT = 0.15,
+  PT_ACC = 50, // m: gorszy odczyt nic nie proponuje
+  PT_WAIT = 6000; // tyle trzeba przy nim zostać, żeby samo przejście obok nie pytało
+function ptFind(max) {
+  let b = null;
+  R.forEach(r => {
+    if (Math.abs(r.y - ME.y) > 1.5) return;
+    (r.hikes || []).forEach((h, i) => {
+      if (h.del || isLink(h) || !onMap(h)) return;
+      const k = r.id + "|" + i,
+        d = km2(ME, { x: h.ll[0], y: h.ll[1] });
+      if (d <= max && !PT.no.has(k) && hkState(r.id, i) !== "v" && (!b || d < b.d)) b = { r, h, i, k, d };
+    });
+  });
+  return b;
+}
+/* po każdym odczycie położenia */
+function ptNear(acc) {
+  if (PT.show) {
+    const h = PT.show.h;
+    if (MODE !== "s" || !ME || hkState(PT.show.r.id, PT.show.i) === "v" || km2(ME, { x: h.ll[0], y: h.ll[1] }) > PT_OUT) ptHide();
+    return;
+  }
+  const z = MODE === "s" && !RO && ME && !(acc > PT_ACC) ? ptFind(PT_IN) : null;
+  if (!z) return (PT.at = null);
+  if (!PT.at || PT.at.k !== z.k) {
+    PT.at = { k: z.k, t: Date.now() };
+    clearTimeout(PT.t);
+    PT.t = setTimeout(() => ME && ptNear(), PT_WAIT + 100); // stojąc w miejscu, telefon może nie podać nowego odczytu
+    return;
+  }
+  /* nie wchodzi na otwartą kartę, panel „Gdzie jestem” ani układanie trasy: zapyta przy następnym odczycie */
+  if (Date.now() - PT.at.t < PT_WAIT || document.hidden || MEP || curId || show._t !== "mapa" || document.querySelector("#mapwrap.modeon,#acctov.in,#appdlg"))
+    return;
+  ptShow(z);
+}
+function ptHide() {
+  PT.show = PT.at = null;
+  if ($("ptbar")) $("ptbar").remove();
+}
+function ptShow(z) {
+  ptHide();
+  PT.show = z;
+  const b = document.createElement("section"),
+    pl = hkState(z.r.id, z.i) === "p",
+    hg = hikeNameHgt(z.h);
+  b.id = "ptbar";
+  b.setAttribute("role", "status");
+  b.innerHTML = `<small>${tr(pl ? "Jesteś przy punkcie z Twoich planów" : "Jesteś przy punkcie")}</small><h2>${esc(hkShort(z.h))}${hg ? ` <span>${hg} m</span>` : ""}</h2><div><button type="button" class="btn ok" data-p="v">${CHK}${tr("Byłem")}</button><button type="button" class="btn" data-p="n">${tr("Nie teraz")}</button></div>`;
+  $("mapwrap").append(b);
+  if (navigator.vibrate) navigator.vibrate(60); // Android; iPhone nie pozwala na to stronom
+  const no = () => {
+    PT.no.add(z.k);
+    ptHide();
+  };
+  swipeAway(b, no);
+  b.onclick = e => {
+    const a = e.target.closest("[data-p]");
+    if (!a) return;
+    if (a.dataset.p === "n") return no();
+    const id = z.r.id,
+      bk = visits[id] ? JSON.stringify(visits[id]) : null;
+    meTick((visits[id] = visits[id] || newEntry("v")), id, z.i);
+    track("punkt-na-miejscu");
+    ptHide();
+    scheduleSave();
+    renderAll();
+    undoBar(`${esc(hkShort(z.h))}: ${tr("zapisane")}`, () => {
+      if (bk) sVisits[id] = JSON.parse(bk);
+      else delete sVisits[id];
+      PT.no.add(z.k);
+      scheduleSave();
+      renderAll();
+    });
+  };
+}
 function mePanel() {
+  ptHide();
   MEP = true;
   let b = $("mepn");
   if (!b) {
@@ -197,11 +289,7 @@ function mePanel() {
           delete v.done[i];
           if (v.hd) delete v.hd[i];
         } else {
-          v.done[i] = 1;
-          if (v.hp) delete v.hp[i];
-          const back = arBackHike(id, v, i);
-          v.hd = v.hd || {};
-          v.hd[i] = v.hd[i] || isoDay(new Date());
+          const back = meTick(v, id, i);
           if (back) arSay(back);
         }
       } else {
