@@ -57,6 +57,23 @@
   if (nv) new ResizeObserver(sz).observe(nv);
   sync();
 }
+/* skupienie: gdy robisz jedną rzecz z własnym wyjściem (układanie trasy, otwarta lista pakowania), nagłówek i dolny pasek znikają,
+   po wyjściu wracają. Mapa rośnie, ale to, co na niej widać, zostaje w tym samym miejscu ekranu. Na komputerze bez zmian */
+function focusUI() {
+  const b = document.body,
+    on = !b.classList.contains("wide") && ((!!TR && show._t === "mapa") || (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)));
+  if (b.classList.contains("foc") === on) return;
+  const box = ML && show._t === "mapa" && ML.getContainer(),
+    mid = () => {
+      const q = box.getBoundingClientRect();
+      return q.top + q.height / 2;
+    },
+    y = box && mid();
+  b.classList.toggle("foc", on);
+  if (!box) return;
+  ML.resize();
+  ML.panBy([0, mid() - y], { duration: 0 });
+}
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
 /* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
 const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["ranking", "statystyki"] };
@@ -117,6 +134,7 @@ function show(t) {
   document.body.classList.toggle("wtr", navOf(t) === "plany");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
   const scn = t === "statystyki" || t === "ranking";
+  focusUI();
   document.body.classList.toggle("scn", scn); // Staty: nagłówek leży na niebie krajobrazu
   if (scn) scHeader($("v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");

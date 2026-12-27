@@ -461,6 +461,7 @@ function lwLayers() {
     document.body.classList.remove("mfull");
     setTimeout(() => dispatchEvent(new Event("resize")), 60);
   });
+  if (TR && show._t === "mapa") L.push(trEnd); // „wstecz” kończy układanie trasy, a nie aplikację
   if (!RO && curId) {
     /* pełny widok otwarty z niskiej karty wraca do niej, dopiero potem mapa */
     L.push(closeSheet);

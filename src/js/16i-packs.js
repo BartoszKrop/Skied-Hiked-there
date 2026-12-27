@@ -16,6 +16,7 @@ function renderPacks(top) {
     xfade(box);
   }
   p ? packOne(box, p) : packList(box);
+  focusUI();
   lwSync();
   sc.scrollTop = y;
 }

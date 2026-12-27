@@ -197,7 +197,8 @@ function rtEdit(p, b) {
   }
   return null;
 }
-/* panel na dole przy układaniu trasy (duża mapa i okno 3D): nazwa z listą punktów, liczby, profil, jedno główne działanie.
+/* zwinięty (domyślnie) ma tylko nazwę, liczby w jednej linii i „Zobacz trasę”, żeby było widać mapę; strzałka pokazuje resztę.
+   panel na dole przy układaniu trasy (duża mapa i okno 3D): nazwa z listą punktów, liczby, profil, jedno główne działanie.
    btn: przyciski w nagłówku; przebudowa zachowuje rozwinięcie i przewinięcie listy */
 function rtCard(el, r, p, btn) {
   const open = p.length > 1 && !!el._open,
@@ -207,18 +208,21 @@ function rtCard(el, r, p, btn) {
     undo = `<button type="button" class="rtib" data-a="u" aria-label="${tr("Cofnij")}">${IC.undo}</button>`;
   if (p.length < 2) {
     el._open = false;
+    el.classList.remove("open");
     el.innerHTML = `<div class="rthd">${p.length ? rtNo(r, p, p[0]) : `<b class="rtno st">1</b>`}<span class="rtsum"><b>${p.length ? esc(rtShort(rtFind(r, p[0]))) : tr("Ułóż trasę")}</b><small>${tr(p.length ? "Stuknij kolejny punkt na mapie" : "Stuknij pierwszy punkt na mapie")}</small></span>${p.length ? undo : ""}${btn || ""}</div>`;
     return;
   }
+  el.classList.toggle("open", open);
   el.innerHTML = `<div class="rthd"><button type="button" class="rtsum" data-a="l" aria-expanded="${open}"><b>${esc(rtName(r, p))}</b><small>${rtCnt(p.length)} ${IC.chev}</small></button>${undo}${btn || ""}</div>
 <div class="rtlw"${open ? "" : " hidden"}>${rtRows(r, p, true)}<div class="rttip"><span>${tr("Na mapie: stuknij ostatni punkt, żeby go cofnąć, przytrzymaj dowolny, żeby usunąć.")}</span>${url ? `<a target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}</div></div>
-${rtActs(rtDoneable(r, p), r, { p }, `<button type="button" class="btn pri" data-a="go">${tr("Zobacz trasę")}</button>`).replace(/ id="rt\w+"/g, "")}`;
+<div class="rtmin">${rtActs(rtDoneable(r, p), r, { p }, `<button type="button" class="btn pri" data-a="go">${tr("Zobacz trasę")}</button>`).replace(/ id="rt\w+"/g, "")}</div>`;
   if (open) el.querySelector(".rtol").scrollTop = y;
 }
 /* stuknięcia wspólne dla tego panelu: lista i jej przyciski; true = obsłużone */
 function rtCardTap(el, b, p, set) {
   if (b.dataset.a === "l") {
     el._open = !el._open;
+    el.classList.toggle("open", el._open);
     b.setAttribute("aria-expanded", String(el._open));
     el.querySelector(".rtlw").hidden = !el._open;
     return true;

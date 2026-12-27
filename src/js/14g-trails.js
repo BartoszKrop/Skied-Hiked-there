@@ -372,6 +372,7 @@ function trDraw() {
 }
 function trBar() {
   modeBar(TR ? { key: "tr", cancel: trEnd, undo: false } : null, "tr"); // „Cofnij” jest w panelu, pod kciukiem
+  focusUI();
   trPanel();
 }
 /* panel pod mapą w trakcie układania: od pierwszego punktu podpowiedź, od dwóch liczby, profil i działania */
