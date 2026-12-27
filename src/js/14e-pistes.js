@@ -504,7 +504,7 @@ async function psDrop(pop, path, len) {
   if (!el) return;
   const h = Math.max(...E) - Math.min(...E);
   if (h < 10) return;
-  el.textContent = [`↕ ${Math.round(h / 10) * 10} m`, `${tr("śr.")} ${Math.round((h / len) * 100)}%`, el.textContent].filter(Boolean).join(" · ");
+  el.textContent = [`↕\uFE0E ${Math.round(h / 10) * 10} m`, `${tr("śr.")} ${Math.round((h / len) * 100)}%`, el.textContent].filter(Boolean).join(" · ");
 }
 /* dymek trasy narciarskiej: ten sam na zwykłej mapie i w oknie 3D */
 function psCardPop(map, p, ll, run) {

@@ -245,11 +245,13 @@ function tnTap(pt, ll, map = ML) {
     L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
   const row = ({ properties: p }) =>
     `<div class="tnr"><button type="button" class="tnn" data-i="${p.i}"><span class="tnd" style="background:${TN_COL[p.c] || TN_COL[5]}"></span><b>${esc(tnName(p))}<small></small></b></button></div>`;
+  const one = L.length === 1, // jeden szlak: nawigacja w tym samym wierszu, bez osobnej linijki
+    nav = `<a class="tnav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking" aria-label="${tr("Nawiguj")}" title="${tr("Nawiguj")}">${IC.plane}</a>`;
   if (tnPop) tnPop.remove();
   const pop = (tnPop = new maplibregl.Popup({ offset: 8, closeButton: false, focusAfterOpen: false, maxWidth: tnPopW(), className: "hmpop tnp" })
       .setLngLat(ll)
       .setHTML(
-        `<div class="tnpop">${L.slice(0, 3).map(row).join("")}<div class="tnl"><a class="tnav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&travelmode=walking" aria-label="${tr("Nawiguj")}" title="${tr("Nawiguj")}">${IC.plane}</a></div></div>`
+        one ? `<div class="tnpop tn1">${row(L[0])}${nav}</div>` : `<div class="tnpop">${L.slice(0, 3).map(row).join("")}<div class="tnl">${nav}</div></div>`
       )
       .addTo(map)),
     el = pop.getElement(),
@@ -291,7 +293,7 @@ function tnTap(pt, ll, map = ML) {
     const E = await Promise.all([line.path[0], line.path[line.path.length - 1]].map(rtEle)).catch(() => null);
     if (!E || tnPop !== pop) return;
     const d = Math.round(Math.abs(E[0] - E[1]) / 10) * 10;
-    if (d) small.textContent += ` · ↕ ${d} m`;
+    if (d) small.textContent += ` · ↕\uFE0E ${d} m`;
   });
   return true;
 }
