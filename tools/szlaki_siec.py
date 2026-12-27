@@ -87,6 +87,10 @@ def main():
         REGIONS.update(auto_regions(args[0][1:].split(",")))
         regs = [r for r in REGIONS if r not in ("tatry",) and r in auto_regions(args[0][1:].split(","))]
     else:
+        if not args:  # pełny przebieg obejmuje też całe kraje i Patagonię (prostokąty wokół punktów z data.js)
+            sys.path.insert(0, "tools")
+            from data import load
+            REGIONS.update(auto_regions(["IS", "KG", "NZ"] + [h["id"] for h in load()["hubs"] if h["c"] in ("AR", "CL") and h["y"] < -38]))
         regs = args or list(REGIONS)
     cells, seen, nrel = {}, set(), 0
     for rg in regs:

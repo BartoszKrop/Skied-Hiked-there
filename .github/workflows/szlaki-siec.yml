@@ -10,6 +10,9 @@ on:
     paths: [tools/szlaki_siec.py]
 permissions:
   contents: write
+concurrency:
+  group: szlaki-siec
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,5 +29,5 @@ jobs:
             [ -z "$g" ] && [ -n "${{ inputs.regiony }}" ] && break
             python tools/szlaki_siec.py $g || true
             git add szlaki
-            git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $g"; git pull --rebase -q; git push -q; }
+            git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $g"; git pull --rebase -q -X theirs; git push -q; }
           done

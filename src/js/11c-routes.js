@@ -1,7 +1,7 @@
 /* === „Moja trasa” (dla wszystkich, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
 const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ)/;
-/* z Portugalii tylko Madera i Porto Santo: tylko tam jest sieć szlaków */
-const rtC = r => RT_C.test(r.c) || r.id.startsWith("h-madeira");
+/* z Portugalii tylko Madera i Porto Santo, z Argentyny i Chile tylko Patagonia: tam jest sieć szlaków */
+const rtC = r => RT_C.test(r.c) || r.id.startsWith("h-madeira") || (/^(AR|CL)/.test(r.c) && r.y < -38);
 const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && rtC(r));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
@@ -21,6 +21,11 @@ const RT_STARTS = {
     ["Baía d’Abra (parking)", -16.7009, 32.7434],
     ["Fanal (parking)", -17.1417, 32.8097]
   ],
+  "h-landmannalaugar": [["Landmannalaugar (schronisko)", -19.061, 63.9933]],
+  "h-skaftafell": [["Skaftafell (centrum i parking)", -16.9665, 64.016]],
+  "h-nz-aoraki": [["White Horse Hill (parking)", 170.0915, -43.7196]],
+  "h-kg-ala-archa": [["Ala-Archa (początek szlaków)", 74.4824, 42.5623]],
+  "h-ar-fitz-roy": [["El Chaltén", -72.8863, -49.3314]],
   "h-zermatt": [["Zermatt (dworzec)", 7.7481, 46.0244]],
   "h-interlaken": [["Interlaken Ost (dworzec)", 7.869, 46.6908]],
   "h-engelberg": [["Engelberg (dworzec)", 8.4054, 46.8196]],
