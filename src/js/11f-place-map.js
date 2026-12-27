@@ -1274,21 +1274,46 @@ function phBody(sh, top, tabs) {
   const b = phEl("phb"),
     T = tabs.filter(t => t[1] && t[1].isConnected);
   while (top.nextSibling) b.append(top.nextSibling);
-  /* tło pod paskiem dopiero, gdy treść wjedzie na samą górę */
-  sh.onscroll = () => sh.classList.toggle("stk", !!top.isConnected && sh.scrollTop > top.offsetHeight - 40);
+  let n = null,
+    lock = 0;
+  const btn = [],
+    mark = k => btn.forEach((x, i) => (i === k ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))),
+    /* znacznik: ostatnia część, której góra minęła pasek; na samym dole ostatnia */
+    spy = () => {
+      if (!n) return;
+      const line = sh.getBoundingClientRect().top + n.offsetHeight + 64;
+      let k = 0;
+      T.forEach(([, el], i) => el.offsetParent && el.getBoundingClientRect().top <= line && (k = i));
+      if (sh.scrollTop > 0 && sh.scrollTop + sh.clientHeight >= sh.scrollHeight - 2) k = T.length - 1;
+      mark(k);
+    };
+  /* tło pod paskiem dopiero, gdy treść wjedzie na samą górę; po stuknięciu w zakładkę znacznik czeka, aż przewijanie stanie */
+  sh.onscroll = () => {
+    sh.classList.toggle("stk", !!top.isConnected && sh.scrollTop > top.offsetHeight - 40);
+    if (lock) {
+      clearTimeout(lock);
+      lock = setTimeout(() => (lock = 0), 150);
+    } else spy();
+  };
   setTimeout(sh.onscroll, 0);
   sh.append(b);
   if (T.length < 2) return;
-  const n = phEl("pht");
+  /* zakładki w kolejności treści */
+  T.sort((x, y) => (x[1].compareDocumentPosition(y[1]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  n = phEl("pht");
   n.setAttribute("role", "navigation");
-  T.forEach(([l, el]) => {
+  T.forEach(([l, el], i) => {
     const x = document.createElement("button");
     x.type = "button";
     x.textContent = tr(l);
     x.onclick = () => {
       const y = el.getBoundingClientRect().top - sh.getBoundingClientRect().top + sh.scrollTop - n.offsetHeight - 40;
+      mark(i);
+      clearTimeout(lock);
+      lock = setTimeout(() => (lock = 0), 150);
       sh.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     };
+    btn.push(x);
     n.append(x);
   });
   b.prepend(n);
