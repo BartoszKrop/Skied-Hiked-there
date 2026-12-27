@@ -406,7 +406,9 @@ async function obrMapa(y) {
     .slice()
     .sort((a, b) => b.n - a.n)
     .forEach(d => {
-      const t = d.r.n.split(/\s[-–]\s|\s?\(|\s?\/|,/)[0].trim(),
+      const t = sname(d.r)
+          .split(/\s[-–]\s|\s?\(|\s?\/|,/)[0]
+          .trim(),
         w = c.measureText(t).width,
         b = [
           [d.x + 20, d.y - 20],
@@ -472,7 +474,7 @@ async function obrOdcisk(r) {
       .split(",")
       .map(k => tr(cname(k)))
       .join(", "),
-    N = obrName(c, String(r.n).toUpperCase(), OBR.R - OBR.L),
+    N = obrName(c, sname(r).toUpperCase(), OBR.R - OBR.L),
     ny = 246 + N.s * 0.86,
     yb = ny + (N.L.length - 1) * N.s * 0.96, // ostatni wiersz nazwy
     top = Math.max(560, yb + 120); // górna krawędź stoku

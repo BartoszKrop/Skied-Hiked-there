@@ -139,7 +139,7 @@ async function obrM3({ r, i }) {
       d = sum("d"),
       km = Math.round(sum("km")),
       vm = Math.round(Math.max(0, ...S.map(x => +x.vm || 0)));
-    o3Head(c, cc, r.n);
+    o3Head(c, cc, sname(r));
     cells = [
       d
         ? [String(d), tr(d === 1 ? "dzień na nartach" : "dni na nartach")]
@@ -233,7 +233,7 @@ async function obrRok3() {
         o3Pin(c, p, hkShort(b.r.hikes[i]));
       });
   }
-  obrTxt(c, tr("najczęściej") + ": " + b.r.n, OBR.L, 1210, 44, 876, { w: 600, f: OBR.F });
+  obrTxt(c, tr("najczęściej") + ": " + sname(b.r), OBR.L, 1210, 44, 876, { w: 600, f: OBR.F });
   obrRow(
     c,
     [
@@ -325,7 +325,7 @@ async function obrTrip3(t) {
   o3Veil(c, W);
   o3Head(c, t.from ? tripSpan(t) : "", t.name || tr("Wyjazd"));
   if (!W) o3Days(c, q.L, at);
-  obrTxt(c, W ? q.r.n : [...new Set(q.L.map(x => x.r.n.replace(/\s*\([^)]*\)/g, "").trim()))].slice(0, 3).join(", "), OBR.L, 1210, 44, 876, {
+  obrTxt(c, W ? sname(q.r) : [...new Set(q.L.map(x => x.r.n.replace(/\s*\([^)]*\)/g, "").trim()))].slice(0, 3).join(", "), OBR.L, 1210, 44, 876, {
     w: 600,
     f: OBR.F
   });

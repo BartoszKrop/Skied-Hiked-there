@@ -23,7 +23,7 @@ function tierItems() {
   if (MODE === "w")
     return R.filter(r => isVis(r.id) && inReg(r))
       .sort((x, y) => (visits[y.id].r || 0) - (visits[x.id].r || 0) || y.k - x.k)
-      .map(r => ({ id: r.id, t: visits[r.id].t || (visits[r.id].nt ? "x" : ""), n: r.n, sub: tr(cname(r.c.split(",")[0])), html: esc(r.n) }));
+      .map(r => ({ id: r.id, t: visits[r.id].t || (visits[r.id].nt ? "x" : ""), n: r.n, sub: tr(cname(r.c.split(",")[0])), html: esc(sname(r)) }));
   const L = [];
   R.forEach(r => {
     const v = visits[r.id];
@@ -90,7 +90,7 @@ function renderTiers() {
     ? `<div class="card" style="margin-top:14px"><h3>${IC.plan} Lista życzeń</h3><div class="members" style="margin-top:8px">${plans
         .slice()
         .sort((x, y) => y.k - x.k)
-        .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(r.n)}</button>`)
+        .map(r => `<button class="m" data-id="${esc(r.id)}" style="border-color:rgba(255,198,92,.5);color:var(--warn)">${esc(sname(r))}</button>`)
         .join("")}</div></div>`
     : "";
   const home = homeCC(),

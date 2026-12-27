@@ -130,7 +130,7 @@ function recHtml() {
   const rows = items
     .map(
       x =>
-        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(x.r.n)}</div><div class="tm">${x.r.c
+        `<div class="frow frc go" data-rec="${esc(x.r.id)}"><div class="nbd"><div class="fnm">${flag(x.r.c.split(",")[0])} ${esc(sname(x.r))}</div><div class="tm">${x.r.c
           .split(",")
           .map(c => tr(cname(c)))
           .join(" / ")} · ${x.r.k} km · ${x.r.e} m</div>${recInfo(x, fav)}</div></div>`
@@ -165,7 +165,7 @@ function bindRec() {
     box.innerHTML = m
       .map(
         r =>
-          `<button type="button" class="btn sm" data-id="${esc(r.id)}" style="text-align:left;justify-content:flex-start">${flag(r.c.split(",")[0])} ${esc(r.n)}</button>`
+          `<button type="button" class="btn sm" data-id="${esc(r.id)}" style="text-align:left;justify-content:flex-start">${flag(r.c.split(",")[0])} ${esc(sname(r))}</button>`
       )
       .join("");
     box.querySelectorAll("button").forEach(

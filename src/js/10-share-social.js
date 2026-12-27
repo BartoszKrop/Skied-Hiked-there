@@ -380,7 +380,7 @@ function drawMapPanel(c, pts, PX, PY, PW, PH, rad, opt) {
       .sort((a, b) => b.r.k - a.r.k)
       .slice(0, 70)
       .forEach(({ r, i }) => {
-        let n = String(r.n)
+        let n = sname(r)
           .split(/\s[-–]\s|\s?\(|\s?\/|,/)[0]
           .trim();
         if (n.length > 20) n = n.slice(0, 19) + "…";
@@ -534,7 +534,8 @@ function shareCanvasBase(kind, per) {
           lines = 0,
           shown = 0;
         for (const r of row.a) {
-          const nm = r.n.length > 26 ? r.n.slice(0, 25) + "…" : r.n;
+          const s = sname(r),
+            nm = s.length > 26 ? s.slice(0, 25) + "…" : s;
           const t = line ? line + "  ·  " + nm : nm;
           if (c.measureText(t).width > 780) {
             if (lines >= 3) break;
@@ -577,7 +578,7 @@ function shareCanvasBase(kind, per) {
           c.fillStyle = acc;
           c.font = `700 21px ${F}`;
           c.fillText(it.lab, X, Y);
-          let nm = String(it.r.n)
+          let nm = sname(it.r)
             .split(/\s[-–]\s|\s?\(|\s?\/|,/)[0]
             .trim();
           c.font = `600 23px ${F}`;
