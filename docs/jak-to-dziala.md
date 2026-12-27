@@ -46,6 +46,16 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 ## Sieć szlaków (lato)
 Kolorowe linie szlaków wczytują się tylko przy miejscach z „byłem”/„planuję” i przy układanej trasie, żeby mapa się nie zacinała.
 
+## Własna trasa i „Przejdź trasę”
+- **Układanie:** przytrzymanie mapy zaczyna trasę, każde stuknięcie dokłada punkt. Linia sama idzie po znakowanych szlakach. Krążek z numerem jest wszędzie taki sam: kolor to trudność, zielony = zaliczone, szachownica = start, flaga = meta. Na dole kilometry, podejście, czas i profil.
+- **„Przejdź trasę”:** ludzik idzie po gotowej trasie. Wszystkie szlaki w okolicy są cienkie, a droga za nim robi się gruba. Lecą czas, kilometry i wysokość, a na rozwidleniach pojawia się „W lewo” albo „W prawo” z kolorem szlaku i następnym celem.
+  - Domyślnie w 3D, „2D/3D” przełącza w trakcie bez zaczynania od nowa. Mapa obraca się w stronę marszu, więc „w lewo” jest po lewej. Gdy góra zasłania ludzika, kamera patrzy bardziej z góry.
+  - Profil to suwak. Ruszysz mapą: ludzik idzie dalej, „Śledź” do niego wraca. „Wstecz” kończy film, a nie zamyka trasę.
+  - Po co: przed wyjściem widać, jak się idzie i gdzie skręca, a przy okazji jest to po prostu ładne. Trwa 10–40 s zależnie od trasy, bo ma być krótką zapowiedzią.
+  - Skąd zakręty: tylko z miejsc, gdzie szlaki się rozchodzą. Zakosy na ścieżce nie są zakrętami. To podgląd, nie nawigacja, i tak jest podpisany.
+  - Przycisk jest tylko wtedy, gdy wszystkie punkty łączą znakowane szlaki i są dane o wysokości.
+- Pomysł na prowadzenie w terenie i nagrywanie: `nawigacja.md` (sam plan).
+
 ## Informacje o szlaku
 Trudność, czas i ocena w jednym rzędzie, żeby były widoczne od razu. Zachód słońca liczy sam telefon (bez internetu) i pokazuje według swojego zegara. Pogoda pochodzi z Open-Meteo. „Mapy.com” i „Dojazd” oddają nawigację aplikacjom, które robią ją lepiej. „Więcej informacji” to zwykłe wyszukiwanie.
 
@@ -61,6 +71,9 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | „Byłem” | pierścień, zielona kropka leci z przycisku w pierwszą liczbę nagłówka, która podskakuje (przy zasłoniętym nagłówku sam pierścień), puls na mapie | mała nagroda i potwierdzenie, bez konfetti |
 | Nagłówek | liczby doliczają się, (bez paska postępu) | postęp |
 | Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |
+| Układanie trasy | nowy punkt lekko wyskakuje, nowy odcinek dorysowuje się w ok. 0,4 s (nie w 3D) | widać, co właśnie doszło |
+| „Przejdź trasę” | ludzik idzie, linia rośnie za nim, przy zakręcie zwalnia; na końcu kamera odjeżdża na całą trasę; przy ograniczonym ruchu mapa stoi | pokazuje drogę po kolei, a nie gotową kreskę |
+| Śnieżynka | w 3D znika, po powrocie na płasko wraca | w 3D pokazujemy trasy, nie liczby |
 | Zima / lato | przejście kolorem przez ekran; śnieg albo promienie słońca w nagłówku (chmurki zdjęte: wchodziły na liczby) | od razu widać tryb |
 | Zmiana ekranu (strony, zakładki w ekranie, okna, ustawienia, Koszty) | jedno przenikanie 0,16 s bez przesunięcia (`xfade` w `src/app.css`, `xfade()` przy zmianie treści w miejscu); znak i kolor dolnej zakładki reagują w tej samej klatce co palec, menu i listy wyboru mają własne krótkie pojawienie | spokojnie i od razu |
 | Ładowanie | szare migoczące paski | wiadomo, że coś się wczytuje |

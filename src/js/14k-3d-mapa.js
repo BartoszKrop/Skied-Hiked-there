@@ -35,6 +35,7 @@ function m3m() {
 /* przycisk „3D” / „2D”; false = zostaje dawne działanie (m3Chip) */
 function m3mChip() {
   if (!m3m.flag) return false;
+  snow3d(); // śnieżynka tylko na płasko (15)
   const b = $("m3chip"),
     on = !!m3m.on,
     mine = on || m3mCan(),

@@ -605,9 +605,30 @@ const snowCm = id => {
   if (snowKind === "d") return w.d ?? null;
   return w.s && w.s.length ? Math.round(w.s.reduce((q, x) => q + x, 0)) : null;
 };
-const SNOW_BG = ["#dcebff", "#8fbdf5", "#2f66c9"],
-  SNOW_FG = ["#14223f", "#14223f", "#ffffff"];
-const snowTier = n => (n < 50 ? 0 : n <= 100 ? 1 : 2);
+/* skala śniegu: od lodowego błękitu po fiolet; progi osobne dla „leży” i „spadnie”, stopień 0 = brak */
+const SNOW_BG = ["#b4c0d2", "#c6e6f8", "#86c5f0", "#4f9be0", "#2a5fc2", "#51309f"],
+  SNOW_FG = ["#14223f", "#10254a", "#10254a", "#0b1c3b", "#ffffff", "#ffffff"],
+  SNOW_AT = { d: [1, 30, 60, 100, 150], s: [1, 10, 25, 50, 80] },
+  SNOW_NO = "#94a3bb"; // jeszcze bez danych
+const snowTier = n => SNOW_AT[snowKind].filter(a => n >= a).length;
+const snowTxt = n => (snowKind === "s" ? "+" : "") + n;
+/* stan legendy: "" dane są, "w" wczytuje, "x" nie udało się */
+let snowSt = "";
+function snowLeg() {
+  const e = $("snleg");
+  if (!e || !snowMode) return;
+  const none = snowSt === "w" && !R.some(r => wxa(r.id)), // jeszcze ani jednej liczby
+    sig = snowKind + snowSt + none + LANG;
+  if (e.dataset.s === sig) return;
+  e.dataset.s = sig;
+  const A = SNOW_AT[snowKind];
+  e.innerHTML =
+    snowSt === "x"
+      ? `<div class="snm">${tr("Nie udało się pobrać śniegu.")} <button type="button" onclick="snowLoad()">${tr("Spróbuj ponownie")}</button></div>`
+      : `<div class="snb${snowSt ? " ld" : ""}">${A.map((_, i) => `<i style="background:${SNOW_BG[i + 1]}"></i>`).join("")}</div><div class="snx">${
+          none ? `<em>${tr("Pobieram dane o śniegu…")}</em>` : A.map((a, i) => `<span>${i ? a : 0}${i === A.length - 1 ? "+ cm" : ""}</span>`).join("")
+        }</div>`;
+}
 const frOff = new Set(),
   FRC = { A: "#b56bff", E: "#ff4fa3", B: "#e6f46a", C: "#22d3ee", D: "#ff6b4a" };
 /* wspólne dla miejsc i punktów: ja byłem / planuję, znajomi planują / byli.
@@ -674,6 +695,7 @@ function legSync() {
     {
       const lg = document.querySelector(".legend");
       if (lg) lg.classList.toggle("sn", snowMode);
+      snowLeg();
       document.querySelectorAll(".legend [data-sk]").forEach(e => {
         e.classList.toggle("on", e.dataset.sk === snowKind);
         e.setAttribute("aria-pressed", String(e.dataset.sk === snowKind));

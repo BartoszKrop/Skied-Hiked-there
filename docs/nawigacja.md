@@ -1,0 +1,100 @@
+# Nawigacja i nagrywanie: koncept (27.12, nic z tego nie jest wdrożone)
+
+Pomysł właściciela: na bazie „Przejdź trasę” zrobić coś w stylu nawigacji i nagrywania śladu, połączone z punktami i trasami. Ten plik to plan, nie opis działania. Gdy któryś etap powstanie, jego opis idzie do `mapa.md`, a stąd znika.
+
+## Zasada
+**Pomagamy wrócić na trasę i wiedzieć, ile zostało. Nie prowadzimy za rękę.** GPS w wąskiej dolinie potrafi pokłamać o kilkadziesiąt metrów, a szlak bywa zamknięty. Dlatego w tekstach „Gdzie jestem na trasie”, nie „nawigacja”, i zawsze dopisek, że w terenie prowadzą znaki i mapa. Dziś do pójścia jest Mapy.com (`mapa.md`, „Bez nawigacji”): zmiana tej zasady to decyzja właściciela.
+
+## Co już mamy
+| Potrzebne | Jest | Brakuje |
+|---|---|---|
+| Linia trasy po szlakach | `rtLine` (`14j`), graf `RN` | kierunku na odcinkach poza szlakiem |
+| Zakręty, czas, wysokość w każdym miejscu | `wkPlan` (`14m`): `T`, `marks`, `at`, `at2` | nic |
+| Moja pozycja | `16l`: `meWatch`, `mePos`, kropka `meEl` | dokładność i kierunek w widoku trasy |
+| Mapa bez zasięgu | `16n`: mapa, teren i szlaki wyjazdu w telefonie | to samo dla pojedynczej trasy |
+| „Byłem” z datą | `rtWent`, `hikeDateEdit` | podpowiedź „doszedłeś, odhaczyć?” |
+| Pomoc | `16o` (`sosOpen`): numery i współrzędne | nic |
+| Ślad z zegarka | import GPX i Apple Health (`10h`), dziś tylko zjazdy narciarskie | dopasowanie letniego śladu do szlaków |
+
+## Czego nie da się na stronie
+- **Tło:** strona (także dodana do ekranu początkowego) dostaje położenie tylko, gdy jest otwarta i widoczna. Zablokowany telefon albo inna aplikacja = przerwa w śladzie.
+- **Ekran:** można poprosić telefon, żeby nie wygaszał ekranu (Screen Wake Lock). Przed budową sprawdzić na iPhonie z ekranu początkowego. Kilka godzin świecącego ekranu mocno zużywa baterię.
+- **Prawdziwe nagrywanie całego dnia** wymaga aplikacji ze sklepu: ten sam kod w opakowaniu (np. Capacitor) i dodatek do położenia w tle.
+
+## Etapy (każdy ma sens sam)
+
+### 1. „Gdzie jestem na trasie” (na stronie, bez tła)
+Zerkasz na telefon, więc tło nie jest potrzebne.
+- Wejście: przycisk w widoku trasy i w oknie 3D, obok „Przejdź trasę”. Ten sam panel co w filmie, zamiast wędrowca moja kropka.
+- Pokazuje: następny zakręt i odległość („za 200 m w lewo, zielony szlak”), następny punkt, ile zostało km, podejścia i czasu, profil z miejscem, w którym jestem. Droga za mną gruba, reszta cienka.
+- Jak liczyć: rzut pozycji na linię trasy, szukany **tylko w pobliżu ostatniego miejsca** (kilkaset metrów w przód i trochę w tył). Inaczej na trasie tam i z powrotem albo na pętli przeskoczy na zły odcinek.
+- Pozycja gorsza niż ok. 50 m: pokazać „słaby GPS” i nie zmieniać wskazówki.
+- Czas do celu: jak w szacunku, a po ok. 30 min marszu mnożony przez moje prawdziwe tempo tego dnia.
+- Dane szlaków i terenu trasy zapisać w telefonie przy wejściu (`16n` dla jednej trasy), bo zasięg zniknie.
+
+### 2. Zejście z trasy i dochodzenie do punktów
+- Ponad ok. 60 m od linii przez kilka kolejnych odczytów: „Jesteś ok. 120 m od trasy” i strzałka do najbliższego jej miejsca. **Nie wyznaczać skrótu na przełaj.** Gdy obok jest inny szlak z grafu: „Jesteś na zielonym szlaku”.
+- Dojście do ok. 60 m od punktu: punkt się zapala i pytanie „Odhaczyć Czarny Staw?”. Nigdy samo, bo „Byłem” należy do użytkownika.
+- Na końcu to samo okno co dziś (`rtWent`) z wypełnioną datą i dojściem do wszystkich zaliczonych punktów.
+- Zmierzch: gdy czas do celu wychodzi po zachodzie słońca (`sunTag`), ostrzeżenie z godziną.
+- Odcinek z łańcuchami (`RTE.chain`): uprzedzenie przed nim.
+
+### 3. Testowe nagrywanie z włączonym ekranem
+- Tylko dla chętnych, z jasnym opisem: działa, dopóki ekran świeci.
+- Ciemny ekran nagrywania: czas, km, podejście, duży „Zakończ”. Mapa po dotknięciu.
+- Zapis co ok. 10 m albo 5 s, od razu do pamięci telefonu (IndexedDB), żeby zamknięcie aplikacji nie skasowało śladu. Przerwa w śladzie zostaje przerwą, nie prostą kreską.
+- Po wyjściu: ślad dopasowany do szlaków → propozycja, które punkty odhaczyć → film „Przejdź trasę” z prawdziwym czasem → GPX.
+
+### 4. Aplikacja ze sklepu
+- Nagrywanie i wskazówki przy zablokowanym ekranie, wibracja na zakręcie, zegarek dopiero potem.
+- Wymaga: kont deweloperskich, zgody na położenie w tle i uzasadnienia jej przed sklepami, osobnej ścieżki publikacji. Decyzja dopiero, gdy etap 1 i 2 okażą się używane.
+
+## Ekran po ekranie (etapy 1 i 2)
+1. **Widok trasy.** Obok „Przejdź trasę” przycisk „Jestem na trasie”. Pojawia się tylko, gdy jest zgoda na położenie albo można o nią zapytać, i gdy jestem do ok. 1 km od linii. Dalej: „Do trasy masz 12 km” i dojazd (`IC.plane`, jak wszędzie).
+2. **Początek.** Aplikacja zapisuje teren i szlaki trasy w telefonie i mówi krótko: „Zapisane, działa bez zasięgu”. Jeśli stoję w środku trasy, liczy od miejsca, w którym jestem, a nie od startu.
+3. **W drodze.** Ten sam panel co w „Przejdź trasę”: u góry strzałka i „Za 200 m w lewo”, pod spodem szlak i następny punkt. Trzy liczby: ile zostało czasu, km i podejścia. Profil z moim miejscem. Mapa 2D lub 3D, moja kropka zamiast ludzika. Zamiast pauzy i tempa jeden przycisk „Pomoc” (`16o`).
+4. **Punkt.** „Czarny Staw pod Rysami, jesteś na miejscu” i dwa przyciski: „Byłem” i „Pomiń”. W schronisku z szarlotką dodatkowo znak szarlotki (`.hkpie`).
+5. **Poza trasą.** Pasek w kolorze ostrzeżenia: „Ok. 120 m od trasy” i strzałka do niej. Panel nie skacze i nic samo nie przelicza trasy. „Zmień trasę” otwiera kreator z moją pozycją jako startem (własna pinezka `!lon,lat`).
+6. **Słaby GPS, brak zgody, brak zasięgu.** Zawsze jedno zdanie, co się dzieje, i ostatnie pewne miejsce z godziną.
+7. **Koniec.** „Jesteś na miejscu”, prawdziwy czas obok szacowanego, okno `rtWent` z zaznaczonymi punktami. Stąd „Wyślij” (obraz 9:16 albo film).
+
+Zerknięcie po odblokowaniu telefonu ma od razu pokazać ten ekran w tym samym miejscu, bez wchodzenia przez mapę.
+
+## Jak to się łączy z resztą aplikacji
+| Funkcja | Połączenie |
+|---|---|
+| Miejsce i cele | na stronie celu „Ułóż trasę tutaj” → trasa → w terenie → „Byłem” na punktach, które naprawdę minąłem |
+| Własne trasy | jedyne źródło drogi; nawigacja nie wymyśla własnych tras |
+| „Przejdź trasę” | przed wyjściem film, w drodze ten sam ekran z moją kropką, po powrocie film z prawdziwym czasem |
+| Wyjazdy | dzień z trasą ma rano na karcie „co teraz” (`16k`) przycisk „Ruszam”; po powrocie dzień sam proponuje odhaczenie |
+| Mapa bez zasięgu | wyjazd zapisany w telefonie (`16n`) ma od razu trasy ze swoich dni |
+| Wyjścia i znajomi | w wyjściu wszyscy mają tę samą trasę; po powrocie jedno „Byliśmy” dla chętnych; pozycji na żywo nie pokazujemy |
+| Staty i cele na sezon | dojścia mają datę, więc wpadają do właściwego roku, rankingu „Najwyżej” i celów (`goalCount`) bez dodatkowej pracy |
+| Pogoda i zmierzch | ostrzeżenie, gdy czas do celu wychodzi po zachodzie (`sunTag`) |
+| Zima | „jesteś na trasie nr 5” w ośrodku; bez prowadzenia, licznik zjazdów dopiero w etapie 4 |
+
+## Budowa w kodzie
+- Nowy plik obok `14m-spacer.js`. Z niego wydzielić wspólny panel (wskazówka, liczby, profil, linia za mną), żeby film i teren nie miały dwóch wersji tego samego ekranu.
+- `naPlan` = `wkPlan` bez części filmowej. `naAt(plan, pozycja, ostatnie)` → `{ m, bok, pewne }`: miejsce na linii w metrach, odległość od niej i czy odczyt jest wiarygodny. Czysta funkcja, łatwa do sprawdzenia.
+- Stan trwającego wyjścia w `localStorage` (`skibeen.wt`: trasa, start, ostatnie miejsce, minięte punkty), żeby przeżył zamknięcie aplikacji. Ślad (etap 3) w IndexedDB.
+- Położenie z jednego źródła: `meWatch` (`16l`), bez drugiego nasłuchu. GPS stoi, gdy ekran jest niewidoczny.
+- Kolory i kamera z `14m`, w 3D te same zasady płynności (linia na terenie co ok. 1,6 s).
+- Flaga jak przy 3D: `NAV_ON` w kodzie i `?nav=1` na próbę. Cofnięcie = jedna wartość.
+- Test bez gór: `naAt` karmione zapisanymi odczytami i sztucznym śladem z błędem 5, 20 i 60 m, na trasie z zakosami, na pętli i na drodze tam i z powrotem.
+
+## Decyzje właściciela przed startem
+1. Czy zmieniamy zasadę „do pójścia jest Mapy.com”.
+2. Nazwa: „Jestem na trasie” (propozycja) czy inna. Słowa „nawigacja” unikamy.
+3. Czy punkty pytają od razu na miejscu, czy zbiorczo na końcu (propozycja: na miejscu, z możliwością wyłączenia).
+
+## Dane i prywatność
+- Pozycja i ślad zostają w telefonie. Na konto trafia tylko to, co ktoś sam zapisze (odhaczone punkty, km). Zapis śladów na koncie = nowe dane: `prawne/index.html` i osobna zgoda.
+- Ślad pokazuje, gdzie ktoś mieszka albo śpi: przy wysyłaniu ucinać początek i koniec (np. 200 m).
+
+## Do sprawdzenia, zanim zaczniemy
+1. Dokładność GPS w Tatrach w kieszeni i w ręce (dolina, las, grań): kilka spacerów z zapisem odczytów.
+2. Zużycie baterii na godzinę przy świecącym ciemnym ekranie.
+3. Czy blokada wygaszania działa na iPhonie właściciela z ekranu początkowego.
+4. Czy dopasowanie do linii nie gubi się na zygzakach i na drodze tam i z powrotem. Można to testować bez gór: puścić zapisany ślad jak film.
+
+**Pierwszy krok:** etap 1 za flagą, na jednej trasie, z zapisem odczytów do sprawdzenia w domu.

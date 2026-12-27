@@ -420,21 +420,40 @@ function dname(r) {
 function viewVal() {
   return filmMode ? "m" : frMode ? "f" : snowMode ? "z" : "n";
 }
-/* dane śniegu dla całej mapy; bez sieci komunikat (kropki zostają zwykłe) */
+/* dane śniegu dla całej mapy; postęp i brak danych pokazuje legenda */
 async function snowLoad() {
-  const have = () => R.some(r => wxa(r.id));
+  const have = () => R.some(r => wxa(r.id)),
+    st = v => ((snowSt = v), legSync());
+  if (!have()) st("w");
   await wxAllLoad();
   if (snowMode && R.some(r => r.y != null && !wxa(r.id))) await wxAllLoad();
-  if (snowMode && !have()) toast("Brak internetu: nie można pobrać danych o śniegu");
+  if (!snowMode) return;
+  st(have() ? "" : "x");
+  mapRefresh(); // dane z pamięci telefonu nie odświeżają mapy same
+}
+/* w 3D śnieżynka jest niedostępna: wejście ją wyłącza, powrót na płasko przywraca (woła m3mChip przy każdej zmianie) */
+function snow3d() {
+  const on = !!(m3m.on || m3m.out),
+    b = $("msnow");
+  if (b) b.hidden = on;
+  if (on && snowMode) {
+    setView("n");
+    snow3d.was = true;
+  } else if (!on && snow3d.was) {
+    snow3d.was = false;
+    if (viewVal() === "n") setView("z");
+  }
 }
 function setView(v) {
   if (v === "z") {
-    if (MODE !== "w" || snowMode) return viewSync();
+    if (MODE !== "w" || snowMode || m3m.on || m3m.out) return viewSync();
     exitFilm();
     setFrMode(false);
     snowMode = true;
+    snowSt = "";
     snowLoad();
     mapRefresh();
+    legSync();
     return;
   }
   const wasSnow = snowMode;
@@ -567,7 +586,7 @@ function setMode(m) {
   fSave(MODE);
   if (MEP) meClose();
   closeSheet();
-  snowMode = false;
+  snowMode = snow3d.was = false;
   MODE = m;
   syncVisits();
   const T = m === "w" ? WINTER : SUMMER;

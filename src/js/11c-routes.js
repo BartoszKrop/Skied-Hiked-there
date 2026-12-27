@@ -133,19 +133,114 @@ const rtFrame = (title, sub, body) => {
   $("rtcx").onclick = rtDone;
 };
 /* ten sam punkt może być w trasie kilka razy: wszystkie jego numery („1, 5”) */
-const rtNos = (p, k, r) => p.flatMap((q, i) => (q === k ? [r ? rtNum(k, i, r) : i + 1] : [])).join(", ");
+const rtNos = (p, k) => p.flatMap((q, i) => (q === k ? [i + 1] : [])).join(", ");
+/* kolor krążka: start i własna pinezka szare, zaliczony zielony, reszta według trudności (te same kolory co numery na stronie miejsca) */
+function rtKind(r, k) {
+  const x = rtFind(r, k) || {},
+    v = sVisits[r.id];
+  if (x.start || x.i == null) return "st";
+  if (v && v.done && v.done[x.i]) return "on";
+  const d = DIFF.indexOf((r.hikes[x.i] || {}).d);
+  return "d" + (d < 0 ? 1 : d);
+}
+/* krążek punktu trasy, ten sam na mapach i listach; start ma szachownicę, meta flagę */
+const rtNo = (r, p, k, i) => {
+  const s = i === undefined ? p[0] === k : !i,
+    m = p.length > 1 && (i === undefined ? p[p.length - 1] === k : i === p.length - 1);
+  return `<b class="rtno ${rtKind(r, k)}">${i === undefined ? rtNos(p, k) : i + 1}${s ? `<i class="rst"></i>` : ""}${m ? `<i class="rme"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8.5"/><path class="f" d="M3.5 2h6L8 4.2l1.5 2.2h-6z"/></svg></i>` : ""}</b>`;
+};
+/* krążki trasy na mapie MapLibre (duża mapa i okno 3D); zostają te same znaczniki, więc pojawia się tylko nowy punkt */
+function rtMarks(map, r, p, wrap) {
+  const M = (map.rtMk = map.rtMk || new Map());
+  M.forEach((m, k) => p.includes(k) || (m.remove(), M.delete(k)));
+  new Set(p).forEach(k => {
+    const ll = (rtFind(r, k) || {}).ll;
+    if (!ll) return;
+    if (!M.has(k)) {
+      const e = document.createElement("div");
+      e.className = "rtmk new";
+      setTimeout(() => e.classList.remove("new"), 400);
+      M.set(k, wrap(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(ll).addTo(map)));
+    }
+    const e = M.get(k).getElement(),
+      h = rtNo(r, p, k);
+    if (e._h !== h) e.innerHTML = e._h = h;
+  });
+}
+const rtShort = x => ((x && x.n) || "").replace(/\s*\([^)]*\)/g, "");
+/* lista punktów trasy; ed: przyciski „wyżej” i „usuń”, sub: opis pod nazwą */
+const rtRows = (r, p, ed, sub) =>
+  `<ol class="rtol">${p
+    .map((k, i) => {
+      const x = rtFind(r, k),
+        t = !x ? "" : sub ? sub(x, i) : "";
+      return !x
+        ? ""
+        : `<li>${rtNo(r, p, k, i)}<span><b>${esc(rtShort(x))}</b>${t ? `<small>${t}</small>` : ""}</span>${
+            ed
+              ? `<button type="button" data-up="${i}" aria-label="${tr("Przesuń wyżej")}"${i ? "" : " disabled"}>${IC.chev}</button><button type="button" data-del="${i}" aria-label="${tr("Usuń")}">✕</button>`
+              : ""
+          }</li>`;
+    })
+    .join("")}</ol>`;
+/* zmiana kolejności i usuwanie z listy: nowa tablica punktów albo null */
+function rtEdit(p, b) {
+  const q = p.slice();
+  if (b.dataset.up) {
+    const i = +b.dataset.up;
+    [q[i - 1], q[i]] = [q[i], q[i - 1]];
+    return q;
+  }
+  if (b.dataset.del) {
+    q.splice(+b.dataset.del, 1);
+    return q.filter((k, i) => k !== q[i - 1]);
+  }
+  return null;
+}
+/* panel na dole przy układaniu trasy (duża mapa i okno 3D): nazwa z listą punktów, liczby, profil, jedno główne działanie.
+   btn: przyciski w nagłówku; przebudowa zachowuje rozwinięcie i przewinięcie listy */
+function rtCard(el, r, p, btn) {
+  const open = p.length > 1 && !!el._open,
+    old = el.querySelector(".rtol"),
+    y = old ? old.scrollTop : 0,
+    url = rtUrl(r, p),
+    undo = `<button type="button" class="rtib" data-a="u" aria-label="${tr("Cofnij")}">${IC.undo}</button>`;
+  if (p.length < 2) {
+    el._open = false;
+    el.innerHTML = `<div class="rthd">${p.length ? rtNo(r, p, p[0]) : `<b class="rtno st">1</b>`}<span class="rtsum"><b>${p.length ? esc(rtShort(rtFind(r, p[0]))) : tr("Ułóż trasę")}</b><small>${tr(p.length ? "Stuknij kolejny punkt na mapie" : "Stuknij pierwszy punkt na mapie")}</small></span>${p.length ? undo : ""}${btn || ""}</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="rthd"><button type="button" class="rtsum" data-a="l" aria-expanded="${open}"><b>${esc(rtName(r, p))}</b><small>${rtCnt(p.length)} ${IC.chev}</small></button>${undo}${btn || ""}</div>
+<div class="rtlw"${open ? "" : " hidden"}>${rtRows(r, p, true)}<div class="rttip"><span>${tr("Na mapie: stuknij ostatni punkt, żeby go cofnąć, przytrzymaj dowolny, żeby usunąć.")}</span>${url ? `<a target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}</div></div>
+${rtActs(rtDoneable(r, p), r, { p }, `<button type="button" class="btn pri" data-a="go">${tr("Zobacz trasę")}</button>`).replace(/ id="rt\w+"/g, "")}`;
+  if (open) el.querySelector(".rtol").scrollTop = y;
+}
+/* stuknięcia wspólne dla tego panelu: lista i jej przyciski; true = obsłużone */
+function rtCardTap(el, b, p, set) {
+  if (b.dataset.a === "l") {
+    el._open = !el._open;
+    b.setAttribute("aria-expanded", String(el._open));
+    el.querySelector(".rtlw").hidden = !el._open;
+    return true;
+  }
+  const q = rtEdit(p, b);
+  if (q) set(q);
+  return !!q;
+}
 /* stuknięcie: ostatni punkt trasy się cofa, każdy inny dochodzi na końcu, też drugi raz (powrót); null = limit */
 const rtTog = (p, k) =>
   p[p.length - 1] === k ? p.slice(0, -1) : p.length < RT_MAX ? p.concat(k) : (toast(tr("Limit punktów w trasie:") + " " + RT_MAX), null);
 /* przytrzymanie: usuwa ostatnie wystąpienie punktu; dwa takie same obok siebie zlewają się w jeden */
 const rtDrop = (p, k) => p.filter((_, i) => i !== p.lastIndexOf(k)).filter((q, i, a) => q !== a[i - 1]);
-const rtNum = (k, i, r) => ((rtFind(r, k) || {}).start && i === 0 ? "S" : i + 1);
 /* nazwy przy pinezkach: każda próbuje po prawej, po lewej, nad i pod; bez miejsca chowa się (wróci po przybliżeniu). Wybrane mają pierwszeństwo */
 function rtLabels(map, M, sel) {
   const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1],
     rank = m => (sel.includes(m.x.k) ? 0 : m.x.start ? 1 : 2),
     P = M.map(m => ({ m, p: map.project(m.x.ll), s: m.el.querySelector("span") })),
-    box = ({ p }) => [p.x - 10, p.y - 10, p.x + 10, p.y + 10],
+    box = ({ m, p }) => {
+      const d = sel.includes(m.x.k) ? 15 : 9; // krążek z numerem jest większy niż kropka
+      return [p.x - d, p.y - d, p.x + d, p.y + d];
+    },
     used = P.filter(q => sel.includes(q.m.x.k)).map(box), // nazwy punktów trasy mają pierwszeństwo przed kropkami pozostałych
     rest = P.filter(q => !sel.includes(q.m.x.k)).map(box);
   P.sort((a, b) => rank(a.m) - rank(b.m)).forEach(({ m, p, s }) => {
@@ -153,11 +248,12 @@ function rtLabels(map, M, sel) {
     const w = s.offsetWidth,
       h = s.offsetHeight,
       mine = sel.includes(m.x.k),
+      d = mine ? 19 : 12,
       spots = [
-        [14, -h / 2],
-        [-14 - w, -h / 2],
-        [-w / 2, -14 - h],
-        [-w / 2, 13],
+        [d, -h / 2],
+        [-d - w, -h / 2],
+        [-w / 2, -d - h],
+        [-w / 2, d - 1],
         [11, -h - 6],
         [11, 6],
         [-11 - w, -h - 6],
@@ -171,7 +267,7 @@ function rtLabels(map, M, sel) {
     const el = s.parentNode;
     s.style.left = el.offsetWidth / 2 + at[0] + "px";
     s.style.top = el.offsetHeight / 2 + at[1] + "px";
-    used.push([p.x + at[0], p.y + at[1], p.x + at[0] + w, p.y + at[1] + h]);
+    used.push([p.x + at[0] - 4, p.y + at[1], p.x + at[0] + w + 4, p.y + at[1] + h]);
   });
 }
 /* podkład jak na dużej mapie (kolory aplikacji, cieniowanie, bez lodowców), bez nazw szczytów i POI, które dublowałyby punkty */
@@ -205,8 +301,8 @@ async function rtMap(r, getSel, onPick, edit) {
       bounds: B,
       fitBoundsOptions: {
         padding: box.classList.contains("rtvmap")
-          ? { top: 90, bottom: ($("rtsh") ? $("rtsh").offsetHeight + (document.querySelector("#rtsh .rtprof:empty") ? 86 : 0) : 230) + 24, left: 40, right: 56 }
-          : 36,
+          ? { top: 90, bottom: ($("rtsh") ? $("rtsh").offsetHeight : 230) + 24, left: 40, right: 56 }
+          : { top: 64, bottom: 44, left: 40, right: 56 },
         maxZoom: 13
       },
       attributionControl: false,
@@ -229,8 +325,13 @@ async function rtMap(r, getSel, onPick, edit) {
       if (drag) marker.on("dragend", () => edit.move(x.k, marker.getLngLat()));
       return { x, el, marker };
     };
-    const M = pool.map(x => mk(x, false));
-    if (edit) map.on("click", e => edit.place(e.lngLat));
+    const M = (box.rtPins = pool.map(x => mk(x, false)));
+    if (edit)
+      map.on("click", e => {
+        if (edit.place(e.lngLat)) return;
+        const k = trKey(r, e.point, e.lngLat, map); // palec obok małej kropki
+        if (k[0] !== "!") onPick(k);
+      });
     draw = () => {
       /* własne pinezki dochodzą i znikają razem z listą trasy */
       for (let i = M.length - 1; i >= 0; i--)
@@ -242,49 +343,68 @@ async function rtMap(r, getSel, onPick, edit) {
         .filter(k => k[0] === "!" && !M.some(m => m.x.k === k))
         .forEach(k => M.push(mk(rtOwn(k), !!edit)));
       M.forEach(({ x, el }) => {
-        const i = getSel().indexOf(x.k);
+        const on = getSel().includes(x.k),
+          /* podgląd trasy: pozostałe punkty to tylko małe kropki */
+          dim = !on && box.classList.contains("rtvmap"),
+          h = `${on ? rtNo(r, getSel(), x.k) : `<i></i>`}${dim ? "" : `<span>${esc(rtShort(x))}</span>`}`;
         /* classList, nie className: MapLibre trzyma pinezkę w miejscu własnymi klasami */
-        el.classList.add("rtpin");
-        el.classList.toggle("on", i >= 0);
-        el.classList.toggle("st", !!x.start);
-        /* podgląd trasy: pozostałe punkty to tylko małe kropki, a numery i kolory jak na liście pod mapą */
-        const view = box.classList.contains("rtvmap"),
-          v = sVisits[r.id];
-        el.classList.toggle("dim", view && i < 0);
-        el.classList.toggle("ok", view && i >= 0 && !x.start && !!(v && v.done && v.done[x.i]));
-        el.innerHTML = `<i>${i < 0 ? "" : rtNos(getSel(), x.k, view && r)}</i>${view && i < 0 ? "" : `<span>${esc(x.n.replace(/\s*\([^)]*\)/g, ""))}</span>`}`;
+        el.classList.add("rtpin", rtKind(r, x.k));
+        if (on && !el.classList.contains("on")) {
+          el.classList.add("new");
+          setTimeout(() => el.classList.remove("new"), 400);
+        }
+        el.classList.toggle("on", on);
+        el.classList.toggle("dim", dim);
+        if (el._h !== h) el.innerHTML = el._h = h;
       });
       rtLabels(map, M, getSel());
+      line();
+    };
+    /* linia po szlakach; w kreatorze rysuje się po każdej zmianie */
+    let ready = false,
+      no = 0;
+    const line = () => {
+      const n = ++no;
+      if (ready)
+        rtLine(r, getSel())
+          .then(l => n === no && box.isConnected && rtLineOn(map, l))
+          .catch(() => {});
     };
     draw();
-    map.on("load", () =>
-      rtLine(r, getSel())
-        .then(l => l && box.isConnected && !edit && rtLineOn(map, l))
-        .catch(() => {})
-    );
-    map.on("move", () => rtLabels(map, M, getSel()));
+    map.on("load", () => ((ready = true), line()));
+    map.on("move", () => box.wk || rtLabels(map, M, getSel()));
   } catch (e) {
     box.innerHTML = `<div class="small" style="padding:12px">Nie udało się wczytać mapy. Punkty można dodać z listy.</div>`;
   }
   return () => draw();
 }
 function rtBuild(r, p, id) {
-  RTD = { r, id: id || "", p: p.slice(0, RT_MAX) };
+  RTD = { r, id: id || "", p: p.slice(0, RT_MAX), h: [] };
   rtFrame(
     id ? "Edytuj trasę" : "Nowa trasa",
-    "Klikaj punkty w kolejności (mapa albo wyszukiwarka)",
-    `<div id="rtmap" class="rtmap"></div>
-<input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><button type="button" class="btn sm" id="rtpin">${IC.pin} Postaw własną pinezkę</button><div id="rtres"></div><div id="rtsel"></div>
-<div class="rtbtns"><button type="button" class="btn" id="rtsave">Zapisz</button><a class="btn pri" id="rtgo" target="_blank" rel="noopener">Otwórz w Mapy.com ${IC.ne}</a></div>`
+    " ",
+    `<div class="rtmw"><div id="rtmap" class="rtmap"></div><div class="rtmt"><button type="button" class="btn sm" id="rtpin"></button><button type="button" class="rtib" id="rtundo" aria-label="${tr("Cofnij")}">${IC.undo}</button></div></div>
+<div id="rtnums"></div><div id="rtsel"></div><input type="search" id="rtq" class="rtq" placeholder="Dodaj punkt…" autocomplete="off"><div id="rtres"></div>
+<div class="rtbtns"><a class="btn" id="rtgo" target="_blank" rel="noopener">Mapy.com ${IC.ne}</a><button type="button" class="btn pri" id="rtsave">Zapisz</button></div>`
   );
   /* telefon: cały ekran; komputer: mapa obok listy */
   document.querySelector("#acctov .rtc").classList.add("rtfull");
   let redraw = () => {};
+  /* każda zmiana trafia do historii: „Cofnij” na mapie wraca o jeden krok */
+  const set = p => {
+    RTD.h.push(RTD.p);
+    RTD.p = p;
+    list();
+  };
+  $("rtundo").onclick = () => {
+    if (!RTD.h.length) return;
+    RTD.p = RTD.h.pop();
+    list();
+  };
   const add = k => {
     if (RTD.p[RTD.p.length - 1] === k) return;
     if (RTD.p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
-    RTD.p.push(k);
-    list();
+    set(RTD.p.concat(k));
   };
   /* pinezka: po włączeniu następne stuknięcie w mapę dodaje punkt; bez startu trafia na początek */
   let placing = false;
@@ -294,22 +414,23 @@ function rtBuild(r, p, id) {
     $("rtpin").classList.toggle("pri", on);
     $("rtpin").innerHTML = on ? "Stuknij w mapę (lub tu, by anulować)" : IC.pin + " Postaw własną pinezkę";
   };
+  pinMode(false);
   $("rtpin").onclick = () => pinMode(!placing);
   const edit = {
     place: ll => {
-      if (!placing) return;
+      if (!placing) return false;
       pinMode(false);
-      if (RTD.p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
-      const first = RTD.p.length && rtFind(r, RTD.p[0]);
-      if (first && !first.start) {
-        RTD.p.unshift(ownKey(ll));
-        list();
-      } else add(ownKey(ll));
+      if (RTD.p.length >= RT_MAX) toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
+      else {
+        const first = RTD.p.length && rtFind(r, RTD.p[0]);
+        if (first && !first.start) set([ownKey(ll), ...RTD.p]);
+        else add(ownKey(ll));
+      }
+      return true;
     },
     move: (k, ll) => {
       const n = ownKey(ll);
-      RTD.p = RTD.p.map(x => (x === k ? n : x));
-      list();
+      set(RTD.p.map(x => (x === k ? n : x)));
     }
   };
   const found = () => {
@@ -334,31 +455,23 @@ function rtBuild(r, p, id) {
     const P = RTD.p,
       url = rtUrl(r, P),
       noll = P.filter(k => !(rtFind(r, k) || {}).ll).length;
-    $("rtsel").innerHTML =
-      P.map((k, i) => {
-        const x = rtFind(r, k);
-        return `<div class="rtit"><b class="rtn">${rtNum(k, i, r)}</b><span><b>${esc(x.n)}</b><small>${x.own ? "przeciągnij na mapie, żeby poprawić" : x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "punkt" : "punkt bez pinezki"}</small></span><button type="button" data-up="${i}" aria-label="Przesuń wyżej"${i ? "" : " disabled"}>↑</button><button type="button" data-del="${i}" aria-label="Usuń">✕</button></div>`;
-      }).join("") +
-      `<div class="rtfoot"><span class="small">${P.length} / ${RT_MAX}${noll ? " · " + tr("bez pinezki, Mapy.com pominie:") + " " + noll : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`;
-    $("rtsel")
-      .querySelectorAll("[data-up]")
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            const i = +b.dataset.up;
-            [P[i - 1], P[i]] = [P[i], P[i - 1]];
-            list();
-          })
-      );
-    $("rtsel")
-      .querySelectorAll("[data-del]")
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            P.splice(+b.dataset.del, 1);
-            list();
-          })
-      );
+    const y = $("rtsel").scrollTop;
+    document.querySelector("#acctov .rtc>.sub").textContent =
+      P.length > 1 ? rtCnt(P.length) : tr(P.length ? "Stuknij kolejny punkt na mapie" : "Stuknij pierwszy punkt na mapie albo wybierz start");
+    $("rtundo").hidden = !RTD.h.length;
+    $("rtnums").innerHTML = P.length > 1 ? rtEst(r, P) : "";
+    $("rtsel").innerHTML = P.length
+      ? rtRows(r, P, true, x =>
+          x.own ? "przeciągnij na mapie, żeby poprawić" : x.start ? "start · nie liczy się do zaliczonych" : x.ll ? "" : "punkt bez pinezki"
+        ) +
+        `<div class="rtfoot"><span class="small">${P.length > RT_MAX - 4 ? P.length + " / " + RT_MAX : ""}${noll ? " " + tr("bez pinezki, Mapy.com pominie:") + " " + noll : ""}</span>${P.length > 1 && P[0] !== P[P.length - 1] ? `<button type="button" id="rtloop">Wróć do startu</button>` : ""}</div>`
+      : "";
+    $("rtsel").scrollTop = y;
+    $("rtsel").onclick = e => {
+      const b = e.target.closest("button"),
+        q = b && rtEdit(P, b);
+      if (q) set(q);
+    };
     if ($("rtloop")) $("rtloop").onclick = () => add(P[0]);
     const go = $("rtgo");
     if (url) go.href = url;
@@ -410,30 +523,33 @@ function rtView(r, id, o) {
     was = x => v && v.done && v.done[x.i],
     nDone = pl.filter(q => !q.x.start && was(q.x)).length,
     npt = rtDoneable(r, t.p),
-    chip = (q, i) =>
-      `<div class="rtvc"><b class="rtn${q.x.start ? " st" : was(q.x) ? " ok" : ""}">${rtNum(q.k, i, r)}</b><span>${esc(q.x.n.replace(/\s*\([^)]*\)/g, ""))}</span></div>`;
+    K = pl.map(q => q.k),
+    mapy = c => (url ? `<a class="${c}" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : "");
   ov.innerHTML = `<div class="card hmc rtv"><div id="rtmap" class="rtmap rtvmap"></div>
 <div class="rtvtop"><label class="rtvname"><input id="rtren" maxlength="60" value="${esc(t.name)}" aria-label="${tr("Nazwa trasy")}" enterkeyhint="done"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></label><button type="button" class="ovx" id="rtcx" aria-label="Zamknij">✕</button></div>
 <div class="rtvsh" id="rtsh"><button type="button" class="rtvh" id="rtvh" aria-label="${tr("Rozwiń listę")}"><i></i></button>
-<div class="rtvinfo">${esc(r.n)} · ${pl.length} ${plur(pl.length, "punkt", "punkty", "punktów")}${nDone ? " · " + nDone + " " + tr("byłem") : ""}</div>
-<div class="rtvl">${pl.map(chip).join("")}</div>
-${rtActs(npt, r, t, o.draft)}
-<div class="rtvbtns rtvb2">${o.draft ? (save ? `<button type="button" class="btn" id="rtsave2">${tr("Zapisz trasę")}</button>` : "") : ""}${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">3D</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">⋯</button>`}</div>
+<button type="button" class="rtsum" id="rtsum" aria-expanded="false"><b>${rtCnt(pl.length)}</b><small>${esc(r.n)}${nDone ? " · " + nDone + " " + tr("byłem") : ""} ${IC.chev}</small></button>
+<div class="rtlw" id="rtlw" hidden>${rtRows(r, K)}</div>
+${rtActs(npt, r, t, save ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : mapy("btn pri"))}
+<div class="rtvb2"><button type="button" class="btn" id="rtwalk" hidden>${IC.foot}${tr("Przejdź trasę")}</button>${save ? mapy("btn") : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">${tr("Widok 3D")}</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">${IC.more}</button>`}</div>
 <div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.back || (o.map ? closeAccount : rtDone); // o.back: trasa układana w oknie 3D wraca do niego
   const keep = o.map || o.back ? { map: o.map, back: o.back } : null;
   if ($("rt3d")) $("rt3d").onclick = () => route3d(r, t, () => rtView(r, id, o));
   const sh = $("rtsh"),
-    flip = () => sh.classList.toggle("open");
-  $("rtvh").onclick = flip;
+    flip = v => {
+      const on = v ?? $("rtlw").hidden;
+      $("rtlw").hidden = !on;
+      $("rtsum").setAttribute("aria-expanded", String(on));
+    };
+  $("rtvh").onclick = $("rtsum").onclick = () => flip();
   let y0 = null;
-  sh.addEventListener("pointerdown", e => (y0 = e.target.closest("button,a") && !e.target.closest(".rtvh") ? null : e.clientY));
+  sh.addEventListener("pointerdown", e => (y0 = e.target.closest("button,a,.rtlw") && !e.target.closest(".rtvh") ? null : e.clientY));
   sh.addEventListener("pointerup", e => {
     if (y0 === null) return;
     const d = e.clientY - y0;
     y0 = null;
-    if (d < -30) sh.classList.add("open");
-    else if (d > 30) sh.classList.remove("open");
+    if (Math.abs(d) > 30) flip(d < 0);
   });
   if ($("rtmore"))
     $("rtmore").onclick = () => {
@@ -445,6 +561,9 @@ ${rtActs(npt, r, t, o.draft)}
     () => t.p,
     () => {}
   );
+  const walk = o.walk;
+  delete o.walk;
+  wkBtn(r, t, st => rtView(r, id, st ? { ...o, walk: st } : o), walk);
   const go = $("rtwas"),
     pb = $("rtplan"),
     sv = save ? () => rtSave(r, t, o) : null;
@@ -483,15 +602,15 @@ ${rtActs(npt, r, t, o.draft)}
 /* punkty trasy do odhaczenia (bez startów i własnych pinezek) */
 const rtDoneable = (r, p) => [...new Set(p)].map(k => rtFind(r, k)).filter(x => x && !x.start);
 const rtCnt = n => n + " " + tr(plur(n, "punkt", "punkty", "punktów"));
-/* „Byłem” i „Planuję” dla całej trasy: przy układaniu, w podglądzie i w zapisanej; trasa z samych startów nie ma czego odhaczyć */
-function rtActs(P, r, t, draft) {
-  const est = rtEst(r, t.p);
-  if (!P.length) return est;
+/* liczby i profil, a pod nimi „Byłem”, „Planuję” i główne działanie (more) w jednym rzędzie: przy układaniu, w podglądzie i w zapisanej trasie.
+   Trasa z samych startów nie ma czego odhaczyć */
+function rtActs(P, r, t, more) {
   const v = sVisits[r.id] || {},
     all = k => P.every(x => v[k] && v[k][x.i]),
     done = all("done"),
-    plan = !done && P.every(x => (v.done && v.done[x.i]) || (v.hp && v.hp[x.i]));
-  return `${est}<div class="rtvbtns stb"><button type="button" class="btn${done ? " on" : draft ? " go" : ""}" data-s="v" id="rtwas" aria-pressed="${done}">${CHK}${draft ? tr("Byłem, odhacz") + " " + rtCnt(P.length) : tr("Byłem")}</button><button type="button" class="btn${plan ? " on" : ""}" data-s="p" id="rtplan" aria-pressed="${plan}">${IC.plan}${tr("Planuję")}</button></div>`;
+    plan = !done && P.every(x => (v.done && v.done[x.i]) || (v.hp && v.hp[x.i])),
+    b = (s, id, on, ic, l) => `<button type="button" class="btn${on ? " on" : ""}" data-s="${s}" id="${id}" aria-pressed="${on}">${ic}${tr(l)}</button>`;
+  return `${rtEst(r, t.p)}<div class="rtvbtns stb">${P.length ? b("v", "rtwas", done, CHK, "Byłem") + b("p", "rtplan", plan, IC.plan, "Planuję") : ""}${more || ""}</div>`;
 }
 function rtSave(r, t, o) {
   t.id = "t" + Date.now().toString(36);

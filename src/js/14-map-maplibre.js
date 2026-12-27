@@ -286,33 +286,39 @@ function mlMoving(on) {
   else mlMoving.t = setTimeout(set, 180, false);
 }
 const mlEmpty = () => ({ type: "FeatureCollection", features: [] });
-/* pigułka śniegu jako obrazek (tło = stopień, obwódka = status), rysowana raz na kombinację i styl */
+/* pigułka śniegu jako obrazek w kolorze stopnia, rysowana raz na liczbę (piksele pamiętane, bo każdy nowy styl gubi obrazki) */
+const SNI = new Map();
 function snowFeature(d) {
   const n = d._snow,
     t = snowTier(n),
-    img = `sn|${t}|${d._col}|${n}`;
+    txt = snowTxt(n),
+    img = "sn|" + t + "|" + txt;
   if (!ML.hasImage(img)) {
-    const k = 3,
-      w = Math.round(String(n).length * 7.5 + 16),
-      h = 22,
-      c = document.createElement("canvas");
-    c.width = w * k;
-    c.height = h * k;
-    const g = c.getContext("2d", { willReadFrequently: true });
-    g.scale(k, k);
-    g.beginPath();
-    g.roundRect(1.5, 1.5, w - 3, h - 3, (h - 3) / 2);
-    g.fillStyle = SNOW_BG[t];
-    g.fill();
-    g.lineWidth = 2;
-    g.strokeStyle = d._col;
-    g.stroke();
-    g.fillStyle = SNOW_FG[t];
-    g.font = "700 12px system-ui,sans-serif";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText(String(n), w / 2, h / 2 + 0.5);
-    ML.addImage(img, g.getImageData(0, 0, c.width, c.height), { pixelRatio: k });
+    const k = 3;
+    if (!SNI.has(img)) {
+      const w = Math.round(txt.length * 7.2 + 15),
+        h = 23,
+        g = document.createElement("canvas").getContext("2d", { willReadFrequently: true }),
+        box = (e, c) => {
+          g.beginPath();
+          g.roundRect(e, e, w - 2 * e, h - 2 * e, h / 2 - e);
+          g.fillStyle = c;
+          g.fill();
+        };
+      g.canvas.width = w * k;
+      g.canvas.height = h * k;
+      g.scale(k, k);
+      box(0.4, "rgba(16,36,74,.28)");
+      box(1.2, "#fff");
+      box(2.7, SNOW_BG[t]);
+      g.fillStyle = SNOW_FG[t];
+      g.font = "700 13px " + getComputedStyle(document.body).fontFamily;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(txt, w / 2, h / 2 + 0.7);
+      SNI.set(img, g.getImageData(0, 0, w * k, h * k));
+    }
+    ML.addImage(img, SNI.get(img), { pixelRatio: k });
   }
   return { type: "Feature", geometry: { type: "Point", coordinates: [d.r.x, d.r.y] }, properties: { id: d.r.id, img, o: d._sel ? -1e6 : -n } };
 }
@@ -338,15 +344,16 @@ function mlData(noHeavy) {
   dots.forEach(d => {
     if (!d._show || hkHides(d.r)) return;
     sg.push(d.r.id + (d._col || "") + (d._sel ? "s" : "") + (d._on ? "o" : "") + (d._snow ?? ""));
-    if (d._snow != null) sn.push(snowFeature(d));
+    if (d._snow) sn.push(snowFeature(d));
     const f = {
       type: "Feature",
       geometry: { type: "Point", coordinates: [d.r.x, d.r.y] },
       properties: { id: d.r.id, n: mname(d.r), col: d._col || "#7aa8ff", sel: d._sel ? 1 : 0, k: Math.min(+d.r.k || 0, 900), pr: d._sel ? 3 : d._on ? 2 : 0 }
     };
-    (d._on || d._sel ? on : off).push(f);
+    if (snowMode) f.properties.sc = d._col; // wszystkie jednakowe, w kolorze śniegu
+    (d._sel || (d._on && !snowMode) ? on : off).push(f);
   });
-  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "");
+  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "") + (snowMode ? snowKind : "");
   /* te same dane w tym samym źródle: nic do wysłania (po podmianie stylu źródło jest nowe) */
   if (sig === mlData._sig && mlData._src === ML.getSource("pm") && ML.getLayer("pm-p")) return;
   mlData._sig = sig;
@@ -441,7 +448,7 @@ function mlLayers() {
     type: "circle",
     source: "pu",
     paint: {
-      "circle-color": "rgba(122,168,255,.75)",
+      "circle-color": ["coalesce", ["get", "sc"], "rgba(122,168,255,.75)"],
       "circle-radius": zr(3.2, 4.6, 5.6),
       "circle-stroke-color": "rgba(255,255,255,.55)",
       "circle-stroke-width": 1
@@ -481,7 +488,7 @@ function mlLayers() {
     id: "sn-p",
     type: "symbol",
     source: "sn",
-    layout: { "icon-image": ["get", "img"], "icon-padding": 0, "symbol-sort-key": ["get", "o"] }
+    layout: { "icon-image": ["get", "img"], "icon-padding": ["interpolate", ["linear"], ["zoom"], 4, 7, 7, 2], "symbol-sort-key": ["get", "o"] }
   });
   mlData();
 }
@@ -669,6 +676,9 @@ function mlSet(v) {
 const ML_TOP = [
   "tn-hc",
   "tn-h",
+  "rl-o",
+  "rl-c",
+  "rl-l",
   "ps-c",
   "ps-r",
   "ps-fc",

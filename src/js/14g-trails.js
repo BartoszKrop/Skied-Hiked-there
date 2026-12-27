@@ -50,7 +50,7 @@ function tnLayers() {
       "text-field": ["get", "n"],
       "text-font": ["Noto Sans Regular"],
       "text-size": 11,
-      "text-offset": [0, 0.9],
+      "text-offset": trOff().st,
       "text-anchor": "top",
       "text-allow-overlap": true,
       "icon-allow-overlap": true
@@ -83,6 +83,7 @@ function tnLayers() {
     filter: ["in", ["get", "h"], ["literal", []]],
     layout: { "icon-image": "st-ic" }
   });
+  if (TR) trDraw(); // po podmianie stylu układana trasa od nowa
 }
 const tnDecode = a => {
   const out = [];
@@ -337,64 +338,46 @@ const trPick = (r, p, pt, ll, map = ML) => {
   const k = trKey(r, pt, ll, map);
   return k[0] === "!" ? trHit(r, p, pt, map) || k : k;
 };
+/* nazwa punktu trasy stoi dalej, bo krążek z numerem jest większy niż kropka */
+function trOff() {
+  const X = TR ? [...new Set(TR.p)].map(k => rtFind(TR.r, k)).filter(Boolean) : [],
+    st = X.filter(x => x.start && !x.own).map(rtShort),
+    hk = X.filter(x => x.i != null).map(x => TR.r.id + "|" + x.i);
+  return {
+    st: st.length ? ["case", ["in", ["get", "n"], ["literal", st]], ["literal", [0, 1.6]], ["literal", [0, 0.9]]] : [0, 0.9],
+    hk: hk.length ? ["case", ["in", ["concat", ["get", "r"], "|", ["to-string", ["get", "k"]]], ["literal", hk]], 1.6, 0.8] : 0.8
+  };
+}
 function trDraw() {
   if (!ML || !ML.getStyle()) return;
-  if (!ML.getSource("tr")) {
-    ML.addSource("tr", { type: "geojson", data: mlEmpty() });
-    ML.addLayer({
-      id: "tr-p",
-      type: "circle",
-      source: "tr",
-      paint: {
-        "circle-radius": ["step", ["length", ["get", "n"]], 11, 4, 14, 6, 18],
-        "circle-color": "#ff4d2e",
-        "circle-stroke-color": "#fff",
-        "circle-stroke-width": 2.5
-      }
-    });
-    ML.addLayer({
-      id: "tr-n",
-      type: "symbol",
-      source: "tr",
-      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-allow-overlap": true },
-      paint: { "text-color": "#fff" }
-    });
-  }
-  const F = TR
-    ? [...new Set(TR.p)]
-        .map(k => ({ n: rtNos(TR.p, k), c: (rtFind(TR.r, k) || {}).ll }))
-        .filter(x => x.c)
-        .map(x => ({ type: "Feature", properties: { n: x.n }, geometry: { type: "Point", coordinates: x.c } }))
-    : [];
+  const O = trOff();
+  if (ML.getLayer("st-l")) ML.setLayoutProperty("st-l", "text-offset", O.st);
+  if (ML.getLayer("hk-p")) ML.setLayoutProperty("hk-p", "text-radial-offset", O.hk);
+  rtMarks(ML, TR && TR.r, TR ? TR.p : [], m3mMark);
   const T = TR,
     P = TR && TR.p.join();
   Promise.resolve(TR ? rtLine(TR.r, TR.p) : null)
     .then(l => {
-      if (T !== TR || (TR && TR.p.join() !== P)) return;
-      rtLineOn(ML, l, "tr-p");
+      if (!ML || T !== TR || (TR && TR.p.join() !== P)) return;
+      const at = ML_TOP.indexOf("rl-l");
+      rtLineOn(
+        ML,
+        l,
+        ML.getLayersOrder().find(id => ML_TOP.indexOf(id) > at)
+      ); // pod kropkami i nazwami
+      mlRaise();
     })
     .catch(() => {});
-  ["rl-c", "rl-l", "tr-p", "tr-n"].forEach(l => ML.getLayer(l) && ML.moveLayer(l));
   tnLoad();
-  ML.getSource("tr").setData({ type: "FeatureCollection", features: F });
 }
 function trBar() {
-  modeBar(
-    TR
-      ? {
-          key: "tr",
-          cancel: trEnd,
-          undo: TR.h.length ? trUndo : null
-        }
-      : null,
-    "tr"
-  );
+  modeBar(TR ? { key: "tr", cancel: trEnd, undo: false } : null, "tr"); // „Cofnij” jest w panelu, pod kciukiem
   trPanel();
 }
-/* panel pod mapą w trakcie układania (od dwóch punktów): „Byłem, odhacz…”, „Planuję”, „Zobacz trasę” */
+/* panel pod mapą w trakcie układania: od pierwszego punktu podpowiedź, od dwóch liczby, profil i działania */
 function trPanel() {
   let b = $("trsh");
-  if (!TR || TR.p.length < 2) {
+  if (!TR) {
     if (b) b.hidden = true;
     return;
   }
@@ -406,28 +389,32 @@ function trPanel() {
       const k = e.target.closest("button"),
         q = TR;
       if (!k || !q) return;
+      if (k.dataset.a === "u") return trUndo();
+      if (rtCardTap(b, k, q.p, trSet)) return;
       const t = { id: "", p: q.p.slice(), name: rtName(q.r, q.p) },
         o = { map: true, draft: { p: t.p } },
         P = rtDoneable(q.r, t.p);
-      if (k.id === "trgo") return rtView(q.r, "", o);
+      if (k.dataset.a === "go") return rtView(q.r, "", o);
       if (k.dataset.s === "v") return rtWent(q.r, t, P, { map: true, draft: o.draft, save: () => rtSave(q.r, t, o) });
       rtSave(q.r, t, o);
       rtPlan(q.r, P);
       rtView(q.r, t.id, { map: true });
     };
   }
-  const nm = TR.p.map(k => ((rtFind(TR.r, k) || {}).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
+  if (b.hidden) b._open = false;
   b.hidden = false;
-  b.innerHTML = `<b class="trst">${rtCnt(TR.p.length)}</b><div class="trss">${esc(nm.join(", "))}</div>${rtActs(rtDoneable(TR.r, TR.p), TR.r, TR, true).replace(/ id="rt\w+"/g, "")}<button type="button" class="btn" id="trgo">${tr("Zobacz trasę")}</button>`;
+  rtCard(b, TR.r, TR.p);
 }
 function trUndo() {
-  if (!TR || !TR.h.length) return;
-  TR.p = TR.h.pop();
+  if (!TR) return;
+  if (ML && ML.rtAt) ML.rtAt.remove();
+  TR.p = TR.h.pop() || [];
   if (!TR.p.length) return trEnd();
   trDraw();
   trBar();
 }
 const trSet = p => {
+  if (ML && ML.rtAt) ML.rtAt.remove(); // kropka z profilu poprzedniej trasy
   TR.h.push(TR.p.slice());
   TR.p = p;
   trDraw();
@@ -491,7 +478,6 @@ function trHoldBind() {
         if (tnPop) tnPop.remove();
         trDraw();
         trBar();
-        toast(tr("Stukaj kolejne punkty trasy"));
       }, 550);
     },
     move = e => at && Math.hypot(e.point.x - at.x, e.point.y - at.y) > 8 && stop();

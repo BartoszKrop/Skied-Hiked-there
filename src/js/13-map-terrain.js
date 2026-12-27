@@ -377,7 +377,7 @@ function vbHeavy(full) {
       let show = frMode
         ? (!!fc && !frOff.has(fc) && (!fn || passF(d.r))) || sel
         : filmMode || snowMode
-          ? passF(d.r) || sel
+          ? (snowMode ? passL(d.r) : passF(d.r)) || sel
           : fn
             ? passF(d.r) || sel
             : showAll || on || sel;
@@ -392,13 +392,14 @@ function vbHeavy(full) {
       d._pulse = fc === "D";
       d._col = frMode ? (fc ? FRC[fc] : "#7aa8ff") : v ? "#38e0a0" : pl ? "#ffc65c" : "#7aa8ff";
       d._snow = snowMode ? snowCm(id) : null;
+      if (snowMode) d._col = d._snow == null ? SNOW_NO : SNOW_BG[snowTier(d._snow)]; // kolor mówi o śniegu, nie o statusie
       d._s = 0;
       if (MLON) return;
       d.c.style.display = show ? "" : "none";
       d.h.style.display = show ? "" : "none";
       d._cl = false;
       if (show) {
-        d.c.setAttribute("fill", on ? d._col : "rgba(122,168,255,.6)");
+        d.c.setAttribute("fill", on || snowMode ? d._col : "rgba(122,168,255,.6)");
         d.c.setAttribute("stroke", sel || on ? "#ffffff" : "rgba(255,255,255,.3)");
         d.c.setAttribute("stroke-width", sel ? 2.5 : on ? 1.5 : 1);
         d.h.setAttribute("fill", d._col);
@@ -474,13 +475,13 @@ function snowSvg(s, X0, X1, Y0, Y1) {
   if (!snowMode) return;
   const boxes = [];
   dots
-    .filter(d => d._show && d._snow != null)
+    .filter(d => d._show && d._snow)
     .sort((a, b) => b._sel - a._sel || b._snow - a._snow)
     .forEach(d => {
       const X = px(d.r.x) + (d._k || 0) * WW,
         Y = py(d.r.y) + (d._ky || 0) * WH;
       if (X < X0 || X > X1 || Y < Y0 || Y > Y1) return;
-      const txt = String(d._snow),
+      const txt = snowTxt(d._snow),
         w = (txt.length * 7.5 + 12) / s,
         h = 18 / s,
         bx = [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2];
@@ -489,7 +490,7 @@ function snowSvg(s, X0, X1, Y0, Y1) {
       const t = snowTier(d._snow),
         txtEl = mk("text", { x: X, y: Y + 4 / s, "text-anchor": "middle", "font-size": 12 / s, "font-weight": 700, fill: SNOW_FG[t] });
       txtEl.textContent = txt;
-      gSnow.append(mk("rect", { x: bx[0], y: bx[1], width: w, height: h, rx: h / 2, fill: SNOW_BG[t], stroke: d._col, "stroke-width": 2 / s }), txtEl);
+      gSnow.append(mk("rect", { x: bx[0], y: bx[1], width: w, height: h, rx: h / 2, fill: SNOW_BG[t], stroke: "#fff", "stroke-width": 1.5 / s }), txtEl);
     });
 }
 let LISTIDS = [];
@@ -559,7 +560,7 @@ function updateMapUI() {
   $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
   $("mfilt").classList.toggle("on", !!filtN());
   $("mall").textContent = tr(filtN() || (fStat !== "all" && fStat !== "mine") ? "Usuń filtry" : "Pokaż wszystkie");
-  $("mall").style.display = (!showAll && !snowMode) || (lgOff.size && !snowMode) || filtN() || fStat !== "all" ? "" : "none";
+  $("mall").style.display = filtN() || (snowMode ? fStat !== "all" && fStat !== "mine" : !showAll || lgOff.size || fStat !== "all") ? "" : "none";
 }
 let MFO = ""; // rozwinięty wiersz filtrów
 /* jedno okno dla mapy i listy: przyciski ustawiają ukryte pola `<select>` listy (06-list), więc oba miejsca zawsze pokazują to samo */
@@ -660,7 +661,7 @@ function openMapFilters() {
         : row(
             "view",
             "Widok mapy",
-            chips("fview", [["n", "Zwykły"], ["f", "Znajomi"], ["m", "Filmowy"], ...(W ? [["z", "Śnieg"]] : [])]) +
+            chips("fview", [["n", "Zwykły"], ["f", "Znajomi"], ["m", "Filmowy"], ...(W && !m3m.on && !m3m.out ? [["z", "Śnieg"]] : [])]) +
               `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
           )
     }</div>

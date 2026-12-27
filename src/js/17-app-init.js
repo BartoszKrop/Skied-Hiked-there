@@ -596,6 +596,7 @@ document.querySelectorAll(".legend [data-sk]").forEach(
     (b.onclick = () => {
       snowKind = b.dataset.sk;
       mapRefresh();
+      legSync();
     })
 );
 meInit();

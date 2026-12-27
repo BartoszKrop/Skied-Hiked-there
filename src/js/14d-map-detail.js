@@ -753,7 +753,7 @@ function hkLayers() {
       "text-font": ["Noto Sans Regular"],
       "text-size": 11,
       "text-variable-anchor": ["top", "bottom", "left", "right"],
-      "text-radial-offset": 0.8,
+      "text-radial-offset": trOff().hk,
       "text-padding": 1,
       "text-max-width": 9
     },

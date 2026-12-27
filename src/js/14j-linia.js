@@ -163,7 +163,7 @@ async function rtLine(r, p) {
   const path = [];
   const out = {
     type: "FeatureCollection",
-    features: P.slice(1).flatMap((c, i) => {
+    legs: P.slice(1).map((c, i) => {
       const k = id + "|" + P[i].join() + ">" + c.join();
       if (!RN.leg.has(k)) {
         if (RN.leg.size > 200) RN.leg.clear();
@@ -175,8 +175,10 @@ async function rtLine(r, p) {
       else path.push(...(rnM(L[0], P[i]) > rnM(L[L.length - 1], P[i]) ? L.reverse() : L));
       return F;
     }),
-    path: full ? path : null
+    path: full ? path : null,
+    id // graf w RN.g („Przejdź trasę”, 14m)
   };
+  out.features = out.legs.flat();
   /* czy trasa idzie którymś odcinkiem z łańcuchami: porównanie kolejnych par węzłów linii z odcinkami z kafelków */
   const key = (a, b) => [a.join(), b.join()].sort().join(" "),
     hard = new Set();
@@ -187,7 +189,7 @@ async function rtLine(r, p) {
   return out;
 }
 /* szacunek dla trasy: km po szlakach, podejścia z danych terenu, czas 4,5 km/h + 1 h na 600 m w górę; bez pełnej linii nic */
-const RTE = { txt: new Map(), tiles: new Map(), chain: new Set(), prof: new Map() };
+const RTE = { num: new Map(), tiles: new Map(), chain: new Set(), prof: new Map() };
 function rtEleTile(x, y) {
   const k = x + "/" + y;
   if (!RTE.tiles.has(k)) {
@@ -248,22 +250,26 @@ function rtTime(m, up) {
   const min = Math.max(15, Math.round((m / 4500 + up / 600) * 4) * 15);
   return min < 60 ? min + " min" : Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) + " min" : "");
 }
-async function rtEstText(r, p) {
+/* {km, up, down, t}; null = nie wszystkie punkty łączą szlaki; undefined = nie ma tu sieci szlaków; bez danych terenu samo km */
+async function rtCount(r, p) {
   const l = await rtLine(r, p),
-    L = l && l.path;
-  if (l && l.chain) RTE.chain.add(r.id + "|" + p.join(";"));
-  if (!L || !L.length) return "";
+    L = l && l.path,
+    key = r.id + "|" + p.join(";");
+  if (l && l.chain) RTE.chain.add(key);
+  if (!l) return undefined;
+  if (!L || !L.length) return null;
   let m = 0;
   for (let i = 1; i < L.length; i++) m += rnM(L[i - 1], L[i]);
-  const km = `≈ ${(m / 1000).toFixed(1).replace(".", ",")} km`;
+  const km = (m / 1000).toFixed(1).replace(".", ",");
   try {
     const { up, down, prof, pts } = await rtClimb(L),
-      h = v => Math.round(v / 10) * 10 + " m";
+      h = v => Math.round(v / 10) * 10;
     /* gdzie na linii leżą punkty trasy: pierwsze zbliżenie, licząc od poprzedniego punktu */
     let from = 0;
-    const marks = p.map(k => {
+    const marks = [];
+    p.forEach((k, n) => {
       const c = (rtFind(r, k) || {}).ll;
-      if (!c) return null;
+      if (!c) return;
       let best = from,
         bd = Infinity;
       for (let i = from; i < pts.length; i++) {
@@ -272,36 +278,47 @@ async function rtEstText(r, p) {
         else if (bd < 80 && q > 200) break;
       }
       from = best;
-      return best;
+      marks.push({ i: best, n: n + 1, k });
     });
-    RTE.prof.set(r.id + "|" + p.join(";"), { prof, pts, marks: marks.filter(i => i !== null) });
-    return `${km} · ↑ ${h(up)} ↓ ${h(down)} · ≈ ${rtTime(m, up)}`;
+    RTE.prof.set(key, { r, prof, pts, marks });
+    return { km, up: h(up), down: h(down), t: rtTime(m, up) };
   } catch (e) {
-    return km; // bez danych terenu same kilometry
+    return { km };
   }
 }
-const rtWarn = key => (RTE.chain.has(key) ? "⚠ " + tr("Na trasie są łańcuchy lub inne ubezpieczenia") : "");
-/* wiersz z szacunkiem; dopełnia się sam po policzeniu */
+/* trzy liczby, profil i ostrzeżenie; q: undefined = jeszcze liczy (puste pola tej samej wysokości, panel nie skacze) */
+function rtEstHtml(key, q) {
+  const c = (v, s) => `<span><b>${v}</b><small>${s}</small></span>`,
+    u = (v, m) => `${v} <i>${m}</i>`;
+  if (q === undefined) return `<div class="rtnum wait">${c("&nbsp;", "&nbsp;").repeat(3)}</div><div class="rtprof wait"></div>`;
+  if (!q) return `<div class="rtnone">${tr("Tych punktów nie łączą znakowane szlaki, więc nie policzę długości i czasu.")}</div>`;
+  return `<div class="rtnum">${c(u(q.km, "km"), tr("długość"))}${q.t ? c("↑ " + u(q.up, "m"), "↓ " + q.down + " m") + c(q.t.replace(/(h|min)/g, "<i>$1</i>"), tr("szacowany czas")) : ""}</div>${
+    RTE.prof.has(key) ? `<div class="rtprof" data-k="${esc(key)}" onclick="rtProfTap(event, this)">${rtProfSvg(key)}</div>` : ""
+  }${RTE.chain.has(key) ? `<div class="rtwarn" role="alert">${IC.warn}${tr("Na trasie są łańcuchy lub inne ubezpieczenia")}</div>` : ""}`;
+}
+/* blok z szacunkiem; dopełnia się sam po policzeniu */
 function rtEst(r, p) {
   const key = r.id + "|" + p.join(";"),
-    had = RTE.txt.get(key);
-  if (had === undefined)
+    had = RTE.num.get(key);
+  if (had === undefined && p.length > 1)
     setTimeout(async () => {
-      const t = await rtEstText(r, p).catch(() => "");
-      if (t.includes(" · ")) RTE.txt.set(key, t);
+      let q, h;
+      try {
+        q = await rtCount(r, p);
+        if (q === null || (q && q.t)) RTE.num.set(key, q);
+        h = q === undefined ? "" : rtEstHtml(key, q);
+      } catch (e) {
+        h = ""; // brak sieci: policzy przy następnym otwarciu
+      }
       document.querySelectorAll(".rtest").forEach(el => {
-        if (el.dataset.k === key) el.textContent = t;
-      });
-      document.querySelectorAll(".rtprof").forEach(el => {
-        if (el.dataset.k === key) el.innerHTML = rtProfSvg(key);
-      });
-      document.querySelectorAll(".rtwarn").forEach(el => {
-        if (el.dataset.k === key) el.textContent = rtWarn(key);
+        if (el.dataset.k !== key) return;
+        el.innerHTML = h;
+        el.classList.add("in");
       });
     });
-  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div><div class="rtprof" data-k="${esc(key)}" onclick="rtProfTap(event, this)">${rtProfSvg(key)}</div><div class="small rtwarn" role="alert" data-k="${esc(key)}">${esc(rtWarn(key))}</div>`;
+  return `<div class="rtest" data-k="${esc(key)}">${p.length > 1 ? rtEstHtml(key, had) : ""}</div>`;
 }
-/* profil wysokości: linia, kółka w punktach trasy, pod osią kilometry */
+/* profil wysokości: linia, krążki punktów trasy, wysokość najwyższego miejsca, pod osią kilometry */
 function rtProfSvg(key) {
   const o = RTE.prof.get(key);
   if (!o) return "";
@@ -309,9 +326,11 @@ function rtProfSvg(key) {
     len = P[P.length - 1][0],
     E = P.map(q => q[1]),
     lo = Math.min(...E),
-    span = Math.max(100, Math.max(...E) - lo), // płaska trasa nie udaje gór
+    hi = Math.max(...E),
+    top = P[E.indexOf(hi)],
+    span = Math.max(100, hi - lo), // płaska trasa nie udaje gór
     x = m => +((m / len) * 100).toFixed(2),
-    y = e => +(92 - ((e - lo) / span) * 84).toFixed(2),
+    y = e => +(94 - ((e - lo) / span) * 78).toFixed(2),
     step = Math.max(1, Math.ceil(P.length / 200)),
     line = P.filter((q, i) => !(i % step) || i === P.length - 1)
       .map(q => x(q[0]) + " " + y(q[1]))
@@ -322,14 +341,24 @@ function rtProfSvg(key) {
   for (let v = 0; v < km - tick * 0.7; v += tick) ticks.push(v);
   ticks.push(km);
   const n = v => (Math.round(v * 10) / 10).toString().replace(".", ",");
-  return `<div class="rtpg" role="img" aria-label="${esc(tr("Profil wysokości"))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 100L${line}L100 100Z"/><path class="l" d="M${line}"/></svg>${o.marks.map(i => `<i style="left:${x(P[i][0])}%;top:${y(P[i][1])}%"></i>`).join("")}<s hidden></s></div><div class="rtpx">${ticks.map((v, i) => `<span style="left:${x(v * 1000)}%">${n(v)}${i === ticks.length - 1 ? " km" : ""}</span>`).join("")}</div>`;
+  let last = -9; // krążki obok siebie: drugi zostaje samą kropką
+  const marks = o.marks
+    .map(({ i, n, k }) => {
+      const at = x(P[i][0]),
+        near = at - last < 5;
+      if (!near) last = at;
+      return `<b class="rtno ${rtKind(o.r, k)}${near ? " dot" : ""}" style="left:${at}%;top:${y(P[i][1])}%">${near ? "" : n}</b>`;
+    })
+    .join("");
+  return `<div class="rtpg" role="img" aria-label="${esc(tr("Profil wysokości"))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 100L${line}L100 100Z"/><path class="l" d="M${line}"/></svg><em style="left:${Math.min(92, Math.max(8, x(top[0])))}%">${Math.round(hi)} m</em>${marks}<s hidden></s></div><div class="rtpx">${ticks.map((v, i) => `<span style="left:${x(v * 1000)}%">${n(v)}${i === ticks.length - 1 ? " km" : ""}</span>`).join("")}</div>`;
 }
 /* stuknięcie w profil: kropka na profilu i na mapie; mapa przesuwa się tylko, gdy miejsce jest poza widokiem (bez zmiany zoomu) */
 function rtProfTap(e, el) {
   const o = RTE.prof.get(el.dataset.k),
     g = el.querySelector(".rtpg"),
-    box = el.closest("#trsh") ? null : $("rtmap"),
-    map = box ? box.rtMl : ML;
+    sh = el.closest("#trsh, #rtsh, .m3rt"), // w kreatorze profil jest pod mapą
+    in3 = sh && sh.matches(".m3rt"),
+    map = in3 ? M3 && M3.map : sh && sh.id === "trsh" ? ML : ($("rtmap") || {}).rtMl;
   if (!o || !g) return;
   const b = g.getBoundingClientRect(),
     len = o.prof[o.prof.length - 1][0],
@@ -345,27 +374,77 @@ function rtProfTap(e, el) {
   if (map.rtAt) map.rtAt.remove();
   const dot = document.createElement("div");
   dot.className = "rtat";
-  map.rtAt = m3mMark(new maplibregl.Marker({ element: dot }).setLngLat(o.pts[i]).addTo(map));
+  map.rtAt = (in3 ? m3Calm : m3mMark)(new maplibregl.Marker({ element: dot }).setLngLat(o.pts[i]).addTo(map));
+  if (in3) return; // kamery w 3D nie ruszamy
   const q = map.project(o.pts[i]),
     m = map.getContainer().getBoundingClientRect(),
-    under = el.closest("#trsh, #rtsh").getBoundingClientRect().top - m.top;
+    under = sh ? sh.getBoundingClientRect().top - m.top : m.height;
   if (q.x < 10 || q.x > m.width - 10 || q.y < 10 || q.y > Math.min(m.height, under) - 10)
     map.easeTo({ center: o.pts[i], offset: [0, -(m.height - under) / 2], duration: 300 });
 }
-/* linia na dowolnej mapie MapLibre; null = zdejmij */
+/* linia na dowolnej mapie MapLibre; null = zdejmij. Gdy trasie przybył tylko ostatni odcinek, linia do niego dojeżdża (nie na terenie 3D i nie przy ograniczonym ruchu) */
 function rtLineOn(map, l, under) {
   const d = l || mlEmpty(),
-    s = map.getSource("rl");
-  if (s) return s.setData(d);
-  if (!l) return;
-  map.addSource("rl", { type: "geojson", data: d });
-  [
-    ["rl-c", "#ffffff", 10],
-    ["rl-l", ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], 6]
-  ].forEach(([id, c, w]) =>
-    map.addLayer(
-      { id, type: "line", source: "rl", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": c, "line-width": w } },
-      under && map.getLayer(under) ? under : undefined
-    )
-  );
+    s = map.getSource("rl"),
+    G = (l && l.legs) || [],
+    was = (s && map.rtLegs) || [],
+    grow = G.length === was.length + 1 && was.every((f, i) => f === G[i]) && G[G.length - 1].length;
+  map.rtLegs = G;
+  clearTimeout(map.rtGrow);
+  if (!s) {
+    if (!l) return;
+    map.addSource("rl", { type: "geojson", data: d });
+    /* cień, biały brzeg i kolor szlaku: czytelne na jasnym i na ciemnym podkładzie */
+    const w = k => ["interpolate", ["linear"], ["zoom"], 9, 5 * k, 13, 6.5 * k, 16, 9 * k];
+    [
+      ["rl-o", "rgba(24,16,8,.3)", w(2.1)],
+      ["rl-c", "#ffffff", w(1.6)],
+      ["rl-l", ["match", ["get", "c"], 0, TN_COL[0], 1, TN_COL[1], 2, TN_COL[2], 3, TN_COL[3], 4, TN_COL[4], TN_COL[5]], w(0.95)]
+    ].forEach(([id, c, w]) =>
+      map.addLayer(
+        {
+          id,
+          type: "line",
+          source: "rl",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": c, "line-width": w, "line-blur": id === "rl-o" ? 2.5 : 0 }
+        },
+        under && map.getLayer(under) ? under : undefined
+      )
+    );
+  }
+  const src = map.getSource("rl");
+  if (!grow || map.terrain || matchMedia("(prefers-reduced-motion: reduce)").matches) return src.setData(d);
+  const base = G.slice(0, -1).flat(),
+    leg = G[G.length - 1],
+    end = base.length && base[base.length - 1].geometry.coordinates,
+    first = leg[0].geometry.coordinates,
+    z = leg[leg.length - 1].geometry.coordinates,
+    /* szlak bywa zapisany w drugą stronę: rysuj od końca poprzedniego odcinka */
+    back =
+      end &&
+      Math.min(...[end[0], end[end.length - 1]].map(e => rnM(first[0], e))) > Math.min(...[end[0], end[end.length - 1]].map(e => rnM(z[z.length - 1], e))),
+    F = back
+      ? leg
+          .slice()
+          .reverse()
+          .map(f => ({ ...f, geometry: { type: "LineString", coordinates: f.geometry.coordinates.slice().reverse() } }))
+      : leg,
+    all = F.reduce((n, f) => n + f.geometry.coordinates.length, 0),
+    N = 9;
+  let i = 0;
+  const step = () => {
+    if (map.getSource("rl") !== src) return;
+    if (++i >= N) return src.setData(d);
+    let left = Math.ceil(all * (1 - (1 - i / N) ** 2));
+    const part = [];
+    for (const f of F) {
+      const c = f.geometry.coordinates.slice(0, left);
+      if (c.length > 1) part.push({ ...f, geometry: { type: "LineString", coordinates: c } });
+      if ((left -= f.geometry.coordinates.length) < 1) break;
+    }
+    src.setData({ type: "FeatureCollection", features: base.concat(part) });
+    map.rtGrow = setTimeout(step, 40);
+  };
+  step();
 }

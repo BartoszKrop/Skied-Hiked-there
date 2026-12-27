@@ -590,9 +590,7 @@ function m3Route(map, r, card, P, back, build) {
     held = false,
     t = null,
     at = null;
-  const mk = [],
-    sh = document.createElement("section"),
-    find = k => rtFind(r, k) || {};
+  const sh = document.createElement("section");
   sh.className = "m3rt";
   sh.hidden = true;
   card.append(sh);
@@ -604,30 +602,13 @@ function m3Route(map, r, card, P, back, build) {
       if (no === ln && map.getStyle()) rtLineOn(map, l, pmTop(map));
     },
     draw = () => {
-      mk.splice(0).forEach(m => m.remove());
       card.classList.toggle("rton", !!(p.length || build));
       sh.hidden = !p.length && !build;
-      if (!p.length) {
-        line();
-        H = [];
-        sh.innerHTML = `<b class="trst">${tr("Ułóż trasę")}</b><div class="trss">${tr("Stuknij pierwszy punkt")}</div>`;
-        return;
-      }
-      new Set(p).forEach(k => {
-        const e = document.createElement("div");
-        e.className = "m3p rt";
-        e.innerHTML = `<b>${rtNos(p, k)}</b>`; // na punkcie i bez dotyku: numer na patyku zasłaniał sąsiedni szczyt
-        if (find(k).ll) mk.push(m3Calm(new maplibregl.Marker({ element: e, opacityWhenCovered: "1" }).setLngLat(find(k).ll).addTo(map)));
-      });
+      if (!p.length) H = [];
+      if (map.rtAt) map.rtAt.remove();
+      rtMarks(map, r, p, m3Calm); // te same krążki co na dużej mapie (11c)
       line();
-      const url = rtUrl(r, p),
-        nm = p.map(k => (find(k).n || "").replace(/\s*\([^)]*\)/g, "")).filter(Boolean);
-      sh.innerHTML = `<div class="m3rh"><b class="trst">${rtCnt(p.length)}</b><button type="button" class="btn" data-a="u">${tr("Cofnij")}</button>${build ? "" : `<button type="button" class="btn m3rx" data-a="x" aria-label="${tr("Anuluj")}">✕</button>`}</div><div class="trss">${esc(nm.join(", "))}</div>${
-        p.length > 1
-          ? rtActs(rtDoneable(r, p), r, { p }, true).replace(/ id="rt\w+"/g, "") +
-            `<div class="rtvbtns">${url ? `<a class="btn" target="_blank" rel="noopener" href="${url}">Mapy.com ${IC.ne}</a>` : ""}<button type="button" class="btn" data-a="go">${tr("Zobacz trasę")}</button></div>`
-          : ""
-      }`;
+      rtCard(sh, r, p, build || !p.length ? "" : `<button type="button" class="rtib" data-a="x" aria-label="${tr("Anuluj")}">✕</button>`);
     },
     set = q => {
       H.push(p);
@@ -644,6 +625,7 @@ function m3Route(map, r, card, P, back, build) {
     if (!b) return;
     if (b.dataset.a === "u") return ((p = H.pop() || []), draw());
     if (b.dataset.a === "x") return ((p = []), draw());
+    if (rtCardTap(sh, b, p, set)) return;
     const q = { id: "", p: p.slice(), name: rtName(r, p) },
       D = rtDoneable(r, q.p);
     let saved = false;
@@ -669,7 +651,6 @@ function m3Route(map, r, card, P, back, build) {
         held = true;
         if (hit) return set(rtDrop(p, hit));
         add(at, e.lngLat);
-        toast(tr("Stukaj kolejne punkty trasy"));
       }, 550);
     },
     move = e => at && Math.hypot(e.point.x - at.x, e.point.y - at.y) > 8 && stop(),
@@ -1166,7 +1147,7 @@ async function m3Open(o) {
         lfBind(map);
         L.forEach((x, i) => pins.push(pin(x, i)));
       } else pmSummer(map, r, D);
-      if (o.ready) o.ready(map, ok);
+      if (o.ready) o.ready(map, ok, { still: () => (moved = true), pins, kb });
       if (D.tr) pmLate(map, D, ok);
       else near(cur);
       mark(!!at0 && !o.cam);
@@ -1313,7 +1294,7 @@ function trip3dPick(t, r, day, back) {
   });
 }
 /* trasa: jej punkty po kolei, bez prostych linii między nimi (zasada właściciela) */
-function route3d(r, t, back) {
+function route3d(r, t, back, walk) {
   const L = t.p.map((k, i) => ({ q: rtFind(r, k), no: rtNos(t.p, k, r), i })).filter(x => x.q && (x.q.ll || (x.q.i != null && r.hikes[x.q.i].ll)));
   if (!L.length) return;
   m3Open({
@@ -1321,10 +1302,13 @@ function route3d(r, t, back) {
     r,
     own: true,
     back,
-    ready: (map, ok) =>
+    ready: (map, ok, api) => {
+      if (walk) api.still();
       rtLine(r, t.p)
         .then(l => l && ok() && rtLineOn(map, l, pmTop(map)))
-        .catch(() => {}),
+        .catch(() => {})
+        .then(() => ok() && wk3(r, t, map, ok, { ...api, ix: L.map(x => x.i) }, walk, back)); // „Przejdź trasę” (14m)
+    },
     cards: () =>
       L.map(({ q, no, i }) => {
         const g = !q.start && q.i != null && r.hikes[q.i];
