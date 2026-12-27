@@ -485,6 +485,7 @@ function lwLayers() {
   has("#appdlg");
   has("body > .ddm", ddClose);
   has("#modepop");
+  has("#sos");
   return L;
 }
 let lwT = 0,

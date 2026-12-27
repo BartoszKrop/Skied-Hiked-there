@@ -180,6 +180,7 @@ function mePanel() {
       const [a, id, i] = k.dataset.m.split("|"),
         r = byId[id];
       if (a === "x") return meClose();
+      if (a === "sos") return sosOpen();
       if (a === "day") return meAddDay(r);
       if (a === "open") {
         meClose();
@@ -267,7 +268,7 @@ function mePanel() {
         .join("") || `<div class="mef">${tr("W pobliżu nie ma celów z bazy")}</div>`
     }`;
   }
-  b.innerHTML = x + h;
+  b.innerHTML = x + h + `<button type="button" class="mesos" data-m="sos">${IC.sos}${tr("Pomoc w górach")}</button>`;
   b.hidden = false;
   document.body.classList.add("meopen");
   lwSync();

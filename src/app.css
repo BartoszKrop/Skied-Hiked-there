@@ -2387,3 +2387,13 @@ body.summer #msnow{display:none}
 .rtpg i{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg2);border:2px solid var(--accent);box-sizing:border-box}.rtpg s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--mute)}.rtpg s[hidden]{display:none}
 .rtpx{position:relative;height:16px;margin:2px 6px 0;font-size:var(--t11);color:var(--mute)}.rtpx span{position:absolute;transform:translateX(-50%);white-space:nowrap}.rtpx span:first-child{transform:none}.rtpx span:last-child{transform:translateX(-100%)}
 .rtat{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--inkw);box-shadow:0 1px 6px rgba(var(--rk),.4);box-sizing:border-box}
+/* Pomoc w górach: biały ekran o najwyższym kontraście w obu motywach */
+#sos{position:fixed;inset:0;z-index:4000;background:#fff;color:#000;overflow-y:auto;overscroll-behavior:contain;padding:calc(12px + var(--safe-t,env(safe-area-inset-top))) 20px calc(24px + var(--safe-b,0px))}
+.sosin{max-width:520px;margin:0 auto}.sosh{display:flex;align-items:center;justify-content:space-between;gap:12px}.sosh h2{margin:0;font-size:var(--t22);color:#000}#sos button,#sos a{font:inherit;cursor:pointer}#sosx{width:44px;height:44px;border:2px solid #000;border-radius:50%;background:#fff;color:#000}
+.sospos{font-size:var(--t28,28px);font-weight:800;margin:18px 0 8px;font-variant-numeric:tabular-nums;user-select:all}
+#sos dl{margin:0}#sos dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #000}#sos dt{margin:0}#sos dd{margin:0;font-weight:700;text-align:right}
+#sos .soscall{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:18px;padding:18px 12px;border-radius:var(--r3);background:#b00020;color:#fff;font-size:var(--t28,28px);font-weight:800;text-decoration:none;text-align:center}.soscall small{font-size:var(--t13);font-weight:600}
+.sosrow{display:flex;gap:10px;margin-top:10px}#sos .sosrow>*{flex:1;min-height:54px;display:flex;align-items:center;justify-content:center;border:2px solid #000;border-radius:var(--r3);background:#fff;color:#000;font-weight:800;text-decoration:none}#sos .sosrow button:disabled{opacity:.4}
+#sos h3{margin:22px 0 6px;font-size:var(--t17);color:#000}#sos ol{margin:0;padding-left:22px;font-size:var(--t17);line-height:1.6}
+.mesos{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass);color:var(--text);font:inherit;font-weight:600;cursor:pointer}.mesos .ic{width:18px;height:18px}
+body:has(#sos) #toast{z-index:4001}

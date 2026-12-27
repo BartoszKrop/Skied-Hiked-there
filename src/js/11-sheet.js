@@ -637,7 +637,7 @@ function hikeBind(root, r) {
           i = +b.dataset.h,
           v = visits[r.id],
           kept = arHas(r.id, i) || (!!v && ARK.some(k => v[k] && v[k][i]));
-        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}${kept ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
+        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button><button class="aci" data-a="s">${IC.sos}<span>${tr("Pomoc w górach")}</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}${kept ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const bb = b.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -646,7 +646,8 @@ function hikeBind(root, r) {
           const bt = ev.target.closest("button");
           if (!bt) return;
           hideNickPop();
-          if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
+          if (bt.dataset.a === "s") sosOpen(r.c);
+          else if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
           else if (bt.dataset.a === "x") arForget(r.id, i);
           else if (bt.dataset.a === "e") openHikeReport(r, h);
           else if (bt.dataset.a === "d") hikeDel(h);
