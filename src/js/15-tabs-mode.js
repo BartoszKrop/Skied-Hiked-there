@@ -41,13 +41,16 @@
     nv = $("nav");
   const sz = () => {
     document.body.style.setProperty("--hh", hd.offsetHeight + "px");
-    if (nv) document.body.style.setProperty("--navh", nv.offsetHeight + "px");
+    if (nv) document.body.style.setProperty("--navh", mq.matches ? "0px" : nv.offsetHeight + "px"); // na komputerze zakładki są w górnym pasku
   };
   const sync = () => {
     const was = document.body.classList.contains("wide");
     document.body.classList.toggle("wide", mq.matches);
     sz();
-    if (was !== mq.matches && typeof show === "function" && show._t) show(show._t === "lista" ? "mapa" : show._t);
+    if (was !== mq.matches && typeof show === "function" && show._t) {
+      show(show._t === "lista" ? "mapa" : show._t);
+      if (navOf(show._t) === "plany") renderTrips();
+    }
   };
   mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync);
   new ResizeObserver(sz).observe(hd);
@@ -168,7 +171,7 @@ function show(t) {
       else fit();
     });
   if (t === "wyjazdy") {
-    if (!tripOpen) plArt(); // rysunki znają szerokość dopiero na widocznym ekranie
+    plArt(); // rysunki listy znają szerokość dopiero na widocznym ekranie
     loadShared(false);
   }
   if (t === "wyjazdy" || t === "wyjscia") loadOutings();

@@ -22,6 +22,27 @@ function tripTabSet(v) {
   tripTab = v;
   if (v === "k") tip("koszty");
 }
+/* przyciski listy wyjazdów (na telefonie cały ekran, na komputerze lewa kolumna) */
+function plBind(root) {
+  $("tnew").onclick = () => newTrip();
+  mzBind(root);
+  root.querySelectorAll(".plt").forEach(
+    c =>
+      (c.onclick = () => {
+        plY = $("v-wyjazdy").scrollTop;
+        openTrip(c.dataset.id);
+      })
+  );
+  if ($("plall"))
+    $("plall").onclick = () => {
+      plAll = true;
+      const y = $("v-wyjazdy").scrollTop;
+      renderTrips();
+      $("v-wyjazdy").scrollTop = y;
+    };
+  plOut();
+  plArt();
+}
 /* „Dla kogo?” przy rzeczy do kupienia: „Wszyscy” albo wybrane osoby */
 const forChips = ppl =>
   `<div class="fld fchs"><label>Dla kogo?</label><div><button type="button" class="btn sm fch pri" data-p="">Wszyscy</button>${ppl.map(q => `<button type="button" class="btn sm fch" data-p="${esc(q)}" style="--pc:${pc(q)}">@${esc(q)}</button>`).join("")}</div></div>`;
@@ -71,30 +92,34 @@ function renderTrips() {
     box.innerHTML = "";
     return;
   }
-  const t = allTrips().find(x => x.id === tripOpen);
+  const wide = document.body.classList.contains("wide");
+  let t = allTrips().find(x => x.id === tripOpen);
   const me = meName();
-  const back = y => {
-    renderTrips();
-    $("v-wyjazdy").scrollTop = y;
-  };
+  if (wide) {
+    /* komputer: lista zawsze po lewej, po prawej wybrany wyjazd (na start najbliższy) */
+    if (!t) {
+      t = allTrips().find(x => x.id === plFirst());
+      tripOpen = t ? t.id : "";
+      renderTrips.k = tripOpen;
+    }
+    let side = $("trside");
+    if (!side) {
+      side = document.createElement("div");
+      side.id = "trside";
+      box.before(side);
+    }
+    const y = side.scrollTop;
+    side.innerHTML = tripListHtml();
+    plBind(side);
+    side.querySelectorAll(".plt").forEach(c => c.classList.toggle("sel", c.dataset.id === tripOpen));
+    side.scrollTop = y;
+    if (!t) box.innerHTML = "";
+  } else if ($("trside")) $("trside").remove();
   if (!t) {
-    box.innerHTML = tripListHtml();
-    $("tnew").onclick = () => newTrip();
-    mzBind(box);
-    box.querySelectorAll(".plt").forEach(
-      c =>
-        (c.onclick = () => {
-          plY = $("v-wyjazdy").scrollTop;
-          openTrip(c.dataset.id);
-        })
-    );
-    if ($("plall"))
-      $("plall").onclick = () => {
-        plAll = true;
-        back($("v-wyjazdy").scrollTop);
-      };
-    plOut();
-    plArt();
+    if (!wide) {
+      box.innerHTML = tripListHtml();
+      plBind(box);
+    }
     return;
   }
   t.items = t.items || [];

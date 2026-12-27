@@ -438,7 +438,7 @@ function lwLayers() {
       if (e) L.push(fn || (() => e._x()));
     };
   if (!RO) {
-    if (tripOpen && show._t === "wyjazdy")
+    if (tripOpen && show._t === "wyjazdy" && (DAYOPEN === tripOpen || !document.body.classList.contains("wide")))
       L.push(
         DAYOPEN === tripOpen
           ? () => {

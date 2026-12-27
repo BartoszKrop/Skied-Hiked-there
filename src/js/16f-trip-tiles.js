@@ -101,6 +101,15 @@ function mzBind(box) {
     e.remove();
   };
 }
+/* wyjazd, który na komputerze jest wybrany na start: pierwszy z listy */
+function plFirst() {
+  const all = allTrips().filter(x => (x.mode || "s") === MODE),
+    cur = curTrip(),
+    rank = x => (cur && cur.id === x.id ? 0 : tripWhen(x).s === "now" ? 1 : x.from ? 2 : 3),
+    live = all.filter(x => rank(x) === 0 || tripWhen(x).s !== "past"),
+    by = (a, b) => rank(a) - rank(b) || String(a.from || "").localeCompare(String(b.from || ""));
+  return ((live.length ? live.sort(by) : all.sort((a, b) => String(b.from || "").localeCompare(String(a.from || ""))))[0] || {}).id || "";
+}
 function tripListHtml() {
   const all = allTrips().filter(x => (x.mode || "s") === MODE),
     cur = curTrip(),
@@ -117,7 +126,7 @@ function tripListHtml() {
 }
 /* rysunki okładek: te same co w otwartym wyjeździe */
 function plArt() {
-  document.querySelectorAll("#trips .plt").forEach(b => {
+  document.querySelectorAll(".plv .plt").forEach(b => {
     const t = allTrips().find(x => x.id === b.dataset.id);
     if (t) tripArt(t, b);
   });
