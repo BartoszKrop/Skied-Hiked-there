@@ -204,13 +204,16 @@ async function rtMap(r, getSel, onPick, edit) {
       style: await rtStyle(),
       bounds: B,
       fitBoundsOptions: {
-        padding: box.classList.contains("rtvmap") ? { top: 90, bottom: ($("rtsh") ? $("rtsh").offsetHeight : 230) + 24, left: 40, right: 56 } : 36,
+        padding: box.classList.contains("rtvmap")
+          ? { top: 90, bottom: ($("rtsh") ? $("rtsh").offsetHeight + (document.querySelector("#rtsh .rtprof:empty") ? 86 : 0) : 230) + 24, left: 40, right: 56 }
+          : 36,
         maxZoom: 13
       },
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false
     });
+    box.rtMl = map; // dla profilu wysokości
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), box.classList.contains("rtvmap") ? "top-left" : "bottom-right");
     const mk = (x, drag) => {

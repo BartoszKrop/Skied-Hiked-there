@@ -459,6 +459,7 @@ function modeBar(c, who) {
   b.querySelectorAll("button").forEach(x => (x.onclick = e => (e.stopPropagation(), b._f[x.dataset.a] && b._f[x.dataset.a]())));
 }
 function trEnd() {
+  if (ML && ML.rtAt) ML.rtAt.remove();
   TR = null;
   trBar();
   trDraw();

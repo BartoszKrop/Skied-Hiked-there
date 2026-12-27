@@ -187,7 +187,7 @@ async function rtLine(r, p) {
   return out;
 }
 /* szacunek dla trasy: km po szlakach, podejścia z danych terenu, czas 4,5 km/h + 1 h na 600 m w górę; bez pełnej linii nic */
-const RTE = { txt: new Map(), tiles: new Map(), chain: new Set() };
+const RTE = { txt: new Map(), tiles: new Map(), chain: new Set(), prof: new Map() };
 function rtEleTile(x, y) {
   const k = x + "/" + y;
   if (!RTE.tiles.has(k)) {
@@ -228,6 +228,8 @@ async function rtClimb(L) {
     for (let j = 1; j <= k; j++) S.push([a[0] + ((b[0] - a[0]) * j) / k, a[1] + ((b[1] - a[1]) * j) / k]);
   }
   const E = await Promise.all(S.map(rtEle));
+  let d = 0;
+  const prof = E.map((e, i) => [(d += i ? rnM(S[i - 1], S[i]) : 0), e]);
   let up = 0,
     down = 0,
     at = E[0];
@@ -239,7 +241,7 @@ async function rtClimb(L) {
       at = e;
     }
   });
-  return { up, down };
+  return { up, down, prof, pts: S };
 }
 /* czas przejścia: 4,5 km/h + 1 h na 600 m w górę, do kwadransa */
 function rtTime(m, up) {
@@ -255,8 +257,24 @@ async function rtEstText(r, p) {
   for (let i = 1; i < L.length; i++) m += rnM(L[i - 1], L[i]);
   const km = `≈ ${(m / 1000).toFixed(1).replace(".", ",")} km`;
   try {
-    const { up, down } = await rtClimb(L),
+    const { up, down, prof, pts } = await rtClimb(L),
       h = v => Math.round(v / 10) * 10 + " m";
+    /* gdzie na linii leżą punkty trasy: pierwsze zbliżenie, licząc od poprzedniego punktu */
+    let from = 0;
+    const marks = p.map(k => {
+      const c = (rtFind(r, k) || {}).ll;
+      if (!c) return null;
+      let best = from,
+        bd = Infinity;
+      for (let i = from; i < pts.length; i++) {
+        const q = rnM(pts[i], c);
+        if (q < bd) ((bd = q), (best = i));
+        else if (bd < 80 && q > 200) break;
+      }
+      from = best;
+      return best;
+    });
+    RTE.prof.set(r.id + "|" + p.join(";"), { prof, pts, marks: marks.filter(i => i !== null) });
     return `${km} · ↑ ${h(up)} ↓ ${h(down)} · ≈ ${rtTime(m, up)}`;
   } catch (e) {
     return km; // bez danych terenu same kilometry
@@ -274,11 +292,65 @@ function rtEst(r, p) {
       document.querySelectorAll(".rtest").forEach(el => {
         if (el.dataset.k === key) el.textContent = t;
       });
+      document.querySelectorAll(".rtprof").forEach(el => {
+        if (el.dataset.k === key) el.innerHTML = rtProfSvg(key);
+      });
       document.querySelectorAll(".rtwarn").forEach(el => {
         if (el.dataset.k === key) el.textContent = rtWarn(key);
       });
     });
-  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div><div class="small rtwarn" role="alert" data-k="${esc(key)}">${esc(rtWarn(key))}</div>`;
+  return `<div class="small rtest" data-k="${esc(key)}">${esc(had || "")}</div><div class="rtprof" data-k="${esc(key)}" onclick="rtProfTap(event, this)">${rtProfSvg(key)}</div><div class="small rtwarn" role="alert" data-k="${esc(key)}">${esc(rtWarn(key))}</div>`;
+}
+/* profil wysokości: linia, kółka w punktach trasy, pod osią kilometry */
+function rtProfSvg(key) {
+  const o = RTE.prof.get(key);
+  if (!o) return "";
+  const P = o.prof,
+    len = P[P.length - 1][0],
+    E = P.map(q => q[1]),
+    lo = Math.min(...E),
+    span = Math.max(100, Math.max(...E) - lo), // płaska trasa nie udaje gór
+    x = m => +((m / len) * 100).toFixed(2),
+    y = e => +(92 - ((e - lo) / span) * 84).toFixed(2),
+    step = Math.max(1, Math.ceil(P.length / 200)),
+    line = P.filter((q, i) => !(i % step) || i === P.length - 1)
+      .map(q => x(q[0]) + " " + y(q[1]))
+      .join("L"),
+    km = len / 1000,
+    tick = [0.5, 1, 2, 5, 10, 20, 50].find(s => km / s <= 5) || 100,
+    ticks = [];
+  for (let v = 0; v < km - tick * 0.7; v += tick) ticks.push(v);
+  ticks.push(km);
+  const n = v => (Math.round(v * 10) / 10).toString().replace(".", ",");
+  return `<div class="rtpg" role="img" aria-label="${esc(tr("Profil wysokości"))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 100L${line}L100 100Z"/><path class="l" d="M${line}"/></svg>${o.marks.map(i => `<i style="left:${x(P[i][0])}%;top:${y(P[i][1])}%"></i>`).join("")}<s hidden></s></div><div class="rtpx">${ticks.map((v, i) => `<span style="left:${x(v * 1000)}%">${n(v)}${i === ticks.length - 1 ? " km" : ""}</span>`).join("")}</div>`;
+}
+/* stuknięcie w profil: kropka na profilu i na mapie; mapa przesuwa się tylko, gdy miejsce jest poza widokiem (bez zmiany zoomu) */
+function rtProfTap(e, el) {
+  const o = RTE.prof.get(el.dataset.k),
+    g = el.querySelector(".rtpg"),
+    box = el.closest("#trsh") ? null : $("rtmap"),
+    map = box ? box.rtMl : ML;
+  if (!o || !g) return;
+  const b = g.getBoundingClientRect(),
+    len = o.prof[o.prof.length - 1][0],
+    d = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) * len,
+    i = Math.max(
+      0,
+      o.prof.findIndex(q => q[0] >= d)
+    ),
+    c = g.querySelector("s");
+  c.hidden = false;
+  c.style.left = (o.prof[i][0] / len) * 100 + "%";
+  if (!map) return;
+  if (map.rtAt) map.rtAt.remove();
+  const dot = document.createElement("div");
+  dot.className = "rtat";
+  map.rtAt = new maplibregl.Marker({ element: dot }).setLngLat(o.pts[i]).addTo(map);
+  const q = map.project(o.pts[i]),
+    m = map.getContainer().getBoundingClientRect(),
+    under = el.closest("#trsh, #rtsh").getBoundingClientRect().top - m.top;
+  if (q.x < 10 || q.x > m.width - 10 || q.y < 10 || q.y > Math.min(m.height, under) - 10)
+    map.easeTo({ center: o.pts[i], offset: [0, -(m.height - under) / 2], duration: 300 });
 }
 /* linia na dowolnej mapie MapLibre; null = zdejmij */
 function rtLineOn(map, l, under) {

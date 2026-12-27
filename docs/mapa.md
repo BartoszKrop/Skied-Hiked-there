@@ -90,3 +90,4 @@
 
 ## Widok „Śnieg” (zima)
 Kafelek `#msnow` obok lupki albo Filtry → Widok mapy (`setView("z")`, `snowMode`). Pokazuje wszystkie ośrodki pasujące do filtrów; liczba cm z `WXA` w pigułce (progi 50 i 100, obwódka = status), przy tłoku wygrywa większa; bez danych kropka. Legenda przełącza „leży” / „spadnie w 7 dni” (`snowKind`). MapLibre: źródło `sn`, warstwa `sn-p`; SVG: `snowSvg`. `wxAllLoad` pyta z wysokością ośrodka (pamięć `sht-wxa4-`). Lato i `setMode` wyłączają widok.
+- **Profil wysokości trasy** (`rtProfSvg`/`rtProfTap`, `14j`): pod wierszem szacunku w `rtActs` (panel `#trsh` i podgląd `rtView`); dane z `rtClimb` (`prof`, `pts`) w `RTE.prof`. Bez terenu zostaje sam wiersz; stuknięcie stawia kropkę na mapie (przesuwa ją tylko, gdy miejsce jest poza widokiem, bez zoomu).
