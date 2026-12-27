@@ -922,7 +922,7 @@ function renderStats() {
   $("stats").innerHTML =
     `${per || (!W && cur && !RO) ? `<button type="button" class="smt-share" aria-label="Udostępnij" title="Udostępnij">${IC.ext}</button>` : ""}
     ${facts}${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
-    <h2 class="st-t">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>
+    ${goalsHtml()}<h2 class="st-t">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>
     <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
   stMountain();
   view.scrollTop = top;

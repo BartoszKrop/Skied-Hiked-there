@@ -12,6 +12,7 @@ const acctData = () => ({
   routes: ROUTES,
   runs: RUNS,
   favr: FAVR,
+  goals: GOALS,
   arch: ARCH
 });
 /* dane z bazy w tej samej postaci, w jakiej trzyma je aplikacja */
@@ -29,6 +30,7 @@ const acctNorm = d => {
     routes: o(d.routes),
     runs: o(d.runs),
     favr: o(d.favr),
+    goals: o(d.goals),
     arch: o(d.arch)
   };
 };
@@ -42,6 +44,7 @@ function acctSet(d) {
   ROUTES = d.routes;
   RUNS = d.runs;
   FAVR = d.favr;
+  GOALS = d.goals;
   ARCH = d.arch;
   syncVisits();
 }
