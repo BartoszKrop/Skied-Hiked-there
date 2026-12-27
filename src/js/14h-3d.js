@@ -114,14 +114,9 @@ function m3Las(y) {
     [p, q] = [P[k - 1], P[k]];
   return p[1] + ((q[1] - p[1]) * (a - p[0])) / (q[0] - p[0]);
 }
-/* styl z terenem: okno „3D” i mapa u góry huba */
-function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("light"), W = MODE === "w") {
-  const las = m3Las(y);
-  st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
-  /* osobne źródło: cieniowanie i teren mają inną gęstość kafelków */
-  st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
-  /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
-  const at = st.layers.findIndex(l => l.id === "hs"),
+/* kolor terenu od wysokości względem górnej granicy lasu: łąki, las, hale, skała (okno 3D i główna mapa w 3D) */
+function m3Kolor(y, light, W) {
+  const las = m3Las(y),
     H = W
       ? light
         ? ["#dce8e4", "#e6eeee", "#f0f5f9", "#f9fbfd", "#ffffff", "#ffffff"]
@@ -129,6 +124,15 @@ function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("li
       : light
         ? ["#b9c98f", "#93b06f", "#a9b87f", "#c9bd97", "#b9b0a2", "#d9d6d0"]
         : ["#26331f", "#2b3f27", "#3d4a2f", "#4d4634", "#57524a", "#77736c"];
+  return ["interpolate", ["linear"], ["elevation"], ...[0.45, 0.77, 1, 1.16, 1.32, 1.61].flatMap((e, i) => [e * las, H[i]])];
+}
+/* styl z terenem: okno „3D” i mapa u góry huba */
+function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("light"), W = MODE === "w") {
+  st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
+  /* osobne źródło: cieniowanie i teren mają inną gęstość kafelków */
+  st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
+  /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
+  const at = st.layers.findIndex(l => l.id === "hs");
   st.layers[at] = {
     id: "hs",
     type: "hillshade",
@@ -146,7 +150,7 @@ function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("li
     source: "dem3",
     paint: {
       "color-relief-opacity": W ? 0.92 : 0.8,
-      "color-relief-color": ["interpolate", ["linear"], ["elevation"], ...[0.45, 0.77, 1, 1.16, 1.32, 1.61].flatMap((e, i) => [e * las, H[i]])]
+      "color-relief-color": m3Kolor(y, light, W)
     }
   });
   st.terrain = { source: "dem3", exaggeration: wys };

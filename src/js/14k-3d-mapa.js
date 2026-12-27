@@ -85,12 +85,66 @@ const m3mSky = light => ({
   "fog-ground-blend": 0.75
 });
 const m3mDem = dem => ({ ...dem, tileSize: 256, maxzoom: 12 }); // jak w m3Style: osobne źródło, inna gęstość niż cieniowanie
+/* pokrycie terenu tylko w 3D (na płasko mapa jest celowo jednolita): kolor od wysokości, a na nim lasy, skały i lodowce z kafelków, które mapa i tak ma.
+   Leżą pod wodą, cienie są mocniejsze. v = 0: przezroczyste (pojawiają się razem z górami) */
+const M3M_KRYT = ["m3hm", "m3las", "m3skala", "m3lod"];
+function m3mKryt(y, v) {
+  const light = document.body.classList.contains("light"),
+    W = MODE === "w",
+    f = (id, k, c, o) => ({
+      id,
+      type: "fill",
+      source: "omt",
+      "source-layer": "landcover",
+      minzoom: 11, // z daleka dziesiątki tysięcy kształtów przycinały telefon, tam wystarcza kolor od wysokości
+      filter: ["==", ["get", "class"], k],
+      paint: { "fill-color": c, "fill-opacity": o * v, "fill-opacity-transition": { duration: 0 }, "fill-antialias": false }
+    });
+  return [
+    {
+      id: "m3hm",
+      type: "color-relief",
+      source: "dem3",
+      paint: { "color-relief-opacity": (W ? 0.95 : 0.92) * v, "color-relief-opacity-transition": { duration: 0 }, "color-relief-color": m3Kolor(y, light, W) }
+    },
+    f("m3las", "wood", W ? (light ? "#8fa9b8" : "#142840") : light ? "#5f8c4e" : "#1d3520", W ? 0.4 : 0.5),
+    f("m3skala", "rock", W ? (light ? "#aab6c6" : "#5a6f8e") : light ? "#a39a8c" : "#6a645b", W ? 0.35 : 0.5),
+    f("m3lod", "ice", light ? "#ffffff" : "#a9bdd6", 0.85)
+  ];
+}
+const m3mCien = () => ({
+  "hillshade-exaggeration": MODE === "w" && document.body.classList.contains("light") ? 0.5 : 0.7,
+  "hillshade-shadow-color": document.body.classList.contains("light") ? (MODE === "w" ? "#5f82b0" : "#4b4335") : "#000"
+});
+/* przed wodą, a bez niej przed cieniowaniem */
+const m3mPod = L => (L.find(l => l["source-layer"] === "water") || L.find(l => l.id === "hs") || {}).id;
+/* pokazuje (1) albo gasi (0) pokrycie; cienie wracają do wartości z płaskiej mapy */
+function m3mPokaz(map, v) {
+  if (!map.getLayer("m3hm")) return;
+  m3mKryt(map.getCenter().lat, v).forEach(l => {
+    const k = l.type === "fill" ? "fill-opacity" : "color-relief-opacity";
+    if (map.getLayer(l.id)) map.setPaintProperty(l.id, k, l.paint[k]);
+  });
+  if (!map.getLayer("hs")) return;
+  const c = m3mCien();
+  if (!m3m.hs) m3m.hs = Object.fromEntries(Object.keys(c).map(k => [k, map.getPaintProperty("hs", k)]));
+  /* bez płynnego przejścia: każda jego klatka malowałaby cały teren od nowa */
+  Object.entries(v ? c : m3m.hs).forEach(([k, w]) => {
+    map.setPaintProperty("hs", k + "-transition", { duration: 0 });
+    map.setPaintProperty("hs", k, w);
+  });
+  if (!v) m3m.hs = null;
+}
 /* teren na mapie, na razie płaski (k = 0): góry wyrastają dopiero, gdy są kafelki */
 function m3mLay(map) {
   if (!map.getSource("dem3")) map.addSource("dem3", m3mDem(map.getSource("dem").serialize()));
   if (map.terrain) return;
   map.setTerrain({ source: "dem3", exaggeration: M3M_UP * m3m.k });
   map.setSky(m3mSky(document.body.classList.contains("light")));
+  if (!map.getLayer("m3hm")) {
+    const pod = m3mPod(map.getStyle().layers);
+    m3mKryt(map.getCenter().lat, 0).forEach(l => map.addLayer(l, pod));
+  }
   m3mSet(map);
 }
 /* po każdym nowym terenie: rzadsza siatka w oddali, mniej dalekich kafelków, budynki 3D schowane, linie pod napisami */
@@ -140,6 +194,15 @@ function m3mStyle(st) {
   });
   if (!m3m.on || m3m.park) return;
   st.sources.dem3 = m3mDem(st.sources.dem);
+  const at = st.layers.findIndex(l => l.id === m3mPod(st.layers)),
+    hs = st.layers.find(l => l.id === "hs");
+  st.layers.splice(Math.max(0, at), 0, ...m3mKryt(map.getCenter().lat, 1));
+  m3m.hs = null;
+  if (hs) {
+    const c = m3mCien();
+    m3m.hs = Object.fromEntries(Object.keys(c).map(k => [k, hs.paint[k]]));
+    Object.assign(hs.paint, c);
+  }
   st.terrain = { source: "dem3", exaggeration: M3M_UP * m3m.k };
   st.sky = m3mSky(document.body.classList.contains("light"));
   m3m.ext = [];
@@ -190,6 +253,7 @@ function m3mPix(map, v) {
   map.painter.terrainFacilitator.depthDirty = true;
   map.redraw();
 }
+const m3mKlatka = map => new Promise(k => (map.once("render", () => setTimeout(k, 30)), map.triggerRepaint()));
 const m3mDone = map => new Promise(k => (map.isMoving() ? map.once("moveend", k) : k()));
 /* kafelki terenu z kadru, najwyżej 2,5 s */
 async function m3mTiles(map, ok) {
@@ -216,12 +280,15 @@ async function m3mGo() {
   m3mHands(map, true);
   m3mLay(map);
   /* pierwsza klatka z terenem (kompilacja grafiki) przed ruchem, nie w jego trakcie */
-  await new Promise(k => (map.once("render", () => setTimeout(k, 30)), map.triggerRepaint()));
+  await m3mKlatka(map);
   if (!ok()) return;
   map.easeTo({ pitch: 58, duration: 600 });
   await m3mDone(map);
   await m3mTiles(map, ok);
-  if (ok()) await m3mRise(map, 1, 700, ok);
+  if (!ok()) return;
+  m3mPokaz(map, 1);
+  await m3mKlatka(map); // malowanie terenu przed ruchem, nie w jego trakcie
+  await m3mRise(map, 1, 700, ok);
 }
 /* wyjście: góry opadają, mapa wraca na płasko i na północ, na końcu znika teren i jego źródło */
 async function m3mOff() {
@@ -234,7 +301,10 @@ async function m3mOff() {
   m3mChip();
   m3mHands(map, false);
   await m3mReady(map, ok);
-  if (ok()) await m3mRise(map, 0, 260, ok);
+  if (ok()) {
+    m3mPokaz(map, 0);
+    await m3mRise(map, 0, 260, ok);
+  }
   /* palec na mapie przerywa lot: wtedy jeszcze raz, gdy mapa stanie */
   while (ok() && (map.getPitch() > 0.01 || Math.abs(map.getBearing()) > 0.01)) {
     await m3Still(map);
@@ -250,6 +320,8 @@ async function m3mOff() {
 function m3mBare(map) {
   m3m.k = 0;
   if (map.terrain) map.setTerrain(null);
+  m3mPokaz(map, 0);
+  M3M_KRYT.forEach(l => map.getLayer(l) && map.removeLayer(l));
   if (map.getSource("dem3")) map.removeSource("dem3");
 }
 /* wszystko jak przed 3D */
@@ -303,7 +375,10 @@ async function m3mPark() {
   if (map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
   m3mLay(map);
   await m3mTiles(map, ok);
-  if (ok()) await m3mRise(map, 1, 500, ok);
+  if (!ok()) return;
+  m3mPokaz(map, 1);
+  await m3mKlatka(map); // malowanie terenu przed ruchem, nie w jego trakcie
+  await m3mRise(map, 1, 500, ok);
 }
 /* główna mapa ma teraz teren: bez trzeciej mapy w tle (m3Warm) */
 const m3mBusy = () => !!((m3m.on && !m3m.park) || m3m.out);
