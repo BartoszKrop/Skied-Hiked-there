@@ -15,7 +15,6 @@ const RT_STARTS = {
   "h-madeira": [
     ["Rabaçal (parking przy ER105)", -17.1339, 32.7548],
     ["Achada do Teixeira (parking)", -16.9224, 32.7645],
-    ["Pico do Arieiro (parking)", -16.9287, 32.7355],
     ["Queimadas (park leśny)", -16.9065, 32.7837],
     ["Ribeiro Frio", -16.8867, 32.7351],
     ["Baía d’Abra (parking)", -16.7009, 32.7434],
