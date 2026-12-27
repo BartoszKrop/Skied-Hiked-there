@@ -37,42 +37,48 @@ body{margin:0;color:#0e1b2e;font:400 16px/1.4 Barlow,system-ui,-apple-system,"Se
 a{color:inherit}
 h1,h2{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
-.hero{position:relative;height:clamp(560px,calc(100vh - 28px),900px);height:clamp(560px,calc(100svh - 28px),900px);overflow:hidden;color:#fff}
+/* od góry: pasek, hasło, góry z plakietkami, przyciski na pierwszym planie gór. Wysokości się sumują (--m góry, --a przyciski),
+   więc nic na nic nie nachodzi, a na niskim ekranie pierwszy ekran po prostu rośnie */
+.hero,.end{--a:calc(env(safe-area-inset-bottom,0px) + 160px);--m:clamp(120px,21vh,230px);--m:clamp(120px,21svh,230px);position:relative;overflow:hidden;color:#fff}
+.hero{display:flex;flex-direction:column;justify-content:space-between;min-height:min(calc(100vh - 28px),900px);min-height:min(calc(100svh - 28px),900px);padding-bottom:calc(var(--a) + var(--m) + 78px)}
 .art{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 38%,#12284a 0,#08111f 62%)}
 .art .st{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;background-image:radial-gradient(circle at 6.5% 3.9%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 21.1% 4.1%,#fff4dc 0,#fff4dc max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 36.5% 5.4%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 46.9% 0.9%,#fff4dc 0,#fff4dc max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 1.8% 13.9%,#fff4dc 0,#fff4dc max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 21.7% 8.5%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 34.3% 7.9%,#e8f0ff 0,#e8f0ff max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 42.5% 10.5%,#e8f0ff 0,#e8f0ff max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 3.8% 16.6%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 15.4% 18.9%,#fff4dc 0,#fff4dc max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 35.1% 16.7%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 41.6% 19.7%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 2.0% 22.0%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 23.5% 22.2%,#fff4dc 0,#fff4dc max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 31.0% 25.6%,#fff4dc 0,#fff4dc max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 42.9% 23.9%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 5.3% 35.1%,#fff4dc 0,#fff4dc max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 13.6% 32.1%,#fff4dc 0,#fff4dc max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 27.7% 32.4%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 44.5% 29.9%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 3.8% 42.6%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 15.1% 38.9%,#fff4dc 0,#fff4dc max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 25.9% 42.7%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 44.1% 38.4%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 2.0% 47.3%,#fff4dc 0,#fff4dc max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 16.0% 46.4%,#e8f0ff 0,#e8f0ff max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 25.3% 46.0%,#e8f0ff 0,#e8f0ff max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 43.0% 45.1%,#fff4dc 0,#fff4dc max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 12.5% 52.0%,#e8f0ff 0,#e8f0ff max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 17.1% 51.0%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 36.8% 52.4%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 6.2% 63.8%,#fff4dc 0,#fff4dc max(.6px,0.18vw),transparent max(1.2px,0.35vw)),radial-gradient(circle at 26.0% 64.2%,#e8f0ff 0,#e8f0ff max(.6px,0.25vw),transparent max(1.2px,0.42vw)),radial-gradient(circle at 37.0% 61.9%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 3.7% 71.0%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw)),radial-gradient(circle at 19.3% 66.7%,#fff 0,#fff max(1.2px,.33vw),rgba(200,220,255,.4) max(1.7px,.46vw),transparent max(4.6px,1.2vw)),radial-gradient(circle at 31.5% 68.5%,#e8f0ff 0,#e8f0ff max(.6px,0.2vw),transparent max(1.2px,0.37vw))}
-.art svg.rw{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%}
+.art svg.rw{position:absolute;left:0;right:0;width:100%;bottom:var(--a);height:var(--m)}
 .art .rw .r1{fill:#dcecff}.art .rw .r2{fill:#2f5f9f}
 .art .su{position:absolute;inset:0;clip-path:polygon(60% 0,100% 0,100% 100%,36% 100%);background:linear-gradient(180deg,#e2693a 0,#f08a4b 45%,#f7b267 100%)}
 .art .su::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgba(255,205,140,.22))}
 .art .sun{position:absolute;right:12%;top:10%;width:74px;height:74px;border-radius:50%;background:#fff1c9;box-shadow:0 0 0 14px rgba(255,241,201,.18),0 0 60px 20px rgba(255,226,150,.5)}
 .art .cl{position:absolute;height:12px;border-radius:12px;background:#fff;opacity:.55}.art .cl::before,.art .cl::after{content:"";position:absolute;bottom:4px;border-radius:50%;background:#fff;aspect-ratio:1}.art .cl::before{left:16%;width:36%}.art .cl::after{left:46%;width:27%}.art .c1{left:58%;top:37%;width:70px}.art .c2{left:78%;top:28%;width:46px}
-.art .su svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;z-index:1}
+.art .su svg{position:absolute;left:0;right:0;width:100%;bottom:var(--a);height:var(--m);z-index:1}
 .art .rw .sh{fill:#a9c9ee}.art .su .sh{fill:#2c8a52}.art .g1{fill:#3fae6a}.art .g2{fill:#21744a}
 .art svg.cut{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.art .cut line{stroke:rgba(255,255,255,.45);stroke-width:1}
 .art .sun{top:14%}
-.top{position:absolute;left:16px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;justify-content:space-between}
+.top{position:relative;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0 20px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;min-height:44px;text-decoration:none;font:800 25px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;text-shadow:0 1px 8px rgba(8,17,31,.9)}
 #lang{appearance:none;-webkit-appearance:none;min-width:48px;height:44px;border:0;background:none;color:#2a1408;font:700 16px Barlow,system-ui,sans-serif;text-align:center;text-align-last:center;border-radius:8px;cursor:pointer}
 #lang option{color:#0e1b2e;background:#fff}
-.say{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top,0px) + 13%);max-width:520px}
-h1{margin:0;text-wrap:balance;font-size:clamp(50px,15.6vw,84px);line-height:.94;text-shadow:0 2px 18px rgba(12,18,40,.55)}
+.say{position:relative;max-width:560px;padding:12px 20px 0}
+h1{margin:0;text-wrap:balance;font-size:clamp(42px,min(15.6vw,8.6vh),84px);line-height:.94;text-shadow:0 2px 18px rgba(12,18,40,.55)}
 .say p{margin:14px 0 0;max-width:19em;font-size:19px;font-weight:600;line-height:1.35;text-shadow:0 1px 3px rgba(12,18,40,.6),0 1px 14px rgba(12,18,40,.75)}
 /* słońce pod nagłówkiem, nie za nim */
-.art .sun{top:41%;right:9%;width:64px;height:64px}.art .c1,.hero .c2{display:none}.end .sun{top:36%}.end .c2{top:33%}
-@media (max-width:899px) and (max-height:700px){.hero .sun,.hero .cl{display:none}}
+.art .sun{top:auto;bottom:calc(var(--a) + var(--m)*.82);right:5%;width:52px;height:52px;box-shadow:0 0 0 9px rgba(255,241,201,.18),0 0 40px 14px rgba(255,226,150,.45)}.art .c1,.art .c2{display:none}
 /* chorągiewki na szczytach: wbijają się po kolei, jak zaznaczone miejsca */
-.pk{position:absolute;left:0;right:0;bottom:0;height:42%}
+.pk{position:absolute;left:0;right:0;bottom:var(--a);height:var(--m)}
 .pk i{position:absolute;width:0;height:0;font-style:normal}
 .pk b{position:absolute;left:0;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px 10px 6px 7px;border-radius:9px;background:#fff;color:#14305f;font:700 15px/1 Barlow,system-ui,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(12,18,40,.3)}
 .pk svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#0c7a58;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .pk i::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:17px;background:#fff}
+/* wyższy maszt, żeby plakietka nie zachodziła na sąsiednią */
+.pk i:first-child b{bottom:36px}.pk i:first-child::before{height:37px}
 @media (prefers-reduced-motion:no-preference){
   .art svg.rw,.art .su svg{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
   .pk i{animation:flag .5s cubic-bezier(.3,1.5,.5,1) both}.pk i:nth-child(1){animation-delay:.8s}.pk i:nth-child(2){animation-delay:1.15s}.pk i:nth-child(3){animation-delay:1.5s}
 }
 @keyframes up{from{transform:translateY(30%)}}
 @keyframes flag{from{opacity:0;transform:translateY(-26px)}}
-.acts{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(rgba(8,17,31,0),rgba(8,17,31,.6) 55%)}
+.acts{position:absolute;left:0;right:0;bottom:0;height:var(--a);padding:18px 16px 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+/* pierwszy plan gór ciągnie się pod przyciskami */
+.art::after,.art .su::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--a) + 1px);background:#2f5f9f}.art .su::before{height:calc(var(--a) + 2px);z-index:2;background:#21744a}.art .su::after{content:none}.art{isolation:isolate}.art .su,.art .cut{z-index:1}
 .go{display:grid;place-items:center;width:100%;max-width:358px;min-height:56px;padding:6px 12px;border-radius:14px;font-size:19px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;background:#fff;color:#14305f;box-shadow:0 6px 20px rgba(20,25,50,.25)}
 .go:active{transform:scale(.98)}
 .have{min-height:44px;padding:0 16px;border:0;background:none;color:#fff;font:700 16px Barlow,system-ui,sans-serif;text-shadow:0 1px 8px rgba(8,17,31,.8);cursor:pointer}
@@ -86,14 +92,14 @@ h1{margin:0;text-wrap:balance;font-size:clamp(50px,15.6vw,84px);line-height:.94;
 .scr{display:block;width:min(300px,84%);height:auto;margin:30px auto 0;border:7px solid #0b1730;border-bottom:0;border-radius:34px 34px 0 0;background:#0b1730}
 .w2 .scr{width:calc(100% + 40px);margin:26px -20px 0;border:0;border-radius:0}
 .num{display:flex;gap:clamp(12px,5vw,26px);margin:22px 0 0;padding:0;list-style:none}.num b{display:block;font:800 clamp(27px,8vw,32px)/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}.num span{font-size:15px}
-.end{position:relative;overflow:hidden;height:470px;color:#fff}
+.end{--a:calc(env(safe-area-inset-bottom,0px) + 130px);height:500px}
 .end h2{position:absolute;left:20px;right:20px;top:56px;margin:0;text-align:center;font-size:clamp(48px,14vw,76px);line-height:.95;text-wrap:balance;text-shadow:0 2px 18px rgba(12,18,40,.6)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;max-width:390px;margin:0 auto;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 24px);color:#4d5f7c;font-size:14px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:900px){
-  .art .sun{top:14%;right:12%;width:84px;height:84px}.art .c2{top:28%}.art .c1,.hero .c2{display:block}
-  .hero .art svg.rw,.hero .su svg,.pk{height:34%}
-  .say{left:max(40px,calc(50% - 520px));top:12%}.say p{font-size:20px}
+  .art .sun{top:12%;bottom:auto;right:12%;width:84px;height:84px}.art .c1,.art .c2{display:block}
+  .say{width:100%;max-width:1080px;margin:0 auto;padding-top:10px}h1{max-width:9em}.say p{font-size:20px}
+  .hero{min-height:max(640px,min(calc(100vh - 28px),900px))}
   .why{padding:0 40px}
   .why .in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:520px}
   .scr{width:320px;margin:56px auto 0;align-self:end}
