@@ -2399,3 +2399,8 @@ body.summer #msnow{display:none}
 body:has(#sos) #toast{z-index:4001}
 /* Plany: propozycja „Może X?” */
 .plmz{margin:10px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--glass)}.plmz>b{display:block;font-size:var(--t17)}.plmz>small{display:block;color:var(--mute);margin:2px 0 10px}.plmz>div{display:flex;align-items:center;gap:14px}.plmz .plnk{margin:0;width:auto}
+/* strona celu: cztery okrągłe przyciski */
+#sheet .trvr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 0}.trvr.fade{animation:trvfade .16s ease-out}@keyframes trvfade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.trvr.fade{animation:none}}
+#sheet .trvr .trvb1{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:none;color:var(--text);font:600 var(--t13) var(--fb);text-decoration:none;cursor:pointer}
+.trvr i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass2)}.trvr i .ic{width:21px;height:21px}.trvr span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:18px}
+#nickpop .aci>span{display:block}#nickpop .aci small{display:block;color:var(--mute);font-size:var(--t13)}#nickpop a.aci{text-decoration:none;color:var(--text)}

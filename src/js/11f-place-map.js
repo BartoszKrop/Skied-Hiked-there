@@ -1320,6 +1320,70 @@ function phBody(sh, top, tabs) {
   b.prepend(n);
 }
 /* strona szczytu w tym samym układzie: mapa miejsca podjeżdża do niego */
+/* zamiast pigułek cztery okrągłe przyciski zależne od statusu; reszta działań pod „Więcej” */
+let TRVR = ""; // cel i status przy ostatnim rysowaniu: po zmianie statusu przyciski przenikają
+function trvRound(r, i, hk, mine) {
+  const p = hk.querySelector(".trvpills");
+  if (!p) return;
+  const h = r.hikes[i],
+    v = sVisits[r.id],
+    trk = p.querySelector(".hktrk"),
+    who = hikeWho(r, i),
+    date = v && v.hd && v.hd[i] ? fmtDays(v.hd[i]) : "",
+    A = {
+      mapy: h.ll && onMap(h) && { ic: IC.map, l: "Trasa", full: "Mapy.com", href: mapyTo(h.ll) },
+      go: { ic: IC.plane, l: "Dojazd", href: "https://www.google.com/maps/dir/?api=1&destination=" + (h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x) },
+      with: SBC && { ic: IC.users, l: "Kto ze mną", fn: () => outQuick(curId, i) },
+      date: mine && { ic: IC.cal, l: date || "Kiedy?", full: date ? tr("Kiedy byłem") + ": " + date : "Kiedy byłeś?", raw: !!date, fn: () => hikeDateEdit(i) },
+      img: mine && h.ll && o3ok() && { ic: IC.img, l: "Obraz", full: "Obraz 9:16", fn: () => openShare("m3", { r, i }) },
+      send: trvUrl(r, i) && { ic: IC.share, l: "Wyślij", full: "Udostępnij", fn: () => trvShare(i) },
+      info: {
+        ic: IC.srch,
+        l: "Informacje",
+        full: "Więcej informacji",
+        href: "https://www.google.com/search?q=" + encodeURIComponent(h.n + " " + r.n + " szlak")
+      },
+      trk: trk && { ic: IC.pin, l: "Pokaż trasę", fn: () => trk.click() },
+      who: who.length && { ic: IC.users, l: "Kto był", sub: nickList(who), fn: () => openHikeWho(r, i) }
+    },
+    main = (mine ? ["date", "img", "send"] : ["mapy", "go", "with"]).filter(k => A[k]),
+    rest = Object.keys(A).filter(k => A[k] && !main.includes(k)),
+    txt = a => (a.raw && !a.full ? esc(a.l) : tr(a.full || a.l)),
+    el = (a, cls, inner) =>
+      a.href ? `<a class="${cls}" target="_blank" rel="noopener" href="${a.href}">${inner}</a>` : `<button type="button" class="${cls}">${inner}</button>`,
+    row = document.createElement("div"),
+    key = r.id + "|" + i;
+  row.className = "trvr" + (TRVR && TRVR !== key + mine && TRVR.startsWith(key) ? " fade" : "");
+  TRVR = key + mine;
+  row.innerHTML =
+    main.map(k => el(A[k], "trvb1", `<i>${A[k].ic}</i><span>${A[k].raw ? esc(A[k].l) : tr(A[k].l)}</span>`)).join("") +
+    `<button type="button" class="trvb1 trvmore"><i>${IC.more}</i><span>${tr("Więcej")}</span></button>`;
+  main.forEach((k, n) => A[k].fn && (row.children[n].onclick = A[k].fn));
+  const more = row.lastChild;
+  more.onclick = () => {
+    let m = $("nickpop");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "nickpop";
+      document.body.append(m);
+    }
+    m.innerHTML = rest.map(k => el(A[k], "aci", `${A[k].ic}<span>${txt(A[k])}${A[k].sub ? `<small>${A[k].sub}</small>` : ""}</span>`)).join("");
+    rest.forEach(
+      (k, n) =>
+        (m.children[n].onclick = e => {
+          e.stopPropagation();
+          hideNickPop();
+          if (A[k].fn) A[k].fn();
+        })
+    );
+    m.onclick = null;
+    m.style.display = "flex";
+    const b = more.getBoundingClientRect();
+    m.style.right = Math.max(8, innerWidth - b.right) + "px";
+    m.style.top = (b.bottom + 6 + m.offsetHeight > innerHeight ? Math.max(8, b.top - 6 - m.offsetHeight) : b.bottom + 6) + "px";
+  };
+  p.replaceWith(row);
+}
 function trvCard(r, i) {
   const sh = $("sheet"),
     h = r.hikes[i],
@@ -1383,14 +1447,7 @@ function trvCard(r, i) {
   /* sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
   hb.prepend(...[st, fx, lead, ...(mine ? [sec[0], about] : [about, sec[0]])].filter(Boolean));
   head.remove();
-  if (mine && h.ll && o3ok()) {
-    const b = document.createElement("button"),
-      p = hk.querySelector(".trvpills");
-    b.type = "button";
-    b.innerHTML = IC.img + " " + tr("Obraz 9:16");
-    b.onclick = () => openShare("m3", { r, i });
-    if (p) p.append(b);
-  }
+  trvRound(r, i, hk, mine);
   const mw = q(".trvmapw");
   if (mw) mw.remove();
   sh.prepend(pb, top);
