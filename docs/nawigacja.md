@@ -73,6 +73,26 @@ Zerknięcie po odblokowaniu telefonu ma od razu pokazać ten ekran w tym samym m
 | Pogoda i zmierzch | ostrzeżenie, gdy czas do celu wychodzi po zachodzie (`sunTag`) |
 | Zima | „jesteś na trasie nr 5” w ośrodku; bez prowadzenia, licznik zjazdów dopiero w etapie 4 |
 
+## Żeby pasowało, a nie było drugą aplikacją w środku
+- **Punkt jest najważniejszy, trasa to sposób, żeby do niego dojść** (zasada z `jak-to-dziala.md`). Wynikiem wyjścia są odhaczone punkty. Sam ślad jest dodatkiem i nie trafia do Statów jako osobny byt.
+- **Jeden ekran na trzy chwile:** przed (ludzik), w trakcie (moja kropka), po (film z prawdziwym czasem). Te same liczby, kolory i miejsca przycisków, więc nie ma czego się uczyć.
+- **Bez nowej zakładki i nowego rodzaju danych.** Wejścia są tam, gdzie ktoś już jest: strona celu, widok trasy, dzień wyjazdu.
+- **Te same słowa:** „Byłem”, „Planuję”, „Trasa”. Bez „aktywności”, „treningu” i „nagrania” w pierwszych etapach.
+- **Nic samo się nie zapisuje.** Aplikacja podpowiada, człowiek potwierdza, „Cofnij” działa jak wszędzie (`undoBar`).
+
+## Sytuacje, o których trzeba pamiętać
+| Sytuacja | Zachowanie |
+|---|---|
+| Ten sam punkt dwa razy (powrót) | liczy się kolejność na trasie, pytanie „Byłem?” tylko za pierwszym razem |
+| Punkt już odhaczony | bez pytania; data dochodzi do listy dni (`hd`), nie zastępuje starej |
+| Punkt obok szlaku (do 250 m) | dojście liczone od miejsca, gdzie linia jest najbliżej punktu |
+| Punktów nie łączą szlaki | nie ma prowadzenia (tak jak nie ma „Przejdź trasę”), zostaje kropka i Mapy.com |
+| Zjazd kolejką | szybki skok poza szlakiem: wstrzymać wskazówki, wznowić, gdy znów jestem na linii |
+| Wejście inną drogą niż na trasie | punkt na mecie i tak da się odhaczyć; nie ma „nie zaliczono” |
+| Zawrócenie w połowie | „Zakończ tutaj” proponuje tylko minięte punkty, reszta może zostać w „Planuję” |
+| Kilka dni (schroniska) | każdy dzień wyjazdu ma swoją trasę; bez łączenia w jedną |
+| Kilka osób z wyjazdu | każdy odhacza u siebie; wspólne „Byliśmy” tylko dla tych, którzy potwierdzą |
+
 ## Budowa w kodzie
 - Nowy plik obok `14m-spacer.js`. Z niego wydzielić wspólny panel (wskazówka, liczby, profil, linia za mną), żeby film i teren nie miały dwóch wersji tego samego ekranu.
 - `naPlan` = `wkPlan` bez części filmowej. `naAt(plan, pozycja, ostatnie)` → `{ m, bok, pewne }`: miejsce na linii w metrach, odległość od niej i czy odczyt jest wiarygodny. Czysta funkcja, łatwa do sprawdzenia.
