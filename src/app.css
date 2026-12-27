@@ -2375,3 +2375,4 @@ body.summer #msnow{display:none}
 }
 .lreg{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass)}.lreg>span{flex:1;min-width:0}.lreg b{display:block}.lreg small{color:var(--mute);font-size:var(--t13)}.lreg .btn{gap:6px;display:flex;align-items:center}.lreg .ic{width:16px;height:16px}
 .empty .near{margin-top:12px}.empty .near>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.lmore{height:1px}

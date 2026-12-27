@@ -875,11 +875,11 @@ function renderList() {
   LISTIDS = a.map(r => r.id);
   viewLater("lista", () => listDraw(a));
 }
-/* długa lista otwarta od góry: najpierw 50 wierszy (ekran widać od razu), reszta partiami; end() po ostatniej */
+/* długa lista: 50 wierszy od razu, kolejne po 100 dopiero, gdy zbliżasz się do końca; przy przewiniętej liście zostaje tyle, ile było */
 function listRows(rows, end) {
   const el = $("list"),
     no = (listRows.no = (listRows.no || 0) + 1),
-    lim = rows.length > 150 && $("v-lista").scrollTop < 400 ? 50 : rows.length;
+    lim = $("v-lista").scrollTop < 400 ? 50 : Math.max(50, el.querySelectorAll(":scope > .item").length + 20);
   let at = lim,
     wx = 0;
   const wxOf = els =>
@@ -893,22 +893,36 @@ function listRows(rows, end) {
         }
       });
     });
+  if (listRows.io) listRows.io.disconnect();
   el.innerHTML = rows.slice(0, lim).join("");
   odcLazy(el);
   wxOf(el.querySelectorAll(".lwx"));
-  const more = () => {
-    if (no !== listRows.no) return;
-    if (at >= rows.length) return end && end(el);
-    const last = el.lastElementChild,
-      fresh = [];
-    el.insertAdjacentHTML("beforeend", rows.slice(at, (at += 100)).join(""));
-    for (let x = last.nextElementSibling; x; x = x.nextElementSibling) fresh.push(x);
-    const q = c => fresh.flatMap(x => [...x.querySelectorAll(c)]);
-    odcLazy(q(".oi"), true);
-    wxOf(q(".lwx"));
-    at >= rows.length ? more() : setTimeout(more, 0);
-  };
-  at >= rows.length ? more() : setTimeout(more, 60);
+  if (at >= rows.length) return end && end(el);
+  const stop = document.createElement("div");
+  stop.className = "lmore";
+  el.append(stop);
+  const io = (listRows.io = new IntersectionObserver(
+    E => {
+      if (no !== listRows.no || !stop.isConnected) return io.disconnect();
+      if (!E.some(e => e.isIntersecting)) return;
+      const last = stop.previousElementSibling,
+        fresh = [];
+      stop.insertAdjacentHTML("beforebegin", rows.slice(at, (at += 100)).join(""));
+      for (let x = last.nextElementSibling; x && x !== stop; x = x.nextElementSibling) fresh.push(x);
+      const q = c => fresh.flatMap(x => [...x.querySelectorAll(c)]);
+      odcLazy(q(".oi"), true);
+      wxOf(q(".lwx"));
+      if (at >= rows.length) {
+        io.disconnect();
+        stop.remove();
+        return end && end(el);
+      }
+      io.unobserve(stop); // ponowna obserwacja: gdy koniec nadal jest blisko, dokłada kolejną partię
+      io.observe(stop);
+    },
+    { root: $("v-lista"), rootMargin: "800px" }
+  ));
+  io.observe(stop);
 }
 /* jeden wiersz listy */
 /* lato, sortowanie krajami: zamiast flagi (kraj jest w nagłówku) pierścień postępu — zdobyte cele i łuk; przy zerze liczba wszystkich */

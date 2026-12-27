@@ -65,7 +65,7 @@
 
 ## Niewidoczne ekrany (v914)
 - `renderAll` nie rysuje ekranów, których nie widać: `viewLater(ekran, fn)` zapamiętuje rysowanie, a `show()` wykonuje je przy wejściu (lista, Tier lista, Wyjazdy; `renderStats` samo sprawdza `viewOn`). `renderList` zawsze liczy `LISTIDS` i filtry, tylko wiersze czekają.
-- Długa lista (`listRows`): od razu 50 wierszy, reszta partiami po 100; gdy lista jest przewinięta, wszystko naraz (nic nie skacze).
+- Długa lista (`listRows`): 50 wierszy od razu, kolejne po 100 dopiero, gdy do końca zostaje ~800 px (IntersectionObserver); przy przewiniętej liście przerysowanie zostawia tyle wierszy, ile było (nic nie skacze).
 - **Filtry** (`openMapFilters`, „Pokaż mi”): jedno okno dla mapy i listy; przyciski ustawiają ukryte pola `<select>` w `#fhide` i wysyłają `change`. Lato: czas `fHt` i trudność `fHd` celu (`hkFok`) działają na miejsca, listę celów i punkty na mapie (`hkCat`).
 - **Lista** domyślnie: kraje jako wiersze z postępem (`listCtry`, `LCO`), przy szukaniu albo innej kolejności zwykła lista. Gdy mapa chowa nieodwiedzone (`fStat = "mine"`), lista i tak pokazuje wszystko (`passL`).
 - **Wspólny układ strony ośrodka, miejsca i szczytu** (`11f`: `placeCard`, `trvCard`, `phBody`): mapa 3D (`.phero`) jest przyklejona i zostaje pod spodem, treść (`.phb`) na nią wjeżdża; nazwa na obrazie, potem Byłem/Planuję, do 4 liczb (`placeFacts`), najlepszy głos (`phVoice`: znajomy z tekstem, potem najbardziej lubiana opinia), „O miejscu”; po „Byłem” wizyty przed opisem. Pasek `.pht` przewija do części strony. Szczyt używa tej samej mapy (`MINI.hi`), która do niego podjeżdża i wraca. Cudzy profil (`RO`) i widok Skipass mają stary układ.
