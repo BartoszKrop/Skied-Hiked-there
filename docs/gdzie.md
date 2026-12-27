@@ -22,7 +22,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Mapy | `12-map` (SVG), `13-map-terrain`, `14-map-maplibre` (MapLibre), `14b` trasy, `14c` ślad |
 | Góry w 3D | `14h-3d`: okno i karty `m3Open`, wejście `open3d`, układanie trasy `m3Route`, sąsiednie miejsca `m3Near`, kamera `m3Fly`/`m3Fit`, wygląd terenu `m3Style`; wyjazd `trip3d`, trasa `route3d` · mapa u góry karty: `11f` `pmStart` |
 | Punkty i szlaki latem na mapach | `11f`: `pmPts`/`pmPt`, `pmSummer`, `pmTrails` · duża mapa: `14d` (punkty), `14g` (szlaki) |
-| Moja trasa | lista, zapis, widok `11c-routes` (`rtView`, `rtBuild`; dodawanie i usuwanie punktu `rtTog`, `rtDrop`) · krążki, lista i panel `rtNo`, `rtRows`, `rtCard`, `rtMarks` · z dużej mapy `14g` (`trTap`, `trHoldBind`) · linia po szlakach `14j` (`rtLine`) · film „Przejdź trasę” `14m` (`wkPlan`, `wkOpen`) |
+| Moja trasa | lista, zapis, widok `11c-routes` (`rtView`, `rtBuild`; dodawanie i usuwanie punktu `rtTog`, `rtDrop`) · krążki, lista i panel `rtNo`, `rtRows`, `rtCard`, `rtMarks` · z dużej mapy `14g` (`trTap`, `trHoldBind`) · linia po szlakach `14j` (`rtLine`) · film „Przejdź trasę” `14m` (`wkPlan`, `wkOpen`) · „Jestem na trasie” `14n` (`naRead`, `naAt`, `naHint`) |
 | Trasy narciarskie, ulubione | `14e-pistes`: `psTap`, `psToggle`, `psCard` · w 3D `m3Runs` |
 | Gdzie jestem | `16l-tutaj` |
 | Statystyki | `10g`: `renderStats` (Staty → Moje) · `09c-staty`: góry `stMountain`, Staty → Rankingi `renderRank`/`rkData` · zakładka Tier lista `07-ranking` (`renderTiers`) |

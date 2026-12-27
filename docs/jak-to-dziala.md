@@ -55,6 +55,7 @@ Kolorowe linie szlaków wczytują się tylko przy miejscach z „byłem”/„pl
   - Skąd zakręty: tylko z miejsc, gdzie szlaki się rozchodzą. Zakosy na ścieżce nie są zakrętami. To podgląd, nie nawigacja, i tak jest podpisany.
   - Przycisk jest tylko wtedy, gdy wszystkie punkty łączą znakowane szlaki i są dane o wysokości.
 - **„Jesteś przy punkcie”:** gdy latem stoisz z otwartą mapą przy szczycie albo jeziorze, w którym jeszcze nie byłeś, pojawia się karta z „Byłem” i „Nie teraz”. Nic nie zapisuje się samo. Przy zablokowanym telefonie to nie zadziała: strona nie zna wtedy położenia.
+- **„Jestem na trasie”:** ten sam ekran co „Przejdź trasę”, ale zamiast ludzika Twoja kropka. Pokazuje następny zakręt i ile zostało, przy punkcie pyta „Byłem?”, a gdy telefon był w kieszeni, pyta o minięte punkty. Po zejściu z trasy mówi, jak daleko jest do niej, ale nie prowadzi na przełaj. Działa, gdy aplikacja jest otwarta. W domu można to obejrzeć przez „Próbę w domu”. To pomoc, nie nawigacja: prowadzą znaki i mapa.
 - Pomysł na prowadzenie w terenie i nagrywanie: `nawigacja.md` (sam plan).
 
 ## Informacje o szlaku

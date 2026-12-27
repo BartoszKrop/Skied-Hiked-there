@@ -282,7 +282,7 @@ $("frbtn").onclick = () => {
 };
 document.querySelector('#nav button[data-t="plany"]').style.display = RO ? "none" : "";
 initStore();
-setTimeout(() => appShortcut() || dayStart(), 0); /* po całym pliku: potrzebują tego, co zdefiniowane niżej */
+setTimeout(() => appShortcut() || naResume() || dayStart(), 0); /* po całym pliku: potrzebują tego, co zdefiniowane niżej */
 if (!authPending) markApply();
 startI18n();
 loadDesc();

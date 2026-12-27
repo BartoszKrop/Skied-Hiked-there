@@ -9,13 +9,16 @@ const ME_R = 8; // km: tyle od punktu ośrodka może mieć ktoś, kto na nim jes
 const mePos = p => {
   const o = ME;
   ME = { x: p.coords.longitude, y: p.coords.latitude };
+  mePos.a = p.coords.accuracy;
+  mePos.t = Date.now();
   if (!o || !meMark.m || km2(o, ME) > 0.008) meMark();
   if (MEP && o && km2(o, ME) > 0.25) mePanel();
-  ptNear(p.coords.accuracy);
+  if (NA.on && !NA.sim) naRead([ME.x, ME.y], p.coords.accuracy, p.timestamp || Date.now());
+  else ptNear(p.coords.accuracy);
 };
 /* śledzenie tylko, gdy widać mapę: w tle i na innych ekranach GPS stoi */
 function meWatch() {
-  const on = meWatch.ok && !document.hidden && (show._t === "mapa" || !show._t);
+  const on = meWatch.ok && !document.hidden && (show._t === "mapa" || !show._t || NA.on);
   if (on && MEW === null) {
     MEW = navigator.geolocation.watchPosition(
       mePos,

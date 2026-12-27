@@ -90,7 +90,7 @@ async function wkPlan(r, p) {
         else b = c;
       }
       const f = Math.max(0, Math.min(1, (m / k - P[a][0]) / (P[b][0] - P[a][0] || 1)));
-      return { e: P[a][1] + (P[b][1] - P[a][1]) * f, min: ((raw(P[a][0], a) * (1 - f) + raw(P[b][0], b) * f) / all) * tot };
+      return { e: P[a][1] + (P[b][1] - P[a][1]) * f, up: up[a] + (up[b] - up[a]) * f, min: ((raw(P[a][0], a) * (1 - f) + raw(P[b][0], b) * f) / all) * tot };
     };
   const marks = o.marks.map(q => ({ d: P[q.i][0] * k, k: q.k, n: q.n }));
   /* zakręty: tylko tam, gdzie szlaki się rozchodzą; kierunek z ok. 45 m przed i za rozwidleniem, bo sama kreska drga */
@@ -171,6 +171,10 @@ function wkBtn(r, t, again, walk) {
       if (!w || !b.isConnected) return;
       const solid = window.WebGL2RenderingContext && (st => route3d(r, t, () => again(), { ...st, flat: x => again(x) })),
         flat = st => {
+          if (st.resume) {
+            naBegin(w, t, st.resume);
+            st = { live: NA };
+          }
           const box = $("rtmap");
           if (box && box.rtMl)
             wkOpen(w, {
@@ -184,6 +188,15 @@ function wkBtn(r, t, again, walk) {
         };
       b.hidden = false;
       b.onclick = () => (solid && wk3ok() ? solid({}) : flat({}));
+      /* „Jestem na trasie” (14n): na płaskiej mapie, bo tak telefon zużywa mniej prądu; 3D jest pod przyciskiem */
+      const lv = $("rtlive");
+      if (lv && naFlag) {
+        lv.hidden = false;
+        lv.onclick = () => {
+          naBegin(w, t);
+          flat({ live: NA });
+        };
+      }
       for (let i = 0; walk && i < 60 && b.isConnected; i++) {
         const m = ($("rtmap") || {}).rtMl;
         if (m && m.isStyleLoaded()) return flat(walk);
@@ -253,10 +266,12 @@ const wkSay = w => {
             ? "W lewo"
             : "W prawo";
 };
-/* film. o: { map, card, pins: [{k, el}], box (płaska mapa), m3 (okno 3D), ok, st: {t, sp, stop} skąd zacząć, flat(st) / solid(st) = to samo na drugiej mapie, back = dokąd po ✕ } */
+/* film. o: { map, card, pins: [{k, el}], box (płaska mapa), m3 (okno 3D), ok, st: {t, sp, stop} skąd zacząć, flat(st) / solid(st) = to samo na drugiej mapie, back = dokąd po ✕ }
+   st.live = NA (14n): zamiast wędrowca moja pozycja, zamiast filmu odczyty GPS; panel pokazuje, ile zostało */
 function wkOpen(w, o) {
   const { map, card, pins, m3 } = o,
     st0 = o.st || {},
+    live = st0.live || null,
     box = o.box || {},
     ok = o.ok || (() => card.isConnected);
   if (!map || !card || card.querySelector(".wkp")) return;
@@ -268,9 +283,17 @@ function wkOpen(w, o) {
   pane.className = "wkp";
   pane.innerHTML = `<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div><button type="button" class="wkx" aria-label="${tr("Zakończ")}">${IC.x || "✕"}</button></div>
 <div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr("długość")}</small></span><span><b data-w="e"></b><small>${tr("wysokość")}</small></span></div>
-<div class="wkpr" role="slider" tabindex="0" aria-label="${tr("Miejsce na trasie")}" aria-valuemin="0" aria-valuemax="100"></div>
+<div class="wkpr" ${live ? 'role="img"' : 'role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"'} aria-label="${tr("Miejsce na trasie")}"></div>
 <div class="wkb"><button type="button" class="btn" data-a="x"></button><button type="button" class="btn pri" data-a="p"></button><button type="button" class="btn" data-a="c" hidden>${IC.pin}${tr("Śledź")}</button>${(m3 ? o.flat : o.solid) ? `<button type="button" class="btn" data-a="m" aria-label="${tr(m3 ? "Widok z góry" : "Widok 3D")}">${m3 ? "2D" : "3D"}</button>` : ""}</div>
 <small class="wkw">${tr("Poglądowo. W terenie prowadzą znaki na szlaku i mapa.")}</small>`;
+  if (live) {
+    pane.classList.add("live");
+    pane.insertAdjacentHTML("afterbegin", `<div class="wkask" role="status" hidden></div>`);
+    pane.querySelectorAll(".wkn small").forEach((e, i) => (e.textContent = tr(["zostało", "do końca", "podejścia"][i])));
+    pane.querySelector("[data-a=x]").remove();
+    pane.querySelector("[data-a=p]").outerHTML =
+      `<button type="button" class="btn" data-a="h">${IC.sos}${tr("Pomoc")}</button><button type="button" class="btn" data-a="s">${tr("Próba w domu")}</button><a class="btn" data-a="d" target="_blank" rel="noopener" hidden>${IC.plane}${tr("Dojazd")}</a>`;
+  }
   /* profil: blady cały i mocny do miejsca, w którym jest wędrowiec */
   const P = prof.prof,
     E = P.map(q => q[1]),
@@ -379,7 +402,8 @@ function wkOpen(w, o) {
     };
   const man = document.createElement("div");
   man.className = "wkm";
-  man.innerHTML = `<span>${WK_MAN}</span>`;
+  man.innerHTML = live ? "<i></i>" : `<span>${WK_MAN}</span>`;
+  if (live) man.classList.add("me");
   const mk = new maplibregl.Marker({ element: man, ...(m3 ? { opacityWhenCovered: "1" } : {}) });
   if (m3) mk._updateOpacity = () => {}; // jak m3Calm, ale bez miejsca w kolizjach nazw (zmieniałoby się co klatkę)
   mk.setLngLat(w.V[0].ll).addTo(map);
@@ -391,7 +415,9 @@ function wkOpen(w, o) {
       ...(m3 ? { bearing: map.getBearing(), pitch: map.getPitch() } : { bearing: 0, pitch: 0 })
     },
     head = m => wkBear(w.at(Math.max(0, m - 60)).ll, w.at(Math.min(w.len, m + 220)).ll);
-  let t = Math.min(w.sec - 0.01, st0.t || 0),
+  let sll = live && live.ll, // moja pozycja na ekranie, wygładzona między odczytami
+    calmed = 0, // od kiedy nic się nie zmienia: rysowanie staje do następnego odczytu
+    t = live ? Math.min(w.sec - 0.01, w.toT(live.m)) : Math.min(w.sec - 0.01, st0.t || 0),
     run = true,
     sp = st0.sp || 1,
     last = 0,
@@ -415,7 +441,7 @@ function wkOpen(w, o) {
     const m = w.toM(t),
       q = w.at(m),
       z = w.at2(m);
-    mk.setLngLat(q.ll);
+    mk.setLngLat(live ? sll || q.ll : q.ll);
     /* kreska co drugą klatkę: jej koniec i tak jest pod wędrowcem */
     const now = performance.now();
     if (force || (m3 ? now - tc > (map.m3slow ? 3000 : 1600) : !(n++ % 2))) {
@@ -430,6 +456,7 @@ function wkOpen(w, o) {
     const pc = (m / w.len) * 100;
     bar.style.setProperty("--p", pc.toFixed(2) + "%");
     bar.setAttribute("aria-valuenow", Math.round(pc));
+    if (live) return paintLive(m, q);
     set('[data-w="t"]', hh(t >= w.sec ? w.tot : Math.floor(z.min)));
     set('[data-w="d"]', `${(m / 1000).toFixed(1).replace(".", LANG === "en" ? "." : ",")} <i>km</i>`);
     set('[data-w="e"]', `${Math.round(z.e / 5) * 5} <i>m</i>`);
@@ -464,6 +491,44 @@ function wkOpen(w, o) {
     }
     return { m, q };
   };
+  /* „Jestem na trasie”: wskazówka, ile zostało i pytanie przy punkcie */
+  const fix = () => live && live.ll && !["wait", "no", "far"].includes(live.st),
+    paintLive = (m, q) => {
+      const h = naHint(map.getBearing()),
+        l = naLeft(),
+        a = live.ask,
+        far = live.st === "far";
+      man.hidden = !fix();
+      pane.classList.toggle("warn", !!h.warn);
+      set(".wki", h.ic);
+      set(".wkt", h.t);
+      set(".wks", h.s);
+      set('[data-w="t"]', hh(l.min));
+      set('[data-w="d"]', `${(l.m / 1000).toFixed(1).replace(".", LANG === "en" ? "." : ",")} <i>km</i>`);
+      set('[data-w="e"]', `${l.up} <i>m</i>`);
+      pins.forEach(({ k, el }) => el.classList.toggle("wait", !!fix() && (w.marks.find(c => c.k === k) || { d: 0 }).d > m + 40));
+      set(
+        ".wkw",
+        live.sim ? tr(live.sim.say || "Próba w domu, 60 razy szybciej. Nic się nie zapisuje.") : tr("Poglądowo. W terenie prowadzą znaki na szlaku i mapa.")
+      );
+      const s = pane.querySelector("[data-a=s]"),
+        d = pane.querySelector("[data-a=d]");
+      s.hidden = !!live.sim || !["wait", "no", "far"].includes(live.st);
+      d.hidden = !far;
+      if (far) d.href = `https://www.google.com/maps/dir/?api=1&destination=${w.V[0].ll[1]},${w.V[0].ll[0]}`;
+      const e = pane.querySelector(".wkask"),
+        nm = a && a.L.map(k => esc(name(k))).join(", ");
+      e.hidden = !a;
+      set(
+        e,
+        !a
+          ? ""
+          : a.done
+            ? `<b>${nm}: ${tr(live.sim ? "próba, nic nie zapisano" : "zapisane")}</b>${a.undo ? `<button type="button" class="btn" data-q="u">${tr("Cofnij")}</button>` : ""}`
+            : `<small>${a.L.length > 1 ? `${tr("Minięte punkty")}: ${a.L.length}` : tr(a.past ? "Minięty punkt" : "Jesteś przy punkcie")}</small><b>${nm}</b><div><button type="button" class="btn ok" data-q="v">${CHK}${tr("Byłem")}</button><button type="button" class="btn" data-q="n">${tr("Nie teraz")}</button></div>`
+      );
+      return { m, q: { ...q, ll: sll || q.ll } };
+    };
   /* kamera rusza stąd, gdzie teraz stoi mapa */
   const from0 = () => {
       Z = 0;
@@ -473,8 +538,9 @@ function wkOpen(w, o) {
       el = null;
       if (m3) m3Fly.n = (m3Fly.n || 0) + 1;
     },
-    speed = () => (pane.querySelector("[data-a=x]").textContent = String(sp).replace(".", LANG === "en" ? "." : ",") + "×");
+    speed = () => live || (pane.querySelector("[data-a=x]").textContent = String(sp).replace(".", LANG === "en" ? "." : ",") + "×");
   const btn = () => {
+    if (live) return void (pane.querySelector('[data-a="c"]').hidden = follow || calm || !fix());
     set('[data-a="p"]', ended ? IC.ref + tr("Jeszcze raz") : wkIc(run ? WK_IC.stop : WK_IC.play) + tr(run ? "Pauza" : "Dalej"));
     man.classList.toggle("go", run && !ended && !calm);
     pane.querySelector('[data-a="c"]').hidden = follow || ended || calm;
@@ -570,6 +636,24 @@ function wkOpen(w, o) {
         slow = frames = 0;
       }
     }
+    if (live) {
+      /* do nowego miejsca dojeżdżamy płynnie, potem rysowanie staje: ekran w kieszeni i w ręce ma nie grzać telefonu */
+      const goal = Math.min(w.sec - 0.01, w.toT(live.m)),
+        k = 1 - Math.exp(-dt * 2.6);
+      t = Math.abs(goal - t) > 3 ? goal : t + (goal - t) * k;
+      if (live.ll) sll = !sll || rnM(sll, live.ll) > 400 ? live.ll : [sll[0] + (live.ll[0] - sll[0]) * k, sll[1] + (live.ll[1] - sll[1]) * k];
+      const { m, q } = paint();
+      if (fix() && follow && !hold) cam(m, q, dt);
+      if (tail) drawTail(m);
+      if (Math.abs(goal - t) > 0.004 || (sll && rnM(sll, live.ll) > 1.5) || (fix() && follow && Z < 0.99) || hold) calmed = now;
+      if (now - calmed < 900) raf = requestAnimationFrame(loop);
+      else {
+        raf = 0;
+        paint(true);
+        if (tail) drawTail(m);
+      }
+      return;
+    }
     if (run) {
       t = Math.min(w.sec, t + dt * sp);
       const { m, q } = paint(t >= w.sec);
@@ -626,7 +710,9 @@ function wkOpen(w, o) {
     run = false;
     card._back = back0;
     Object.keys(on).forEach(k => pad0.removeEventListener(k, on[k], { capture: true }));
+    if (o.back && live) naEnd(true);
     if (o.back) return o.back(); // film otwarty z widoku trasy: wraca tam, a okno 3D się zwalnia
+    if (live) naEnd(true);
     map.off("move", stay);
     box.wk = false;
     mk.remove();
@@ -646,13 +732,15 @@ function wkOpen(w, o) {
   pane.querySelector(".wkb").onclick = e => {
     const b = e.target.closest("[data-a]"),
       a = b && b.dataset.a;
+    if (a === "h") return sosOpen();
+    if (a === "s") return naSim();
     if (a === "x") {
       sp = sp === 1 ? 2 : sp === 2 ? 0.5 : 1;
       speed();
     } else if (a === "m") {
       cancelAnimationFrame(raf);
       card._back = back0;
-      const x = { t: ended ? 0 : t, sp };
+      const x = { t: ended ? 0 : t, sp, live };
       m3 ? o.flat(x) : o.solid(x);
     } else if (a === "c") {
       follow = true;
@@ -660,6 +748,7 @@ function wkOpen(w, o) {
       from0();
       z0 = Math.min(z0, zoom);
       btn();
+      if (live) return wake();
       if (!run) cam(w.toM(t), w.at(w.toM(t)), 0, true);
     } else if (a === "p") {
       if (ended) {
@@ -676,39 +765,64 @@ function wkOpen(w, o) {
       } else go();
     }
   };
+  /* nowy odczyt położenia budzi rysowanie */
+  const wake = () => {
+    if (!pane.isConnected || !ok()) return;
+    calmed = performance.now();
+    btn();
+    if (raf) return;
+    last = calmed;
+    raf = requestAnimationFrame(loop);
+  };
+  if (live) {
+    live.draw = wake;
+    pane.querySelector(".wkask").onclick = e => {
+      const b = e.target.closest("[data-q]"),
+        q = b && b.dataset.q;
+      if (q === "u") {
+        if (live.ask.undo) live.ask.undo();
+        live.ask = null;
+        wake();
+      } else if (q) naAnswer(q === "v");
+    };
+  }
   /* profil jest suwakiem: przesuń palcem, żeby cofnąć albo przeskoczyć */
   let was = false;
   const drag = e => {
     const b = bar.getBoundingClientRect();
     seek(((e.clientX - b.left) / b.width) * w.len);
   };
-  bar.onpointerdown = e => {
-    bar.setPointerCapture(e.pointerId);
-    was = run;
-    run = false;
-    cancelAnimationFrame(raf);
-    drag(e);
-  };
+  if (!live)
+    bar.onpointerdown = e => {
+      bar.setPointerCapture(e.pointerId);
+      was = run;
+      run = false;
+      cancelAnimationFrame(raf);
+      drag(e);
+    };
   bar.onpointermove = e => bar.hasPointerCapture(e.pointerId) && drag(e);
   bar.onpointerup = bar.onpointercancel = () => was && go();
-  bar.onkeydown = e => {
-    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (!k) return;
-    e.preventDefault();
-    seek(w.toM(t) + (k * w.len) / 20);
-  };
-  track("trasa-spacer");
+  if (!live)
+    bar.onkeydown = e => {
+      const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      seek(w.toM(t) + (k * w.len) / 20);
+    };
+  track(live ? "na-trasie" : "trasa-spacer");
   speed();
   paint(true);
   btn();
-  if (!m3) return go();
+  if (live) run = false;
+  if (!m3) return live ? wake() : go();
   /* 3D: rusza, gdy teren jest wczytany (najdłużej 3,5 s); dalej teren na trasie doczytuje się z wyprzedzeniem */
   let off = false;
   const on1 = () => {
     if (off || !ok() || !pane.isConnected) return;
     off = true;
     from0();
-    if (run) go();
+    if (live) wake();
+    else if (run) go();
   };
   map.once("idle", on1);
   setTimeout(on1, 3500);

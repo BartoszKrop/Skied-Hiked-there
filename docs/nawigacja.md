@@ -1,6 +1,6 @@
 # Nawigacja i nagrywanie: koncept (27.12)
 
-Pomysł właściciela: na bazie „Przejdź trasę” zrobić coś w stylu nawigacji i nagrywania śladu, połączone z punktami i trasami. Wdrożony jest tylko etap 1 (opis: `mapa.md`, „Jesteś przy punkcie”). Reszta to plan. Gdy kolejny etap powstanie, jego opis idzie do `mapa.md`.
+Pomysł właściciela: na bazie „Przejdź trasę” zrobić coś w stylu nawigacji i nagrywania śladu, połączone z punktami i trasami. Wdrożone: etap 1 i większość etapu 2 (opis: `mapa.md`, „Jesteś przy punkcie” i „Jestem na trasie”). Reszta to plan. Gdy kolejny etap powstanie, jego opis idzie do `mapa.md`.
 
 ## Koncept w pięciu zdaniach
 1. Planujesz punkty i łączysz je w trasę.
@@ -37,8 +37,8 @@ Cel: stoję na Giewoncie, telefon mówi „Giewont”, dotykam „Byłem” i ch
 | Gdzie jest aplikacja | Co widać | Stan |
 |---|---|---|
 | otwarta mapa | karta „Jesteś przy punkcie”: „Byłem” albo „Nie teraz”, na Androidzie krótka wibracja | **działa** |
-| otwarta trasa („Jestem na trasie”) | ta sama karta w panelu trasy, numer punktu się zapala | etap 2 |
-| telefon był zablokowany, odblokowuję | „Minąłeś 2 punkty: Morskie Oko, Czarny Staw. Byłem na obu / Wybiorę”. Strona nie widziała drogi, ale na trasie wiadomo, że między ostatnim a obecnym miejscem były te punkty | etap 2 |
+| otwarta trasa („Jestem na trasie”) | ta sama karta w panelu trasy, numer punktu się zapala | **działa** |
+| telefon był zablokowany, odblokowuję | „Minąłeś 2 punkty: Morskie Oko, Czarny Staw. Byłem na obu / Wybiorę”. Strona nie widziała drogi, ale na trasie wiadomo, że między ostatnim a obecnym miejscem były te punkty | **działa** |
 | ekran zablokowany | zwykłe powiadomienie systemu z przyciskiem „Byłem” | tylko aplikacja ze sklepu, etap 5 |
 
 Zasady, już w kodzie:
@@ -57,7 +57,8 @@ Zima: w ośrodku jest „Dopisz dzisiejszy dzień” w panelu „Gdzie jestem”
 ### 1. „Jesteś przy punkcie”: gotowe
 Bez trasy, na mapie. Do sprawdzenia w terenie: czy 60 m i 6 s to dobre liczby na szczycie, przy jeziorze i w lesie. Duże jezioro ma jeden punkt, więc brzeg bywa dalej niż 60 m: wtedy dla jezior większy promień.
 
-### 2. „Jestem na trasie” (na stronie, bez tła)
+### 2. „Jestem na trasie” (na stronie, bez tła): działa od 27.12
+Zostało: zapis mapy i szlaków jednej trasy na brak zasięgu, wejście z okna 3D, dnia wyjazdu i strony celu, okno `rtWent` na końcu, pytanie o kierunek, gdy dwa miejsca pasują, i sprawdzenie w górach.
 Zerkasz na telefon, więc tło nie jest potrzebne.
 - Wejście: przycisk w widoku trasy i w oknie 3D, obok „Przejdź trasę”. Ten sam panel co w filmie, zamiast ludzika moja kropka.
 - Pokazuje: następny zakręt i odległość („za 200 m w lewo, zielony szlak”), następny punkt, ile zostało km, podejścia i czasu, profil z miejscem, w którym jestem. Droga za mną gruba, reszta cienka.
@@ -68,7 +69,7 @@ Zerkasz na telefon, więc tło nie jest potrzebne.
 - Dane szlaków i terenu trasy zapisać w telefonie przy wejściu (`16n` dla jednej trasy), bo zasięg zniknie.
 - Na końcu to samo okno co dziś (`rtWent`), z zaznaczonymi punktami, które potwierdziłem.
 
-### 3. Ostrzeżenia
+### 3. Ostrzeżenia (zejście z trasy już działa)
 - Ponad ok. 60 m od linii przez kilka kolejnych odczytów: „Jesteś ok. 120 m od trasy” i strzałka do najbliższego jej miejsca. **Nie wyznaczać skrótu na przełaj.** Gdy obok jest inny szlak z grafu: „Jesteś na zielonym szlaku”.
 - Zmierzch: gdy czas do celu wychodzi po zachodzie słońca (`sunTag`), ostrzeżenie z godziną.
 - Odcinek z łańcuchami (`RTE.chain`): uprzedzenie przed nim.
@@ -151,4 +152,4 @@ Zerknięcie po odblokowaniu telefonu ma od razu pokazać ten ekran w tym samym m
 3. Czy blokada wygaszania działa na iPhonie właściciela z ekranu początkowego.
 4. Czy dopasowanie do linii nie gubi się na zygzakach i na drodze tam i z powrotem. Można to testować bez gór: puścić zapisany ślad jak film.
 
-**Następny krok:** sprawdzić etap 1 na spacerze, potem etap 2 za flagą na jednej trasie, z zapisem odczytów do obejrzenia w domu.
+**Następny krok:** spacer z „Jestem na trasie” i poprawienie liczb (60 m, 6 s, 50 m), potem trasa zapisana na brak zasięgu.
