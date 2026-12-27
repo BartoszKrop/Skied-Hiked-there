@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       regiony:
-        description: "po spacji: nazwy regionów albo grupy @IT, @AT, @CH, @h-bieszczady (puste = stare regiony)"
+        description: "po spacji: nazwy regionów albo grupy @IT, @AT, @CH, @h-bieszczady (puste = paczki z kroku plan)"
         default: ""
   push:
     branches: [main]
@@ -14,20 +14,51 @@ concurrency:
   group: szlaki-siec
   cancel-in-progress: false
 jobs:
-  build:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      grupy: ${{ steps.g.outputs.grupy }}
     steps:
       - uses: actions/checkout@v4
+      - id: g
+        env:
+          REGIONY: ${{ inputs.regiony }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          from data import load
+          g = os.environ.get("REGIONY", "").split()
+          if not g:  # małe paczki: każda to osobne zadanie z własnym limitem czasu i zapisem
+              H = load()["hubs"]
+              g = ["madera porto-santo"]
+              for ids in ([h["id"] for h in H if h["c"] == c] for c in ("IS", "KG", "NZ")):
+                  g += ["@" + ",".join(ids[i:i + 8]) for i in range(0, len(ids), 8)]
+              ids = [h["id"] for h in H if h["c"] in ("AR", "CL") and h["y"] < -38]
+              g += ["@" + ",".join(ids[i:i + 8]) for i in range(0, len(ids), 8)]
+          print("grupy=" + json.dumps(g))
+          PY
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        grupa: ${{ fromJSON(needs.plan.outputs.grupy) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: |
+      - env:
+          GRUPA: ${{ matrix.grupa }}
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for g in ${{ inputs.regiony }} ""; do
-            [ -z "$g" ] && [ -n "${{ inputs.regiony }}" ] && break
-            python tools/szlaki_siec.py $g || true
-            git add szlaki
-            git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $g"; git pull --rebase -q -X theirs; git push -q; }
-          done
+          python tools/szlaki_siec.py $GRUPA
+          git add szlaki
+          git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $GRUPA"; git pull --rebase -q -X theirs; git push -q; }
