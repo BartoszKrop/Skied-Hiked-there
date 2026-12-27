@@ -243,7 +243,7 @@ const DET_W = light =>
         dim: "#55657f",
         wlab: "#2d5f93",
         halo: "#eef3f9",
-        sh: "rgba(36,58,92,.5)",
+        sh: "rgba(66,94,138,.42)", // łagodnie: na pierwszym planie są trasy
         hi: "rgba(255,255,255,.75)"
       }
     : {

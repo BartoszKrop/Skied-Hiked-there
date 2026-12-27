@@ -70,6 +70,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; niska karta rośnie za palcem w pełną (można się rozmyślić w połowie), „wstecz” i przeciągnięcie w dół składają ją z powrotem |
 | Karta miejsca | z mapy i niskiej karty wjeżdża od dołu, z listy, rankingu i wyjazdu z prawej (widok pod spodem cofa się), zamyka tak samo (na komputerze panel z lewej); w pierwszej klatce nagłówek, przyciski i liczby, reszta tuż po niej, mapa 3D po ruchu; u góry prawdziwa mapa z trasami albo punktami; „wstecz” wraca do niskiej karty | wiadomo, skąd przyszła i jak ją zamknąć, a otwarcie nie przycina |
 | Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
+| 3D na mapie | mapa się przechyla, kolor rozlewa się od środka: najpierw doliny, potem szczyty, a góry wyrastają; trwa tyle, ile wczytywanie (z pamięci ok. 1,2 s); powrót do 2D zmywa kolor szybciej | ekran ładowania w przenośni: zakrywa chwilę, w której dochodzą kafelki |
 | „Byłem” | pierścień, zielona kropka leci z przycisku w pierwszą liczbę nagłówka, która podskakuje (przy zasłoniętym nagłówku sam pierścień), puls na mapie | mała nagroda i potwierdzenie, bez konfetti |
 | Nagłówek | liczby doliczają się, (bez paska postępu) | postęp |
 | Strona szlaku | linia trasy rysuje się raz | pokazuje kierunek, potem nie przeszkadza |

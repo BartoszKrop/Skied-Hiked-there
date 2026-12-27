@@ -645,7 +645,7 @@ function placeMap(r, hi = null) {
 }
 /* ostatni widok mapki 3D zapamiętany jako obraz: przy kolejnym wejściu widać go od razu, a żywa mapa wczytuje się pod spodem.
    Zostaje po aktualizacji aplikacji (sw.js ma "sht-mm" na liście) */
-const mmKey = M => "/mm2/" + encodeURIComponent(M.key);
+const mmKey = M => "/mm3/" + encodeURIComponent(M.key); // zmiana wyglądu mapki = następna cyfra, stare obrazy znikają same
 async function mmShow(M) {
   try {
     const hit = await (await caches.open("sht-mm")).match(mmKey(M));

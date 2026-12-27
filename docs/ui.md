@@ -108,6 +108,10 @@
 - Odciski: `odciski/<8 znaków id>.json` robi `python3 tools/odciski.py` z `pistes/` (uruchom po odświeżeniu tras lub dodaniu ośrodka w Alpach/PL); w kodzie `odcHtml(r)` (flaga) + `odcFill(kontener)` (dociąga rysunek). Zimowa lista ośrodków ma odcisk zamiast flagi (`.flg.oi`; przy sortowaniu innym niż krajami mała flaga przed opisem w wierszu), długie listy przez `odcLazy(kontener)` (tylko widoczne wiersze).
 - Wysokości punktów letnich: `hikeNameHgt(h)` = liczba z nazwy miejsca, **jedyna, którą wolno pokazać jako tekst**. `hikeHgt(r, h)` = ta sama, a gdy jej nie ma, `src/wysokosci.json` (z Colaba `tools/wysokosci.ipynb` → `tools/wysokosci.py`; `hgtLoad()` pobiera przy pierwszym użyciu), brak = 0. Wartości z pliku służą tylko do kształtu rysowanych gór: część jest bardzo błędna (niedokładne pinezki), więc nigdy ich nie wypisuj. Nigdy nie szacujemy.
 
+## Kolory gór w 3D (27.12, uwagi właściciela)
+- Ta sama paleta co płaska mapa (mniej zieleni, cieplej), za to rzeźba wyraźniejsza niż na płasko. Kolory: `M3_PAL` w `14h-3d.js`.
+- Zimą spokojnie: 2–3 bliskie odcienie, bez białych szczytów, lasów i skał, łagodne cienie. Kolejność wzroku: trasy, wyciągi, teren. Latem to samo łagodniej: szlaki i punkty przed terenem.
+
 ## Obrazy 9:16 (`10m-obrazy.js`)
 - Lato (Staty → Moje → „Udostępnij”, rok wybrany na górach): zakładki `rok` (do 5 najwyższych celów roku w grani o wschodzie słońca; liczby tylko z `hikeNameHgt`), `kolekcja` (znaczki `punktSvg` 3×4, puste pola kreskowane, powyżej 12 najwyżej ocenione i „+N”) i `mapa` (jasna mapa przybliżona do odwiedzonych; ląd z `loadGeo`, kraje z `countries.json`). Dane: `STM.YE[rok]` (`p` miejsca, `c` cele).
 - `openShare("gory", okres)` z „Udostępnij” na górach sezonów (Staty → Moje; druga zakładka okna = dawna mapa, `"period"`) i `openShare("odcisk", ośrodek)` z „Udostępnij” przy „Wizyty” na karcie ośrodka (`obrBtn`: tylko „Byłem”, własny profil i ośrodek z odciskiem).

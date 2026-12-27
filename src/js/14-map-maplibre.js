@@ -111,7 +111,7 @@ async function mlStyle() {
           bnd: "rgba(50,70,105,.78)",
           lab: "#44556f",
           halo: "#eef3f9",
-          sh: "rgba(36,58,92,.6)",
+          sh: "rgba(58,86,130,.52)",
           hi: "rgba(255,255,255,.75)",
           txt: "#1f2c42"
         }

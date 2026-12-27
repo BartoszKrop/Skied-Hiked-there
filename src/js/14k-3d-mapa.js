@@ -2,7 +2,7 @@
    Włączone dla wszystkich. COFNIĘCIE dla wszystkich: M3M_ALL = false. Na jednym urządzeniu: ?ml3d=0 wyłącza, ?ml3d=1 włącza (zapamiętane
    w skibeen.ml3d, ważniejsze niż M3M_ALL). Wyłączone: przycisk otwiera dawne okno 3D, nic stąd nie działa i nic się nie pobiera.
    Stan trzyma funkcja m3m (jak mlDet): on = ma być 3D, out = trwa powrót na płasko, park = teren zdjęty na czas karty albo okna 3D,
-   k = ile gór już wyrosło (0–1), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
+   k = ile gór już wyrosło (0–1), f = jak daleko zaszła fala koloru (0–1, 14l-kolor-3d.js), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
 const M3M_ALL = true,
   M3M_IN = 9.5, // od tego zoomu widać przycisk (styl szczegółowy jest już wtedy włączony, więc w 3D się nie podmienia)
   M3M_OUT = 9, // oddalenie poniżej: samo wraca na płasko
@@ -61,9 +61,15 @@ function m3mBind(map) {
       m3mFlat(map);
       return;
     }
-    if (map.terrain) m3mSet(map);
+    if (!map.terrain) return;
+    if (!map.getLayer("m3hm") && !m3fOn(map)) m3mStare(map);
+    m3mSet(map);
   });
-  map.on("webglcontextlost", () => (m3m.lost = !!(m3m.on || m3m.out)));
+  map.on("webglcontextlost", () => {
+    m3m.lost = !!(m3m.on || m3m.out);
+    m3fOff(map);
+    delete map.painter.m3f;
+  });
   map.on("resize", m3mSync); // powrót na zakładkę Mapa
   /* loty kamery (przyciski zoomu, wyszukiwarka): MapLibre zostawia środek na dawnej wysokości, więc co klatkę wraca na ziemię.
      Palca i rozpędu po nim nie ruszamy, te MapLibre liczy samo */
@@ -86,13 +92,14 @@ const m3mSky = light => ({
   "fog-ground-blend": 0.75
 });
 const m3mDem = dem => ({ ...dem, tileSize: 256, maxzoom: 12 }); // jak w m3Style: osobne źródło, inna gęstość niż cieniowanie
-/* pokrycie terenu tylko w 3D (na płasko mapa jest celowo jednolita): kolor od wysokości, a na nim lasy, skały i lodowce z kafelków, które mapa i tak ma.
-   Leżą pod wodą, cienie są mocniejsze. v = 0: przezroczyste (pojawiają się razem z górami) */
+/* dawne pokrycie terenu jako warstwy mapy, zapas na wypadek, gdy kolor z shadera (14l-kolor-3d.js) jest wyłączony albo zawiódł. Kolory z tej samej
+   palety (m3Pal): od wysokości, a latem z bliska lasy, skały i lodowce. v = 0: przezroczyste (pojawiają się razem z górami) */
 const M3M_KRYT = ["m3hm", "m3las", "m3skala", "m3lod"];
 function m3mKryt(y, v) {
   const light = document.body.classList.contains("light"),
     W = MODE === "w",
-    f = (id, k, c, o) => ({
+    P = m3Pal(light, W),
+    f = (id, k, [c, o]) => ({
       id,
       type: "fill",
       source: "omt",
@@ -106,19 +113,17 @@ function m3mKryt(y, v) {
       id: "m3hm",
       type: "color-relief",
       source: "dem3",
-      paint: { "color-relief-opacity": (W ? 0.95 : 0.92) * v, "color-relief-opacity-transition": { duration: 0 }, "color-relief-color": m3Kolor(y, light, W) }
+      paint: { "color-relief-opacity": v, "color-relief-opacity-transition": { duration: 0 }, "color-relief-color": m3Kolor(y, light, W) }
     },
-    f("m3las", "wood", W ? (light ? "#8fa9b8" : "#142840") : light ? "#5f8c4e" : "#1d3520", W ? 0.4 : 0.5),
-    f("m3skala", "rock", W ? (light ? "#aab6c6" : "#5a6f8e") : light ? "#a39a8c" : "#6a645b", W ? 0.35 : 0.5),
-    f("m3lod", "ice", light ? "#ffffff" : "#a9bdd6", 0.85)
+    ...(W ? [] : [f("m3las", "wood", P.las), f("m3skala", "rock", P.skala), f("m3lod", "ice", P.lod)])
   ];
 }
-const m3mCien = () => ({
-  "hillshade-exaggeration": MODE === "w" && document.body.classList.contains("light") ? 0.5 : 0.7,
-  "hillshade-shadow-color": document.body.classList.contains("light") ? (MODE === "w" ? "#5f82b0" : "#4b4335") : "#000"
-});
-/* przed wodą, a bez niej przed cieniowaniem */
-const m3mPod = L => (L.find(l => l["source-layer"] === "water") || L.find(l => l.id === "hs") || {}).id;
+const m3mCien = () => {
+  const P = m3Pal(document.body.classList.contains("light"), MODE === "w");
+  return { "hillshade-exaggeration": P.rzezba, "hillshade-shadow-color": m3Rgba(P.cien) };
+};
+/* pod cieniowaniem i pod wodą (cieniowanie bywa w stylu niżej niż woda; pokrycie położone nad nim zasłaniało góry) */
+const m3mPod = L => (L.find(l => l.id === "hs" || l["source-layer"] === "water") || {}).id;
 /* pokazuje (1) albo gasi (0) pokrycie; cienie wracają do wartości z płaskiej mapy */
 function m3mPokaz(map, v) {
   if (!map.getLayer("m3hm")) return;
@@ -142,11 +147,26 @@ function m3mLay(map) {
   if (map.terrain) return;
   map.setTerrain({ source: "dem3", exaggeration: M3M_UP * m3m.k });
   map.setSky(m3mSky(document.body.classList.contains("light")));
-  if (!map.getLayer("m3hm")) {
-    const pod = m3mPod(map.getStyle().layers);
-    m3mKryt(map.getCenter().lat, 0).forEach(l => map.addLayer(l, pod));
-  }
+  if (m3fOn(map)) {
+    const W = m3fWarstwy();
+    if (W.length && !map.getSource("m3las")) {
+      map.addSource("m3las", m3fZrodlo(map));
+      W.forEach(l => map.addLayer(l, m3mPod(map.getStyle().layers)));
+    }
+  } else m3mStare(map, 0);
   m3mSet(map);
+}
+/* dawne pokrycie jako warstwy mapy: gdy kolor z shadera (14l) jest wyłączony albo zawiódł */
+function m3mStare(map, v = 1) {
+  if (map.getLayer("m3hm")) return;
+  const pod = m3mPod(map.getStyle().layers),
+    z = map.getSource("m3las");
+  m3mKryt(map.getCenter().lat, 0).forEach(l => {
+    if (map.getLayer(l.id)) map.removeLayer(l.id);
+    map.addLayer(l, pod);
+  });
+  if (z) map.removeSource("m3las");
+  if (v) m3mPokaz(map, v);
 }
 /* po każdym nowym terenie: rzadsza siatka w oddali, mniej dalekich kafelków, budynki 3D schowane, linie pod napisami */
 function m3mSet(map) {
@@ -186,20 +206,28 @@ function m3mStyle(st) {
   const map = ML,
     T = map.terrain,
     P = map.painter.renderToTexture;
-  if (!T) return;
-  /* do wczytania stylu mapa rysuje bez terenu: ze starym wykładała się na pustym stylu */
-  map.terrain = map.painter.renderToTexture = null;
-  map.once("style.load", () => {
-    T.destroy();
-    P.destruct();
-  });
-  if (!m3m.on || m3m.park) return;
+  if (T) {
+    /* do wczytania stylu mapa rysuje bez terenu: ze starym wykładała się na pustym stylu */
+    m3fOff(map);
+    map.terrain = map.painter.renderToTexture = null;
+    m3m.styl = true;
+    map.once("style.load", () => {
+      T.destroy();
+      P.destruct();
+      m3m.styl = false;
+    });
+  }
+  /* druga podmiana, zanim pierwsza się wczytała (motyw i tryb naraz), też dostaje teren */
+  if ((!T && !m3m.styl) || !m3m.on || m3m.park) return;
   st.sources.dem3 = m3mDem(st.sources.dem);
   const at = st.layers.findIndex(l => l.id === m3mPod(st.layers)),
-    hs = st.layers.find(l => l.id === "hs");
-  st.layers.splice(Math.max(0, at), 0, ...m3mKryt(map.getCenter().lat, 1));
+    hs = st.layers.find(l => l.id === "hs"),
+    fala = M3F && !m3fOn.bad,
+    W = fala ? m3fWarstwy() : m3mKryt(map.getCenter().lat, 1);
+  if (fala && W.length) st.sources.m3las = m3fZrodlo(map, st);
+  st.layers.splice(Math.max(0, at), 0, ...W);
   m3m.hs = null;
-  if (hs) {
+  if (hs && !fala) {
     const c = m3mCien();
     m3m.hs = Object.fromEntries(Object.keys(c).map(k => [k, hs.paint[k]]));
     Object.assign(hs.paint, c);
@@ -258,14 +286,16 @@ const m3mKlatka = map => new Promise(k => (map.once("render", () => setTimeout(k
 const m3mDone = map => new Promise(k => (map.isMoving() ? map.once("moveend", k) : k()));
 /* kafelki terenu z kadru, najwyżej 2,5 s */
 async function m3mTiles(map, ok) {
-  for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")); i++) await new Promise(k => setTimeout(k, 80));
+  /* przy kolorze z shadera spóźniony kafelek sam miękko wyrasta (14l), więc po chwili wystarczy ziemia pod środkiem mapy */
+  for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")) && !(i > 7 && m3fJest(map)); i++)
+    await new Promise(k => setTimeout(k, 80));
 }
 /* wejście: teren płaski → przechylenie → góry wyrastają. Środek, zoom i kierunek mapy zostają */
 async function m3mGo() {
   const map = ML,
     n = (m3m.n = (m3m.n || 0) + 1),
     ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
-  if (m3m.map !== map) Object.assign(m3m, { map, k: 0, ext: [], mv: [], st: null, out: false, live: false });
+  if (m3m.map !== map) Object.assign(m3m, { map, k: 0, f: 0, ext: [], mv: [], st: null, out: false, live: false });
   m3m.on = true;
   m3m.park = false;
   m3mChip();
@@ -284,6 +314,7 @@ async function m3mGo() {
   await m3mKlatka(map);
   if (!ok()) return;
   map.easeTo({ pitch: 58, duration: 600 });
+  m3fFala(map, 1, ok, 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
   await m3mDone(map);
   await m3mTiles(map, ok);
   if (!ok()) return;
@@ -304,6 +335,7 @@ async function m3mOff() {
   await m3mReady(map, ok);
   if (ok()) {
     m3mPokaz(map, 0);
+    m3fFala(map, 0, ok);
     await m3mRise(map, 0, 260, ok);
   }
   /* palec na mapie przerywa lot: wtedy jeszcze raz, gdy mapa stanie */
@@ -319,10 +351,12 @@ async function m3mOff() {
 }
 /* zdejmuje teren ze źródłem; reszta trybu 3D zostaje (karta na wierzchu) */
 function m3mBare(map) {
-  m3m.k = 0;
+  m3m.k = m3m.f = 0;
   if (map.terrain) map.setTerrain(null);
+  m3fOff(map);
   m3mPokaz(map, 0);
   M3M_KRYT.forEach(l => map.getLayer(l) && map.removeLayer(l));
+  if (map.getSource("m3las")) map.removeSource("m3las");
   if (map.getSource("dem3")) map.removeSource("dem3");
 }
 /* wszystko jak przed 3D */
@@ -375,6 +409,7 @@ async function m3mPark() {
   m3WarmDrop();
   if (map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
   m3mLay(map);
+  m3fFala(map, 1, ok);
   await m3mTiles(map, ok);
   if (!ok()) return;
   m3mPokaz(map, 1);

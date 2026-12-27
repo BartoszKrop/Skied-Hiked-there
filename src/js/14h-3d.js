@@ -114,17 +114,73 @@ function m3Las(y) {
     [p, q] = [P[k - 1], P[k]];
   return p[1] + ((q[1] - p[1]) * (a - p[0])) / (q[0] - p[0]);
 }
-/* kolor terenu od wysokości względem górnej granicy lasu: łąki, las, hale, skała (okno 3D i główna mapa w 3D) */
+/* jedna paleta ziemi dla każdego widoku 3D (główna mapa, okno 3D, mapka na karcie), wyprowadzona z kolorów płaskiej mapy (detColors, DET_W).
+   wys = kolor od wysokości na progach M3_PROGI, las/skala/lod = pokrycie [kolor, siła] (zimą go nie ma: zostają 2–3 bliskie odcienie,
+   żeby najpierw było widać trasy), cien i blask = cieniowanie [kolor, siła], rzezba = jego ostrość, brzeg = jasność brzegu fali */
+const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granicy lasu (m3Las)
+  M3_PAL = {
+    sl: {
+      tlo: "#f1e7d2",
+      wys: ["#ece5c6", "#d5d7a9", "#dedaab", "#ecdcb4", "#e4d5b8", "#ebe2d2"],
+      las: ["#b9c290", 0.8],
+      skala: ["#d9c7a6", 0.5],
+      lod: ["#fffdf7", 0.9],
+      cien: ["#6b4c2b", 0.6],
+      blask: ["#fff9e6", 0.62],
+      rzezba: 0.62,
+      brzeg: 0.05
+    },
+    sd: {
+      tlo: "#18130d",
+      wys: ["#1f1a10", "#252311", "#2c2715", "#362c1a", "#40352a", "#524739"],
+      las: ["#292e17", 0.85],
+      skala: ["#4b4034", 0.55],
+      lod: ["#8c8069", 0.65],
+      cien: ["#050302", 0.8],
+      blask: ["#cfa673", 0.3],
+      rzezba: 0.62,
+      brzeg: 0.05
+    },
+    wl: {
+      tlo: "#e8eef5",
+      wys: ["#e6edf4", "#e9eff6", "#ecf2f8", "#eff4f9", "#f1f5fa", "#f2f6fa"],
+      cien: ["#89a2c4", 0.55],
+      blask: ["#ffffff", 0.55],
+      rzezba: 0.5,
+      brzeg: 0.03
+    },
+    wd: {
+      tlo: "#152238",
+      wys: ["#15233a", "#18273f", "#1b2c46", "#20324d", "#243854", "#273c5a"],
+      cien: ["#060b15", 0.72],
+      blask: ["#8fb0dc", 0.26],
+      rzezba: 0.5,
+      brzeg: 0.05
+    }
+  },
+  m3Pal = (light, W) => M3_PAL[(W ? "w" : "s") + (light ? "l" : "d")];
+/* [kolor, siła] jako rgba() */
+const m3Rgba = ([h, a]) => `rgba(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join()},${a})`;
+/* paleta w liczbach dla shadera (14l) */
+function m3Paleta(y, light, W) {
+  const P = m3Pal(light, W),
+    rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255),
+    brak = [P.tlo, 0],
+    [las, skala, lod] = [P.las || brak, P.skala || brak, P.lod || brak];
+  return {
+    las: m3Las(y),
+    wys: new Float32Array(P.wys.flatMap(rgb)),
+    kol: new Float32Array([las[0], skala[0], lod[0], P.cien[0], P.blask[0], P.tlo].flatMap(rgb)),
+    sily: [las[1], skala[1], lod[1]],
+    cien: P.cien[1],
+    blask: P.blask[1],
+    brzeg: P.brzeg,
+    rzezba: P.rzezba
+  };
+}
 function m3Kolor(y, light, W) {
-  const las = m3Las(y),
-    H = W
-      ? light
-        ? ["#dce8e4", "#e6eeee", "#f0f5f9", "#f9fbfd", "#ffffff", "#ffffff"]
-        : ["#15233a", "#1a2b45", "#293c5a", "#394e6f", "#4f6688", "#6a81a2"]
-      : light
-        ? ["#b9c98f", "#93b06f", "#a9b87f", "#c9bd97", "#b9b0a2", "#d9d6d0"]
-        : ["#26331f", "#2b3f27", "#3d4a2f", "#4d4634", "#57524a", "#77736c"];
-  return ["interpolate", ["linear"], ["elevation"], ...[0.45, 0.77, 1, 1.16, 1.32, 1.61].flatMap((e, i) => [e * las, H[i]])];
+  const las = m3Las(y);
+  return ["interpolate", ["linear"], ["elevation"], ...M3_PROGI.flatMap((e, i) => [e * las, m3Pal(light, W).wys[i]])];
 }
 /* styl z terenem: okno „3D” i mapa u góry huba */
 function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("light"), W = MODE === "w") {
@@ -133,14 +189,15 @@ function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("li
   st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
   /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
   const at = st.layers.findIndex(l => l.id === "hs");
+  const P = m3Pal(light, W);
   st.layers[at] = {
     id: "hs",
     type: "hillshade",
     source: "dem3",
     paint: {
-      "hillshade-exaggeration": W && light ? 0.5 : 0.75,
-      "hillshade-shadow-color": light ? (W ? "#5f82b0" : "#4b4335") : "#000",
-      "hillshade-highlight-color": light ? "#fff" : W ? "#9db4d3" : "#8f8a7c",
+      "hillshade-exaggeration": P.rzezba,
+      "hillshade-shadow-color": m3Rgba(P.cien),
+      "hillshade-highlight-color": m3Rgba(P.blask),
       "hillshade-accent-color": "rgba(0,0,0,0)"
     }
   };
@@ -148,10 +205,7 @@ function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("li
     id: "hm",
     type: "color-relief",
     source: "dem3",
-    paint: {
-      "color-relief-opacity": W ? 0.92 : 0.8,
-      "color-relief-color": m3Kolor(y, light, W)
-    }
+    paint: { "color-relief-color": m3Kolor(y, light, W) }
   });
   st.terrain = { source: "dem3", exaggeration: wys };
   st.sky = {
