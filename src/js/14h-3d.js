@@ -631,7 +631,8 @@ function m3Starts(map, r, L) {
     .forEach(([n, x, y]) => {
       const e = document.createElement("div");
       e.className = "m3st";
-      e.innerHTML = `<i></i><span>${esc(n.replace(/\s*\([^)]*\)/g, ""))}</span>`;
+      const hub = Object.keys(RT_STARTS).find(id => RT_STARTS[id].some(s => s[0] === n && s[1] === x));
+      e.innerHTML = `<i></i><span>${esc(rtStLabel(hub, n, x, y))}</span>`;
       e.onclick = ev => {
         ev.stopPropagation();
         if (map.rtStart) map.rtStart("@" + n);

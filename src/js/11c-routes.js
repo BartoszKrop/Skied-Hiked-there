@@ -37,6 +37,14 @@ const RT_STARTS = {
   "h-grindelwald": [["Grindelwald (dworzec)", 8.0342, 46.6242]],
   "h-lauterbrunnen": [["Lauterbrunnen (dworzec)", 7.9085, 46.5985]]
 };
+/* napis startu na mapie; gdy tuż obok jest punkt o tej samej nazwie, sam „Parking” (inaczej nazwa stoi dwa razy) */
+function rtStLabel(hid, n, x, y) {
+  const base = n.replace(/\s*\([^)]*\)/g, "");
+  const twin = ((DATA.hubs || []).find(h => h.id === hid)?.hikes || []).some(
+    k => !k.del && k.n === base && k.ll && Math.abs(k.ll[0] - x) < 0.004 && Math.abs(k.ll[1] - y) < 0.003
+  );
+  return twin ? tr("Parking") : base;
+}
 let RTD = null; /* otwarty kreator: {r, id, name, p: [nazwy; start z „@”]} */
 const rtList = id => (ROUTES[id] = ROUTES[id] || []);
 /* wszystko, co można dodać do trasy: starty i punkty (bez tras) */
