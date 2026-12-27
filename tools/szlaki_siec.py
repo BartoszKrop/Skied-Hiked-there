@@ -7,7 +7,8 @@ import json, math, os, re, shutil, sys, time, urllib.parse, urllib.request
 CELL = 0.25
 REGIONS = {  # nazwa: (południe, zachód, północ, wschód)
     "tatry": (49.08, 19.65, 49.33, 20.40),
-    "madeira": (32.62, -17.28, 32.88, -16.65),
+    "madeira-zachod": (32.62, -17.28, 32.88, -16.96),
+    "madeira-wschod": (32.62, -16.96, 32.88, -16.65),
     "porto-santo": (33.00, -16.45, 33.12, -16.27),
     "zermatt": (45.90, 7.55, 46.30, 7.92),
     "grindelwald": (46.50, 7.85, 46.82, 8.32),
