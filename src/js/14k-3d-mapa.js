@@ -15,6 +15,16 @@ try {
   const w = localStorage.getItem("skibeen.ml3d");
   if (w === "1" || w === "0") m3m.flag = w === "1";
 } catch (e) {}
+/* próba z ustawień (domyślnie wyłączona): przycisk 3D także z dalszej odległości */
+const m3mFar = () => {
+  try {
+    return localStorage.getItem("skibeen.ml3dfar") === "1";
+  } catch (e) {
+    return false;
+  }
+};
+const m3mIn = () => (m3mFar() ? 7.5 : M3M_IN),
+  m3mOut = () => (m3mFar() ? 7 : M3M_OUT);
 /* telefon i sieć dadzą radę; inaczej przycisk otwiera dawne okno 3D */
 function m3mCan() {
   const net = navigator.connection || {};
@@ -44,7 +54,7 @@ function m3mChip() {
   b.title = mine ? t : "";
   b.setAttribute("aria-label", t);
   if (!mine) return false;
-  b.hidden = !on && ML.getZoom() < M3M_IN;
+  b.hidden = !on && ML.getZoom() < m3mIn();
   b.onclick = m3m;
   return true;
 }
@@ -371,7 +381,8 @@ function m3mFlat(map) {
 }
 /* w 3D styl nie zmienia się od zoomu; za dalekie oddalenie kończy 3D (wołane z mlDet po każdym ruchu). true = mlDet nic nie robi */
 function m3mHold() {
-  if (m3m.on && !m3m.park && ML.getZoom() < M3M_OUT) m3mOff();
+  if (m3m.on && !m3m.park && ML.getZoom() < m3mOut()) m3mOff();
+  if (m3mFar() && !mlDet.on) return false; // wejście z daleka: przy zbliżeniu styl ma prawo zmienić się na szczegółowy
   return !!(m3m.on || m3m.out);
 }
 /* karta na cały ekran albo okno 3D ma własną mapę z terenem: ta pod spodem oddaje swój (pochylenie zostaje), a po powrocie znów go bierze.

@@ -74,6 +74,7 @@ const SETFIND = [
   ["#spseg", "Widok ośrodka (zima)", "skipass karnet"],
   ["#dayopen", "W czasie wyjazdu zaczynaj od planu dnia", "start plan dzień"],
   ["#sx-map", "Mapa", "interaktywna klasyczna kontury"],
+  ["#far3d", "3D z dalsza (próba)", "góry mapa 3d oddalenie"],
   ["#uname", "Nazwa użytkownika", "nick konto login hasło"],
   ["#upriv", "Konto prywatne", "prywatność obserwujący"],
   ["#lgopen", "Zaloguj się", "konto hasło"],

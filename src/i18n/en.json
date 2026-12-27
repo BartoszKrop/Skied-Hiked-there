@@ -2653,4 +2653,6 @@
 "Trasa w aplikacji":"Route in the app",
 "Zmień trasę":"Change route",
 "Sugerowana":"Suggested",
-"Usuń trasę z wyjazdu":"Remove route from trip"}
+"Usuń trasę z wyjazdu":"Remove route from trip",
+"3D z dalsza (próba)":"3D from farther away (trial)",
+"Przycisk 3D pojawia się już przy większym oddaleniu. Na słabszym telefonie mapa może się przycinać.":"The 3D button appears when you are zoomed out further. On a weaker phone the map may stutter."}
