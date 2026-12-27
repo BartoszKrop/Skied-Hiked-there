@@ -572,7 +572,7 @@ async function mlDetailStyle() {
     type: "hillshade",
     source: "dem",
     paint: {
-      "hillshade-exaggeration": MODE === "w" && document.body.classList.contains("light") ? 0.55 : 0.35,
+      "hillshade-exaggeration": MODE === "w" && document.body.classList.contains("light") ? 0.55 : 0.47,
       "hillshade-shadow-color": "rgba(60,50,35,.5)",
       "hillshade-accent-color": "rgba(0,0,0,0)"
     }

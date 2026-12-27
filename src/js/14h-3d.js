@@ -125,9 +125,9 @@ const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granic
       las: ["#b9c290", 0.8],
       skala: ["#d9c7a6", 0.5],
       lod: ["#fffdf7", 0.9],
-      cien: ["#6b4c2b", 0.46],
+      cien: ["#6b4c2b", 0.54],
       blask: ["#fff9e6", 0.45],
-      rzezba: 0.5,
+      rzezba: 0.6,
       brzeg: 0.05
     },
     sd: {
@@ -138,7 +138,7 @@ const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granic
       lod: ["#8c8069", 0.65],
       cien: ["#050302", 0.62],
       blask: ["#cfa673", 0.24],
-      rzezba: 0.5,
+      rzezba: 0.6,
       brzeg: 0.05
     },
     wl: {
@@ -146,7 +146,7 @@ const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granic
       wys: ["#e6edf4", "#e9eff6", "#ecf2f8", "#eff4f9", "#f1f5fa", "#f2f6fa"],
       cien: ["#89a2c4", 0.55],
       blask: ["#ffffff", 0.55],
-      rzezba: 0.5,
+      rzezba: 0.6,
       brzeg: 0.03
     },
     wd: {
@@ -154,7 +154,7 @@ const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granic
       wys: ["#15233a", "#18273f", "#1b2c46", "#20324d", "#243854", "#273c5a"],
       cien: ["#060b15", 0.72],
       blask: ["#8fb0dc", 0.26],
-      rzezba: 0.5,
+      rzezba: 0.6,
       brzeg: 0.05
     }
   },

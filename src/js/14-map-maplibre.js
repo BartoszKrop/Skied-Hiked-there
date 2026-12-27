@@ -176,7 +176,7 @@ async function mlStyle() {
             11,
             light && !sum ? 0.7 : 0.5,
             13.5,
-            light && !sum ? 0.45 : 0.35
+            light && !sum ? 0.5 : 0.48
           ],
           "hillshade-shadow-color": C.sh,
           "hillshade-highlight-color": C.hi,
