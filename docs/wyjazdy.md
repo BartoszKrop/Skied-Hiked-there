@@ -37,6 +37,7 @@
 - W otwartym wyjeździe nie ma plusa w rogu; w Kosztach na dole jest pasek `.tkbar`: „Wydatek” i „Do kupienia”.
 - Notatka wyjazdu (`#tnoteb`) stoi nad dniami; panel celu latem ma „Trasa w Mapy.com” (`mapyTo`, meta gotowa, start wybiera się tam).
 - **Szybkie wyjście** (`outQuick`): „Kto ze mną?” na stronie ośrodka i szczytu, dzień + wolne miejsca; pełny formularz pod „Godzina, zbiórka i opis”. Baza zna tylko dołączanie od razu albo po zgodzie, nie „tylko znajomi”.
+- **Pakowanie – zestawy**: pod listą „Dodaj zestaw” (`16i`): grupy z `PACK_GR` (litera przy rzeczy w `PACK_PRESETS`), „+ N” dodaje brakujące (z „Cofnij”), nazwa grupy rozwija pojedyncze. Rzecz usuwa się przesunięciem (`swipeRows`, ten sam `.swr` co koszty).
 - **Puste ekrany**: `outEmpty` (przykładowe tabliczki z napisem „przykład”), Pakowanie zaczyna od gotowych list.
 - **Zamiana dni wg pogody** (`tripSwapTip`, `tripSwapDays` w `16c`, wiersz `.tswap` w `16b`): tylko lato, dni od dziś do 7 naprzód, prawdziwa prognoza (próg jak w `tripWx`); zły dzień ma trudniejszy szlak niż dobry, a miejsca dzieli do 40 km. Bez dni z publicznym wyjściem. „Zamień dni” wymienia cele i notatki, z „Cofnij”.
 - **Zakończenie wspólnego wyjazdu**: `closed`, `fv`, `finBy` są w `shData`/`shNorm`. Zapis (`saveSharedSoon`) najpierw czyta wiersz i scala trójstronnie (`tripMerge` → `merge3`), potem zapisuje tylko przy niezmienionym `updated_at`. Komplet zgód po scaleniu zamyka wyjazd (`tripAgree`).

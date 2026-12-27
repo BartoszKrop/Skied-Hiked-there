@@ -1,5 +1,6 @@
 /* === Plany → Pakowanie: listy, szablony i otwarta lista (dane w PACKS, gotowe zestawy PACK_PRESETS w 16-trips) === */
 let PKNEW = false; // rozwinięty wybór „Nowa lista”
+const PKOPEN = new Set(); // rozwinięte zestawy w „Dodaj zestaw”
 const PACK_ORDER = () => (MODE === "w" ? ["ski", "zima", "lato"] : ["lato", "zima", "ski"]);
 const packN = n => `${n} ${tr(plur(n, "rzecz", "rzeczy", "rzeczy"))}`;
 const packBar = (k, n) => `<div class="bar"><i class="${n && k === n ? "full" : ""}" style="width:${n ? (100 * k) / n : 0}%"></i></div>`;
@@ -94,7 +95,14 @@ function packOne(box, p) {
   p.items = p.items || [];
   const n = p.items.length,
     k = p.items.filter(i => i.ok).length,
-    sug = packDef(p.kind || p.mode).filter(d => !p.items.some(x => x.n === d)),
+    pre = PACK_PRESETS[PACK_KIND(p.kind || p.mode)],
+    has = new Set(p.items.map(x => x.n)),
+    sets = Object.entries(PACK_GR)
+      .map(([g, name]) => {
+        const all = pre.items.filter(d => pre.gr[d] === g);
+        return { g, name, all, miss: all.filter(d => !has.has(d)) };
+      })
+      .filter(z => z.all.length),
     save = () => {
       scheduleSave();
       renderPacks();
@@ -104,13 +112,21 @@ function packOne(box, p) {
     <div class="pkl">${p.items
       .map(
         x =>
-          `<div class="kzi">${p.tpl ? `<span class="kzm"><b>${esc(x.n)}</b></span>` : `<label class="kzm"><input type="checkbox" class="tsk" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""}><span><b>${esc(x.n)}</b></span></label>`}<button type="button" class="pic pkdl" data-id="${esc(x.id)}" aria-label="Usuń" title="Usuń">${IC.trash}</button></div>`
+          `<div class="swr"><div class="swa"><button type="button" class="swb bad pkdl" data-id="${esc(x.id)}">Usuń</button></div><div class="kzi swc">${p.tpl ? `<span class="kzm"><b>${esc(x.n)}</b></span>` : `<label class="kzm"><input type="checkbox" class="tsk" data-id="${esc(x.id)}" ${x.ok ? "checked" : ""}><span><b>${esc(x.n)}</b></span></label>`}</div></div>`
       )
       .join(
         ""
-      )}<div class="kzn"><input id="pkn" class="lin" maxlength="60" placeholder="Dodaj rzecz" aria-label="Dodaj rzecz"><button type="button" class="btn" id="pkadd">Dodaj</button></div>${
-      sug.length ? `<div class="pksg">${sug.map(d => `<button type="button" class="btn sm" data-n="${esc(d)}">+ ${esc(d)}</button>`).join("")}</div>` : ""
-    }</div>
+      )}<div class="kzn"><input id="pkn" class="lin" maxlength="60" placeholder="Dodaj rzecz" aria-label="Dodaj rzecz"><button type="button" class="btn" id="pkadd">Dodaj</button></div></div>
+    <div class="pkset"><h4>${tr("Dodaj zestaw")}</h4>${sets
+      .map(
+        z =>
+          `<div class="pks"><button type="button" class="pksn" data-g="${z.g}" aria-expanded="${PKOPEN.has(z.g)}"${z.miss.length ? "" : " disabled"}><b>${tr(z.name)}</b><small>${z.miss.length ? z.miss.map(d => esc(tr(d))).join(", ") : tr("wszystko na liście")}</small></button>${z.miss.length ? `<button type="button" class="btn pksa" data-g="${z.g}" aria-label="${tr("Dodaj zestaw")}: ${tr(z.name)}">+ ${z.miss.length}</button>` : `<span class="pksk">${IC.check}</span>`}</div>${
+            PKOPEN.has(z.g) && z.miss.length
+              ? `<div class="pksg">${z.miss.map(d => `<button type="button" class="btn sm" data-n="${esc(d)}">+ ${esc(d)}</button>`).join("")}</div>`
+              : ""
+          }`
+      )
+      .join("")}</div>
     ${p.tpl ? '<button type="button" class="btn pri" id="pkuse">＋ Nowa lista z tego szablonu</button>' : ""}
     <div class="acl">${p.tpl ? "" : `<button type="button" class="aci" id="pkreset"${k ? "" : " disabled"}>${IC.ref}<span>Odznacz wszystko</span></button><button type="button" class="aci" id="pktpls"${n ? "" : " disabled"}>${IC.list}<span>Zapisz jako szablon</span></button>`}<button type="button" class="aci bad" id="pkdel">${IC.trash}<span>${p.tpl ? "Usuń szablon" : "Usuń listę"}</span></button></div>`;
   const back = () => {
@@ -136,6 +152,31 @@ function packOne(box, p) {
     if (e.key === "Enter") add(e.target.value, true);
   };
   box.querySelectorAll(".pksg button").forEach(b => (b.onclick = () => add(b.dataset.n)));
+  box.querySelectorAll(".pksn").forEach(
+    b =>
+      (b.onclick = () => {
+        PKOPEN.has(b.dataset.g) ? PKOPEN.delete(b.dataset.g) : PKOPEN.add(b.dataset.g);
+        renderPacks();
+      })
+  );
+  box.querySelectorAll(".pksa").forEach(
+    b =>
+      (b.onclick = () => {
+        const z = sets.find(x => x.g === b.dataset.g),
+          ids = new Set();
+        z.miss.forEach(n => {
+          const id = newTripId();
+          ids.add(id);
+          p.items.push({ id, n, ok: false });
+        });
+        save();
+        toastUndo(tr("Dodano") + ": " + tr(z.name), () => {
+          p.items = p.items.filter(x => !ids.has(x.id));
+          save();
+        });
+      })
+  );
+  swipeRows(box);
   box.querySelectorAll(".tsk").forEach(
     b =>
       (b.onchange = () => {

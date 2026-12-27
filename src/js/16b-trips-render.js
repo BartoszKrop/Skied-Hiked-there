@@ -823,75 +823,7 @@ function renderTrips() {
         rr();
       })
   );
-  box.querySelectorAll(".swc").forEach(el => {
-    const W = 150,
-      ac = el.previousElementSibling;
-    let x0 = 0,
-      y0 = 0,
-      dx = 0,
-      on = false,
-      drag = false,
-      open = false,
-      ld = 0;
-    el.onpointerdown = e => {
-      x0 = e.clientX;
-      y0 = e.clientY;
-      dx = 0;
-      drag = false;
-      on = true;
-    };
-    el.onpointermove = e => {
-      if (!on) return;
-      const ax = e.clientX - x0,
-        ay = e.clientY - y0;
-      if (!drag) {
-        if (Math.abs(ax) > 10 && Math.abs(ax) > Math.abs(ay) * 1.5) {
-          drag = true;
-          try {
-            el.setPointerCapture(e.pointerId);
-          } catch (x) {}
-          el.style.transition = "none";
-        } else {
-          if (Math.abs(ay) > 10) on = false;
-          return;
-        }
-      }
-      dx = Math.max(-W, Math.min(0, (open ? -W : 0) + ax));
-      el.style.transform = "translateX(" + dx + "px)";
-      if (ac) ac.style.opacity = Math.min(1, -dx / 50);
-    };
-    const end = () => {
-      if (!on) return;
-      on = false;
-      if (!drag) return;
-      drag = false;
-      ld = Date.now();
-      el.style.transition = "";
-      open = dx < -W / 2;
-      el.style.transform = open ? "translateX(" + -W + "px)" : "";
-      if (ac) ac.style.opacity = open ? 1 : 0;
-    };
-    el.onpointerup = end;
-    el.onpointercancel = end;
-    el.addEventListener(
-      "click",
-      e => {
-        if (Date.now() - ld < 400) {
-          e.stopPropagation();
-          e.preventDefault();
-          return;
-        }
-        if (open) {
-          open = false;
-          el.style.transform = "";
-          if (ac) ac.style.opacity = 0;
-          e.stopPropagation();
-          e.preventDefault();
-        }
-      },
-      true
-    );
-  });
+  swipeRows(box);
   box.querySelectorAll(".kzx[data-ex]").forEach(el =>
     el.addEventListener("click", e => {
       if (e.target.closest("button:not(.kzm),a,select,input")) return;
@@ -1087,5 +1019,79 @@ function renderTrips() {
       }
     }
     el.innerHTML = fmt(w) + note;
+  });
+}
+
+/* wiersze .swr: przesunięcie w lewo odsłania przyciski pod spodem (koszty, pakowanie) */
+function swipeRows(box) {
+  box.querySelectorAll(".swc").forEach(el => {
+    const ac = el.previousElementSibling;
+    let W = 150,
+      x0 = 0,
+      y0 = 0,
+      dx = 0,
+      on = false,
+      drag = false,
+      open = false,
+      ld = 0;
+    el.onpointerdown = e => {
+      W = ac?.offsetWidth || 150;
+      x0 = e.clientX;
+      y0 = e.clientY;
+      dx = 0;
+      drag = false;
+      on = true;
+    };
+    el.onpointermove = e => {
+      if (!on) return;
+      const ax = e.clientX - x0,
+        ay = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(ax) > 10 && Math.abs(ax) > Math.abs(ay) * 1.5) {
+          drag = true;
+          try {
+            el.setPointerCapture(e.pointerId);
+          } catch (x) {}
+          el.style.transition = "none";
+        } else {
+          if (Math.abs(ay) > 10) on = false;
+          return;
+        }
+      }
+      dx = Math.max(-W, Math.min(0, (open ? -W : 0) + ax));
+      el.style.transform = "translateX(" + dx + "px)";
+      if (ac) ac.style.opacity = Math.min(1, -dx / 50);
+    };
+    const end = () => {
+      if (!on) return;
+      on = false;
+      if (!drag) return;
+      drag = false;
+      ld = Date.now();
+      el.style.transition = "";
+      open = dx < -W / 2;
+      el.style.transform = open ? "translateX(" + -W + "px)" : "";
+      if (ac) ac.style.opacity = open ? 1 : 0;
+    };
+    el.onpointerup = end;
+    el.onpointercancel = end;
+    el.addEventListener(
+      "click",
+      e => {
+        if (Date.now() - ld < 400) {
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
+        if (open) {
+          open = false;
+          el.style.transform = "";
+          if (ac) ac.style.opacity = 0;
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      },
+      true
+    );
   });
 }

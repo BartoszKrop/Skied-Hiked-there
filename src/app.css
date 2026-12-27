@@ -2378,3 +2378,7 @@ body.summer #msnow{display:none}
 .lreg{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass)}.lreg>span{flex:1;min-width:0}.lreg b{display:block}.lreg small{color:var(--mute);font-size:var(--t13)}.lreg .btn{gap:6px;display:flex;align-items:center}.lreg .ic{width:16px;height:16px}
 .empty .near{margin-top:12px}.empty .near>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .lmore{height:1px}
+.pkl>.swr{margin:0;border-radius:0;border-top:1px solid var(--line)}.pkl>.swr:first-child{border-top:0}.pkl .swc{background:var(--bg);border:0}.pkl .swa{width:96px}.pkl .kzm{flex:1;min-width:0}
+.pkset{margin-top:18px}.pkset h4{margin:0 0 4px;font-size:var(--t17)}.pks{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}.pks:first-of-type{border-top:0}
+.pksn{flex:1;min-width:0;min-height:50px;text-align:left;border:0;background:none;color:var(--text);padding:6px 0;cursor:pointer;font:inherit}.pksn b{display:block}.pksn small{display:block;color:var(--mute);font-size:var(--t13);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pksn[aria-expanded=true] small{white-space:normal}.pksn:disabled{cursor:default}
+.pksa{flex:none;min-width:60px;min-height:var(--gb)}.pksk{flex:none;width:60px;display:grid;place-items:center;color:var(--accent)}.pksk .ic{width:20px;height:20px}.pkset .pksg{margin:0 0 10px}
