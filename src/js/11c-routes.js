@@ -531,7 +531,7 @@ function rtView(r, id, o) {
 <button type="button" class="rtsum" id="rtsum" aria-expanded="false"><b>${rtCnt(pl.length)}</b><small>${esc(r.n)}${nDone ? " · " + nDone + " " + tr("byłem") : ""} ${IC.chev}</small></button>
 <div class="rtlw" id="rtlw" hidden>${rtRows(r, K)}</div>
 ${rtActs(npt, r, t, save ? `<button type="button" class="btn pri" id="rtsave2">${tr("Zapisz trasę")}</button>` : mapy("btn pri"))}
-<div class="rtvb2"><button type="button" class="btn" id="rtwalk" hidden>${IC.foot}${tr("Przejdź trasę")}</button><button type="button" class="btn" id="rtlive" hidden>${IC.pin}${tr("Jestem na trasie")}</button>${save ? mapy("btn") : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">${tr("Widok 3D")}</button>` : ""}${o.draft ? "" : `${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">${IC.more}</button>`}</div>
+<div class="rtvb2"><button type="button" class="btn" id="rtwalk" hidden>${IC.foot}${tr("Przejdź trasę")}</button><button type="button" class="btn" id="rtlive" hidden>${IC.pin}${tr("Jestem na trasie")}</button>${save ? mapy("btn") : ""}${window.WebGL2RenderingContext ? `<button type="button" class="btn" id="rt3d" aria-label="${tr("Zobacz trasę w 3D")}">3D</button>` : ""}${o.draft ? "" : `<button type="button" class="btn" id="rtoff" hidden></button>${url && navigator.share ? `<button type="button" class="btn" id="rtsend">${tr("Wyślij")}</button>` : ""}<button type="button" class="btn rtvmore" id="rtmore" aria-label="Więcej">${IC.more}</button>`}</div>
 <div class="rtlinks rtvlinks" hidden><button type="button" id="rted">Edytuj</button><button type="button" id="rtrm">Usuń</button></div></div></div>`;
   $("rtcx").onclick = o.back || (o.map ? closeAccount : rtDone); // o.back: trasa układana w oknie 3D wraca do niego
   const keep = o.map || o.back ? { map: o.map, back: o.back } : null;
@@ -563,6 +563,7 @@ ${rtActs(npt, r, t, save ? `<button type="button" class="btn pri" id="rtsave2">$
   );
   const walk = o.walk;
   delete o.walk;
+  if (!o.draft) offRoute(r, t);
   wkBtn(r, t, st => rtView(r, id, st ? { ...o, walk: st } : o), walk);
   const go = $("rtwas"),
     pb = $("rtplan"),

@@ -121,24 +121,24 @@ const M3_PROGI = [0.45, 0.77, 1, 1.16, 1.32, 1.61], // ułamki wysokości granic
   M3_PAL = {
     sl: {
       tlo: "#f1e7d2",
-      wys: ["#ece5c6", "#d5d7a9", "#dedaab", "#ecdcb4", "#e4d5b8", "#ebe2d2"],
+      wys: ["#efe6cd", "#e4dfbc", "#e8dfbc", "#ecdebd", "#e6d9bf", "#ebe2d2"],
       las: ["#b9c290", 0.8],
       skala: ["#d9c7a6", 0.5],
       lod: ["#fffdf7", 0.9],
-      cien: ["#6b4c2b", 0.6],
-      blask: ["#fff9e6", 0.62],
-      rzezba: 0.62,
+      cien: ["#6b4c2b", 0.46],
+      blask: ["#fff9e6", 0.45],
+      rzezba: 0.5,
       brzeg: 0.05
     },
     sd: {
       tlo: "#18130d",
-      wys: ["#1f1a10", "#252311", "#2c2715", "#362c1a", "#40352a", "#524739"],
+      wys: ["#1f1a10", "#262112", "#2d2616", "#362c1c", "#40352a", "#4c4235"],
       las: ["#292e17", 0.85],
       skala: ["#4b4034", 0.55],
       lod: ["#8c8069", 0.65],
-      cien: ["#050302", 0.8],
-      blask: ["#cfa673", 0.3],
-      rzezba: 0.62,
+      cien: ["#050302", 0.62],
+      blask: ["#cfa673", 0.24],
+      rzezba: 0.5,
       brzeg: 0.05
     },
     wl: {
@@ -184,7 +184,8 @@ function m3Kolor(y, light, W) {
 }
 /* styl z terenem: okno „3D” i mapa u góry huba */
 function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("light"), W = MODE === "w") {
-  st.layers = st.layers.filter(l => l.type !== "fill-extrusion");
+  /* łąki, parki i zabudowa to setki poszarpanych plam: w 3D zbędne i drogie, zostaje kolor od wysokości, woda i drogi */
+  st.layers = st.layers.filter(l => l.type !== "fill-extrusion" && !(l.type === "fill" && /^(landcover|landuse|park|building)$/.test(l["source-layer"] || "")));
   /* osobne źródło: cieniowanie i teren mają inną gęstość kafelków */
   st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
   /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */

@@ -259,6 +259,15 @@ function naHint(bear) {
       : d < 450
         ? { ic: wkArrow(turn.w), t: `${tr("Za")} ${naDist(d)} ${tr(wkSay(turn.w)).toLocaleLowerCase(LOC())}`, s: line(turn.c) + to }
         : { ic: wkArrow(0), t: tr("Prosto"), s: line(w.V[w.at(m).i].c) + to };
+  /* łańcuchy: uprzedzenie 300 m wcześniej i na miejscu; bliski zakręt ma pierwszeństwo */
+  const c = d < 60 ? null : w.hard.find(([a, b]) => m > a - 300 && m < b);
+  if (c && NA.st !== "bad")
+    return {
+      ic: IC.warn,
+      t: m < c[0] - 15 ? `${tr("Za")} ${naDist(c[0] - m)} ${tr("Łańcuchy").toLocaleLowerCase(LOC())}` : tr("Łańcuchy"),
+      s: tr("Tu trzeba uważać") + to,
+      warn: 1
+    };
   if (NA.st === "bad") return { ...h, s: `${tr("Słaby GPS, miejsce z")} ${naHour(NA.seen)}`, warn: 1 };
   return h;
 }

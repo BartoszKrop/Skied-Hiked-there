@@ -123,9 +123,10 @@ function m3fTex(ctx, px, fmt, base, data, wrap) {
   set(gl.TEXTURE_WRAP_T, wrap || gl.CLAMP_TO_EDGE);
   return x;
 }
-/* las, skała i lodowiec, tylko latem i z bliska: osobne źródło z tymi samymi kafelkami, więc przy wejściu w 3D podkład nie wczytuje się od nowa.
+/* lasy, skały i lodowce (m3las: "wood", m3skala: "rock", m3lod: "ice") są wyłączone: poszarpane plamy i drugi komplet kafelków do wczytania,
+   a mapa ma być spokojna i płynna (decyzja właściciela). Gdyby wróciły: osobne źródło z tymi samymi kafelkami, więc przy wejściu w 3D podkład nie wczytuje się od nowa.
    Trafiają wyłącznie do tekstury M, kolor nadaje shader */
-const M3F_LAS = { m3las: "wood", m3skala: "rock", m3lod: "ice" };
+const M3F_LAS = {};
 const m3fWarstwy = () =>
   MODE === "w"
     ? []
@@ -471,7 +472,7 @@ function m3fMaluj(map, F) {
       F.mal = (F.mal || 0) + 1;
     },
     M = Object.keys(M3F_LAS)
-      .map((id, i) => [st._layers[id], [i === 0, i === 1, false, i === 2]])
+      .map(id => [st._layers[id], [id === "m3las", id === "m3skala", false, id === "m3lod"]])
       .concat([[F.hs, [false, false, true, false]]])
       .filter(x => x[0]);
   F.swoje = true;

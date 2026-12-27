@@ -58,7 +58,7 @@ Zima: w ośrodku jest „Dopisz dzisiejszy dzień” w panelu „Gdzie jestem”
 Bez trasy, na mapie. Do sprawdzenia w terenie: czy 60 m i 6 s to dobre liczby na szczycie, przy jeziorze i w lesie. Duże jezioro ma jeden punkt, więc brzeg bywa dalej niż 60 m: wtedy dla jezior większy promień.
 
 ### 2. „Jestem na trasie” (na stronie, bez tła): działa od 27.12
-Zostało: zapis mapy i szlaków jednej trasy na brak zasięgu, wejście z okna 3D, dnia wyjazdu i strony celu, okno `rtWent` na końcu, pytanie o kierunek, gdy dwa miejsca pasują, i sprawdzenie w górach.
+Zapis jednej trasy na brak zasięgu działa (`offRoute` w `16n`, przycisk „Bez zasięgu”), uprzedzenie o łańcuchach 300 m wcześniej też. Zostało: wejście z okna 3D, dnia wyjazdu i strony celu, okno `rtWent` na końcu, pytanie o kierunek, gdy dwa miejsca pasują, i sprawdzenie w górach.
 Zerkasz na telefon, więc tło nie jest potrzebne.
 - Wejście: przycisk w widoku trasy i w oknie 3D, obok „Przejdź trasę”. Ten sam panel co w filmie, zamiast ludzika moja kropka.
 - Pokazuje: następny zakręt i odległość („za 200 m w lewo, zielony szlak”), następny punkt, ile zostało km, podejścia i czasu, profil z miejscem, w którym jestem. Droga za mną gruba, reszta cienka.
@@ -133,7 +133,7 @@ Zerknięcie po odblokowaniu telefonu ma od razu pokazać ten ekran w tym samym m
 - `naPlan` = `wkPlan` bez części filmowej. `naAt(plan, pozycja, ostatnie)` → `{ m, bok, pewne }`: miejsce na linii w metrach, odległość od niej i czy odczyt jest wiarygodny. Czysta funkcja, łatwa do sprawdzenia.
 - Stan trwającego wyjścia w `localStorage` (`skibeen.wt`: trasa, start, ostatnie miejsce, minięte punkty), żeby przeżył zamknięcie aplikacji. Ślad (etap 4) w IndexedDB.
 - Położenie z jednego źródła: `meWatch` (`16l`), bez drugiego nasłuchu. GPS stoi, gdy ekran jest niewidoczny.
-- Kolory i kamera z `14m`, w 3D te same zasady płynności (linia na terenie co ok. 1,6 s).
+- Kolory i kamera z `14m`, w 3D te same zasady płynności (linia na terenie co ok. 3,2 s).
 - Flaga jak przy 3D: `NAV_ON` w kodzie i `?nav=1` na próbę. Cofnięcie = jedna wartość.
 - Test bez gór: `naAt` karmione zapisanymi odczytami i sztucznym śladem z błędem 5, 20 i 60 m, na trasie z zakosami, na pętli i na drodze tam i z powrotem.
 
@@ -152,4 +152,4 @@ Zerknięcie po odblokowaniu telefonu ma od razu pokazać ten ekran w tym samym m
 3. Czy blokada wygaszania działa na iPhonie właściciela z ekranu początkowego.
 4. Czy dopasowanie do linii nie gubi się na zygzakach i na drodze tam i z powrotem. Można to testować bez gór: puścić zapisany ślad jak film.
 
-**Następny krok:** spacer z „Jestem na trasie” i poprawienie liczb (60 m, 6 s, 50 m), potem trasa zapisana na brak zasięgu.
+**Następny krok:** spacer z „Jestem na trasie” i poprawienie liczb (60 m, 6 s, 50 m).

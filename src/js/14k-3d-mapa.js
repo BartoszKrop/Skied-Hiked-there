@@ -97,25 +97,14 @@ const m3mDem = dem => ({ ...dem, tileSize: 256, maxzoom: 12 }); // jak w m3Style
 const M3M_KRYT = ["m3hm", "m3las", "m3skala", "m3lod"];
 function m3mKryt(y, v) {
   const light = document.body.classList.contains("light"),
-    W = MODE === "w",
-    P = m3Pal(light, W),
-    f = (id, k, [c, o]) => ({
-      id,
-      type: "fill",
-      source: "omt",
-      "source-layer": "landcover",
-      minzoom: 11, // z daleka dziesiątki tysięcy kształtów przycinały telefon, tam wystarcza kolor od wysokości
-      filter: ["==", ["get", "class"], k],
-      paint: { "fill-color": c, "fill-opacity": o * v, "fill-opacity-transition": { duration: 0 }, "fill-antialias": false }
-    });
+    W = MODE === "w";
   return [
     {
       id: "m3hm",
       type: "color-relief",
       source: "dem3",
       paint: { "color-relief-opacity": v, "color-relief-opacity-transition": { duration: 0 }, "color-relief-color": m3Kolor(y, light, W) }
-    },
-    ...(W ? [] : [f("m3las", "wood", P.las), f("m3skala", "rock", P.skala), f("m3lod", "ice", P.lod)])
+    }
   ];
 }
 const m3mCien = () => {

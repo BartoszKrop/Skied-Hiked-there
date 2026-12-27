@@ -149,7 +149,14 @@ async function wkPlan(r, p) {
   T.forEach(q => (q.t = toT(q.d)));
   marks.forEach(q => (q.t = toT(q.d)));
   const net = { type: "FeatureCollection", features: (await Promise.all(l.id.split(",").map(tnCell))).flat() };
-  return { r, p, key, net, V, len, at, at2, marks, T, sec, toM, toT, tot };
+  /* odcinki z łańcuchami w metrach linii filmu; dłuższe przerwy sklejone, żeby ostrzeżenie nie migało */
+  const hard = ((RTE.chain.get(key) || { R: [] }).R || []).reduce((L, [a, b]) => {
+    const z = L[L.length - 1];
+    if (z && a * k - z[1] < 250) z[1] = b * k;
+    else L.push([a * k, b * k]);
+    return L;
+  }, []);
+  return { r, p, key, net, hard, V, len, at, at2, marks, T, sec, toM, toT, tot };
 }
 /* 3D na start tylko tam, gdzie telefon i sieć to udźwigną */
 const wk3ok = () => {
@@ -234,9 +241,7 @@ function wk3(r, t, map, ok, api, st, back) {
     })
     .catch(() => {});
 }
-const WK_MAN =
-    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="17" cy="6.500" r="3"/><path class="p" d="M13.500 11.500 10 12.500v6l3 .8"/><path d="M16 11.500 14.500 19"/><path class="a" d="m16 13 4 3 3-.5"/><path class="k" d="M23 13.500 24.500 27"/><g class="n1"><path d="m14.500 19 3.500 3.500V28"/></g><g class="n2"><path d="M14.500 19 13 23.500 9.500 27"/></g></svg>',
-  WK_IC = { play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', stop: '<path d="M9 5.500v13M15 5.500v13"/>' },
+const WK_IC = { play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', stop: '<path d="M9 5.500v13M15 5.500v13"/>' },
   wkIc = p => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 /* strzałka skrętu: ta sama kreska obrócona o kąt zakrętu */
 const wkArrow = w => {
@@ -281,7 +286,8 @@ function wkOpen(w, o) {
     hh = m => (m < 60 ? `${m} <i>min</i>` : m % 60 === 0 && m === w.tot ? `${m / 60} <i>h</i>` : `${Math.floor(m / 60)} <i>h</i> ${m % 60} <i>min</i>`),
     name = k => rtShort(rtFind(w.r, k));
   pane.className = "wkp";
-  pane.innerHTML = `<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div><button type="button" class="wkx" aria-label="${tr("Zakończ")}">${IC.x || "✕"}</button></div>
+  pane.innerHTML = `<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div>${live ? "" : `<button type="button" class="wkfb" aria-expanded="false" aria-label="${tr("Kto idzie po mapie")}"></button>`}<button type="button" class="wkx" aria-label="${tr("Zakończ")}">${IC.x || "✕"}</button></div>
+${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po mapie")}" hidden></div>`}
 <div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr("długość")}</small></span><span><b data-w="e"></b><small>${tr("wysokość")}</small></span></div>
 <div class="wkpr" ${live ? 'role="img"' : 'role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"'} aria-label="${tr("Miejsce na trasie")}"></div>
 <div class="wkb"><button type="button" class="btn" data-a="x"></button><button type="button" class="btn pri" data-a="p"></button><button type="button" class="btn" data-a="c" hidden>${IC.pin}${tr("Śledź")}</button>${(m3 ? o.flat : o.solid) ? `<button type="button" class="btn" data-a="m" aria-label="${tr(m3 ? "Widok z góry" : "Widok 3D")}">${m3 ? "2D" : "3D"}</button>` : ""}</div>
@@ -311,7 +317,7 @@ function wkOpen(w, o) {
       const e = typeof k === "string" ? pane.querySelector(k) : k;
       if (e._h !== h) e.innerHTML = e._h = h;
     };
-  bar.innerHTML = svg("all") + svg("don") + "<i></i>";
+  bar.innerHTML = svg("all") + svg("don") + rtHardBars(w.hard, w.len) + "<i></i>";
   card.classList.add("walk");
   card.append(pane);
   box.wk = true; // rtMap: bez układania nazw w każdej klatce
@@ -329,7 +335,22 @@ function wkOpen(w, o) {
     return L;
   };
   /* zwykłe szlaki i narysowana z góry trasa ustępują: w tle zostaje sama cienka sieć */
-  const hide = ["rl-o", "rl-c", "rl-l", "tc", "tr"].filter(id => map.getLayer(id)),
+  const hide = ["rl-o", "rl-h", "rl-c", "rl-l", "tc", "tr"]
+      .filter(id => map.getLayer(id))
+      /* nazwy ścieżek, strumieni i POI: przy jadącej kamerze układałyby się od nowa w każdej klatce */
+      .concat(
+        live
+          ? []
+          : map
+              .getStyle()
+              .layers.filter(
+                l =>
+                  l.type === "symbol" &&
+                  /^(transportation_name|waterway|poi|housenumber|aeroway|aerodrome_label)$/.test(l["source-layer"] || "") &&
+                  (l.layout || {}).visibility !== "none"
+              )
+              .map(l => l.id)
+      ),
     under = m3 ? pmTop(map) : undefined;
   hide.forEach(id => map.setLayoutProperty(id, "visibility", "none"));
   map.addSource("wkn", { type: "geojson", tolerance: 0.6, data: w.net });
@@ -350,6 +371,31 @@ function wkOpen(w, o) {
     data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: w.V.map(v => v.ll) } }
   });
   const wd = k => ["interpolate", ["linear"], ["zoom"], 9, 5 * k, 13, 7 * k, 16, 10 * k];
+  /* czerwony brzeg na łańcuchach, też dopiero za wędrowcem (trójkąt i czerwony pas na profilu ostrzegają wcześniej) */
+  const HU = w.hard.map(q => q.map(m => w.at(m).u)),
+    gradH = u => {
+      const L = ["step", ["line-progress"], "rgba(0,0,0,0)"];
+      let p = 0;
+      HU.forEach(([a, b]) => {
+        const z = Math.min(b, u);
+        if (a >= z) return;
+        a = Math.max(a, p + 1e-6);
+        if (z - a < 1e-6) return;
+        L.push(a, "#e3241f", (p = z), "rgba(0,0,0,0)");
+      });
+      return L.length > 3 ? L : [...L, 1, "rgba(0,0,0,0)"];
+    };
+  if (HU.length)
+    map.addLayer(
+      {
+        id: "wk-h",
+        type: "line",
+        source: "wk",
+        layout: { "line-cap": "butt", "line-join": "round" },
+        paint: { "line-width": wd(2.6), "line-gradient": gradH(0) }
+      },
+      under
+    );
   [
     ["wk-c", wd(1.7), 1],
     ["wk-l", wd(1), 0]
@@ -359,7 +405,7 @@ function wkOpen(w, o) {
       under
     )
   );
-  /* w 3D każda zmiana linii maluje od nowa tekstury całego terenu. Dlatego teren dostaje ją co ok. 1,6 s, a świeży kawałek za wędrowcem
+  /* w 3D każda zmiana linii maluje od nowa tekstury całego terenu. Dlatego teren dostaje ją co ok. 3,2 s, a świeży kawałek za wędrowcem
      rysuje lekkie SVG nad mapą; potem kawałek znika, bo jest już na terenie */
   let tail = null,
     from = 0, // skąd rysuje SVG (m)
@@ -402,7 +448,12 @@ function wkOpen(w, o) {
     };
   const man = document.createElement("div");
   man.className = "wkm";
-  man.innerHTML = live ? "<i></i>" : `<span>${WK_MAN}</span>`;
+  man.innerHTML = live ? "<i></i>" : "<span></span>";
+  const face = id => {
+    man.firstChild.className = id;
+    man.firstChild.innerHTML = wkfSvg(id);
+  };
+  if (!live) (face(wkfId()), wkfBind(pane, face));
   if (live) man.classList.add("me");
   const mk = new maplibregl.Marker({ element: man, ...(m3 ? { opacityWhenCovered: "1" } : {}) });
   if (m3) mk._updateOpacity = () => {}; // jak m3Calm, ale bez miejsca w kolizjach nazw (zmieniałoby się co klatkę)
@@ -434,7 +485,8 @@ function wkOpen(w, o) {
     el = null, // wygładzona wysokość środka kamery (3D)
     seen = 0,
     z0 = cam0.zoom, // skąd zaczyna się przybliżanie
-    hold = null; // palec na mapie: kamera czeka
+    hold = null, // palec na mapie: kamera czeka
+    prep = null; // wczytywanie przed startem: { p: procent }
   const zoom = m3 ? 13.7 : 14.1,
     pad = () => ({ top: 40, bottom: pane.offsetHeight + 10, left: 0, right: 0 });
   const paint = force => {
@@ -444,10 +496,11 @@ function wkOpen(w, o) {
     mk.setLngLat(live ? sll || q.ll : q.ll);
     /* kreska co drugą klatkę: jej koniec i tak jest pod wędrowcem */
     const now = performance.now();
-    if (force || (m3 ? now - tc > (map.m3slow ? 3000 : 1600) : !(n++ % 2))) {
+    if (force || (m3 ? now - tc > (map.m3slow ? 5000 : 3200) : !(n++ % 2))) {
       const u = t >= w.sec ? 1 : q.u;
       map.setPaintProperty("wk-c", "line-gradient", grad(u, 1));
       map.setPaintProperty("wk-l", "line-gradient", grad(u, 0));
+      if (HU.length) map.setPaintProperty("wk-h", "line-gradient", gradH(u));
       tc = now;
       if (force) from = Math.max(0, m - 1);
       else keep = 4; // stary kawałek zostaje, aż teren pokaże nową linię
@@ -471,7 +524,8 @@ function wkOpen(w, o) {
       turn = w.T.find(c => t >= c.t - 1.5 && t < c.t + 0.7),
       col = `${tr((TN_NAME[turn ? turn.c : w.V[q.i].c] || TN_NAME[5]) + " szlak")}`,
       dot = `<i class="wkd" style="background:${TN_COL[turn ? turn.c : w.V[q.i].c] || TN_COL[5]}"></i>`,
-      to = next ? `, ${tr("do:")} ${esc(name(next.k))}` : "";
+      to = next ? `, ${tr("do:")} ${esc(name(next.k))}` : "",
+      risk = t < w.sec && w.hard.some(([a, b]) => m >= a - 60 && m <= b);
     if (t >= w.sec) {
       set(".wki", IC.flag);
       set(".wkt", tr("Jesteś na miejscu"));
@@ -484,11 +538,16 @@ function wkOpen(w, o) {
       set(".wki", here.d > 0 ? IC.check : wkArrow(0));
       set(".wkt", here.d > 0 ? esc(name(here.k)) : tr("Ruszasz"));
       set(".wks", here.d > 0 ? tr("Punkt na trasie") + to : `${tr("start")}: ${esc(name(here.k))}`);
+    } else if (risk) {
+      set(".wki", IC.warn);
+      set(".wkt", tr("Łańcuchy"));
+      set(".wks", tr("Tu trzeba uważać") + to);
     } else {
       set(".wki", wkArrow(0));
       set(".wkt", tr("Prosto"));
       set(".wks", dot + col + to);
     }
+    pane.classList.toggle("risk", risk);
     return { m, q };
   };
   /* „Jestem na trasie”: wskazówka, ile zostało i pytanie przy punkcie */
@@ -541,8 +600,10 @@ function wkOpen(w, o) {
     speed = () => live || (pane.querySelector("[data-a=x]").textContent = String(sp).replace(".", LANG === "en" ? "." : ",") + "×");
   const btn = () => {
     if (live) return void (pane.querySelector('[data-a="c"]').hidden = follow || calm || !fix());
-    set('[data-a="p"]', ended ? IC.ref + tr("Jeszcze raz") : wkIc(run ? WK_IC.stop : WK_IC.play) + tr(run ? "Pauza" : "Dalej"));
-    man.classList.toggle("go", run && !ended && !calm);
+    if (prep) set('[data-a="p"]', wkIc(WK_IC.play) + tr("Zacznij teraz"));
+    else set('[data-a="p"]', ended ? IC.ref + tr("Jeszcze raz") : wkIc(run ? WK_IC.stop : WK_IC.play) + tr(run ? "Pauza" : "Dalej"));
+    man.classList.toggle("go", run && !ended && !calm && !prep);
+    pane.classList.toggle("prep", !!prep);
     pane.querySelector('[data-a="c"]').hidden = follow || ended || calm;
   };
   let pt = tilt;
@@ -622,7 +683,8 @@ function wkOpen(w, o) {
     m3Fly(map, [to.center.lng, to.center.lat], { zoom: to.zoom, pitch: to.pitch, bearing: to.bearing }, no, ms, ok);
   };
   let slow = 0,
-    frames = 0;
+    frames = 0,
+    ramp = 0;
   const loop = now => {
     if (!ok() || !pane.isConnected) return;
     const gap = now - last,
@@ -655,7 +717,9 @@ function wkOpen(w, o) {
       return;
     }
     if (run) {
-      t = Math.min(w.sec, t + dt * sp);
+      /* ruszamy powoli i nabieramy tempa */
+      ramp = Math.min(1, ramp + dt / 1.5);
+      t = Math.min(w.sec, t + dt * sp * (0.12 + 0.88 * ramp * ramp * (3 - 2 * ramp)));
       const { m, q } = paint(t >= w.sec);
       if (t >= w.sec) {
         if (tail) tail.innerHTML = "";
@@ -667,6 +731,8 @@ function wkOpen(w, o) {
     }
   };
   const go = () => {
+    ramp = 0;
+    prep = null;
     run = true;
     ended = false;
     last = performance.now();
@@ -675,6 +741,7 @@ function wkOpen(w, o) {
     raf = requestAnimationFrame(loop);
   };
   const seek = m => {
+    if (prep) return;
     t = Math.min(w.sec - 0.01, w.toT(Math.max(0, Math.min(w.len, m))));
     ended = false;
     map.stop();
@@ -706,6 +773,7 @@ function wkOpen(w, o) {
     };
   Object.keys(on).forEach(k => pad0.addEventListener(k, on[k], { passive: true, capture: true }));
   const stop = () => {
+    prep = null;
     cancelAnimationFrame(raf);
     run = false;
     card._back = back0;
@@ -720,7 +788,7 @@ function wkOpen(w, o) {
     pane.remove();
     card.classList.remove("walk");
     pins.forEach(({ el }) => el.classList.remove("wait"));
-    ["wk-c", "wk-l", "wk-n"].forEach(id => map.getLayer(id) && map.removeLayer(id));
+    ["wk-h", "wk-c", "wk-l", "wk-n"].forEach(id => map.getLayer(id) && map.removeLayer(id));
     ["wk", "wkn"].forEach(id => map.getSource(id) && map.removeSource(id));
     hide.forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     if (m3) m3Fly(map, [cam0.center.lng, cam0.center.lat], cam0, cam0.padding, 900, ok);
@@ -751,7 +819,8 @@ function wkOpen(w, o) {
       if (live) return wake();
       if (!run) cam(w.toM(t), w.at(w.toM(t)), 0, true);
     } else if (a === "p") {
-      if (ended) {
+      if (prep) prep.go();
+      else if (ended) {
         t = 0;
         B = head(0);
         from0();
@@ -794,6 +863,7 @@ function wkOpen(w, o) {
   };
   if (!live)
     bar.onpointerdown = e => {
+      if (prep) return;
       bar.setPointerCapture(e.pointerId);
       was = run;
       run = false;
@@ -814,19 +884,106 @@ function wkOpen(w, o) {
   paint(true);
   btn();
   if (live) run = false;
-  if (!m3) return live ? wake() : go();
-  /* 3D: rusza, gdy teren jest wczytany (najdłużej 3,5 s); dalej teren na trasie doczytuje się z wyprzedzeniem */
-  let off = false;
-  const on1 = () => {
-    if (off || !ok() || !pane.isConnected) return;
-    off = true;
-    from0();
-    if (live) wake();
-    else if (run) go();
+  if (live && !m3) return wake();
+  if (live) {
+    let off = false;
+    const on1 = () => {
+      if (off || !ok() || !pane.isConnected) return;
+      off = true;
+      from0();
+      wake();
+    };
+    map.once("idle", on1);
+    setTimeout(on1, 3500);
+    wkLoad(
+      map,
+      w,
+      () => {},
+      () => ok() && pane.isConnected
+    );
+    return;
+  }
+  /* najpierw cała droga do pamięci (procent na profilu), potem dojazd kamery do startu, chwila na domalowanie i dopiero marsz.
+     „Zacznij teraz” pomija czekanie */
+  const P0 = (prep = {}),
+    wait = () => prep === P0 && ok() && pane.isConnected,
+    pose = () => {
+      const m = w.toM(t),
+        q = w.at(m);
+      B = head(m);
+      return { ll: q.ll, cam: { zoom: Math.max(zoom, map.getZoom()), pitch: tilt, bearing: B } };
+    },
+    start = () => {
+      if (!wait()) return;
+      P0.go = () => {};
+      bar.style.removeProperty("--l");
+      from0();
+      B = b0;
+      if (run) go();
+    };
+  P0.go = () => {
+    P0.now = true;
+    start();
   };
-  map.once("idle", on1);
-  setTimeout(on1, 3500);
+  btn();
+  set(".wki", IC.foot);
+  set(".wkt", tr("Szykuję trasę"));
+  set(".wks", tr("Wczytuję mapę"));
+  bar.style.setProperty("--l", "0%");
   (async () => {
-    for (let m = 0; m < w.len && ok() && pane.isConnected; m += 2500) await m3Pre(map, w.at(m).ll);
+    await wkLoad(map, w, p => wait() && (bar.style.setProperty("--l", p + "%"), set(".wks", `${tr("Wczytuję mapę")} · ${p}%`)), wait);
+    if (!wait()) return;
+    if (calm) return start();
+    const { ll, cam: c } = pose();
+    if (m3) m3Fly(map, ll, c, pad(), 1500, wait);
+    else map.easeTo({ center: ll, ...c, padding: pad(), duration: 1200 });
+    await new Promise(k => setTimeout(k, m3 ? 1650 : 1300));
+    /* „idle” = wszystkie kafelki kadru są na mapie */
+    await new Promise(k => {
+      map.once("idle", k);
+      map.triggerRepaint();
+      setTimeout(k, 5000);
+    });
+    start();
   })();
+}
+/* kafelki mapy i terenu wzdłuż całej trasy do pamięci, po kolei od startu; say(procent). Najdłużej 15 s, bez sieci od razu dalej */
+async function wkLoad(map, w, say, ok) {
+  const P = [],
+    url = k => ((map.getSource(k) || {}).tiles || [])[0],
+    U = [],
+    seen = new Set(),
+    add = (k, z, d) => {
+      const u = url(k);
+      if (u)
+        P.forEach((q, i) =>
+          offTiles([q], z, d).forEach(x => {
+            const s = u.replace("{z}/{x}/{y}", x);
+            if (!seen.has(s)) (seen.add(s), U.push([i, s]));
+          })
+        );
+    };
+  for (let m = 0; m < w.len + 700; m += 700) P.push(w.at(Math.min(m, w.len)).ll);
+  const m3 = !!map.terrain,
+    dem = m3 ? "dem3" : "dem";
+  add("omt", 11, 0.05);
+  add("omt", 12, 0.035);
+  add("omt", 13, 0.018);
+  if (!m3) add("omt", 14, 0.012);
+  add(dem, 11, 0.05);
+  add(dem, 12, 0.03);
+  if (!m3) add(dem, 13, 0.018);
+  U.sort((a, b) => a[0] - b[0]);
+  const t0 = performance.now();
+  let i = 0,
+    n = 0;
+  const one = async () => {
+    while (i < U.length && ok() && navigator.onLine && performance.now() - t0 < 15000) {
+      await fetch(U[i++][1])
+        .then(q => q.arrayBuffer())
+        .catch(() => {});
+      say(Math.round((++n / U.length) * 100));
+    }
+  };
+  await Promise.race([Promise.all([1, 2, 3, 4, 5, 6].map(one)), new Promise(k => setTimeout(k, 15500))]);
 }

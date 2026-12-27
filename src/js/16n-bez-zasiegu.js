@@ -17,6 +17,7 @@ const offPut = o => {
 const offOn = () => "caches" in window && "serviceWorker" in navigator;
 /* punkty do zapisania: lato cele z dniem (i bez dnia), zimą ośrodki wyjazdu */
 function offPts(t) {
+  if (t.pts) return t.pts; // jedna trasa (offRoute)
   const L = [];
   if (t.mode === "w") {
     const ids = new Set(tripGoals(t).map(g => g.id));
@@ -45,7 +46,7 @@ function offTiles(P, z, d) {
 async function offList(t) {
   const P = offPts(t),
     W = t.mode === "w",
-    d = W ? 0.075 : 0.045,
+    d = W ? 0.075 : t.pts ? 0.03 : 0.045,
     st = await hkStyleLoad(),
     tj = await (await fetch("https://tiles.openfreemap.org/planet")).json(),
     U = [],
@@ -53,6 +54,8 @@ async function offList(t) {
   U.push(["https://tiles.openfreemap.org/planet"], ["https://tiles.openfreemap.org/styles/liberty"]);
   for (let z = 6; z <= 13; z++)
     offTiles(P, z, z < 10 ? d * 2.5 : d).forEach(k => vec && U.push([vec.replace("{z}/{x}/{y}", k), "https://tiles.openfreemap.org/planet/" + k + ".pbf"]));
+  /* trasa: przy samej linii też najbliższe przybliżenie, na takim działa „Jestem na trasie” */
+  if (t.pts) offTiles(P, 14, 0.006).forEach(k => vec && U.push([vec.replace("{z}/{x}/{y}", k), "https://tiles.openfreemap.org/planet/" + k + ".pbf"]));
   for (let z = 7; z <= 12; z++)
     offTiles(P, z, z < 11 ? d * 2.5 : d * 1.6).forEach(k => U.push(["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/" + k + ".png"]));
   const f = new Set(["Noto Sans Regular"]);
@@ -87,7 +90,7 @@ async function offSave(t) {
       const e = document.querySelector('[data-off="' + t.id + '"]');
       if (e) e.textContent = job.p + "%";
     };
-  renderTrips();
+  if (!t.pts) renderTrips();
   try {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     const U = await offList(t);
@@ -119,18 +122,62 @@ async function offSave(t) {
     await Promise.all([go(), go(), go(), go(), go(), go()]);
     if (bad > U.length * 0.05) throw new Error("sieć");
     const o = offAll();
-    o[t.id] = { s: offSig(t), mb: Math.max(1, Math.round(bytes / 1048576)) };
+    o[t.id] = { s: t.sig || offSig(t), mb: Math.max(1, Math.round(bytes / 1048576)), ...(t.rt ? { rt: t.rt } : {}) };
     offPut(o);
-    toast(tr("Mapa wyjazdu jest na telefonie ✓"));
+    toast(tr(t.pts ? "Trasa jest na telefonie, działa bez zasięgu ✓" : "Mapa wyjazdu jest na telefonie ✓"));
   } catch (e) {
     await caches.delete(key).catch(() => {});
     const o = offAll();
     delete o[t.id];
     offPut(o);
-    toast(tr(/za duży/.test(e.message) ? "Ten wyjazd jest zbyt rozległy, żeby zapisać mapę" : "Nie udało się zapisać mapy, spróbuj na lepszym zasięgu"));
+    toast(
+      tr(
+        /za duży/.test(e.message)
+          ? t.pts
+            ? "Ta trasa jest za długa, żeby zapisać mapę"
+            : "Ten wyjazd jest zbyt rozległy, żeby zapisać mapę"
+          : "Nie udało się zapisać mapy, spróbuj na lepszym zasięgu"
+      )
+    );
   }
   OFFR = null;
-  renderTrips();
+  if (!t.pts) renderTrips();
+}
+/* jedna zapisana trasa na telefon: mapa, teren i szlaki wzdłuż całej linii. Przycisk #rtoff w rtView: „Bez zasięgu” → procent → „Na telefonie” */
+function offRoute(r, t) {
+  const b = $("rtoff");
+  if (!b || !offOn()) return;
+  const id = "r-" + r.id + "-" + t.id,
+    sig = t.p.join(";"),
+    draw = () => {
+      if (!b.isConnected) return;
+      const o = offAll()[id],
+        run = OFFR && OFFR.id === id,
+        ok = !run && o && o.s === sig;
+      b.hidden = false;
+      b.disabled = !!run;
+      b.classList.toggle("on", !!ok);
+      b.innerHTML = (ok ? CHK : IC.phone) + `<span data-off="${esc(id)}">${run ? OFFR.p + "%" : tr(ok ? "Na telefonie" : "Bez zasięgu")}</span>`;
+    };
+  rtLine(r, t.p)
+    .then(l => {
+      const L = l && l.path;
+      if (!L || !b.isConnected) return;
+      draw();
+      b.onclick = async () => {
+        const o = offAll()[id];
+        if (o && o.s === sig) return toast(`${tr("Mapa tej trasy jest w telefonie")}, ${o.mb} MB`);
+        if (OFFR) return;
+        const pts = [L[0]];
+        L.forEach(c => rnM(c, pts[pts.length - 1]) > 700 && pts.push(c));
+        pts.push(L[L.length - 1]);
+        const job = offSave({ id, mode: "s", pts, sig, rt: [r.id, t.id] });
+        draw();
+        await job;
+        draw();
+      };
+    })
+    .catch(() => {});
 }
 /* wiersz w karcie wyjazdu: zapisz, zapisane (rozmiar) albo odśwież po zmianie planu */
 function offRow(t) {
@@ -149,7 +196,9 @@ async function offClean() {
     lim = isoDay(new Date(Date.now() - 12096e5));
   for (const k of (await caches.keys()).filter(x => x.startsWith("sht-trip-"))) {
     const id = k.slice(9),
-      t = allTrips().find(x => x.id === id),
+      q = o[id] && o[id].rt;
+    if (q && rtList(q[0]).some(x => x.id === q[1])) continue; // trasa zostaje, dopóki jest na liście
+    const t = allTrips().find(x => x.id === id),
       end = t && (t.to || t.from);
     if (t && (!end || end >= lim)) continue;
     await caches.delete(k);
