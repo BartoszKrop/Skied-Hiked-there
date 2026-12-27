@@ -1,6 +1,8 @@
 /* === „Moja trasa” (dla wszystkich, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
-const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ|PT)/;
-const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && RT_C.test(r.c));
+const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ)/;
+/* z Portugalii tylko Madera i Porto Santo: tylko tam jest sieć szlaków */
+const rtC = r => RT_C.test(r.c) || r.id.startsWith("h-madeira");
+const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && rtC(r));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
 const RT_STARTS = {
@@ -532,7 +534,7 @@ function rtView(r, id, o) {
   const ov = ovBox(),
     pl = t.p.map(k => ({ k, x: rtFind(r, k) })).filter(q => q.x),
     v = sVisits[r.id],
-    save = o.draft && RT_C.test(r.c), // poza tymi krajami karta miejsca nie ma „Tras”
+    save = o.draft && rtC(r), // poza tymi krajami karta miejsca nie ma „Tras”
     was = x => v && v.done && v.done[x.i],
     nDone = pl.filter(q => !q.x.start && was(q.x)).length,
     npt = rtDoneable(r, t.p),
@@ -725,7 +727,7 @@ function rtFromPlan(P) {
   if (!P || P.mode !== "s") return null;
   const hubs = [...new Set(P.items.map(i => i.p))],
     r = hubs.length === 1 ? SUMMER.R.find(x => x.id === hubs[0]) : null;
-  if (!r || RO || !RT_C.test(r.c)) return null;
+  if (!r || RO || !rtC(r)) return null;
   const p = [];
   P.items
     .slice()
