@@ -59,6 +59,48 @@ function tripTileHtml(x, kind) {
 }
 let plAll = false, // wszystkie zakończone wyjazdy zamiast czterech ostatnich
   plY = 0; // przewinięcie listy, do którego wraca się z wyjazdu
+/* „Może X?”: miejsce z „Planuję”, które planuje najwięcej obserwowanych i nie ma jeszcze wyjazdu; jedna naraz, „Nie teraz” chowa na 60 dni */
+const MZK = "skibeen.moze";
+let mzOff = false; // po „Nie teraz” następna propozycja dopiero po ponownym otwarciu apki
+function mzHidden() {
+  try {
+    return JSON.parse(localStorage.getItem(MZK)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+function mzPick(all) {
+  if (RO || mzOff) return null;
+  const hid = mzHidden(),
+    live = all.filter(t => tripWhen(t).s !== "past"),
+    has = r => live.some(t => t.base === r.id || (t.items || []).some(i => i.p === r.id) || norm(t.name || "").includes(norm(r.n)));
+  return (
+    Object.keys(visits)
+      .filter(id => visits[id].s === "p" && byId[id] && !(Date.now() - (hid[id] || 0) < 60 * 864e5))
+      .map(id => ({ r: byId[id], u: friendsPlan(id).map(x => x.u) }))
+      .filter(x => x.u.length && !has(x.r))
+      .sort((a, b) => b.u.length - a.u.length || a.r.n.localeCompare(b.r.n))[0] || null
+  );
+}
+function mzHtml(all) {
+  const m = mzPick(all);
+  if (!m) return "";
+  return `<div class="plmz" data-id="${esc(m.r.id)}" data-u="${esc(m.u.join(","))}"><b>${tr("Może {x}?").replace("{x}", esc(m.r.n))}</b><small>${tr("Planujecie razem")}: ${nickList(m.u)}</small><div><button type="button" class="btn sm pri" id="mzok">${tr("Utwórz wyjazd")}</button><button type="button" class="plnk" id="mzno">${tr("Nie teraz")}</button></div></div>`;
+}
+function mzBind(box) {
+  const e = box.querySelector(".plmz");
+  if (!e) return;
+  $("mzok").onclick = () => newTrip({ r: byId[e.dataset.id], u: e.dataset.u.split(",") });
+  $("mzno").onclick = () => {
+    const h = mzHidden();
+    h[e.dataset.id] = Date.now();
+    try {
+      localStorage.setItem(MZK, JSON.stringify(h));
+    } catch (x) {}
+    mzOff = true;
+    e.remove();
+  };
+}
 function tripListHtml() {
   const all = allTrips().filter(x => (x.mode || "s") === MODE),
     cur = curTrip(),
@@ -67,7 +109,7 @@ function tripListHtml() {
     next = all.filter(x => !past.includes(x)).sort((a, b) => rank(a) - rank(b) || String(a.from || "").localeCompare(String(b.from || ""))),
     rest = next.slice(1),
     show = plAll || past.length < 5 ? past : past.slice(0, 4);
-  return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}${next.length ? `<button type="button" class="pladd${rest.length % 2 ? "" : " w"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button>` : ""}</div>${next.length ? "" : pusteHtml()}<div id="plout"></div>${
+  return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}${mzHtml(all)}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}${next.length ? `<button type="button" class="pladd${rest.length % 2 ? "" : " w"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button>` : ""}</div>${next.length ? "" : pusteHtml()}<div id="plout"></div>${
     past.length
       ? `<h2 class="plh">Zakończone</h2><div class="plg">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
       : ""

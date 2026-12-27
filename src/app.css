@@ -2397,3 +2397,5 @@ body.summer #msnow{display:none}
 #sos h3{margin:22px 0 6px;font-size:var(--t17);color:#000}#sos ol{margin:0;padding-left:22px;font-size:var(--t17);line-height:1.6}
 .mesos{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass);color:var(--text);font:inherit;font-weight:600;cursor:pointer}.mesos .ic{width:18px;height:18px}
 body:has(#sos) #toast{z-index:4001}
+/* Plany: propozycja „Może X?” */
+.plmz{margin:10px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--glass)}.plmz>b{display:block;font-size:var(--t17)}.plmz>small{display:block;color:var(--mute);margin:2px 0 10px}.plmz>div{display:flex;align-items:center;gap:14px}.plmz .plnk{margin:0;width:auto}

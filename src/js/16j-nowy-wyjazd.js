@@ -18,17 +18,17 @@ async function tripInvite(t, u) {
   if (r.error) throw r.error;
   return t;
 }
-function newTrip() {
+function newTrip(pre) {
   const W = MODE === "w",
     x = { id: newTripId(), name: "", from: "", to: "", note: "", items: [], dn: {}, costs: [], pack: [], cur: "zł", mode: MODE },
-    fr = store.authed && meName() ? SOC.friends.slice(0, 12) : [],
-    ekipa = new Set(),
+    fr = store.authed && meName() ? [...new Set([...(pre ? pre.u : []), ...SOC.friends])].slice(0, 12) : [],
+    ekipa = new Set(pre && fr.length ? pre.u.slice(0, 12) : []),
     fld = (l, h) => `<label class="nwf"><span>${tr(l)}</span>${h}</label>`;
   ovBox().innerHTML = `<div class="card nwt"><h3>Nowy wyjazd</h3><div class="nwb">
     <label class="nwf nwd"><span>${tr("Dokąd")}</span><input id="nwq" autocomplete="off" maxlength="60" placeholder="${tr(W ? "Ośrodek" : "Miejsce")}"></label><div id="nwr" class="nwr" hidden></div>
     ${fld("Kiedy", `<button type="button" class="ddb kiedy" id="nwwhen"></button>`)}
     ${fld("Nazwa (opcjonalnie)", `<input id="nwn1" maxlength="80">`)}</div>
-    <div class="nws">${fr.length ? `<div class="nwe">${fr.map(u => `<button type="button" data-u="${esc(u)}" aria-pressed="false"><span class="odav" style="--pc:${pc(u)}">${esc(u.charAt(0).toUpperCase())}</span>@${esc(u)}</button>`).join("")}</div>` : ""}
+    <div class="nws">${fr.length ? `<div class="nwe">${fr.map(u => `<button type="button" data-u="${esc(u)}" aria-pressed="${ekipa.has(u)}"><span class="odav" style="--pc:${pc(u)}">${esc(u.charAt(0).toUpperCase())}</span>@${esc(u)}</button>`).join("")}</div>` : ""}
     <button type="button" class="btn pri" id="nwok">Utwórz</button></div></div>`;
   const card = document.querySelector("#acctov>.nwt"),
     q = $("nwq"),
@@ -60,6 +60,11 @@ function newTrip() {
     res.hidden = true;
     art();
   };
+  if (pre) {
+    q.value = pre.r.n;
+    if (W) x.base = pre.r.id;
+    art();
+  }
   rangeField($("nwwhen"), x.from || "", x.to || "", (a, z) => {
     x.from = a;
     x.to = z;

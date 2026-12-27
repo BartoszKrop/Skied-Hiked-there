@@ -79,7 +79,8 @@ function renderTrips() {
   };
   if (!t) {
     box.innerHTML = tripListHtml();
-    $("tnew").onclick = newTrip;
+    $("tnew").onclick = () => newTrip();
+    mzBind(box);
     box.querySelectorAll(".plt").forEach(
       c =>
         (c.onclick = () => {
