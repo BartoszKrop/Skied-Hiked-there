@@ -2415,3 +2415,12 @@ body:has(#sos) #toast{z-index:4001}
 .wpx-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--line);font-weight:600}.wpx-r>.ic{width:18px;height:18px;color:var(--acctx)}.wpx-r.ok>span{flex:1;min-width:0}.wpx-r small{display:inline;margin-left:6px;font-weight:400;color:var(--mute);font-size:var(--t13)}.wpx-r.no,.wpx-r.many>span{color:var(--mute);font-weight:400}.wpx-r.many{padding:6px 0}.wpx-r.many>span{width:100%}.wpx-r.many button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font:600 var(--t15) var(--fb);cursor:pointer}
 .wpb.writing .wpr,.wpb.writing .wpl{display:none}
 body.wpimp #acctov{z-index:9001}body.wpimp #toast{z-index:9002}
+/* Ustawienia: szukanie i rozwijane wiersze */
+.setq label{display:flex;align-items:center;gap:10px;height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);color:var(--mute)}.setq .ic{width:18px;height:18px;flex:none}.setq input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:16px var(--fb)}.setq label:focus-within{border-color:var(--accent)}
+#acctov .setf .setqr{margin-top:8px}#acctov .setf .setqr:empty{display:none}
+#acctov .setf .setrow{min-height:44px}
+.setx+.setx{border-top:1px solid var(--line)}.setx>.setrow small{margin-left:auto;color:var(--mute);font-weight:400;font-size:var(--t15)}.setx>.setrow .sra{display:flex}.setx>.setrow .sra .ic{width:18px;height:18px;transition:transform .16s}.setx>.setrow[aria-expanded=true] .sra .ic{transform:rotate(180deg)}
+.setxb{padding:0 14px 12px}.setxb[hidden]{display:none}
+#acctov .setf .setxb .seg{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;background:none}#acctov .setf .setxb .seg button{flex:1 1 auto;min-height:36px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:var(--accentbg);color:var(--text)}#acctov .setf .setxb .seg button.on{border-color:var(--accent);color:var(--acctx)}
+#lkmore[hidden]{display:none}#lkmore{padding:14px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2)}
+.sethl{animation:sethl 1s ease-out}@keyframes sethl{0%,60%{box-shadow:0 0 0 3px var(--accent);border-radius:var(--r2)}100%{box-shadow:0 0 0 3px transparent;border-radius:var(--r2)}}

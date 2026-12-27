@@ -42,3 +42,5 @@
 - Logowanie Google i Discord (`10l-google.js`, lista `OAUTH`): przyciski tylko, gdy provider włączony w Supabase; „Zaloguj z …” lub w trybie rejestracji „Utwórz konto z …”; w koncie lista „Połączone konta” (`linkIdentity`, wymaga „Allow manual linking”); nowe konto wybiera nick.
 - Profile obserwowanych (`fetchFriends` w `03-state.js`): kopia w `localStorage` `sht-frd` (kasowana w `wipeLocal`), RPC `get_friend_profiles` z `social18.sql` przysyła dane tylko zmienionych (porównanie md5); bez tego SQL działa po staremu.
 - **Karta osoby** (25.12): pełna strona ze strzałką, mapa w kolorach motywu, zaraz pod nią „Najwyżej ocenia” (`pcTop`) z opinią i „Planuję” (`pcPlan`) albo „też byłeś”.
+
+**Ustawienia** (`10n-ustawienia.js`): u góry szukanie opcji (`SETFIND`: element, nazwa, synonimy; nową opcję dopisz tam), wiersze Motyw, Język i Mapa rozwijają wybór pod sobą (jeden naraz, `setExp`); kolory i podgląd są pod „Więcej kolorów”.

@@ -118,12 +118,16 @@ function setPages(ov) {
     L.append(d);
   }
   b.replaceChildren(jump, L);
+  setRows(ov);
+  setSearch(ov);
 }
 /* przewija stronę ustawień do sekcji (skrót u góry, wyszukiwarka, przewodnik, zaproszenie) */
 function setGo(k, smooth) {
   const b = document.querySelector("#acctov .setf .fbody"),
     s = b && b.querySelector(`[data-sec="${k}"]`);
   if (!s) return;
+  const x = s.matches(".setx") ? s : s.querySelector(".setx:only-child, :scope>.setlist>.setx#sx-map");
+  if (x) setExp(x, true);
   const j = b.querySelector(".setjump");
   b.scrollTo({
     top: b.scrollTop + s.getBoundingClientRect().top - b.getBoundingClientRect().top - (j ? j.offsetHeight : 0) - 4,
