@@ -694,6 +694,7 @@ async function pmStart(M, box, live) {
       [st, D] = await Promise.all([mlDetailStyle(), MODE === "w" ? pmRuns(M.r) : pmGeo(M.r)]);
     if (MODE === "s") D.tr = pmTrails(D.b);
     if (C) mlStyle.C = C;
+    if (!live && SHUNTIL > Date.now()) await new Promise(r => setTimeout(r, SHUNTIL - Date.now()));
     if (!box.isConnected && MINI !== M) return;
     st.layers.forEach(l => {
       if (/^label_(city|town)/.test(l.id)) l.minzoom = 8;

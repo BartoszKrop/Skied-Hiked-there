@@ -556,6 +556,8 @@ body.mlon #mapnote{display:none}
 
 /* v216: dopracowanie przejść i spójności */
 @keyframes shdown{to{transform:translateY(48px);opacity:0}}
+#sheet.open.side{animation:shin .3s cubic-bezier(.2,.8,.2,1)}#sheet.out.side{animation:shout .3s cubic-bezier(.4,0,.2,1) forwards}@keyframes shin{from{transform:translateX(100%)}}@keyframes shout{to{transform:translateX(100%)}}
+.st2{display:none!important}.stin{animation:stin .24s ease-out}@keyframes stin{from{opacity:0;transform:translateY(14px)}}
 @keyframes bgout{to{opacity:0}}
 @keyframes bgin{from{opacity:0}}
 @keyframes popin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}

@@ -24,6 +24,10 @@ function openSheet1(id) {
   document.body.classList.add("shopen");
   lwSync();
   if (visits[id] && visits[id].s === "v") visits[id].stays.sort((a, b) => stayKey(b).localeCompare(stayKey(a)));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    old = $("sheet"),
+    fresh = !(old.style.display === "block" && !old.classList.contains("out"));
+  if (fresh && !still) SHUNTIL = Date.now() + 320;
   renderSheet();
   clearTimeout(closeSheet._t);
   const bg = $("sheetbg");
@@ -40,11 +44,38 @@ function openSheet1(id) {
     mapRefresh();
     return;
   }
+  /* z listy, rankingu i wyjazdu karta wjeżdża z boku, z mapy i niskiej karty od dołu */
+  const side = !still && !LWFROM && !document.body.classList.contains("wide") && !$("v-mapa").classList.contains("on");
   sh.classList.remove("open");
+  sh.classList.toggle("side", side);
   void sh.offsetWidth;
   sh.classList.add("open");
   sh.scrollTop = 0;
+  if (side) sheetUnder(true);
+  if (!still) sheetStage(sh);
   mapRefresh();
+}
+let SHUNTIL = 0; // do kiedy trwa ruch otwierania karty (mapa 3D rusza dopiero potem)
+/* widok pod kartą cofa się w lewo przy wejściu z boku i wraca przy zamknięciu */
+function sheetUnder(on) {
+  const v = document.querySelector(".view.on"),
+    a = ["none", "translateX(-25%)"];
+  if (v && v.animate) v.animate({ transform: on ? a : a.reverse() }, { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+/* dwa etapy pierwszego otwarcia: w pierwszej klatce nagłówek, przyciski i liczby, reszta treści tuż po niej */
+function sheetStage(sh) {
+  const b = sh.querySelector(".phb"),
+    cut = b && (b.querySelector(".phf") || b.querySelector("#sstat,.two,.phst"));
+  if (!cut) return;
+  const L = [];
+  for (let e = cut.nextElementSibling; e; e = e.nextElementSibling) L.push(e);
+  L.forEach(e => e.classList.add("st2"));
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      L.forEach(e => e.classList.replace("st2", "stin"));
+      setTimeout(() => L.forEach(e => e.classList.remove("stin")), 300);
+    })
+  );
 }
 function closeSheet() {
   M3BACK = null;
@@ -72,7 +103,7 @@ function sheetOut() {
     done = () => {
       sh.style.display = "none";
       bg.style.display = "none";
-      sh.classList.remove("out");
+      sh.classList.remove("out", "side");
       bg.classList.remove("out");
       if (!curId) miniDrop();
     };
@@ -81,7 +112,9 @@ function sheetOut() {
   sh.classList.remove("open");
   sh.classList.add("out");
   bg.classList.add("out");
-  closeSheet._t = setTimeout(done, 200);
+  const side = sh.classList.contains("side");
+  if (side) sheetUnder(false);
+  closeSheet._t = setTimeout(done, side ? 300 : 200);
 }
 $("sheetbg").addEventListener("click", closeSheet);
 function emptyMapTap() {
