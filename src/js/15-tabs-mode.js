@@ -59,7 +59,7 @@
 }
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
 /* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
-const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["statystyki", "ranking"] };
+const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["ranking", "statystyki"] };
 const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "";
 /* po starcie, gdy telefon nic nie robi: zaległe ekrany (Plany, Tier lista) rysują się z wyprzedzeniem, po jednym */
 function viewsWarm() {
@@ -94,11 +94,11 @@ function show(t) {
   if (document.body.classList.contains("wide") && t === "lista") t = "mapa";
   if (t === "grupy") {
     statRank.w = "groups";
-    RKOPEN.mine = true;
-    t = "statystyki";
-    if (MODE === "w") renderStats();
+    RKWHO = "me";
+    RKMY.w = "groups";
+    t = "ranking";
   }
-  if (NAVG[t]) t = NAVG[t][0];
+  if (NAVG[t]) t = RO && t === "staty" ? "statystyki" : NAVG[t][0]; // cudzy profil: od razu „Ja”
   if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "pakowanie", "tier", "znajomi"].includes(t) || (navOf(t) === "plany" && RO)) t = "mapa";
   {
     const same = !!show._t && show._t !== t && navOf(t) === navOf(show._t) && t !== "lista" && t !== "mapa";
@@ -152,7 +152,7 @@ function show(t) {
 document.querySelectorAll(".mtabs").forEach(m =>
   m.addEventListener("click", e => {
     const b = e.target.closest("button");
-    if (b) show(b.dataset.v);
+    if (b && b.dataset.v) show(b.dataset.v);
   })
 );
 /* stuknięcie w zakładkę: znak i kolor reagują w tej samej klatce, ekran rysuje się w następnej */

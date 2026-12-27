@@ -1,7 +1,7 @@
 # Supabase
 
 - Tabele używane z kodu: `outings`, `outing_members`, `outing_meet`, `outing_messages`, `profiles`, `suggestions`, `extra_places`, `shared_trips`, `trip_invites`, `friend_requests`, `notifications`, `opinion_likes`, `hike_opinion_likes`, `admins`.
-  RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_friend_profile`, `get_follow_counts`, `get_follow_list` (`social9.sql`: liczniki i listy obserwujących dla karty osoby;
+  RPC m.in. `get_place_ratings`, `get_hike_ratings`, `get_place_opinions`, `get_hike_opinions`, `get_public_opinions` (`social26.sql`: strony `/miejsca/`, bez autora i nicku), `get_friend_profile`, `get_follow_counts`, `get_follow_list` (`social9.sql`: liczniki i listy obserwujących dla karty osoby;
   bez nich karta działa, ale bez liczników i list cudzych kont), `get_community_stats`, `get_hike_stats` (`social10.sql`: ile osób było/planuje na danym szlaku, ranking „Najwięcej osób było: szlaki” i „Najczęściej planowane: szlaki” latem, dane w `COMH`, ładowane w `loadCommunity`), `delete_my_account` (`social10.sql`: „Usuń konto” w koncie, `openDelAcct` w `10g-account-stats.js`;
   wymaga wpisania własnego nicka małymi literami i drugiego przycisku;
   kasuje wyjścia, wyjazdy, obserwowanie, powiadomienia, polubienia, profil i `auth.users`), `find_users`, `send_friend_request`, `join_trip`, `invite_to_trip`, `list_outings`, `create_outing`, `join_outing`, `respond_outing`, `leave_outing`, `delete_outing`, `send_outing_msg`, `nick_free`.

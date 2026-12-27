@@ -65,7 +65,7 @@ function sheetUnder(on) {
 /* dwa etapy pierwszego otwarcia: w pierwszej klatce nagłówek, przyciski i liczby, reszta treści tuż po niej */
 function sheetStage(sh) {
   const b = sh.querySelector(".phb"),
-    cut = b && (b.querySelector(".phf") || b.querySelector("#sstat,.two,.phst"));
+    cut = b && b.querySelector("#sstat,.two,.phst");
   if (!cut) return;
   const L = [];
   for (let e = cut.nextElementSibling; e; e = e.nextElementSibling) L.push(e);
@@ -276,6 +276,7 @@ async function loadHikeOps(pid) {
     const r = await store.sb.rpc("get_hike_opinions", { pid });
     if (r.error) throw r.error;
     HOP[pid] = { t: Date.now(), list: (r.data || []).map(x => Object.assign({}, x, { ord: +x.likes || 0 })) };
+    if (curId === pid) phLeadFill(byId[pid]);
     if (curId === pid) hikeRefresh([...new Set(HOP[pid].list.map(x => +x.hike))]);
   } catch (e) {}
 }
@@ -306,11 +307,11 @@ function hikeRefresh(list) {
 function sheetRatings() {
   const r = byId[curId],
     sh = $("sheet");
-  if (LOW || !r || (!sh.querySelector(".phf") && placeFacts(r).length)) return renderSheet();
+  if (LOW || !r) return renderSheet();
   hikeCounts(r);
   const o = $("opsec"),
     h = o && o.closest(".sect") && o.closest(".sect").querySelector(".sh");
-  if (h) h.innerHTML = `<b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}`;
+  if (h) h.innerHTML = phOpHead(...phAvg(r));
   if (MODE === "s") hikeRefresh(Object.keys(RATEH[r.id] || {}).map(Number));
 }
 function hikeOps(r, i) {
@@ -521,7 +522,16 @@ function hkHeadBtns(r, v) {
   return `${!RO && store.authed && s.marked > 0 && s.marked < s.total ? `<button type="button" class="btn sm hkall">${s.filt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${r.id === "h-camino" || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}`;
 }
 /* układ karty: gdy się nie zmienia, po stuknięciu w cel wystarczy podmienić sam cel i liczniki */
-const hikeShape = (r, v) => [curId, MODE, hkTab, !!v, v && v.s, hkStat(r, v).filt, !!TRV].join("|");
+/* numery celów na stronie miejsca: te same na liście i na mapie u góry; liczone przy rysowaniu strony */
+let HKNO = { id: "", m: {} };
+const hkNos = r => {
+  HKNO = { id: r.id, m: {} };
+  hikeOrder(r)
+    .filter(k => !r.hikes[k].del && !isLink(r.hikes[k]))
+    .forEach((k, n) => (HKNO.m[k] = n + 1));
+};
+let hkDf = null; /* filtr trudności na stronie miejsca: null albo 0–2 */
+const hikeShape = (r, v) => [curId, MODE, hkTab, hkDf, !!v, v && v.s, hkStat(r, v).filt, !!TRV].join("|");
 function hikeRedraw(i) {
   const sh = $("sheet"),
     r = byId[curId],
@@ -537,7 +547,10 @@ function hikeRedraw(i) {
 function hikeCounts(r) {
   const v = visits[curId],
     f = document.querySelector("#sheet .phf"),
-    h = document.querySelector("#sheet .hks .hkh");
+    h = document.querySelector("#sheet .hks .hkh"),
+    n = document.querySelector("#sheet .phsub");
+  if (n && !TRV) n.innerHTML = placeSub(r);
+  phLeadFill(r);
   if (f)
     f.innerHTML = placeFacts(r)
       .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`)
@@ -739,8 +752,14 @@ function renderSheet0() {
   if (hkTabId !== curId) {
     hkTabId = curId;
     hkTab = "p";
+    hkDf = null;
   }
   const inTab = h => !split || isLink(h) === (hkTab === "r");
+  if (!W) hkNos(r);
+  const dfOf = h => (DIFF.indexOf(h.d) < 0 ? 1 : DIFF.indexOf(h.d)),
+    dfs = W || r.id === "h-camino" ? [] : [0, 1, 2].filter(k => r.hikes.some(h => !h.del && inTab(h) && dfOf(h) === k)),
+    dfOn = dfs.length > 1 && r.hikes.filter(h => !h.del && inTab(h)).length > 3;
+  if (!dfOn) hkDf = null;
   let lastSec = null,
     lastDf = -2;
   const { marked: hkMarked, total: hkTotal, filt: hkFilt } = hkStat(r, v);
@@ -748,6 +767,7 @@ function renderSheet0() {
   const hikeVis = i => {
     const h = r.hikes[i];
     if (h.del || (trvOn && TRV.i !== i) || (!trvOn && !inTab(h))) return false;
+    if (!trvOn && hkDf !== null && dfOf(h) !== hkDf) return false;
     const d = !!(v && v.done[i]),
       pl = !!(v && v.hp && v.hp[i]);
     return !(RO && !d) && !(hkFilt && !d && !pl && !trvOn);
@@ -760,7 +780,7 @@ function renderSheet0() {
           const h = r.hikes[i];
           const dfi = DIFF.indexOf(h.d),
             dfh =
-              !trvOn && !secOn && dfi !== lastDf && r.hikes.length > 3
+              !trvOn && !secOn && !dfOn && dfi !== lastDf && r.hikes.length > 3
                 ? `<div class="small dfh" style="margin:12px 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase">${["Łatwe", "Średnie", "Trudne"][dfi < 0 ? 1 : dfi]}</div>`
                 : "";
           if (!secOn) lastDf = dfi;
@@ -822,7 +842,7 @@ function renderSheet0() {
     const metaO = `<span class="hkt"><span class="hkn">${esc(h.n)}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${op ? sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "hkti sunt") : ""}${myR}${avg}${nN ? `<span class="hkno" title="Notatki i opinie">${IC.note}${nN}</span>` : ""}${frH || who ? `<span class="hkfr">${IC.users}</span>` : ""}</span></span><span class="hkch">${IC.chev}</span>`;
     /* zwinięty wiersz: znak miejsca w kolorze trudności, nazwa z wysokością, fakty w jednej linii */
     const hg = hikeNameHgt(h),
-      metaR = `<span class="hkic d${dfi < 0 ? 1 : dfi}">${HK_IC[pkKind(h)]}</span><span class="hkt"><span class="hkn"><span>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}${hg ? ` <small>${hg} m</small>` : ""}</span>${frH || who || nN ? `<span class="hkns">${frH || who ? IC.users : ""}${nN ? IC.note + nN : ""}</span>` : ""}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${q && q.n ? `<span class="hkavg" title="${esc(nRat(q.n))}">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : ""}${myR ? `<span class="hkmy" title="Twoja ocena">${tr("Ty")} ${v.hr[i]}</span>` : ""}</span></span>`,
+      metaR = `${HKNO.m[i] ? `<span class="hknr d${dfi < 0 ? 1 : dfi}${d ? " on" : ""}">${HKNO.m[i]}</span>` : `<span class="hkic d${dfi < 0 ? 1 : dfi}">${HK_IC[pkKind(h)]}</span>`}<span class="hkt"><span class="hkn"><span>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}${hg ? ` <small>${hg} m</small>` : ""}</span>${frH || who || nN ? `<span class="hkns">${frH || who ? IC.users : ""}${nN ? IC.note + nN : ""}</span>` : ""}</span><span class="hkm"><span class="d${dfi < 0 ? 1 : dfi} hdf">${esc(h.d)}</span>${h.t || h.km ? `<span class="hkti">${IC.clock}${esc([h.t, h.km ? h.km + " km" : ""].filter(Boolean).join(" · "))}</span>` : ""}${q && q.n ? `<span class="hkavg" title="${esc(nRat(q.n))}">★ ${fmtAvg(q.a)} <i>(${q.n})</i></span>` : ""}${myR ? `<span class="hkmy" title="Twoja ocena">${tr("Ty")} ${v.hr[i]}</span>` : ""}</span></span>`,
       metaH = op || RO ? metaO : metaR;
     const hd = descTr(h.o),
       descH =
@@ -855,7 +875,19 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Dokąd można dojść"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${hkHeadBtns(r, v)}</span></div>${
+      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Cele"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${hkHeadBtns(r, v)}</span></div>${
+          dfOn && !trvOn
+            ? `<div class="hkf" role="group" aria-label="Trudność">${[
+                [null, "Wszystkie"],
+                [0, "Łatwe"],
+                [1, "Średnie"],
+                [2, "Trudne"]
+              ]
+                .filter(([k]) => k === null || dfs.includes(k))
+                .map(([k, l]) => `<button type="button" data-df="${k ?? ""}" aria-pressed="${hkDf === k}">${l}</button>`)
+                .join("")}</div>`
+            : ""
+        }${
           split && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
@@ -1057,6 +1089,18 @@ function renderSheet0() {
       })
   );
   hkAllBind($("sheet"), r);
+  {
+    const f = $("sheet").querySelector(".hkf");
+    if (f)
+      f.onclick = e => {
+        const b = e.target.closest("[data-df]");
+        if (!b) return;
+        hkDf = b.dataset.df === "" ? null : +b.dataset.df;
+        const min = $("sheet").querySelector(".phb").offsetHeight;
+        renderSheet();
+        $("sheet").querySelector(".phb").style.minHeight = min + "px"; // krótsza lista nie przesuwa strony pod palcem
+      };
+  }
   trvPhotos();
   {
     const wb = $("wxn");

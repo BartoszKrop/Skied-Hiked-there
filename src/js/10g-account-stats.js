@@ -454,33 +454,39 @@ function stFacts(list, sel, W, SE, YE) {
     o = W ? SE[sel] : YE[sel],
     ids = Object.keys(o.p),
     num = n => Math.round(n).toLocaleString("pl-PL"),
-    out = [];
-  if (W) {
-    const km = Object.values(o.p)
-      .flat()
-      .reduce((q, x) => q + (+x.km || 0), 0);
-    if (km) out.push([num(km), "km"]);
-    out.push([ids.length, plur(ids.length, "ośrodek", "ośrodki", "ośrodków")]);
-  } else {
-    const c = new Set(ids.map(id => (byId[id] || {}).c).filter(Boolean)).size;
-    out.push([ids.length, plur(ids.length, "miejsce", "miejsca", "miejsc")]);
-    out.push([c, plur(c, "kraj", "kraje", "krajów")]);
-    if (o.km) out.push([num(o.km), "km"]);
-  }
-  const prev = list[i - 1],
-    same = prev && (!W || !!SE[sel].d === !!SE[prev.k].d);
-  if (same) {
+    km = W
+      ? Object.values(o.p)
+          .flat()
+          .reduce((q, x) => q + (+x.km || 0), 0)
+      : o.km,
+    c = new Set(ids.map(id => ((byId[id] || {}).c || "").split(",")[0]).filter(Boolean)).size,
+    out = W
+      ? [
+          [o.d, plur(o.d, "dzień", "dni", "dni")],
+          [km && num(km) + " km", "zjechane"],
+          [ids.length, plur(ids.length, "ośrodek", "ośrodki", "ośrodków")]
+        ]
+      : [
+          [o.n, plur(o.n, "cel", "cele", "celów")],
+          [ids.length, plur(ids.length, "miejsce", "miejsca", "miejsc")],
+          [c, plur(c, "kraj", "kraje", "krajów")]
+        ],
+    prev = list[i - 1];
+  if (prev && (!W || !!SE[sel].d === !!SE[prev.k].d)) {
     const d = list[i].val - prev.val;
     out.push([(d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d), `${tr("niż w")} ${prev.lab}`]);
-  } else out.push([W ? ids.length && o.d : list[i].val, W ? plur(o.d, "dzień", "dni", "dni") : plur(list[i].val, "cel", "cele", "celów")]);
-  return out
-    .filter(x => x[0] !== 0 && x[0] !== undefined)
-    .slice(0, 3)
+  }
+  return stFx(out);
+}
+const stFx = L =>
+  L.filter(x => x[0])
+    .slice(0, 4)
     .map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`)
     .join("");
-}
-function renderStats() {
-  if (!viewOn("statystyki")) return renderRank(); // rysuje je show() przy wejściu
+/* „Ja”; only = "rank": zwraca tylko listę moich rankingów i kartę wybranego (statRank) dla renderRank */
+function renderStats(only) {
+  only = only === "rank";
+  if (!only && !viewOn("statystyki")) return renderRank(); // rysuje je show() przy wejściu
   const s = stats(),
     W = MODE === "w";
   const vis = R.filter(r => isVis(r.id));
@@ -810,11 +816,12 @@ function renderStats() {
   const cShow = cOpen ? cList.concat(cRest) : cList.length ? cList : cRest.slice(0, 5);
   const cCard = `<div class="card pgc">${cList.length ? "" : `<div class="sub">${W ? "Zaznacz ośrodki, a tu zobaczysz, ile już zaliczyłeś w każdym kraju." : "Zaznacz miejsca, a tu zobaczysz, ile już zaliczyłeś w każdym kraju."}</div>`}${cShow.map(c => bar(esc(cname(c)), cCnt[c] || 0, allC[c])).join("")}${cOpen || cRest.length > (cList.length ? 0 : 5) ? `<button class="btn" id="pgmore" style="width:100%;margin-top:8px">${cOpen ? "Pokaż tylko moje kraje" : "Pokaż wszystkie kraje (" + cs.length + ")"}</button>` : ""}</div>`;
   if (pick === "cprog") rankCard = cCard;
+  if (only) return { OPTS, rankCard };
   /* góry: zimą szczyt = sezon (wysokość: dni na nartach, bez dni liczba ośrodków), latem szczyt = rok (liczba szlaków, bez szlaków liczba miejsc) */
   const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`,
     num = n => Math.round(n).toLocaleString("pl-PL"),
-    place = (r, lines, val) =>
-      `<button type="button" class="smt-li rkl" data-id="${esc(r.id)}"><span><b>${esc(sname(r))}</b>${mrest(r) ? `<small>${esc(mrest(r))}</small>` : ""}${lines.map(l => `<small>${l}</small>`).join("")}</span>${val ? `<i>${val}</i>` : ""}</button>`;
+    place = (r, lines, val, part) =>
+      `<button type="button" class="smt-li rkl${part != null ? " wbar" : ""}" data-id="${esc(r.id)}"${part != null ? ` style="--p:${Math.max(2, Math.round(part * 100))}%"` : ""}><span><b>${esc(sname(r))}</b>${mrest(r) ? `<small>${esc(mrest(r))}</small>` : ""}${lines.map(l => `<small>${l}</small>`).join("")}</span>${val ? `<i>${val}</i>` : ""}</button>`;
   const resortsTxt = n => `${n} ${plur(n, "ośrodek", "ośrodki", "ośrodków")}`,
     placesTxt = n => `${n} ${plur(n, "miejsce", "miejsca", "miejsc")}`,
     trailsTxt = n => `${n} ${plur(n, "cel", "cele", "celów")}`,
@@ -889,50 +896,92 @@ function renderStats() {
   const sel = list.some(x => x.k === STSEL[MODE]) ? STSEL[MODE] : list.length ? list[list.length - 1].k : null,
     cur = list.find(x => x.k === sel),
     per = cur && W ? periodOptions().find(x => x.v === "s" + sel) : null;
-  STM = { list, sel, SE, YE, per };
+  const multi = list.length > 1,
+    vsum = r => (W ? r.k : hd(r)),
+    best = vis.slice().sort((a, b) => vsum(b) - vsum(a) || a.n.localeCompare(b.n, "pl")),
+    bval = r => (W ? num(r.k) + " km tras" : hd(r) ? trailsTxt(hd(r)) : "");
+  STM = {
+    list: multi ? list : [],
+    sel,
+    SE,
+    YE,
+    per,
+    top: multi ? [] : best.slice(0, 3).map(r => ({ id: r.id, n: sname(r), val: W ? num(r.k) + " km" : bval(r) }))
+  };
   let season = "";
-  if (cur && W) {
-    const o = SE[sel],
-      stays = Object.values(o.p).flat(),
-      both = stays.filter(x => +x.km > 0 && +x.d > 0),
-      perDay = both.length ? both.reduce((q, x) => q + +x.km, 0) / both.reduce((q, x) => q + +x.d, 0) : 0,
-      n = Object.keys(o.p).length,
-      pl = R.filter(r => o.p[r.id]).sort((a, b) => Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl"));
-    season = `<div class="smt-list">${pl
+  if (cur) {
+    const o = W ? SE[sel] : YE[sel],
+      kmOf = r => o.p[r.id].reduce((q, x) => q + (+x.km || 0), 0),
+      val = r => (W ? kmOf(r) : o.p[r.id]),
+      pl = R.filter(r => r.id in o.p).sort((a, b) =>
+        W
+          ? Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl")
+          : val(b) - val(a) || a.n.localeCompare(b.n, "pl")
+      ),
+      sum = pl.reduce((q, r) => q + val(r), 0),
+      cut = RKOPEN["se" + MODE] ? pl : pl.slice(0, 8);
+    season = `<h2 class="st-h">${tr(W ? "Gdzie w tym sezonie" : "Gdzie w tym roku")}</h2><div class="smt-list">${cut
       .map(r =>
         place(
           r,
-          o.p[r.id]
-            .slice()
-            .sort((a, b) => seMo(a) - seMo(b))
-            .map(x => (+x.m ? MONTHS[+x.m - 1] : x.y) + (+x.d ? " · " + daysTxt(+x.d) : "")),
-          (km => (km ? num(km) + " km" : ""))(o.p[r.id].reduce((q, x) => q + (+x.km || 0), 0))
+          W
+            ? o.p[r.id]
+                .slice()
+                .sort((a, b) => seMo(a) - seMo(b))
+                .map(x => (+x.m ? MONTHS[+x.m - 1] : x.y) + (+x.d ? " · " + daysTxt(+x.d) : ""))
+            : [],
+          val(r) ? (W ? num(val(r)) + " km" : trailsTxt(val(r))) : "",
+          sum && pl.length > 1 ? val(r) / sum : null
         )
       )
-      .join("")}</div><button type="button" class="btn pri senmap" data-s="${sel}">Pokaż na mapie (${pl.length})</button>`;
-  } else if (cur) {
-    const o = YE[sel],
-      n = Object.keys(o.p).length,
-      pl = R.filter(r => r.id in o.p).sort((a, b) => o.p[b.id] - o.p[a.id] || a.n.localeCompare(b.n, "pl"));
-    season = `<div class="smt-list">${pl.map(r => place(r, [], o.p[r.id] ? trailsTxt(o.p[r.id]) : "")).join("")}</div>`;
-  }
+      .join(
+        ""
+      )}</div>${pl.length > 8 ? `<button type="button" class="plnk" data-semore>${RKOPEN["se" + MODE] ? "Pokaż mniej" : "Pokaż wszystkie (" + pl.length + ")"}</button>` : ""}`;
+    if (multi)
+      season += `<h2 class="st-h">${tr(W ? "Sezon po sezonie" : "Rok po roku")}</h2><table class="st-tab"><tr>${(W ? ["Sezon", "Dni", "Km", "Ośrodki"] : ["Rok", "Cele", "Miejsca", "Kraje"]).map(x => `<th scope="col">${x}</th>`).join("")}</tr>${list
+        .slice()
+        .reverse()
+        .map(x => {
+          const q = W ? SE[x.k] : YE[x.k],
+            ids = Object.keys(q.p),
+            c = W ? [q.d, Math.round(q.km), ids.length] : [q.n, ids.length, new Set(ids.map(id => byId[id].c.split(",")[0])).size];
+          return `<tr${x.k === sel ? ' class="on"' : ""}><td><button type="button" data-sk="${x.k}" aria-label="${x.aria}">${x.lab}</button></td>${c.map(n => `<td>${n ? num(n) : "–"}</td>`).join("")}</tr>`;
+        })
+        .join("")}</table>`;
+    const b1 =
+        per || (!W && !RO) ? `<button type="button" class="btn smt-share">${IC.share || IC.ext}${tr(W ? "Udostępnij sezon" : "Udostępnij rok")}</button>` : "",
+      b2 = W ? `<button type="button" class="btn senmap" data-s="${sel}">${IC.map}${tr("Na mapie")}</button>` : "";
+    season += `<div class="st-act">${b1}${b2}</div>`;
+  } else if (best.length)
+    season = `<h2 class="st-h">${tr(W ? "Twoje ośrodki" : "Twoje miejsca")}</h2><div class="smt-list">${best
+      .slice(0, 5)
+      .map(r => place(r, [], bval(r)))
+      .join("")}</div>`;
+  if (W && !multi && !RO)
+    season += `<button type="button" class="st-imp"><span><b>${tr("Masz to w innej aplikacji?")}</b><small>${tr("Wczytaj, a góry pokażą Twoje sezony")}</small></span>${IC.chev}</button>`;
   const noYear = W ? seNoY : noDate,
-    mine = !!RKOPEN.mine,
     view = $("v-statystyki"),
-    top = view.scrollTop;
+    top = view.scrollTop,
+    nC = Object.keys(cCnt).length,
+    nT = W ? 0 : vis.reduce((q, r) => q + hd(r), 0);
   $("stsc").innerHTML =
-    `<div class="smt smt-${MODE}${cur ? "" : " none"}"><div class="smt-scroll"></div>${cur ? "" : `<div class="smt-h"><b>Brak sezonów</b></div>`}</div>`;
-  const facts = cur ? `<div class="smt-row">${stFacts(list, sel, W, SE, YE)}</div>` : "";
-  $("stats").innerHTML =
-    `${per || (!W && cur && !RO) ? `<button type="button" class="smt-share" aria-label="Udostępnij" title="Udostępnij">${IC.ext}</button>` : ""}
-    ${facts}${season}${!cur && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
-    ${goalsHtml()}<h2 class="st-t">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>
-    <button type="button" class="st-fold" aria-expanded="${mine}"><span>Moje rankingi</span>${IC.chev}</button>${mine ? `<select class="sel" id="rkpick" aria-label="Moje rankingi">${OPTS.map(o => `<option value="${o[0]}"${o[0] === pick ? " selected" : ""}>${o[1]}</option>`).join("")}</select>${rankCard}` : ""}`;
+    `<div class="smt smt-${MODE}${multi ? "" : " none"}"><div class="smt-scroll"></div>${best.length ? "" : `<div class="smt-h"><b>${tr(W ? "Tu wyrosną Twoje sezony" : "Tu wyrosną Twoje góry")}</b></div>`}</div>`;
+  const facts = cur
+    ? stFacts(list, sel, W, SE, YE)
+    : stFx([
+        [vis.length, W ? plur(vis.length, "ośrodek", "ośrodki", "ośrodków") : plur(vis.length, "miejsce", "miejsca", "miejsc")],
+        [nC, plur(nC, "kraj", "kraje", "krajów")],
+        W ? [hi && hi.e + " m", "najwyżej"] : [nT, plur(nT, "cel", "cele", "celów")]
+      ]);
+  $("stats").innerHTML = `${facts ? `<div class="smt-row">${facts}</div>` : ""}${season}${
+    !best.length && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""
+  }${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
+    ${goalsHtml()}<h2 class="st-h">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>`;
   stMountain();
   view.scrollTop = top;
   renderRank();
 }
-/* przyciski w „Moje”: jeden nasłuch, dane z STM */
+/* przyciski w „Ja”: jeden nasłuch, dane z STM */
 $("v-statystyki").addEventListener("click", e => {
   const hit = s => e.target.closest(s);
   const k = hit("[data-sk]");
@@ -943,22 +992,14 @@ $("v-statystyki").addEventListener("click", e => {
   }
   if (hit(".smt-share")) return void (MODE === "w" ? openShare("gory", STM.per) : openShare("rok", STM.sel));
   if (hit(".smt-add")) return void openQuickVisit();
-  if (hit(".st-fold")) {
-    RKOPEN.mine = !RKOPEN.mine;
+  if (hit(".st-imp")) return void openHealthImport();
+  if (hit("[data-semore]")) {
+    RKOPEN["se" + MODE] = !RKOPEN["se" + MODE];
     renderStats();
     return;
   }
-  const more = hit("[data-rkmore]");
-  if (more) {
-    RKOPEN[more.dataset.rkmore] = !RKOPEN[more.dataset.rkmore];
-    renderStats();
-    return;
-  }
-  if (hit("#pgmore")) {
-    RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE];
-    renderStats();
-    return;
-  }
+  const pk = hit(".rks-pk [data-id]");
+  if (pk) return void rkOpen(pk);
   const sm = hit(".senmap");
   if (sm) {
     const o = STM.SE[sm.dataset.s];
@@ -985,12 +1026,6 @@ $("v-statystyki").addEventListener("click", e => {
     );
   }
 });
-$("stats").addEventListener("change", e => {
-  if (e.target.id !== "rkpick") return;
-  statRank[MODE] = e.target.value;
-  renderStats();
-});
-
 /* ogólne zgłoszenie błędu lub pomysłu (trafia do tabeli suggestions, jak inne zgłoszenia) */
 function openBugReport() {
   const can = SBC && store && store.sb && store.uid;

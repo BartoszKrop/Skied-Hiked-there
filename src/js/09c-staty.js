@@ -2,6 +2,8 @@
 const STSEL = { w: null, s: null }; /* wybrany sezon (zima) / rok (lato); null = najnowszy */
 let STM = null; /* dane gór i przycisków z ostatniego renderStats */
 const STX = {}; /* przewinięcie gór w bok, osobno zima i lato */
+let RKWHO = "all"; /* czyje rankingi: all = wszystkich, me = moje */
+const RKMY = { w: null, s: null }; /* wybrany mój ranking; null = pierwszy, w którym coś jest */
 const RKSEL = { w: "cr", s: "ch" }; /* wybrany ranking społeczności */
 let comKind = { cv: "h", cp: "h" }; /* lato, „Popularne” i „Planowane”: h = szlaki (domyślnie), p = miejsca */
 
@@ -248,6 +250,19 @@ function scSvg(o) {
 const scHead = () => (matchMedia("(max-width:699px)").matches ? document.querySelector("header").offsetHeight : 0);
 const SC_H = 340,
   SMT_COL = 58; /* najmniej tyle na szczyt; przy większej liczbie sezonów góry przewija się w bok */
+const ST_V = [7.4, 10, 5.6];
+/* bez dwóch sezonów z datami: na szczytach Twoje trzy największe miejsca (środek = pierwsze) */
+const stTop = (T, H, hd) =>
+  T.length
+    ? `<div class="rks-pk">${[1, 0, 2]
+        .map((i, k) => {
+          const x = T[i];
+          if (!x) return "<span></span>";
+          const y = H - 32 - (H - 32 - hd) * (0.62 + (0.38 * ST_V[k]) / 10);
+          return `<button type="button" data-id="${esc(x.id)}"><span class="rks-lab" style="bottom:${Math.round(H - y + 6)}px"><b>${esc(x.n)}</b><span>${x.val}</span></span></button>`;
+        })
+        .join("")}</div>`
+    : "";
 function stMountain() {
   const host = $("stsc").querySelector(".smt-scroll");
   if (!host || !STM) return;
@@ -264,10 +279,10 @@ function stMountain() {
     W,
     H,
     top: hd,
-    vals: L.length ? L.map(x => x.val) : [6, 10, 7],
+    vals: L.length ? L.map(x => x.val) : ST_V,
     k: L.length ? L.findIndex(x => x.k === STM.sel) : -1,
     lab: L.map(x => (x.k === STM.sel ? tr(x.head) : x.peak))
-  })}<div class="smt-cols">${L.map(x => `<button type="button" data-sk="${x.k}" aria-pressed="${x.k === STM.sel}" aria-label="${x.aria}"><span>${x.lab}</span></button>`).join("")}</div></div>`;
+  })}${L.length ? "" : stTop(STM.top || [], H, hd)}<div class="smt-cols">${L.map(x => `<button type="button" data-sk="${x.k}" aria-pressed="${x.k === STM.sel}" aria-label="${x.aria}"><span>${x.lab}</span></button>`).join("")}</div></div>`;
   if (cw) {
     host.scrollLeft = STX[MODE] ?? host.scrollWidth;
     host.onscroll = () => (STX[MODE] = host.scrollLeft);
@@ -478,7 +493,7 @@ function rkPodium() {
     ord = [1, 0, 2].filter(i => T[i]),
     vals = ord.length ? ord.map(i => [10, 7.4, 5.6][i]) : [7.4, 10, 5.6],
     hd = scHead(),
-    top = hd + 66 /* rząd wyboru rankingu */,
+    top = hd + 20,
     H = SC_H + hd + 20,
     mx = Math.max(...vals),
     B = H - 32;
@@ -486,7 +501,6 @@ function rkPodium() {
   host._hd = hd;
   const box = $("rksc").firstElementChild;
   box.style.setProperty("--sc-h", H + "px");
-  box.style.setProperty("--sc-top", hd + 4 + "px");
   host.innerHTML =
     scSvg({ W, H, top, vals, k: -1 }) +
     `<div class="rks-pk">${ord
@@ -498,26 +512,114 @@ function rkPodium() {
       .join("")}</div>`;
 }
 
+/* moje rankingi z podium: te same pozycje co w rkData; reszta z listy OPTS w renderStats */
+const myKinds = () =>
+  MODE === "w"
+    ? [
+        ["mkm", "Km"],
+        ["mfast", "Prędkość"],
+        ["mdays", "Dni"],
+        ["mrate", "Moje oceny"]
+      ]
+    : [
+        ["mrate", "Moje oceny"],
+        ["mhigh", "Najwyżej"],
+        ["mlong", "Najdłużej"]
+      ];
+const MY_IN = ["kmvis", "fast", "days", "hikerate"]; /* z OPTS: mają już swój przycisk */
+function myData(pick) {
+  const W = MODE === "w",
+    V = R.filter(r => isVis(r.id)),
+    L = [],
+    when = x => [+x.m ? MONTHS[+x.m - 1] : "", x.y].filter(Boolean).join(" "),
+    day = t => (/^\d{4}-\d{2}-\d{2}$/.test(t || "") ? t.split("-").reverse().join(".") : ""),
+    add = (r, c, val, sub, i) =>
+      L.push({ n: i == null ? sname(r) : r.hikes[i].n.replace(/\s*\(\d{3,4}\s?m\)/, ""), sub: esc(sub || ""), val, id: r.id, hi: i, c }),
+    num = (n, u) => (Math.round(n * 10) / 10).toLocaleString("pl-PL") + u;
+  if (W)
+    V.forEach(r => {
+      const v = visits[r.id];
+      if (pick === "mrate") v.r && add(r, v.r, "★ " + v.r, cname(r.c.split(",")[0]));
+      else if (pick === "mdays") {
+        const d = v.stays.reduce((q, x) => q + (+x.d || 0), 0);
+        d && add(r, d, d + " " + plur(d, "dzień", "dni", "dni"), cname(r.c.split(",")[0]));
+      } else
+        v.stays.forEach(x => {
+          if (pick === "mkm") +x.km > 0 && add(r, +x.km, num(+x.km, " km"), when(x));
+          else {
+            const D = (x.dl || []).filter(q => +q.vm > 0);
+            D.length ? D.forEach(q => add(r, +q.vm, num(+q.vm, " km/h"), day(q.t) || when(x))) : +x.vm > 0 && add(r, +x.vm, num(+x.vm, " km/h"), when(x));
+          }
+        });
+    });
+  else
+    R.forEach(r => {
+      const v = visits[r.id];
+      if (!v) return;
+      doneIx(r, v).forEach(i => {
+        const h = r.hikes[i],
+          s = (v.hr && v.hr[i]) || 0,
+          hg = +hikeNameHgt(h) || 0,
+          t = Math.max(
+            0,
+            ...(
+              String(h.t || "")
+                .replace(/,/g, ".")
+                .match(/[\d.]+(?=[^\d]*h)/g) || []
+            ).map(Number)
+          );
+        if (pick === "mrate") s && add(r, s, "★ " + s, sname(r), i);
+        else if (pick === "mhigh") hg && add(r, hg, hg + " m", sname(r), i);
+        else t && add(r, t, esc(h.t), sname(r), i);
+      });
+    });
+  return L.length
+    ? { L: L.sort((a, b) => b.c - a.c || a.n.localeCompare(b.n, "pl")) }
+    : {
+        msg: {
+          mkm: "Brak km. Pojawią się po imporcie z Apple Health albo po wpisaniu km przy wizytach.",
+          mfast: "Brak prędkości. Pojawią się po imporcie z Apple Health albo po wpisaniu przy wizytach.",
+          mdays: "Brak dni. Dodaj dni narciarskie przy wizytach.",
+          mrate: "Oceń miejsca, w których byłeś, a powstanie Twój ranking.",
+          mhigh: "Odhacz szczyty, na których byłeś, a powstanie Twój ranking.",
+          mlong: "Odhacz szlaki, które masz za sobą, a powstanie Twój ranking."
+        }[pick]
+      };
+}
+
 function renderRank() {
   const el = $("comrank");
   if (!el || !$("v-ranking").classList.contains("on")) return;
   const W = MODE === "w",
     md = MODE,
-    ok = !!(SBC && store && store.sb),
-    [main, extra] = rkKinds(),
-    all = main.concat(extra);
-  if (!all.some(k => k[0] === RKSEL[md])) RKSEL[md] = main[0][0];
-  const pick = RKSEL[md],
-    other = extra.find(k => k[0] === pick);
-  if (ok) {
-    loadCommunity();
-    loadRatings();
-    if (pick === "cf") {
-      const first = !PSF.done;
-      psCounts().then(() => first && PSF.done && renderRank());
+    me = RKWHO === "me",
+    ok = me || !!(SBC && store && store.sb);
+  let main, extra, pick, card;
+  if (me) {
+    main = myKinds();
+    const O = renderStats("rank").OPTS;
+    extra = O.filter(o => !MY_IN.includes(o[0]) && !(W && o[0] === "rating"));
+    pick = RKMY[md];
+    if (!main.concat(extra).some(k => k[0] === pick)) pick = (main.find(k => myData(k[0]).L) || main[main.length - 1])[0];
+    if (extra.some(k => k[0] === pick)) {
+      statRank[md] = pick;
+      card = renderStats("rank").rankCard;
+    }
+  } else {
+    [main, extra] = rkKinds();
+    if (!main.concat(extra).some(k => k[0] === RKSEL[md])) RKSEL[md] = main[0][0];
+    pick = RKSEL[md];
+    if (ok) {
+      loadCommunity();
+      loadRatings();
+      if (pick === "cf") {
+        const first = !PSF.done;
+        psCounts().then(() => first && PSF.done && renderRank());
+      }
     }
   }
-  const d = ok ? rkData(pick) : { msg: "Brak połączenia" },
+  const other = extra.find(k => k[0] === pick),
+    d = card != null ? {} : !ok ? { msg: "Brak połączenia" } : me ? myData(pick) : rkData(pick),
     L = d.L || [],
     key = "c" + md + pick,
     rows = (RKOPEN[key] ? L : L.slice(0, 10)).slice(3);
@@ -526,23 +628,42 @@ function renderRank() {
     return `<${tag}${x.id ? ` type="button" data-id="${esc(x.id)}"` : ""}${x.hi != null ? ` data-hi="${x.hi}"` : ""} class="rkrow"><span class="rkn">${k + 4}</span><span class="rkt"><b>${esc(x.n)}</b><small>${x.sub}</small></span>${x.vis ? `<span class="rkok" role="img" aria-label="Byłeś tu">${IC.check}</span>` : ""}<span class="rkv">${x.val}</span></${tag}>`;
   };
   const v = $("v-ranking"),
-    y = v.scrollTop;
-  $("rksc").innerHTML = `<div class="rks rks-${md}"><div class="rks-art"></div>${
+    y = v.scrollTop,
+    was = el.querySelector(".rks-kinds"),
+    x0 = was ? was.scrollLeft : 0;
+  $("rkwho")
+    .querySelectorAll("button")
+    .forEach(b => {
+      b.classList.toggle("on", (b.dataset.w === "me") === me);
+      b.setAttribute("aria-pressed", (b.dataset.w === "me") === me);
+    });
+  $("rksc").innerHTML = `<div class="rks rks-${md}"><div class="rks-art"></div></div>`;
+  el.innerHTML = `${
     ok
       ? `<div class="rks-kinds">${main
-          .map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === pick}"><span>${l}</span></button>`)
+          .map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === pick}">${l}</button>`)
           .join(
             ""
-          )}<label class="rks-more${other ? " on" : ""}"><span>${IC.chev}</span><select id="rkx" aria-label="Więcej rankingów"><option value="" disabled${other ? "" : " selected"}>Więcej rankingów</option>${extra
+          )}<label class="rks-more${other ? " on" : ""}"><span>${other ? other[1] : "Więcej"}${IC.chev}</span><select id="rkx" aria-label="Więcej rankingów"><option value="" disabled${other ? "" : " selected"}>Więcej rankingów</option>${extra
           .map(([k, l]) => `<option value="${k}"${k === pick ? " selected" : ""}>${l}</option>`)
           .join("")}</select></label></div>`
       : ""
-  }</div>`;
-  el.innerHTML = `<div class="rks-body">${other ? `<h2 class="st-t">${other[1]}</h2>` : ""}${
-    ok && !W && (pick === "cv" || pick === "cp")
+  }<div class="rks-body">${
+    ok && !me && !W && (pick === "cv" || pick === "cp")
       ? `<div class="seg" id="rkkind"><button data-k="h" class="${comKind[pick] === "h" ? "on" : ""}">Szlaki</button><button data-k="p" class="${comKind[pick] === "h" ? "" : "on"}">Miejsca</button></div>`
       : ""
-  }${d.wait ? `<div class="rks-msg">${skel(6)}</div>` : d.msg ? `<div class="rks-msg">${d.msg}</div>` : rows.map(row).join("") + rkMoreBtn(key, L.length)}</div>`;
+  }${
+    card != null
+      ? `<div class="rks-my">${card}</div>`
+      : d.wait
+        ? `<div class="rks-msg">${skel(6)}</div>`
+        : d.msg
+          ? `<div class="rks-msg">${d.msg}</div>`
+          : rows.map(row).join("") +
+            rkMoreBtn(key, L.length) +
+            (me && pick === "mrate" && L.length < 6 ? `<div class="rks-msg">Oceń kolejne miejsca, a ranking się wydłuży.</div>` : "")
+  }</div>`;
+  if (x0) el.querySelector(".rks-kinds").scrollLeft = x0;
   $("rksc").querySelector(".rks-art")._top = L.slice(0, 3);
   rkPodium();
   v.scrollTop = y;
@@ -551,7 +672,17 @@ function renderRank() {
 $("v-ranking").addEventListener("click", e => {
   const k = e.target.closest("[data-kind]");
   if (k) {
-    RKSEL[MODE] = k.dataset.kind;
+    rkPick(k.dataset.kind);
+    return;
+  }
+  const w = e.target.closest("[data-w]");
+  if (w) {
+    RKWHO = w.dataset.w;
+    renderRank();
+    return;
+  }
+  if (e.target.closest("#pgmore")) {
+    RKOPEN["pgc" + MODE] = !RKOPEN["pgc" + MODE];
     renderRank();
     return;
   }
@@ -571,9 +702,12 @@ $("v-ranking").addEventListener("click", e => {
 });
 $("v-ranking").addEventListener("change", e => {
   if (e.target.id !== "rkx" || !e.target.value) return;
-  RKSEL[MODE] = e.target.value;
-  renderRank();
+  rkPick(e.target.value);
 });
+function rkPick(k) {
+  (RKWHO === "me" ? RKMY : RKSEL)[MODE] = k;
+  renderRank();
+}
 /* rysunki mają szerokość ekranu i wysokość nagłówka: po pokazaniu zakładki, zmianie rozmiaru albo nagłówka rysujemy je na nowo */
 function scRedraw() {
   const h = $("stsc").querySelector(".smt-scroll");
@@ -585,8 +719,11 @@ if (window.ResizeObserver) {
   const ro = new ResizeObserver(scRedraw);
   [$("stats"), $("comrank"), document.querySelector("header")].forEach(e => ro.observe(e));
 }
-/* po przewinięciu poza niebo nagłówek na Statach dostaje tło */
+/* góry stoją, treść na nie wjeżdża; nagłówek dostaje tło, gdy treść do niego dojdzie */
 ["v-statystyki", "v-ranking"].forEach(id => $(id).addEventListener("scroll", () => scHeader($(id)), { passive: true }));
 function scHeader(v) {
-  document.body.classList.toggle("scx", v.scrollTop > 24);
+  document.body.classList.toggle(
+    "scx",
+    v.scrollTop > (matchMedia("(max-width:699px)").matches ? Math.max(24, v.firstElementChild.offsetHeight - 26 - scHead()) : 24)
+  );
 }

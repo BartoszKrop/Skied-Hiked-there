@@ -91,10 +91,10 @@ document.querySelectorAll(".mk").forEach(function (a) {
     b.setAttribute("aria-pressed", on);
   };
 })();
-/* oceny pod opisem: średnia i liczba ocen z aplikacji. OPINIE = true pokaże też treść opinii (najpierw zmień prawne/index.html, które dziś obiecuje, że tu ich nie ma) */
+/* opinie pod opisem: średnia, liczba ocen i do trzech najpopularniejszych opinii, zawsze bez nicku (prawne/index.html, pkt 11) */
 (function () {
   var box = document.getElementById("ops"),
-    OPINIE = false;
+    OPINIE = true;
   if (!box) return;
   var D = box.dataset;
   function el(t, c, x) {
@@ -118,7 +118,7 @@ document.querySelectorAll(".mk").forEach(function (a) {
           })
         : [];
     if (!R.length && !T.length) return;
-    var h = el("h2", "", OPINIE ? "Opinie" : "Oceny");
+    var h = el("h2", "", T.length ? "Opinie" : "Oceny");
     if (R.length) {
       var s = R.reduce(function (a, x) {
           return a + +x.rating;
@@ -132,7 +132,7 @@ document.querySelectorAll(".mk").forEach(function (a) {
     box.appendChild(h);
     T.slice(0, 3).forEach(function (x) {
       var o = el("div", "op");
-      o.appendChild(el("b", "", x.username ? "@" + x.username : "Anonim"));
+      o.appendChild(el("b", "", "Anonim"));
       if (+x.rating) o.appendChild(el("i", "", "★★★★★".slice(0, +x.rating)));
       o.appendChild(el("p", "", x.note));
       box.appendChild(o);
@@ -140,9 +140,17 @@ document.querySelectorAll(".mk").forEach(function (a) {
     box.hidden = false;
   }
   addEventListener("load", function () {
-    fetch(D.u + "/rest/v1/rpc/get_hike_opinions", { method: "POST", headers: { "apikey": D.k, "Content-Type": "application/json" }, body: JSON.stringify({ pid: D.p }) })
+    var ask = function (fn) {
+      return fetch(D.u + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": D.k, "Content-Type": "application/json" }, body: JSON.stringify({ pid: D.p }) });
+    };
+    /* funkcja bez nicków (social26.sql); gdy nie ma jej jeszcze w bazie: same oceny, bez treści */
+    ask("get_public_opinions")
       .then(function (r) {
-        return r.ok ? r.json() : [];
+        if (r.ok) return r.json();
+        OPINIE = false;
+        return ask("get_hike_opinions").then(function (q) {
+          return q.ok ? q.json() : [];
+        });
       })
       .then(function (L) {
         draw(Array.isArray(L) ? L : []);

@@ -81,7 +81,7 @@ function wpChoice(sp) {
     `<button type="button" class="wch ${m}" data-m="${m}"><span class="wcb"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${tr(t)}</b><i>${tr(u)}</i></span></span></button>`;
   sp.insertAdjacentHTML(
     "beforeend",
-    `<div class="wcs" role="dialog" aria-modal="true" aria-labelledby="wct"><h1 id="wct">${tr("Gdzie już byłeś?")}</h1>${half("w", '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>', "Zimą", "na nartach")}${half("s", '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', "Latem", "na szlaku")}</div>`
+    `<div class="wcs" role="dialog" aria-modal="true" aria-labelledby="wct"><div><p>Mountained</p><h1 id="wct">${tr("Gdzie już byłeś?")}</h1></div><div class="wcr">${half("w", '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>', "Zimą", "na nartach")}${half("s", '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', "Latem", "na szlaku")}</div></div>`
   );
   sp.classList.add("pick");
   sp.querySelector(".wcs").onclick = e => {
@@ -102,7 +102,7 @@ function wpChoice(sp) {
         sp.classList.add("out");
         setTimeout(() => sp.remove(), 700);
       },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 760
     );
   };
 }

@@ -645,7 +645,7 @@ function placeMap(r, hi = null) {
 }
 /* ostatni widok mapki 3D zapamiętany jako obraz: przy kolejnym wejściu widać go od razu, a żywa mapa wczytuje się pod spodem.
    Zostaje po aktualizacji aplikacji (sw.js ma "sht-mm" na liście) */
-const mmKey = M => "/mm/" + encodeURIComponent(M.key);
+const mmKey = M => "/mm2/" + encodeURIComponent(M.key);
 async function mmShow(M) {
   try {
     const hit = await (await caches.open("sht-mm")).match(mmKey(M));
@@ -1006,12 +1006,63 @@ function pmPts(r) {
   };
 }
 function pmPt(r, h, k) {
-  const s = hkState(r.id, k);
+  const s = hkState(r.id, k),
+    d = DIFF.indexOf(h.d);
   return {
     type: "Feature",
     geometry: { type: "Point", coordinates: h.ll },
-    properties: { n: hkShort(h), g: pkKind(h), s, o: (s === "v" ? 0 : 5) + (pkKind(h) === "t" ? 0 : 1) }
+    properties: {
+      n: hkShort(h),
+      g: pkKind(h),
+      s,
+      o: (s === "v" ? 0 : 5) + (pkKind(h) === "t" ? 0 : 1),
+      no: HKNO.id === r.id ? String(HKNO.m[k] || "") : "",
+      nc: s === "v" ? "nv" : "n" + (d < 0 ? 1 : d)
+    }
   };
+}
+/* mapa u góry strony miejsca: krążki z numerami jak na liście; gdzie się nie mieszczą, zostaje mała kropka */
+function pmNos(map) {
+  const css = getComputedStyle(document.documentElement),
+    K = { nv: "#0c7a58", n0: "--nr0", n1: "--nr1", n2: "--nr2" };
+  Object.keys(K).forEach(k => K[k][0] === "-" && (K[k] = css.getPropertyValue(K[k]).trim()));
+  /* krążek z numerem jako obraz (bez pobierania czcionki mapy), rysowany dopiero, gdy mapa go potrzebuje */
+  map.on("styleimagemissing", e => {
+    const [k, n] = e.id.split("-");
+    if (!K[k] || !n || map.hasImage(e.id)) return;
+    const g = document.createElement("canvas").getContext("2d");
+    g.canvas.width = g.canvas.height = 84;
+    g.beginPath();
+    g.arc(42, 42, 37, 0, 7);
+    g.fillStyle = K[k];
+    g.fill();
+    g.lineWidth = 6;
+    g.strokeStyle = g.fillStyle = "#fff";
+    g.stroke();
+    g.font = "700 38px " + getComputedStyle(document.body).fontFamily;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(n, 42, 44);
+    map.addImage(e.id, g.getImageData(0, 0, 84, 84), { pixelRatio: 3 });
+  });
+  map.addLayer({
+    id: "po",
+    type: "circle",
+    source: "pt",
+    paint: {
+      "circle-color": ["match", ["get", "nc"], "nv", K.nv, "n0", K.n0, "n2", K.n2, K.n1],
+      "circle-radius": 4,
+      "circle-stroke-color": "#fff",
+      "circle-stroke-width": 1.5
+    }
+  });
+  map.addLayer({
+    id: "pn",
+    type: "symbol",
+    source: "pt",
+    filter: ["!=", ["get", "no"], ""],
+    layout: { "icon-image": ["concat", ["get", "nc"], "-", ["get", "no"]], "icon-padding": 0, "symbol-sort-key": ["to-number", ["get", "no"]] }
+  });
 }
 /* sieć szlaków w kolorach znaków */
 function pmSummerNet(map, D) {
@@ -1025,6 +1076,7 @@ function pmSummer(map, r, D) {
   const P = pmPts(r);
   if (!P.features.length) return pmDot(map, r);
   map.addSource("pt", { type: "geojson", data: P, maxzoom: 10 }); // punktów nie trzeba ciąć na drobne kafelki
+  if (MINI && MINI.map === map) return pmNos(map);
   ["#2f8f2a", "#e8940c", "#7a5a3c"].forEach((c, i) => {
     const g = document.createElement("canvas").getContext("2d");
     g.canvas.width = g.canvas.height = 48;
@@ -1136,22 +1188,10 @@ function placeCard(r, v) {
   /* nazwa na obrazie gór */
   const nm = document.createElement("div"),
     h2 = hero.querySelector("h2");
-  nm.className = "phn";
+  nm.className = "phn lo";
   if (pill) pill.remove();
   nm.append(h2);
-  nm.insertAdjacentHTML(
-    "beforeend",
-    `<div>${[
-      r.c
-        .split(",")
-        .map(c => esc(tr(cname(c))))
-        .join(", "),
-      pill && esc(pill.textContent)
-    ]
-      .filter(Boolean)
-      .join(" · ")}</div>`
-  );
-  top.append(nm);
+  nm.insertAdjacentHTML("beforeend", `<div class="phsub">${placeSub(r)}</div>`);
   fitName(h2);
   let desc = hero.nextElementSibling;
   if (desc && !desc.classList.length) {
@@ -1181,27 +1221,29 @@ function placeCard(r, v) {
     link.classList.add("offs");
     link.removeAttribute("style");
   }
-  /* byłeś: najpierw Twoje wizyty; nie byłeś: najpierw to, co pomaga zdecydować */
+  /* wariant G: nazwa i opis, byłeś?, co mówią inni, cele z numerami jak na mapie; dalej Twoje wizyty i reszta */
   const visit = [sect("#saddstay"), rate, note, q(":scope>.rcat")],
-    about = phAbout(desc, tiles.isConnected ? tiles : null, wx),
+    about = phAbout(null, tiles.isConnected ? tiles : null, wx),
     who = q("#opfr"),
     act = [q("#sstat") || q(".two"), q(".frwant"), q(".outq")],
     fav = q("#favruns"),
     ops = sect("#opsec"),
-    hikes = q(".hks");
-  /* fakty i głos kogoś, kto był; dalej: byłeś = Twoje wizyty, nie byłeś = opinie i opis */
-  const fx = phFacts(placeFacts(r)),
-    lead = phLead();
+    hikes = q(".hks"),
+    fx = W ? phFacts(placeFacts(r).filter(x => !String(x[0]).startsWith("★"))) : null,
+    lead = ops ? null : phLead();
+  if (ops) ops.querySelector(".sh").innerHTML = phOpHead(...phAvg(r));
   hero.remove();
-  const order = been ? [...act, fx, lead, ...visit, about, W ? fav : hikes, who, ops] : [...act, fx, lead, about, W ? fav : hikes, who, ops, ...visit];
-  order.filter(Boolean).forEach(e => close.before(e));
+  [nm, desc, ...act, fx, ...(ops ? [ops] : [lead, W ? who : null]), W ? fav : hikes, ...visit, about, ops || W ? null : who]
+    .filter(Boolean)
+    .forEach(e => close.before(e));
+  fitName(h2);
   if (link) close.before(link);
   if (row && row !== link) row.remove();
   obrBtn(r, v);
   phBody(sh, top, [
-    ["Opinie", ops || who],
-    ["O miejscu", about],
+    ["Opinie", ops || lead],
     [W ? "Trasy" : "Cele", W ? fav : hikes],
+    ["O miejscu", about],
     ["Moje", been ? visit.find(Boolean) : null]
   ]);
   phLeadFill(r);
@@ -1242,9 +1284,8 @@ function placeFacts(r) {
   return L.slice(0, 4);
 }
 /* najlepszy głos: najpierw znajomy z tekstem, potem najbardziej lubiana opinia */
-function phVoice(r) {
-  const cut = t => (t.length > 170 ? t.slice(0, 168).replace(/\s+\S*$/, "") + "…" : t),
-    X = [];
+function phVoices(r) {
+  const X = [];
   if (TRV && TRV.id === r.id) {
     const o = hikeOps(r, TRV.i);
     o.fr.forEach(x => X.push({ u: x.u, st: x.st, t: x.hn, o: x.ord + 1e6 }));
@@ -1275,16 +1316,57 @@ function phVoice(r) {
       });
   }
   X.sort((a, b) => b.o - a.o);
-  return X[0] && { ...X[0], t: cut(X[0].t) };
+  return X;
+}
+/* średnia i liczba ocen: ośrodek albo szlak; latem miejsce = wszystkie jego szlaki razem */
+function phAvg(r) {
+  const H = RATEH[r.id] || {},
+    q = TRV && TRV.id === r.id ? H[TRV.i] : rateOn() ? rateOf(r.id) : null;
+  if (q && q.n) return [q.a, q.n];
+  if (MODE === "w" || TRV) return [0, 0];
+  const L = Object.keys(H)
+      .filter(i => r.hikes[i] && !r.hikes[i].del && H[i].n)
+      .map(i => H[i]),
+    n = L.reduce((k, x) => k + x.n, 0);
+  return [n ? L.reduce((k, x) => k + x.a * x.n, 0) / n : 0, n];
+}
+const phOpHead = (a, n) => `<b class="phoh">${tr("Co mówią inni")}</b>${n ? `<span class="phoa"><b>${fmtAvg(a)}</b> ★ ${nRat(n)}</span>` : ""}`;
+/* nad nazwą nic nie leży: kraj i ile celów za Tobą */
+function placeSub(r) {
+  const c = r.c
+    .split(",")
+    .map(c => esc(tr(cname(c))))
+    .join(", ");
+  if (MODE === "w") return [c, r.g.length ? esc(r.g[r.g.length - 1]) : ""].filter(Boolean).join(" · ");
+  const n = liveN(r),
+    d = doneIx(r, visits[r.id]).length;
+  return `${c}, ${d ? `${tr("byłeś w")} ${d} ${tr("z")} ${n}` : `${n} ${tr(plur(n, "cel", "cele", "celów"))}`}`;
 }
 function phLeadFill(r) {
   const b = document.querySelector("#sheet .phq");
-  if (!b) return;
-  const x = phVoice(r);
-  b.hidden = !x;
-  if (!x) return;
-  b.innerHTML = `<i aria-hidden="true">${esc((x.u || "?").charAt(0).toUpperCase())}</i><div><p>„${esc(x.t)}”</p><small>${x.u ? `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>` : tr("Anonim")}${x.w ? ", " + esc(x.w) : ""}${x.st ? ` <span class="phs">${"★".repeat(x.st)}</span>` : ""}</small></div>`;
+  if (!b || !r) return;
+  const X = phVoices(r),
+    [a, n] = phAvg(r),
+    all = b.dataset.all === "1",
+    cut = t => (all || t.length <= 170 ? t : t.slice(0, 168).replace(/\s+\S*$/, "") + "…");
+  b.hidden = !X.length && !n;
+  if (b.hidden) return;
+  b.innerHTML = `<div class="sh">${phOpHead(a, n)}</div>${(all ? X : X.slice(0, 1))
+    .map(
+      x =>
+        `<div class="phqc"><div><i aria-hidden="true">${esc((x.u || "?").charAt(0).toUpperCase())}</i>${x.u ? `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>` : `<b>${tr("Anonim")}</b>`}${x.st ? `<span class="phs">${"★".repeat(x.st)}</span>` : ""}</div><p>${esc(cut(x.t))}</p>${x.w ? `<small>${esc(x.w)}</small>` : ""}</div>`
+    )
+    .join(
+      ""
+    )}${X.length > 1 || (X[0] && X[0].t.length > 170) ? `<button type="button" class="phqm">${all ? tr("Pokaż mniej") : `${tr("Wszystkie opinie")} (${X.length})`}</button>` : ""}`;
+  const m = b.querySelector(".phqm");
+  if (m)
+    m.onclick = () => {
+      b.dataset.all = all ? "" : "1";
+      phLeadFill(r);
+    };
 }
+
 /* treść w jednym pudełku nad obrazem i przyciski do części strony (zostają u góry przy przewijaniu) */
 function phBody(sh, top, tabs) {
   const b = phEl("phb"),
@@ -1399,6 +1481,25 @@ function trvRound(r, i, hk, mine) {
   };
   p.replaceWith(row);
 }
+/* droga przez kolejne punkty trasy (h.rt): które masz za sobą, stuknięcie otwiera punkt */
+function trvWay(r, h) {
+  const L = (h.rt || []).map(n => r.hikes.findIndex(x => !x.rt && !x.del && (x.on || x.n) === n)).filter(k => k >= 0);
+  if (L.length < 2) return null;
+  const e = phEl(
+    "trvway",
+    `<div class="sh"><b>${tr("Droga")}</b></div>${L.map(k => {
+      const x = r.hikes[k],
+        hg = hikeNameHgt(x),
+        on = hkState(r.id, k) === "v";
+      return `<button type="button" data-k="${k}"${on ? ' class="on"' : ""}><i>${on ? CHK : ""}</i><span><b>${esc(hkShort(x))}</b>${hg ? `<small>${hg} m</small>` : ""}</span>${IC.chev}</button>`;
+    }).join("")}`
+  );
+  e.onclick = ev => {
+    const b = ev.target.closest("[data-k]");
+    if (b) trvOpen(r.id, +b.dataset.k);
+  };
+  return e;
+}
 function trvCard(r, i) {
   const sh = $("sheet"),
     h = r.hikes[i],
@@ -1408,11 +1509,10 @@ function trvCard(r, i) {
     hk = q(".trvb"),
     T = trasa(r, h),
     hg = hikeNameHgt(h),
-    rt = (RATEH[r.id] || {})[i],
-    top = phEl("phero trvk"),
+    top = phEl("phtop trvk"),
     nm = phEl(
-      "phn",
-      `<h2>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</h2><div>${esc(r.n.replace(/\s*\([^)]*\)/g, "").trim())}${h.sk ? " · " + esc(h.sk) : ""}</div>`
+      "phn lo",
+      `<h2>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</h2><div class="phsub">${[r.n.replace(/\s*\([^)]*\)/g, "").trim(), h.d && tr(h.d), h.t, hg && hg + " m"].filter(Boolean).map(esc).join(", ")}${h.sk ? " · " + esc(h.sk) : ""}</div>`
     ),
     back = bar.querySelector(".trvback"),
     gear = q(".trvpills .hkgear"),
@@ -1432,35 +1532,27 @@ function trvCard(r, i) {
     gear.className = "hgear hkgear";
     pb.append(gear);
   }
-  top.append(placeMap(r, h.ll ? i : null), nm);
   const b3 = h.ll && m3Btn(r, i);
-  if (b3) top.append(b3);
+  if (b3) pb.lastElementChild === back ? pb.append(b3) : pb.lastElementChild.before(b3);
+  if (b3) setTimeout(() => TRV && TRV.id === r.id && TRV.i === i && m3Warm(r, i), 900); // góry gotowe przed stuknięciem w „3D”
   const tk = [...hk.querySelectorAll(".tk2 .tick")];
   if (tk[0]) set(tk[0], "Byłem");
   if (tk[1]) set(tk[1], "Planuję");
   const pie = hk.querySelector(".hkpie");
   if (pie) st.append(pie);
-  const fx = phFacts(
-      [
-        h.t && [esc(h.t), tr("czas")],
-        h.d && [esc(tr(h.d)), tr("trudność")],
-        hg && [hg + " m", tr("wysokość")],
-        rt && rt.n && [`★ ${fmtAvg(rt.a)}`, nRat(rt.n)],
-        T && [String(T.km).replace(".", ",") + " km", tr("długość")],
-        T && ["↑ " + T.up + " m", tr("podejście")]
-      ]
-        .filter(Boolean)
-        .slice(0, 4)
-    ),
-    lead = phLead(),
+  const fx = phFacts([T && [String(T.km).replace(".", ",") + " km", tr("długość")], T && ["↑ " + T.up + " m", tr("podejście")]].filter(Boolean).slice(0, 4)),
     o = hk.querySelector(".hkd"),
-    about = phAbout(o, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt", false, h)) : null),
-    sec = hk.querySelectorAll(".trvsec");
+    about = phAbout(null, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt", false, h)) : null),
+    sec = hk.querySelectorAll(".trvsec"),
+    way = trvWay(r, h);
   if (o) o.className = "smdesc open";
   const hb = hk.querySelector(".hb"),
-    mine = hk.classList.contains("done");
-  /* sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
-  hb.prepend(...[st, fx, lead, ...(mine ? [sec[0], about] : [about, sec[0]])].filter(Boolean));
+    mine = hk.classList.contains("done"),
+    rt0 = hb.querySelector(":scope>.small");
+  if (way && rt0) rt0.remove();
+  /* opinie na wierzchu; sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
+  sec[1].insertAdjacentHTML("afterbegin", `<div class="sh">${phOpHead(...phAvg(r))}</div>`);
+  hb.prepend(...[nm, o, st, about, fx, sec[1], way, sec[0]].filter(Boolean));
   head.remove();
   trvRound(r, i, hk, mine);
   const mw = q(".trvmapw");
@@ -1468,7 +1560,7 @@ function trvCard(r, i) {
   sh.prepend(pb, top);
   phBody(sh, top, [
     ["Opinie", sec[1]],
-    ["O miejscu", about],
+    ["Droga", way],
     ["Moje", mine ? sec[0] : null],
     ["W pobliżu", q(".trvoth")]
   ]);
