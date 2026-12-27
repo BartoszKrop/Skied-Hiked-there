@@ -10,6 +10,9 @@
 - Na górze jedno pytanie naraz (`tierAsk`: nazwa i S–D, „Nie do oceny”, „Później”), niżej lista do przeciągania. Dwa dotknięcia nazwy przenoszą ją do „Nie do oceny” na samym dole i z powrotem (`tierSet`; osobne pola `v.nt` / `v.nh[i]`, nie są tierem i nigdzie się nie liczą).
 - Zawsze rozłożona do układania (cudzy profil tylko do czytania), pod nią lista życzeń i „Gdzie jechać dalej”.
 
+## Kolory krajobrazu
+- Lato, jasny motyw: niebo według pory dnia (`scPora`: świt, dzień, zachód; w nocy świt). Ciemny motyw `sd`, zima `w`.
+
 ## Staty → Moje (`#v-statystyki`: `#stats`, `#statfoot`)
 - Jeden krajobraz (v1016, wariant A właściciela; `scSvg`, `stMountain`, `SC_K`): scena `#stsc` zaczyna się na samej górze ekranu, na telefonie pod nagłówkiem (`body.scn`: nagłówek przezroczysty, bez pasm i `#fx`; po przewinięciu `body.scx` daje mu tło). Zimą szczyt = sezon (wysokość = dni, bez dni liczba ośrodków), latem szczyt = rok (odhaczone cele, bez celów miejsca); wybrany większy, w pełnym kolorze, z chorągiewką i podpisem „3 cele”, reszta blada; wiele sezonów przewija się w bok (min. 58 px na szczyt). Stuknięcie wybiera sezon (`STSEL`). Latem w jasnym motywie poranek, w ciemnym zmierzch; zima zawsze wieczór.
   Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.

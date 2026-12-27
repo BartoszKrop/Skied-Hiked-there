@@ -21,20 +21,6 @@ function rkOpen(k) {
 /* ---------- góry sezonów ---------- */
 /* ---------- krajobraz Statów (wariant A): niebo, słońce, pasma za mgłą, szczyty i lasy; wybrany szczyt bliżej, z chorągiewką ---------- */
 const SC_K = {
-  s: {
-    nie: ["#8fc3d0", "#bfdcd8", "#f6e7cd", "#ffd9a8"],
-    sl: "#fff4d8",
-    p1: ["#a9c6c6", "#dfe2cd"],
-    p2: ["#8bb3ae", "#d3dcc3"],
-    dj: ["#cfd3bd", "#a9c7ae", "#cddcc2"],
-    dc: ["#9fb5aa", "#8ab09f", "#bcd2ba"],
-    bj: ["#fdebcf", "#e9cfa8", "#7fb387", "#4f9a78"],
-    bc: ["#a98f7c", "#8d8a72", "#3f8068", "#2c6b57"],
-    h1: ["#2f7a61", "#226552"],
-    h2: ["#175044", "#0f3f37"],
-    fl: "#e4532f",
-    cy: "#1d2f35"
-  },
   sd: {
     nie: ["#141b33", "#33345a", "#85586a", "#d99a6c"],
     sl: "#ffd9a8",
@@ -64,7 +50,62 @@ const SC_K = {
     cy: "#fff"
   }
 };
-const scKol = () => SC_K[MODE === "w" ? "w" : document.body.classList.contains("light") ? "s" : "sd"];
+/* lato, jasny motyw: niebo według pory dnia tam, gdzie jest telefon; w nocy świt */
+Object.assign(SC_K, {
+  swit: {
+    sl: "#fff1d6",
+    fl: "#e4532f",
+    cy: "#1d2f35",
+    nie: ["#8a83b5", "#c9a4ba", "#f3c3b0", "#fde2c2"],
+    p1: ["#b7a3bf", "#ecc9bb"],
+    p2: ["#9c8fb0", "#dcb9b3"],
+    dj: ["#d5b9b9", "#b0a5a8", "#d8c1b8"],
+    dc: ["#a08fa8", "#8d8a9a", "#bfa8ac"],
+    bj: ["#fff1e6", "#ecc0a8", "#92a886", "#5f8a72"],
+    bc: ["#a37f8c", "#7f6f86", "#4b7266", "#365d58"],
+    h1: ["#3d6a5e", "#2d544c"],
+    h2: ["#22433f", "#173331"]
+  },
+  dzien: {
+    sl: "#fffbe6",
+    fl: "#e4532f",
+    cy: "#1d2f35",
+    nie: ["#5ea9d8", "#93c9e6", "#c9e5ef", "#eef6ee"],
+    p1: ["#a9cbd8", "#d7e8e4"],
+    p2: ["#83b1bd", "#c3dbd2"],
+    dj: ["#c6d6cf", "#9cc4ae", "#c9ddcc"],
+    dc: ["#8fb0b0", "#7faa9b", "#b2cfbf"],
+    bj: ["#ffffff", "#d9d2c4", "#86bd6f", "#4f9a5c"],
+    bc: ["#a8a59e", "#85877f", "#3f8054", "#2c6b48"],
+    h1: ["#2f7a4c", "#226540"],
+    h2: ["#1b5238", "#123f2b"]
+  },
+  zachod: {
+    sl: "#fff1c9",
+    fl: "#e4532f",
+    cy: "#1d2f35",
+    nie: ["#e2693a", "#f08a4b", "#f7b267", "#ffdc9c"],
+    p1: ["#e59a63", "#f6c78a"],
+    p2: ["#cf7c52", "#eeb079"],
+    dj: ["#e0a578", "#c08a63", "#dfae80"],
+    dc: ["#b56f52", "#a06a50", "#c98f69"],
+    bj: ["#fff0d2", "#f2b57e", "#5fae6c", "#33935c"],
+    bc: ["#a8684f", "#86604a", "#2c7a50", "#1f6a43"],
+    h1: ["#247347", "#1b5f3b"],
+    h2: ["#165032", "#0f3e27"]
+  }
+});
+/* wschód i zachód z długości dnia w połowie Europy (47°N), środek dnia ok. 12:15, latem 13:15: do koloru nieba wystarczy */
+function scPora(d = new Date()) {
+  const n = (d - new Date(d.getFullYear(), 0, 1)) / 864e5,
+    pol = (12.2 - 3.7 * Math.cos((2 * Math.PI * (n + 10)) / 365)) / 2,
+    st = Math.max(new Date(d.getFullYear(), 0, 1).getTimezoneOffset(), new Date(d.getFullYear(), 6, 1).getTimezoneOffset()),
+    mid = 12.25 + (d.getTimezoneOffset() < st ? 1 : 0),
+    h = d.getHours() + d.getMinutes() / 60;
+  if (h < mid - pol + 2 || h > mid + pol + 1) return "swit";
+  return h > mid + pol - 1.5 ? "zachod" : "dzien";
+}
+const scKol = () => SC_K[MODE === "w" ? "w" : document.body.classList.contains("light") ? scPora() : "sd"];
 let scN = 0;
 /* o: {W, H, vals, k: wybrany (-1 = wszystkie w pełnym kolorze), lab: [podpisy nad szczytami], top: ile px zajmuje nagłówek i to, co na niebie} */
 function scSvg(o) {

@@ -107,7 +107,7 @@ function meMark() {
   meMark.m = null;
   if (!ME) return;
   if (ML) {
-    meMark.m = new maplibregl.Marker({ element: meEl(ML) }).setLngLat([ME.x, ME.y]).addTo(ML);
+    meMark.m = m3mMark(new maplibregl.Marker({ element: meEl(ML) }).setLngLat([ME.x, ME.y]).addTo(ML));
   } else {
     const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     c.setAttribute("cx", px(ME.x));

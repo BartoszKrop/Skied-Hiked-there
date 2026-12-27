@@ -141,7 +141,7 @@ async function tnLoad1() {
   if (ML.isMoving() || mlDet.busy || mlVeil.drop || hkFly.on) return tnLoad(500);
   const idx = await tnIdx(),
     want = tnWanted(),
-    b = ML.getBounds(),
+    b = m3mBounds(true),
     keys = [],
     cell = v => Math.floor(v / TN_CELL);
   for (let i = cell(b.getWest()); i <= cell(b.getEast()); i++)
@@ -232,6 +232,7 @@ function tnTap(pt, ll, map = ML) {
   const main = map === ML,
     layer = main ? "tn-r" : "tr"; // okno 3D ma własną warstwę szlaków
   if (MODE !== "s" || !map.getLayer(layer) || (main && map.getZoom() < TN_Z)) return false;
+  if (lfStationAt(map, pt)) return false; // znak stacji kolei: dymek kolei (14e)
   const box = d => [
     [pt.x - d, pt.y - d],
     [pt.x + d, pt.y + d]

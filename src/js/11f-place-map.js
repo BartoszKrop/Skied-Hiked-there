@@ -548,6 +548,8 @@ let MINI = null;
 function miniDrop() {
   if (MINI && MINI.map) MINI.map.remove();
   MINI = null;
+  m3WarmDrop();
+  m3mSync();
 }
 /* ekran wczytywania mapki: krajobraz 3D z trójkątów wyrasta rzędami z płaskiego terenu, potem po graniach przechodzi światło, aż mapa będzie gotowa.
    Rzędy animuje samo transform/opacity, więc ruch nie staje, gdy telefon buduje mapę. Kształt zależy od miejsca (id) */
@@ -635,6 +637,7 @@ function placeMap(r, hi = null) {
       MINI.hi = hi;
       const M = MINI;
       if (M.fit) setTimeout(() => M.fit(900), 60);
+      if (M.done) m3Warm(r, hi);
     }
   }
   requestAnimationFrame(() => MINI && MINI.map && MINI.map.resize());
@@ -660,6 +663,7 @@ const mmShown = M => M.el && M.el.classList.add("on");
 function mmKeep(M, map, save) {
   M.done = true;
   mmShown(M);
+  setTimeout(() => MINI === M && m3Warm(M.r, M.hi), 700);
   const img = M.el.querySelector(".mmpost");
   if (img) {
     img.classList.add("out");
@@ -728,6 +732,7 @@ async function pmStart(M, box, live) {
     }
     map.on("style.load", () => {
       M.ok = true;
+      if (d3) m3Hide(map);
       (MODE === "w" ? pmWinter : pmSummer)(map, M.r, D);
       if (D.tr) pmLate(map, D, () => (live ? pmBig : MINI) === M);
       pmMarks();
@@ -746,6 +751,7 @@ async function pmStart(M, box, live) {
           e.className = "m3p on nolab";
           e.innerHTML = "<i></i>";
           M.pin = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(h.ll).addTo(map);
+          m3Reg(M.pin);
           m3Fly(map, h.ll, { zoom: 12.2, pitch: 60 }, { top: 80, bottom: 90 }, t, () => MINI === M && M.hi != null);
         };
         m3Fit(map, D.p, pad);
@@ -932,6 +938,12 @@ function pmNums(map, D, big) {
     paint: { "text-color": "#ffffff" }
   });
 }
+/* w 3D: miejsce w kolizjach pod każdym punktem źródła, tuż pod warstwą „before” (nazwa z podkładu w tym miejscu znika) */
+function pmBlk(map, source, before) {
+  if (!map.getTerrain()) return;
+  if (!map.hasImage("blkp")) map.addImage("blkp", { width: 18, height: 18, data: new Uint8Array(18 * 18 * 4) });
+  map.addLayer({ id: "blk-" + source, type: "symbol", source, layout: { "icon-image": "blkp", "icon-allow-overlap": true, "icon-padding": 0 } }, before);
+}
 function pmDot(map, r) {
   map.addSource("me", { type: "geojson", data: { type: "Point", coordinates: [r.x, r.y] } });
   map.addLayer({
@@ -945,6 +957,7 @@ function pmDot(map, r) {
       "circle-stroke-width": 2.2
     }
   });
+  pmBlk(map, "me", "me");
 }
 /* zakres mapy huba: od razu, bez sieci */
 function pmGeo(r) {
@@ -1008,6 +1021,7 @@ function pmSummerNet(map, D) {
 }
 function pmSummer(map, r, D) {
   pmSummerNet(map, D);
+  lfBind(map);
   const P = pmPts(r);
   if (!P.features.length) return pmDot(map, r);
   map.addSource("pt", { type: "geojson", data: P, maxzoom: 10 }); // punktów nie trzeba ciąć na drobne kafelki
@@ -1047,6 +1061,7 @@ function pmSummer(map, r, D) {
       "icon-ignore-placement": true
     }
   });
+  pmBlk(map, "pt", "po");
   map.addLayer({
     id: "pn",
     type: "symbol",

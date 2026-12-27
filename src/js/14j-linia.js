@@ -345,7 +345,7 @@ function rtProfTap(e, el) {
   if (map.rtAt) map.rtAt.remove();
   const dot = document.createElement("div");
   dot.className = "rtat";
-  map.rtAt = new maplibregl.Marker({ element: dot }).setLngLat(o.pts[i]).addTo(map);
+  map.rtAt = m3mMark(new maplibregl.Marker({ element: dot }).setLngLat(o.pts[i]).addTo(map));
   const q = map.project(o.pts[i]),
     m = map.getContainer().getBoundingClientRect(),
     under = el.closest("#trsh, #rtsh").getBoundingClientRect().top - m.top;

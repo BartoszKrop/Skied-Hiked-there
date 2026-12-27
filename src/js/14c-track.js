@@ -280,6 +280,7 @@ async function openHubMap(r, focus) {
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    lfBind(map);
     /* Własny zoom kółkiem i gładzikiem (też szczypanie na gładziku = wheel z ctrlKey); okno pod mapą nie przewija się. */
     box.addEventListener(
       "wheel",

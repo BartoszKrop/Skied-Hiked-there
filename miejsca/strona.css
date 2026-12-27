@@ -84,3 +84,18 @@ body.p{--acc:#85552f;--cta:#94623a;overflow-x:hidden}body.p.w{--acc:#1565ba;--ct
 /* góry w 3D na okładce (gora.js) */
 .p .cov{height:clamp(250px,42vh,340px)}.cov .g3{position:absolute!important;inset:0;opacity:0;transition:opacity .9s}.cov.on .g3{opacity:1}.cov .top{z-index:2}.cov.on::after{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:1;background:linear-gradient(rgba(12,22,40,.5),transparent);pointer-events:none}.cov.on .brand{color:#fff}
 @media(min-width:700px){.p .cov{height:400px}}@media(prefers-reduced-motion:reduce){.cov .g3{transition:none}}
+
+/* układ: okładka, nazwa, opis, małe przyciski, oceny, szlaki jako wiersze */
+.p .hd .lede{margin:12px 0 0;font-size:17px;line-height:1.5}.hd .chips{margin:12px 0 0}
+.p .mks{display:flex;gap:8px;max-width:none}.p .mk{min-height:44px;padding:0 16px;border-radius:999px;font-size:15px}.p .mk svg{width:17px;height:17px}
+.p .cov #map{display:none;position:absolute;inset:0;z-index:1;height:auto;margin:0;border:0;border-radius:0}.cov.mapa #map{display:block!important}.cov.mapa .g3{display:none}.cov.mapa::after{z-index:2}.cov.mapa .brand{color:#fff}.cov.mapa .top{z-index:3;pointer-events:none}.cov.mapa .top a{pointer-events:auto}
+.cov .maplibregl-ctrl-top-right{top:56px}.cov #mapcard{bottom:34px}.cov .maplibregl-ctrl-bottom-right{bottom:22px}
+.mbt{position:absolute;right:12px;bottom:34px;z-index:3;min-height:44px;padding:0 17px;border:0;border-radius:999px;background:#fffffff2;color:#2a2014;font:700 15px var(--fb);cursor:pointer}.cov.mapa .mbt{right:auto;left:12px}
+#ops h2{display:flex;align-items:baseline;gap:8px;margin:20px 0 0;font:800 24px var(--fd)}#ops h2 b{margin-left:auto;font:700 17px var(--fb)}#ops h2 small{font:400 14px var(--fb);color:var(--mute)}
+.op{padding:13px 0;border-bottom:1px solid var(--line)}.op b{font-size:15px}.op i{float:right;font-style:normal;color:#a86a00;letter-spacing:1px}.op p{margin:4px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.p .list{gap:0}.p .tr{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:13px 0}.p .tr:hover{transform:none}.p .tr .sk .tag{display:none}.p .tr p{-webkit-line-clamp:2}
+.p .near{display:block}.p .near a{display:flex;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:5px 0;font-size:16px}.p .near small{margin-left:auto}
+.p .flt{flex-wrap:nowrap;margin:22px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.p .flt button{flex:none}
+.p .facts{margin-top:22px}
+@media(min-width:700px){.p .cov #map{height:auto;margin:0;border:0;border-radius:0}}
+.hd{z-index:4}

@@ -54,41 +54,13 @@
   };
   mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync);
   new ResizeObserver(sz).observe(hd);
-  if (nv)
-    new ResizeObserver(() => {
-      sz();
-      navPill(false);
-    }).observe(nv);
+  if (nv) new ResizeObserver(sz).observe(nv);
   sync();
 }
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
 /* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
 const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["statystyki", "ranking"] };
 const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "";
-/* górka zaznaczająca wybraną zakładkę */
-function navPill(anim) {
-  const nv = $("nav");
-  if (!nv) return;
-  let pl = $("navpill");
-  if (!pl) {
-    pl = document.createElement("span");
-    pl.id = "navpill";
-    nv.prepend(pl);
-  }
-  const b = nv.querySelector("button.on");
-  if (!b || !b.offsetWidth) {
-    pl.style.opacity = "0";
-    return;
-  }
-  if (!anim) pl.style.transition = "none";
-  pl.style.transform = `translateX(${b.offsetLeft}px)`;
-  pl.style.width = b.offsetWidth + "px";
-  pl.style.opacity = "1";
-  if (!anim) {
-    void pl.offsetWidth;
-    pl.style.transition = "";
-  }
-}
 /* po starcie, gdy telefon nic nie robi: zaległe ekrany (Plany, Tier lista) rysują się z wyprzedzeniem, po jednym */
 function viewsWarm() {
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60)),
@@ -159,7 +131,6 @@ function show(t) {
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === navOf(t)));
   $("frbtn").classList.toggle("on", t === "znajomi");
   $("frbtn").setAttribute("aria-pressed", t === "znajomi");
-  navPill(true);
   try {
     if (!RO && location.hash !== "#" + t && !/access_token|error_description/.test(location.hash))
       history.replaceState(lwTop() ? history.state : null, "", "#" + t);
@@ -187,7 +158,6 @@ document.querySelectorAll(".mtabs").forEach(m =>
 /* stuknięcie w zakładkę: znak i kolor reagują w tej samej klatce, ekran rysuje się w następnej */
 function navMark(k) {
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
-  navPill(true);
 }
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button");
@@ -618,7 +588,6 @@ function setMode(m) {
   OUTF = null;
   if ($("v-wyjscia").classList.contains("on") || $("v-wyjazdy").classList.contains("on")) loadOutings();
   else outCount();
-  requestAnimationFrame(() => navPill(true));
   if (tripOpen) {
     const tt = allTrips().find(x => x.id === tripOpen);
     if (!tt || (tt.mode || "s") !== m) tripOpen = null;

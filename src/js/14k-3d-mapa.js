@@ -1,0 +1,334 @@
+/* ---------- wersja próbna: główna mapa sama przechodzi w 3D ----------
+   Włączenie: adres ?ml3d=1 (zapamiętane w skibeen.ml3d), wyłączenie: ?ml3d=0. Bez flagi nic stąd nie działa i nic się nie pobiera.
+   Stan trzyma funkcja m3m (jak mlDet): on = ma być 3D, out = trwa powrót na płasko, park = teren zdjęty na czas karty albo okna 3D,
+   k = ile gór już wyrosło (0–1), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
+const M3M_IN = 9.5, // od tego zoomu widać przycisk (styl szczegółowy jest już wtedy włączony, więc w 3D się nie podmienia)
+  M3M_OUT = 9, // oddalenie poniżej: samo wraca na płasko
+  M3M_UP = 1.25, // przewyższenie jak w oknie 3D
+  M3M_LINES = new Set(["background", "fill", "line", "raster", "hillshade", "color-relief"]); // to MapLibre kładzie na terenie
+try {
+  const q = new URLSearchParams(location.search).get("ml3d");
+  if (q === "1") m3m.flag = true;
+  if (q === "1") localStorage.setItem("skibeen.ml3d", "1");
+  if (q === "0") localStorage.removeItem("skibeen.ml3d");
+  m3m.flag = localStorage.getItem("skibeen.ml3d") === "1";
+} catch (e) {}
+/* telefon i sieć dadzą radę; inaczej przycisk otwiera dawne okno 3D */
+function m3mCan() {
+  const net = navigator.connection || {};
+  return !!(
+    m3m.flag &&
+    ML &&
+    window.WebGL2RenderingContext &&
+    ML.painter.context.gl instanceof WebGL2RenderingContext &&
+    !net.saveData &&
+    !/2g/.test(net.effectiveType || "") &&
+    !(navigator.deviceMemory < 4)
+  );
+}
+/* przełącznik */
+function m3m() {
+  return m3m.on ? m3mOff() : m3mGo();
+}
+/* przycisk „3D” / „2D”; false = zostaje dawne działanie (m3Chip) */
+function m3mChip() {
+  if (!m3m.flag) return false;
+  const b = $("m3chip"),
+    on = !!m3m.on,
+    mine = on || m3mCan(),
+    t = tr(!mine ? "Zobacz góry w 3D" : on ? "Widok z góry" : "Widok 3D");
+  b.textContent = on ? "2D" : "3D";
+  b.title = mine ? t : "";
+  b.setAttribute("aria-label", t);
+  if (!mine) return false;
+  b.hidden = !on && ML.getZoom() < M3M_IN;
+  b.onclick = m3m;
+  return true;
+}
+/* słuchacze dopiero przy pierwszym wejściu w 3D, raz na mapę */
+function m3mBind(map) {
+  if (map.m3m) return;
+  map.m3m = true;
+  m3Light(map);
+  m3Pace(map);
+  map.on("style.load", () => {
+    if (m3m.lost) {
+      /* telefon zabrał mapie pamięć: po odzyskaniu zostaje płaska */
+      m3m.lost = false;
+      m3mFlat(map);
+      return;
+    }
+    if (map.terrain) m3mSet(map);
+  });
+  map.on("webglcontextlost", () => (m3m.lost = !!(m3m.on || m3m.out)));
+  map.on("resize", m3mSync); // powrót na zakładkę Mapa
+  /* loty kamery (przyciski zoomu, wyszukiwarka): MapLibre zostawia środek na dawnej wysokości, więc co klatkę wraca na ziemię.
+     Palca i rozpędu po nim nie ruszamy, te MapLibre liczy samo */
+  const fly = () => map.terrain && !map.handlers._terrainMovement && !(map._easeOptions || {}).freezeElevation;
+  map.on("move", () => fly() && (map._elevationFreeze = false));
+  map.on("moveend", () => fly() && (map._elevationFreeze = false));
+  map.on("render", () => fly() && map._requestedCameraState && map._requestedCameraState.setElevation(map.transform.elevation));
+}
+/* styl gotowy na zmiany, a podmiana stylu i lot punktów skończone (najwyżej 2 s) */
+async function m3mReady(map, ok) {
+  for (let i = 0; i < 40 && ok() && (!map.style || !map.style._loaded || mlDet.busy || mlVeil.drop || hkFly.on); i++) await new Promise(k => setTimeout(k, 50));
+  while (ok() && !(map.style && map.style._loaded)) await new Promise(k => setTimeout(k, 50));
+}
+const m3mSky = light => ({
+  "sky-color": light ? "#8fc1e8" : "#0f1c30",
+  "horizon-color": light ? "#eaf3f8" : "#2b3a52",
+  "fog-color": light ? "#eaf3f8" : "#2b3a52",
+  "sky-horizon-blend": 0.35,
+  "horizon-fog-blend": 0.6,
+  "fog-ground-blend": 0.75
+});
+const m3mDem = dem => ({ ...dem, tileSize: 256, maxzoom: 12 }); // jak w m3Style: osobne źródło, inna gęstość niż cieniowanie
+/* teren na mapie, na razie płaski (k = 0): góry wyrastają dopiero, gdy są kafelki */
+function m3mLay(map) {
+  if (!map.getSource("dem3")) map.addSource("dem3", m3mDem(map.getSource("dem").serialize()));
+  if (map.terrain) return;
+  map.setTerrain({ source: "dem3", exaggeration: M3M_UP * m3m.k });
+  map.setSky(m3mSky(document.body.classList.contains("light")));
+  m3mSet(map);
+}
+/* po każdym nowym terenie: rzadsza siatka w oddali, mniej dalekich kafelków, budynki 3D schowane, linie pod napisami */
+function m3mSet(map) {
+  m3Mesh(map);
+  Object.keys(map.style.tileManagers).forEach(s => {
+    const src = map.getSource(s);
+    if (src && src.type !== "geojson") map.setSourceTileLodParams(6, 2, s);
+  });
+  map
+    .getLayersOrder()
+    .filter(l => map.getLayer(l).type === "fill-extrusion" && map.getLayoutProperty(l, "visibility") !== "none")
+    .forEach(l => (map.setLayoutProperty(l, "visibility", "none"), m3m.ext.push(l)));
+  m3mOrder();
+}
+/* w 3D wszystkie linie i powierzchnie leżą pod napisami i kropkami: każda linia między nimi rysuje cały teren jeszcze raz w każdej klatce.
+   Zapamiętane miejsca (m3m.mv) wracają przy wyjściu. true = kolejnością rządzi 3D (mlRaise się nie wtrąca) */
+function m3mOrder() {
+  if (!m3m.on && !m3m.out) return false;
+  const map = ML;
+  if (m3m.st !== map.style) {
+    m3m.st = map.style;
+    m3m.mv = [];
+  }
+  if (!map.terrain) return true;
+  const L = map.getLayersOrder(),
+    flat = l => M3M_LINES.has(map.getLayer(l).type),
+    at = L.findIndex(l => !flat(l));
+  if (at < 0) return true;
+  const go = L.map((l, i) => [l, L[i + 1]]).filter(([l], i) => i > at && flat(l));
+  go.forEach(([l]) => map.moveLayer(l, L[at]));
+  m3m.mv.push(...go);
+  return true;
+}
+/* nowy styl (motyw, zima/lato) od razu z terenem; stary teren trzeba zwolnić samemu, MapLibre go gubi razem z pamięcią karty graficznej */
+function m3mStyle(st) {
+  if (!m3m.on || m3m.park || !ML.terrain) return;
+  const map = ML,
+    T = map.terrain,
+    P = map.painter.renderToTexture;
+  st.sources.dem3 = m3mDem(st.sources.dem);
+  st.terrain = { source: "dem3", exaggeration: M3M_UP * m3m.k };
+  st.sky = m3mSky(document.body.classList.contains("light"));
+  m3m.ext = [];
+  map.once("style.load", () => {
+    if (!map.terrain || map.terrain === T) return;
+    try {
+      T.destroy();
+      P.destruct();
+    } catch (e) {}
+  });
+}
+/* góry wyrastają (1) albo opadają (0); środek mapy cały czas leży na ziemi, więc nic się nie przesuwa */
+function m3mRise(map, to, ms, ok) {
+  const from = m3m.k,
+    t0 = performance.now();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) ms = 0;
+  return new Promise(res => {
+    (function st() {
+      if (!ok()) return res();
+      const t = ms ? Math.min(1, (performance.now() - t0) / ms) : 1;
+      m3m.k = from + (to - from) * (1 - (1 - t) ** 3);
+      if (map.terrain) {
+        map.terrain.exaggeration = M3M_UP * m3m.k;
+        map.painter.terrainFacilitator.depthDirty = true;
+        map.triggerRepaint();
+      }
+      if (t < 1) return requestAnimationFrame(st);
+      if (map.terrain) {
+        map.terrain.options.exaggeration = map.terrain.exaggeration;
+        map.fire("terrain"); // napisy, dymki i znaczniki na nowej wysokości
+      }
+      res();
+    })();
+  });
+}
+/* obrót i przechylanie dwoma palcami (na komputerze prawy przycisk myszy) tylko w 3D */
+function m3mHands(map, on) {
+  const d = map.dragRotate;
+  if (on) {
+    map.touchZoomRotate.enableRotation();
+    map.touchPitch.enable();
+    d._pitchWithRotate = true;
+    d.enable();
+  } else {
+    d.disable();
+    d._pitchWithRotate = false;
+    map.touchPitch.disable();
+    map.touchZoomRotate.disableRotation();
+  }
+}
+/* gęstość pikseli razem z rysunkiem w tej samej klatce (bez mignięcia pustej mapy) */
+function m3mPix(map, v) {
+  if (map.getPixelRatio() === v) return;
+  map.setPixelRatio(v);
+  map.painter.terrainFacilitator.depthDirty = true;
+  map.redraw();
+}
+const m3mDone = map => new Promise(k => (map.isMoving() ? map.once("moveend", k) : k()));
+/* kafelki terenu z kadru, najwyżej 2,5 s */
+async function m3mTiles(map, ok) {
+  for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")); i++) await new Promise(k => setTimeout(k, 80));
+}
+/* wejście: teren płaski → przechylenie → góry wyrastają. Środek, zoom i kierunek mapy zostają */
+async function m3mGo() {
+  const map = ML,
+    n = (m3m.n = (m3m.n || 0) + 1),
+    ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
+  if (m3m.map !== map) Object.assign(m3m, { map, k: 0, ext: [], mv: [], st: null, out: false, live: false });
+  m3m.on = true;
+  m3m.park = false;
+  m3mChip();
+  m3WarmDrop();
+  m3mBind(map);
+  await m3Still(map);
+  await m3mReady(map, ok);
+  if (!ok()) return;
+  if (!m3m.live) Object.assign(m3m, { live: true, pr: map.getPixelRatio(), mp: map.getMaxPitch() }); // do przywrócenia przy wyjściu
+  m3m.out = false;
+  m3mPix(map, map.m3slow ? 1 : Math.min(m3m.pr, 1.5));
+  map.setMaxPitch(68); // płycej przy horyzoncie = mniej kafelków
+  m3mHands(map, true);
+  m3mLay(map);
+  /* pierwsza klatka z terenem (kompilacja grafiki) przed ruchem, nie w jego trakcie */
+  await new Promise(k => (map.once("render", () => setTimeout(k, 30)), map.triggerRepaint()));
+  if (!ok()) return;
+  map.easeTo({ pitch: 58, duration: 600 });
+  await m3mDone(map);
+  await m3mTiles(map, ok);
+  if (ok()) await m3mRise(map, 1, 700, ok);
+}
+/* wyjście: góry opadają, mapa wraca na płasko i na północ, na końcu znika teren i jego źródło */
+async function m3mOff() {
+  const map = ML,
+    n = ++m3m.n,
+    ok = () => m3m.n === n && ML === map && m3m.out;
+  if (m3m.map !== map) return;
+  m3m.on = m3m.park = false;
+  m3m.out = true;
+  m3mChip();
+  m3mHands(map, false);
+  await m3mReady(map, ok);
+  if (ok()) await m3mRise(map, 0, 260, ok);
+  /* palec na mapie przerywa lot: wtedy jeszcze raz, gdy mapa stanie */
+  while (ok() && (map.getPitch() > 0.01 || Math.abs(map.getBearing()) > 0.01)) {
+    await m3Still(map);
+    if (!ok()) return;
+    map.easeTo({ pitch: 0, bearing: 0, duration: 450 });
+    await m3mDone(map);
+  }
+  await m3mReady(map, ok);
+  if (!ok()) return;
+  m3mFlat(map);
+}
+/* zdejmuje teren ze źródłem; reszta trybu 3D zostaje (karta na wierzchu) */
+function m3mBare(map) {
+  m3m.k = 0;
+  if (map.terrain) map.setTerrain(null);
+  if (map.getSource("dem3")) map.removeSource("dem3");
+}
+/* wszystko jak przed 3D */
+function m3mFlat(map) {
+  m3m.on = m3m.out = m3m.park = m3m.live = false;
+  m3m.n++;
+  m3mHands(map, false);
+  m3mBare(map);
+  map.setSky(undefined);
+  Object.keys(map.style.tileManagers).forEach(s => delete map.getSource(s).calculateTileZoom);
+  if (map.getPitch() || map.getBearing()) map.jumpTo({ pitch: 0, bearing: 0 });
+  map.setMaxPitch(m3m.mp);
+  m3m.ext.splice(0).forEach(l => map.getLayer(l) && map.setLayoutProperty(l, "visibility", "visible"));
+  if (m3m.st === map.style)
+    m3m.mv
+      .splice(0)
+      .reverse()
+      .forEach(([l, next]) => map.getLayer(l) && map.moveLayer(l, next && map.getLayer(next) ? next : undefined));
+  m3mPix(map, m3m.pr);
+  mlRaise();
+  m3mChip();
+  mlDet(); // styl według zoomu: w 3D się nie zmieniał
+}
+/* w 3D styl nie zmienia się od zoomu; za dalekie oddalenie kończy 3D (wołane z mlDet po każdym ruchu). true = mlDet nic nie robi */
+function m3mHold() {
+  if (m3m.on && !m3m.park && ML.getZoom() < M3M_OUT) m3mOff();
+  return !!(m3m.on || m3m.out);
+}
+/* karta na cały ekran albo okno 3D ma własną mapę z terenem: ta pod spodem oddaje swój (pochylenie zostaje), a po powrocie znów go bierze.
+   Wołane przy otwieraniu i zamykaniu (mapRefresh, miniDrop, m3Open, m3Drop); czeka, aż skończą się animacje karty */
+function m3mSync() {
+  if (!m3m.on) return;
+  clearTimeout(m3mSync.t);
+  m3mSync.t = setTimeout(m3mPark, 350);
+}
+async function m3mPark() {
+  const map = ML;
+  if (!m3m.on || !map || m3m.map !== map) return;
+  const cover = !!M3 || (!!curId && !LOW && !document.body.classList.contains("wide"));
+  if (cover === !!m3m.park) return;
+  if (!cover && !map.getContainer().clientWidth) return; // inna zakładka: teren wróci z mapą
+  if (!(map.style && map.style._loaded)) return m3mSync();
+  if (cover) {
+    m3m.park = true;
+    return m3mBare(map);
+  }
+  const n = ++m3m.n,
+    ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
+  m3m.park = false;
+  m3WarmDrop();
+  if (map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
+  m3mLay(map);
+  await m3mTiles(map, ok);
+  if (ok()) await m3mRise(map, 1, 500, ok);
+}
+/* główna mapa ma teraz teren: bez trzeciej mapy w tle (m3Warm) */
+const m3mBusy = () => !!((m3m.on && !m3m.park) || m3m.out);
+/* zakres mapy. W 3D getBounds sięga po horyzont: do zapamiętania widoku bierzemy to, co byłoby widać z góry, a do danych (far) okolicę środka z zapasem do przodu */
+function m3mBounds(far) {
+  if (!m3m.on && !m3m.out) return ML.getBounds();
+  const c = maplibregl.MercatorCoordinate.fromLngLat(ML.getCenter()),
+    el = ML.getContainer(),
+    s = 1 / (512 * 2 ** ML.getZoom()),
+    w = (el.clientWidth || 390) * s,
+    h = (el.clientHeight || 600) * s,
+    a = (ML.getBearing() * Math.PI) / 180,
+    x = c.x + (far ? Math.sin(a) * h * 0.4 : 0),
+    y = c.y - (far ? Math.cos(a) * h * 0.4 : 0),
+    [dx, dy] = far ? [Math.max(w, h) * 0.9, Math.max(w, h) * 0.9] : [w / 2, h / 2],
+    ll = (i, j) => new maplibregl.MercatorCoordinate(i, j).toLngLat();
+  return new maplibregl.LngLatBounds(ll(x - dx, y + dy), ll(x + dx, y - dy));
+}
+/* czy punktu nie zasłania góra (stuknięcie ma trafić w to, co widać): miejsce na ziemi pod jego pikselem leży blisko niego */
+function m3mSeen(f) {
+  if (!m3m.on || !ML.terrain) return true;
+  const ll = f.geometry.coordinates,
+    g = ML.unproject(ML.project(ll)),
+    px = (40075016 * Math.cos((ll[1] * Math.PI) / 180)) / (512 * 2 ** ML.getZoom());
+  return rnM([g.lng, g.lat], ll) < Math.max(150, 25 * px);
+}
+/* znacznik na głównej mapie: w 3D nie czyta z karty graficznej, czy zasłania go góra (jak m3Calm) */
+function m3mMark(m) {
+  if (m3m.flag) m._updateOpacity = () => {};
+  return m;
+}

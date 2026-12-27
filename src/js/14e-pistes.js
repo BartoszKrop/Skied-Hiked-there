@@ -149,7 +149,7 @@ async function psLoad() {
       });
   }
   const idx = await PS.idx,
-    b = ML.getBounds(),
+    b = m3mBounds(true),
     around = m => {
       /* m = zapas wokół widoku, w kafelkach */
       const cell = (v, d) => Math.floor(v / PS_CELL + d),
@@ -537,6 +537,122 @@ function psLiftPop(map, l, ll, list) {
     .addTo(map);
   psHi(psLine(l, ll, list), map);
   psPop.on("close", () => psHi(null, map));
+}
+/* ---------- lato: koleje z tych samych kafelków pistes/ (linowe, gondole, linowo-terenowe) na dużej mapie i mapach miejsc ----------
+   Krzesełek, orczyków i taśm nie pokazujemy. Dane nie mówią, czy kolej kursuje latem, więc interfejs tego nie twierdzi */
+const LF_Z = 9.4,
+  LF_T = ["cable_car", "gondola", "mixed_lift", "funicular"],
+  LF = new Map();
+function lfCell(k) {
+  let p = LF.get(k);
+  if (!p) {
+    p = fetch("pistes/" + k + ".json")
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(j => j.l.flatMap((a, i) => (LF_T.includes(((j.i || [])[i] || {}).t) ? [psFeature("l", 0, a, (j.n || [])[i], "", "", j.i[i])] : [])))
+      .catch(() => {
+        LF.delete(k);
+        return [];
+      });
+    LF.set(k, p);
+  }
+  return p;
+}
+/* stacje: końce linii; bez końców wspólnych dla odcinków tej samej kolei (mijanka) i bez krótkich kawałków do 200 m */
+function lfStations(F) {
+  const ends = f => [f.geometry.coordinates[0], f.geometry.coordinates[f.geometry.coordinates.length - 1]],
+    id = (f, c) => f.properties.n.toLowerCase() + "|" + c.join(),
+    n = new Map(),
+    out = new Map();
+  F.forEach(f => ends(f).forEach(c => n.set(id(f, c), (n.get(id(f, c)) || 0) + 1)));
+  F.forEach(f => {
+    const [a, b] = ends(f);
+    if (rnM(a, b) < 200) return;
+    [a, b].forEach(c => {
+      if (n.get(id(f, c)) < 2) out.set(c.join(), { type: "Feature", properties: { t: "s" }, geometry: { type: "Point", coordinates: c } });
+    });
+  });
+  return [...out.values()];
+}
+/* linie pod nazwami, punktami, szlakami i linią trasy */
+function lfDraw(map, data) {
+  const s = map.getSource("lf");
+  if (s) return s.setData(data);
+  map.addSource("lf", { type: "geojson", data, tolerance: 0.6, attribution: "Koleje: © OpenStreetMap, OpenSkiMap" });
+  const low = ["tn-c", "tc", "rl-c", "hm-lab"],
+    before = map.getLayersOrder().find(id => low.includes(id) || map.getLayer(id).type === "symbol"),
+    w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 10, a, 13, b, 16, c],
+    line = ["==", ["get", "t"], "l"],
+    add = l => map.addLayer({ source: "lf", minzoom: LF_Z, ...l }, before);
+  add({ id: "lf-c", type: "line", filter: line, paint: { "line-color": "#ffffff", "line-width": w(2.4, 3.8, 5.5), "line-opacity": 0.75 } });
+  add({ id: "lf-l", type: "line", filter: line, paint: { "line-color": "#4a5568", "line-width": w(0.9, 1.5, 2.5) } });
+  add({ id: "lf-t", type: "line", minzoom: 12, filter: line, paint: { "line-color": "#4a5568", "line-width": w(3, 5, 8), "line-dasharray": [0.15, 2.2] } });
+  add({
+    id: "lf-s",
+    type: "circle",
+    filter: ["==", ["get", "t"], "s"],
+    paint: { "circle-color": "#ffffff", "circle-radius": w(2.2, 3.4, 5), "circle-stroke-color": "#4a5568", "circle-stroke-width": 1.6 }
+  });
+}
+/* tylko kafelki z okolicy kadru; liczone bez rzutowania, bo lot kamery w 3D woła to w każdej klatce */
+async function lfLoad(map) {
+  try {
+    if (MODE !== "s" || map.getZoom() < LF_Z) return;
+    const c = map.getCenter(),
+      d = Math.min(0.35, (map.getContainer().clientWidth * 360) / (512 * 2 ** map.getZoom())) * (map.getPitch() > 30 ? 1.5 : 1),
+      cell = v => Math.floor(v / PS_CELL),
+      idx = await psIdx(),
+      keys = [];
+    for (let i = cell(c.lng - d); i <= cell(c.lng + d); i++)
+      for (let j = cell(c.lat - d * 0.7); j <= cell(c.lat + d * 0.7); j++) if (idx.has(i + "_" + j)) keys.push(i + "_" + j);
+    const sig = keys.join();
+    if (map.lfSig === sig && (!sig || map.getSource("lf"))) return;
+    map.lfSig = sig;
+    const F = (await Promise.all(keys.map(lfCell))).flat();
+    await m3Still(map);
+    if (map.lfSig !== sig || MODE !== "s") return;
+    map.lfF = F;
+    lfDraw(map, { type: "FeatureCollection", features: F.concat(lfStations(F)) });
+  } catch (e) {
+    map.lfSig = null; // styl jeszcze się wczytuje albo mapa już usunięta: następna próba po „idle”
+  }
+}
+const lfAt = (map, pt, d, layers) =>
+  map.queryRenderedFeatures(
+    [
+      [pt.x - d, pt.y - d],
+      [pt.x + d, pt.y + d]
+    ],
+    { layers: layers.filter(l => map.getLayer(l)) }
+  )[0];
+/* znak stacji pod palcem (i żadnego celu obok): wtedy szlak ustępuje, bo przy torach Gubałówki idzie tuż obok i inaczej nie dałoby się jej stuknąć */
+function lfStationAt(map, pt) {
+  if (MODE !== "s" || !map.getLayer("lf-s") || lfAt(map, pt, 16, ["pm-p", "pu-p", "hk-p", "pp", "po", "pn", "hm-lab"])) return null;
+  return lfAt(map, pt, 8, ["lf-s"]) || null;
+}
+/* ten sam dymek co zimą; punkt celu i szlak (poza znakiem stacji) mają pierwszeństwo */
+function lfTap(map, pt, ll) {
+  if (MODE !== "s" || !map.getLayer("lf-l")) return false;
+  const st = lfStationAt(map, pt);
+  if (!st && (lfAt(map, pt, 16, ["pp", "po", "pn", "hm-lab"]) || lfAt(map, pt, 10, ["tr", "tn-r", "rl-l"]))) return false;
+  const c = st && st.geometry.coordinates,
+    l = st ? map.lfF.find(f => [f.geometry.coordinates[0], f.geometry.coordinates.at(-1)].some(e => rnM(e, c) < 30)) : lfAt(map, pt, 10, ["lf-l"]);
+  if (!l) return false;
+  psLiftPop(map, l, ll, map.lfF);
+  return true;
+}
+/* mapy miejsc (mapka u góry karty, okno 3D, mapa szlaków huba); duża mapa ma to w swoich „idle” i „click” */
+function lfBind(map) {
+  if (map.lfOn) return;
+  map.lfOn = true;
+  map.on("moveend", () => lfLoad(map));
+  map.on("idle", () => lfLoad(map));
+  map.on("click", e => {
+    const t = e.originalEvent && e.originalEvent.target;
+    /* znacznik (cel, start) ma własne działanie; w czasie układania trasy stuknięcie należy do niej */
+    if ((t && t.closest && t.closest(".maplibregl-marker")) || map.getContainer().closest(".rton")) return;
+    lfTap(map, e.point, e.lngLat);
+  });
+  lfLoad(map);
 }
 function psTap(pt, ll) {
   if (Date.now() - psHeld < 900) return true; // puszczenie palca po przytrzymaniu

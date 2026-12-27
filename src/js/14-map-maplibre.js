@@ -583,8 +583,9 @@ async function mlStart() {
   ML.on("moveend", mlDet);
   ML.on("moveend", m3Chip);
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
+  ML.on("idle", () => lfLoad(ML));
   ML.on("moveend", () => {
-    const b = ML.getBounds();
+    const b = m3mBounds();
     try {
       localStorage.setItem(
         "skibeen.vb",
@@ -601,9 +602,9 @@ async function mlStart() {
           [p.x + 22, p.y + 22]
         ],
         { layers: ["sn-p", "pm-p", "pu-p"].filter(l => ML.getLayer(l)) }
-      );
+      ).filter(m3mSeen);
     if (!f.length) {
-      emptyMapTap();
+      if (!lfTap(ML, p, e.lngLat)) emptyMapTap();
       return;
     }
     const seen = new Map();
@@ -696,6 +697,7 @@ const ML_TOP = [
 ];
 function mlRaise() {
   try {
+    if (m3mOrder()) return;
     const order = ML.getLayersOrder(),
       at = order.findIndex(id => ML_TOP.includes(id));
     if (at < 0 || order.slice(at).every(id => ML_TOP.includes(id))) return;
@@ -811,11 +813,13 @@ function mlTheme() {
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
-    const swap = () => ML && ML.setStyle(st, { diff: false, validate: false });
+    const swap = () => ML && (m3mStyle(st), ML.setStyle(st, { diff: false, validate: false }));
     if (was !== mlDet.on) {
       mlDet.fly = mlDet.on && MODE === "s";
       mlVeil(swap);
-    } else swap();
+    } else if (m3mBusy())
+      mlVeil(swap); // teren wczytuje się od nowa: pod zdjęciem mapy
+    else swap();
     [350, 1500].forEach(ms =>
       setTimeout(() => {
         if (!ML) return;
@@ -832,6 +836,7 @@ function mapRefresh() {
       if (!dots.length) mlData();
       mlCountries();
     }, 0);
+  m3mSync();
   legSync();
   viewSync();
   {

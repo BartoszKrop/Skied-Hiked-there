@@ -93,7 +93,7 @@
             sources: {
               dem: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12 },
               ps: { type: "geojson", data: { type: "FeatureCollection", features: F } },
-              pt: { type: "geojson", data: { type: "FeatureCollection", features: (D.f ? [D.f] : P).map(function (p) { return { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: p } }; }) } }
+              pt: { type: "geojson", data: { type: "FeatureCollection", features: (D.f ? [D.f] : P).map(function (p) { return { type: "Feature", properties: { c: (D.p.filter(function (q) { return q.l === p; })[0] || {}).c || "" }, geometry: { type: "Point", coordinates: p } }; }) } }
             },
             terrain: { source: "dem", exaggeration: 1.4 },
             sky: { "sky-color": dark ? "#0f1c30" : "#8fc1e8", "horizon-color": dark ? "#2b3a52" : "#eaf3f8", "fog-color": dark ? "#2b3a52" : "#eaf3f8", "sky-horizon-blend": 0.35, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.75 },
@@ -104,7 +104,7 @@
               { id: "l", type: "line", source: "ps", filter: ["==", ["get", "t"], "l"], paint: { "line-color": "#5b6880", "line-width": 1 } },
               { id: "c", type: "line", source: "ps", filter: ["==", ["get", "t"], "r"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 4 } },
               { id: "r", type: "line", source: "ps", filter: ["==", ["get", "t"], "r"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"], "line-width": 2.4 } },
-              { id: "p", type: "circle", source: "pt", paint: { "circle-color": D.f ? "#e0392f" : "#7a5a3c", "circle-radius": D.f ? 7 : 4.5, "circle-stroke-color": "#fff", "circle-stroke-width": D.f ? 2.5 : 1.5 } }
+              { id: "p", type: "circle", source: "pt", paint: { "circle-color": D.f ? "#e0392f" : ["match", ["get", "c"], "e", "#1f9d6d", "m", "#e0941c", "h", "#d6455b", "#7a5a3c"], "circle-radius": D.f ? 7 : 5.5, "circle-stroke-color": "#fff", "circle-stroke-width": D.f ? 2.5 : 1.5 } }
             ]
           }
         });

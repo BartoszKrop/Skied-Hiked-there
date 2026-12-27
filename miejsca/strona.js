@@ -81,3 +81,72 @@ document.querySelectorAll(".mk").forEach(function (a) {
     };
   });
 })();
+/* okładka: góry albo mapa z numerami (mapa wczytuje się dopiero po stuknięciu) */
+(function () {
+  var b = document.querySelector(".mbt");
+  if (!b) return;
+  b.onclick = function () {
+    var on = document.querySelector(".cov").classList.toggle("mapa");
+    b.textContent = on ? "Góry" : "Mapa";
+    b.setAttribute("aria-pressed", on);
+  };
+})();
+/* oceny pod opisem: średnia i liczba ocen z aplikacji. OPINIE = true pokaże też treść opinii (najpierw zmień prawne/index.html, które dziś obiecuje, że tu ich nie ma) */
+(function () {
+  var box = document.getElementById("ops"),
+    OPINIE = false;
+  if (!box) return;
+  var D = box.dataset;
+  function el(t, c, x) {
+    var e = document.createElement(t);
+    if (c) e.className = c;
+    e.textContent = x || "";
+    return e;
+  }
+  function draw(L) {
+    var N = L.filter(function (x) {
+        return D.i == null || +x.hike === +D.i;
+      }),
+      R = N.filter(function (x) {
+        return +x.rating > 0;
+      }),
+      T = OPINIE
+        ? N.filter(function (x) {
+            return x.note;
+          }).sort(function (a, b) {
+            return b.likes - a.likes;
+          })
+        : [];
+    if (!R.length && !T.length) return;
+    var h = el("h2", "", OPINIE ? "Opinie" : "Oceny");
+    if (R.length) {
+      var s = R.reduce(function (a, x) {
+          return a + +x.rating;
+        }, 0) / R.length,
+        n = R.length,
+        d = n % 10,
+        q = n % 100;
+      h.appendChild(el("b", "", "★ " + s.toFixed(1).replace(".", ",")));
+      h.appendChild(el("small", "", n + (n === 1 ? " ocena" : d > 1 && d < 5 && (q < 12 || q > 14) ? " oceny" : " ocen")));
+    }
+    box.appendChild(h);
+    T.slice(0, 3).forEach(function (x) {
+      var o = el("div", "op");
+      o.appendChild(el("b", "", x.username ? "@" + x.username : "Anonim"));
+      if (+x.rating) o.appendChild(el("i", "", "★★★★★".slice(0, +x.rating)));
+      o.appendChild(el("p", "", x.note));
+      box.appendChild(o);
+    });
+    box.hidden = false;
+  }
+  addEventListener("load", function () {
+    fetch(D.u + "/rest/v1/rpc/get_hike_opinions", { method: "POST", headers: { "apikey": D.k, "Content-Type": "application/json" }, body: JSON.stringify({ pid: D.p }) })
+      .then(function (r) {
+        return r.ok ? r.json() : [];
+      })
+      .then(function (L) {
+        draw(Array.isArray(L) ? L : []);
+      })
+      .catch(function () {});
+  });
+})();

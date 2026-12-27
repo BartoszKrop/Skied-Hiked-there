@@ -154,11 +154,12 @@ export function buildSeo() {
     if (x3) return x3;
     return PG[p.slug] === key ? `podglady/${p.slug}.jpg?v=${createHash("sha256").update(key).digest("hex").slice(0, 6)}` : `podglady/${k}.jpg`;
   };
-  /* góra strony: okładka, polecający, nazwa, dwa przyciski; h = szlak (nazwa jak w kluczach aplikacji) */
-  const hero = (p, n, sub, h) => {
+  /* góra strony: okładka z górami (przycisk „Mapa” zamienia ją w mapę), polecający, nazwa, opis, małe przyciski, oceny; h = szlak (nazwa jak w kluczach aplikacji) */
+  const W0 = p => p.kind === "w";
+  const hero = (p, n, sub, h, desc, map, extra = "") => {
     const k = okladka(p, p.kind),
       go = `/?p=${encodeURIComponent(p.id)}`;
-    return `<header class="cov${OKL_JASNE.includes(k) ? " jn" : ""}"><img src="/okladki/${k}.svg" alt="" fetchpriority="high"><div class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></div></header><section class="hd">${REC_SNIP}<h1${n.length > 20 ? ' class="lg"' : ""}>${esc(n)}</h1><p class="sub">${sub}</p><div class="mks" data-p="${esc(p.id)}"${h ? ` data-h="${esc(h.on || h.n)}"` : ""}><a class="mk f" data-s="v" href="${go}">${IC_V}Też tu byłem</a><a class="mk" data-s="p" href="${go}">${IC_P}Planuję</a></div></section>`;
+    return `<header class="cov${OKL_JASNE.includes(k) ? " jn" : ""}"><img src="/okladki/${k}.svg" alt="" fetchpriority="high"><div class="top"><a class="brand" href="/miejsca/">Mountained</a><a class="open" href="/">Otwórz aplikację</a></div>${map ? `${map}<button type="button" class="mbt" aria-pressed="false">Mapa</button>` : ""}</header><section class="hd">${REC_SNIP}<h1${n.length > 20 ? ' class="lg"' : ""}>${esc(n)}</h1><p class="sub">${sub}</p>${desc ? `<p class="lede">${esc(desc)}</p>` : ""}${extra}<div class="mks" data-p="${esc(p.id)}"${h ? ` data-h="${esc(h.on || h.n)}"` : ""}><a class="mk f" data-s="v" href="${go}">${IC_V}Byłem</a><a class="mk" data-s="p" href="${go}">${IC_P}Planuję</a></div>${!W0(p) && sb ? `<div id="ops" hidden data-p="${esc(p.id)}"${h ? ` data-i="${h.i}"` : ""} data-u="${esc(sb.url)}" data-k="${esc(sb.key)}"></div>` : ""}</section>`;
   };
   const head = (title, desc, url, ld, md, p, h) => `<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -221,13 +222,19 @@ export function buildSeo() {
       out(
         p.slug,
         head(`${p.n} – ośrodek narciarski, ${Math.round(p.k)} km tras | Mountained`, desc, url, [ld, bcLd(BC)], "w", p) +
-          hero(p, p.n, `${esc(where)}, ${km} km tras`) +
-          mapBox({ h: [p.x, p.y], hn: p.n, p: [], z: 12, ...(P0.box ? { b: P0.box } : {}), ...(P0.cells.length ? { c: P0.cells } : {}) }) +
+          hero(
+            p,
+            p.n,
+            `${esc(where)}, ${km} km tras`,
+            null,
+            desc,
+            mapBox({ h: [p.x, p.y], hn: p.n, p: [], z: 12, ...(P0.box ? { b: P0.box } : {}), ...(P0.cells.length ? { c: P0.cells } : {}) }),
+            ((p.g || []).length ? `<div class="chips">${p.g.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : "") +
+              (p.w ? `<a class="site" href="${esc(p.w)}" rel="nofollow noopener" target="_blank">Oficjalna strona ośrodka ↗</a>` : "")
+          ) +
           (P0.long.length
             ? `<section id="runs"${nr && sb ? ` data-p="${esc(p.id.slice(0, 8))}" data-u="${esc(sb.url)}" data-k="${esc(sb.key)}"` : ""} data-r="${esc(JSON.stringify(P0.names))}"><h2>Najdłuższe trasy</h2><div class="top3">${P0.long.map(([, n, c]) => `<div><i class="bar c${c}"></i><b>${esc(n)} <span>${["zielona", "niebieska", "czerwona", "czarna"][c]}</span></b></div>`).join("")}</div></section>`
             : "") +
-          `<article class="card"><p class="lede">${esc(desc)}</p>${(p.g || []).length ? `<div class="chips">${p.g.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}` +
-          (p.w ? `<a class="site" href="${esc(p.w)}" rel="nofollow noopener" target="_blank">Oficjalna strona ośrodka ↗</a>` : "") + `</article>` +
           nearHtml +
           bcHtml(BC) +
           foot
@@ -235,27 +242,19 @@ export function buildSeo() {
       return;
     }
     /* hub */
-    const cnt = DIFF.map(d => [d, T.filter(h => h.d === d).length]).filter(x => x[1]);
-    const huts = [...new Set(T.filter(h => h.sk).map(h => h.sk))];
     const mp = T.map(h => ({ i: h.no, n: h.n, l: h.ll || null, u: U(h.slug), c: dk(h.d), d: h.d || "", t: h.t || "" }));
     /* na początek: po jednym z każdej trudności, najpierw klasyki, w kolejności z bazy */
     const PT = [...T].sort((a, b) => (b.s === "Klasyki") - (a.s === "Klasyki") || a.i - b.i),
       st = DIFF.map(d => PT.find(h => h.d === d)).filter(Boolean);
     PT.forEach(h => st.length < 3 && !st.includes(h) && st.push(h));
-    const chips = [
-      ...cnt.map(([d, n]) => `<span class="d ${dk(d)}"></span> ${d} ${n}`),
-      ...(huts.length ? [`${huts.length} ${plur(huts.length, "schronisko", "schroniska", "schronisk")}`] : [])
-    ];
     const groups = DIFF.concat([""]).map(d => [d, T.filter(h => (d ? h.d === d : !DIFF.includes(h.d)))]).filter(x => x[1].length);
     ld.containsPlace = T.slice(0, 40).map(h => ({ "@type": "TouristAttraction", name: h.n, url: HOST + U(h.slug) }));
     out(
       p.slug,
       head(`${p.n} – ${T.length ? szl(T.length) : "trasa"}: trudność, czas, mapa | Mountained`, desc, url, [ld, bcLd(BC)], "s", p) +
-        hero(p, p.n, esc(where) + (T.length ? ", " + szl(T.length) : "")) +
-        mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 }) +
+        hero(p, p.n, esc(where) + (T.length ? ", " + szl(T.length) : ""), null, desc, mapBox({ h: [p.x, p.y], hn: p.n, p: mp, z: 10 })) +
         (T.length > 4 ? `<h2>Od czego zacząć</h2><div class="top3">${st.map(h => `<a href="${U(h.slug)}"><b>${esc(h.n)}<small><i class="d ${dk(h.d)}"></i>${esc([h.d, h.t].filter(Boolean).join(", "))}</small></b></a>`).join("")}</div>` : "") +
-        `<article class="card"><p class="lede">${esc(desc)}</p>${chips.length ? `<div class="chips">${chips.map(c => `<span>${c}</span>`).join("")}</div>` : ""}</article>` +
-        (groups.length > 1 ? `<div class="flt"><button type="button" class="on" data-f="">Wszystkie ${T.length}</button>${groups.map(([d, L]) => `<button type="button" data-f="${dk(d)}"><span class="d ${dk(d)}"></span>${d ? d.replace(/a$/, "e").replace(/^./, c => c.toUpperCase()) : "Pozostałe"} ${L.length}</button>`).join("")}</div>` : "") +
+        (groups.length > 1 ? `<div class="flt"><button type="button" class="on" data-f="">Wszystkie</button>${groups.map(([d, L]) => `<button type="button" data-f="${dk(d)}"><span class="d ${dk(d)}"></span>${d ? d.replace(/a$/, "e").replace(/^./, c => c.toUpperCase()) : "Pozostałe"} ${L.length}</button>`).join("")}</div>` : "") +
         groups
           .map(([d, L]) => `<section data-grp="${dk(d)}"><h2><span class="d ${dk(d)}"></span>${d ? "Szlaki " + d.replace(/a$/, "e") : "Pozostałe szlaki"} <small>${L.length}</small></h2><div class="list">${L.map(trRow).join("")}</div></section>`)
           .join("") +
@@ -303,12 +302,19 @@ export function buildSeo() {
       out(
         h.slug,
         head(tit, td, tu, [ld2, bcLd(BC2)], "s", p, h) +
-          hero(p, h.n, `<a href="${U(p.slug)}">${esc(p.n)}</a>${esc([h.d, h.t].filter(Boolean).map(x => ", " + x).join(""))}`, h) +
-          (isLink(h) ? "" : mapBox(
-            h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 },
-            h.ll ? "" : `Na mapie: ${esc(p.n)}`
-          )) +
-          `<div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>${h.o ? `<article class="card"><p class="lede">${esc(h.o)}</p></article>` : ""}` +
+          hero(
+            p,
+            h.n,
+            `<a href="${U(p.slug)}">${esc(p.n)}</a>${esc([h.d, h.t].filter(Boolean).map(x => ", " + x).join(""))}`,
+            h,
+            h.o,
+            isLink(h)
+              ? ""
+              : mapBox(
+                  h.ll ? { h: [p.x, p.y], hn: p.n, p: [{ i: h.no, n: h.n, l: h.ll, on: 1, c: dk(h.d), d: h.d || "", t: h.t || "" }], f: h.ll } : { h: [p.x, p.y], hn: p.n, p: [], z: 11 }
+                )
+          ) +
+          `<div class="facts">${facts.map(f => `<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("")}</div>` +
           `<div class="acts"><a class="btn2" href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest[1]},${dest[0]}" target="_blank" rel="noopener nofollow">Dojazd ↗</a><a class="btn2" href="https://www.google.com/search?q=${q}%20szlak" target="_blank" rel="noopener nofollow">Więcej w Google ↗</a></div>` +
           (prev || next
             ? `<nav class="pn">${prev ? `<a href="${U(prev.slug)}"><small>← poprzedni</small>${esc(prev.n)}</a>` : ""}${next ? `<a class="nx" href="${U(next.slug)}"><small>następny →</small>${esc(next.n)}</a>` : ""}</nav>`

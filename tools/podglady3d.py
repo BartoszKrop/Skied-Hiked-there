@@ -4,7 +4,7 @@
 import functools, http.server, json, multiprocessing as mp, os, socketserver, sys, threading, time
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IX = R + "/podglady/3d.json"
-CSS = """.cov{position:fixed!important;inset:0;width:800px!important;height:420px!important;margin:0!important;border-radius:0!important;z-index:9999}.cov .top,#map{display:none!important}
+CSS = """.cov{position:fixed!important;inset:0;width:800px!important;height:420px!important;margin:0!important;border-radius:0!important;z-index:9999}.cov .top,.mbt,#map{display:none!important}
 .cov.on::after{height:300px!important;background:linear-gradient(rgba(10,22,46,.86) 22%,rgba(10,22,46,.5) 58%,transparent)!important}
 #og{position:absolute;z-index:3;left:36px;right:36px;top:26px;color:#fff;font:800 92px/.95 "Barlow Condensed",sans-serif;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(8,18,38,.45)}
 #ogm{position:absolute;z-index:3;left:36px;bottom:20px;padding:6px 13px;border-radius:9px;background:rgba(14,27,46,.86);color:#fff;font:800 27px/1.2 "Barlow Condensed",sans-serif}

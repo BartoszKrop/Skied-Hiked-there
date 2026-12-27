@@ -51,7 +51,7 @@ function mlDet() {
     hkStyleLoad().catch(() => {});
     if (MODE === "s") trasyLoad();
   }
-  if (!ML || mlDetWant() === !!mlDet.on) return;
+  if (!ML || m3mHold() || mlDetWant() === !!mlDet.on) return;
   if (mlDet.busy) return;
   if (!mlDet.on || MODE === "w") return mlTheme();
   /* oddalanie: punkty najpierw zbiegają się do huba, dopiero potem zmienia się styl */
@@ -812,7 +812,7 @@ function hkTap(p) {
       [p.x + 12, p.y + 12]
     ],
     { layers: ["hk-p"] }
-  );
+  ).filter(m3mSeen);
   if (!f.length) {
     /* stuknięcie w linię szlaku otwiera tę samą podstronę */
     const l = ML.queryRenderedFeatures(

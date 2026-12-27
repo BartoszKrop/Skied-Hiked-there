@@ -114,7 +114,7 @@ function wpPlaces() {
     locked = new Set(); /* z importu: stuknięcie nie odznacza */
   let ctry = "",
     q = "",
-    lim = 12;
+    lim = 24;
   const key = x => x.r.id + "|" + x.i,
     hk = r => (r.hikes || []).map((h, i) => ({ r, i, h, n: h.n, sub: r.n })).filter(x => !x.h.del && !isLink(x.h)),
     place = r => ({ r, i: -1, n: r.n, sub: W ? "" : cname(r.c.split(",")[0]) }),
@@ -150,6 +150,8 @@ function wpPlaces() {
       /* najpierw popularne, potem na zmianę po jednym punkcie z największych miejsc */
       const hs = L.map(hk).sort((a, b) => b.length - a.length),
         out = new Map(pop.filter(x => inC(x.r)).map(x => [key(x), x]));
+      /* potem miejsca z własnym obrazkiem (Tatry, Włochy: 05e) */
+      if (ctry !== "PL") hs.flat().forEach(x => PKT_R[x.r.id + "|" + x.n] && !out.has(key(x)) && out.set(key(x), x));
       for (let i = 0; hs.some(h => h[i]); i++) hs.forEach(h => h[i] && !out.has(key(h[i])) && out.set(key(h[i]), h[i]));
       return [...out.values()];
     }
@@ -167,10 +169,13 @@ function wpPlaces() {
   o.setAttribute("role", "dialog");
   o.setAttribute("aria-modal", "true");
   o.setAttribute("aria-labelledby", "wph");
-  o.innerHTML = `<div class="wpc"><div class="wpt"><div class="wpg"></div><h1 id="wph">${tr(W ? "Gdzie już jeździłeś?" : "Gdzie już byłeś?")}</h1><button type="button" class="wpskip">${tr("Pomiń")}</button></div>
-    <div class="wpb"><label class="wpq">${IC.srch}<input type="search" placeholder="${esc(tr(W ? "Szukaj ośrodka" : "Szukaj szczytu, jeziora, miejsca"))}" aria-label="${esc(tr(W ? "Szukaj ośrodka" : "Szukaj szczytu, jeziora, miejsca"))}" autocomplete="off" enterkeyhint="search"></label>
+  const ph = esc(tr(W ? "Szukaj ośrodka" : "Szukaj szczytu, jeziora, miejsca")),
+    wy = esc(tr("Wypisz, gdzie byłeś"));
+  o.innerHTML = `<div class="wpc"><div class="wpb"><div class="wpt"><h1 id="wph">${tr(W ? "Gdzie już jeździłeś?" : "Gdzie już byłeś?")}</h1><button type="button" class="wpsb" aria-label="${ph}" aria-expanded="false">${IC.srch}</button><button type="button" class="wpskip">${tr("Pomiń")}</button></div>
+    <p class="wps">${tr("Stuknij miejsca, które znasz. Nabiorą kolorów.")}</p>
+    <div class="wpfnd" hidden><label class="wpq">${IC.srch}<input type="search" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="search"></label>
+    <textarea class="wpx-ta" rows="2" placeholder="${wy}: ${W ? "Zermatt, Szczyrk, Kronplatz" : "Rysy, Giewont, Śnieżka"}" aria-label="${wy}"></textarea><div class="wpx-res" aria-live="polite"></div></div>
     ${W ? `<button type="button" class="wpx-imp"><span>${tr("Masz to w innej aplikacji?")} <b>${tr("Wczytaj")}</b></span><small>${tr(hiAndroid() ? "plik .db lub GPX" : "Apple Zdrowie")}</small></button>` : ""}
-    <textarea class="wpx-ta" rows="2" placeholder="${esc(tr("Wypisz, gdzie byłeś"))}: ${W ? "Zermatt, Szczyrk, Kronplatz" : "Rysy, Giewont, Śnieżka"}" aria-label="${esc(tr("Wypisz, gdzie byłeś"))}"></textarea><div class="wpx-res" aria-live="polite"></div>
     <div class="wpr">${["", ...co.main, ...co.rest].map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${!c}">${c ? esc(tr(cname(c))) : tr("Popularne")}</button>`).join("")}</div>
     <div class="wpl"></div></div>
     <div class="wpf"><button type="button" class="btn pri wpdone"></button></div></div>`;
@@ -194,21 +199,7 @@ function wpPlaces() {
         e.innerHTML = t ? odcSvg(t) : goraSvg(r.e, r.id, "w");
       });
   };
-  const hgt = x => (W ? x.r.e : x.h ? hikeHgt(x.r, x.h) : Math.max(0, ...hk(x.r).map(y => hikeHgt(y.r, y.h)))) || 1300;
-  const top = fade => {
-    const g = el(".wpg"),
-      w = g.clientWidth,
-      h = g.clientHeight,
-      L = [...sel.values()].map(x => ({ v: 500 + hgt(x), j: !W && (x.h ? jezioroNazwa(x.n) : false) }));
-    if (!w || !h) return;
-    const d = document.createElement("div");
-    d.innerHTML = granSvg(L.length ? L : [10, 12, 10], { m: MODE, W: w, H: h, top: L.length ? Math.max(h * 0.4, h - 160) : h * 0.74, las: 2200, seed: 4 });
-    if (fade) d.className = "in";
-    g.append(d);
-    while (g.children.length > 2) g.firstChild.remove();
-    if (!fade) while (g.children.length > 1) g.firstChild.remove();
-    el(".wpdone").textContent = L.length ? `${tr("Pokaż moją mapę")} (${L.length})` : tr("Pokaż mapę");
-  };
+  const count = () => (el(".wpdone").innerHTML = `${IC.map}${sel.size ? `${tr("Pokaż moją mapę")} (${sel.size})` : tr("Pokaż mapę")}`);
   const toggle = x => {
     const k = key(x),
       id = x.r.id;
@@ -231,10 +222,7 @@ function wpPlaces() {
     }
     scheduleSave();
   };
-  const onSize = () => top(false);
-  addEventListener("resize", onSize);
   const finish = () => {
-    removeEventListener("resize", onSize);
     if (sel.size) {
       track("start-zaznaczone-" + sel.size);
       track("pierwsze-bylem");
@@ -253,23 +241,32 @@ function wpPlaces() {
   };
   el("input").oninput = e => {
     q = e.target.value;
-    lim = 12;
+    lim = 24;
     draw();
   };
   o.onclick = e => {
     const t = e.target.closest("button");
     if (!t || o.classList.contains("out")) return;
-    if (t.matches(".wpi")) {
+    if (t.matches(".wpsb")) {
+      const f = el(".wpfnd");
+      f.hidden = !f.hidden;
+      t.setAttribute("aria-expanded", !f.hidden);
+      if (!f.hidden) el("input").focus();
+      else if (q) {
+        q = el("input").value = "";
+        draw();
+      }
+    } else if (t.matches(".wpi")) {
       toggle(byK.get(t.dataset.k));
       t.setAttribute("aria-pressed", sel.has(t.dataset.k));
-      top(true);
+      count();
     } else if (t.matches(".wpmore")) {
-      lim += 12;
+      lim += 24;
       draw();
     } else if (t.matches("[data-c]")) {
       ctry = t.dataset.c;
       q = el("input").value = "";
-      lim = 12;
+      lim = 24;
       o.querySelectorAll("[data-c]").forEach(b => b.setAttribute("aria-pressed", b === t));
       draw();
     } else if (t.matches(".wpskip,.wpdone")) finish();
@@ -284,17 +281,17 @@ function wpPlaces() {
     key,
     refresh: () => {
       draw();
-      top(true);
+      count();
     }
   });
   draw();
-  top(false);
+  count();
   /* wysokości (tylko kształt gór) mogą dojść chwilę później */
   if (!W && !HGT)
     hgtLoad().then(() => {
       if (!o.isConnected) return;
       draw();
-      top(false);
+      count();
     });
 }
 

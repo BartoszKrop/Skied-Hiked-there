@@ -317,7 +317,7 @@ function odcSee(x) {
   else odcIO.observe(x);
 }
 
-/* Obrazki punktów 72×72 (pierwsze wejście). Ręcznie narysowane tylko te sześć i więcej nie dodajemy; reszta rysuje się sama: jezioro albo góra. */
+/* Obrazki punktów 72×72 (pierwsze wejście). Ręcznie narysowane te sześć oraz Zakopane i Włochy z 05e-obrazki.js; reszta rysuje się sama: jezioro albo góra. */
 const PKT_R = {
   "h-zakopane|Morskie Oko": [
     ["#3f94ab", "#8cc9d2", "#e3f1e6"],
@@ -441,7 +441,8 @@ function jezioroSvg(seed) {
 /* punkt letni (h) albo całe miejsce (bez h) */
 function punktSvg(r, h) {
   const n = h ? h.n : r.n,
-    p = h && PKT_R[r.id + "|" + n];
+    k = h && PKT_R[r.id + "|" + n],
+    p = typeof k === "function" ? k() : k;
   if (p) return pktRama(p[0], p[1]);
   if (jezioroNazwa(n)) return jezioroSvg(r.id + n);
   return goraSvg(h ? hikeHgt(r, h) : Math.max(0, ...(r.hikes || []).filter(x => !x.del).map(x => hikeHgt(r, x))), r.id + n);
