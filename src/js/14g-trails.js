@@ -36,7 +36,9 @@ function tnLayers() {
   /* punkty startowe (parkingi, stacje): sama etykieta, nie są miejscami */
   const SF = [];
   Object.entries(RT_STARTS).forEach(([hid, L]) =>
-    L.forEach(([n, x, y]) => SF.push({ type: "Feature", properties: { h: hid, n: rtStLabel(hid, n, x, y) }, geometry: { type: "Point", coordinates: [x, y] } }))
+    L.forEach(([n, x, y]) =>
+      SF.push({ type: "Feature", properties: { h: hid, n: n.replace(/\s*\([^)]*\)/g, "") }, geometry: { type: "Point", coordinates: [x, y] } })
+    )
   );
   ML.addSource("st", { type: "geojson", data: { type: "FeatureCollection", features: SF } });
   ML.addLayer({

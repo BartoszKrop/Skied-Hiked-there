@@ -14,11 +14,8 @@ const RT_STARTS = {
   ],
   "h-madeira": [
     ["Rabaçal (parking przy ER105)", -17.1339, 32.7548],
-    ["Achada do Teixeira (parking)", -16.9224, 32.7645],
     ["Queimadas (park leśny)", -16.9065, 32.7837],
-    ["Ribeiro Frio", -16.8867, 32.7351],
-    ["Baía d’Abra (parking)", -16.7009, 32.7434],
-    ["Fanal (parking)", -17.1417, 32.8097]
+    ["Ribeiro Frio", -16.8867, 32.7351]
   ],
   "h-landmannalaugar": [["Landmannalaugar (schronisko)", -19.061, 63.9933]],
   "h-skaftafell": [["Skaftafell (centrum i parking)", -16.9665, 64.016]],
@@ -30,20 +27,12 @@ const RT_STARTS = {
   "h-engelberg": [["Engelberg (dworzec)", 8.4054, 46.8196]],
   "h-kandersteg": [["Kandersteg (dworzec)", 7.6747, 46.4955]],
   "h-alpstein": [
-    ["Wasserauen (stacja kolejki)", 9.4094, 47.2831],
+    ["Wasserauen (stacja kolejki)", 9.4286, 47.2856],
     ["Schwägalp (parking)", 9.2976, 47.2381]
   ],
   "h-grindelwald": [["Grindelwald (dworzec)", 8.0342, 46.6242]],
   "h-lauterbrunnen": [["Lauterbrunnen (dworzec)", 7.9085, 46.5985]]
 };
-/* napis startu na mapie; gdy tuż obok jest punkt o tej samej nazwie, sam „Parking” (inaczej nazwa stoi dwa razy) */
-function rtStLabel(hid, n, x, y) {
-  const base = n.replace(/\s*\([^)]*\)/g, "");
-  const twin = ((DATA.hubs || []).find(h => h.id === hid)?.hikes || []).some(
-    k => !k.del && k.n === base && k.ll && Math.abs(k.ll[0] - x) < 0.004 && Math.abs(k.ll[1] - y) < 0.003
-  );
-  return twin ? tr("Parking") : base;
-}
 let RTD = null; /* otwarty kreator: {r, id, name, p: [nazwy; start z „@”]} */
 const rtList = id => (ROUTES[id] = ROUTES[id] || []);
 /* wszystko, co można dodać do trasy: starty i punkty (bez tras) */
