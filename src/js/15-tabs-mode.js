@@ -31,8 +31,31 @@
   const hc = () => {
     if (document.body.classList.contains("hcomp")) document.body.classList.remove("hcomp");
   };
-  void setC;
-  document.querySelectorAll(".view").forEach(v => v.addEventListener("scroll", hc, { passive: true }));
+  /* lista i tier lista (telefon): w dół liczby się chowają, w górę wracają. Tylko gdy pod spodem jest zapas treści (inaczej zmiana wysokości
+     sama przesuwałaby listę i migała) i nie w trakcie samej zmiany */
+  const roll = v => {
+    let y0 = 0,
+      dir = 0,
+      lock = 0;
+    v.addEventListener(
+      "scroll",
+      () => {
+        const y = v.scrollTop,
+          d = y - y0,
+          on = document.body.classList.contains("hcomp");
+        y0 = y;
+        if (!v.classList.contains("on") || document.body.classList.contains("wide") || performance.now() < lock) return;
+        dir = Math.sign(d) === Math.sign(dir) ? dir + d : d;
+        const go = !on && y > 70 && dir > 24 && v.scrollHeight - v.clientHeight - y > 160 ? true : on && (y < 8 || dir < -36) ? false : null;
+        if (go === null) return;
+        lock = performance.now() + 340;
+        dir = 0;
+        setC(go);
+      },
+      { passive: true }
+    );
+  };
+  ["v-lista", "v-tier"].forEach(id => roll($(id)));
   window.__hc = hc;
 }
 {
@@ -57,11 +80,14 @@
   if (nv) new ResizeObserver(sz).observe(nv);
   sync();
 }
-/* skupienie: gdy robisz jedną rzecz z własnym wyjściem (układanie trasy, otwarta lista pakowania), nagłówek i dolny pasek znikają,
+/* skupienie: gdy robisz jedną rzecz z własnym wyjściem (układanie trasy, otwarta lista pakowania, otwarty wyjazd), nagłówek i dolny pasek znikają,
    po wyjściu wracają. Mapa rośnie, ale to, co na niej widać, zostaje w tym samym miejscu ekranu. Na komputerze bez zmian */
 function focusUI() {
   const b = document.body,
-    on = !b.classList.contains("wide") && ((!!TR && show._t === "mapa") || (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)));
+    on =
+      !b.classList.contains("wide") &&
+      ((!!TR && show._t === "mapa") || (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) || fabRound()) &&
+      !$("tour");
   if (b.classList.contains("foc") === on) return;
   const box = ML && show._t === "mapa" && ML.getContainer(),
     mid = () => {

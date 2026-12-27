@@ -226,6 +226,7 @@ function updateFab() {
   }
   document.body.classList.toggle("intrip", show._t === "wyjazdy" && fabRound()); // na telefonie okładka zastępuje nagłówek aplikacji
   $("v-wyjazdy").classList.toggle("intrip", fabRound()); // w otwartym wyjeździe bez zakładek Wyjazdy/Wyjścia
+  focusUI();
   const k = fabKind();
   if (w.dataset.k !== k) {
     const b = $("fabx");

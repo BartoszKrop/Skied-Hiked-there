@@ -516,10 +516,7 @@ table tr{transition:background .12s}
 body.hcomp header{padding-bottom:6px}
 .hstats.hfade{animation:flipin .24s ease-out}
 body.hm .hstats b,body.hm .hstats small{transition:none!important}
-body.hcomp .hstats{gap:14px;margin-top:6px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
-body.hcomp .hstats div{flex-direction:row;align-items:baseline;gap:4px}
-body.hcomp .hstats b{font-size:var(--t17)}
-body.hcomp .hstats small{margin-top:0;font-size:var(--t11);letter-spacing:.06em}
+body.hcomp .hstats{display:none!important}
 .hstats b,.hstats small{transition:font-size .2s ease}
 @media (prefers-reduced-motion:reduce){.hstats b,.hstats small{transition:none}}
 #v-lista .toolbar{background:linear-gradient(180deg,var(--bg) calc(100% - 12px),transparent)}
@@ -953,7 +950,6 @@ body:not(.hcomp) .hstats{justify-content:space-between}
 .hstats{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:6px;text-align:center;align-items:start}
 .hstats div{align-items:center;min-width:0}
 .hstats small{white-space:nowrap;line-height:1.2;font-size:var(--t11);letter-spacing:.03em}
-body.hcomp .hstats{display:flex;justify-content:space-around;gap:10px}
 @media(max-width:430px){.mode .em{display:none}}
 @media(min-width:370px) and (max-width:560px){.mode .em{display:inline}.mode .em .ic{width:13px;height:13px;margin:0 3px 0 0}.mode button[data-m="s"] .em{order:2}.mode button[data-m="s"] .em .ic{margin:0 0 0 3px}.mode button{display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em!important}}
 @media(min-width:900px){
@@ -2405,6 +2401,7 @@ body.wide #trips #tback{display:none}body.wide #trips .tpc>.tpct{left:18px}
 #trsh,.m3rt{position:absolute;left:0;right:0;bottom:0;z-index:7;max-width:520px;margin:0 auto;padding:12px 16px 14px;background:var(--bg2);border-radius:var(--r3) var(--r3) 0 0;box-shadow:0 -4px 24px rgba(var(--rk),.2)}.m3rt{z-index:4;padding-bottom:calc(14px + var(--safe-b,0px))}#trsh[hidden],.m3rt[hidden]{display:none}
 /* skupienie (focusUI w 15): jedna czynność na cały ekran */
 body.foc :is(header,#nav),body.foc #v-pakowanie>.mtabs{display:none!important}body.foc #v-pakowanie{padding-top:var(--safe-t,0px)}body.foc #modebar{top:calc(12px + var(--safe-t,0px))}body.foc #mattr{top:calc(20px + var(--safe-t,0px))}body.foc #trsh{padding-bottom:calc(14px + var(--safe-b,0px))}
+body.foc #trips{padding-bottom:calc(14px + var(--safe-b,0px))}body.foc .tkbar{padding-bottom:calc(10px + var(--safe-b,0px));margin-bottom:calc(-14px - var(--safe-b,0px))}body.foc #fabx{bottom:calc(14px + var(--safe-b,0px))}body.foc #fabm{bottom:calc(76px + var(--safe-b,0px))}
 /* panel układania zwinięty: liczby i główny przycisk w jednym rzędzie */
 :is(#trsh,.m3rt):not(.open) .rtmin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:6px}:is(#trsh,.m3rt):not(.open) :is(.rtprof,.rtwarn,.rtnum small,.rtvbtns .btn:not(.pri)){display:none}:is(#trsh,.m3rt):not(.open) .rtnum{display:flex;justify-content:flex-start;gap:12px;margin:0}:is(#trsh,.m3rt):not(.open) .rtnum b{font-size:var(--t17)}:is(#trsh,.m3rt):not(.open) .rtnum i{font-size:var(--t13)}:is(#trsh,.m3rt):not(.open) .rtnum.wait span{width:52px;height:20px}:is(#trsh,.m3rt):not(.open) .rtest{flex:1 1 auto;min-width:0}:is(#trsh,.m3rt):not(.open) .rtnone{margin:0}:is(#trsh,.m3rt):not(.open) .rtvbtns .pri{padding:0 16px}
 #modebar[data-key=tr] button{background:var(--bg2);color:var(--text)}
