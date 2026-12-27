@@ -33261,6 +33261,32 @@
         "it": "Levada nella foresta di alloro dai dintorni di São Jorge alla valle di Ribeiro Bonito. Più tranquilla dei percorsi più famosi dell'isola.",
         "de": "Levada durch den Lorbeerwald von der Gegend um São Jorge ins Tal Ribeiro Bonito. Ruhiger als die beliebtesten Wege der Insel."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-melchsee#17",
+      "name": "Glogghüs (2534 m)",
+      "hub": "Melchsee-Frutt",
+      "language": "pl",
+      "source": "Najwyższy szczyt grani nad Melchsee-Frutt. Wejście strome i eksponowane, z odrobiną wspinaczki, tylko dla doświadczonych.",
+      "translations": {
+        "en": "The highest summit of the ridge above Melchsee-Frutt. A steep, exposed climb with some scrambling, for experienced hikers only.",
+        "it": "La cima più alta della cresta sopra Melchsee-Frutt. Salita ripida ed esposta, con brevi tratti di arrampicata, solo per escursionisti esperti.",
+        "de": "Der höchste Gipfel des Grats über Melchsee-Frutt. Steiler, ausgesetzter Aufstieg mit leichter Kletterei, nur für Erfahrene."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-melchsee#18",
+      "name": "Rothorn (2526 m)",
+      "hub": "Melchsee-Frutt",
+      "language": "pl",
+      "source": "Skalny szczyt, który urywa się ścianą nad Melchsee-Frutt. Zwykle łączony granią z Glogghüs, dla doświadczonych.",
+      "translations": {
+        "en": "A rocky summit that drops in a steep wall towards Melchsee-Frutt. Usually linked with Glogghüs along the ridge, for experienced hikers.",
+        "it": "Cima rocciosa che precipita con una parete verso Melchsee-Frutt. Di solito si abbina al Glogghüs lungo la cresta, per esperti.",
+        "de": "Felsiger Gipfel, der mit einer steilen Wand zur Melchsee-Frutt abbricht. Meist über den Grat mit dem Glogghüs verbunden, für Erfahrene."
+      }
     }
   ]
 }
