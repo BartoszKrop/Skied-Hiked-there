@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: szlaki-siec-madera
+  group: szlaki-siec
   cancel-in-progress: false
 jobs:
   plan:
@@ -29,7 +29,13 @@ jobs:
           sys.path.insert(0, "tools")
           from data import load
           g = os.environ.get("REGIONY", "").split()
-          g = g or ["madeira-zachod", "madeira-wschod porto-santo"]  # jednorazowo sama Madera
+          if not g:  # małe paczki: każda to osobne zadanie z własnym limitem czasu i zapisem
+              H = load()["hubs"]
+              g = ["madeira-zachod", "madeira-wschod porto-santo"]
+              for ids in ([h["id"] for h in H if h["c"] == c] for c in ("IS", "KG", "NZ")):
+                  g += ["@" + ",".join(ids[i:i + 8]) for i in range(0, len(ids), 8)]
+              ids = [h["id"] for h in H if h["c"] in ("AR", "CL") and h["y"] < -38]
+              g += ["@" + ",".join(ids[i:i + 8]) for i in range(0, len(ids), 8)]
           print("grupy=" + json.dumps(g))
           PY
   build:
@@ -55,4 +61,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python tools/szlaki_siec.py $GRUPA
           git add szlaki
-          git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $GRUPA"; git pull --rebase -q -X theirs; git push -q || { git pull --rebase -q -X theirs; git push -q; }; }
+          git diff --cached --quiet || { git commit -m "Sieć szlaków: odświeżone dane (OSM) $GRUPA"; git pull --rebase -q -X theirs; git push -q; }
