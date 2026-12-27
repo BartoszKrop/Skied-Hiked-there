@@ -548,27 +548,62 @@ function miniDrop() {
   if (MINI && MINI.map) MINI.map.remove();
   MINI = null;
 }
-/* ekran wczytywania mapki: górka układa się warstwami jak model terenu. Każda warstwa to osobny element animowany samym transform/opacity,
-   więc rusza się także wtedy, gdy telefon jest zajęty budowaniem mapy */
-function mmHill() {
-  const jag = [1, 0.86, 1.08, 0.92, 1.04, 0.84, 1.1, 0.9, 1.02, 0.88, 1.06, 0.94],
-    N = 8;
+/* ekran wczytywania mapki: krajobraz 3D z trójkątów wyrasta rzędami z płaskiego terenu, potem po graniach przechodzi światło, aż mapa będzie gotowa.
+   Rzędy animuje samo transform/opacity, więc ruch nie staje, gdy telefon buduje mapę. Kształt zależy od miejsca (id) */
+function mmHill(id) {
+  const light = document.body.classList.contains("light"),
+    W = MODE === "w",
+    C = 18,
+    N = 10;
+  let sd = 7;
+  for (const c of id) sd = (sd * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0), sd / 4294967296),
+    top = [0.5 + (rnd() - 0.5) * 0.16, 3, 1, 0.17],
+    P = [top, [top[0] - 0.27 - rnd() * 0.06, 2, 0.58, 0.15], [top[0] + 0.26 + rnd() * 0.07, 3, 0.66, 0.16], [0.02, 4, 0.5, 0.17], [0.98, 5, 0.45, 0.17]],
+    /* wysokość 0–1: ostre stożki i trochę nierówności */
+    V = Array.from({ length: N + 1 }, (_, j) =>
+      Array.from({ length: C + 1 }, (_, i) => {
+        const u = i / C + (i && i < C ? (rnd() - 0.5) * 0.022 : 0),
+          t = j / N,
+          h = Math.max(...P.map(([x, z, a, w]) => a * Math.pow(Math.max(0, 1 - Math.hypot((u - x) / w, (j - z) / 3.4) * 0.62), 1.5))) + rnd() * 0.06;
+        return { x: 200 + (u - 0.5) * 470 * (1 + 0.5 * t), b: 168 + 172 * Math.pow(t, 1.25), h, u, j };
+      })
+    );
+  V.flat().forEach(v => (v.y = v.b - v.h * 124));
+  const pal = W
+      ? light
+        ? ["#b9cde4", "#cfdeee", "#e6eff8", "#ffffff"]
+        : ["#2b4066", "#3c5580", "#6480ab", "#a9c0e0"]
+      : light
+        ? ["#7fa968", "#9cb678", "#b3a68f", "#ffffff"]
+        : ["#2f4a35", "#435a3f", "#625d56", "#b7bdc9"],
+    rgb = q => [1, 3, 5].map(k => parseInt(q.slice(k, k + 2), 16)),
+    tri = (a, b, c) => {
+      const h = (a.h + b.h + c.h) / 3,
+        [p, q, r] = [a, b, c].map(v => [v.u * 5, v.h * 1.5, v.j * 0.36]),
+        d = [0, 1, 2].map(k => q[k] - p[k]),
+        e = [0, 1, 2].map(k => r[k] - p[k]);
+      let n = [d[1] * e[2] - d[2] * e[1], d[2] * e[0] - d[0] * e[2], d[0] * e[1] - d[1] * e[0]];
+      const l = Math.hypot(...n) * (n[1] < 0 ? -1 : 1) || 1;
+      const lit = Math.max(0, (-0.62 * n[0] + 0.66 * n[1] + 0.42 * n[2]) / l),
+        k = 0.56 + 0.56 * lit,
+        f = rgb(pal[h > 0.6 ? 3 : h > 0.4 ? 2 : h > 0.2 ? 1 : 0]).map((x, c) => Math.min(255, Math.round(x * (k + (1 - Math.min(1, k)) * [0, 0.12, 0.34][c]))));
+      const fill = `rgb(${f})`;
+      return `<path d="M${[a, b, c].map(v => v.x.toFixed(1) + " " + v.y.toFixed(1)).join("L")}z" fill="${fill}" stroke="${fill}"/>`;
+    };
   let h = "";
-  for (let k = 0; k < N; k++) {
-    const R = 88 * (1 - k / (N + 0.6)),
-      cx = 100 + k * 2.2,
-      cy = 122 - k * 12.5,
-      pts = dy =>
-        jag
-          .map((_, i) => {
-            const t = (i / jag.length) * 2 * Math.PI,
-              q = R * jag[(i + k * 5) % jag.length];
-            return (cx + q * Math.cos(t)).toFixed(1) + "," + (cy + dy + q * 0.36 * Math.sin(t)).toFixed(1);
-          })
-          .join(" ");
-    h += `<svg class="l${k}" style="animation-delay:${(k * 0.16).toFixed(2)}s" viewBox="0 0 200 170"><polygon class="s" points="${pts(9)}"/><polygon class="t" points="${pts(0)}"/></svg>`;
+  for (let j = 0; j < N; j++) {
+    const A = V[j],
+      B = V[j + 1];
+    /* zasłona pod rzędem: w czasie wyrastania między rzędami nie prześwituje niebo */
+    const low = rgb(pal[0]).map(x => Math.round(x * 0.8));
+    let f = `<path d="M${B.map(v => v.x.toFixed(1) + " " + (v.y - 1).toFixed(1)).join("L")}L${B[C].x.toFixed(1)} ${B[0].b.toFixed(1)}L${B[0].x.toFixed(1)} ${B[0].b.toFixed(1)}z" fill="rgb(${low})"/>`;
+    for (let i = 0; i < C; i++)
+      f += (i + j) % 2 ? tri(A[i], A[i + 1], B[i]) + tri(A[i + 1], B[i + 1], B[i]) : tri(A[i], A[i + 1], B[i + 1]) + tri(A[i], B[i + 1], B[i]);
+    const vb = `viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice"`;
+    h += `<span style="transform-origin:50% ${((B[0].b / 340) * 100).toFixed(1)}%;animation-delay:${(0.08 + j * 0.07).toFixed(2)}s"><svg ${vb}>${f}</svg><svg ${vb} class="g" style="animation-delay:${(1.5 + (N - j) * 0.13).toFixed(2)}s"><path d="M${A.map(v => v.x.toFixed(1) + " " + v.y.toFixed(1)).join("L")}"/></svg></span>`;
   }
-  return `<span class="mmload" aria-hidden="true"><span class="mmhill">${h}</span></span>`;
+  return `<span class="mmload" aria-hidden="true"><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice"><path d="M-200 168H600V340H-200z" fill="rgb(${rgb(pal[0]).map(x => Math.round(x * 0.8))})"/></svg>${h}</span>`;
 }
 function placeMap(r, hi = null) {
   const key = [r.id, MODE, document.body.classList.contains("light"), LANG].join("|");
@@ -579,7 +614,7 @@ function placeMap(r, hi = null) {
     el.type = "button";
     el.className = "minimap";
     el.setAttribute("aria-label", tr("Otwórz mapę"));
-    el.innerHTML = `${mmHill()}<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
+    el.innerHTML = `${mmHill(r.id)}<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
     el.onclick = () => {
       const r = byId[curId];
       if (window.WebGL2RenderingContext && (MODE === "w" || m3Cfg(r))) return open3d(r, TRV && TRV.id === r.id ? TRV.i : null);
