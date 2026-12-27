@@ -1,5 +1,5 @@
 /* === „Moja trasa” (dla wszystkich, kraje z RT_C, lato): układanie trasy z punktów, link do Mapy.com, zapis, „Przeszedłem” === */
-const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ)/;
+const RT_C = /^(PL|CH|IT|AT|IS|KG|NO|GB|CA|NZ|PT)/;
 const rtOn = r => !!(r && MODE === "s" && !RO && r.hikes && RT_C.test(r.c));
 const RT_MAX = 17; /* start + meta + 15 punktów pośrednich (limit linku Mapy.com) */
 /* starty (parkingi, stacje): nie liczą się do zaliczonych; współrzędne przybliżone */
@@ -9,6 +9,15 @@ const RT_STARTS = {
     ["Kuźnice", 19.9813, 49.2698],
     ["Kiry (Dolina Kościeliska)", 19.8688, 49.2755],
     ["Siwa Polana (Chochołowska)", 19.8456, 49.2767]
+  ],
+  "h-madeira": [
+    ["Rabaçal (parking przy ER105)", -17.1339, 32.7548],
+    ["Achada do Teixeira (parking)", -16.9224, 32.7645],
+    ["Pico do Arieiro (parking)", -16.9287, 32.7355],
+    ["Queimadas (park leśny)", -16.9065, 32.7837],
+    ["Ribeiro Frio", -16.8867, 32.7351],
+    ["Baía d’Abra (parking)", -16.7009, 32.7434],
+    ["Fanal (parking)", -17.1417, 32.8097]
   ],
   "h-zermatt": [["Zermatt (dworzec)", 7.7481, 46.0244]],
   "h-interlaken": [["Interlaken Ost (dworzec)", 7.869, 46.6908]],

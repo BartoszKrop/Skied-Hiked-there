@@ -33222,6 +33222,45 @@
         "it": "Una piccola cascata vicino alla Žiarska chata.",
         "de": "Ein kleiner Wasserfall nahe der Žiarska chata."
       }
+    },
+    {
+      "type": "trail",
+      "id": "h-madeira#17",
+      "name": "Levada do Risco",
+      "hub": "Madera",
+      "language": "pl",
+      "source": "Krótki spacer z Rabaçal wzdłuż lewady do wysokiego wodospadu Risco. Trasa w obie strony tą samą drogą.",
+      "translations": {
+        "en": "A short walk from Rabaçal along a levada to the tall Risco waterfall. You return the same way.",
+        "it": "Breve passeggiata da Rabaçal lungo una levada fino all'alta cascata di Risco. Si torna per la stessa via.",
+        "de": "Kurzer Spaziergang von Rabaçal entlang einer Levada zum hohen Risco-Wasserfall. Zurück auf demselben Weg."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-madeira#18",
+      "name": "Lagoa do Vento",
+      "hub": "Madera",
+      "language": "pl",
+      "source": "Zejście z okolic Rabaçal do stawu pod wysoką ścianą z wodospadem. Stromo, powrót pod górę.",
+      "translations": {
+        "en": "A descent from the Rabaçal area to a pool under a high wall with a waterfall. Steep, with a climb back.",
+        "it": "Discesa dalla zona di Rabaçal a un laghetto sotto un'alta parete con cascata. Ripido, con risalita al ritorno.",
+        "de": "Abstieg von der Gegend um Rabaçal zu einem Becken unter einer hohen Wand mit Wasserfall. Steil, zurück geht es bergauf."
+      }
+    },
+    {
+      "type": "trail",
+      "id": "h-madeira#19",
+      "name": "Levada do Rei",
+      "hub": "Madera",
+      "language": "pl",
+      "source": "Lewada przez las laurowy z okolic São Jorge do doliny Ribeiro Bonito. Spokojniejsza niż najpopularniejsze trasy wyspy.",
+      "translations": {
+        "en": "A levada through laurel forest from near São Jorge to the Ribeiro Bonito valley. Quieter than the island's most popular routes.",
+        "it": "Levada nella foresta di alloro dai dintorni di São Jorge alla valle di Ribeiro Bonito. Più tranquilla dei percorsi più famosi dell'isola.",
+        "de": "Levada durch den Lorbeerwald von der Gegend um São Jorge ins Tal Ribeiro Bonito. Ruhiger als die beliebtesten Wege der Insel."
+      }
     }
   ]
 }
