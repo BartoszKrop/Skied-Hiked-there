@@ -2651,4 +2651,11 @@
 "Sugerowana":"Vorgeschlagen",
 "Usuń trasę z wyjazdu":"Route aus der Reise entfernen",
 "3D z dalsza (próba)":"3D aus größerer Entfernung (Test)",
-"Przycisk 3D pojawia się już przy większym oddaleniu. Na słabszym telefonie mapa może się przycinać.":"Die 3D-Taste erscheint schon bei größerem Abstand. Auf schwächeren Handys kann die Karte ruckeln."}
+"Przycisk 3D pojawia się już przy większym oddaleniu. Na słabszym telefonie mapa może się przycinać.":"Die 3D-Taste erscheint schon bei größerem Abstand. Auf schwächeren Handys kann die Karte ruckeln.",
+"Widok 3D (próba): od jakiej wysokości":"3D-Ansicht (Test): ab welcher Höhe",
+"Widok 3D (próba)":"3D-Ansicht (Test)",
+"Z bliska":"Aus der Nähe",
+"Z dalsza":"Weiter weg",
+"Zawsze":"Immer",
+"3D włącza się samo":"3D schaltet sich selbst ein",
+"Bez stukania w przycisk, od wybranej wysokości. Na słabszym telefonie mapa może się przycinać.":"Ohne Tippen auf die Taste, ab der gewählten Höhe. Auf schwächeren Handys kann die Karte ruckeln."}

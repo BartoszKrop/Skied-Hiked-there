@@ -2655,4 +2655,11 @@
 "Sugerowana":"Suggested",
 "Usuń trasę z wyjazdu":"Remove route from trip",
 "3D z dalsza (próba)":"3D from farther away (trial)",
-"Przycisk 3D pojawia się już przy większym oddaleniu. Na słabszym telefonie mapa może się przycinać.":"The 3D button appears when you are zoomed out further. On a weaker phone the map may stutter."}
+"Przycisk 3D pojawia się już przy większym oddaleniu. Na słabszym telefonie mapa może się przycinać.":"The 3D button appears when you are zoomed out further. On a weaker phone the map may stutter.",
+"Widok 3D (próba): od jakiej wysokości":"3D view (trial): from what height",
+"Widok 3D (próba)":"3D view (trial)",
+"Z bliska":"Close up",
+"Z dalsza":"Farther",
+"Zawsze":"Always",
+"3D włącza się samo":"3D turns on by itself",
+"Bez stukania w przycisk, od wybranej wysokości. Na słabszym telefonie mapa może się przycinać.":"No button tap needed, from the chosen height. On a weaker phone the map may stutter."}
