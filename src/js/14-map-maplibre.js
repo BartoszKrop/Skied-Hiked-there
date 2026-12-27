@@ -815,7 +815,10 @@ function mlTheme() {
   if (!ML) return;
   const was = !!mlDet.on;
   mlDet.on = mlDetWant();
-  if (mlDet.on && !was) mlDet.z = hkZoom();
+  if (mlDet.on && !was) {
+    mlDet.z = hkZoom();
+    setTimeout(m3Chip, 500); // 3D może wejść dopiero teraz, gdy styl jest szczegółowy
+  }
   /* applyTheme woła się też bez zmiany motywu: nie przebudowuj całego stylu (kafelki, etykiety) na darmo */
   if (mlSig() === mlTheme._ap) return;
   mlTheme._ap = mlSig();

@@ -128,7 +128,7 @@ function settingsCard() {
   const on = !!(SBC && window.supabase && (store.mode === "sb" || !!store.authed)),
     row = (id, ic, t, x) =>
       `<button type="button" class="setrow" id="${id}"${x || ""}><span class="sri">${ic}</span><span class="srt">${t}</span><span class="sra">›</span></button>`;
-  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div id="lkprev" class="lkprev" aria-hidden="true"></div><div id="accsw">${accRows()}</div><div class="small lkhint">Kolor i motyw zmienisz też bez ustawień: przytrzymaj przełącznik zima/lato u góry.</div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><button type="button" class="swrow" id="dayopen" role="switch" aria-checked="${localStorage.getItem("sht_dayoff") !== "1"}"><span><b>W czasie wyjazdu zaczynaj od planu dnia</b><span class="small">Pierwsze otwarcie dnia pokaże dzisiejszy plan zamiast mapy.</span></span><i></i></button></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><div class="small" style="margin:10px 0 6px">Widok 3D (próba): od jakiej wysokości</div><div class="seg big" id="far3d"><button data-v="0">Z bliska</button><button data-v="1">Z dalsza</button><button data-v="2">Zawsze</button></div><button type="button" class="swrow" id="auto3d" role="switch" aria-checked="${m3mAuto()}"><span><b>3D włącza się samo</b><span class="small">Bez stukania w przycisk, od wybranej wysokości. Na słabszym telefonie mapa może się przycinać.</span></span><i></i></button><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pełny przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
+  return `<div class="card setc">${SBC && window.supabase ? "" : '<button type="button" class="ovx" aria-label="Zamknij">✕</button>'}<h3>Ustawienia</h3>${SBC && window.supabase ? "" : langBar()}<div id="lookbox"><div class="sh">Wygląd</div><div class="sbox"><div id="lkprev" class="lkprev" aria-hidden="true"></div><div id="accsw">${accRows()}</div><div class="small lkhint">Kolor i motyw zmienisz też bez ustawień: przytrzymaj przełącznik zima/lato u góry.</div><div class="fld"><label>MOTYW</label><div class="seg big" id="themeseg"><button data-v="auto">Jak w systemie</button><button data-v="light">Jasny</button><button data-v="dark">Ciemny</button></div></div><div class="fld"><label>WIDOK OŚRODKA (ZIMA)</label><div class="seg" id="spseg"><button type="button" data-v="c">Klasyczny</button><button type="button" data-v="skipass">Skipass (test)</button></div></div><button type="button" class="swrow" id="dayopen" role="switch" aria-checked="${localStorage.getItem("sht_dayoff") !== "1"}"><span><b>W czasie wyjazdu zaczynaj od planu dnia</b><span class="small">Pierwsze otwarcie dnia pokaże dzisiejszy plan zamiast mapy.</span></span><i></i></button></div></div><div class="sh">Mapa</div><div class="sbox"><div class="seg big" id="mlseg"><button data-v="1">Interaktywna</button><button data-v="0">Klasyczna</button></div><button type="button" class="swrow" id="auto3d" role="switch" aria-checked="${m3mAuto()}"><span><b>3D włącza się samo</b><span class="small">Po przybliżeniu mapa sama pokazuje góry w 3D.</span></span><i></i></button><div class="small" style="margin-top:6px">Interaktywna ma kontury lądów, nazwy jezior i cieniowanie gór po przybliżeniu. Jeśli przycina albo się psuje, wróć do klasycznej.</div></div><div class="sh">Narzędzia i dane</div><div><div class="setlist">${row("tourbtn", IC.flag, "Pełny przewodnik")}${row("hibtn", IC.cal, "Import danych")}${row("exgpx", IC.dl || "⤓", "Eksport GPX")}${row("exkml", IC.dl || "⤓", "Eksport KML (Google My Maps)")}${row("exjson", IC.dl || "⤓", "Pobierz moje dane (JSON)")}${row("bugbtn", IC.tool, "Zgłoś błąd lub pomysł")}${on ? row("lrfsh", "↻", "Odśwież dane z konta") : ""}${on && store.admin ? row("ladm", IC.tool, "Panel admina (statystyki, zgłoszenia)") + row("lpins", IC.pin, "Pinezki punktów") + row("lai", IC.chat, "Co polecasz? (czat testowy)") : ""}</div><div class="small" id="exmsg" style="margin-top:6px"></div></div>${instSettingsHtml()}${on ? `<div class="setout"><button type="button" class="btn bad" id="lout">Wyloguj</button><button type="button" class="setdel" id="ldel">Usuń konto…</button></div>` : ""}<button type="button" class="btn" id="lclose" style="width:100%;margin-top:12px">Zamknij</button><div class="small" style="margin-top:12px;text-align:center"><a href="prawne/#regulamin" target="_blank" rel="noopener">Regulamin</a> · <a href="prawne/#prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="prawne/#zrodla" target="_blank" rel="noopener">Źródła danych</a></div><div class="small" style="opacity:.55;margin-top:6px;text-align:center">Wersja ${APPV}</div></div>`;
 }
 /* lista źródeł mapy (przycisk #mattr w rogu); pełna: prawne/#zrodla */
 function openMapSources() {
@@ -870,30 +870,16 @@ function bindSettings() {
       };
   }
   {
-    const sg = $("far3d"),
-      d = $("auto3d");
-    const put = (k, v) => {
-      try {
-        localStorage.setItem(k, v);
-      } catch (e) {}
-      m3m.skip = false;
-      if (ML) m3Chip();
-    };
-    if (sg) {
-      const mark = () => sg.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === m3mFar()));
-      mark();
-      sg.onclick = e => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        put("skibeen.ml3dfar", b.dataset.v);
-        mark();
-      };
-    }
+    const d = $("auto3d");
     if (d)
       d.onclick = () => {
         const on = d.getAttribute("aria-checked") !== "true";
         d.setAttribute("aria-checked", on);
-        put("skibeen.ml3dauto", on ? "1" : "0");
+        try {
+          localStorage.setItem("skibeen.ml3dauto", on ? "1" : "0");
+        } catch (e) {}
+        m3m.skip = false;
+        if (ML) m3Chip();
       };
   }
   {

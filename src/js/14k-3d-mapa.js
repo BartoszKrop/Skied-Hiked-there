@@ -4,8 +4,8 @@
    Stan trzyma funkcja m3m (jak mlDet): on = ma być 3D, out = trwa powrót na płasko, park = teren zdjęty na czas karty albo okna 3D,
    k = ile gór już wyrosło (0–1), f = jak daleko zaszła fala koloru (0–1, 14l-kolor-3d.js), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
 const M3M_ALL = true,
-  M3M_IN = 9.5, // od tego zoomu widać przycisk (styl szczegółowy jest już wtedy włączony, więc w 3D się nie podmienia)
-  M3M_OUT = 9, // oddalenie poniżej: samo wraca na płasko
+  M3M_IN = 9, // od tego zoomu 3D, o ile mapa ma już styl szczegółowy (inaczej w 3D zostałby ogólny)
+  M3M_OUT = 8.5, // oddalenie poniżej: samo wraca na płasko
   M3M_UP = 1.25, // przewyższenie jak w oknie 3D
   M3M_LINES = new Set(["background", "fill", "line", "raster", "hillshade", "color-relief"]); // to MapLibre kładzie na terenie
 m3m.flag = M3M_ALL;
@@ -15,18 +15,14 @@ try {
   const w = localStorage.getItem("skibeen.ml3d");
   if (w === "1" || w === "0") m3m.flag = w === "1";
 } catch (e) {}
-/* próby z ustawień: od jakiej wysokości jest 3D (0 z bliska jak dotąd, 1 z dalsza, 2 zawsze) i czy włącza się samo */
-const m3mGet = k => {
+/* 3D włącza się samo po przybliżeniu (wyłączane w ustawieniach) */
+const m3mAuto = () => {
   try {
-    return localStorage.getItem(k);
+    return localStorage.getItem("skibeen.ml3dauto") !== "0";
   } catch (e) {
-    return null;
+    return true;
   }
 };
-const m3mFar = () => +m3mGet("skibeen.ml3dfar") || 0,
-  m3mAuto = () => m3mGet("skibeen.ml3dauto") === "1",
-  m3mIn = () => [M3M_IN, 7.5, 0][m3mFar()],
-  m3mOut = () => [M3M_OUT, 7, -1][m3mFar()];
 /* telefon i sieć dadzą radę; inaczej przycisk otwiera dawne okno 3D */
 function m3mCan() {
   const net = navigator.connection || {};
@@ -56,7 +52,7 @@ function m3mChip() {
   b.title = mine ? t : "";
   b.setAttribute("aria-label", t);
   if (!mine) return false;
-  const low = ML.getZoom() < m3mIn();
+  const low = ML.getZoom() < M3M_IN || (!mlDet.on && ML.getZoom() < 9.5);
   b.hidden = !on && low;
   b.onclick = () => {
     m3m.skip = !!m3m.on; // ktoś sam wrócił na płasko: nie włączamy mu 3D z powrotem
@@ -389,8 +385,7 @@ function m3mFlat(map) {
 }
 /* w 3D styl nie zmienia się od zoomu; za dalekie oddalenie kończy 3D (wołane z mlDet po każdym ruchu). true = mlDet nic nie robi */
 function m3mHold() {
-  if (m3m.on && !m3m.park && ML.getZoom() < m3mOut()) m3mOff();
-  if (m3mFar()) return false; // 3D z daleka: styl zmienia się od zoomu jak na płaskiej mapie (inaczej lagi albo brak szczegółów)
+  if (m3m.on && !m3m.park && ML.getZoom() < M3M_OUT) m3mOff();
   return !!(m3m.on || m3m.out);
 }
 /* karta na cały ekran albo okno 3D ma własną mapę z terenem: ta pod spodem oddaje swój (pochylenie zostaje), a po powrocie znów go bierze.
