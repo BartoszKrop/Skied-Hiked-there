@@ -835,7 +835,7 @@ function renderSheet0() {
       ? `<button type="button" class="btn sm hkwho" data-h="${i}" title="${esc(tr("Znajomi"))}" aria-label="${esc(tr("Znajomi"))}: ${who}">${IC.users} ${who}</button>`
       : "";
     const hasMenu = !RO && (true || SBC);
-    const acts = `<div class="hka"><a class="btn sm hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Więcej</a>${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
+    const acts = `<div class="hka">${onMap(h) ? `<button type="button" class="btn sm hkmap1" data-h="${i}">${IC.pin} Mapa</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="btn sm hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${dateBtn}${hasMenu ? `<button type="button" class="btn sm hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
     const tkBtns = RO
       ? ""
       : `<button class="tick ${d ? "on" : ""}" data-h="${i}" aria-label="Byłem" aria-pressed="${d}">✓<span class="tl">${tr("Byłem")}</span></button><button class="tick plan ${pl ? "pon" : ""}" data-p="${i}" aria-label="Planuję" aria-pressed="${pl}">${IC.plan}<span class="tl">${tr("Planuję")}</span></button>${pieBtn}`;
@@ -853,12 +853,17 @@ function renderSheet0() {
                 return (v && v.done && v.done[j] ? "✓ " : "") + esc(n);
               })
               .join(" · ")}</div>`
-          : "") + (hd ? `<p class="hkd">${esc(hd)}</p>` : ""),
+          : "") +
+        (hd ? `<p class="hkd">${esc(hd)}</p>` : "") +
+        /* wyszukiwanie w Google od razu pod opisem, w otwartej karcie */
+        (op || RO
+          ? `<a class="hkg hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji ${IC.ne}</a>`
+          : ""),
       exH = op
         ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
         : "";
     if (trvOn && !RO) {
-      const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}<a class="hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji</a>${!RO && SBC ? `<button type="button" onclick="outQuick(curId,${i})">${IC.users} ${tr("Kto ze mną?")}</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
+      const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}${!RO && SBC ? `<button type="button" onclick="outQuick(curId,${i})">${IC.users} ${tr("Kto ze mną?")}</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
       const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
       return `<div data-hk="${i}" class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
     }

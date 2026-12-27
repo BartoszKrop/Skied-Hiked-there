@@ -48,7 +48,7 @@ Kolorowe linie szlaków wczytują się tylko przy miejscach z „byłem”/„pl
 
 ## Własna trasa i „Przejdź trasę”
 - **Układanie:** przytrzymanie mapy zaczyna trasę, każde stuknięcie dokłada punkt. Linia sama idzie po znakowanych szlakach. Krążek z numerem jest wszędzie taki sam: kolor to trudność, zielony = zaliczone, szachownica = start, flaga = meta. Na dole kilometry, podejście, czas i profil.
-- **„Przejdź trasę”:** ludzik (albo kozica, owca, pies, niedźwiedź, kropka) idzie po gotowej trasie. Najpierw wczytuje się mapa całej drogi, żeby marsz był płynny. Odcinki z łańcuchami są zaznaczone na czerwono. Wszystkie szlaki w okolicy są cienkie, a droga za nim robi się gruba. Lecą czas, kilometry i wysokość, a na rozwidleniach pojawia się „W lewo” albo „W prawo” z kolorem szlaku i następnym celem.
+- **„Przejdź trasę”:** ludzik (do wyboru kilka postaci i zwierzątek albo kropka) idzie po gotowej trasie. Panel można przeciągnąć w dół, żeby widzieć więcej mapy. Najpierw wczytuje się mapa całej drogi, żeby marsz był płynny. Odcinki z łańcuchami są zaznaczone na czerwono. Wszystkie szlaki w okolicy są cienkie, a droga za nim robi się gruba. Lecą czas, kilometry i wysokość, a na rozwidleniach pojawia się „W lewo” albo „W prawo” z kolorem szlaku i następnym celem.
   - Domyślnie w 3D, „2D/3D” przełącza w trakcie bez zaczynania od nowa. Mapa obraca się w stronę marszu, więc „w lewo” jest po lewej. Gdy góra zasłania ludzika, kamera patrzy bardziej z góry.
   - Profil to suwak. Ruszysz mapą: ludzik idzie dalej, „Śledź” do niego wraca. „Wstecz” kończy film, a nie zamyka trasę.
   - Po co: przed wyjściem widać, jak się idzie i gdzie skręca, a przy okazji jest to po prostu ładne. Trwa 10–40 s zależnie od trasy, bo ma być krótką zapowiedzią.

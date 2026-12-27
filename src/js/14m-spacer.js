@@ -292,6 +292,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
 <div class="wkpr" ${live ? 'role="img"' : 'role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"'} aria-label="${tr("Miejsce na trasie")}"></div>
 <div class="wkb"><button type="button" class="btn" data-a="x"></button><button type="button" class="btn pri" data-a="p"></button><button type="button" class="btn" data-a="c" hidden>${IC.pin}${tr("Śledź")}</button>${(m3 ? o.flat : o.solid) ? `<button type="button" class="btn" data-a="m" aria-label="${tr(m3 ? "Widok z góry" : "Widok 3D")}">${m3 ? "2D" : "3D"}</button>` : ""}</div>
 <small class="wkw">${tr("Poglądowo. W terenie prowadzą znaki na szlaku i mapa.")}</small>`;
+  const grab = `<button type="button" class="wkg" aria-expanded="true" aria-label="${tr("Zwiń panel")}"></button>`;
   if (live) {
     pane.classList.add("live");
     pane.insertAdjacentHTML("afterbegin", `<div class="wkask" role="status" hidden></div>`);
@@ -300,6 +301,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     pane.querySelector("[data-a=p]").outerHTML =
       `<button type="button" class="btn" data-a="h">${IC.sos}${tr("Pomoc")}</button><button type="button" class="btn" data-a="s">${tr("Próba w domu")}</button><a class="btn" data-a="d" target="_blank" rel="noopener" hidden>${IC.plane}${tr("Dojazd")}</a>`;
   }
+  pane.insertAdjacentHTML("afterbegin", grab);
   /* profil: blady cały i mocny do miejsca, w którym jest wędrowiec */
   const P = prof.prof,
     E = P.map(q => q[1]),
@@ -606,7 +608,8 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     pane.classList.toggle("prep", !!prep);
     pane.querySelector('[data-a="c"]').hidden = follow || ended || calm;
   };
-  let pt = tilt;
+  let pt = tilt,
+    pb = null; // dolny margines kamery: po zwinięciu panelu dojeżdża płynnie
   /* 3D: czy między kamerą a wędrowcem stoi góra; wtedy patrzymy bardziej z góry, a gdy jest luz, wracamy do niskiego widoku */
   const look = (q, e) => {
     const T = map.transform;
@@ -641,7 +644,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
       bearing: b0 + wkDiff(b0, B) * Z,
       pitch: p0 + (pt - p0) * Z,
       ...(m3 && el != null ? { elevation: map.getCenterElevation() + (el - map.getCenterElevation()) * kc } : {}),
-      padding: pad()
+      padding: { ...pad(), bottom: (pb = now || pb === null ? pad().bottom : pb + (pad().bottom - pb) * (1 - Math.exp(-dt * 5))) }
     });
     pt += (tilt - pt) * (now ? 1 : 1 - Math.exp(-dt * 1.5));
     const h = Math.sin(((wkBear(q.ll, w.at(Math.min(w.len, m + 60)).ll) - map.getBearing()) * Math.PI) / 180);
@@ -796,6 +799,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
   };
   const back0 = card._back;
   card._back = stop; // systemowe „wstecz” kończy film, a nie zamyka trasę
+  wkFold(pane, () => live && wake());
   pane.querySelector(".wkx").onclick = stop;
   pane.querySelector(".wkb").onclick = e => {
     const b = e.target.closest("[data-a]"),
@@ -946,6 +950,48 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     });
     start();
   })();
+}
+/* panel filmu i nawigacji zwija się przeciągnięciem w dół (albo stuknięciem w uchwyt) do wskazówki i profilu */
+function wkFold(pane, done) {
+  const g = pane.querySelector(".wkg");
+  let y = null,
+    dy = 0,
+    moved = false;
+  const fold = v => {
+    if (v === pane.classList.contains("min")) return;
+    pane.classList.toggle("min", v);
+    g.setAttribute("aria-expanded", String(!v));
+    g.setAttribute("aria-label", tr(v ? "Rozwiń panel" : "Zwiń panel"));
+    const row = pane.querySelector(".wkfr");
+    if (row) row.hidden = true;
+    done();
+  };
+  const end = e => {
+    if (y === null) return;
+    y = null;
+    pane.style.transform = "";
+    if (e.type === "pointerup" && (dy > 36 || dy < -24)) fold(dy > 0);
+  };
+  pane.addEventListener("pointerdown", e => {
+    moved = false;
+    if (!e.target.closest(".wkg,.wkh,.wkn,.wkw") || e.target.closest("button:not(.wkg)")) return;
+    y = e.clientY;
+    dy = 0;
+  });
+  pane.addEventListener("pointermove", e => {
+    if (y === null) return;
+    dy = e.clientY - y;
+    if (!moved && Math.abs(dy) < 7) return;
+    if (!moved) {
+      moved = true;
+      pane.setPointerCapture(e.pointerId);
+    }
+    const min = pane.classList.contains("min");
+    pane.style.transform = `translateY(${min ? Math.min(0, dy * 0.3) : Math.max(0, dy)}px)`;
+  });
+  pane.addEventListener("pointerup", end);
+  pane.addEventListener("pointercancel", end);
+  g.onclick = () => !moved && fold(!pane.classList.contains("min"));
 }
 /* kafelki mapy i terenu wzdłuż całej trasy do pamięci, po kolei od startu; say(procent). Najdłużej 15 s, bez sieci od razu dalej */
 async function wkLoad(map, w, say, ok) {

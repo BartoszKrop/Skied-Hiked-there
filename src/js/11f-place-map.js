@@ -1234,11 +1234,10 @@ function placeCard(r, v) {
     lead = ops ? null : phLead();
   if (ops) ops.querySelector(".sh").innerHTML = phOpHead(...phAvg(r));
   hero.remove();
-  [nm, desc, ...act, fx, ...(ops ? [ops] : [lead, W ? who : null]), W ? fav : hikes, ...visit, about, ops || W ? null : who]
+  [nm, desc, link, ...act, fx, ...(ops ? [ops] : [lead, W ? who : null]), W ? fav : hikes, ...visit, about, ops || W ? null : who]
     .filter(Boolean)
     .forEach(e => close.before(e));
   fitName(h2);
-  if (link) close.before(link);
   if (row && row !== link) row.remove();
   obrBtn(r, v);
   phBody(sh, top, [
@@ -1435,12 +1434,6 @@ function trvRound(r, i, hk, mine) {
       date: mine && { ic: IC.cal, l: date || "Kiedy?", full: date ? tr("Kiedy byłem") + ": " + date : "Kiedy byłeś?", raw: !!date, fn: () => hikeDateEdit(i) },
       img: mine && h.ll && o3ok() && { ic: IC.img, l: "Obraz", full: "Obraz 9:16", fn: () => openShare("m3", { r, i }) },
       send: trvUrl(r, i) && { ic: IC.share, l: "Wyślij", full: "Udostępnij", fn: () => trvShare(i) },
-      info: {
-        ic: IC.srch,
-        l: "Informacje",
-        full: "Więcej informacji",
-        href: "https://www.google.com/search?q=" + encodeURIComponent(h.n + " " + r.n + " szlak")
-      },
       trk: trk && { ic: IC.pin, l: "Pokaż trasę", fn: () => trk.click() },
       who: who.length && { ic: IC.users, l: "Kto był", sub: nickList(who), fn: () => openHikeWho(r, i) }
     },
@@ -1547,13 +1540,14 @@ function trvCard(r, i) {
     sec = hk.querySelectorAll(".trvsec"),
     way = trvWay(r, h);
   if (o) o.className = "smdesc open";
+  const gl = hk.querySelector(".hkg");
   const hb = hk.querySelector(".hb"),
     mine = hk.classList.contains("done"),
     rt0 = hb.querySelector(":scope>.small");
   if (way && rt0) rt0.remove();
   /* opinie na wierzchu; sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
   sec[1].insertAdjacentHTML("afterbegin", `<div class="sh">${phOpHead(...phAvg(r))}</div>`);
-  hb.prepend(...[nm, o, st, about, fx, sec[1], way, sec[0]].filter(Boolean));
+  hb.prepend(...[nm, o, gl, st, about, fx, sec[1], way, sec[0]].filter(Boolean));
   head.remove();
   trvRound(r, i, hk, mine);
   const mw = q(".trvmapw");
