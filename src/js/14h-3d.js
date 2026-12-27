@@ -277,6 +277,10 @@ function m3Light(map) {
   ["touchmove", "mousemove"].forEach(e =>
     map.getCanvasContainer().addEventListener(e, () => ((mv = true), setTimeout(() => (mv = false))), { capture: true, passive: true })
   );
+  /* stuknięcie palcem: przeglądarka wysyła „mousemove” tuż przed „click”, a to miejsce musi być dokładne */
+  ["touchend", "mousedown", "mouseup", "click"].forEach(e =>
+    map.getCanvasContainer().addEventListener(e, () => (mv = false), { capture: true, passive: true })
+  );
   map.unproject = p => (mv ? map.transform.screenPointToLocation(maplibregl.Point.convert(p)) : full.call(map, p));
 }
 /* teren: dalekie kafelki z siatką o połowę rzadszą (ok. 1/4 mniej trójkątów); wolny telefon (map.m3slow) ma rzadszą wszędzie.

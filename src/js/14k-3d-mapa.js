@@ -125,21 +125,22 @@ function m3mOrder() {
 }
 /* nowy styl (motyw, zima/lato) od razu z terenem; stary teren trzeba zwolnić samemu, MapLibre go gubi razem z pamięcią karty graficznej */
 function m3mStyle(st) {
-  if (!m3m.on || m3m.park || !ML.terrain) return;
+  if (!m3m.on && !m3m.out) return;
   const map = ML,
     T = map.terrain,
     P = map.painter.renderToTexture;
+  if (!T) return;
+  /* do wczytania stylu mapa rysuje bez terenu: ze starym wykładała się na pustym stylu */
+  map.terrain = map.painter.renderToTexture = null;
+  map.once("style.load", () => {
+    T.destroy();
+    P.destruct();
+  });
+  if (!m3m.on || m3m.park) return;
   st.sources.dem3 = m3mDem(st.sources.dem);
   st.terrain = { source: "dem3", exaggeration: M3M_UP * m3m.k };
   st.sky = m3mSky(document.body.classList.contains("light"));
   m3m.ext = [];
-  map.once("style.load", () => {
-    if (!map.terrain || map.terrain === T) return;
-    try {
-      T.destroy();
-      P.destruct();
-    } catch (e) {}
-  });
 }
 /* góry wyrastają (1) albo opadają (0); środek mapy cały czas leży na ziemi, więc nic się nie przesuwa */
 function m3mRise(map, to, ms, ok) {
