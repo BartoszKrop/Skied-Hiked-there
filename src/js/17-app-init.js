@@ -530,7 +530,9 @@ function mapSearch() {
     }
     const G = groups(q);
     let out = G.map(g => head(g.t) + g.h).join("");
-    if (!G.length) {
+    const reg = regHit(q);
+    if (reg) out = head("Region") + go("reg", q, IC.map, reg.n, regCnt(reg) + " · " + tr("Na mapie")) + out;
+    if (!G.length && !reg) {
       const n = near(q);
       if (n) out += head("Czy chodziło o") + n;
       if (!RO)
@@ -543,6 +545,11 @@ function mapSearch() {
   const open = (kind, key) => {
     track("szukaj");
     inp.blur();
+    if (kind === "reg") {
+      const g = regHit(key);
+      close();
+      return regMap(g);
+    }
     if (kind === "fr") return openPerson(key);
     if (kind === "set") {
       openSettings();

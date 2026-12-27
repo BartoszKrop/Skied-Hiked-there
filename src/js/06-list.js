@@ -373,7 +373,75 @@ function pointHit(r, q) {
     h = r.hikes.find(h => !h.rt && hit(h)) || r.hikes.find(hit);
   return h ? h.n : "";
 }
-const matchP = (r, q) => matchR(r, q) || !!pointHit(r, q);
+const matchP = (r, q) => matchR(r, q) || !!pointHit(r, q) || !!regHit(q)?.ids.has(r.id);
+/* regiony pod polskimi nazwami: zimą grupa skipassów (g) albo ośrodki po nazwie (re), latem ręczna lista miejsc (h) */
+const REGS = [
+  { n: "Dolomiti Superski", q: ["dolomity", "dolomiti"], g: "Dolomiti Superski" },
+  { n: "Les Trois Vallées", q: ["trzy doliny", "3 doliny", "trois vallees"], g: "Les Trois Vallées" },
+  { n: "Ski Arlberg", q: ["arlberg"], g: "Ski Arlberg" },
+  { n: "Białka Tatrzańska", q: ["bialka", "bialka tatrzanska"], re: /kotelnica bia|bania|kaniowka/ },
+  { n: "Tatry", q: ["tatry"], h: "zakopane strbske podbanske tlomnica smokovec zdiar zuberec ziarska" },
+  { n: "Karkonosze", q: ["karkonosze"], h: "karpacz pec" },
+  { n: "Beskidy", q: ["beskidy"], h: "szczyrk zawoja pilsko szczawnica rabka krynica lackowa" }
+];
+let REGQ = "",
+  REGR = null;
+function regHit(q) {
+  if (!q || q.length < 4) return null;
+  if (REGQ === MODE + q && (!REGR || REGR.R === R)) return REGR;
+  REGQ = MODE + q;
+  REGR = null;
+  for (const x of REGS) {
+    if ((MODE === "w") === !!x.h || !x.q.some(k => k.startsWith(q))) continue;
+    const gi = x.g ? G.findIndex(g => g.n === x.g) : -1,
+      hubs = x.h && x.h.split(" ").map(k => "h-" + k),
+      ids = new Set(R.filter(r => (gi >= 0 ? G[gi].m.includes(r.id) : hubs ? hubs.includes(r.id) : x.re && x.re.test(norm(r.n)))).map(r => r.id));
+    if (ids.size) return (REGR = { n: x.n, gi, ids, R });
+  }
+  return null;
+}
+const regCnt = g => g.ids.size + " " + (MODE === "w" ? plur(g.ids.size, "ośrodek", "ośrodki", "ośrodków") : plur(g.ids.size, "miejsce", "miejsca", "miejsc"));
+const regRow = g =>
+  `<div class="lreg"><span><b>${esc(g.n)}</b><small>${regCnt(g)}</small></span><button type="button" class="btn sm" data-reg="1">${IC.map}<span>${tr("Na mapie")}</span></button></div>`;
+/* „Na mapie” przy regionie: filtr grupy (albo zbiór miejsc), mapa i kadr */
+function regMap(g) {
+  if (!g) return;
+  fQ = "";
+  $("q").value = "";
+  $("qsug").style.display = "none";
+  if (g.gi >= 0) {
+    fGroup = String(g.gi);
+    $("fgroup").value = fGroup;
+  } else OUTF = new Set(g.ids);
+  show("mapa");
+  renderAll();
+  setTimeout(() => rtFit(R.filter(r => g.ids.has(r.id)).map(r => ({ r }))), 150);
+}
+/* „może chodziło o”: do trzech nazw z literówką (ta sama miara co w lupce na mapie, typoScore) */
+function nearNames(q) {
+  if (!q || q.length < 4) return [];
+  const words = q.split(/[^a-z0-9]+/).filter(Boolean),
+    L = [],
+    add = (n, k) => {
+      const d = typoScore(norm(n), words);
+      if (d >= 0) L.push({ d, k, n });
+    };
+  R.filter(r => passL(r)).forEach(r => {
+    add(r.n, r.k || 0);
+    (r.hikes || []).forEach(h => !h.del && !h.rt && add(h.n, 0));
+  });
+  return [...new Set(L.sort((a, b) => a.d - b.d || b.k - a.k).map(x => x.n))].slice(0, 3);
+}
+/* pusta lista: propozycje nazw, a „Zdejmij” tylko dla prawdziwego filtra */
+function emptyHtml() {
+  const q = fQ && $("q").value.trim(),
+    near = q ? nearNames(fQ) : [];
+  return `<div class="empty">${
+    q
+      ? `${tr("Brak")} „${esc(q)}”.${near.length ? `<div class="near">${tr("Może chodziło o:")}<div>${near.map(n => `<button type="button" class="btn sm" data-near="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>` : ""}`
+      : "Nic nie pasuje do filtrów."
+  }${emptyFix()}</div>`;
+}
 /* wynik wyszukiwania, który jest punktem lub szlakiem: od razu jego strona, a mapa leci w to miejsce */
 /* stay: stuknięcie na mapie otwiera podstronę bez ruszania mapy */
 function goHike(id, i, stay) {
@@ -418,17 +486,22 @@ function qSug() {
       }
     }
   }
-  if (!out.length) {
+  const reg = regHit(q);
+  if (!out.length && !reg) {
     bx.style.display = "none";
     return;
   }
-  bx.innerHTML = out
-    .slice(0, 7)
-    .map(
-      o =>
-        `<div class="qr"><button type="button" class="qs" data-id="${esc(o.id)}" data-i="${o.hub ? "" : o.i}"><b>${esc(o.t)}</b><span>${esc(o.sub)}</span></button>${o.hub ? `<button type="button" class="qt ${isVis(o.id) ? "on" : ""}" data-id="${esc(o.id)}" aria-label="Byłem">✓</button>` : ""}</div>`
-    )
-    .join("");
+  bx.innerHTML =
+    (reg
+      ? `<div class="qr"><button type="button" class="qs" data-reg="1"><b>${esc(reg.n)}</b><span>${regCnt(reg)} · ${tr("Na mapie")}</span></button></div>`
+      : "") +
+    out
+      .slice(0, 7)
+      .map(
+        o =>
+          `<div class="qr"><button type="button" class="qs" data-id="${esc(o.id)}" data-i="${o.hub ? "" : o.i}"><b>${esc(o.t)}</b><span>${esc(o.sub)}</span></button>${o.hub ? `<button type="button" class="qt ${isVis(o.id) ? "on" : ""}" data-id="${esc(o.id)}" aria-label="Byłem">✓</button>` : ""}</div>`
+      )
+      .join("");
   bx.querySelectorAll(".qt").forEach(
     b =>
       (b.onpointerdown = e => {
@@ -450,6 +523,7 @@ function qSug() {
         e.preventDefault();
         bx.style.display = "none";
         $("q").blur();
+        if (b.dataset.reg) return regMap(reg);
         if (b.dataset.i) goHike(b.dataset.id, +b.dataset.i);
         else openSheet(b.dataset.id);
       })
@@ -586,18 +660,19 @@ function initListControls() {
       else o.add(c);
       return renderList();
     }
+    if (e.target.closest("[data-reg]")) return regMap(regHit(fQ));
+    const nb = e.target.closest("[data-near]");
+    if (nb) {
+      $("q").value = nb.dataset.near;
+      fQ = norm(nb.dataset.near);
+      renderList();
+      return mapRefresh();
+    }
     const ef = e.target.closest("#efix");
     if (ef) {
-      if (ef.dataset.q) {
-        fQ = "";
-        $("q").value = "";
-        renderList();
-        mapRefresh();
-      } else {
-        const el = $(ef.dataset.id);
-        el.value = ef.dataset.d;
-        el.dispatchEvent(new Event("change"));
-      }
+      const el = $(ef.dataset.id);
+      el.value = ef.dataset.d;
+      el.dispatchEvent(new Event("change"));
       return;
     }
     const t = e.target.closest(".tick"),
@@ -707,11 +782,11 @@ function emptyFix() {
     ]
   };
   let best = null;
-  const cnt = () => R.filter(r => passF(r) && matchP(r, fQ)).length;
+  const cnt = () => R.filter(r => passL(r) && matchP(r, fQ)).length;
   Object.keys(F).forEach(id => {
     const [g, st, d] = F[id],
       cur = g();
-    if (cur === d || cur === "" || cur == null) return;
+    if (cur === d || cur === "" || cur == null || (id === "fstat" && cur === "mine")) return;
     const el = $(id),
       o = el && [...el.options].find(x => x.value === String(cur));
     st(d);
@@ -719,15 +794,8 @@ function emptyFix() {
     st(cur);
     if (n > 0 && (!best || n > best.n)) best = { n, id, d, t: o ? o.textContent.trim() : id };
   });
-  if (fQ) {
-    const q = fQ;
-    fQ = "";
-    const n = cnt();
-    fQ = q;
-    if (n > 0 && (!best || n > best.n)) best = { n, q: 1, t: "„" + q + '"' };
-  }
   if (!best) return "";
-  return `<br><button type="button" class="btn sm" id="efix" data-id="${best.id || ""}" data-d="${best.d == null ? "" : best.d}" data-q="${best.q ? 1 : ""}" style="margin-top:10px">Zdejmij: ${esc(best.t)} → ${best.n}</button>`;
+  return `<br><button type="button" class="btn sm" id="efix" data-id="${best.id || ""}" data-d="${best.d == null ? "" : best.d}" style="margin-top:10px">Zdejmij: ${esc(best.t)} → ${best.n}</button>`;
 }
 const stayTot = (id, k) => {
   const v = visits[id];
@@ -968,7 +1036,9 @@ function listDraw(a) {
         prevC = rc;
         return head + listItem(r);
       })
-    : [`<div class="empty">Nic nie pasuje do filtrów.${emptyFix()}</div>`];
+    : [emptyHtml()];
+  const reg = a.length && regHit(fQ);
+  if (reg) rows.unshift(regRow(reg));
   listRows(rows, listEnd);
   listCnt(a);
 }
@@ -1022,7 +1092,7 @@ function renderHikeList() {
       if (fMinN && !(RATEH[r.id] && RATEH[r.id][i] && RATEH[r.id][i].n >= fMinN)) return;
       if (filmMode && !(h.fm || []).length) return;
       if (fFilm && !(h.fm || []).includes(fFilm)) return;
-      if (fQ && !matchR(r, fQ) && !matchT(norm(h.n), fQ)) return;
+      if (fQ && !matchR(r, fQ) && !matchT(norm(h.n), fQ) && !regHit(fQ)?.ids.has(r.id)) return;
       const g = RATEH[r.id] && RATEH[r.id][i];
       E.push({ r, h, i, my: (v.hr && v.hr[i]) || 0, g: g && g.n ? g : null, done: !!(v.done && v.done[i]) });
     });
@@ -1055,7 +1125,7 @@ function renderHikeList() {
       ${e.my ? `<div class="kmb"><b>★ ${e.my}</b>moja</div>` : ""}
     </div>`
         )
-      : [`<div class="empty">Nic nie pasuje do filtrów.</div>`]
+      : [emptyHtml()]
   );
   {
     const qb = $("qvadd");
