@@ -447,7 +447,7 @@ function aiReturn() {
 }
 function openAi(top) {
   ovBox().innerHTML = `<div class="card" style="width:min(440px,94vw)"><h3>Co polecasz?</h3>
-    <div id="ailog" style="height:min(46vh,360px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0"></div>
+    <div id="ailog" style="min-height:96px;max-height:min(46vh,360px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0"></div>
     <div style="display:flex;gap:8px"><input id="aiq" class="lin" style="flex:1;min-width:0" maxlength="300" aria-label="Wiadomość" placeholder="hej, co polecasz?"><button class="btn" id="ais">Wyślij</button></div>
     <button class="btn" id="aix" style="width:100%;margin-top:8px">Zamknij</button></div>`;
   $("aix").onclick = closeAccount;

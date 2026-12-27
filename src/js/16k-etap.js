@@ -83,13 +83,14 @@ function stageHtml(t, s) {
       its = t.items.filter(i => i.day === d),
       r = its.map(i => tripHike(i).r).find(Boolean) || tripBase(t),
       note = (t.dn[d] || "").trim(),
+      tr2 = tripRtStage(t, its),
       nm = its.length ? its.map(i => (i.m === "w" && !i.custom && byIdW[i.p] ? sname(byIdW[i.p]) : i.n)).join(", ") : r ? sname(r) : "";
     return (
       `<section class="tgb tgn"><small>${tr("Dziś")}, ${new Date().toLocaleDateString(LOC(), { weekday: "long" })}</small>${nm ? `<h2 class="tgnm">${esc(nm)}</h2>` : ""}${r ? `<div class="tgf">${placeSum(r)}</div>` : ""}${note ? `<div class="tgnt">${esc(note)}</div>` : ""}${
         r
-          ? `<div class="tg2"><button type="button" class="btn" data-st="open:${esc(r.id)}">${tr(W ? "Trasy" : "Miejsce")}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.y},${r.x}">${tr("Dojazd")}</a></div>`
+          ? `<div class="tg2"><button type="button" class="btn" data-st="open:${esc(r.id)}">${tr(W ? "Trasy" : "Miejsce")}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.y},${r.x}">${tr("Dojazd")}</a>${tr2.one}</div>`
           : ""
-      }<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>` +
+      }${tr2.row}<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>` +
       (offAll()[t.id] || !navigator.onLine ? "" : `<section class="tgb">${offRow(t)}</section>`)
     );
   }
@@ -135,6 +136,11 @@ function stageBind(t, box, rr) {
           try {
             localStorage.setItem("skibeen.tgp." + t.id, on ? "1" : "");
           } catch (e) {}
+        } else if (k === "rtgo") tripRtOpen(t, t.items[+x], true);
+        else if (k === "rtpick") {
+          const it = t.items[+x],
+            q = tripRtOk(it);
+          (q && tripRt(it, q.r) ? tripRtOpen : tripRtPick)(t, it);
         } else if (k === "base") $("tbase") && $("tbase").click();
         else if (k === "props") box.querySelector(".pday.t0").scrollIntoView({ behavior: "smooth", block: "center" });
         else if (k === "pack") {

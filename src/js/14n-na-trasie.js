@@ -129,7 +129,12 @@ function naBegin(w, t, s) {
       meWatch();
     },
     e => {
-      if (!NA.on || NA.sim || e.code !== 1) return;
+      if (!NA.on || NA.sim) return;
+      if (e.code !== 1) {
+        /* pierwszy odczyt się spóźnił (zimny GPS): nasłuch i tak musi ruszyć, inaczej zostaje „Szukam Cię…” */
+        meWatch.ok = true;
+        return meWatch();
+      }
       NA.st = "no";
       if (NA.draw) NA.draw();
     },
@@ -328,7 +333,7 @@ function naSim() {
 }
 /* po starcie aplikacji: niedokończone wyjście z dzisiaj otwiera się samo w tym samym miejscu trasy */
 function naResume() {
-  if (!naFlag || RO || MODE !== "s") return;
+  if (!naFlag || RO) return;
   try {
     const s = JSON.parse(localStorage.getItem("skibeen.wt") || "null");
     if (!s) return;

@@ -58,7 +58,7 @@ Zima: w ośrodku jest „Dopisz dzisiejszy dzień” w panelu „Gdzie jestem”
 Bez trasy, na mapie. Do sprawdzenia w terenie: czy 60 m i 6 s to dobre liczby na szczycie, przy jeziorze i w lesie. Duże jezioro ma jeden punkt, więc brzeg bywa dalej niż 60 m: wtedy dla jezior większy promień.
 
 ### 2. „Jestem na trasie” (na stronie, bez tła): działa od 27.12
-Zapis jednej trasy na brak zasięgu działa (`offRoute` w `16n`, przycisk „Bez zasięgu”), uprzedzenie o łańcuchach 300 m wcześniej też. Zostało: wejście z okna 3D, dnia wyjazdu i strony celu, okno `rtWent` na końcu, pytanie o kierunek, gdy dwa miejsca pasują, i sprawdzenie w górach.
+Zapis jednej trasy na brak zasięgu działa (`offRoute` w `16n`, przycisk „Bez zasięgu”), uprzedzenie o łańcuchach 300 m wcześniej też. Wejście z dnia wyjazdu działa (`16p`). Zostało: wejście z okna 3D i strony celu, okno `rtWent` na końcu, pytanie o kierunek, gdy dwa miejsca pasują, i sprawdzenie w górach.
 Zerkasz na telefon, więc tło nie jest potrzebne.
 - Wejście: przycisk w widoku trasy i w oknie 3D, obok „Przejdź trasę”. Ten sam panel co w filmie, zamiast ludzika moja kropka.
 - Pokazuje: następny zakręt i odległość („za 200 m w lewo, zielony szlak”), następny punkt, ile zostało km, podejścia i czasu, profil z miejscem, w którym jestem. Droga za mną gruba, reszta cienka.

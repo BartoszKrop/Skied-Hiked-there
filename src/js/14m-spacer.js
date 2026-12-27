@@ -28,6 +28,8 @@ function wkPath(l, from) {
 /* kierunek w stopniach (0 = północ) i różnica kierunków −180…180 (ujemna = w lewo) */
 const wkBear = (a, b) => (Math.atan2((b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180), b[1] - a[1]) * 180) / Math.PI,
   wkDiff = (a, b) => ((((b - a) % 360) + 540) % 360) - 180;
+/* zawracamy tylko, gdy linia w tym miejscu wraca po własnych śladach; ciasny zakręt na zakosach to „ostro w lewo/prawo” */
+const wkBack = (at, d) => [8, 25].every(x => rnM(at(d - x).ll, at(d + x).ll) < 3);
 /* cały scenariusz: punkty z odległością, czasem marszu i czasem filmu, zakręty na rozwidleniach, punkty trasy */
 async function wkPlan(r, p) {
   const l = await rtLine(r, p),
@@ -36,7 +38,7 @@ async function wkPlan(r, p) {
   if (!RTE.prof.has(key)) await rtCount(r, p);
   const o = RTE.prof.get(key);
   if (!o) return null;
-  const V = wkPath(l, rtFind(r, p[0]).ll),
+  const V = wkPath(l, p.map(k => (rtFind(r, k) || {}).ll).find(Boolean)), // pierwszy punkt bywa bez pinezki
     N = V.length;
   if (N < 2) return null;
   const mx = c => c[0] / 360,
@@ -104,13 +106,18 @@ async function wkPlan(r, p) {
       col = V[i].c !== V[i - 1].c,
       a = wkBear(at(Math.max(0, V[i].d - 45)).ll, V[i].ll),
       b = wkBear(V[i].ll, at(Math.min(len, V[i].d + 45)).ll),
-      w = wkDiff(a, b);
-    if (Math.abs(w) > 150 || (deg > 2 && Math.abs(w) > 32) || (deg > 2 && col)) T.push({ d: V[i].d, w, c: V[i].c });
+      back = wkBack(at, V[i].d),
+      w = back ? 180 : Math.max(-150, Math.min(150, wkDiff(a, b)));
+    if (back || (deg > 2 && Math.abs(w) > 32) || (deg > 2 && col)) T.push({ d: V[i].d, w, c: V[i].c });
   }
-  /* rozwidlenia obok siebie to jedna wskazówka: zostaje największy skręt */
+  /* rozwidlenia tuż obok siebie (albo z ledwo widocznym skrętem) to jedna wskazówka: zostaje większy skręt. Dwa wyraźne skręty
+     po sobie zostają oba, a zawracania nic nie przykrywa (kąt liczony przez czubek zawracania i tak jest mylący) */
   T = T.reduce((L, q) => {
-    const z = L[L.length - 1];
-    if (z && q.d - z.d < 90) Math.abs(q.w) > Math.abs(z.w) ? (L[L.length - 1] = q) : (z.c = q.c);
+    const z = L[L.length - 1],
+      gap = z ? q.d - z.d : Infinity,
+      uturn = z && (Math.abs(q.w) === 180 || Math.abs(z.w) === 180);
+    if (gap < (uturn ? 60 : 40) || (gap < 90 && Math.min(Math.abs(q.w), Math.abs(z.w)) < 50))
+      Math.abs(q.w) > Math.abs(z.w) ? (L[L.length - 1] = q) : (z.c = q.c);
     else L.push(q);
     return L;
   }, []).filter(q => q.d > 60 && q.d < len - 60);
@@ -178,7 +185,10 @@ function wkBtn(r, t, again, walk) {
       if (!w || !b.isConnected) return;
       const solid = window.WebGL2RenderingContext && (st => route3d(r, t, () => again(), { ...st, flat: x => again(x) })),
         flat = st => {
-          if (st.resume) {
+          if (st.go) {
+            naBegin(w, t);
+            st = { live: NA };
+          } else if (st.resume) {
             naBegin(w, t, st.resume);
             st = { live: NA };
           }
@@ -652,6 +662,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
   };
   const finish = () => {
     ended = true;
+    prep = null;
     run = false;
     pins.forEach(({ el }) => el.classList.remove("wait"));
     btn();
@@ -812,7 +823,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     } else if (a === "m") {
       cancelAnimationFrame(raf);
       card._back = back0;
-      const x = { t: ended ? 0 : t, sp, live };
+      const x = { t: ended ? w.sec : t, end: ended, sp, live };
       m3 ? o.flat(x) : o.solid(x);
     } else if (a === "c") {
       follow = true;
@@ -923,6 +934,12 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
       bar.style.removeProperty("--l");
       from0();
       B = b0;
+      if (st0.end) {
+        /* 2D/3D po skończonym filmie: zostaje koniec trasy, film nie rusza od nowa */
+        t = w.sec;
+        paint(true);
+        return finish();
+      }
       if (run) go();
     };
   P0.go = () => {

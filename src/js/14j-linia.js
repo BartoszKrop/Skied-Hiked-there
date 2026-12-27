@@ -527,7 +527,7 @@ function rtLineOn(map, l, under) {
     N = 9;
   let i = 0;
   const step = () => {
-    if (map.getSource("rl") !== src) return;
+    if (!map.style || map.getSource("rl") !== src) return; // bez stylu = mapa już zwolniona
     if (++i >= N) return src.setData(d);
     let left = Math.ceil(all * (1 - (1 - i / N) ** 2));
     const part = [];

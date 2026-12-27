@@ -83,15 +83,15 @@ function rtBind(r) {
   /* jedno miejsce do układania: góry w 3D; bez 3D zwykły kreator (zostaje też do edycji zapisanych) */
   const make = p => (window.WebGL2RenderingContext && m3Cfg(r) ? open3d(r, null, undefined, p, true) : rtBuild(r, p));
   if (n) n.onclick = () => make([]);
-  document
-    .querySelectorAll("#sheet [data-rt]")
-    .forEach(
-      b =>
-        (b.onclick = () =>
-          b.style.transform
-            ? w.querySelector(".rtdel").style.setProperty("transform", "translateX(72px)") || (b.style.transform = "")
-            : rtView(r, b.dataset.rt))
-    );
+  document.querySelectorAll("#sheet [data-rt]").forEach(
+    b =>
+      (b.onclick = () => {
+        if (!b.style.transform) return rtView(r, b.dataset.rt);
+        /* wiersz odsunięty: stuknięcie tylko chowa ✕ */
+        b.parentElement.querySelector(".rtdel").style.transform = "translateX(72px)";
+        b.style.transform = "";
+      })
+  );
   /* przesunięcie wiersza w lewo odsłania ✕ (usuń trasę) */
   document.querySelectorAll("#sheet .rtsw").forEach(w => {
     const b = w.querySelector(".rtrow"),
@@ -330,6 +330,15 @@ async function rtMap(r, getSel, onPick, edit) {
       pitchWithRotate: false
     });
     box.rtMl = map; // dla profilu wysokości
+    /* zamknięte albo przerysowane okno zwalnia mapę: inaczej każde otwarcie zostawia w pamięci następną i telefon wyrzuca stronę */
+    const ov = $("acctov"),
+      drop = new MutationObserver(() => {
+        if (box.isConnected && ov.style.display !== "none") return;
+        drop.disconnect();
+        clearTimeout(map.rtGrow);
+        map.remove();
+      });
+    if (ov) drop.observe(ov, { childList: true, attributes: true, attributeFilter: ["style"] });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), box.classList.contains("rtvmap") ? "top-left" : "bottom-right");
     const mk = (x, drag) => {
@@ -398,7 +407,9 @@ async function rtMap(r, getSel, onPick, edit) {
   }
   return () => draw();
 }
-function rtBuild(r, p, id) {
+/* o.dest: cel już jest na trasie, więc start trafia przed niego; o.done(t): zamiast zwykłego otwarcia po zapisie */
+function rtBuild(r, p, id, o) {
+  o = o || {};
   RTD = { r, id: id || "", p: p.slice(0, RT_MAX), h: [] };
   rtFrame(
     id ? "Edytuj trasę" : "Nowa trasa",
@@ -424,7 +435,8 @@ function rtBuild(r, p, id) {
   const add = k => {
     if (RTD.p[RTD.p.length - 1] === k) return;
     if (RTD.p.length >= RT_MAX) return toast(tr("Limit punktów w trasie:") + " " + RT_MAX);
-    set(RTD.p.concat(k));
+    const first = o.dest && RTD.p.length && rtFind(r, RTD.p[0]);
+    set(first && !first.start && rtFind(r, k).start ? [k, ...RTD.p] : RTD.p.concat(k));
   };
   /* pinezka: po włączeniu następne stuknięcie w mapę dodaje punkt; bez startu trafia na początek */
   let placing = false;
@@ -456,7 +468,7 @@ function rtBuild(r, p, id) {
   const found = () => {
     const q = norm($("rtq").value.trim()),
       L = rtPool(r)
-        .filter(x => (q ? norm(x.n).includes(q) : x.start && !RTD.p.length))
+        .filter(x => (q ? norm(x.n).includes(q) : x.start && (!RTD.p.length || (o.dest && !RTD.p.some(k => (rtFind(r, k) || {}).start)))))
         .slice(0, 6);
     $("rtres").innerHTML = L.map(
       x => `<button type="button" class="rtsg" data-k="${esc(x.k)}">＋ ${esc(x.n)}${x.ll ? "" : " <small>bez pinezki</small>"}</button>`
@@ -510,7 +522,8 @@ function rtBuild(r, p, id) {
     t.p = RTD.p.slice();
     if (!t.own) t.name = rtName(r, t.p);
     scheduleSave();
-    renderSheet();
+    if (o.done) return o.done(t);
+    if (curId) renderSheet();
     rtView(r, t.id);
   };
   list();
@@ -607,7 +620,7 @@ ${rtActs(npt, r, t, save ? `<button type="button" class="btn pri" id="rtsave2">$
     return;
   }
   if ($("rtsend")) $("rtsend").onclick = () => navigator.share({ title: t.name, url }).catch(() => {});
-  $("rted").onclick = () => rtBuild(r, t.p, t.id);
+  $("rted").onclick = () => rtBuild(r, t.p, t.id, o.edited && { done: n => (o.edited(n), rtView(r, n.id, o)) });
   rtRen(t, () => {
     t.own = 1;
     scheduleSave();

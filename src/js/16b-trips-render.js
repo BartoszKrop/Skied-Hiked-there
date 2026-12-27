@@ -182,7 +182,7 @@ function renderTrips() {
         D
           ? `<div class="aci">${IC.cal}<span>Dzień</span><select class="sel tdaysel" data-ti="${idx}" aria-label="Wybierz dzień"><option value="0">${it.day ? "Do ustalenia" : "Wybierz dzień"}</option>${Array.from({ length: D }, (_, k) => `<option value="${k + 1}" data-short="${esc(day(k + 1))}" ${it.day === k + 1 ? "selected" : ""}>${dayName(k + 1)}</option>`).join("")}</select></div>`
           : ""
-      }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a>${!it.custom && h && h.ll ? `<a class="aci" target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map}<span>${tr("Trasa w Mapy.com")}</span>${IC.ne}</a>` : ""}<button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
+      }<a class="aci" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">${IC.srch}<span>Szukaj w Google</span>${IC.ne}</a>${tripRtRows(it, idx)}<button type="button" class="aci bad tdx" data-ti="${idx}">${IC.trash}<span>Usuń z wyjazdu</span></button></div></div>`;
     return `<div class="pit${on ? " on" : ""}" data-ti="${idx}"><div class="pith"><button class="pitb" data-ti="${idx}" aria-expanded="${on}"><b>${esc(it.m === "w" && !it.custom && r ? sname(r) : it.n)}${isNew ? `<i class="pnew" title="${tr("nowe")}"></i>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button>${it.day && cm.length && !on ? `<span class="pcmn">${IC.chat}${cm.length}</span>` : ""}${shared && !it.day && !on ? vote(1, v.up) : ""}<button class="thandle" title="Przeciągnij na inny dzień" aria-label="Przeciągnij">⠿</button></div>${on ? panel() : ""}</div>`;
   };
   const body = Array.from({ length: D }, (_, k) => {
@@ -531,12 +531,14 @@ function renderTrips() {
   }
   $("tback").onclick = () => {
     tripOpen = null;
-    back(plY);
+    renderTrips();
+    $("v-wyjazdy").scrollTop = plY;
   };
   box.querySelectorAll(".tkt button").forEach(b => (b.onclick = () => tripTabSet(b.dataset.k)));
   $("tedit").onclick = () => openTripEdit(t);
   ["tdates", "tnoteb"].forEach(i => $(i) && ($(i).onclick = () => openTripEdit(t)));
   stageBind(t, box, rr);
+  box.querySelectorAll("[data-tr]").forEach(b => (b.onclick = () => (b.dataset.tr === "open" ? tripRtOpen : tripRtPick)(t, t.items[+b.dataset.ti])));
   $("tprop").onclick = () => openTripPicker(t, "", 0);
   tripArt(t, $("tpc"));
   odcFill(box);
