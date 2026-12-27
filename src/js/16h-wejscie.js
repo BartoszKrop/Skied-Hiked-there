@@ -110,7 +110,8 @@ function wpPlaces() {
   wpOn = true;
   const W = MODE === "w",
     sel = new Map() /* klucz → miejsce, w kolejności zaznaczania */,
-    mine = new Set(); /* wpisy założone na tym ekranie */
+    mine = new Set() /* wpisy założone na tym ekranie */,
+    locked = new Set(); /* z importu: stuknięcie nie odznacza */
   let ctry = "",
     q = "",
     lim = 12;
@@ -168,6 +169,8 @@ function wpPlaces() {
   o.setAttribute("aria-labelledby", "wph");
   o.innerHTML = `<div class="wpc"><div class="wpt"><div class="wpg"></div><h1 id="wph">${tr(W ? "Gdzie już jeździłeś?" : "Gdzie już byłeś?")}</h1><button type="button" class="wpskip">${tr("Pomiń")}</button></div>
     <div class="wpb"><label class="wpq">${IC.srch}<input type="search" placeholder="${esc(tr(W ? "Szukaj ośrodka" : "Szukaj szczytu, jeziora, miejsca"))}" aria-label="${esc(tr(W ? "Szukaj ośrodka" : "Szukaj szczytu, jeziora, miejsca"))}" autocomplete="off" enterkeyhint="search"></label>
+    ${W ? `<button type="button" class="wpx-imp"><span>${tr("Masz to w innej aplikacji?")} <b>${tr("Wczytaj")}</b></span><small>${tr(hiAndroid() ? "plik .db lub GPX" : "Apple Zdrowie")}</small></button>` : ""}
+    <textarea class="wpx-ta" rows="2" placeholder="${esc(tr("Wypisz, gdzie byłeś"))}: ${W ? "Zermatt, Szczyrk, Kronplatz" : "Rysy, Giewont, Śnieżka"}" aria-label="${esc(tr("Wypisz, gdzie byłeś"))}"></textarea><div class="wpx-res" aria-live="polite"></div>
     <div class="wpr">${["", ...co.main, ...co.rest].map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${!c}">${c ? esc(tr(cname(c))) : tr("Popularne")}</button>`).join("")}</div>
     <div class="wpl"></div></div>
     <div class="wpf"><button type="button" class="btn pri wpdone"></button></div></div>`;
@@ -209,6 +212,7 @@ function wpPlaces() {
   const toggle = x => {
     const k = key(x),
       id = x.r.id;
+    if (locked.has(k)) return;
     if (sel.has(k)) sel.delete(k);
     else sel.set(k, x);
     if (!visits[id]) {
@@ -270,6 +274,19 @@ function wpPlaces() {
       draw();
     } else if (t.matches(".wpskip,.wpdone")) finish();
   };
+  wpExtras(o, {
+    sel,
+    locked,
+    toggle,
+    place,
+    hk,
+    known,
+    key,
+    refresh: () => {
+      draw();
+      top(true);
+    }
+  });
   draw();
   top(false);
   /* wysokości (tylko kształt gór) mogą dojść chwilę później */
