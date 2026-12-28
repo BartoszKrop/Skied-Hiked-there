@@ -2,7 +2,7 @@
    Włączone dla wszystkich. COFNIĘCIE dla wszystkich: M3M_ALL = false. Na jednym urządzeniu: ?ml3d=0 wyłącza, ?ml3d=1 włącza (zapamiętane
    w skibeen.ml3d, ważniejsze niż M3M_ALL). Wyłączone: przycisk otwiera dawne okno 3D, nic stąd nie działa i nic się nie pobiera.
    Stan trzyma funkcja m3m (jak mlDet): on = ma być 3D, out = trwa powrót na płasko, park = teren zdjęty na czas karty albo okna 3D,
-   k = ile gór już wyrosło (0–1), f = jak daleko zaszła fala koloru (0–1, 14l-kolor-3d.js), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
+   k = ile gór już wyrosło (0–1), skos = przechylenie skończone, f = jak daleko zaszła fala koloru (0–1, 14l-kolor-3d.js), n = numer ostatniej zmiany (starsze kroki się poddają). Prywatne pola MapLibre: przy podbiciu biblioteki sprawdzić */
 const M3M_ALL = true,
   M3M_IN = 9, // od tego zoomu 3D, o ile mapa ma już styl szczegółowy (inaczej w 3D zostałby ogólny)
   M3M_OUT = 8.5, // oddalenie poniżej: samo wraca na płasko
@@ -293,6 +293,29 @@ async function m3mTiles(map, ok) {
   for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")) && !(i > 7 && m3fJest(map)); i++)
     await new Promise(k => setTimeout(k, 80));
 }
+/* przechylenie do widoku 3D. Dotknięcie mapy albo inny lot przerywa ruch, więc próbujemy znowu, gdy mapa stanie (inaczej zostawało 3D oglądane
+   z góry). Kto w tym czasie sam ustawił pochylenie dwoma palcami, temu go nie poprawiamy, chyba że wyszło prawie płasko */
+async function m3mSkos(map, ok) {
+  let sam = false;
+  const on = e => e.originalEvent && (sam = true);
+  map.on("pitch", on);
+  while (ok() && map.getPitch() < (sam ? 20 : 57)) {
+    await m3Still(map);
+    if (!ok()) break;
+    map.easeTo({ pitch: 58, duration: 600 });
+    await m3mDone(map);
+  }
+  map.off("pitch", on);
+  if (ok()) m3m.skos = true;
+}
+/* fala koloru nie rusza, gdy akurat podmienia się styl (teren nie ma jeszcze wpięć): bez powtórki góry zostawały bez cieni */
+async function m3mKolor(map, fala, ok) {
+  await fala;
+  for (let i = 0; i < 20 && ok() && m3m.f < 1; i++) {
+    await m3fFala(map, 1, ok);
+    if (m3m.f < 1) await new Promise(k => setTimeout(k, 250));
+  }
+}
 /* wejście: teren płaski → przechylenie → góry wyrastają. Środek, zoom i kierunek mapy zostają */
 async function m3mGo() {
   const map = ML,
@@ -300,7 +323,7 @@ async function m3mGo() {
     ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
   if (m3m.map !== map) Object.assign(m3m, { map, k: 0, f: 0, ext: [], mv: [], st: null, out: false, live: false });
   m3m.on = true;
-  m3m.park = false;
+  m3m.park = m3m.skos = false;
   m3mChip();
   m3WarmDrop();
   m3mBind(map);
@@ -316,14 +339,14 @@ async function m3mGo() {
   /* pierwsza klatka z terenem (kompilacja grafiki) przed ruchem, nie w jego trakcie */
   await m3mKlatka(map);
   if (!ok()) return;
-  map.easeTo({ pitch: 58, duration: 600 });
-  m3fFala(map, 1, ok, 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
-  await m3mDone(map);
+  const fala = m3fFala(map, 1, ok, 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
+  await m3mSkos(map, ok);
   await m3mTiles(map, ok);
   if (!ok()) return;
   m3mPokaz(map, 1);
   await m3mKlatka(map); // malowanie terenu przed ruchem, nie w jego trakcie
   await m3mRise(map, 1, 700, ok);
+  await m3mKolor(map, fala, ok);
 }
 /* wyjście: góry opadają, mapa wraca na płasko i na północ, na końcu znika teren i jego źródło */
 async function m3mOff() {
@@ -410,14 +433,15 @@ async function m3mPark() {
     ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
   m3m.park = false;
   m3WarmDrop();
-  if (map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
+  if (!m3m.skos || map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
   m3mLay(map);
-  m3fFala(map, 1, ok);
+  const fala = m3fFala(map, 1, ok);
   await m3mTiles(map, ok);
   if (!ok()) return;
   m3mPokaz(map, 1);
   await m3mKlatka(map); // malowanie terenu przed ruchem, nie w jego trakcie
   await m3mRise(map, 1, 500, ok);
+  await m3mKolor(map, fala, ok);
 }
 /* główna mapa ma teraz teren: bez trzeciej mapy w tle (m3Warm) */
 const m3mBusy = () => !!((m3m.on && !m3m.park) || m3m.out);

@@ -112,7 +112,7 @@
 
 ## Kolory gór w 3D (27.12, uwagi właściciela)
 - Ta sama paleta co płaska mapa (mniej zieleni, cieplej), za to rzeźba wyraźniejsza niż na płasko. Kolory: `M3_PAL` w `14h-3d.js`.
-- Zimą spokojnie: 2–3 bliskie odcienie, bez białych szczytów, lasów i skał, łagodne cienie. Kolejność wzroku: trasy, wyciągi, teren. Latem to samo łagodniej: szlaki i punkty przed terenem.
+- Zimą spokojnie: 2–3 bliskie odcienie, bez białych szczytów, lasów i skał; cienie wyraźne, żeby było widać bryłę gór (od 28.12). Kolejność wzroku: trasy, wyciągi, teren. Latem to samo łagodniej: szlaki i punkty przed terenem.
 
 ## Obrazy 9:16 (`10m-obrazy.js`)
 - Lato (Staty → Moje → „Udostępnij”, rok wybrany na górach): zakładki `rok` (do 5 najwyższych celów roku w grani o wschodzie słońca; liczby tylko z `hikeNameHgt`), `kolekcja` (znaczki `punktSvg` 3×4, puste pola kreskowane, powyżej 12 najwyżej ocenione i „+N”) i `mapa` (jasna mapa przybliżona do odwiedzonych; ląd z `loadGeo`, kraje z `countries.json`). Dane: `STM.YE[rok]` (`p` miejsca, `c` cele).
