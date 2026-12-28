@@ -347,7 +347,10 @@ function trOff() {
     hk = X.filter(x => x.i != null).map(x => TR.r.id + "|" + x.i);
   return {
     st: st.length ? ["case", ["in", ["get", "n"], ["literal", st]], ["literal", [0, 1.6]], ["literal", [0, 0.9]]] : [0, 0.9],
-    hk: hk.length ? ["case", ["in", ["concat", ["get", "r"], "|", ["to-string", ["get", "k"]]], ["literal", hk]], 1.6, 0.8] : 0.8
+    /* odstęp nazwy maleje razem z kropką (hkZ) */
+    hk: hkZ(z =>
+      hk.length ? ["case", ["in", ["concat", ["get", "r"], "|", ["to-string", ["get", "k"]]], ["literal", hk]], 1.6, 0.3 + 0.5 * z] : 0.3 + 0.5 * z
+    )
   };
 }
 function trDraw() {

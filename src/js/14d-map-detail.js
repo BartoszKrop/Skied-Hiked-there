@@ -182,13 +182,19 @@ function hkFly(dir, done) {
         return { type: "FeatureCollection", features: F };
       };
     ML.addSource("hka", { type: "geojson", data: frame(0) });
+    /* lecące punkty mają od razu rozmiar docelowej kropki */
     const dot = (id, hub) =>
       ML.addLayer({
         id,
         type: "circle",
         source: "hka",
         filter: ["==", ["get", "hub"], hub],
-        paint: { "circle-color": ["get", "col"], "circle-radius": 7, "circle-stroke-color": "#fff", "circle-stroke-width": 1.75 }
+        paint: {
+          "circle-color": ["get", "col"],
+          "circle-radius": hub ? 7 : hkZ(k => 7 * k),
+          "circle-stroke-color": "#fff",
+          "circle-stroke-width": hub ? 1.75 : hkZ(k => 1.75 * k)
+        }
       });
     dot("hk-ah", 1);
     dot("hk-a", 0);
@@ -592,6 +598,8 @@ async function mlDetailStyle() {
   mlStyle.C = { txt: C.txt, halo: C.halo };
   return st;
 }
+/* widok całych gór: mniejsze kropki, nazwy bez wysokości i odstęp między napisami. Samo zmniejszenie kropek nic nie daje, bo w wolne miejsce wchodzą kolejne nazwy (pomiar 28.12: docs/mapa.md) */
+const hkZ = f => ["interpolate", ["linear"], ["zoom"], 9, f(0.55), 11, f(0.68), 12.5, f(0.85), 14, f(1)];
 const hkList = r => (r.hikes || []).map((h, k) => [h, k]).filter(x => onMap(x[0]));
 /* kropki jak u hubów: kolor mówi tylko o statusie (legenda) */
 function hkImages() {
@@ -738,7 +746,7 @@ function hkLayers() {
     type: "circle",
     source: "hk",
     filter: ["==", ["get", "k"], -1],
-    paint: { "circle-color": ["match", ["get", "s"], "v", "#38e0a0", "p", "#ffc65c", "#7aa8ff"], "circle-opacity": 0.45, "circle-radius": 20 }
+    paint: { "circle-color": ["match", ["get", "s"], "v", "#38e0a0", "p", "#ffc65c", "#7aa8ff"], "circle-opacity": 0.45, "circle-radius": hkZ(k => 20 * k) }
   });
   /* kropka i nazwa zawsze razem: gdy brak miejsca, punkt pojawia się dopiero po przybliżeniu (nie ma kropek bez nazwy) */
   ML.addLayer({
@@ -747,14 +755,16 @@ function hkLayers() {
     source: "hk",
     layout: {
       "icon-image": ["match", ["get", "s"], "v", "hk-v", "p", "hk-p", "A", "hk-A", "B", "hk-B", "C", "hk-C", "D", "hk-D", "E", "hk-E", "hk-n"],
+      "icon-size": hkZ(k => k),
       "icon-padding": 1,
-      "symbol-sort-key": ["match", ["get", "s"], "", 2, "p", 1, 0],
-      "text-field": ["get", "n"],
+      /* byłem, planuję, reszta; w każdej grupie najpierw początek listy miejsca (najbardziej znane) i krótsze nazwy („Rysy” przed „Rysy ze strony słowackiej”) */
+      "symbol-sort-key": ["+", ["match", ["get", "s"], "", 2, "p", 1, 0], ["get", "o"]],
+      "text-field": ["step", ["zoom"], ["get", "n0"], 12.5, ["get", "n"]],
       "text-font": ["Noto Sans Regular"],
       "text-size": 11,
       "text-variable-anchor": ["top", "bottom", "left", "right"],
       "text-radial-offset": trOff().hk,
-      "text-padding": 1,
+      "text-padding": ["interpolate", ["linear"], ["zoom"], 9.5, 5, 11, 4, 12.5, 1],
       "text-max-width": 9
     },
     paint: {
@@ -789,10 +799,11 @@ function hkData() {
             geometry: { type: "LineString", coordinates: t.line },
             properties: { r: d.r.id, k, d: Math.max(0, DIFF.indexOf(h.d)) }
           });
+        const n0 = h.n.replace(/\s*\(\d+ m\)$/, "");
         F.push({
           type: "Feature",
           geometry: { type: "Point", coordinates: h.ll },
-          properties: { r: d.r.id, k, n: h.n, d: Math.max(0, DIFF.indexOf(h.d)), s }
+          properties: { r: d.r.id, k, n: h.n, n0, o: Math.min(0.99, k * 0.005 + n0.length * 0.006), d: Math.max(0, DIFF.indexOf(h.d)), s }
         });
       });
     });

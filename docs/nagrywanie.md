@@ -4,7 +4,7 @@ Kod: `14o-slad.js` (odczyty, zapis, liczenie, bez ekranu), `14p-nagrywanie.js` (
 Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowiek zatwierdzi w podsumowaniu.** Prowadzenie do celu zostaje w Mapy.com.
 
 ## Droga człowieka
-1. Panel „Gdzie jestem” → „Idę” albo „Jeżdżę”. Za pierwszym razem krótkie wyjaśnienie (ekran, bateria, gdzie leży ślad).
+1. Start (`nrGo`): kółko z kropką na mapie obok celownika (`#nrbtn`), „Zacznij nagrywanie” na karcie dzisiejszego dnia w aktywnym wyjeździe i w menu „Aktywny wyjazd”, panel „Gdzie jestem” → „Idę” albo „Jeżdżę”. Za pierwszym razem krótkie wyjaśnienie (ekran, bateria, gdzie leży ślad).
 2. W drodze panel na mapie. Lato: szlak, następny punkt, czas, km, podejście, odhaczone punkty, tabliczki na rozejściach. Zima: numer zjazdu, trasa albo wyciąg, km w dół, lista zjazdów na trasach.
 3. „Do kieszeni”: czarny ekran, który nie reaguje na dotyk; wraca po przytrzymaniu. Ekran świeci (Wake Lock), więc GPS działa, a czarny obraz oszczędza baterię.
 4. „Głos” (wyłączony na start): czyta rozejścia, punkty i numer zjazdu.

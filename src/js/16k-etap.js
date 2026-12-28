@@ -90,7 +90,7 @@ function stageHtml(t, s) {
         r
           ? `<div class="tg2"><button type="button" class="btn" data-st="open:${esc(r.id)}">${tr(W ? "Trasy" : "Miejsce")}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.y},${r.x}">${tr("Dojazd")}</a>${tr2.one}</div>`
           : ""
-      }${tr2.row}<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>` +
+      }${tr2.row}${NR_ON ? `<button type="button" class="btn" data-st="rec">${IC.rec}${nrLabel()}</button>` : ""}<button type="button" class="btn pri" data-st="cost">${IC.plus}${tr("Dodaj wydatek")}</button></section>` +
       (offAll()[t.id] || !navigator.onLine ? "" : `<section class="tgb">${offRow(t)}</section>`)
     );
   }
@@ -149,6 +149,7 @@ function stageBind(t, box, rr) {
           renderPacks(true);
         } else if (k === "shop" || k === "costs") tripTabSet("k");
         else if (k === "open") openSheet(x);
+        else if (k === "rec") nrGo(t.mode);
         else if (k === "cost") openQuickCost({ id: 1, tid: t.id });
         else if (k === "went") finishTrip(t);
         else if (k === "img") tripImage(t);

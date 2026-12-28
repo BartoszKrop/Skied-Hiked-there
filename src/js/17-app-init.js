@@ -590,6 +590,8 @@ function mapSearch() {
 }
 $("msbtn").onclick = mapSearch;
 $("mebtn").onclick = meLocate;
+$("nrbtn").hidden = !NR_ON || RO;
+$("nrbtn").onclick = () => nrGo(MODE);
 $("msnow").onclick = () => setView(snowMode ? "n" : "z");
 document.querySelectorAll(".legend [data-sk]").forEach(
   b =>

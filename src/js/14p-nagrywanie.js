@@ -38,6 +38,13 @@ async function nrStart(mode) {
   nrOn({ id: t0, mode, t0, st: "rec", seen: 0, hits: [], off: [] }, [], 0, []);
   track(mode === "w" ? "nagranie-zima" : "nagranie-lato");
 }
+/* start z dowolnego miejsca (przycisk na mapie, aktywny wyjazd); gdy nagranie już trwa, tylko do niego przechodzi */
+function nrGo(mode) {
+  if (!NR.on && MODE !== mode) setMode(mode);
+  goMap();
+  if (!NR.on) nrStart(mode);
+}
+const nrLabel = () => tr(NR.on ? "Nagranie trwa" : "Zacznij nagrywanie");
 /* pierwszy raz: co to robi i czego telefon wymaga */
 function nrIntro(mode) {
   const W = mode === "w",
