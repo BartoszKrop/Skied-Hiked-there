@@ -1,0 +1,64 @@
+# Nagrywanie wyjścia: „Idę” (lato) i „Jeżdżę” (zima)
+
+Kod: `14o-slad.js` (odczyty, zapis, liczenie, bez ekranu), `14p-nagrywanie.js` (ekran w drodze), `14q-podsumowanie.js` (podsumowanie, lista, GPX, film). Flaga `NR_ON`. Test: `python3 tools/test_nagrywanie.py`.
+Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowiek zatwierdzi w podsumowaniu.** Prowadzenie do celu zostaje w Mapy.com.
+
+## Droga człowieka
+1. Panel „Gdzie jestem” → „Idę” albo „Jeżdżę”. Za pierwszym razem krótkie wyjaśnienie (ekran, bateria, gdzie leży ślad).
+2. W drodze panel na mapie. Lato: szlak, następny punkt, czas, km, podejście, odhaczone punkty, tabliczki na rozejściach. Zima: numer zjazdu, trasa albo wyciąg, km w dół, lista zjazdów na trasach.
+3. „Do kieszeni”: czarny ekran, który nie reaguje na dotyk; wraca po przytrzymaniu. Ekran świeci (Wake Lock), więc GPS działa, a czarny obraz oszczędza baterię.
+4. „Głos” (wyłączony na start): czyta rozejścia, punkty i numer zjazdu.
+5. „Zakończ” → podsumowanie. Można wrócić do nagrywania, odłożyć na później, poprawić (punkty, liczba zjazdów, ośrodek) i zapisać.
+6. Potem w „Moje nagrania”: film z przejścia, GPX, usuwanie.
+
+## Odczyty GPS (`nrRead`)
+| Sytuacja | Co robimy |
+|---|---|
+| dokładność gorsza niż 50 m | odczyt pominięty, „Słaby GPS” |
+| pojedynczy skok (szybciej niż 12 m/s latem, 45 zimą) | czeka na następny odczyt: potwierdzi się → oba zostają, nie → skok wypada |
+| stoję | drgania nie dokładają km: nowy punkt dopiero po 6–25 m (zależnie od dokładności); postój zapisany jako drugi punkt w tym samym miejscu, żeby czas marszu był prawdziwy |
+| odczyt sprzed startu albo cofnięty zegar | pominięty |
+| przerwa ponad 60 s | punkt z flagą przerwy, bez prostej kreski i bez km |
+
+## Lato
+- **Punkt**: droga (odcinek śladu, nie sam odczyt) przeszła do 60 m od celu (jezioro 200 m, bo pinezka jest na środku) albo do 60 m od najbliższego mu miejsca na szlaku, gdy pinezka leży obok szlaku (do 250 m, `nrPin`); wolniej niż 4,5 m/s (kolejka i auto nie odhaczają); wysokość z GPS, gdy jest, różni się o mniej niż 150 m.
+- W „Idę” punkt odhacza się sam na liście wyjścia, z „Cofnij”. Na mapę i do Statów trafia przy „Zapisz”, z datą wyjścia; punkt już zaliczony dostaje kolejną datę.
+- **Szlak i następny punkt**: graf `rnBuild` z okolicy, najbliższy odcinek i kierunek z ostatnich 25 m.
+- **Rozejście**: do 120 m przed węzłem z co najmniej 3 drogami tabliczka dla każdej drogi oprócz tej, którą przyszedłem: strzałka, kolor, do dwóch najbliższych nazwanych punktów i czas (4,5 km/h + podejście, gdy znamy wysokość). Informacja, nie polecenie.
+- **Przerwa** (zablokowany telefon): gdy oba końce leżą przy szlaku, droga szlakiem jest realna na ten czas (do 8 km/h) i nie dłuższa niż 3 × prosta + 300 m, luka jest uzupełniana po szlaku przerywaną linią. Jej km są podane osobno, a punkty na niej oznaczone „w przerwie”.
+- Dojazd autem na początku i końcu (ponad 8,5 m/s przez co najmniej minutę) jest odcinany, z informacją.
+
+## Zima (`nrSki`)
+1. **Wyciąg**: kolejne odczyty do 30 m od linii wyciągu z `pistes/`, postęp w jedną stronę przez co najmniej 55% długości, bez spadku wysokości. Bez wysokości z GPS decyduje prosta droga i spokojne tempo. Zjazd gondolą w dół nie jest zjazdem.
+2. **Zjazd**: to, co między wyciągami. Gdy wyciągu nie ma w danych, dzieli wysokość (zmiana kierunku o 25 m). Liczy się od 20 m w dół i 150 m drogi. Postój w połowie nie dzieli zjazdu.
+3. **Trasa**: cały zjazd dopasowany naraz (Viterbi): odległość od linii, kierunek i kara za skakanie między trasami, więc trasa równoległa 40 m dalej nie miga. Trasa jest zaliczona do zjazdu, gdy pokryto co najmniej 35% jej długości (min. 100 m) albo 500 m. Jeden zjazd może zaliczyć kilka tras, każdą raz.
+4. **Przerwa**: gdy przed nią byłem wyżej o ponad 40 m, a dalej nie ma śladu, dochodzi 1 zjazd bez trasy („w przerwie”). Więcej nie zgadujemy; liczby można poprawić w podsumowaniu.
+5. Auto i autobus: droga daleko od tras i wyciągów (250 m) nie jest zjazdem.
+6. **Zapis**: dzień w wizycie ośrodka (`stays`): do dnia z importu dodaje km, do wizyty wpisanej ręcznie dodaje dzień i km (bez drugiego dnia, gdy dziś był już dopisany). Liczba zjazdów na trasach: `visits[id].rz = { "RRRR-MM-DD": { klucz trasy: ile } }`, widoczna na karcie ośrodka jako suma.
+
+## Awarie
+| Co się stało | Zachowanie |
+|---|---|
+| brak zasięgu | nagrywanie nie potrzebuje sieci. Przy starcie dociągane są szlaki albo trasy z okolicy; gdy ich zabraknie, ślad się zapisuje, a podsumowanie liczy punkty i zjazdy po powrocie zasięgu („Policz jeszcze raz”) |
+| telefon zabił aplikację, padła bateria, odświeżenie | każdy przyjęty odczyt jest od razu w `localStorage` (`skibeen.nr`), co 40 trafia do IndexedDB (`sht-slady`). Po otwarciu: do 3 h nagrywanie rusza dalej z przerwą, później otwiera się podsumowanie |
+| zablokowany ekran, inna aplikacja | GPS stoi (tak działają strony), po powrocie przerwa i jej uzupełnienie; Wake Lock wraca sam |
+| Wake Lock niedostępny | jednorazowa rada: ustaw dłuższe wygaszanie |
+| brak zgody na położenie | komunikat, nagranie czeka |
+| pełna pamięć albo brak IndexedDB | ogon zostaje w `localStorage`, komunikat raz |
+| druga karta z aplikacją | nagrywa tylko jedna (blokada `navigator.locks`) |
+| zapomniane „Zakończ” | po 3 h bez odczytu pyta podsumowaniem; dojazd autem odcięty |
+| północ, zmiana czasu | data = dzień startu, czas z odczytów GPS |
+| bateria do 15% (Android) | ostrzeżenie raz |
+| nagranie krótsze niż 100 m | „Za krótkie”, bez śmieci na liście |
+| „Idę” włączone na nartach albo odwrotnie | podsumowanie ma „To był dzień na nartach” / „To była wędrówka” i liczy ten sam ślad drugim sposobem |
+| podgląd cudzej mapy | start ukryty |
+| zmiana lato/zima w trakcie | nagranie trzyma swój tryb |
+| „Jestem na trasie” w tym samym czasie | działa razem; o punkty nie pyta, bo odhacza je nagranie |
+
+## Dane i prywatność
+Ślad leży tylko w telefonie. Na konto idą punkty z datą albo dzień z km i liczbą zjazdów. Safari bez dodania do ekranu początkowego może skasować ślady po 7 dniach bez otwierania strony, więc podsumowanie to mówi. GPX to pełny ślad: zawiera miejsce startu.
+
+## Czego nie ma
+- Nagrywania przy zablokowanym ekranie i powiadomień na nim: strona tego nie może, potrzebna aplikacja ze sklepu.
+- „Wyślij do Stravy”: `nawigacja.md`. GPX, którego potrzebuje, już jest (`nrGpx`).
+- Śladu na koncie i u znajomych.

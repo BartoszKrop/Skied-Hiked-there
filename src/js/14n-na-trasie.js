@@ -192,6 +192,7 @@ function naRead(ll, acc, at) {
 }
 /* punkty trasy: pytanie po 6 s przy punkcie albo gdy już go minąłem (np. telefon był w kieszeni); każdy punkt raz */
 function naMarks(ll, at, was) {
+  if (NR.on && NR.m.mode === "s" && !NA.sim) return; // trwa nagranie: punkty odhacza ono
   const L = [];
   NA.w.marks.forEach(q => {
     const x = rtFind(NA.w.r, q.k);

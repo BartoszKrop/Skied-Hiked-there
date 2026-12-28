@@ -13,12 +13,13 @@ const mePos = p => {
   mePos.t = Date.now();
   if (!o || !meMark.m || km2(o, ME) > 0.008) meMark();
   if (MEP && o && km2(o, ME) > 0.25) mePanel();
+  if (NR.on) nrRead(p.coords, p.timestamp || Date.now());
   if (NA.on && !NA.sim) naRead([ME.x, ME.y], p.coords.accuracy, p.timestamp || Date.now());
-  else ptNear(p.coords.accuracy);
+  else if (!NR.on) ptNear(p.coords.accuracy);
 };
 /* śledzenie tylko, gdy widać mapę: w tle i na innych ekranach GPS stoi */
 function meWatch() {
-  const on = meWatch.ok && !document.hidden && (show._t === "mapa" || !show._t || NA.on);
+  const on = meWatch.ok && !document.hidden && ((NR.on && !NR.m.pz) || show._t === "mapa" || !show._t || NA.on);
   if (on && MEW === null) {
     MEW = navigator.geolocation.watchPosition(
       mePos,
@@ -30,7 +31,7 @@ function meWatch() {
         ME = null;
         meMark();
       },
-      { enableHighAccuracy: true, maximumAge: 15000 }
+      { enableHighAccuracy: true, maximumAge: NR.on ? 0 : 15000 }
     );
   } else if (!on && MEW !== null) {
     navigator.geolocation.clearWatch(MEW);
@@ -276,6 +277,8 @@ function mePanel() {
         r = byId[id];
       if (a === "x") return meClose();
       if (a === "sos") return sosOpen();
+      if (a === "rec") return nrStart(MODE);
+      if (a === "recs") return nrMine();
       if (a === "day") return meAddDay(r);
       if (a === "open") {
         meClose();
@@ -359,6 +362,8 @@ function mePanel() {
         .join("") || `<div class="mef">${tr("W pobliżu nie ma celów z bazy")}</div>`
     }`;
   }
+  if (NR_ON && !RO && !NR.on)
+    h += `<div class="nrme"><button type="button" class="btn" data-m="rec">${W ? IC.skis : IC.foot}<span><b>${tr(W ? "Jeżdżę" : "Idę")}</b><small>${tr(W ? "licz zjazdy i zapisz dzień" : "zapisz drogę i odhacz punkty")}</small></span></button><button type="button" class="btn" data-m="recs">${tr("Moje nagrania")}</button></div>`;
   b.innerHTML = x + h + `<button type="button" class="mesos" data-m="sos">${IC.sos}${tr("Pomoc w górach")}</button>`;
   b.hidden = false;
   document.body.classList.add("meopen");

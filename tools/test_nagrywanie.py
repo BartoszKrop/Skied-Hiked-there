@@ -1,0 +1,122 @@
+# Test nagrywania „Idę” / „Jeżdżę” bez gór i bez sieci: python3 tools/test_nagrywanie.py   (najpierw npm run build)
+# 1. liczenie zjazdów i tras na sztucznych dniach na prawdziwych trasach, 2. punkty i przerwy latem, 3. awarie: zabita aplikacja, brak IndexedDB, druga karta, brak zgody, pauza
+import sys, threading, functools, http.server, socketserver, io, json, os
+from playwright.sync_api import sync_playwright
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+socketserver.ThreadingTCPServer.daemon_threads = True
+srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=ROOT))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{srv.server_address[1]}/"
+b = io.BytesIO(); Image.new("RGB", (256, 256), (134, 0, 0)).save(b, "PNG"); DEM = b.getvalue()
+CORS = {"access-control-allow-origin": "*"}
+OFF = {"on": False}
+def net(r):
+    u = r.request.url
+    if "127.0.0.1" in u and not (OFF["on"] and ("/szlaki/" in u or "/pistes/" in u)): return r.continue_()
+    if "elevation-tiles" in u and not OFF["on"]: return r.fulfill(body=DEM, content_type="image/png", headers=CORS)
+    r.abort()
+bad = []
+def check(name, ok, info=""):
+    print(("OK   " if ok else "BŁĄD ") + name, info, flush=True)
+    if not ok: bad.append(name)
+INIT = "try{localStorage.setItem('skibeen.lang','pl');localStorage.setItem('skibeen.tour','1');localStorage.setItem('skibeen.picked','1');localStorage.setItem('skibeen.nr1','1')}catch(e){}"
+# karmienie prawdziwego nrRead linią w stałym tempie
+FEED = """window.FEED = (L, dt = 20, from = 0) => L.forEach((c, i) => nrRead({ longitude: c[0], latitude: c[1], accuracy: 8, altitude: c[2] ?? null, altitudeAccuracy: 5 }, NR.m.t0 + (from + (i + 1) * dt) * 1000));
+window.LINE = n => Array.from({ length: n }, (_, i) => [19.9813 + i * 0.0003, 49.2698]);"""
+
+with sync_playwright() as p:
+    br = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+    errs = []
+    def new(init="", **k):
+        cx = br.new_context(viewport={"width": 390, "height": 800}, service_workers="block", **{"permissions": ["geolocation"], "geolocation": {"latitude": 49.2698, "longitude": 19.9813, "accuracy": 8}, **k})
+        cx.add_init_script(INIT + init)
+        return cx
+    def page(cx, url=URL):
+        pg = cx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", net); pg.goto(url); go(pg); return pg
+    def go(pg):
+        pg.wait_for_timeout(5500)
+        pg.evaluate("document.documentElement.classList.remove('spl');document.querySelectorAll('#splash,#wpick').forEach(e=>e.remove())")
+        pg.evaluate(FEED)
+
+    cx = new(); pg = page(cx); pg.add_script_tag(path=os.path.join(ROOT, "tools/nagrywanie_sim.js"))
+    # 1. zima
+    ski = pg.evaluate("""async () => {
+      const V = { dobry: { noise: 2 }, słaby: { noise: 5 }, rzadki: { noise: 3, every: 10 }, zablokowany: { noise: 2, gapAt: 2 } }, out = {},
+        RR = WINTER.R.filter(r => /^(AT|IT|FR|CH|PL|CZ|SK)/.test(r.c) && r.k > 8).filter((r, i) => !(i % 12)).slice(0, 30);
+      for (const [n, o] of Object.entries(V)) {
+        const t = (out[n] = { było: 0, policzone: 0, brak: 0, nadmiar: 0 });
+        for (const r of RR) {
+          const { T } = await SIM.piste(r), L = SIM.loops(T);
+          if (L.length < 2) continue;
+          const a = L[Math.floor(SIM.rnd() * L.length)], pick = [a, a, a, ...[1, 2, 3].map(() => L[Math.floor(SIM.rnd() * L.length)])],
+            { R, truth, n: k } = SIM.day(pick, { stop: true, ...o }), S = nrSki(R.S.P, nrGpsEle(R.S.P), T);
+          t.było += k; t.policzone += S.D.length;
+          Object.keys(truth).forEach(q => (t.brak += Math.max(0, truth[q] - ((S.runs.get(q) || {}).n || 0))));
+          S.runs.forEach(z => (t.nadmiar += Math.max(0, z.n - (truth[z.k] || 0))));
+        }
+      }
+      return out;
+    }""")
+    for n, t in ski.items(): check("zjazdy: " + n, t["było"] == t["policzone"] and t["brak"] <= (.1 if n == "zablokowany" else .01) * t["było"] and t["nadmiar"] < .1 * t["było"], t)
+    # 2. lato
+    walk = pg.evaluate("""async () => {
+      const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };
+      for (const r of SUMMER.R.filter(rtC)) {
+        if (T.tras >= 30) break;
+        const h = r.hikes.find(isLink), p = h && h.rt.filter(k => rtFind(r, k));
+        if (!p || p.length < 2) continue;
+        const l = await rtLine(r, p);
+        if (!l || !l.path) continue;
+        const A = SIM.along(l.path);
+        if (A.len < 2500 || A.len > 25000) continue;
+        for (const gap of [0, 1]) {
+          const R = SIM.rec(false);
+          for (let m = 0; m <= A.len; m += 6) R.put(A.at(m), 1500, 5, { noise: 2.5, noe: 1, off: gap && m > A.len * 0.35 && m < A.len * 0.6 });
+          const P = R.S.P, g = await nrGraph(P), F = nrFill(P, g), near = nrPin(nrNear(P), g), H = nrHits(P, near, F),
+            far = (c, L = l.path) => L.reduce((b, q, i) => (i ? Math.min(b, nrSeg(c, L[i - 1], q)[0]) : b), 1e9);
+          near.forEach(x => {
+            const d = Math.min(far(x.h.ll), x.at ? far(x.at) + 15 : 1e9), hit = H.some(q => q.k === x.k || norm(hkShort(q.x.h)) === norm(hkShort(x.h)));
+            if (d <= 45) (T.punktów++, hit && T.trafione++);
+            if (d > x.max + 40 && H.some(q => q.k === x.k)) T.fałszywe++;
+          });
+          T.tras++;
+          if (gap) (T.luki++, F.length && T.uzupełnione++);
+        }
+      }
+      return T;
+    }""")
+    check("punkty po drodze", walk["punktów"] == walk["trafione"] and not walk["fałszywe"] and walk["luki"] == walk["uzupełnione"], walk)
+    # 3. awarie
+    pg.evaluate("setMode('s')"); pg.evaluate("nrStart('s')"); pg.wait_for_timeout(1200); check("start", pg.evaluate("NR.on"))
+    pg.evaluate("FEED(LINE(130))"); pg.wait_for_timeout(600)
+    n = pg.evaluate("NR.P.length"); check("paczki w IndexedDB, ogon w localStorage", pg.evaluate("NR.n>=1&&NR.tail.length<NR.P.length"), pg.evaluate("({n:NR.n,ogon:NR.tail.length})"))
+    pg2 = page(cx); pg2.evaluate("nrStart('s')"); pg2.wait_for_timeout(2500); check("druga karta nie nagrywa", not pg2.evaluate("NR.on")); pg2.close()
+    pg.evaluate("nrPause()"); pg.evaluate("FEED(LINE(20).map(c=>[c[0]+.1,c[1]]),20,2700)"); check("pauza niczego nie zapisuje", pg.evaluate("NR.P.length") == n)
+    pg.evaluate("nrPause()"); pg.evaluate("FEED(LINE(5).map(c=>[c[0]+.1,c[1]]),20,5000)"); check("po pauzie przerwa z wyboru", pg.evaluate("NR.P.some(q=>q[5]===2)")); n = pg.evaluate("NR.P.length")
+    pg.evaluate("NR.m.t0=Date.now()-NR.seen*1000-60000;nrKeep()"); pg.reload(); go(pg); pg.wait_for_timeout(1500)
+    s = pg.evaluate("({on:NR.on,n:NR.P.length})"); check("po zabiciu aplikacji wraca", s["on"] and n <= s["n"] <= n + 2, s)
+    pg.evaluate("NR.m.t0-=5*3600e3;nrKeep()"); pg.reload(); go(pg); pg.wait_for_timeout(4000)
+    check("zapomniane „Zakończ” → podsumowanie", pg.evaluate("!NR.on&&!!document.querySelector('#nrbody .nract')"))
+    m = pg.evaluate("(async()=>{const L=await nrList();return{n:L.length,st:L[0].st,p:(await nrPts(L[0].id)).length,ls:localStorage.getItem('skibeen.nr')}})()"); check("nagranie przeniesione, nic nie zginęło", m["st"] == "end" and m["p"] >= n and m["ls"] is None, m)
+    pg.evaluate("closeAccount()"); pg.evaluate("nrStart('s')"); pg.wait_for_timeout(800); pg.evaluate("FEED(LINE(2))"); pg.evaluate("nrStop()"); pg.wait_for_timeout(1500)
+    check("za krótkie nie zostawia śmieci", pg.evaluate("(async()=>(await nrList()).length)()") == 1)
+    # bez zasięgu: ślad jest, dane dochodzą później
+    OFF["on"] = True; pg.reload(); go(pg); pg.evaluate("setMode('s')"); pg.evaluate("nrStart('s')"); pg.wait_for_timeout(800); pg.evaluate("FEED(LINE(60))"); pg.evaluate("nrStop()"); pg.wait_for_timeout(11000)
+    check("bez zasięgu: podsumowanie z uwagą", pg.evaluate("!!document.querySelector('[data-n=re]')")); OFF["on"] = False
+    pg.evaluate("document.querySelector('[data-n=re]').click()"); pg.wait_for_timeout(4000); check("po powrocie zasięgu policzone", pg.evaluate("!!document.querySelector('.nract')&&!document.querySelector('[data-n=re]')"))
+    pg.evaluate("document.querySelector('[data-n=mode]').click()"); pg.wait_for_timeout(4000); check("zmiana wędrówka → narty", pg.evaluate("MODE==='w'&&!!document.querySelector('.nract')"))
+    cx.close()
+    # bez IndexedDB (tryb prywatny): wszystko w localStorage
+    cx = new("Object.defineProperty(window,'indexedDB',{value:{open(){const q={};setTimeout(()=>q.onerror&&q.onerror(),5);return q}}});"); pg = page(cx)
+    pg.evaluate("setMode('s')"); pg.evaluate("nrStart('s')"); pg.wait_for_timeout(1000); pg.evaluate("FEED(LINE(100))"); pg.wait_for_timeout(400); n = pg.evaluate("NR.P.length"); pg.evaluate("nrStop()"); pg.wait_for_timeout(5000)
+    check("bez IndexedDB ślad zostaje", pg.evaluate("(async()=>(await nrPts((await nrList())[0].id)).length)()") == n and pg.evaluate("!!document.querySelector('.nract')"), n)
+    cx.close()
+    cx = new(permissions=[]); pg = page(cx); pg.evaluate("setMode('s')"); pg.evaluate("nrStart('s')"); pg.wait_for_timeout(1500)
+    check("brak zgody: komunikat", "położenia" in pg.evaluate("document.querySelector('#nrp').innerText"), ); cx.close()
+    print("błędy strony:", errs); br.close()
+print("BŁĘDY: " + ", ".join(bad) if bad or errs else "wszystko dobrze")
+sys.exit(1 if bad or errs else 0)

@@ -30,18 +30,10 @@ const wkBear = (a, b) => (Math.atan2((b[0] - a[0]) * Math.cos((a[1] * Math.PI) /
   wkDiff = (a, b) => ((((b - a) % 360) + 540) % 360) - 180;
 /* zawracamy tylko, gdy linia w tym miejscu wraca po własnych śladach; ciasny zakręt na zakosach to „ostro w lewo/prawo” */
 const wkBack = (at, d) => [8, 25].every(x => rnM(at(d - x).ll, at(d + x).ll) < 3);
-/* cały scenariusz: punkty z odległością, czasem marszu i czasem filmu, zakręty na rozwidleniach, punkty trasy */
-async function wkPlan(r, p) {
-  const l = await rtLine(r, p),
-    key = r.id + "|" + p.join(";");
-  if (!l || !l.path) return null;
-  if (!RTE.prof.has(key)) await rtCount(r, p);
-  const o = RTE.prof.get(key);
-  if (!o) return null;
-  const V = wkPath(l, p.map(k => (rtFind(r, k) || {}).ll).find(Boolean)), // pierwszy punkt bywa bez pinezki
-    N = V.length;
-  if (N < 2) return null;
-  const mx = c => c[0] / 360,
+/* odległość każdego punktu linii (d w metrach, u = ułamek „line-progress”) i miejsce w dowolnej odległości; też dla nagranego śladu (14q) */
+function wkLine(V) {
+  const N = V.length,
+    mx = c => c[0] / 360,
     my = c => -Math.log(Math.tan(Math.PI / 4 + (c[1] * Math.PI) / 360)) / (2 * Math.PI);
   let d = 0,
     u = 0;
@@ -53,8 +45,7 @@ async function wkPlan(r, p) {
     v.d = d;
     v.u = u; // odległość na mapie: tak liczy ją „line-progress”
   });
-  const len = d;
-  V.forEach(v => (v.u /= u));
+  V.forEach(v => (v.u /= u || 1));
   const at = m => {
     /* miejsce na linii w odległości m: [punkt, numer odcinka, ułamek line-progress] */
     let a = 0,
@@ -67,6 +58,58 @@ async function wkPlan(r, p) {
     const f = Math.max(0, Math.min(1, (m - V[a].d) / (V[b].d - V[a].d || 1)));
     return { ll: [V[a].ll[0] + (V[b].ll[0] - V[a].ll[0]) * f, V[a].ll[1] + (V[b].ll[1] - V[a].ll[1]) * f], i: a, u: V[a].u + (V[b].u - V[a].u) * f };
   };
+  return { len: d, at };
+}
+/* tempo filmu: sec = długość, toM / toT = metry ↔ sekundy; dopisuje czas zakrętom i punktom */
+function wkFilm(len, T, marks, cap = 26) {
+  /* film: ok. 12–40 s, przy zakręcie i punkcie trasy wędrowiec zwalnia */
+  const base = Math.min(cap, Math.max(9, 5 + (len / 1000) * 1.3)),
+    slow = [...T.map(q => q.d), ...marks.slice(1, -1).map(q => q.d)],
+    add = Math.min(0.9, 16 / (slow.length || 1)),
+    R0 = Math.min(150, len / 12),
+    M = 600,
+    F = [0];
+  for (let j = 1; j <= M; j++) {
+    const m = ((j - 0.5) / M) * len;
+    let s = base / M;
+    slow.forEach(q => {
+      const x = Math.abs(m - q) / R0;
+      if (x < 1) s += (add * (1 - x) * (len / M)) / R0;
+    });
+    F.push(F[j - 1] + s);
+  }
+  const sec = F[M],
+    toM = t => {
+      let a = 0,
+        b = M;
+      while (b - a > 1) {
+        const c = (a + b) >> 1;
+        if (F[c] <= t) a = c;
+        else b = c;
+      }
+      return ((a + Math.max(0, Math.min(1, (t - F[a]) / (F[b] - F[a])))) / M) * len;
+    },
+    toT = m => {
+      const j = Math.max(0, Math.min(M, (m / len) * M)),
+        a = Math.min(M - 1, Math.floor(j));
+      return F[a] + (F[a + 1] - F[a]) * (j - a);
+    };
+  T.forEach(q => (q.t = toT(q.d)));
+  marks.forEach(q => (q.t = toT(q.d)));
+  return { sec, toM, toT };
+}
+/* cały scenariusz: punkty z odległością, czasem marszu i czasem filmu, zakręty na rozwidleniach, punkty trasy */
+async function wkPlan(r, p) {
+  const l = await rtLine(r, p),
+    key = r.id + "|" + p.join(";");
+  if (!l || !l.path) return null;
+  if (!RTE.prof.has(key)) await rtCount(r, p);
+  const o = RTE.prof.get(key);
+  if (!o) return null;
+  const V = wkPath(l, p.map(k => (rtFind(r, k) || {}).ll).find(Boolean)), // pierwszy punkt bywa bez pinezki
+    N = V.length;
+  if (N < 2) return null;
+  const { len, at } = wkLine(V);
   /* wysokość i czas: jak w szacunku, na końcu dokładnie ta sama liczba */
   const P = o.prof,
     k = len / P[P.length - 1][0],
@@ -121,40 +164,7 @@ async function wkPlan(r, p) {
     else L.push(q);
     return L;
   }, []).filter(q => q.d > 60 && q.d < len - 60);
-  /* film: ok. 12–40 s, przy zakręcie i punkcie trasy wędrowiec zwalnia */
-  const base = Math.min(26, Math.max(9, 5 + (len / 1000) * 1.3)),
-    slow = [...T.map(q => q.d), ...marks.slice(1, -1).map(q => q.d)],
-    add = Math.min(0.9, 16 / (slow.length || 1)),
-    R0 = Math.min(150, len / 12),
-    M = 600,
-    F = [0];
-  for (let j = 1; j <= M; j++) {
-    const m = ((j - 0.5) / M) * len;
-    let s = base / M;
-    slow.forEach(q => {
-      const x = Math.abs(m - q) / R0;
-      if (x < 1) s += (add * (1 - x) * (len / M)) / R0;
-    });
-    F.push(F[j - 1] + s);
-  }
-  const sec = F[M],
-    toM = t => {
-      let a = 0,
-        b = M;
-      while (b - a > 1) {
-        const c = (a + b) >> 1;
-        if (F[c] <= t) a = c;
-        else b = c;
-      }
-      return ((a + Math.max(0, Math.min(1, (t - F[a]) / (F[b] - F[a])))) / M) * len;
-    },
-    toT = m => {
-      const j = Math.max(0, Math.min(M, (m / len) * M)),
-        a = Math.min(M - 1, Math.floor(j));
-      return F[a] + (F[a + 1] - F[a]) * (j - a);
-    };
-  T.forEach(q => (q.t = toT(q.d)));
-  marks.forEach(q => (q.t = toT(q.d)));
+  const { sec, toM, toT } = wkFilm(len, T, marks);
   const net = { type: "FeatureCollection", features: (await Promise.all(l.id.split(",").map(tnCell))).flat() };
   /* odcinki z łańcuchami w metrach linii filmu; dłuższe przerwy sklejone, żeby ostrzeżenie nie migało */
   const hard = ((RTE.chain.get(key) || { R: [] }).R || []).reduce((L, [a, b]) => {
@@ -294,14 +304,15 @@ function wkOpen(w, o) {
     pane = document.createElement("div"),
     prof = RTE.prof.get(w.key),
     hh = m => (m < 60 ? `${m} <i>min</i>` : m % 60 === 0 && m === w.tot ? `${m / 60} <i>h</i>` : `${Math.floor(m / 60)} <i>h</i> ${m % 60} <i>min</i>`),
-    name = k => rtShort(rtFind(w.r, k));
+    COL = w.col || TN_COL,
+    name = w.name || (k => rtShort(rtFind(w.r, k)));
   pane.className = "wkp";
   pane.innerHTML = `<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div>${live ? "" : `<button type="button" class="wkfb" aria-expanded="false" aria-label="${tr("Kto idzie po mapie")}"></button>`}<button type="button" class="wkx" aria-label="${tr("Zakończ")}">${IC.x || "✕"}</button></div>
 ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po mapie")}" hidden></div>`}
 <div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr("długość")}</small></span><span><b data-w="e"></b><small>${tr("wysokość")}</small></span></div>
 <div class="wkpr" ${live ? 'role="img"' : 'role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"'} aria-label="${tr("Miejsce na trasie")}"></div>
 <div class="wkb"><button type="button" class="btn" data-a="x"></button><button type="button" class="btn pri" data-a="p"></button><button type="button" class="btn" data-a="c" hidden>${IC.pin}${tr("Śledź")}</button>${(m3 ? o.flat : o.solid) ? `<button type="button" class="btn" data-a="m" aria-label="${tr(m3 ? "Widok z góry" : "Widok 3D")}">${m3 ? "2D" : "3D"}</button>` : ""}</div>
-<small class="wkw">${tr("Poglądowo. W terenie prowadzą znaki na szlaku i mapa.")}</small>`;
+<small class="wkw">${w.foot ?? tr("Poglądowo. W terenie prowadzą znaki na szlaku i mapa.")}</small>`;
   const grab = `<button type="button" class="wkg" aria-expanded="true" aria-label="${tr("Zwiń panel")}"></button>`;
   if (live) {
     pane.classList.add("live");
@@ -335,7 +346,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
   box.wk = true; // rtMap: bez układania nazw w każdej klatce
   /* linia: jedna kreska z kolorami szlaków, widoczna tylko do wędrowca (gradient, bez przeładowania danych) */
   const cols = [];
-  w.V.forEach((v, i) => (!i || v.c !== w.V[i - 1].c) && cols.push([v.u, TN_COL[v.c] || TN_COL[5]]));
+  w.V.forEach((v, i) => (!i || v.c !== w.V[i - 1].c) && cols.push([v.u, COL[v.c] || TN_COL[5]]));
   const grad = (u, white) => {
     const L = ["step", ["line-progress"], white ? "#ffffff" : cols[0][1]];
     if (!white)
@@ -456,7 +467,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
       run.push([d, c]);
       tail.innerHTML =
         run.map(q => `<path d="${q[0]}" stroke="#fff" style="stroke-linecap:butt" stroke-width="${px(1.7).toFixed(1)}"/>`).join("") +
-        run.map(q => `<path d="${q[0]}" stroke="${TN_COL[q[1]] || TN_COL[5]}" stroke-width="${px(1).toFixed(1)}"/>`).join("");
+        run.map(q => `<path d="${q[0]}" stroke="${COL[q[1]] || TN_COL[5]}" stroke-width="${px(1).toFixed(1)}"/>`).join("");
     };
   const man = document.createElement("div");
   man.className = "wkm";
@@ -538,7 +549,13 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
       dot = `<i class="wkd" style="background:${TN_COL[turn ? turn.c : w.V[q.i].c] || TN_COL[5]}"></i>`,
       to = next ? `, ${tr("do:")} ${esc(name(next.k))}` : "",
       risk = t < w.sec && w.hard.some(([a, b]) => m >= a - 60 && m <= b);
-    if (t >= w.sec) {
+    if (w.say) {
+      /* nagrany ślad: godzina, szlak albo trasa zjazdowa */
+      const h = w.say(m, q, t >= w.sec);
+      set(".wki", h.ic);
+      set(".wkt", h.t);
+      set(".wks", h.s);
+    } else if (t >= w.sec) {
       set(".wki", IC.flag);
       set(".wkt", tr("Jesteś na miejscu"));
       set(".wks", esc(name(w.marks[w.marks.length - 1].k)));

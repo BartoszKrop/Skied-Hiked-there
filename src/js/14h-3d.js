@@ -354,17 +354,19 @@ function m3Mesh(map) {
   if (!t || !t.getTerrainMesh || !t.meshSize) return;
   const full = t.getTerrainMesh,
     size = t.meshSize,
-    low = {},
+    low = { 0.5: {}, 0.75: {} },
     end = t.destroy;
   t.destroy = function () {
-    Object.values(low).forEach(m => m.destroy());
+    Object.values(low).forEach(c => Object.values(c).forEach(m => m.destroy()));
     end.call(this);
   };
   t.getTerrainMesh = function (id) {
-    if (!map.m3slow && id.overscaledZ >= Math.max(...this.tileManager.getRenderableTiles().map(x => x.tileID.overscaledZ))) return full.call(this, id);
-    const keep = this._meshCache;
-    this._meshCache = low;
-    this.meshSize = size / 2;
+    const z = id.overscaledZ,
+      blisko = !map.m3slow && z < 12 && z >= Math.max(...this.tileManager.getRenderableTiles().map(x => x.tileID.overscaledZ)),
+      k = blisko ? 0.75 : 0.5,
+      keep = this._meshCache;
+    this._meshCache = low[k];
+    this.meshSize = size * k;
     try {
       return full.call(this, id);
     } finally {
@@ -386,7 +388,7 @@ function m3Pace(map) {
   let last = 0,
     sum = 0,
     n = 0,
-    bad = false,
+    bad = 0,
     down = false;
   const el = map.getCanvasContainer();
   el.addEventListener("touchstart", () => (down = true), { passive: true });
@@ -398,13 +400,19 @@ function m3Pace(map) {
     if (last && d < 200) {
       sum += d;
       if (++n === 30) {
-        bad = bad || sum / n > 45;
+        bad = Math.max(bad, sum / n);
         sum = n = 0;
       }
     }
     last = t;
   });
-  map.on("idle", () => bad && !down && !map.m3slow && map.terrain && m3Slow(map));
+  map.on("idle", () => {
+    if (bad < 37 || down || map.m3slow || !map.terrain) return;
+    /* najpierw trochę niższa gęstość (prawie niewidoczna), a gdy to nie pomoże albo jest naprawdę wolno, tryb oszczędny */
+    if (bad > 60 || (map.m3px && bad > 45)) m3Slow(map);
+    else if (!map.m3px) m3mPix(map, Math.min(map.getPixelRatio(), (map.m3px = 1.2)));
+    bad = 0;
+  });
 }
 /* czeka, aż skończy się lot kamery i ruch palcem: ciężkie dokładanie danych nie przycina animacji */
 async function m3Still(map) {
@@ -1200,6 +1208,7 @@ async function m3Open(o) {
           map.getSource("sel").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: x.c } });
           kb.querySelector(".m3kc").innerHTML = `<i class="prb" style="background:${PS_COL[x.p.c] || "#8a93a3"}"></i>${tr("Trasa bez numeru i nazwy")}`;
         });
+        if (o.ready) o.ready(map, ok, { still: () => (moved = true), pins, kb }); // film z nagranego dnia (14q)
         return;
       }
       if (o.own) {

@@ -12,6 +12,11 @@ const M3F = true,
   M3F_MS = 650, // fala, gdy wszystko jest już w pamięci
   M3F_MAX = 4000, // tyle najdłużej czeka na kafelki, potem domyka obraz z tym, co jest
   M3F_IN = 520; // tyle dochodzi kafelek, który wczytał się później
+/* kolor od wysokości: liczony w punktach siatki, nie w każdym pikselu (przejścia są łagodne, więc wygląda tak samo) */
+const M3F_WYS = `highp float m3w=v_m3.z*u_m3s.x;v_m3g=mix(u_m3h[0],u_m3h[1],clamp((m3w-0.45)/0.32,0.0,1.0));v_m3g=mix(v_m3g,u_m3h[2],clamp((m3w-0.77)/0.23,0.0,1.0));
+v_m3g=mix(v_m3g,u_m3h[3],clamp((m3w-1.0)/0.16,0.0,1.0));v_m3g=mix(v_m3g,u_m3h[4],clamp((m3w-1.16)/0.16,0.0,1.0));v_m3g=mix(v_m3g,u_m3h[5],clamp((m3w-1.32)/0.29,0.0,1.0));`;
+/* las, skała i lód z tekstury M; dopóki M3F_LAS jest puste, shader ich nie liczy */
+const M3F_POKR = "vec3 c=smoothstep(0.25,0.75,m.rga)*u_m3l*(u_m3f.z*k.z);g=mix(mix(mix(g,u_m3c[0],c.x),u_m3c[1],c.y),u_m3c[2],c.z);";
 /* zmiany w shaderze terenu; brak któregoś miejsca = błąd = dawne pokrycie */
 function m3fShader(s) {
   const put = (at, txt) => {
@@ -21,7 +26,7 @@ function m3fShader(s) {
   if (s.includes("gl_Position")) {
     put(
       "in vec3 a_pos3d;",
-      `in vec3 a_pos3d;uniform highp vec4 u_m3k[4];uniform highp vec4 u_m3p;uniform highp float u_m3g;out highp vec3 v_m3;out mediump vec4 v_m3k;out mediump vec2 v_m3s;
+      `in vec3 a_pos3d;uniform highp vec4 u_m3k[4];uniform highp vec4 u_m3p;uniform highp float u_m3g;out highp vec3 v_m3;out mediump vec4 v_m3k;out mediump vec2 v_m3s;out mediump vec3 v_m3g;uniform highp vec4 u_m3s;uniform highp vec3 u_m3h[6];
 vec3 m3h(vec2 pos){vec2 q=(u_terrain_matrix*vec4(pos,0.0,1.0)).xy*u_terrain_dim+1.0;vec2 f=fract(q);float d=1.0/(u_terrain_dim+2.0);vec2 c=(floor(q)+0.5)*d;
 float a=ele(c);float b=ele(c+vec2(d,0.0));float g=ele(c+vec2(0.0,d));float h=ele(c+vec2(d,d));
 return vec3(mix(mix(a,b,f.x),mix(g,h,f.x),f.y),mix(b-a,h-g,f.y),mix(g-a,h-b,f.x));}`
@@ -33,7 +38,8 @@ return vec3(mix(mix(a,b,f.x),mix(g,h,f.x),f.y),mix(b-a,h-g,f.y),mix(g-a,h-b,f.x)
       "float ele=get_elevation(a_pos3d.xy);",
       `vec2 m3t=a_pos3d.xy/8192.0;v_m3k=mix(mix(u_m3k[0],u_m3k[1],m3t.x),mix(u_m3k[2],u_m3k[3],m3t.x),m3t.y);
 vec3 m3e=m3h(a_pos3d.xy);vec2 m3n=m3e.yz*u_m3g;v_m3s=vec2(dot(m3n,vec2(0.42,0.91)),length(m3n))/sqrt(1.0+dot(m3n,m3n));v_m3s.y=smoothstep(0.12,0.75,v_m3s.y);
-v_m3=vec3(a_pos3d.xy*u_m3p.z+u_m3p.xy,m3e.x);float ele=mix(u_m3p.w,v_m3.z*u_terrain_exaggeration,smoothstep(0.0,1.0,v_m3k.x));`
+v_m3=vec3(a_pos3d.xy*u_m3p.z+u_m3p.xy,m3e.x);${M3F_WYS}
+float ele=mix(u_m3p.w,v_m3.z*u_terrain_exaggeration,smoothstep(0.0,1.0,v_m3k.x));`
     );
     return s;
   }
@@ -42,8 +48,8 @@ v_m3=vec3(a_pos3d.xy*u_m3p.z+u_m3p.xy,m3e.x);float ele=mix(u_m3p.w,v_m3.z*u_terr
      Gdzie nie ma jeszcze wysokości, zostawia jasną podmalówkę, a właściwy kolor wychodzi spod niej później */
   put(
     "in float v_fog_depth;",
-    `in float v_fog_depth;in highp vec3 v_m3;in mediump vec4 v_m3k;in mediump vec2 v_m3s;uniform sampler2D u_m3m;uniform sampler2D u_m3b;uniform sampler2D u_m3n;
-uniform highp vec4 u_m3f;uniform float u_m3z;uniform highp vec4 u_m3s;uniform highp vec4 u_m3w;uniform vec3 u_m3h[6];uniform vec3 u_m3c[6];uniform vec3 u_m3l;
+    `in float v_fog_depth;in highp vec3 v_m3;in mediump vec4 v_m3k;in mediump vec2 v_m3s;in mediump vec3 v_m3g;uniform sampler2D u_m3m;uniform sampler2D u_m3b;uniform sampler2D u_m3n;
+uniform highp vec4 u_m3f;uniform float u_m3z;uniform highp vec4 u_m3s;uniform highp vec4 u_m3w;uniform highp vec3 u_m3h[6];uniform vec3 u_m3c[6];uniform vec3 u_m3l;
 vec4 m3kolor(vec4 o,vec2 t){if (u_m3f.w < 0.5) return o;
 highp float e=v_m3.z*u_m3s.x;vec4 m=texture(u_m3m,t);vec4 k=v_m3k;float w=1.0;float r=0.0;
 if (u_m3w.w > 0.5) {
@@ -51,9 +57,7 @@ highp float d=length(v_m3.xy);float n=mix(textureLod(u_m3n,v_m3.xy*0.42+u_m3w.xy
 float q=0.78*d/(d+0.42)+0.16*clamp(0.3+(e-u_m3w.z)*0.8,0.0,1.0)+0.34*n*smoothstep(0.0,0.3,d);
 float f=(1.0-pow(1.0-u_m3f.x,1.5))*1.41+0.03;w=smoothstep(q,q+0.15,f);r=smoothstep(q-0.1,q+0.03,f)*(1.0-smoothstep(q+0.03,q+0.2,f));
 k=smoothstep(vec4(0.5*n),vec4(0.5*n+0.5),k);}
-vec3 g=mix(u_m3h[0],u_m3h[1],clamp((e-0.45)/0.32,0.0,1.0));g=mix(g,u_m3h[2],clamp((e-0.77)/0.23,0.0,1.0));g=mix(g,u_m3h[3],clamp((e-1.0)/0.16,0.0,1.0));
-g=mix(g,u_m3h[4],clamp((e-1.16)/0.16,0.0,1.0));g=mix(g,u_m3h[5],clamp((e-1.32)/0.29,0.0,1.0));
-vec3 c=smoothstep(0.25,0.75,m.rga)*u_m3l*(u_m3f.z*k.z);g=mix(mix(mix(g,u_m3c[0],c.x),u_m3c[1],c.y),u_m3c[2],c.z);
+vec3 g=v_m3g;${Object.keys(M3F_LAS).length ? M3F_POKR : ""}
 float s=mix(v_m3s.x,(m.b-0.502)*2.0,k.y);float i=max(s,0.0);float j=max(-s,0.0);
 g=mix(g,u_m3c[4],i*(1.6-0.6*i)*u_m3s.z);g=mix(g,u_m3c[3],min(0.85,(j*(1.6-0.6*j)+u_m3z*v_m3s.y*(1.0-i))*u_m3s.y));
 vec3 p=u_m3f.y > 0.5 ? texture(u_m3b,t).rgb : u_m3c[5];

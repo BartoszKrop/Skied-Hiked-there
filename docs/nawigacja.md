@@ -28,7 +28,7 @@ Najważniejszy jest krok 4, bo łączy teren z tym, po co jest ta aplikacja. Dla
 
 ## Czego nie da się na stronie
 - **Tło:** strona (także dodana do ekranu początkowego) dostaje położenie tylko, gdy jest otwarta i widoczna. Zablokowany telefon albo inna aplikacja = przerwa w śladzie.
-- **Ekran:** można poprosić telefon, żeby nie wygaszał ekranu (Screen Wake Lock). Przed budową sprawdzić na iPhonie z ekranu początkowego. Kilka godzin świecącego ekranu mocno zużywa baterię.
+- **Ekran:** można poprosić telefon, żeby nie wygaszał ekranu (Screen Wake Lock). Na iPhonie z ekranu początkowego działa od iOS 18.4. Kilka godzin świecącego ekranu mocno zużywa baterię.
 - **Prawdziwe nagrywanie całego dnia** wymaga aplikacji ze sklepu: ten sam kod w opakowaniu (np. Capacitor) i dodatek do położenia w tle.
 
 ## Powiadomienie o punkcie
@@ -51,6 +51,15 @@ Zasady, już w kodzie:
 Dlaczego nie powiadomienie na zablokowanym ekranie już teraz: strona nie zna wtedy położenia. Obejście przez serwer wymagałoby wysyłania mu położenia, a obiecujemy, że zostaje w telefonie. W aplikacji ze sklepu robi to sam telefon: zgłasza mu się okolice punktów, a on budzi aplikację. iPhone pilnuje najwyżej 20 takich miejsc naraz, a trasa ma do 17 punktów, więc się mieści (sprawdzić przed budową). Promień musi być tam większy, ok. 100–150 m, i dopiero potem dokładny odczyt.
 
 Zima: w ośrodku jest „Dopisz dzisiejszy dzień” w panelu „Gdzie jestem”. Samo pytanie dopiero, gdy ktoś jest na trasie narciarskiej, bo w promieniu 8 km od ośrodka można po prostu mieszkać.
+
+## „Idę” i „Jeżdżę” bez planu
+Nagrywanie z odhaczaniem punktów i liczeniem zjazdów: `nagrywanie.md`.
+
+### Wysyłanie do Stravy (sprawdzone 28.12, propozycja)
+- Da się: `POST /api/v3/uploads`, zakres `activity:write`, plik GPX z czasem przy każdym punkcie, `sport_type` = `Hike`, stały `external_id` (Strava odrzuca powtórki).
+- `client_secret` nie może być na stronie: wymiana i odświeżanie tokenu w funkcji Supabase, tokeny w bazie niedostępne dla klienta.
+- Założenie aplikacji wymaga płatnej subskrypcji Stravy. Na start 1 konto, po samodzielnym podniesieniu 10, dalej ocena Stravy.
+- Decyzja właściciela 28.12: od razu przycisk „Wyślij do Stravy” w podsumowaniu wyjścia, na razie tylko dla jego konta (limit 1 wystarcza). Ręczne wrzucanie GPX odpada, bo wymaga komputera. Konto łączy się raz w ustawieniach, wysyła dopiero człowiek. Przed budową `prawne/index.html`.
 
 ## Etapy (każdy ma sens sam)
 

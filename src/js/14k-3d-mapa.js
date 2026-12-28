@@ -332,7 +332,7 @@ async function m3mGo() {
   if (!ok()) return;
   if (!m3m.live) Object.assign(m3m, { live: true, pr: map.getPixelRatio(), mp: map.getMaxPitch() }); // do przywrócenia przy wyjściu
   m3m.out = false;
-  m3mPix(map, map.m3slow ? 1 : Math.min(m3m.pr, 1.5));
+  m3mPix(map, map.m3slow ? 1 : Math.min(m3m.pr, map.m3px || 1.5));
   map.setMaxPitch(68); // płycej przy horyzoncie = mniej kafelków
   m3mHands(map, true);
   m3mLay(map);
