@@ -475,11 +475,9 @@ async function snowLoad() {
   st(have() ? "" : "x");
   mapRefresh(); // dane z pamięci telefonu nie odświeżają mapy same
 }
-/* w 3D śnieżynka jest niedostępna: wejście ją wyłącza, powrót na płasko przywraca (woła m3mChip przy każdej zmianie) */
+/* w 3D warstwa śniegu jest niedostępna: wejście ją wyłącza, powrót na płasko przywraca (woła m3mChip przy każdej zmianie) */
 function snow3d() {
-  const on = !!(m3m.on || m3m.out),
-    b = $("msnow");
-  if (b) b.hidden = on;
+  const on = !!(m3m.on || m3m.out);
   if (on && snowMode) {
     setView("n");
     snow3d.was = true;
@@ -529,11 +527,6 @@ function viewSync() {
     const e = $(i);
     if (e) e.value = viewVal();
   });
-  const b = $("msnow");
-  if (b) {
-    b.classList.toggle("on", snowMode);
-    b.setAttribute("aria-pressed", String(snowMode));
-  }
 }
 function filmBar() {
   $("filmchips").innerHTML = FILMS.map(([v, l]) => `<button data-f="${v}" class="${fFilm === v ? "on" : ""}">${l}</button>`).join("");

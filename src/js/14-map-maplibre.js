@@ -353,7 +353,7 @@ function mlData(noHeavy) {
     if (snowMode) f.properties.sc = d._col; // wszystkie jednakowe, w kolorze śniegu
     (d._sel || (d._on && !snowMode) ? on : off).push(f);
   });
-  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "") + (snowMode ? snowKind : "");
+  const sig = sg.join("|") + (showNames ? "N" : "n") + (typeof LANG !== "undefined" ? LANG : "") + (mlDet.on ? "D" : "") + (snowMode ? snowKind + snowDay : "");
   /* te same dane w tym samym źródle: nic do wysłania (po podmianie stylu źródło jest nowe) */
   if (sig === mlData._sig && mlData._src === ML.getSource("pm") && ML.getLayer("pm-p")) return;
   mlData._sig = sig;

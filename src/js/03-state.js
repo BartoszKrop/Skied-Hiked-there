@@ -606,12 +606,14 @@ try {
 let frMode = false;
 /* zimowy widok mapy „Śnieg”: zamiast kropek pigułki z cm; snowKind "d" = leży, "s" = spadnie w 7 dni */
 let snowMode = false,
-  snowKind = "d";
+  snowKind = "d",
+  snowDay = -1; // „spadnie”: -1 = cały tydzień, 0–6 = jeden dzień
 const snowCm = id => {
   const w = WXA["w:" + id];
   if (!w) return null;
   if (snowKind === "d") return w.d ?? null;
-  return w.s && w.s.length ? Math.round(w.s.reduce((q, x) => q + x, 0)) : null;
+  if (!w.s || !w.s.length) return null;
+  return Math.round(snowDay < 0 ? w.s.reduce((q, x) => q + x, 0) : (w.s[snowDay] ?? 0));
 };
 /* skala śniegu: od lodowego błękitu po fiolet; progi osobne dla „leży” i „spadnie”, stopień 0 = brak */
 const SNOW_BG = ["#b4c0d2", "#c6e6f8", "#86c5f0", "#4f9be0", "#2a5fc2", "#51309f"],
@@ -620,20 +622,35 @@ const SNOW_BG = ["#b4c0d2", "#c6e6f8", "#86c5f0", "#4f9be0", "#2a5fc2", "#51309f
   SNOW_NO = "#94a3bb"; // jeszcze bez danych
 const snowTier = n => SNOW_AT[snowKind].filter(a => n >= a).length;
 const snowTxt = n => (snowKind === "s" ? "+" : "") + n;
+/* pasek dni: słupek = najwięcej, ile gdzieś spadnie tego dnia */
+function snowDays() {
+  const M = [0, 0, 0, 0, 0, 0, 0];
+  R.forEach(r => ((wxa(r.id) || {}).s || []).forEach((v, i) => i < 7 && (M[i] = Math.max(M[i], v))));
+  const top = Math.max(1, ...M),
+    b = (i, lab, h) => `<button type="button" data-sd="${i}" aria-pressed="${snowDay === i}"><i style="height:${h}px"></i><span>${lab}</span></button>`;
+  return `<div class="snd">${b(-1, tr("Razem"), 0)}${M.map((v, i) => b(i, new Date(Date.now() + i * 864e5).toLocaleDateString(LANG, { weekday: "short" }), Math.round((24 * v) / top))).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sd]");
+  if (!b) return;
+  snowDay = +b.dataset.sd;
+  mapRefresh();
+  legSync();
+});
 /* stan legendy: "" dane są, "w" wczytuje, "x" nie udało się */
 let snowSt = "";
 function snowLeg() {
   const e = $("snleg");
   if (!e || !snowMode) return;
   const none = snowSt === "w" && !R.some(r => wxa(r.id)), // jeszcze ani jednej liczby
-    sig = snowKind + snowSt + none + LANG;
+    sig = snowKind + snowDay + snowSt + none + LANG;
   if (e.dataset.s === sig) return;
   e.dataset.s = sig;
   const A = SNOW_AT[snowKind];
   e.innerHTML =
     snowSt === "x"
       ? `<div class="snm">${tr("Nie udało się pobrać śniegu.")} <button type="button" onclick="snowLoad()">${tr("Spróbuj ponownie")}</button></div>`
-      : `<div class="snb${snowSt ? " ld" : ""}">${A.map((_, i) => `<i style="background:${SNOW_BG[i + 1]}"></i>`).join("")}</div><div class="snx">${
+      : `${snowKind === "s" && !none ? snowDays() : ""}<div class="snb${snowSt ? " ld" : ""}">${A.map((_, i) => `<i style="background:${SNOW_BG[i + 1]}"></i>`).join("")}</div><div class="snx">${
           none ? `<em>${tr("Pobieram dane o śniegu…")}</em>` : A.map((a, i) => `<span>${i ? a : 0}${i === A.length - 1 ? "+ cm" : ""}</span>`).join("")
         }</div>`;
 }

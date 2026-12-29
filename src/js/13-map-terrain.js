@@ -1,5 +1,18 @@
 /* === mapa SVG: rysowanie krajów, punktów i gestów === */
 let showAll = false;
+/* cztery warstwy mapy jako obrazki w wierszu filtrów */
+function layerThumbs(snow) {
+  const bg = c => `<rect width="56" height="40" rx="6" fill="${c}"/><path d="M0 30 14 18l10 8 12-14 20 18v10H0z" fill="#fff" opacity=".55"/>`,
+    dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`,
+    pill = (x, y, c) => `<rect x="${x}" y="${y}" width="18" height="9" rx="4.5" fill="${c}" stroke="#fff"/>`,
+    L = [
+      ["n", "Zwykła", bg("#cfdcef") + dot(16, 16, "#2fbf87") + dot(34, 24, "#e8a93a") + dot(42, 12, "#94a3bb")],
+      ["f", "Znajomi", bg("#d9e6d6") + dot(18, 18, "#e5484d") + dot(26, 18, "#8b5cf6") + dot(40, 24, "#1a73cf")],
+      ["m", "Filmy", bg("#2a2f45") + `<path d="M22 13v14l13-7z" fill="#fff"/>`],
+      ...(snow ? [["z", "Śnieg", bg("#b9d3ee") + pill(8, 9, "#4f9be0") + pill(30, 20, "#51309f")]] : [])
+    ];
+  return `<div class="fchips mfly" data-s="fview">${L.map(([v, n, g]) => `<button type="button" data-v="${v}"><svg viewBox="0 0 56 40" aria-hidden="true">${g}</svg><span>${tr(n)}</span></button>`).join("")}</div>`;
+}
 function mapInit() {
   gGrat = mk("g", {});
   gLand = mk("g", {});
@@ -660,9 +673,8 @@ function openMapFilters() {
         ? ""
         : row(
             "view",
-            "Widok mapy",
-            chips("fview", [["n", "Zwykły"], ["f", "Znajomi"], ["m", "Filmowy"], ...(W && !m3m.on && !m3m.out ? [["z", "Śnieg"]] : [])]) +
-              `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
+            "Warstwy mapy",
+            layerThumbs(W && !m3m.on && !m3m.out) + `<button type="button" class="fc2 mfnm" id="mfnm">${tr("Pokazuj nazwy")}</button>`
           )
     }</div>
     <div class="mfgo"><button class="btn pri" id="mfok"></button></div></div>`;
@@ -686,9 +698,9 @@ function openMapFilters() {
             return id !== "fwd" && id !== "fview" && f.querySelector(".on") && f.firstElementChild !== f.querySelector(".on");
           })
           .map(f => f.querySelector(".on").textContent);
-        if (r.dataset.k === "view" && viewVal() !== "n") L.push(r.querySelector(".fchips .on").textContent);
+        if (r.dataset.k === "view") L.push(r.querySelector(".fchips .on").textContent);
         r.querySelector(".mfh b").textContent = L.join(", ");
-        r.classList.toggle("set", !!L.length);
+        r.classList.toggle("set", !!L.length && !(r.dataset.k === "view" && viewVal() === "n"));
       });
       $("mfok").textContent = tr("Pokaż") + " (" + cnt() + ")";
       $("mfclr").hidden = !(filtN() || (fStat !== "all" && fStat !== "mine") || fSort !== "c" || viewVal() !== "n");
