@@ -947,6 +947,7 @@ function bindSettings() {
             : null,
           winter_visits: wVisits,
           summer_visits: sVisits,
+          ski_days: skdAll(),
           following: store.friends || [],
           trips: typeof TRIPS !== "undefined" ? TRIPS : [],
           packing_lists: typeof PACKS !== "undefined" ? PACKS : [],

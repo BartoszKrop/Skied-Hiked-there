@@ -1,5 +1,7 @@
 # Gdzie czego szukać (czytaj fragmentarycznie)
 
+Dni na nartach (zjazdy, lista w karcie ośrodka, zapis dnia, rekordy): `src/js/14r-dni.js`.
+
 **Olbrzymie funkcje** (`renderTrips`, `renderSheet0`, `m3Open`, `renderStats`, `openTripPicker`, `openAdmin`): `f.py nazwa` daje spis części z numerami linii, potem `sed` na jeden fragment.
 
 Zasada: najpierw `python3 tools/f.py -s "wzorzec"` (plik, linia, funkcja), potem `python3 tools/f.py funkcja` albo `sed -n 'A,Bp' plik`. Numerów linii nie zapamiętuj (przesuwają się), szukaj po nazwie funkcji lub komentarzu sekcji.

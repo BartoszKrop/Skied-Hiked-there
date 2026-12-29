@@ -88,7 +88,15 @@ function stayKeep(x, o) {
   if (Array.isArray(x.dl) && x.dl.length) {
     o.dl = x.dl
       .filter(q => q && /^\d{4}-\d\d-\d\d$/.test(q.t))
-      .map(q => Object.assign({ t: q.t, km: +q.km || 0, vm: q.vm == null ? null : +q.vm }, +q.b ? { b: +q.b } : null, q.w ? { w: q.w } : null));
+      .map(q =>
+        Object.assign(
+          { t: q.t, km: +q.km || 0, vm: q.vm == null ? null : +q.vm },
+          +q.b ? { b: +q.b } : null,
+          q.w ? { w: q.w } : null,
+          +q.n ? { n: +q.n } : null,
+          +q.dr ? { dr: +q.dr } : null
+        )
+      );
     o.km = +x.km || 0;
     o.vm = x.vm == null ? null : +x.vm;
     if (x.pre) o.pre = x.pre; // wpis ręczny sprzed importu (do cofnięcia)

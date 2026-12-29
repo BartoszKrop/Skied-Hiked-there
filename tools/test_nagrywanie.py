@@ -62,6 +62,23 @@ with sync_playwright() as p:
       return out;
     }""")
     for n, t in ski.items(): check("zjazdy: " + n, t["było"] == t["policzone"] and t["brak"] <= (.1 if n == "zablokowany" else .01) * t["było"] and t["nadmiar"] < .1 * t["było"], t)
+    # 1b. wyciąg spoza mapy, przerwa sama, dzień zapisany zjazd po zjeździe
+    extra = pg.evaluate("""() => {
+      const P = [], E = [], T = { runs: new Map([["x", 1]]), lifts: [] };
+      let t = 0, lat = 49.6;
+      const go = (n, dt, step, e0, de) => { for (let i = 1; i <= n; i++) (t += dt, lat += step, P.push([19, lat, t, e0 + de * i, 5]), E.push(e0 + de * i)); };
+      P.push([19, lat, 0, 500, 5]); E.push(500);
+      go(30, 10, 0.0002, 500, 5);            // pod górę 150 m bez linii wyciągu
+      const top = P[P.length - 1];
+      t += 420; P.push([top[0], top[1], t, top[3], 5]); E.push(top[3]); // 7 min postoju
+      go(30, 4, -0.0004, 650, -5);           // zjazd
+      const U = nrClimbs(P, E, []), B = nrBreaks(P, U, { brk: [] });
+      const row = skdFromDay({ id: 1, t0: Date.now() }, { P, E, U, D: [{ a: 31, b: 61, t0: P[31][2], t1: P[61][2], m: 1300, vm: 40, drop: 150, runs: [] }] }, "x", "2026-12-29");
+      const before = skdSave(row); skdSave(row);
+      const n = skdDay("x", "2026-12-29").runs.length; skdRestore("x", "2026-12-29", before);
+      return { wjazdy: U.length, przerwy: B.length, zjazdy: n, po: skdDay("x", "2026-12-29") ? 1 : 0 };
+    }""")
+    check("wyciąg spoza mapy, przerwa, zapis dnia", extra == {"wjazdy": 1, "przerwy": 1, "zjazdy": 1, "po": 0}, extra)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };

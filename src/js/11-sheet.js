@@ -936,7 +936,7 @@ function renderSheet0() {
                 .join("")
             : ""
         }
-      ${W ? nrRunsHtml(curId) : ""}</div>
+      ${W ? skdDaysHtml(curId) + nrRunsHtml(curId) : ""}</div>
       ${rateOn() ? `<div class="fld"><label>OCENA (GWIAZDKI)</label><div class="rrow"><div class="stars" id="sstars">${[1, 2, 3, 4, 5].map(i => `<button data-i="${i}" class="${(v.r || 0) >= i ? "on" : ""}">★</button>`).join("")}</div></div></div>` : ""}
       ${catHtml(curId)}
       `;

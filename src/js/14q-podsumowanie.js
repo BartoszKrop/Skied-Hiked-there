@@ -322,7 +322,8 @@ async function nrSave(m, o, again) {
     bk = {},
     V = m.mode === "w" ? wVisits : sVisits,
     keep = id => id in bk || (bk[id] = V[id] ? JSON.stringify(V[id]) : null);
-  let n = 0;
+  let n = 0,
+    sk = null;
   if (m.mode === "s")
     o.hits
       .filter(q => !(m.off || []).includes(q.k))
@@ -342,6 +343,7 @@ async function nrSave(m, o, again) {
     if (r && o.D.length) {
       keep(r.id);
       nrSaveW(r.id, day, o);
+      sk = { id: r.id, old: skdSave(skdFromDay(m, o, r.id, day)) };
       n = 1;
     }
   }
@@ -358,6 +360,7 @@ async function nrSave(m, o, again) {
       if (bk[id]) V[id] = JSON.parse(bk[id]);
       else delete V[id];
     });
+    if (sk) skdRestore(sk.id, day, sk.old);
     m.st = "end";
     await nrMeta(m).catch(() => {});
     scheduleSave();
@@ -379,14 +382,15 @@ function nrSaveW(id, day, o) {
   v.stays = v.stays || [];
   const S = v.stays,
     near = s => (s.dl || []).some(x => Math.abs(hiDn(x.t) - hiDn(day)) <= HI.gap),
+    ex = { n: o.D.length, dr: Math.round(o.drop) || null },
     had = S.find(s => (s.dl || []).some(x => x.t === day)),
     imp = had || S.find(near),
     man = !imp && S.find(s => !s.dl && String(s.y) === y && String(s.m).padStart(2, "0") === mo);
   if (imp) {
     const x = imp.dl.find(x => x.t === day);
-    if (x) ((x.km = r1(x.km + km)), (x.vm = top(x.vm, vm)));
+    if (x) ((x.km = r1(x.km + km)), (x.vm = top(x.vm, vm)), (x.n = (x.n || 0) + ex.n), (x.dr = (x.dr || 0) + (ex.dr || 0) || null));
     else {
-      imp.dl.push({ t: day, km, vm });
+      imp.dl.push({ t: day, km, vm, ...ex });
       imp.dl.sort((a, b) => a.t.localeCompare(b.t));
       imp.d = (+imp.d || 0) + 1;
     }

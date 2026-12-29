@@ -29,12 +29,18 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 - Dojazd autem na początku i końcu (ponad 8,5 m/s przez co najmniej minutę) jest odcinany, z informacją.
 
 ## Zima (`nrSki`)
-1. **Wyciąg**: kolejne odczyty do 30 m od linii wyciągu z `pistes/`, postęp w jedną stronę przez co najmniej 55% długości, bez spadku wysokości. Bez wysokości z GPS decyduje prosta droga i spokojne tempo. Zjazd gondolą w dół nie jest zjazdem.
+1. **Wyciąg** (spoza mapy: niżej): kolejne odczyty do 30 m od linii wyciągu z `pistes/`, postęp w jedną stronę przez co najmniej 55% długości, bez spadku wysokości. Bez wysokości z GPS decyduje prosta droga i spokojne tempo. Zjazd gondolą w dół nie jest zjazdem.
 2. **Zjazd**: to, co między wyciągami. Gdy wyciągu nie ma w danych, dzieli wysokość (zmiana kierunku o 25 m). Liczy się od 20 m w dół i 150 m drogi. Postój w połowie nie dzieli zjazdu.
 3. **Trasa**: cały zjazd dopasowany naraz (Viterbi): odległość od linii, kierunek i kara za skakanie między trasami, więc trasa równoległa 40 m dalej nie miga. Trasa jest zaliczona do zjazdu, gdy pokryto co najmniej 35% jej długości (min. 100 m) albo 500 m. Jeden zjazd może zaliczyć kilka tras, każdą raz.
 4. **Przerwa**: gdy przed nią byłem wyżej o ponad 40 m, a dalej nie ma śladu, dochodzi 1 zjazd bez trasy („w przerwie”). Więcej nie zgadujemy; liczby można poprawić w podsumowaniu.
 5. Auto i autobus: droga daleko od tras i wyciągów (250 m) nie jest zjazdem.
 6. **Zapis**: dzień w wizycie ośrodka (`stays`): do dnia z importu dodaje km, do wizyty wpisanej ręcznie dodaje dzień i km (bez drugiego dnia, gdy dziś był już dopisany). Liczba zjazdów na trasach: `visits[id].rz = { "RRRR-MM-DD": { klucz trasy: ile } }`, widoczna na karcie ośrodka jako suma.
+
+## Dni zjazd po zjeździe (`14r-dni.js`)
+- Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Bez tabeli lub sieci zostaje w telefonie i wysyła się później. Ślad (mapa dnia) jest tylko w telefonie.
+- Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia (Wykres / Mapa, czas dnia, zjazdy i przerwy); na dole Statów „Analiza jazdy” (rekordy).
+- Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
+- Przerwy: ręczna (pauza; zimą co 60 s jeden odczyt i ruch >150 m ją kończy) i sama (≥5 min w okolicy 40 m, chyba że zaraz potem wjazd).
 
 ## Awarie
 | Co się stało | Zachowanie |

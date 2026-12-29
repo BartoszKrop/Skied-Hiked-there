@@ -510,6 +510,13 @@ function nrPanel() {
 function nrPause() {
   const m = NR.m;
   m.pz = !m.pz;
+  if (m.mode === "w") {
+    const t = Math.round((Date.now() - m.t0) / 1000);
+    m.brk = m.brk || [];
+    if (m.pz) m.brk.push([t, t]);
+    else if (m.brk.length) m.brk[m.brk.length - 1][1] = t;
+    nrPauseWatch();
+  }
   if (m.pz) {
     if (NR.lock) NR.lock.release().catch(() => {});
     NR.lock = null;
@@ -520,6 +527,26 @@ function nrPause() {
   meWatch();
   nrKeep();
   nrDraw();
+}
+/* zapomniana przerwa zimą nie może gubić zjazdów: co minutę jeden odczyt, ruch ponad 150 m ją kończy */
+function nrPauseWatch() {
+  clearInterval(nrPauseWatch.t);
+  if (!NR.m.pz) return;
+  nrPauseWatch.t = setInterval(() => {
+    if (!NR.on || !NR.m.pz) return clearInterval(nrPauseWatch.t);
+    const z = NR.P[NR.P.length - 1];
+    if (!z || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      ({ coords: c }) => {
+        if (NR.on && NR.m.pz && c.accuracy <= NR_ACC && rnM(z, [c.longitude, c.latitude]) > 150) {
+          nrPause();
+          toast(tr("Ruszyłeś, więc kończę przerwę"));
+        }
+      },
+      () => {},
+      { enableHighAccuracy: false, maximumAge: 30000, timeout: 20000 }
+    );
+  }, 60000);
 }
 const nrDraw = () => {
   if (NR.raf || !NR.on || document.hidden) return;

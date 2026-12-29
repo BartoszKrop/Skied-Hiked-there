@@ -6,6 +6,7 @@ const NR_ACC = 50, // m: gorszy odczyt pomijamy
   NR_IN = 60, // m od celu = byłem przy nim
   NR_LAKE = 200, // jezioro ma pinezkę na środku
   NR_BACK = 3 * 3600e3; // po tylu ms bez odczytu nie wznawiamy, tylko pokazujemy podsumowanie
+const NR_BREAK = 300; // s
 const NR = { on: false, m: null, P: [], tail: [], n: 0 }; // m = opis nagrania {id, mode, t0, st: rec|end|ok, seen, pz, hits, off}, tail = punkty jeszcze poza IndexedDB, n = ile paczek już tam jest
 /* ---------- zapis ---------- */
 const nrDb = () =>
@@ -539,6 +540,52 @@ function nrRides(P, E, T) {
     })
     .sort((p, q) => p.a - q.a);
 }
+/* pod górę poza liniami wyciągów też jest wjazdem (nieznany wyciąg, podejście z nartami): ≥50 m w ≥90 s, wolniej niż auto */
+function nrClimbs(P, E, U) {
+  const out = [];
+  let lo = 0,
+    hi = 0;
+  const close = () => {
+      let a = lo,
+        b = hi;
+      while (a < b - 1 && E[a + 1] < E[lo] + 5) a++;
+      while (b > a + 1 && E[b - 1] > E[hi] - 5) b--;
+      const t = P[b][2] - P[a][2];
+      if (E[hi] - E[lo] >= 50 && t >= 90 && nrPath(P, a, b) / t < 7)
+        out.push({ a, b, o: { p: {}, len: 0 }, ds: nrPath(P, a, b), down: false, off: 0, free: true });
+    },
+    taken = i => U.some(u => i > u.a && i <= u.b);
+  for (let i = 1; i < P.length; i++) {
+    if (taken(i) || nrIs(P[i])) {
+      close();
+      lo = hi = i;
+    } else if (hi === lo && E[i] <= E[lo]) lo = hi = i;
+    else if (E[i] >= E[hi]) hi = i;
+    else if (E[hi] - E[i] > 15) {
+      close();
+      lo = hi = i;
+    }
+  }
+  close();
+  /* kawałek tuż przed albo po wyciągu z mapy to ten sam wjazd */
+  return out.filter(c => !U.some(u => Math.abs(P[u.a][2] - P[c.b][2]) < 60 || Math.abs(P[c.a][2] - P[u.b][2]) < 60));
+}
+/* przerwy: włączone ręcznie (m.brk) i postoje ≥5 min w okolicy 40 m; stanie tuż przed wjazdem to kolejka */
+function nrBreaks(P, U, m) {
+  const hand = ((m && m.brk) || []).filter(b => b[1] > b[0]).map(b => ({ a: b[0], b: b[1], hand: true })),
+    out = [];
+  let i = 0;
+  while (i < P.length - 1) {
+    let j = i;
+    while (j + 1 < P.length && !nrIs(P[j + 1]) && rnM(P[i], P[j + 1]) < 40) j++;
+    const a = P[i][2],
+      b = P[j][2];
+    if (b - a >= NR_BREAK && !U.some(u => P[u.a][2] - b < 60 && u.a >= j - 2 && u.a <= j + 2 && b - a < 2 * NR_BREAK) && !hand.some(h => h.a < b && h.b > a))
+      out.push({ a, b });
+    i = Math.max(j, i + 1);
+  }
+  return [...hand, ...out].sort((p, q) => p.a - q.a);
+}
 /* zjazd na trasach: najtańszy ciąg tras dla całego zjazdu; [{o, m}] w kolejności jazdy */
 function nrMatch(P, a, b, T) {
   const I = [a];
@@ -588,8 +635,12 @@ const nrLen = o => (o.full = o.full || psLongest(o.L, { lng: o.L[0][0][0], lat: 
 function nrSki(P, E, T) {
   const U = nrRides(P, E, T),
     D = [],
-    data = T.runs.size + T.lifts.length > 0,
-    cuts = [...U, { a: P.length - 1, b: P.length - 1, end: true }];
+    data = T.runs.size + T.lifts.length > 0;
+  if (E && data) {
+    U.push(...nrClimbs(P, E, U));
+    U.sort((p, q) => p.a - q.a);
+  }
+  const cuts = [...U, { a: P.length - 1, b: P.length - 1, end: true }];
   /* droga daleko od tras i wyciągów to nie zjazd (auto, spacer po mieście) */
   const real = (a, b) => {
     if (!data) return true;
@@ -658,8 +709,13 @@ function nrSki(P, E, T) {
     drop = 0,
     vm = 0;
   M.forEach(d => {
-    d.t0 = P[d.a][2];
-    d.t1 = P[d.b][2];
+    /* czas zjazdu bez stania pod wyciągiem i na górze */
+    let a = d.a,
+      b = d.b;
+    while (a < b - 1 && nrV(P[a], P[a + 1]) < 2.5) a++;
+    while (b > a + 1 && nrV(P[b - 1], P[b]) < 2.5) b--;
+    d.t0 = P[a][2];
+    d.t1 = P[b][2];
     d.m = 0;
     d.vm = 0;
     let j = d.a;

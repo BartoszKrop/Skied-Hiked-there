@@ -976,7 +976,7 @@ function renderStats(only) {
   $("stats").innerHTML = `${facts ? `<div class="smt-row">${facts}</div>` : ""}${season}${
     !best.length && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""
   }${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
-    ${goalsHtml()}<h2 class="st-h">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>`;
+    ${goalsHtml()}<h2 class="st-h">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>${skdStatRow()}`;
   stMountain();
   view.scrollTop = top;
   renderRank();
