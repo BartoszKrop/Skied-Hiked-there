@@ -2764,4 +2764,10 @@
 "Ruszyłeś, więc kończę przerwę":"Du fährst wieder, Pause beendet",
 "Jadę dalej":"Weiterfahren",
 "Zakończ dzień":"Tag beenden",
-"Wyciąg (brak na mapie)":"Lift (nicht auf der Karte)"}
+"Wyciąg (brak na mapie)":"Lift (nicht auf der Karte)",
+"Liczę zjazdy…":"Abfahrten werden gezählt…",
+"Zjazdy policzone dla dni:":"Abfahrten gezählt für Tage:",
+"Uzupełnij też dni dodane wcześniej":"Auch früher hinzugefügte Tage ergänzen",
+"dopisze zjazdy, kilometry i prędkość zostają":"ergänzt Abfahrten, Kilometer und Tempo bleiben",
+"ze zjazdami":"mit Abfahrten",
+"same sumy":"nur Summen"}

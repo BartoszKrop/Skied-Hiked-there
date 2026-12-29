@@ -2768,4 +2768,10 @@
 "Ruszyłeś, więc kończę przerwę":"You're moving, so the break is over",
 "Jadę dalej":"Keep skiing",
 "Zakończ dzień":"End the day",
-"Wyciąg (brak na mapie)":"Lift (not on the map)"}
+"Wyciąg (brak na mapie)":"Lift (not on the map)",
+"Liczę zjazdy…":"Counting runs…",
+"Zjazdy policzone dla dni:":"Runs counted for days:",
+"Uzupełnij też dni dodane wcześniej":"Also fill in days added earlier",
+"dopisze zjazdy, kilometry i prędkość zostają":"adds runs, distance and speed stay",
+"ze zjazdami":"with runs",
+"same sumy":"totals only"}

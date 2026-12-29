@@ -115,6 +115,44 @@ function hiPick(c) {
 }
 
 /* pliki GPX (Android: Ski Tracks, Slopes, zegarek, Strava): jeden plik = jeden trening; liczone są tylko odcinki w dół (bez wyciągów) */
+/* ślad dnia z GPX w tym samym kształcie co nagranie, żeby nrDay policzył zjazdy; na dzień zostaje najdłuższy plik */
+function hiTrace(P) {
+  const Q = [];
+  let z = null;
+  P.forEach(p => {
+    const q = [p.lo, p.la, Math.round((p.t - P[0].t) / 100) / 10, p.el, 8];
+    if (z && q[2] - z[2] < 25 && rnM(z, q) < 8) return;
+    if (z && q[2] - z[2] > NR_GAP && rnM(z, q) > 40) q[5] = 1;
+    Q.push((z = q));
+  });
+  const day = isoDay(new Date(P[0].t)),
+    had = (HI.pts = HI.pts || new Map()).get(day);
+  if (Q.length > 20 && (!had || had.P.length < Q.length)) HI.pts.set(day, { t0: P[0].t, P: Q });
+}
+/* po dodaniu dni: zjazdy dla dni ze śladem; old = także dla dni dodanych wcześniej (ich km i prędkość zostają) */
+async function hiRuns(places, old, had) {
+  const todo = [];
+  places
+    .filter(p => p.on)
+    .forEach(p => p.visits.forEach(v => v.dl.forEach(x => HI.pts && HI.pts.has(x.t) && (old || !had.has(p.id + "|" + x.t)) && todo.push([p.id, x.t]))));
+  let n = 0;
+  for (const [i, [id, day]] of todo.entries()) {
+    const g = HI.pts.get(day),
+      r = byIdW[id];
+    toast(`${tr("Liczę zjazdy…")} ${i + 1}/${todo.length}`);
+    try {
+      const o = await nrDay(g.P),
+        near = nrResorts(g.P, o);
+      /* dwa ośrodki jednego dnia: ślad należy tylko do tego, przy którym leży */
+      if (!o.D.length || (near.length && !near.some(q => q.r === r))) continue;
+      skdSave(skdFromDay({ id: null, src: "gpx", t0: g.t0 }, o, id, day));
+      n++;
+    } catch (e) {
+      console.warn("zjazdy z importu:", e);
+    }
+  }
+  if (todo.length) toast(`${tr("Zjazdy policzone dla dni:")} ${n}`);
+}
 function hiGpxWorkout(text, file) {
   const P = [];
   for (const m of String(text).matchAll(/<trkpt\s([^>]*?)(\/>|>([\s\S]*?)<\/trkpt>)/g)) {
@@ -149,6 +187,7 @@ function hiGpxWorkout(text, file) {
     }
     i = j;
   }
+  hiTrace(P);
   const t0 = new Date(P[0].t),
     p2 = n => String(n).padStart(2, "0");
   return {
@@ -650,6 +689,7 @@ function hiRemove(b) {
   });
   scheduleSave();
   renderAll();
+  skdPrune();
 }
 function hiLog() {
   const box = $("hilog");
@@ -692,7 +732,10 @@ function hiRange(v) {
 const hiSumTxt = v => `${v.d} ${plur(v.d, "dzień", "dni", "dni")} · ${hiF(v.km)} km${v.vm ? " · max " + hiF(v.vm) + " km/h" : ""}`;
 function hiDays(v) {
   return v.dl
-    .map(x => `<div class="hid"><span>${hiDm(x.t)}.${x.t.slice(0, 4)}</span><span>${hiF(x.km)} km${x.vm ? " · max " + hiF(x.vm) + " km/h" : ""}</span></div>`)
+    .map(
+      x =>
+        `<div class="hid"><span>${hiDm(x.t)}.${x.t.slice(0, 4)}${HI.pts && HI.pts.size ? ` <small>${tr(HI.pts.has(x.t) ? "ze zjazdami" : "same sumy")}</small>` : ""}</span><span>${hiF(x.km)} km${x.vm ? " · max " + hiF(x.vm) + " km/h" : ""}</span></div>`
+    )
     .join("");
 }
 /* rozwijane podsumowanie wizyty pod wierszem wizyty w karcie ośrodka (11-sheet.js) */
@@ -748,6 +791,7 @@ function openHealthImport() {
   };
 }
 async function hiRun(files) {
+  HI.pts = new Map();
   if (HI.busy) return;
   HI.busy = true;
   const st = $("histat"),
@@ -962,6 +1006,9 @@ function hiRender() {
         })
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
+    (HI.pts && HI.pts.size
+      ? `<label class="hihead hiold"><input type="checkbox" id="hiold" checked><span><b>${tr("Uzupełnij też dni dodane wcześniej")}</b><span class="small"> ${tr("dopisze zjazdy, kilometry i prędkość zostają")}</span></span></label>`
+      : "") +
     `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Powtórzone dni są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hiq2").forEach(hiPicker);
   box.querySelectorAll(".hinuname").forEach(i => (i.oninput = () => (HI.G.find(x => x.key === i.dataset.k).nu.name = i.value)));
@@ -1005,13 +1052,18 @@ function hiRender() {
     add.onclick = async () => {
       add.disabled = true;
       const fail = HI.G.some(g => !g.id && g.nu && g.nu.on) ? await hiNewPlaces() : "";
-      const r = hiApply(hiPlaces());
+      const places = hiPlaces(),
+        had = new Set();
+      Object.entries(wVisits).forEach(([id, e]) => (e.stays || []).forEach(s => (s.dl || []).forEach(x => had.add(id + "|" + x.t))));
+      const old = !$("hiold") || $("hiold").checked;
+      const r = hiApply(places);
       if (fail) {
         hiRender();
         $("histat").textContent = "Nie wszystkie nowe miejsca się dodały: " + fail;
         return;
       }
       closeAccount();
+      setTimeout(() => hiRuns(places, old, had), 4000);
       const skip = r.dup ? ` · ${tr("pominięto powtórzone dni:")} ${r.dup}` : "";
       if (!r.nd) return toast(tr("Te dni są już dodane, nic się nie zmieniło") + skip);
       toastUndo(

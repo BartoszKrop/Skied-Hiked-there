@@ -77,6 +77,12 @@ function skdSave(row) {
   skdSync();
   return old;
 }
+/* po usunięciu importu znikają też jego zjazdy */
+function skdPrune() {
+  skdAll()
+    .filter(r => r.src === "gpx" && !((wVisits[r.place] || {}).stays || []).some(s => (s.dl || []).some(x => x.t === r.day)))
+    .forEach(r => skdRestore(r.place, r.day, null));
+}
 /* przywraca stan sprzed zapisu („Cofnij”) */
 function skdRestore(place, day, old) {
   const L = skdRaw(),
@@ -149,7 +155,9 @@ function skdList(id) {
     .filter(r => r.place === id)
     .forEach(r => {
       const s = skdSum(r);
-      M.set(r.day, { place: id, day: r.day, km: Math.max(s.km, (M.get(r.day) || {}).km || 0), vm: s.vm, t0: r.t0, t1: r.t1, full: 1 });
+      const have = M.get(r.day) || {};
+      /* dzień z importu zachowuje swoje km i prędkość */
+      M.set(r.day, { place: id, day: r.day, km: have.km || s.km, vm: have.vm || s.vm, t0: r.t0, t1: r.t1, full: 1 });
     });
   return [...M.values()].sort((a, b) => b.day.localeCompare(a.day));
 }

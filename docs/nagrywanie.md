@@ -39,6 +39,7 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 ## Dni zjazd po zjeździe (`14r-dni.js`)
 - Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Bez tabeli lub sieci zostaje w telefonie i wysyła się później. Ślad (mapa dnia) jest tylko w telefonie.
 - Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia (Wykres / Mapa, czas dnia, zjazdy i przerwy); na dole Statów „Analiza jazdy” (rekordy).
+- Import GPX (`hiTrace`, `hiRuns` w `10h`): ślad dnia → `nrDay` → te same wiersze (`src: gpx`); przełącznik uzupełnia dni dodane wcześniej; usunięcie importu kasuje jego zjazdy.
 - Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
 - Przerwy: ręczna (pauza; zimą co 60 s jeden odczyt i ruch >150 m ją kończy) i sama (≥5 min w okolicy 40 m, chyba że zaraz potem wjazd).
 
