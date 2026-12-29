@@ -2269,9 +2269,9 @@ body:has(#tdelbar) #udbar{bottom:calc(142px + var(--safe-b))}
 .tswap .pwarn>span{flex:1;min-width:0}
 .tswap .pwarn .ic,.tswap .pwarn .btn{flex:none}
 /* widok „Śnieg”: kafelek obok lupki (tylko zimą) i legenda z przełącznikiem */
-body.summer #msnow{display:none}
-#msnow .ic{fill:none;stroke:currentColor}
-.mapchips2 #msnow{width:30px;min-width:30px;padding:0;justify-content:center}
+
+
+
 
 .legend.sn .lgn,.legend.sn .lgf{display:none!important}
 
@@ -2436,7 +2436,7 @@ body.foc #trips{padding-bottom:calc(14px + var(--safe-b,0px))}body.foc .tkbar{pa
 @keyframes rtpop{from{opacity:0;transform:scale(.4)}}@keyframes rtfade{from{opacity:0}}@keyframes rtgrow{from{transform:scaleY(0)}}
 
 /* śnieg na mapie: przełącznik, skala i podpis źródła */
-#msnow[hidden]{display:none}.mapchips2 #msnow.on{background:var(--accent);border-color:var(--accent);color:var(--bg2);box-shadow:none}
+
 .legend .lgw{display:none}
 .legend.sn{display:grid;grid-template-columns:1fr auto;gap:0 12px;white-space:normal;left:12px;right:12px;max-width:none;box-sizing:border-box;padding:10px 12px 8px;background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}.legend.sn :is(.lgn,.lgf){display:none!important}
 @media(min-width:560px){.legend.sn{right:auto;width:340px}}.legend.sn .snh{grid-column:1/-1;display:flex;gap:3px;padding:3px;border-radius:999px;background:var(--glass2)}.snh button{flex:1;min-height:34px;position:relative;border:0;border-radius:999px;background:none;color:var(--mute);font:600 var(--t13) var(--fb);cursor:pointer}.snh button::after{content:"";position:absolute;inset:-5px 0}.snh button.on{background:var(--accent);color:var(--bg2)}
