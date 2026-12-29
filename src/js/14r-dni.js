@@ -3,6 +3,7 @@ const SKD_KEY = "skibeen.skid",
   SKD = { pulled: "", f: "all", shut: {} };
 /* wiersz dnia: {place, day, src, t0, t1, lifts, runs:[{s,d,w,m,dr,v,e0,e1,k}] (d = jazda, w = stanie w środku), breaks:[{a,b,hand}], recs:[{i,t}] (ślady w telefonie: id i początek w ms; dawniej rec), up (do wysłania), own} */
 const skdRaw = () => {
+    if (SKD.mem) return JSON.parse(SKD.mem);
     try {
       return JSON.parse(localStorage.getItem(SKD_KEY)) || [];
     } catch (e) {
@@ -10,9 +11,13 @@ const skdRaw = () => {
     }
   },
   skdPut = L => {
+    const t = JSON.stringify(L);
     try {
-      localStorage.setItem(SKD_KEY, JSON.stringify(L));
-    } catch (e) {}
+      localStorage.setItem(SKD_KEY, t);
+      SKD.mem = "";
+    } catch (e) {
+      SKD.mem = t; // pełna pamięć telefonu: dzień trzyma się w aplikacji, aż poleci na konto
+    }
   },
   skdOwn = () => (store && store.uid) || "",
   /* dzień żyje razem z wizytą: po jej usunięciu znika, a „Cofnij” przy wizycie go przywraca */
@@ -115,7 +120,9 @@ function skdRestore(place, day, old) {
 /* wysyła niewysłane i raz na sesję pobiera z konta; bez tabeli albo sieci wszystko zostaje w telefonie */
 async function skdSync() {
   const uid = skdOwn();
-  if (!store || !store.sb || !uid || skdSync.busy) return false;
+  /* dopiero gdy wizyty z konta są wczytane: bez nich każdy dzień wyglądałby na usunięty */
+  if (!store || !store.sb || !uid || !SY.att) return false;
+  if (skdSync.busy) return ((skdSync.more = true), false);
   skdSync.busy = true;
   let got = false;
   try {
@@ -145,7 +152,7 @@ async function skdSync() {
       skdPut(L);
       SKD.pulled = uid;
     }
-    /* dzień bez wizyty od tygodnia: usuwamy go też z konta */
+    /* dzień bez wizyty od 60 dni: usuwamy go też z konta */
     if (Object.keys(wVisits).length) {
       const L = skdRaw(),
         now = Date.now();
@@ -153,7 +160,7 @@ async function skdSync() {
         if (x.del || (x.own && x.own !== uid)) return;
         if (skdLive(x)) delete x.hid;
         else if (!x.hid) x.hid = now;
-        else if (now - x.hid > 7 * 864e5) ((x.del = 1), (x.up = 1));
+        else if (now - x.hid > 60 * 864e5) ((x.del = 1), (x.up = 1));
       });
       skdPut(L);
     }
@@ -181,9 +188,14 @@ async function skdSync() {
     console.warn("ski_days:", e);
   } finally {
     skdSync.busy = false;
+    if (skdSync.more) ((skdSync.more = false), skdSync());
   }
   return got;
 }
+/* niewysłane dni lecą same: po powrocie internetu i po powrocie do aplikacji (po zalogowaniu woła attachUser1) */
+const skdPush = () => skdRaw().some(r => r.up) && skdSync();
+addEventListener("online", () => setTimeout(skdPush, 1500));
+addEventListener("visibilitychange", () => !document.hidden && skdPush());
 /* dni w ośrodku: z nagrań i importu (ze zjazdami) oraz same sumy z dawnego importu */
 function skdList(id) {
   const M = new Map();

@@ -101,6 +101,23 @@ with sync_playwright() as p:
       delete wVisits[id]; localStorage.removeItem("skibeen.skid"); return o;
     }""")
     check("dni na nartach: postoje, import, usuwanie", all(more.values()), more)
+    # 1d. dzień na koncie: bez sieci czeka, wysyła się sam, a po wyczyszczeniu telefonu wraca
+    acc = pg.evaluate("""async () => {
+      const DB = new Map(), was = [store.sb, store.uid, SY.att], o = {}, w = ms => new Promise(k => setTimeout(k, ms)); let net = true;
+      const q = (op, v) => { const f = {}, z = { eq: (k, x) => ((f[k] = x), z), then: (ok, no) => (net ? Promise.resolve().then(() => {
+        if (op === "up") DB.set(v.place_id + v.day, JSON.parse(JSON.stringify(v))); if (op === "del") DB.delete(f.place_id + f.day);
+        return { data: op === "sel" ? [...DB.values()] : null, error: null }; }) : Promise.reject(new Error("brak sieci"))).then(ok, no) }; return z; };
+      store.sb = { from: () => ({ select: () => q("sel"), upsert: v => q("up", v), delete: () => q("del") }) }; store.uid = "u1"; SKD.pulled = "";
+      wVisits.x = { stays: [{ y: "2026", m: "12" }] };
+      const row = { place: "x", day: "2026-12-20", src: "nr", t0: 100, t1: 900, lifts: 1, runs: [{ s: 100, d: 60, m: 900, dr: 200, v: 40, e0: 900, e1: 700, k: [] }], breaks: [], recs: [] };
+      SY.att = false; skdSave(row); await w(50); o.przed_wczytaniem_czeka = !DB.size && skdAll().length === 1;
+      SY.att = true; net = false; await skdSync(); o.bez_sieci_czeka = !DB.size && skdRaw()[0].up === 1;
+      net = true; skdPush(); await w(80); o.wyslany = DB.size === 1 && !skdRaw()[0].up;
+      localStorage.removeItem("skibeen.skid"); SKD.pulled = ""; await skdSync(); o.wraca_po_czyszczeniu = skdDay("x", "2026-12-20").runs[0].m === 900;
+      skdRestore("x", "2026-12-20", null); await w(80); o.usuniety = !DB.size && !skdRaw().length;
+      delete wVisits.x; localStorage.removeItem("skibeen.skid"); [store.sb, store.uid, SY.att] = was; SKD.pulled = ""; return o;
+    }""")
+    check("dzień na nartach na koncie", all(acc.values()), acc)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };
