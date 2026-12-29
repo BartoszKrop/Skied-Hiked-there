@@ -588,6 +588,16 @@ function mapSearch() {
   draw();
   requestAnimationFrame(() => inp.focus());
 }
+/* telefon: dolny rząd przycisków mapy ma szerokość Listy i Filtrów razem (napis zależy od języka i liczby filtrów) */
+if (window.ResizeObserver) {
+  const a = $("mlist"),
+    b = $("mfilt"),
+    ro = new ResizeObserver(() => {
+      if (b.offsetWidth) $("mapwrap").style.setProperty("--mcw", b.offsetLeft + b.offsetWidth - a.offsetLeft + "px");
+    });
+  ro.observe(a);
+  ro.observe(b);
+}
 $("msbtn").onclick = mapSearch;
 $("mebtn").onclick = meLocate;
 $("nrbtn").hidden = !NR_ON || RO;

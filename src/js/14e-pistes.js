@@ -542,7 +542,9 @@ function psLiftPop(map, l, ll, list) {
    Krzesełek, orczyków i taśm nie pokazujemy. Dane nie mówią, czy kolej kursuje latem, więc interfejs tego nie twierdzi */
 const LF_Z = 9.4,
   LF_T = ["cable_car", "gondola", "mixed_lift", "funicular"],
-  LF = new Map();
+  LF = new Map(),
+  /* duża mapa: koleje razem ze znakowanymi szlakami, nie wcześniej */
+  lfZ = map => (map === ML ? TN_Z : LF_Z);
 function lfCell(k) {
   let p = LF.get(k);
   if (!p) {
@@ -582,7 +584,7 @@ function lfDraw(map, data) {
     before = map.getLayersOrder().find(id => low.includes(id) || map.getLayer(id).type === "symbol"),
     w = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 10, a, 13, b, 16, c],
     line = ["==", ["get", "t"], "l"],
-    add = l => map.addLayer({ source: "lf", minzoom: LF_Z, ...l }, before);
+    add = l => map.addLayer({ source: "lf", minzoom: lfZ(map), ...l }, before);
   add({ id: "lf-c", type: "line", filter: line, paint: { "line-color": "#ffffff", "line-width": w(2.4, 3.8, 5.5), "line-opacity": 0.75 } });
   add({ id: "lf-l", type: "line", filter: line, paint: { "line-color": "#4a5568", "line-width": w(0.9, 1.5, 2.5) } });
   add({ id: "lf-t", type: "line", minzoom: 12, filter: line, paint: { "line-color": "#4a5568", "line-width": w(3, 5, 8), "line-dasharray": [0.15, 2.2] } });
@@ -596,7 +598,7 @@ function lfDraw(map, data) {
 /* tylko kafelki z okolicy kadru; liczone bez rzutowania, bo lot kamery w 3D woła to w każdej klatce */
 async function lfLoad(map) {
   try {
-    if (MODE !== "s" || map.getZoom() < LF_Z) return;
+    if (MODE !== "s" || map.getZoom() < lfZ(map)) return;
     const c = map.getCenter(),
       d = Math.min(0.35, (map.getContainer().clientWidth * 360) / (512 * 2 ** map.getZoom())) * (map.getPitch() > 30 ? 1.5 : 1),
       cell = v => Math.floor(v / PS_CELL),

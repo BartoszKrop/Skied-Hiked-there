@@ -2276,6 +2276,7 @@ body.summer #msnow{display:none}
 .legend.sn .lgn,.legend.sn .lgf{display:none!important}
 
 .mapchips2 #m3chip{min-width:30px;padding:0 6px}
+@media (max-width:719px){.mapchips2{width:var(--mcw,auto)}.mapchips2 .btn.sm:not([hidden]){flex:1 0 30px}}
 /* porównanie dwóch miejsc (11g) */
 .cmp .cmps{margin:12px 2px 4px}.cmp .cmpo{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.cmp .cmpo .odc{width:44px;flex:none}.cmp .cmpo small{display:block;color:var(--mute)}
 .cmph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmph button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);color:var(--text);font:inherit}.cmph .odc{width:64px}.cmph b{font-size:var(--t15);line-height:1.25;overflow-wrap:anywhere}.cmph small{color:var(--mute)}
