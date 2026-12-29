@@ -5,8 +5,8 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 
 ## Droga człowieka
 1. Start (`nrGo`): kółko z kropką na mapie obok celownika (`#nrbtn`), „Zacznij nagrywanie” na karcie dzisiejszego dnia w aktywnym wyjeździe i w menu „Aktywny wyjazd”, panel „Gdzie jestem” → „Idę” albo „Jeżdżę”. Za pierwszym razem krótkie wyjaśnienie (ekran, bateria, gdzie leży ślad).
-2. W drodze panel na mapie. Lato: szlak, następny punkt, czas, km, podejście, odhaczone punkty, tabliczki na rozejściach. Zima: numer zjazdu, trasa albo wyciąg, km w dół, lista zjazdów na trasach.
-3. „Do kieszeni”: czarny ekran, który nie reaguje na dotyk; wraca po przytrzymaniu. Ekran świeci (Wake Lock), więc GPS działa, a czarny obraz oszczędza baterię.
+2. W drodze panel na mapie. Lato: szlak, następny punkt, czas, km, podejście, odhaczone punkty, tabliczki na rozejściach. Zima: mały panel (numer, trasa albo wyciąg z wynikiem ostatniego zjazdu, liczby, pauza); po wysunięciu uchwytu dziennik zjazdów i przerw oraz „Do kieszeni”. „Zakończ dzień” tylko w przerwie.
+3. „Do kieszeni”: całkiem czarny ekran (mapa się nie rysuje); stuknięcie pokazuje na 3 s numer zjazdu (latem czas), powrót po przytrzymaniu. Ekran świeci (Wake Lock), więc GPS działa, a czarny obraz oszczędza baterię.
 4. „Głos” (wyłączony na start): czyta rozejścia, punkty i numer zjazdu.
 5. „Zakończ” → podsumowanie. Można wrócić do nagrywania, odłożyć na później, poprawić (punkty, liczba zjazdów, ośrodek) i zapisać.
 6. Potem w „Moje nagrania”: film z przejścia, GPX, usuwanie.

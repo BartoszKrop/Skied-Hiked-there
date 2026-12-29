@@ -411,6 +411,8 @@ async function nrLiveW() {
       S = nrSki(P, nrGpsEle(P), T);
     NR.skiT = Date.now() + Math.max(9000, (performance.now() - t) * 60);
     S.now = nrNow(P, T);
+    const z = S.U[S.U.length - 1];
+    if (!S.now && z && z.free && z.b >= P.length - 2) S.now = { lift: {}, free: true };
     NR.ski = S;
     /* numer zjazdu mówimy na wyciągu, gdy wiadomo już, którą trasą poszedł */
     const u = S.U[S.U.length - 1],
@@ -443,6 +445,21 @@ function nrNow(P, T) {
   }
   return run ? { run: run[0].p } : null;
 }
+/* dziennik dnia w panelu: zjazdy i przerwy od najnowszego, wiersz 30 px */
+function nrLog(S, m) {
+  if (!S) return "";
+  const at = t => naHour(m.t0 + t * 1000);
+  return `<div class="nrlog">${[
+    ...S.D.map((d, i) => ({
+      t: d.t0,
+      h: `<p><em>${i + 1}</em><span>${d.runs.length ? esc(psTitle(d.runs[0].o.p)) : tr("Zjazd")}</span><small>${nrKm(d.m)} km</small><b>${Math.round(d.vm)} km/h</b></p>`
+    })),
+    ...nrBreaks(NR.P, S.U, m).map(q => ({ t: q.a, h: `<p class="brk"><em></em><span>${tr("Przerwa")}</span><small>${at(q.a)}–${at(q.b)}</small></p>` }))
+  ]
+    .sort((a, c) => c.t - a.t)
+    .map(q => q.h)
+    .join("")}</div>`;
+}
 /* ---------- panel ---------- */
 function nrPanel() {
   nrPanel.sig = "";
@@ -457,13 +474,20 @@ function nrPanel() {
   b.className = "wkp";
   b.setAttribute("aria-label", tr("Nagrywanie"));
   b.innerHTML = `<button type="button" class="wkg" aria-expanded="true" aria-label="${tr("Zwiń panel")}"></button>
-<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div></div>
+<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div>${W ? `<button type="button" class="nrp2" data-a="pz" aria-label="${tr("Przerwa")}">${wkIc(WK_IC.stop)}</button>` : ""}</div>
 <div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr(W ? "w dół" : "długość")}</small></span><span><b data-w="e"></b><small>${tr(W ? "zjazdy" : "w górę")}</small></span></div>
 <div class="nrx"></div>
 <div class="wkb"><button type="button" class="btn pri" data-a="dark">${IC.phone}${tr("Do kieszeni")}</button><button type="button" class="btn" data-a="pz"></button><button type="button" class="btn" data-a="end">${IC.flag}${tr("Zakończ")}</button></div>
 <div class="nrb"><button type="button" data-a="voice"></button><button type="button" data-a="fol">${IC.pin}${tr("Śledź")}</button><button type="button" data-a="sos">${IC.sos}${tr("Pomoc")}</button></div>`;
   $("mapwrap").append(b);
   wkFold(b, () => {});
+  if (W) {
+    /* zimą sam mały panel: dziennik i przyciski po wysunięciu uchwytu */
+    b.classList.add("nrw", "min");
+    const g = b.querySelector(".wkg");
+    g.setAttribute("aria-expanded", "false");
+    g.setAttribute("aria-label", tr("Rozwiń panel"));
+  }
   b.onclick = e => {
     const k = e.target.closest("[data-a]"),
       a = k && k.dataset.a;
@@ -526,6 +550,8 @@ function nrPause() {
   }
   meWatch();
   nrKeep();
+  /* w przerwie przyciski są na wierzchu: „Jadę dalej” i „Zakończ dzień” */
+  if (m.mode === "w" && $("nrp")) $("nrp").classList.toggle("min", !m.pz);
   nrDraw();
 }
 /* zapomniana przerwa zimą nie może gubić zjazdów: co minutę jeden odczyt, ruch ponad 150 m ją kończy */
@@ -581,21 +607,28 @@ function nrPaint() {
   const S = NR.ski,
     st = NR.stat,
     L = NR.look || {},
-    sec = m.pz ? NR.seen : (now - m.t0) / 1000,
+    sec = m.pz && !W ? NR.seen : (now - m.t0) / 1000,
     dot = c => `<i class="wkd" style="background:${c}"></i>`,
     weak = NR.bad || (P.length && !m.pz && now - (m.t0 + NR.seen * 1000) > 45e3);
   let ic = W ? IC.skis : IC.foot,
     t = tr(W ? "Jeździsz" : "Idziesz"),
     s = tr("Nagrywanie trwa"),
     warn = false;
-  if (m.pz) ((ic = wkIc(WK_IC.stop)), (t = tr("Wstrzymane")), (s = tr("Ślad się nie zapisuje")));
+  if (m.pz && W)
+    ((ic = wkIc(WK_IC.stop)), (t = tr("Przerwa")), (s = m.brk && m.brk.length ? `${tr("od")} ${naHour(m.t0 + m.brk[m.brk.length - 1][0] * 1000)}` : ""));
+  else if (m.pz) ((ic = wkIc(WK_IC.stop)), (t = tr("Wstrzymane")), (s = tr("Ślad się nie zapisuje")));
   else if (NR.no && !P.length)
     ((ic = IC.warn), (t = tr("Nie widzę Twojego położenia")), (s = tr("Włącz dostęp do położenia w ustawieniach przeglądarki")), (warn = true));
   else if (!P.length) ((ic = IC.pin), (t = tr("Szukam Cię…")), (s = tr("GPS potrzebuje chwili pod gołym niebem")));
   else if (W) {
     const n = S && S.now;
-    if (n && n.lift) ((ic = IC.lift), (t = esc(n.lift.n || tr("Wyciąg"))), (s = `${tr("Następny zjazd:")} ${S.D.length + 1}`));
-    else if (n && n.run) ((t = esc(psTitle(n.run))), (s = dot(nrRunCol(n.run.c)) + `${tr("Zjazd")} ${S.D.length || 1}`));
+    const d = S && S.D[S.D.length - 1];
+    if (n && n.lift) {
+      /* na wyciągu jest czas przeczytać, jak poszedł ostatni zjazd */
+      ic = IC.lift;
+      t = esc(n.lift.n || tr(n.free ? "Wyciąg (brak na mapie)" : "Wyciąg"));
+      s = d ? `${tr("Zjazd")} ${S.D.length}: ${Math.round(d.vm)} km/h · ${nrKm(d.m)} km` : `${tr("Następny zjazd:")} 1`;
+    } else if (n && n.run) ((t = esc(psTitle(n.run))), (s = dot(nrRunCol(n.run.c)) + `${tr("Zjazd")} ${S.D.length || 1}`));
   } else if (L.c != null) {
     t = tr(TN_NAME[L.c] === "inny" ? "Szlak" : TN_NAME[L.c] + " szlak");
     t = t[0].toUpperCase() + t.slice(1);
@@ -610,7 +643,14 @@ function nrPaint() {
   nrSet(b, "[data-w=t]", nrClock(sec));
   nrSet(b, "[data-w=d]", `${nrKm(W ? (S ? S.m : 0) : st.m)} <i>km</i>`);
   nrSet(b, "[data-w=e]", W ? String(S ? S.D.length : 0) : P.length && P[P.length - 1][3] == null ? "–" : `${Math.round(st.up / 10) * 10} <i>m</i>`);
-  nrSet(b, "[data-a=pz]", m.pz ? wkIc(WK_IC.play) + tr("Wznów") : wkIc(WK_IC.stop) + tr("Wstrzymaj"));
+  if (W) {
+    b.querySelector(".nrp2").hidden = !!m.pz;
+    b.querySelector(".wkb [data-a=dark]").hidden = !!m.pz;
+    b.querySelector(".wkb [data-a=pz]").hidden = !m.pz;
+    b.querySelector(".wkb [data-a=end]").hidden = !m.pz;
+    nrSet(b, ".wkb [data-a=pz]", wkIc(WK_IC.play) + tr("Jadę dalej"));
+    nrSet(b, ".wkb [data-a=end]", IC.flag + tr("Zakończ dzień"));
+  } else nrSet(b, ".wkb [data-a=pz]", m.pz ? wkIc(WK_IC.play) + tr("Wznów") : wkIc(WK_IC.stop) + tr("Wstrzymaj"));
   nrSet(b, "[data-a=voice]", IC.vol + tr(NR.voice ? "Głos włączony" : "Głos"));
   b.querySelector("[data-a=voice]").setAttribute("aria-pressed", String(!!NR.voice));
   b.querySelector("[data-a=voice]").hidden = !window.speechSynthesis;
@@ -618,12 +658,7 @@ function nrPaint() {
   /* środek panelu: rozejście, świeżo zaliczony punkt albo lista */
   let x = "";
   if (W) {
-    if (S && S.runs.size)
-      x = `<div class="nrr">${[...S.runs.values()]
-        .sort((a, c) => c.n - a.n)
-        .slice(0, 12)
-        .map(z => `<span>${dot(nrRunCol(z.p.c))}${esc(psTitle(z.p))} <b>×${z.n}</b></span>`)
-        .join("")}</div>`;
+    x = nrLog(S, m);
   } else {
     if (L.signs && !m.pz)
       x = L.signs
@@ -644,7 +679,12 @@ function nrPaint() {
   }
   nrSet(b, ".nrx", x);
   nrSet(document.body, "#nrpill", `<i></i>${nrClock(sec)} · ${nrKm(W ? (S ? S.m : 0) : st.m)} km`);
-  if (NR.dark) return nrDarkPaint(sec, W ? (S ? `${S.D.length} ${tr(plur(S.D.length, "zjazd", "zjazdy", "zjazdów"))}` : "") : `${nrKm(st.m)} km`, weak);
+  if (NR.dark)
+    return nrDarkPaint(
+      W ? String(S ? S.D.length : 0) : nrClock(sec),
+      W ? tr(plur(S ? S.D.length : 0, "zjazd", "zjazdy", "zjazdów")) : `${nrKm(st.m)} km`,
+      weak
+    );
   nrLine();
   nrFollow();
 }
@@ -697,6 +737,8 @@ function nrFollow(now) {
 function nrDark(on) {
   const o = $("nrdark");
   NR.dark = on;
+  /* pod czarnym ekranem mapa nie musi się rysować */
+  $("mapwrap").style.visibility = on ? "hidden" : "";
   if (!on) {
     if (o) o.remove();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -706,6 +748,7 @@ function nrDark(on) {
   const d = document.createElement("div");
   d.id = "nrdark";
   d.innerHTML = `<div class="nrdi"><b></b><span></span><small>${tr("Przytrzymaj, żeby wrócić")}</small><i></i></div>`;
+  let peek = 0;
   document.body.append(d);
   let t = 0;
   const end = () => {
@@ -721,7 +764,10 @@ function nrDark(on) {
     stop(e);
     end();
     if (!e.isPrimary) return;
-    d.classList.add("hold");
+    d.classList.add("hold", "peek");
+    clearTimeout(peek);
+    peek = setTimeout(() => d.classList.remove("peek"), 3000);
+    nrPaint();
     t = setTimeout(() => {
       nrDark(false);
       nrDraw();
@@ -733,12 +779,9 @@ function nrDark(on) {
   if (document.documentElement.requestFullscreen && hiAndroid()) document.documentElement.requestFullscreen().catch(() => {});
   nrPaint();
 }
-function nrDarkPaint(sec, txt, weak) {
+function nrDarkPaint(big, txt, weak) {
   const d = $("nrdark");
   if (!d) return;
-  d.querySelector("b").textContent = nrClock(sec);
+  d.querySelector("b").textContent = big;
   d.querySelector("span").textContent = weak ? tr("Słaby GPS") : txt;
-  /* obraz wędruje, żeby nie wypalić ekranu */
-  const k = Math.floor(sec / 60);
-  d.firstChild.style.transform = `translate(${((k * 37) % 60) - 30}px,${((k * 53) % 160) - 80}px)`;
 }
