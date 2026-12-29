@@ -393,7 +393,7 @@ async function attachUser1(user) {
     markApply();
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
-    skdSync();
+    skdSync().then(() => trkSoon(2000));
     loadExtra().then(loadMine).then(hiRedirects);
     if (["wyjazdy", "wyjscia"].includes(show._t)) loadOutings(); // start na Planach: lista wyjść dopiero po zalogowaniu
     socStart();

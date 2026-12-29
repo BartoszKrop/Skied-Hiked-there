@@ -45,3 +45,4 @@
 - Pusta sesja bez zdarzenia `SIGNED_OUT` to brak sieci, nie wylogowanie. Wylogowanie kasuje kopię, chyba że zostały w niej niewysłane zmiany (dołączą po zalogowaniu na to samo konto).
 - `social24.sql`: `trip_preview(tid, tok)`: podgląd wyjazdu z linku zaproszenia, także bez konta: nazwa, daty, cele z bazy na dni, nicki. Bez kosztów, notatek, zakupów i wpisów własnych. Uruchomione w bazie 25.12.
 - `social25.sql`: `leave_trip(tid)`: uczestnik wychodzi z cudzego wyjazdu (zwykły UPDATE `members` odrzuca RLS). Uruchomione w bazie 26.12.
+- `ski_days` (`social27.sql`): dni na nartach zjazd po zjeździe; `tracks` (`social28.sql`): ślady nagrań i importu (`pts` spakowane, `gone` = usunięte). Obie tylko dla właściciela.

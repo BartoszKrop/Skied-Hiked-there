@@ -145,6 +145,15 @@ function hiTrace(P) {
 const hiAddPts = (day, x) => x && (HI.pts.get(day) || HI.pts.set(day, []).get(day)).push(x);
 /* po dodaniu dni: zjazdy dla dni ze śladem; old = także dla dni dodanych wcześniej (ich km i prędkość zostają). job.stop i job.back służą „Cofnij” */
 async function hiRuns(places, old, had, job = { back: [] }) {
+  HI.run = job;
+  try {
+    return await hiRuns1(places, old, had, job);
+  } finally {
+    HI.run = null;
+    trkSoon(9000);
+  }
+}
+async function hiRuns1(places, old, had, job) {
   const todo = [],
     from = Date.now();
   places

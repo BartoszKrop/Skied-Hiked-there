@@ -73,6 +73,7 @@ const SETFIND = [
   ["#sx-lang", "Język", "english deutsch italiano angielski niemiecki włoski"],
   ["#spseg", "Widok ośrodka (zima)", "skipass karnet"],
   ["#dayopen", "W czasie wyjazdu zaczynaj od planu dnia", "start plan dzień"],
+  ["#trksw", "Zapisuj ślady na koncie", "nagrania gps kopia prywatność narty wędrówka"],
   ["#sx-map", "Mapa", "interaktywna klasyczna kontury"],
   ["#auto3d", "3D włącza się samo", "góry mapa 3d automatycznie"],
   ["#uname", "Nazwa użytkownika", "nick konto login hasło"],

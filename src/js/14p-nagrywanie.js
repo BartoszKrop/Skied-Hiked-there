@@ -56,13 +56,14 @@ function nrIntro(mode) {
 ${li(IC.phone, "Ekran musi zostać włączony. „Do kieszeni” robi go czarnym i wyłącza dotyk, więc telefon może leżeć w kieszeni.")}
 ${li(IC.bolt, "GPS i ekran zużywają baterię. Na cały dzień weź powerbank.")}
 ${li(IC.cloud, "Zasięg nie jest potrzebny.")}
-${li(IC.lock, "Ślad zostaje w telefonie i nigdzie nie jest wysyłany.")}
+${li(IC.lock, "Ślad widzisz tylko Ty. Po zalogowaniu zapisuje się też na Twoim koncie, żeby nie zginął razem z telefonem. Wyłączysz to w ustawieniach.")}
 <button type="button" class="btn pri" id="nrgo" style="width:100%;margin-top:14px">${tr("Zaczynam")}</button>`
   );
   $("rtcx").onclick = closeAccount;
   $("nrgo").onclick = () => {
     try {
       localStorage.setItem("skibeen.nr1", "1");
+      localStorage.setItem("skibeen.trkinfo", "1");
     } catch (e) {}
     closeAccount();
     nrStart(mode);

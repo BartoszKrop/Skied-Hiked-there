@@ -77,6 +77,8 @@ async function nrFlush() {
 async function nrPts(id) {
   const o = nrLs(),
     L = await nrTx((m, p) => p.getAll(nrRange(id))).catch(() => []);
+  /* nagranie z innego urządzenia: punkty przychodzą z konta */
+  if (!L.length && !(o && o.m.id === id)) L.push(...[await trkLoad(id).catch(() => [])]);
   let t = -1;
   return L.flat()
     .concat(o && o.m.id === id ? o.tail : [])
@@ -84,13 +86,20 @@ async function nrPts(id) {
 }
 /* wszystkie nagrania od najnowszego; także to, którego nie udało się przenieść do IndexedDB */
 async function nrList() {
-  const L = (await nrTx(m => m.getAll()).catch(() => [])) || [],
+  const L = (await trkAll()).filter(x => x.mode !== "i"),
     o = nrLs();
   if (o && o.m.st !== "rec" && !L.some(x => x.id === o.m.id)) L.push(o.m);
   return L.sort((a, b) => b.id - a.id);
 }
-const nrMeta = m => nrTx(s => s.put(JSON.parse(JSON.stringify(m))), true);
-async function nrDel(id) {
+const nrMeta = m => (trkSoon(), nrTx(s => s.put(JSON.parse(JSON.stringify(m))), true));
+/* here = tylko na tym urządzeniu; inaczej usunięcie idzie też na konto */
+async function nrDel(id, here) {
+  if (!here && trkReg().sent[id]) {
+    const g = trkReg();
+    g.del.push(id);
+    trkPut(g);
+    trkSoon();
+  }
   const o = nrLs();
   if (o && o.m.id === id) localStorage.removeItem("skibeen.nr");
   await nrTx((m, p) => (m.delete(id), p.delete(nrRange(id)), null), true).catch(() => {});
@@ -551,7 +560,7 @@ function nrClimbs(P, E, U) {
       while (a < b - 1 && E[a + 1] < E[lo] + 5) a++;
       while (b > a + 1 && E[b - 1] > E[hi] - 5) b--;
       const t = P[b][2] - P[a][2];
-      if (E[hi] - E[lo] >= 50 && t >= 90 && nrPath(P, a, b) / t < 7)
+      if (E[hi] - E[lo] >= 50 && t >= 90 && nrPath(P, a, b) / t < 7 && rnM(P[a], P[b]) > 0.8 * (E[hi] - E[lo]))
         out.push({ a, b, o: { p: {}, len: 0 }, ds: nrPath(P, a, b), down: false, off: 0, free: true });
     },
     taken = i => U.some(u => i > u.a && i <= u.b);

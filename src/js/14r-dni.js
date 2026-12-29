@@ -39,9 +39,15 @@ const skdRaw = () => {
   }),
   skdHm = t => new Date(t * 1000).toTimeString().slice(0, 5),
   skdNum = (x, d = 1) => x.toFixed(d).replace(".", LANG === "en" ? "." : ",");
+/* dzień trwa od pierwszego wjazdu albo zjazdu do ostatniego: dojazd i zapomniane „Zakończ” się nie liczą (sekundy śladu) */
+function skdSpan(o) {
+  const L = [...o.D.map(d => [d.t0, d.t1]), ...o.U.map(u => [o.P[u.a][2], o.P[u.b][2]])];
+  return L.length ? [Math.min(...L.map(x => x[0])), Math.max(...L.map(x => x[1]))] : [o.P[0][2], o.P[o.P.length - 1][2]];
+}
 /* policzone nagranie → wiersz dnia; czasy w sekundach od epoki */
 function skdFromDay(m, o, place, day) {
   const t0 = Math.round(m.t0 / 1000),
+    span = skdSpan(o),
     r1 = x => Math.round(x * 10) / 10,
     runs = o.D.map(d => ({
       s: t0 + Math.round(d.t0),
@@ -61,11 +67,14 @@ function skdFromDay(m, o, place, day) {
     place,
     day,
     src: m.src || "nr",
-    t0,
-    t1: t0 + Math.round(o.P[o.P.length - 1][2]),
+    t0: t0 + Math.round(span[0]),
+    t1: t0 + Math.round(span[1]),
     lifts: o.U.filter(u => !u.down).length,
     runs,
-    breaks: nrBreaks(o.P, o.U, m).map(b => ({ a: t0 + Math.round(b.a), b: t0 + Math.round(b.b), hand: b.hand ? 1 : 0 })),
+    breaks: nrBreaks(o.P, o.U, m)
+      .map(b => ({ a: Math.max(b.a, span[0]), b: Math.min(b.b, span[1]), hand: b.hand ? 1 : 0 }))
+      .filter(b => b.b - b.a >= (b.hand ? 1 : NR_BREAK)) // postój po ostatnim zjeździe to już nie przerwa
+      .map(b => ({ ...b, a: t0 + Math.round(b.a), b: t0 + Math.round(b.b) })),
     recs: m.id ? [{ i: m.id, t: m.t0 }] : []
   };
 }
@@ -98,7 +107,7 @@ function skdSave(row) {
 }
 /* ślad z importu zostaje w telefonie obok nagrań (bez wpisu w „Moje nagrania”), żeby dzień miał mapę */
 const skdTrace = (t0, P) =>
-  nrTx((m, p) => (p.delete(nrRange(t0)), p.put(P, [t0, 0]), null), true).then(
+  nrTx((m, p) => (p.delete(nrRange(t0)), p.put(P, [t0, 0]), m.put({ id: t0, mode: "i", t0, seen: P[P.length - 1][2], st: "ok" }), null), true).then(
     () => ({ i: t0, t: t0 }),
     () => null
   );
@@ -116,6 +125,28 @@ function skdRestore(place, day, old) {
   L[i] = old ? { ...old, up: 1 } : { ...L[i], del: 1, up: 1 };
   skdPut(L);
   skdSync();
+}
+/* dzień przeniesiony w edycji importu albo ośrodek połączony z innym: zapis idzie za wizytą */
+function skdHeal(uid) {
+  const L = skdRaw(),
+    busy = new Set(L.filter(x => !x.del).map(x => x.place + "|" + x.day));
+  let n = 0;
+  L.slice().forEach(x => {
+    if (x.del || (x.own && x.own !== uid) || skdLive(x)) return;
+    let to = x.place;
+    for (let i = 0; i < 9 && MERGED[to]; i++) to = MERGED[to].to;
+    if (to === x.place || !skdLive({ ...x, place: to })) {
+      const W = Object.keys(wVisits).filter(id => (wVisits[id].stays || []).some(s => (s.dl || []).some(d => d.t === x.day)));
+      to = W.length === 1 ? W[0] : x.place;
+    }
+    if (to === x.place || busy.has(to + "|" + x.day)) return;
+    const { hid, ...y } = x;
+    L.push({ ...y, place: to, up: 1 });
+    busy.add(to + "|" + x.day);
+    x.del = x.up = 1;
+    n++;
+  });
+  if (n) skdPut(L);
 }
 /* wysyła niewysłane i raz na sesję pobiera z konta; bez tabeli albo sieci wszystko zostaje w telefonie */
 async function skdSync() {
@@ -152,6 +183,7 @@ async function skdSync() {
       skdPut(L);
       SKD.pulled = uid;
     }
+    skdHeal(uid);
     /* dzień bez wizyty od 60 dni: usuwamy go też z konta */
     if (Object.keys(wVisits).length) {
       const L = skdRaw(),
@@ -428,13 +460,15 @@ async function skdOpen(id, day) {
   const r = skdDay(id, day),
     p = byIdW[id];
   if (!r) return;
-  const all = await nrList().catch(() => []),
+  const all = await trkAll().catch(() => []),
+    ids = new Map([...skdRecs(r).map(q => [q.i, q.t]), ...trkOfDay(r, all).map(m => [m.id, m.t0])]),
     TR = [];
-  for (const q of skdRecs(r)) {
-    const P = await nrPts(q.i).catch(() => []),
-      m = all.find(x => x.id === q.i);
-    if (P.length > 1) TR.push({ t0: Math.round((m ? m.t0 : q.t) / 1000), P });
+  for (const [i, t] of ids) {
+    const P = await nrPts(i).catch(() => []);
+    if (P.length > 1) TR.push({ t0: Math.round(t / 1000), P });
   }
+  /* nagranie tego dnia: film i GPX */
+  const rec = all.find(m => m.mode === "w" && ids.has(m.id));
   const F = p ? await psNear(p).catch(() => []) : [],
     by = new Map();
   F.forEach(f => {
@@ -463,7 +497,9 @@ async function skdOpen(id, day) {
           ? `<div class="skbrk"><span>${tr("Przerwa")}</span>${skdHm(q.b.a)}–${skdHm(q.b.b)}</div>`
           : `<button type="button" class="skrun" data-run="${q.i}"><em>${q.i + 1}</em><span>${skdNo(of(q.x))}<b>${esc(name(q.x))}</b></span><u>${skdNum(q.x.m / 1000)}</u><u>${Math.round(q.x.v)}</u><u>${skdMs(q.x.d)}</u></button>`
       )
-      .join("")}</div><div class="nrb"><button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div>`
+      .join(
+        ""
+      )}</div><div class="nrb">${rec ? `<button type="button" id="skfilm">${wkIc(WK_IC.play)}${tr("Film i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div>`
   );
   $("rtcx").onclick = closeAccount;
   const view = $("skview"),
@@ -487,6 +523,7 @@ async function skdOpen(id, day) {
     else return;
     draw();
   });
+  if (rec) $("skfilm").onclick = () => nrSum(rec.id);
   $("skdel").onclick = () => {
     const old = skdRaw().find(x => x.place === id && x.day === day && !x.del && (!x.own || x.own === skdOwn())),
       again = () => curId === id && renderSheet();

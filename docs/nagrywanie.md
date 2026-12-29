@@ -37,13 +37,22 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 6. **Zapis**: dzień w wizycie ośrodka (`stays`): do dnia z importu dodaje km, do wizyty wpisanej ręcznie dodaje dzień i km (bez drugiego dnia, gdy dziś był już dopisany). Liczba zjazdów na trasach: `visits[id].rz = { "RRRR-MM-DD": { klucz trasy: ile } }`, widoczna na karcie ośrodka jako suma.
 
 ## Dni zjazd po zjeździe (`14r-dni.js`)
-- Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Wysyłka: po zapisie, po zalogowaniu przy starcie, po powrocie internetu i do aplikacji. Ślady (`recs`) są tylko w telefonie: nagrania i import w tym samym magazynie IndexedDB, import bez wpisu w „Moje nagrania”.
+- Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Wysyłka: po zapisie, po zalogowaniu przy starcie, po powrocie internetu i do aplikacji. Ślady (`recs`) nagrań i importu leżą w jednym magazynie IndexedDB (import: `mode: "i"`, poza „Moje nagrania”); na innym urządzeniu dzień znajduje je po czasie (`trkOfDay`).
 - Dzień żyje razem z wizytą (`skdLive`: ten sam dzień w `dl` albo miesiąc wizyty). Usunięta wizyta go chowa, „Cofnij” oddaje, po 60 dniach znika też z konta. „Usuń zapis dnia” w zapisie dnia.
 - Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia: Wykres / Mapa, „Powiększ” (jeden zjazd z wykresem prędkości), zjazdy i przerwy. Mapa (`skdMap`) to SVG z tras i wyciągów aplikacji, bez internetu; bez śladu zaznacza trasy, którymi jechałeś. Na dole Statów „Analiza jazdy”.
 - Import (`hiRuns` w `10h`): GPX, trasy z export.zip (czytane po jednej przy liczeniu) i `MapRoutes` z .db → `nrDay` → te same wiersze (`src: gpx`). Kilka plików dnia się dokłada, ten sam czas się pomija, własne nagranie ma pierwszeństwo. „Cofnij” zatrzymuje liczenie i oddaje stare dni (`hiRunsBack`).
 - Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
+- Dzień trwa od pierwszego wjazdu do ostatniego zjazdu (`skdSpan`): dojazd i zapomniane „Zakończ” się nie liczą.
+- Dzień przeniesiony do innego ośrodka (edycja importu, połączone ośrodki): zapis idzie za wizytą (`skdHeal`).
 - Postoje (`nrStays`: ≥2 min w promieniu 50 m) nie wliczają się do czasu zjazdu. Przerwy (`nrBreaks`): ręczna i sama (≥5 min); do 15 min przed wjazdem to kolejka, na wyciągu to stojący wyciąg.
 - Ręczna przerwa: co 60 s i po każdym powrocie do aplikacji jeden odczyt, ruch >150 m ją kończy. Przy zgaszonym ekranie strona nie działa, więc tego, co przejechane przed powrotem, nie ma.
+
+## Ślady na koncie (`14s-slady-konto.js`, tabela `tracks`, `social28.sql`)
+- Zakończone nagrania i ślady dni z importu wysyłają się same (`trkSync`: po zmianie, starcie, powrocie internetu i do aplikacji). Punkty spakowane bez strat, ok. 20 KB na dzień. Zmiana opisu nie wysyła punktów ponownie.
+- Inne urządzenie dostaje najpierw same opisy (`far`), punkty dopiero przy otwarciu (`trkLoad`) i wtedy zostają na nim.
+- Usunięcie zostawia na koncie pusty wpis `gone`, żeby inne urządzenia też usunęły. Ślady importu bez dnia sprząta `trkSweep`.
+- Kto miał nagrania wcześniej, dostaje jedno pytanie (`trkAsk`), bo obiecywaliśmy, że ślad nie opuszcza telefonu. Wyłącznik w ustawieniach („Zapisuj ślady na koncie”) usuwa je z konta.
+- Bez tabeli albo sieci nic się nie zmienia: ślady są w telefonie i tak mówi ekran (`trkLive`).
 
 ## Awarie
 | Co się stało | Zachowanie |
@@ -65,9 +74,9 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 | „Jestem na trasie” w tym samym czasie | działa razem; o punkty nie pyta, bo odhacza je nagranie |
 
 ## Dane i prywatność
-Ślad leży tylko w telefonie. Na konto idą punkty z datą albo dzień z km i liczbą zjazdów. Safari bez dodania do ekranu początkowego może skasować ślady po 7 dniach bez otwierania strony, więc podsumowanie to mówi. GPX to pełny ślad: zawiera miejsce startu.
+Ślad leży w telefonie, a po zalogowaniu też na koncie (niżej). Safari bez dodania do ekranu początkowego może skasować ślady po 7 dniach bez otwierania strony, więc podsumowanie to mówi. GPX to pełny ślad: zawiera miejsce startu.
 
 ## Czego nie ma
 - Nagrywania przy zablokowanym ekranie i powiadomień na nim: strona tego nie może, potrzebna aplikacja ze sklepu.
 - „Wyślij do Stravy”: `nawigacja.md`. GPX, którego potrzebuje, już jest (`nrGpx`).
-- Śladu na koncie i u znajomych.
+- Śladu u znajomych.

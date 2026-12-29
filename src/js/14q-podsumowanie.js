@@ -198,7 +198,7 @@ function nrBody(m, o, map) {
   if (o.miss) notes.push(note(IC.cloud, tr("Brakuje danych z tej okolicy, bo nie ma zasięgu. Ślad jest zapisany."), "re", "Policz jeszcze raz"));
   if (o.gaps) notes.push(note(IC.warn, `${tr("Przerwy w nagraniu:")} ${o.gaps}${o.gapM ? `, ${tr("uzupełnione po szlaku:")} ${nrKm(o.gapM)} km` : ""}`));
   if (o.cut) notes.push(note(IC.plane, tr("Dojazd samochodem jest odcięty."), "cut", "Przywróć"));
-  if (isIOS() && !isStandalone())
+  if (isIOS() && !isStandalone() && !trkLive())
     notes.push(note(IC.phone, tr("Safari może skasować ślad po 7 dniach bez otwierania strony. Dodaj aplikację do ekranu początkowego albo zapisz GPX.")));
   let h = "";
   if (W) {
@@ -206,7 +206,7 @@ function nrBody(m, o, map) {
       K = Object.keys(o.count).sort((a, b) => o.count[b] - o.count[a] || a.localeCompare(b)),
       gap = o.D.filter(d => d.gap && !d.runs.length).length;
     h = `<div class="rtnum">${num(o.D.length, "", plur(o.D.length, "zjazd", "zjazdy", "zjazdów"))}${num(nrKm(o.m), "km", "w dół")}${num(Math.round(o.vm), "km/h", "najszybciej")}</div>
-<p class="nrsub">${[o.E && `↓ ${Math.round(o.drop / 10) * 10} m`, o.U.filter(u => !u.down).length && `${tr("Wyciągi:")} ${o.U.filter(u => !u.down).length}`, `${tr("Czas:")} ${nrMin(Math.round(o.sec / 60))}`, gap && `${tr("w przerwach:")} ${gap}`].filter(Boolean).join(" · ")}</p>
+<p class="nrsub">${[o.E && `↓ ${Math.round(o.drop / 10) * 10} m`, o.U.filter(u => !u.down).length && `${tr("Wyciągi:")} ${o.U.filter(u => !u.down).length}`, `${tr("Czas:")} ${nrMin(Math.round((skdSpan(o)[1] - skdSpan(o)[0]) / 60))}`, gap && `${tr("w przerwach:")} ${gap}`].filter(Boolean).join(" · ")}</p>
 ${notes.join("")}
 ${
   o.near.length
@@ -247,9 +247,11 @@ ${
     : `<p class="small">${tr("Nie było po drodze punktów z bazy.")}</p>`
 }`;
   }
+  /* zapisany dzień na nartach, do którego należy to nagranie */
+  const dayOf = () => skdAll().find(x => x.day === nrDay0(m) && trkOfDay(x, [m]).length);
   const canBack = !saved && !NR.on && Date.now() - (m.t0 + (m.seen || 0) * 1000) < NR_BACK;
   $("nrbody").innerHTML =
-    `${h}<div class="rtvbtns nract">${saved ? `<span class="meok">${IC.check}${tr("Zapisane")}</span>` : `<button type="button" class="btn pri" data-n="save">${tr("Zapisz")}</button>`}<button type="button" class="btn${saved ? " pri" : ""}" data-n="film">${wkIc(WK_IC.play)}${tr("Film")}</button><button type="button" class="btn" data-n="gpx">${IC.dl}GPX</button></div>
+    `${h}<div class="rtvbtns nract">${saved ? (W && dayOf() ? `<button type="button" class="btn pri" data-n="day">${tr("Zobacz dzień")}</button>` : `<span class="meok">${IC.check}${tr("Zapisane")}</span>`) : `<button type="button" class="btn pri" data-n="save">${tr("Zapisz")}</button>`}<button type="button" class="btn${saved && !(W && dayOf()) ? " pri" : ""}" data-n="film">${wkIc(WK_IC.play)}${tr("Film")}</button><button type="button" class="btn" data-n="gpx">${IC.dl}GPX</button></div>
 <div class="rtlinks nrlinks">${canBack ? `<button type="button" data-n="back">${tr("Wróć do nagrywania")}</button>` : ""}${saved ? "" : `<button type="button" data-n="mode">${tr(W ? "To była wędrówka" : "To był dzień na nartach")}</button>`}<button type="button" data-n="del">${tr("Usuń nagranie")}</button></div>`;
   $("nrbody").onclick = async e => {
     const f = e.target.closest("[data-f]"),
@@ -288,6 +290,7 @@ ${
       await nrMeta(m).catch(() => {});
       nrSum(m.id);
     } else if (n === "back") nrBack(m.id);
+    else if (n === "day") skdOpen(dayOf().place, nrDay0(m));
     else if (n === "gpx") nrGpxGo(m);
     else if (n === "film") nrFilm(m, o, map, {});
     else if (n === "save") nrSave(m, o, again);
@@ -432,15 +435,16 @@ function nrRunsHtml(id) {
 }
 /* ---------- lista ---------- */
 async function nrMine() {
-  const L = await nrList();
+  const L = await nrList(),
+    sent = trkLive() ? trkReg().sent : {};
   rtFrame(
     tr("Moje nagrania"),
-    tr("Ślady są tylko w tym telefonie"),
+    tr(trkLive() ? "Ślady są na Twoim koncie, widzisz je tylko Ty" : "Ślady są tylko w tym telefonie"),
     L.length
       ? `<div class="nrlist">${L.map(m => {
           const s = m.sum,
             W = m.mode === "w";
-          return `<button type="button" class="nrit" data-id="${m.id}">${W ? IC.skis : IC.boot}<span><b>${esc(m.name || tr(W ? "Dzień na nartach" : "Wędrówka"))}</b><small>${esc(nrDate(m.t0))}${s ? ` · ${nrKm(s.m)} km${W ? ` · ${s.n} ${tr(plur(s.n, "zjazd", "zjazdy", "zjazdów"))}` : ` · ${nrMin(Math.round(s.sec / 60))}`}` : ""}</small></span>${m.st === "ok" ? "" : `<em>${tr("do zapisania")}</em>`}</button>`;
+          return `<button type="button" class="nrit" data-id="${m.id}">${W ? IC.skis : IC.boot}<span><b>${esc(m.name || tr(W ? "Dzień na nartach" : "Wędrówka"))}</b><small>${esc(nrDate(m.t0))}${s ? ` · ${nrKm(s.m)} km${W ? ` · ${s.n} ${tr(plur(s.n, "zjazd", "zjazdy", "zjazdów"))}` : ` · ${nrMin(Math.round(s.sec / 60))}`}` : ""}</small></span>${m.st === "ok" ? "" : `<em>${tr("do zapisania")}</em>`}${sent[m.id] ? `<i class="nrcl" title="${tr("Na koncie")}">${IC.cloud}</i>` : ""}</button>`;
         }).join("")}</div>`
       : `<p class="small">${tr("Nie masz jeszcze nagrań. Zacznij na mapie: „Gdzie jestem”, a potem „Idę” albo „Jeżdżę”.")}</p>`
   );

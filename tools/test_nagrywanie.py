@@ -118,6 +118,42 @@ with sync_playwright() as p:
       delete wVisits.x; localStorage.removeItem("skibeen.skid"); [store.sb, store.uid, SY.att] = was; SKD.pulled = ""; return o;
     }""")
     check("dzień na nartach na koncie", all(acc.values()), acc)
+    # 1e. ślady na koncie: pakowanie bez strat, wysyłka, drugie urządzenie, usuwanie, wyłącznik
+    trk = pg.evaluate("""async () => {
+      const r = WINTER.R.find(r => /Szczyrk/.test(r.n)), { T } = await SIM.piste(r), L = SIM.loops(T), o = {},
+        P = SIM.day(Array.from({ length: 12 }, (_, i) => L[i % L.length]), { noise: 2 }).R.S.P.map(q => { const z = q.slice(); z[0] = +z[0].toFixed(6); z[1] = +z[1].toFixed(6); z[2] = +z[2].toFixed(1); z[3] = +z[3].toFixed(1); return z; });
+      P[40][3] = null; P[60][5] = 2;
+      const s = await trkPack(P), B = await trkUnpack(s), eq = (a, b) => a.length === b.length && a.every((q, i) => q.every((v, k) => (v === null ? b[i][k] === null : Math.abs(v - (b[i][k] || 0)) < (k < 2 ? 2e-6 : 0.11))));
+      o.bez_strat = eq(P, B); o.maly = s.length < 60000; const kB = Math.round(s.length / 1024);
+      const DB = new Map(), was = [store.sb, store.uid, SY.att], w = ms => new Promise(k => setTimeout(k, ms)); let bez = false;
+      const q = (op, v) => { const f = {}, z = { eq: (k, x) => ((f[k] = x), z), maybeSingle: () => ((z.one = 1), z), then: (ok, no) => Promise.resolve().then(() => {
+        if (bez) return { data: null, error: { code: "42P01" } };
+        const J = x => JSON.parse(JSON.stringify(x)), hit = [...DB.values()].filter(x => f.id === undefined || x.id === f.id);
+        if (op === "up") DB.set(v.id, { gone: false, ...DB.get(v.id), ...J(v) }); if (op === "set") hit.forEach(x => Object.assign(x, J(v))); if (op === "del") hit.forEach(x => DB.delete(x.id));
+        return { data: op === "sel" ? (z.one ? J(hit[0] || null) : J(hit)) : null, error: null }; }).then(ok, no) }; return z; };
+      store.sb = { from: t => (t === "tracks" ? { select: () => q("sel"), upsert: v => q("up", v), update: v => q("set", v), delete: () => q("del") } : { select: () => q("none"), upsert: () => q("none"), delete: () => q("none") }) };
+      store.uid = "u1"; SY.att = true; TRK.list = ""; localStorage.setItem("skibeen.trkinfo", "1"); localStorage.removeItem("skibeen.trkoff");
+      const id = 1767000000000, m = { id, mode: "w", t0: id, seen: P.at(-1)[2], st: "ok", hits: [], off: [], name: "Test" },
+        czysc = async () => { await nrTx((a, b) => (a.clear(), b.clear(), null), true); localStorage.removeItem("skibeen.trk"); TRK.list = ""; };
+      await czysc(); await nrTx((a, b) => (a.put(m), b.put(P, [id, 0]), null), true);
+      bez = true; await trkSync(); o.bez_tabeli_nic = !DB.size && !trkLive() && (await nrList()).length === 1; bez = false;
+      await trkSync(); o.wyslany = DB.size === 1 && !!DB.get(id).pts && trkLive();
+      const p0 = DB.get(id).pts; m.name = "Nowa"; await nrMeta({ ...m, own: "u1" }); await trkSync(); o.sam_opis = DB.get(id).meta.name === "Nowa" && DB.get(id).pts === p0;
+      await czysc(); await trkSync(); const L2 = await nrList(); o.drugie_urzadzenie = L2.length === 1 && L2[0].far === 1 && L2[0].name === "Nowa";
+      o.punkty_z_konta = eq(P, await nrPts(id)) && !(await nrList())[0].far && eq(P, await nrPts(id));
+      store.uid = "u2"; o.inne_konto = !(await nrList()).length; store.uid = "u1";
+      await nrDel(id); await trkSync(); o.usuniety = DB.get(id).gone && DB.get(id).pts === null; await nrTx((a, b) => (a.put({ ...m, own: "u1" }), b.put(P, [id, 0]), null), true); trkPut({ uid: "u1", sent: { [id]: trkSig(m) }, del: [] }); TRK.list = ""; await trkSync(); o.usuniety_wszedzie = !(await nrList()).length;
+      wVisits.x = { stays: [{ y: "2026", m: "1" }] }; SKD.pulled = "u1"; const t0 = Math.round(id / 1000), day = "2026-01-05";
+      await skdTrace(id, P); skdPut([{ place: "x", day, src: "gpx", t0, t1: t0 + 9000, lifts: 1, runs: [], breaks: [], recs: [{ i: id, t: id }], own: "u1", up: 0 }]);
+      await trkSync(); o.import_poza_lista = DB.get(id).kind === "i" && !!DB.get(id).pts && !(await nrList()).length; skdPut([]); await trkSync(); await trkSync(); o.import_sprzatniety = DB.get(id).gone;
+      delete wVisits.x; await czysc(); clearTimeout(TRK.t); localStorage.removeItem("skibeen.skid"); [store.sb, store.uid, SY.att] = was; SKD.pulled = TRK.list = ""; return [o, kB];
+    }""")
+    check("ślady na koncie", all(trk[0].values()), trk)
+    span = pg.evaluate("""async () => { const r = WINTER.R.find(r => /Szczyrk/.test(r.n)), { T } = await SIM.piste(r), L = SIM.loops(T), P = SIM.day([L[0], L[0]], { noise: 2 }).R.S.P, z = P.at(-1), t = z[2];
+      P.push([z[0], z[1], t + 7200, z[3], 8]); const E = nrGpsEle(P), S = nrSki(P, E, T), row = skdFromDay({ id: 1, t0: 1767e9 }, { P, E, U: S.U, D: S.D }, "x", "2026-01-01");
+      const Q = []; for (let i = 0; i < 60; i++) Q.push([19 + SIM.g(8) / 72000, 49.6 + SIM.g(8) / 110540, i * 20, 800 + i * 2, 8]);
+      return { koniec: row.t1 - row.t0 < t + 5 && !row.breaks.length, dryf: nrClimbs(Q, Q.map(q => q[3]), []).length === 0 }; }""")
+    check("zapomniane „Zakończ” i dryf wysokości", all(span.values()), span)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };
