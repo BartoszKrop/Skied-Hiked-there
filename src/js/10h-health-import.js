@@ -115,45 +115,8 @@ function hiPick(c) {
 }
 
 /* pliki GPX (Android: Ski Tracks, Slopes, zegarek, Strava): jeden plik = jeden trening; liczone są tylko odcinki w dół (bez wyciągów) */
-/* ślad dnia z GPX w tym samym kształcie co nagranie, żeby nrDay policzył zjazdy; na dzień zostaje najdłuższy plik */
-function hiTrace(P) {
-  const Q = [];
-  let z = null;
-  P.forEach(p => {
-    const q = [p.lo, p.la, Math.round((p.t - P[0].t) / 100) / 10, p.el, 8];
-    if (z && q[2] - z[2] < 25 && rnM(z, q) < 8) return;
-    if (z && q[2] - z[2] > NR_GAP && rnM(z, q) > 40) q[5] = 1;
-    Q.push((z = q));
-  });
-  const day = isoDay(new Date(P[0].t)),
-    had = (HI.pts = HI.pts || new Map()).get(day);
-  if (Q.length > 20 && (!had || had.P.length < Q.length)) HI.pts.set(day, { t0: P[0].t, P: Q });
-}
-/* po dodaniu dni: zjazdy dla dni ze śladem; old = także dla dni dodanych wcześniej (ich km i prędkość zostają) */
-async function hiRuns(places, old, had) {
-  const todo = [];
-  places
-    .filter(p => p.on)
-    .forEach(p => p.visits.forEach(v => v.dl.forEach(x => HI.pts && HI.pts.has(x.t) && (old || !had.has(p.id + "|" + x.t)) && todo.push([p.id, x.t]))));
-  let n = 0;
-  for (const [i, [id, day]] of todo.entries()) {
-    const g = HI.pts.get(day),
-      r = byIdW[id];
-    toast(`${tr("Liczę zjazdy…")} ${i + 1}/${todo.length}`);
-    try {
-      const o = await nrDay(g.P),
-        near = nrResorts(g.P, o);
-      /* dwa ośrodki jednego dnia: ślad należy tylko do tego, przy którym leży */
-      if (!o.D.length || (near.length && !near.some(q => q.r === r))) continue;
-      skdSave(skdFromDay({ id: null, src: "gpx", t0: g.t0 }, o, id, day));
-      n++;
-    } catch (e) {
-      console.warn("zjazdy z importu:", e);
-    }
-  }
-  if (todo.length) toast(`${tr("Zjazdy policzone dla dni:")} ${n}`);
-}
-function hiGpxWorkout(text, file) {
+/* punkty z pliku GPX: [{la, lo, t, el}] po czasie */
+function hiGpxPts(text) {
   const P = [];
   for (const m of String(text).matchAll(/<trkpt\s([^>]*?)(\/>|>([\s\S]*?)<\/trkpt>)/g)) {
     const a = hiAttrs("<p " + m[1] + ">"),
@@ -164,8 +127,81 @@ function hiGpxWorkout(text, file) {
       el = hiNum((body.match(/<ele>([^<]+)<\/ele>/) || [])[1]);
     if (la != null && lo != null && isFinite(t)) P.push({ la, lo, t, el });
   }
+  return P.sort((a, b) => a.t - b.t);
+}
+/* ślad w tym samym kształcie co nagranie, żeby nrDay policzył zjazdy */
+function hiTrace(P) {
+  const Q = [];
+  let z = null;
+  P.forEach(p => {
+    const q = [p.lo, p.la, Math.round((p.t - P[0].t) / 100) / 10, p.el ?? null, 8];
+    if (z && (q[2] <= z[2] || (q[2] - z[2] < 25 && rnM(z, q) < 8))) return;
+    if (z && q[2] - z[2] > NR_GAP && rnM(z, q) > 40) q[5] = 1;
+    Q.push((z = q));
+  });
+  return Q.length > 20 ? { t0: P[0].t, P: Q } : null;
+}
+/* ślady dnia z importu: gotowe (GPX, .db) albo czytane dopiero przy liczeniu (export.zip) */
+const hiAddPts = (day, x) => x && (HI.pts.get(day) || HI.pts.set(day, []).get(day)).push(x);
+/* po dodaniu dni: zjazdy dla dni ze śladem; old = także dla dni dodanych wcześniej (ich km i prędkość zostają). job.stop i job.back służą „Cofnij” */
+async function hiRuns(places, old, had, job = { back: [] }) {
+  const todo = [],
+    from = Date.now();
+  places
+    .filter(p => p.on)
+    .forEach(p => p.visits.forEach(v => v.dl.forEach(x => HI.pts && HI.pts.has(x.t) && (old || !had.has(p.id + "|" + x.t)) && todo.push([p.id, x.t]))));
+  let n = 0;
+  const pts = HI.pts;
+  for (const [i, [id, day]] of todo.entries()) {
+    /* pierwsze sekundy należą do paska z „Cofnij” */
+    if (i % 5 === 0 && Date.now() - from > 7000) toast(`${tr("Liczę zjazdy…")} ${i + 1}/${todo.length}`);
+    const G = [];
+    for (const x of pts.get(day)) {
+      try {
+        const g = x.load ? await x.load() : x;
+        if (g) G.push(g);
+      } catch (e) {}
+    }
+    const end = g => g.t0 + g.P[g.P.length - 1][2] * 1000,
+      over = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0) > 0.5 * Math.min(a1 - a0, b1 - b0),
+      was = skdRaw().find(r => r.place === id && r.day === day && !r.del && (!r.own || r.own === skdOwn())),
+      done = was && was.src === "nr" ? [[was.t0 * 1000, was.t1 * 1000]] : []; // własne nagranie ma pierwszeństwo przed plikiem
+    let hit = false;
+    /* kilka plików jednego dnia: każdy dokłada swój kawałek, a drugi zapis tego samego czasu pomijamy */
+    for (const g of G.sort((a, b) => end(b) - b.t0 - (end(a) - a.t0))) {
+      if (job.stop) return;
+      if (done.some(([a, b]) => over(a, b, g.t0, end(g)))) continue;
+      done.push([g.t0, end(g)]);
+      try {
+        const o = await nrDay(g.P),
+          near = nrResorts(g.P, o);
+        /* dwa ośrodki jednego dnia: ślad należy tylko do tego, przy którym leży */
+        if (!o.D.length || (near.length && !near.some(q => q.r.id === id))) continue;
+        const row = skdFromDay({ id: null, src: "gpx", t0: g.t0 }, o, id, day),
+          rec = await skdTrace(g.t0, g.P);
+        if (job.stop) return;
+        if (rec) row.recs = [rec];
+        const prev = skdSave(row);
+        if (!hit) job.back.push([id, day, prev]);
+        hit = true;
+      } catch (e) {
+        console.warn("zjazdy z importu:", e);
+      }
+    }
+    if (hit) n++;
+  }
+  if (!todo.length) return;
+  setTimeout(() => !job.stop && toast(`${tr("Zjazdy policzone dla dni:")} ${n}`), Math.max(0, 7000 - (Date.now() - from)));
+  if (curId && MODE === "w") renderSheet();
+}
+/* „Cofnij” po imporcie: zatrzymuje liczenie i oddaje dni takie, jakie były */
+function hiRunsBack(job) {
+  job.stop = true;
+  job.back.reverse().forEach(([id, day, prev]) => skdRestore(id, day, prev));
+}
+function hiGpxWorkout(text, file) {
+  const P = hiGpxPts(text);
   if (P.length < 2) return null;
-  P.sort((a, b) => a.t - b.t);
   const dist = (a, b) => {
     const r = Math.PI / 180,
       x = (b.lo - a.lo) * r * Math.cos(((a.la + b.la) * r) / 2),
@@ -187,7 +223,7 @@ function hiGpxWorkout(text, file) {
     }
     i = j;
   }
-  hiTrace(P);
+  hiAddPts(isoDay(new Date(P[0].t)), hiTrace(P));
   const t0 = new Date(P[0].t),
     p2 = n => String(n).padStart(2, "0");
   return {
@@ -732,12 +768,20 @@ function hiRange(v) {
 const hiSumTxt = v => `${v.d} ${plur(v.d, "dzień", "dni", "dni")} · ${hiF(v.km)} km${v.vm ? " · max " + hiF(v.vm) + " km/h" : ""}`;
 function hiDays(v) {
   return v.dl
-    .map(
-      x =>
-        `<div class="hid"><span>${hiDm(x.t)}.${x.t.slice(0, 4)}${HI.pts && HI.pts.size ? ` <small>${tr(HI.pts.has(x.t) ? "ze zjazdami" : "same sumy")}</small>` : ""}</span><span>${hiF(x.km)} km${x.vm ? " · max " + hiF(x.vm) + " km/h" : ""}</span></div>`
-    )
+    .map(x => `<div class="hid"><span>${hiDm(x.t)}.${x.t.slice(0, 4)}</span><span>${hiF(x.km)} km${x.vm ? " · max " + hiF(x.vm) + " km/h" : ""}</span></div>`)
     .join("");
 }
+/* dni w podglądzie importu: ta sama cienka linijka co w karcie ośrodka, na końcu czy będą zjazdy */
+const hiImpDays = v =>
+    v.dl
+      .slice()
+      .reverse()
+      .map(x => {
+        const on = HI.pts && HI.pts.has(x.t);
+        return `<div class="skdn imp"><b>${hiDm(x.t)}.${x.t.slice(2, 4)}</b><em class="${on ? "on" : ""}">${tr(on ? "zjazdy" : "same sumy")}</em><b>${skdNum(x.km)} km</b><b>${x.vm ? Math.round(x.vm) + " km/h" : ""}</b><i></i></div>`;
+      })
+      .join(""),
+  hiHave = (id, t) => ((wVisits[id] || {}).stays || []).some(s => (s.dl || []).some(x => x.t === t));
 /* rozwijane podsumowanie wizyty pod wierszem wizyty w karcie ośrodka (11-sheet.js) */
 const hiOwn = st => ({
   d: +st.d > 0 ? +st.d : st.dl.length,
@@ -791,9 +835,9 @@ function openHealthImport() {
   };
 }
 async function hiRun(files) {
-  HI.pts = new Map();
   if (HI.busy) return;
   HI.busy = true;
+  HI.pts = new Map();
   const st = $("histat"),
     say = t => {
       if (st) st.textContent = t;
@@ -857,6 +901,9 @@ async function hiRun(files) {
         health || gpx.size || pts.size
           ? async path => (pts.has(path) ? dbPt(pts.get(path)) : gpx.has(path) ? gpx.get(path)() : health ? health(path) : "")
           : null;
+    /* export.zip: trasy treningów leżą w osobnych plikach, czytamy je po jednym dopiero przy liczeniu zjazdów */
+    if (health)
+      work.forEach(w => w.route && !gpx.has(w.route) && !pts.has(w.route) && hiAddPts(w.date, { load: async () => hiTrace(hiGpxPts(await health(w.route))) }));
     const raw = work.length,
       list = hiDedup(work);
     if (!list.length) {
@@ -983,8 +1030,14 @@ function hiRender() {
     };
   const on = places.filter(p => p.on),
     tv = on.reduce((a, p) => a + p.visits.length, 0),
-    td = on.reduce((a, p) => a + p.days.size, 0);
+    td = on.reduce((a, p) => a + p.days.size, 0),
+    days = on.flatMap(p => [...p.days.keys()].map(t => [p.id, t])),
+    full = days.filter(([, t]) => HI.pts && HI.pts.has(t)),
+    olds = full.filter(([id, t]) => hiHave(id, t)).length;
   box.innerHTML =
+    (td
+      ? `<div class="hitop"><b>${td} ${tr(plur(td, "dzień", "dni", "dni"))}</b><span>${tr("ze zjazdami:")} ${full.length}, ${tr("same sumy:")} ${td - full.length}</span></div>`
+      : "") +
     hiConflicts() +
     (ask.length
       ? `<div class="sect"><div class="sh"><b>Gdzie to było?</b></div><div class="small">Wybraliśmy już to, co najbardziej pasuje. Jeśli nie wiesz, zostaw bez zmian i naciśnij „Dodaj do mapy” na dole.</div>${ask.map(askRow).join("")}</div>`
@@ -1000,14 +1053,14 @@ function hiRender() {
             .reverse()
             .map(
               v =>
-                `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiDays(v)}</div></div>`
+                `<div class="hidet"><button type="button" class="hisum" onclick="this.parentNode.classList.toggle('open')">${hiRange(v)} · ${hiSumTxt(v)} <span class="hic">▾</span></button><div class="hidl">${hiImpDays(v)}</div></div>`
             )
             .join("")}</div>`;
         })
         .join("") || '<div class="small">Brak rozpoznanych ośrodków.</div>'
     }</div>` +
-    (HI.pts && HI.pts.size
-      ? `<label class="hihead hiold"><input type="checkbox" id="hiold" checked><span><b>${tr("Uzupełnij też dni dodane wcześniej")}</b><span class="small"> ${tr("dopisze zjazdy, kilometry i prędkość zostają")}</span></span></label>`
+    (olds
+      ? `<label class="hiold"><input type="checkbox" id="hiold" ${HI.old === false ? "" : "checked"}><span><b>${tr("Dołóż zjazdy do dni, które już masz:")} ${olds}</b><small>${tr("Kilometry i prędkość zostają Twoje")}</small></span></label>`
       : "") +
     `<button class="btn pri" id="hiadd" style="width:100%;margin-top:6px" ${tv || free.some(g => g.nu && g.nu.on) ? "" : "disabled"}>Dodaj do mapy (${on.length} ${plur(on.length, "ośrodek", "ośrodki", "ośrodków")}, ${tv} ${plur(tv, "wizyta", "wizyty", "wizyt")}, ${td} ${plur(td, "dzień", "dni", "dni")})${free.some(g => g.nu && g.nu.on) ? " + " + free.reduce((a, g) => a + (g.nu && g.nu.on ? g.days.size : 0), 0) + " " + tr("dni w nowych miejscach") : ""}</button><div class="small" style="margin-top:4px">Powtórzone dni są pomijane, a wizyta wpisana ręcznie w tym samym miesiącu zostanie uzupełniona danymi z importu.</div>`;
   box.querySelectorAll(".hiq2").forEach(hiPicker);
@@ -1047,6 +1100,7 @@ function hiRender() {
         hiRender();
       })
   );
+  if ($("hiold")) $("hiold").onchange = e => (HI.old = e.target.checked);
   const add = $("hiadd");
   if (add)
     add.onclick = async () => {
@@ -1055,7 +1109,7 @@ function hiRender() {
       const places = hiPlaces(),
         had = new Set();
       Object.entries(wVisits).forEach(([id, e]) => (e.stays || []).forEach(s => (s.dl || []).forEach(x => had.add(id + "|" + x.t))));
-      const old = !$("hiold") || $("hiold").checked;
+      const old = HI.old !== false;
       const r = hiApply(places);
       if (fail) {
         hiRender();
@@ -1063,13 +1117,17 @@ function hiRender() {
         return;
       }
       closeAccount();
-      setTimeout(() => hiRuns(places, old, had), 4000);
+      const job = { back: [] };
+      hiRuns(places, old, had, job);
       const skip = r.dup ? ` · ${tr("pominięto powtórzone dni:")} ${r.dup}` : "";
       if (!r.nd) return toast(tr("Te dni są już dodane, nic się nie zmieniło") + skip);
       toastUndo(
         `Dodano ${r.nv} ${plur(r.nv, "wizytę", "wizyty", "wizyt")} (${r.nd} ${plur(r.nd, "dzień", "dni", "dni")}) w ${r.np} ${plur(r.np, "ośrodku", "ośrodkach", "ośrodkach")} ✓` +
           skip,
-        () => hiRemove(r.b)
+        () => {
+          hiRunsBack(job);
+          hiRemove(r.b);
+        }
       );
     };
 }

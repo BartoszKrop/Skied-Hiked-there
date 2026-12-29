@@ -109,11 +109,24 @@ function hiSqlite(buf) {
 function hiDbRead(buf, pts) {
   const rows = hiSqlite(buf),
     first = new Map(),
+    all = new Map(),
     work = [],
     p2 = n => String(n).padStart(2, "0");
+  let alt;
   rows("MapRoutes", r => {
     const f = first.get(r.SessionId);
     if (!f || r.Timestamp < f.Timestamp) first.set(r.SessionId, r);
+    /* pełny ślad sesji; wysokość tylko gdy baza ją ma (inaczej liczy się z mapy terenu) */
+    if (alt === undefined) alt = Object.keys(r).find(k => /^(alt|elev)/i.test(k)) || null;
+    const s = +r.Timestamp,
+      t = s > 1e11 ? s : s > 1e9 ? s * 1000 : r.SessionId + s;
+    if (r.Latitude != null && r.Longitude != null && isFinite(t))
+      (all.get(r.SessionId) || all.set(r.SessionId, []).get(r.SessionId)).push({
+        la: r.Latitude,
+        lo: r.Longitude,
+        t,
+        el: alt && r[alt] != null ? +r[alt] : null
+      });
   });
   rows("SkiInfos", r => {
     const t = new Date(r.SessionId),
@@ -135,6 +148,10 @@ function hiDbRead(buf, pts) {
       runs: r.NumOfRuns || 0,
       hm: p2(t.getHours()) + ":" + p2(t.getMinutes())
     });
+  });
+  work.forEach(w => {
+    const P = all.get(w.s);
+    if (P) hiAddPts(w.date, hiTrace(P.sort((a, b) => a.t - b.t)));
   });
   return work;
 }

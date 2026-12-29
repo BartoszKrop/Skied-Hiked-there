@@ -37,11 +37,13 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 6. **Zapis**: dzień w wizycie ośrodka (`stays`): do dnia z importu dodaje km, do wizyty wpisanej ręcznie dodaje dzień i km (bez drugiego dnia, gdy dziś był już dopisany). Liczba zjazdów na trasach: `visits[id].rz = { "RRRR-MM-DD": { klucz trasy: ile } }`, widoczna na karcie ośrodka jako suma.
 
 ## Dni zjazd po zjeździe (`14r-dni.js`)
-- Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Bez tabeli lub sieci zostaje w telefonie i wysyła się później. Ślad (mapa dnia) jest tylko w telefonie.
-- Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia (Wykres / Mapa, czas dnia, zjazdy i przerwy); na dole Statów „Analiza jazdy” (rekordy).
-- Import GPX (`hiTrace`, `hiRuns` w `10h`): ślad dnia → `nrDay` → te same wiersze (`src: gpx`); przełącznik uzupełnia dni dodane wcześniej; usunięcie importu kasuje jego zjazdy.
+- Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Bez sieci wysyła się później. Ślady (`recs`) są tylko w telefonie: nagrania i import w tym samym magazynie IndexedDB, import bez wpisu w „Moje nagrania”.
+- Dzień żyje razem z wizytą (`skdLive`: ten sam dzień w `dl` albo miesiąc wizyty). Usunięta wizyta go chowa, „Cofnij” oddaje, po 7 dniach znika też z konta. „Usuń zapis dnia” w zapisie dnia.
+- Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia: Wykres / Mapa, „Powiększ” (jeden zjazd z wykresem prędkości), zjazdy i przerwy. Mapa (`skdMap`) to SVG z tras i wyciągów aplikacji, bez internetu; bez śladu zaznacza trasy, którymi jechałeś. Na dole Statów „Analiza jazdy”.
+- Import (`hiRuns` w `10h`): GPX, trasy z export.zip (czytane po jednej przy liczeniu) i `MapRoutes` z .db → `nrDay` → te same wiersze (`src: gpx`). Kilka plików dnia się dokłada, ten sam czas się pomija, własne nagranie ma pierwszeństwo. „Cofnij” zatrzymuje liczenie i oddaje stare dni (`hiRunsBack`).
 - Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
-- Przerwy: ręczna (pauza; zimą co 60 s jeden odczyt i ruch >150 m ją kończy) i sama (≥5 min w okolicy 40 m, chyba że zaraz potem wjazd).
+- Postoje (`nrStays`: ≥2 min w promieniu 50 m) nie wliczają się do czasu zjazdu. Przerwy (`nrBreaks`): ręczna i sama (≥5 min); do 15 min przed wjazdem to kolejka, na wyciągu to stojący wyciąg.
+- Ręczna przerwa: co 60 s i po każdym powrocie do aplikacji jeden odczyt, ruch >150 m ją kończy. Przy zgaszonym ekranie strona nie działa, więc tego, co przejechane przed powrotem, nie ma.
 
 ## Awarie
 | Co się stało | Zachowanie |

@@ -99,6 +99,12 @@ function nrOn(m, P, n, tail) {
     );
   clearInterval(NR.i);
   NR.i = setInterval(nrTick, 1000);
+  /* wznowione w trakcie przerwy: pilnowanie i przyciski przerwy od nowa */
+  nrPauseWatch();
+  if (m.pz && m.mode === "w") {
+    $("nrp").classList.remove("min");
+    nrPauseLook();
+  }
   if (navigator.getBattery && !NR.bat)
     navigator
       .getBattery()
@@ -474,13 +480,17 @@ function nrPanel() {
   b.className = "wkp";
   b.setAttribute("aria-label", tr("Nagrywanie"));
   b.innerHTML = `<button type="button" class="wkg" aria-expanded="true" aria-label="${tr("Zwiń panel")}"></button>
-<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div>${W ? `<button type="button" class="nrp2" data-a="pz" aria-label="${tr("Przerwa")}">${wkIc(WK_IC.stop)}</button>` : ""}</div>
-<div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr(W ? "w dół" : "długość")}</small></span><span><b data-w="e"></b><small>${tr(W ? "zjazdy" : "w górę")}</small></span></div>
+<div class="wkh"><span class="wki"></span><div><b class="wkt"></b><small class="wks"></small></div>${W ? `<div class="wkn"><span><b data-w="d"></b><small>km</small></span><span><b data-w="t"></b><small>${tr("czas")}</small></span></div><button type="button" class="nrp2" data-a="pz" aria-label="${tr("Przerwa")}">${wkIc(WK_IC.stop)}</button>` : ""}</div>
+${
+  W
+    ? `<div class="nrlast"></div>`
+    : `<div class="wkn"><span><b data-w="t"></b><small>${tr("czas")}</small></span><span><b data-w="d"></b><small>${tr("długość")}</small></span><span><b data-w="e"></b><small>${tr("w górę")}</small></span></div>`
+}
 <div class="nrx"></div>
 <div class="wkb"><button type="button" class="btn pri" data-a="dark">${IC.phone}${tr("Do kieszeni")}</button><button type="button" class="btn" data-a="pz"></button><button type="button" class="btn" data-a="end">${IC.flag}${tr("Zakończ")}</button></div>
 <div class="nrb"><button type="button" data-a="voice"></button><button type="button" data-a="fol">${IC.pin}${tr("Śledź")}</button><button type="button" data-a="sos">${IC.sos}${tr("Pomoc")}</button></div>`;
   $("mapwrap").append(b);
-  wkFold(b, () => {});
+  wkFold(b, () => nrDraw());
   if (W) {
     /* zimą sam mały panel: dziennik i przyciski po wysunięciu uchwytu */
     b.classList.add("nrw", "min");
@@ -554,26 +564,28 @@ function nrPause() {
   if (m.mode === "w" && $("nrp")) $("nrp").classList.toggle("min", !m.pz);
   nrDraw();
 }
-/* zapomniana przerwa zimą nie może gubić zjazdów: co minutę jeden odczyt, ruch ponad 150 m ją kończy */
+/* zapomniana przerwa zimą nie może gubić zjazdów: co minutę i po każdym powrocie do aplikacji jeden odczyt, ruch ponad 150 m ją kończy */
 function nrPauseWatch() {
   clearInterval(nrPauseWatch.t);
-  if (!NR.m.pz) return;
-  nrPauseWatch.t = setInterval(() => {
-    if (!NR.on || !NR.m.pz) return clearInterval(nrPauseWatch.t);
-    const z = NR.P[NR.P.length - 1];
-    if (!z || !navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      ({ coords: c }) => {
-        if (NR.on && NR.m.pz && c.accuracy <= NR_ACC && rnM(z, [c.longitude, c.latitude]) > 150) {
-          nrPause();
-          toast(tr("Ruszyłeś, więc kończę przerwę"));
-        }
-      },
-      () => {},
-      { enableHighAccuracy: false, maximumAge: 30000, timeout: 20000 }
-    );
-  }, 60000);
+  nrPauseWatch.t = 0;
+  if (!NR.on || !NR.m.pz || NR.m.mode !== "w") return;
+  nrPauseWatch.t = setInterval(nrPauseLook, 60000);
 }
+function nrPauseLook() {
+  if (!NR.on || !NR.m.pz || NR.m.mode !== "w") return nrPauseWatch();
+  const z = NR.P[NR.P.length - 1];
+  if (!z || document.hidden || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    ({ coords: c }) => {
+      if (!NR.on || !NR.m.pz || c.accuracy > NR_ACC || rnM(z, [c.longitude, c.latitude]) <= 150) return;
+      nrPause();
+      toast(tr("Ruszyłeś, więc kończę przerwę"));
+    },
+    () => {},
+    { enableHighAccuracy: true, maximumAge: 15000, timeout: 25000 }
+  );
+}
+addEventListener("visibilitychange", () => !document.hidden && nrPauseWatch.t && nrPauseLook());
 const nrDraw = () => {
   if (NR.raf || !NR.on || document.hidden) return;
   NR.raf = requestAnimationFrame(() => {
@@ -613,6 +625,7 @@ function nrPaint() {
   let ic = W ? IC.skis : IC.foot,
     t = tr(W ? "Jeździsz" : "Idziesz"),
     s = tr("Nagrywanie trwa"),
+    last = "",
     warn = false;
   if (m.pz && W)
     ((ic = wkIc(WK_IC.stop)), (t = tr("Przerwa")), (s = m.brk && m.brk.length ? `${tr("od")} ${naHour(m.t0 + m.brk[m.brk.length - 1][0] * 1000)}` : ""));
@@ -626,9 +639,16 @@ function nrPaint() {
     if (n && n.lift) {
       /* na wyciągu jest czas przeczytać, jak poszedł ostatni zjazd */
       ic = IC.lift;
-      t = esc(n.lift.n || tr(n.free ? "Wyciąg (brak na mapie)" : "Wyciąg"));
-      s = d ? `${tr("Zjazd")} ${S.D.length}: ${Math.round(d.vm)} km/h · ${nrKm(d.m)} km` : `${tr("Następny zjazd:")} 1`;
-    } else if (n && n.run) ((t = esc(psTitle(n.run))), (s = dot(nrRunCol(n.run.c)) + `${tr("Zjazd")} ${S.D.length || 1}`));
+      t = esc(n.lift.n || tr("Wyciąg"));
+      s = n.free ? tr("Nie ma go na mapie") : `${tr("Następny zjazd:")} ${S.D.length + 1}`;
+      if (d)
+        last = `<span>${tr("Zjazd")} ${S.D.length}</span><b>${nrKm(d.m)} km</b><b>${Math.round(d.vm)} km/h</b><b>${Math.floor((d.t1 - d.t0 - (d.stop || 0)) / 60)}:${nrPad(Math.round(d.t1 - d.t0 - (d.stop || 0)) % 60)}</b>`;
+    } else if (n && n.run) {
+      const num = n.run.n && psIsNum(n.run.n);
+      if (num) ic = `<i class="nrno" style="background:${nrRunCol(n.run.c)}">${esc(n.run.n)}</i>`;
+      t = esc(num ? psName(n.run) || psTitle(n.run) : psTitle(n.run));
+      s = (num ? "" : dot(nrRunCol(n.run.c))) + `${tr("Zjazd")} ${S.D.length || 1}`;
+    } else if (S && S.D.length) s = `${S.D.length} ${tr(plur(S.D.length, "zjazd", "zjazdy", "zjazdów"))}`;
   } else if (L.c != null) {
     t = tr(TN_NAME[L.c] === "inny" ? "Szlak" : TN_NAME[L.c] + " szlak");
     t = t[0].toUpperCase() + t.slice(1);
@@ -641,8 +661,9 @@ function nrPaint() {
   nrSet(b, ".wkt", t);
   nrSet(b, ".wks", s);
   nrSet(b, "[data-w=t]", nrClock(sec));
-  nrSet(b, "[data-w=d]", `${nrKm(W ? (S ? S.m : 0) : st.m)} <i>km</i>`);
-  nrSet(b, "[data-w=e]", W ? String(S ? S.D.length : 0) : P.length && P[P.length - 1][3] == null ? "–" : `${Math.round(st.up / 10) * 10} <i>m</i>`);
+  nrSet(b, "[data-w=d]", W ? nrKm(S ? S.m : 0) : `${nrKm(st.m)} <i>km</i>`);
+  if (W) nrSet(b, ".nrlast", last);
+  else nrSet(b, "[data-w=e]", P.length && P[P.length - 1][3] == null ? "–" : `${Math.round(st.up / 10) * 10} <i>m</i>`);
   if (W) {
     b.querySelector(".nrp2").hidden = !!m.pz;
     b.querySelector(".wkb [data-a=dark]").hidden = !!m.pz;
@@ -658,7 +679,7 @@ function nrPaint() {
   /* środek panelu: rozejście, świeżo zaliczony punkt albo lista */
   let x = "";
   if (W) {
-    x = nrLog(S, m);
+    x = b.classList.contains("min") ? null : nrLog(S, m); // zwinięty dziennik nic nie kosztuje
   } else {
     if (L.signs && !m.pz)
       x = L.signs
@@ -677,7 +698,7 @@ function nrPaint() {
         .map(h => `<span>${IC.check}${esc(nrName(h.k))}</span>`)
         .join("")}</div>`;
   }
-  nrSet(b, ".nrx", x);
+  if (x !== null) nrSet(b, ".nrx", x);
   nrSet(document.body, "#nrpill", `<i></i>${nrClock(sec)} · ${nrKm(W ? (S ? S.m : 0) : st.m)} km`);
   if (NR.dark)
     return nrDarkPaint(

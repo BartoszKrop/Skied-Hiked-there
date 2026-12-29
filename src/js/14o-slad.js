@@ -570,20 +570,45 @@ function nrClimbs(P, E, U) {
   /* kawałek tuż przed albo po wyciągu z mapy to ten sam wjazd */
   return out.filter(c => !U.some(u => Math.abs(P[u.a][2] - P[c.b][2]) < 60 || Math.abs(P[c.a][2] - P[u.b][2]) < 60));
 }
-/* przerwy: włączone ręcznie (m.brk) i postoje ≥5 min w okolicy 40 m; stanie tuż przed wjazdem to kolejka */
+/* postoje: odcinki śladu mieszczące się w 50 m od swojego środka przez co najmniej min sekund (drgania GPS w schronisku ich nie dzielą) */
+function nrStays(P, a, b, min) {
+  const out = [];
+  let i = a;
+  while (i < b) {
+    let x = P[i][0],
+      y = P[i][1],
+      j = i;
+    while (j < b && !nrIs(P[j + 1]) && rnM([x, y], P[j + 1]) < 50) {
+      j++;
+      x += (P[j][0] - x) / (j - i + 1);
+      y += (P[j][1] - y) / (j - i + 1);
+    }
+    if (P[j][2] - P[i][2] < min) {
+      i++;
+      continue;
+    }
+    const z = out[out.length - 1];
+    if (z && P[i][2] - P[z.j][2] < 60 && rnM(P[z.j], P[i]) < 80) z.j = j;
+    else out.push({ i, j });
+    i = j;
+  }
+  return out;
+}
+/* przerwy: włączone ręcznie (m.brk) i postoje ≥5 min; do 15 min przed wjazdem to kolejka, a na wyciągu to stojący wyciąg */
 function nrBreaks(P, U, m) {
   const hand = ((m && m.brk) || []).filter(b => b[1] > b[0]).map(b => ({ a: b[0], b: b[1], hand: true })),
-    out = [];
-  let i = 0;
-  while (i < P.length - 1) {
-    let j = i;
-    while (j + 1 < P.length && !nrIs(P[j + 1]) && rnM(P[i], P[j + 1]) < 40) j++;
-    const a = P[i][2],
-      b = P[j][2];
-    if (b - a >= NR_BREAK && !U.some(u => P[u.a][2] - b < 60 && u.a >= j - 2 && u.a <= j + 2 && b - a < 2 * NR_BREAK) && !hand.some(h => h.a < b && h.b > a))
-      out.push({ a, b });
-    i = Math.max(j, i + 1);
-  }
+    out = nrStays(P, 0, P.length - 1, NR_BREAK)
+      .map(({ i, j }) => ({ i, j, a: P[i][2], b: P[j][2] }))
+      .filter(
+        q =>
+          !U.some(u => {
+            if (u.a > q.j ? P[u.a][2] - q.b > 90 : u.b <= q.i) return false;
+            const top = rnM(P[q.j], P[u.b]) < 60; // postój na górze, już po wjeździe
+            if (u.a < q.i && rnM(P[u.a], P[q.i]) > 80) return !top;
+            return q.b - q.a < 900;
+          }) && !hand.some(h => h.a < q.b && h.b > q.a)
+      )
+      .map(({ a, b }) => ({ a, b }));
   return [...hand, ...out].sort((p, q) => p.a - q.a);
 }
 /* zjazd na trasach: najtańszy ciąg tras dla całego zjazdu; [{o, m}] w kolejności jazdy */
@@ -716,6 +741,8 @@ function nrSki(P, E, T) {
     while (b > a + 1 && nrV(P[b - 1], P[b]) < 2.5) b--;
     d.t0 = P[a][2];
     d.t1 = P[b][2];
+    /* dłuższe stanie w środku (schronisko, czekanie na resztę) to nie jazda */
+    d.stop = nrStays(P, a, b, 120).reduce((s, q) => s + P[q.j][2] - P[q.i][2], 0);
     d.m = 0;
     d.vm = 0;
     let j = d.a;

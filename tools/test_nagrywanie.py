@@ -74,11 +74,33 @@ with sync_playwright() as p:
       go(30, 4, -0.0004, 650, -5);           // zjazd
       const U = nrClimbs(P, E, []), B = nrBreaks(P, U, { brk: [] });
       const row = skdFromDay({ id: 1, t0: Date.now() }, { P, E, U, D: [{ a: 31, b: 61, t0: P[31][2], t1: P[61][2], m: 1300, vm: 40, drop: 150, runs: [] }] }, "x", "2026-12-29");
-      const before = skdSave(row); skdSave(row);
+      wVisits.x = { stays: [{ y: "2026", m: "12" }] }; const before = skdSave(row); skdSave(row);
       const n = skdDay("x", "2026-12-29").runs.length; skdRestore("x", "2026-12-29", before);
-      return { wjazdy: U.length, przerwy: B.length, zjazdy: n, po: skdDay("x", "2026-12-29") ? 1 : 0 };
+      delete wVisits.x; return { wjazdy: U.length, przerwy: B.length, zjazdy: n, po: skdDay("x", "2026-12-29") ? 1 : 0 };
     }""")
     check("wyciąg spoza mapy, przerwa, zapis dnia", extra == {"wjazdy": 1, "przerwy": 1, "zjazdy": 1, "po": 0}, extra)
+    # 1c. postój w środku zjazdu, wznowiona przerwa, import kilku plików i na nagrany dzień, usunięta wizyta, „Cofnij”
+    more = pg.evaluate("""async () => {
+      const r = WINTER.R.find(r => /Szczyrk/.test(r.n)), { T } = await SIM.piste(r), L = SIM.loops(T), o = {},
+        P = SIM.day([L[0], L[0], L[1] || L[0], L[0]], { noise: 2 }).R.S.P, S0 = nrSki(P, nrGpsEle(P), T), d = S0.D[1], c = P[(d.a + d.b) >> 1], kx = 111320 * Math.cos(c[1] * Math.PI / 180), st = [];
+      for (let t = 20; t <= 2400; t += 20) st.push([c[0] + SIM.g(12) / kx, c[1] + SIM.g(12) / 110540, c[2] + t, c[3], 8]);
+      const at = P.indexOf(c), Q = [...P.slice(0, at + 1), ...st, ...P.slice(at + 1).map(q => ((q = q.slice()), (q[2] += 2420), q))], S = nrSki(Q, nrGpsEle(Q), T), x = S.D[1];
+      o.postoj = S.D.length === S0.D.length && Math.abs(x.t1 - x.t0 - x.stop - (d.t1 - d.t0)) < 60 && nrBreaks(Q, S.U, {}).filter(b => b.b - b.a > 2000).length === 1;
+      o.kolejka = nrBreaks(P, S0.U, {}).length === 0;
+      nrOn({ id: 9, t0: Date.now() - 36e5, mode: "w", pz: true, brk: [[3000, 3000]], seen: 3000, hits: [], off: [], st: "rec" }, P.slice(0, 50), 0, []);
+      o.przerwa = !!nrPauseWatch.t && !$("nrp").classList.contains("min"); nrOff(); localStorage.removeItem("skibeen.nr");
+      const day = "2025-01-15", t0 = Date.parse(day + "T08:00:00Z"), D = await nrDay(P), id = nrResorts(P, D)[0].r.id, h = D.U[2].a,
+        gpx = P => "<gpx>" + P.map(q => `<trkpt lat="${q[1]}" lon="${q[0]}"><ele>${q[3]}</ele><time>${new Date(t0 + q[2] * 1000).toISOString()}</time></trkpt>`).join("") + "</gpx>",
+        go = async (F, job) => { HI.pts = new Map(); F.forEach((f, i) => hiGpxWorkout(gpx(f), i + ".gpx")); await hiRuns([{ on: true, id, visits: [{ dl: [{ t: day }] }] }], true, new Set(), job); };
+      wVisits[id] = Object.assign(newEntry("v"), { s: "v", stays: [{ y: "2025", m: "01", d: 1 }] });
+      const job = { back: [] }; await go([P.slice(0, h), P.slice(h), P], job); const n = skdDay(id, day);
+      o.pliki = n.runs.length === D.D.length && n.recs.length === 1; hiRunsBack(job); o.cofnij = !skdDay(id, day);
+      await go([P.slice(0, h), P.slice(h)]); o.czesci = skdDay(id, day).runs.length === D.D.length && skdDay(id, day).recs.length === 2;
+      skdRestore(id, day, null); skdSave(skdFromDay({ id: 77, t0 }, D, id, day)); await go([P]); o.nagranie = skdDay(id, day).recs[0].i === 77 && skdDay(id, day).src === "nr";
+      const v = wVisits[id]; delete wVisits[id]; o.wizyta = !skdList(id).length; wVisits[id] = v; o.wraca = skdList(id).length === 1;
+      delete wVisits[id]; localStorage.removeItem("skibeen.skid"); return o;
+    }""")
+    check("dni na nartach: postoje, import, usuwanie", all(more.values()), more)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };

@@ -2777,4 +2777,15 @@
 "same sumy":"totals only",
 "Warstwy mapy":"Map layers",
 "Zwykła":"Standard",
-"Filmy":"Films"}
+"Filmy":"Films",
+"Dokładny ślad jest w telefonie, na którym powstał. Tu widać trasy, którymi jechałeś.":"The exact track is on the phone that created it. Here you see the runs you skied.",
+"Prędkość na zjeździe":"Speed on the run",
+"km w dół":"km downhill",
+"Cały dzień":"Whole day",
+"Usuń zapis dnia":"Delete this day's log",
+"Zapis dnia usunięty":"Day log deleted",
+"Nie ma go na mapie":"Not on the map",
+"Dołóż zjazdy do dni, które już masz:":"Add runs to days you already have:",
+"Kilometry i prędkość zostają Twoje":"Your distance and speed stay as they are",
+"ze zjazdami:":"with runs:",
+"same sumy:":"totals only:"}
