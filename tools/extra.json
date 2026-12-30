@@ -12,6 +12,10 @@
 "mode": "s"
 },
 {
+"id": "ovr:h-kg-karakol",
+"mode": "s"
+},
+{
 "id": "x-w-seefeld-in-tirol-p6m7",
 "mode": "w",
 "c": "AT",
@@ -30,6 +34,22 @@
 "r": "Trentino – Alto Adige/Südtirol",
 "x": 11.7688,
 "y": 46.4416
+},
+{
+"id": "ovr:h-at-gastein",
+"mode": "s"
+},
+{
+"id": "ovr:h-cervinia",
+"mode": "s"
+},
+{
+"id": "ovr:h-gran-paradiso",
+"mode": "s"
+},
+{
+"id": "ovr:h-skaftafell",
+"mode": "s"
 },
 {
 "id": "x-w-schlick-2000-5r30",
@@ -94,7 +114,11 @@
 {
 "id": "ovr:h-scranton",
 "mode": "s",
-"n": "Scranton"
+"n": "Scranton",
+"delHikes": [
+"Znak Electric City",
+"Steamtown National Historic Site"
+]
 },
 {
 "id": "ovr:h-film-gaztelugatxe",
@@ -118,12 +142,6 @@
 "n": "Kapadocja"
 },
 {
-"id": "ovr:f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
-"mode": "w",
-"k": 155,
-"n": "St Moritz (Corviglia)"
-},
-{
 "id": "ovr:403c8d67ddd348bfa3f7d02c6c21163479964926",
 "mode": "w",
 "k": 101.5,
@@ -145,7 +163,11 @@
 },
 {
 "id": "ovr:x-s-kabul-12av",
-"mode": "s"
+"mode": "s",
+"delHikes": [
+"test1 łatwa 3h elooo",
+"test 2 trudna 3 dni elooo2"
+]
 },
 {
 "id": "x-s-lago-d-arpy-a9aq",
@@ -177,10 +199,6 @@
 "n": "Serre Chevalier",
 "merge": "94cb050e1e20e04e822c14216840885aea2eafcc",
 "hidden": true
-},
-{
-"id": "ovr:h-zakopane",
-"mode": "s"
 },
 {
 "id": "ovr:h-zawoja",
@@ -225,10 +243,6 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-landmannalaugar",
-"mode": "s"
-},
-{
 "id": "ovr:h-akureyri",
 "mode": "s"
 },
@@ -237,7 +251,7 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-zermatt",
+"id": "ovr:h-nz-wanaka",
 "mode": "s"
 },
 {
@@ -249,7 +263,19 @@
 "mode": "s"
 },
 {
+"id": "ovr:h-stubai",
+"mode": "s"
+},
+{
+"id": "ovr:h-myvatn",
+"mode": "s"
+},
+{
 "id": "ovr:h-cauterets",
+"mode": "s"
+},
+{
+"id": "ovr:h-strbske",
 "mode": "s"
 },
 {
@@ -261,16 +287,20 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-melchsee",
-"mode": "s"
-},
-{
 "id": "ovr:h-lysefjord",
 "mode": "s"
 },
 {
 "id": "ovr:h-madeira",
 "mode": "s"
+},
+{
+"id": "ovr:60bf2e0677cb20240633a22d4f82730130629872",
+"mode": "w",
+"k": 65,
+"n": "Stubai",
+"x": 11.12925,
+"y": 46.99456
 },
 {
 "id": "ovr:h-saasfee",
@@ -301,10 +331,6 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-cervinia",
-"mode": "s"
-},
-{
 "id": "ovr:h-krimml",
 "mode": "s"
 },
@@ -313,23 +339,11 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-stubai",
-"mode": "s"
-},
-{
-"id": "ovr:h-schladming",
-"mode": "s"
-},
-{
 "id": "ovr:h-zell-kaprun",
 "mode": "s"
 },
 {
 "id": "ovr:h-oberstdorf",
-"mode": "s"
-},
-{
-"id": "ovr:h-sachsische-schweiz",
 "mode": "s"
 },
 {
@@ -389,11 +403,65 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-it-rosetta",
+"id": "ovr:h-us-yellowstone",
 "mode": "s"
 },
 {
-"id": "ovr:h-skaftafell",
+"id": "ovr:h-sachsische-schweiz",
+"mode": "s"
+},
+{
+"id": "ovr:h-meiringen",
+"mode": "s",
+"editHikes": {
+"Triftbrücke (most wiszący)": {
+"n": "Triftbrücke"
+}
+}
+},
+{
+"id": "ovr:h-grindelwald",
+"mode": "s",
+"addHikes": [
+{
+"d": "średnia",
+"n": "kleine scheidegg",
+"o": "",
+"s": "",
+"t": "8h"
+},
+{
+"d": "średnia",
+"n": "kleine sch",
+"o": "",
+"s": "",
+"t": ""
+},
+{
+"d": "średnia",
+"n": "Kleine Scheidegg",
+"o": "",
+"s": "",
+"t": "",
+"ll": [
+7.96131,
+46.58525
+]
+}
+],
+"delHikes": [
+"kleine scheidegg",
+"First Cliff Walk i Bachsee",
+"Männlichen",
+"kleine sch",
+"First Cliff Walk"
+],
+"editHikes": {
+"First": {}
+}
+},
+{
+"id": "ovr:h-it-rosetta",
 "mode": "s"
 },
 {
@@ -402,6 +470,27 @@
 },
 {
 "id": "ovr:h-marmolada",
+"mode": "s"
+},
+{
+"id": "ovr:h-zermatt",
+"mode": "s",
+"addHikes": [
+{
+"d": "średnia",
+"n": "Oberrothorn",
+"o": "Oberrothorn (3415 m) to widokowy szczyt nad Zermatt w Szwajcarii. Z górnej stacji kolejki Rothorn Paradise (ok. 3100 m) na wierzchołek idzie się zwykle ok. 1–1,5 h szlakiem górskim. Z góry widać Matterhorn, Weisshorn i lodowce masywu Monte Rosa.",
+"s": "",
+"t": "",
+"ll": [
+7.81292,
+46.02775
+]
+}
+]
+},
+{
+"id": "ovr:h-reykjavik",
 "mode": "s"
 },
 {
@@ -414,6 +503,26 @@
 },
 {
 "id": "ovr:h-andalsnes",
+"mode": "s"
+},
+{
+"id": "ovr:h-tre-cime",
+"mode": "s"
+},
+{
+"id": "ovr:f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+"mode": "w",
+"k": 155,
+"n": "St Moritz",
+"x": 9.8302,
+"y": 46.47425
+},
+{
+"id": "ovr:h-landmannalaugar",
+"mode": "s"
+},
+{
+"id": "ovr:h-lauterbrunnen",
 "mode": "s"
 },
 {
@@ -434,12 +543,63 @@
 "mode": "s"
 },
 {
+"id": "ovr:13756027a3c85c2f3e1b8742865baa4f2469a277",
+"mode": "w",
+"k": 120,
+"n": "Corvatsch-Furtschellas",
+"x": 9.80972,
+"y": 46.42701,
+"merge": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+"hidden": true
+},
+{
+"id": "ovr:h-braies",
+"mode": "s"
+},
+{
+"id": "ovr:h-schladming",
+"mode": "s"
+},
+{
+"id": "ovr:h-zakopane",
+"mode": "s",
+"addHikes": [],
+"delHikes": [
+"Szpiglasowa Przełęcz (2110 m)"
+],
+"editHikes": {
+"Morskie Oko": {},
+"Nosal (1206 m)": {},
+"Świnica (2301 m)": {},
+"Czarny Staw pod Rysami": {},
+"Kopa Kondracka (2005 m)": {}
+}
+},
+{
 "id": "ovr:h-it-portofino",
 "mode": "s"
 },
 {
-"id": "ovr:h-meiringen",
+"id": "ovr:h-alpe-di-siusi",
 "mode": "s"
+},
+{
+"id": "ovr:h-seceda",
+"mode": "s"
+},
+{
+"id": "ovr:h-hallstatt",
+"mode": "s"
+},
+{
+"id": "ovr:h-alpstein",
+"mode": "s",
+"n": "Appenzell",
+"editHikes": {
+"Saxer Lücke": {
+"d": "średnia"
+}
+}
 },
 {
 "id": "ovr:h-at-obergurgl",
@@ -464,10 +624,6 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-strbske",
-"mode": "s"
-},
-{
 "id": "ovr:h-cares",
 "mode": "s"
 },
@@ -487,19 +643,15 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-grindelwald",
+"id": "ovr:h-bled",
 "mode": "s"
 },
 {
-"id": "ovr:h-lauterbrunnen",
+"id": "ovr:h-val-di-funes",
 "mode": "s"
 },
 {
 "id": "ovr:h-pontresina",
-"mode": "s"
-},
-{
-"id": "ovr:h-hallstatt",
 "mode": "s"
 },
 {
@@ -527,20 +679,18 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-tre-cime",
-"mode": "s"
-},
+"id": "ovr:h-interlaken",
+"mode": "s",
+"n": "Interlaken",
+"addHikes": [
 {
-"id": "ovr:h-braies",
-"mode": "s"
-},
-{
-"id": "ovr:h-alpe-di-siusi",
-"mode": "s"
-},
-{
-"id": "ovr:h-seceda",
-"mode": "s"
+"d": "średnia",
+"n": "Augstmatthorn",
+"o": "",
+"s": "",
+"t": "3h"
+}
+]
 },
 {
 "id": "ovr:h-courmayeur",
@@ -551,21 +701,12 @@
 "mode": "s"
 },
 {
-"id": "ovr:h-bled",
+"id": "ovr:h-sierra-nevada",
 "mode": "s"
 },
 {
 "id": "ovr:h-bohinj",
 "mode": "s"
-},
-{
-"id": "ovr:h-sierra-nevada",
-"mode": "s"
-},
-{
-"id": "ovr:h-alpstein",
-"mode": "s",
-"n": "Appenzell"
 },
 {
 "id": "ovr:h-engelberg",
@@ -575,12 +716,26 @@
 {
 "id": "ovr:h-luzern",
 "mode": "s",
-"n": "Luzern"
+"n": "Luzern",
+"addHikes": [
+{
+"d": "trudna",
+"n": "tylko testowo czy działa",
+"o": "",
+"s": "",
+"t": "5h"
+}
+],
+"delHikes": [
+"tylko testowo czy działa"
+]
 },
 {
-"id": "ovr:h-interlaken",
+"id": "ovr:h-melchsee",
 "mode": "s",
-"n": "Interlaken"
+"editHikes": {
+"Erzegg": {}
+}
 },
 {
 "id": "ovr:h-aletsch",
@@ -600,6 +755,10 @@
 },
 {
 "id": "ovr:h-arosa",
+"mode": "s"
+},
+{
+"id": "ovr:h-skogar",
 "mode": "s"
 }
 ]
