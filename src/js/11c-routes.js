@@ -68,11 +68,19 @@ function rtUrl(r, p) {
 function rtPanel(r) {
   const row = (name, n, attr) =>
     `<button type="button" class="rtrow" ${attr}><span><b>${esc(name)}</b><small>${n} ${plur(n, "punkt", "punkty", "punktów")}</small></span><i>›</i></button>`;
-  const mine = ROUTES[r.id] || [],
+  /* trasa, której wszystkie punkty są w jednym nagraniu, jest przejściem tej trasy */
+  const went = p => {
+      const I = rtDoneable(r, p)
+          .map(x => x.i)
+          .filter(i => i != null),
+        m = I.length && (WDS.L || []).find(m => I.every(i => ((m.sum && m.sum.k) || []).some(([k]) => wdIs(k, r, i))));
+      return m ? `<button type="button" class="rtwd" data-wdo="${m.id}">${CHK}${tr("Przeszedłeś")} ${esc(wdDate(wdDay(m)))}</button>` : "";
+    },
+    mine = ROUTES[r.id] || [],
     sug = r.hikes.map((h, i) => ({ h, i })).filter(x => !x.h.del && isLink(x.h));
   return `<button type="button" class="btn pri rtnew" style="width:100%">＋ Ułóż trasę</button>
-${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => `<div class="rtsw"><button type="button" class="rtdel" data-rd="${esc(t.id)}" aria-label="Usuń">✕</button>${row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)}</div>`).join("")}` : ""}
-${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`)).join("")}<div class="small">Sugerowana trasa otwiera się jako kopia.</div>` : ""}`;
+${mine.length ? `<div class="small cap rtcap">Moje trasy</div>${mine.map(t => `<div class="rtsw"><button type="button" class="rtdel" data-rd="${esc(t.id)}" aria-label="Usuń">✕</button>${row(t.name, t.p.length, `data-rt="${esc(t.id)}"`)}</div>${went(t.p)}`).join("")}` : ""}
+${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(x.h.n, x.h.rt.length, `data-sug="${x.i}"`) + went(x.h.rt)).join("")}<div class="small">Sugerowana trasa otwiera się jako kopia.</div>` : ""}`;
 }
 function rtBind(r) {
   const n = document.querySelector("#sheet .rtnew");

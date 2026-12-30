@@ -43,7 +43,7 @@ function nrTitle(m, o) {
     return q.x.hgt || hikeNameHgt(q.x.h) || (i < 0 ? 0 : o.E[i]);
   };
   const h = o.hits.slice().sort((a, b) => hgt(b) - hgt(a))[0];
-  return h ? hkShort(h.x.h) : tr("Wędrówka");
+  return h ? hkShort(h.x.h) : tr((o.up || 0) < 150 && o.m < 10000 ? "Spacer" : "Wędrówka");
 }
 /* linie śladu na mapie podsumowania; { type, features } z kolorem i rodzajem: a = ślad, g = przerwa, l = wyciąg */
 function nrGeo(m, o) {

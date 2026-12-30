@@ -422,7 +422,7 @@ function skdFlat(G, F) {
 /* wszystkie linie dnia po kolei: zjazd, wyciąg, zjazd, wyciąg…; na końcu punkty wędrówki */
 const skdLines = G => [...G.runs.flatMap(g => [g.L, g.up ? g.up.L : []]), ...(G.pins ? [G.pins.map(q => q.ll)] : [])];
 /* to samo w 3D: mapa rysuje się raz poza ekranem i znika z pamięci (o3Shot) */
-async function skdShot3(p, G, F, W = true) {
+async function skdShot3(p, G, F, W = true, ulice = false) {
   const A = G.runs.flatMap(g => g.L),
     by = [q => q[0], q => q[1], q => q[0] + q[1], q => q[0] - q[1]].flatMap(f => {
       const S = A.slice().sort((a, b) => f(a) - f(b));
@@ -430,7 +430,8 @@ async function skdShot3(p, G, F, W = true) {
     }),
     down = G.runs.filter(g => g.L.length > 1).map(g => ({ properties: {}, geometry: { coordinates: [g.L[0], g.L[g.L.length - 1]] } }));
   return o3Shot(p, W, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
-    up: m3Up(G.hill ? [{ properties: {}, geometry: { coordinates: G.hill } }] : down, p),
+    ulice,
+    up: ulice ? 0 : m3Up(G.hill ? [{ properties: {}, geometry: { coordinates: G.hill } }] : down, p),
     pad: skdPad,
     runs: F,
     all: skdLines(G),
@@ -720,7 +721,7 @@ async function skdOpen(id, day) {
     flat: () => skdFlat(G, F),
     solid: p && (() => skdShot3(p, G, F)),
     all: () => wide && Q.forEach((_, j) => det(j)),
-    film: shot => skdFilm({ r, G, Q, S, shot, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col })
+    film: (shot, wait) => skdFilm({ r, G, Q, S, shot, wait, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col })
   });
 }
 /* ekran dnia (narty i wędrówka): wiersz listy ↔ mapa ↔ pasek godzin. run(j) = linia na mapie albo −1, span(j) = [od, do] na pasku 350, det(j) dopisuje szczegóły */
@@ -790,17 +791,22 @@ async function skdPics({ view, M, key, flat, solid, all, film }) {
     view.querySelector(".skmp").remove();
     return all();
   }
-  $("skmov").onclick = () => film(M.shot || one);
+  let wait = null; // film ruszony przed czasem czeka na lepsze tło, zamiast lecieć na pustym
+  const net = navigator.connection || {};
+  $("skmov").onclick = () => film(M.shot || one, wait);
+  if (one.flat && solid && o3ok() && !net.saveData && !/2g/.test(net.effectiveType || "") && navigator.onLine !== false)
+    wait = solid()
+      .then(s => {
+        SKD.shot = { key, s };
+        return s;
+      })
+      .catch(e => (console.warn("mapa dnia:", e), null));
   await M.set(one);
   if (!view.isConnected) return;
   all();
-  if (one.flat && solid && o3ok() && wk3ok() && navigator.onLine !== false)
-    solid()
-      .then(s => {
-        SKD.shot = { key, s };
-        return view.isConnected && M.set(s);
-      })
-      .catch(() => {});
+  const s = await wait;
+  wait = null;
+  if (s && view.isConnected) M.set(s);
 }
 /* ---------- rekordy zjazdów: dodatek dla chętnych, jedna linijka na dole Statów ---------- */
 const skdStatRow = () => {

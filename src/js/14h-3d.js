@@ -253,7 +253,7 @@ function m3Up(F, r) {
   return !n || Math.hypot(x, y) < n * 0.15 ? 0 : (Math.atan2(x, y) * 180) / Math.PI;
 }
 /* pochylona mapa: wszystkie punkty na środku i możliwie duże w widocznym polu */
-function m3Fit(map, L, pad) {
+function m3Fit(map, L, pad, max = 13.2) {
   const w = map.getContainer().clientWidth - pad.left - pad.right,
     h = map.getContainer().clientHeight - pad.top - pad.bottom;
   if (w < 40 || h < 40) return;
@@ -267,7 +267,7 @@ function m3Fit(map, L, pad) {
       z = -Math.log2(Math.max((x1 - x0) / w, (y1 - y0) / h, 0.02));
     if (Math.abs(dx) + Math.abs(dy) < 4 && Math.abs(z) < 0.03) return;
     map.panBy([dx, dy], { duration: 0 });
-    map.jumpTo({ zoom: Math.min(13.2, map.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
+    map.jumpTo({ zoom: Math.min(max, map.getZoom() + Math.max(-1, Math.min(1, z)) * 0.8) });
   }
 }
 /* znaczniki na terenie: MapLibre przy ruchu czyta z karty graficznej, czy góra ich nie zasłania, i to przycina animację.

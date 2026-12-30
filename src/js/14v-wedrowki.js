@@ -132,6 +132,7 @@ function wdPaint() {
     c = sh.querySelector('.hktab[data-tab="w"] em');
   if (p) ((p.innerHTML = wdPoint(r, +p.dataset.wdp)), (p.hidden = !p.innerHTML));
   if (l) l.innerHTML = wdPanel(r);
+  if (sh.querySelector(".rtnew")) return renderSheet(); // „Trasy”: dopisek „Przeszedłeś”
   const n = wdCnt(r);
   if (c) c.textContent = n || "";
   else if (n && !p) renderSheet();

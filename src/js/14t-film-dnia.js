@@ -139,8 +139,9 @@ async function skfScene(o) {
       c.lineCap = c.lineJoin = "round";
       const now = S.indexOf(s),
         done = S.filter((q, j) => q.k === "go" && !q.again && (j < now || s.k === "out"));
-      done.forEach(q => line(c, at[2 * q.i], "#fff", 11 / k));
-      done.forEach(q => line(c, at[2 * q.i], o.col(q.i), 6 / k));
+      const fat = s.k === "out" ? 1.7 : 1;
+      done.forEach(q => line(c, at[2 * q.i], "#fff", (11 * fat) / k));
+      done.forEach(q => line(c, at[2 * q.i], o.col(q.i), (6 * fat) / k));
       if (s.k === "go" || s.k === "up") {
         const L = at[2 * s.i],
           e = spot(s, f);
@@ -192,11 +193,22 @@ async function skfScene(o) {
         c.fillStyle = v;
         c.fillRect(0, 1250, W, H - 1250);
         obrBrand(c);
-        obrTxt(c, "© OpenStreetMap" + (o.lato ? "" : ", OpenSkiMap") + (o.shot.flat ? "" : ", " + tr("teren") + " Mapzen / AWS"), OBR.L, 1560, 26, 860, {
-          w: 600,
-          f: OBR.F,
-          c: "#c9d6ea"
-        });
+        obrTxt(
+          c,
+          "© OpenStreetMap" +
+            (o.lato ? "" : ", OpenSkiMap") +
+            (o.shot.flat ? "" : ", OpenMapTiles") +
+            (o.shot.flat || o.shot.ulice ? "" : ", " + tr("teren") + " Mapzen / AWS"),
+          OBR.L,
+          1560,
+          26,
+          860,
+          {
+            w: 600,
+            f: OBR.F,
+            c: "#c9d6ea"
+          }
+        );
         c.globalAlpha = 1;
       } else {
         const x = o.r.runs[s.i],
@@ -277,8 +289,10 @@ async function skdFilm(o) {
   document.addEventListener("visibilitychange", vis);
   ov._x = shut;
   ov.onclick = e => e.target === ov && shut();
-  ov.innerHTML = `<div class="shwait" role="status"><span class="shsp"></span>${tr("Rysuję góry…")}</div>`;
+  ov.innerHTML = `<div class="shwait" role="status"><span class="shsp"></span>${tr(o.lato ? "Rysuję mapę…" : "Rysuję góry…")}</div>`;
   ov.style.display = "flex";
+  if (o.wait) o.shot = (await Promise.race([o.wait, new Promise(k => setTimeout(k, 20000))])) || o.shot;
+  if (!ok()) return;
   const sc = await skfScene(o).catch(() => null);
   if (!ok()) return;
   if (!sc) return (shut(), toast(tr("Nie udało się zrobić filmu")));

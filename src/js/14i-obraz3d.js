@@ -2,7 +2,32 @@
    „m3” = ośrodek, w którym byłeś (zima) albo zaliczony cel (lato); „rok3” = Twój rok: zima i lato razem, w tle góry, w których byłeś najwięcej.
    Mapa rysuje się raz poza ekranem w 1080 × 1920, przepisujemy ją na płótno i od razu usuwamy z pamięci. Bez terenu (brak sieci, stary telefon) obraz nie powstaje. */
 const o3ok = () => !!window.WebGL2RenderingContext;
-/* zdjęcie mapy: ośrodek albo hub, W zima, i = numer celu albo null, pts = punkty, które mają się zmieścić; day = dzień na nartach: { up kierunek, pad, runs linie tras, k gęstość }, wtedy same białe trasy i pt(ll) → [x, y] w polu 540 × 960 */
+/* podkład z ulicami dla śladu poza górami: budynki jako bryły, zieleń, której zwykła mapa aplikacji nie pokazuje */
+function o3Ulice(st) {
+  const at = st.layers.findIndex(l => l.type === "line"),
+    dark = !document.body.classList.contains("light"),
+    green = (id, sl, kind, col) => ({
+      id,
+      type: "fill",
+      source: "omt",
+      "source-layer": sl,
+      filter: ["match", ["get", "class"], kind, true, false],
+      paint: { "fill-color": col }
+    });
+  st.layers = st.layers.filter(l => l.type !== "hillshade");
+  st.layers.splice(
+    at < 0 ? st.layers.length : at,
+    0,
+    green("ul-t", "landcover", ["grass", "farmland"], dark ? "#24301c" : "#dfe5c0"),
+    green("ul-w", "landcover", ["wood"], dark ? "#1d2c18" : "#c5d3a2")
+  );
+  st.layers.forEach(l => {
+    if (l.type !== "fill-extrusion") return;
+    l.minzoom = 13.5;
+    l.paint = { ...l.paint, "fill-extrusion-color": dark ? "#4a3d2d" : "#e3d1b2", "fill-extrusion-opacity": 0.9 };
+  });
+}
+/* zdjęcie mapy: ośrodek albo hub, W zima, i = numer celu albo null, pts = punkty, które mają się zmieścić; day = dzień na nartach: { up kierunek, pad, runs linie tras, k gęstość, ulice }, wtedy same białe trasy (ulice = zwykła mapa z ulicami i budynkami zamiast gór) i pt(ll) → [x, y] w polu 540 × 960 */
 async function o3Shot(r, W, i, pts, day) {
   await mlLoad();
   const box = document.createElement("div");
@@ -18,16 +43,17 @@ async function o3Shot(r, W, i, pts, day) {
       D.b = pmBox(pts, r);
     }
     st.layers = st.layers.filter(l => l.type !== "symbol");
-    m3Style(st, r.y, 1.45, true, W);
+    if (day && day.ulice) o3Ulice(st);
+    else m3Style(st, r.y, 1.45, true, W);
     const h = i != null && r.hikes[i],
       dir = day ? day.up : W ? D.up : m3Dir(r);
     map = new maplibregl.Map({
       container: box,
       style: st,
       bounds: D.b,
-      fitBoundsOptions: { padding: { top: 330, bottom: 330, left: 40, right: 60 }, bearing: dir, maxZoom: 13 },
+      fitBoundsOptions: { padding: { top: 330, bottom: 330, left: 40, right: 60 }, bearing: dir, maxZoom: day && day.ulice ? 16.5 : 13 },
       bearing: dir,
-      pitch: 66,
+      pitch: day && day.ulice ? 48 : 66,
       maxPitch: 75,
       pixelRatio: day ? day.k : 2,
       interactive: false,
@@ -42,7 +68,7 @@ async function o3Shot(r, W, i, pts, day) {
       fit = () =>
         h
           ? m3Fly(map, h.ll, { zoom: 12.1, pitch: 66 }, { top: 300, bottom: 260 }, 0, () => false)
-          : m3Fit(map, D.p, day ? day.pad : { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 });
+          : m3Fit(map, D.p, day ? day.pad : { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 }, day ? (day.ulice ? 16.5 : 14.3) : undefined);
     if (day) {
       map.addSource("dz", { type: "geojson", data: { type: "FeatureCollection", features: day.runs } });
       map.addLayer({
@@ -65,14 +91,14 @@ async function o3Shot(r, W, i, pts, day) {
     await idle(12000);
     fit();
     await idle(9000);
-    if (map.queryTerrainElevation(h ? h.ll : [r.x, r.y]) == null) throw new Error("teren");
+    if (!(day && day.ulice) && map.queryTerrainElevation(h ? h.ll : [r.x, r.y]) == null) throw new Error("teren");
     if (day) {
       const g = map.getCanvas(),
         img = document.createElement("canvas");
       img.width = g.width;
       img.height = g.height;
       img.getContext("2d").drawImage(g, 0, 0);
-      return { cv: img, at: day.all.map(L => L.map(q => (({ x, y }) => [x, y])(map.project(q)))) };
+      return { cv: img, ulice: day.ulice, at: day.all.map(L => L.map(q => (({ x, y }) => [x, y])(map.project(q)))) };
     }
     const cv = document.createElement("canvas");
     cv.width = OBR.W;

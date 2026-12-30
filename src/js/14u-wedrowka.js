@@ -73,6 +73,7 @@ function wdProf(l) {
 }
 /* ekran jednej wędrówki; o = już policzone nagranie, from = punkt, z którego strony się tu weszło (od razu wybrany) */
 async function wdOpen(m, o, from) {
+  if (MODE !== "s") setMode("s"); // podkład i kolory lata
   if (!o) {
     rtFrame(m.name || tr("Wędrówka"), nrDate(m.t0), `<p class="small">${tr("Liczę…")}</p>`);
     $("rtcx").onclick = closeAccount;
@@ -106,11 +107,15 @@ async function wdOpen(m, o, from) {
         dot = s.no ? `<i class="skno" style="background:${WD_COL}">${s.no}</i>` : only ? "" : `<i class="wde">${s.k === "z" ? IC.flag : ""}</i>`;
       return `<div data-g="${j}"><p class="skup"><i></i><span>${IC.boot}${[...wdUp(l), nrMin(Math.max(1, Math.round(l.s / 60)))].join(", ")}</span></p><button type="button" class="skrun" data-run="${j}" aria-expanded="${wide}"><em>${hm(s.t)}</em><i style="background:${only ? "#e8a93a" : WD_COL}"></i><span>${only ? pause(s) : `${dot}<b>${esc(name(s))}</b>`}</span>${alt(s.p)}</button>${s.b && s.h ? `<p class="skup wdb"><i></i>${pause(s)}</p>` : ""}<div class="skdet"${wide ? "" : " hidden"}></div></div>`;
     },
+    /* płasko (miasto, spacer koło domu): zamiast gór mapa z ulicami, a podejście i najwyższy punkt nic nie mówią */
+    flat = !o.E || Math.max(...V.map(v => v.e)) - Math.min(...V.map(v => v.e)) < 120,
+    pace = skdNum((km / walk) * 3.6),
+    up = o.E ? Math.round(o.up / 10) * 10 : 0,
     longest = S.filter(s => s.b).sort((a, b) => b.b.b - b.b.a - (a.b.b - a.b.a))[0],
     facts = [
-      top && [tr("Najwyższy punkt"), Math.round(top.e) + " m", [where({ p: top }), hm(top.t)].filter(Boolean).join(", ")],
+      top && !flat && [tr("Najwyższy punkt"), Math.round(top.e) + " m", [where({ p: top }), hm(top.t)].filter(Boolean).join(", ")],
       longest && [tr("Najdłuższa przerwa"), nrMin(Math.round((longest.b.b - longest.b.a) / 60)), [where(longest), hm(longest.t)].filter(Boolean).join(", ")],
-      [tr("Tempo marszu"), skdNum((km / walk) * 3.6) + " km/h", tr("bez przerw")]
+      up && [tr("Tempo marszu"), pace + " km/h", tr("bez przerw")]
     ].filter(Boolean),
     prof = () => {
       if (!o.E) return "";
@@ -129,8 +134,8 @@ async function wdOpen(m, o, from) {
     title,
     `${nrDate(m.t0)} · ${hm(o.from)}–${hm(o.to)}`,
     `<div class="skday wday"><div id="skview"><div class="skmp"><div id="skmp"></div><div class="skmb"><button type="button" class="btn" id="skzoom" aria-pressed="false">${tr("Przybliż")}</button><button type="button" class="btn pri" id="skmov">${wkIc(WK_IC.play)}${tr("Film z dnia")}</button></div></div>
-<div class="skbr"><svg viewBox="0 0 350 44" preserveAspectRatio="none" aria-hidden="true">${o.brk.map(b => `<rect class="p" x="${X(b.a).toFixed(1)}" y="2" width="${Math.max(2, X(b.b) - X(b.a)).toFixed(1)}" height="42" rx="2"/>`).join("")}${prof()}<rect class="now" y="1" height="42" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
-<div class="skls"><div class="rtnum skn4"><span><b>${skdNum(km / 1000)}</b><small>km</small></span><span><b>${o.E ? Math.round(o.up / 10) * 10 : "–"}</b><small>${tr("m w górę")}</small></span><span><b>${wdHm(walk)}</b><small>${tr("w marszu")}</small></span><span><b>${wdHm(rest)}</b><small>${tr("przerwy")}${o.brk.length > 1 ? " ×" + o.brk.length : ""}</small></span></div>
+<div class="skbr"${flat && Q.length < 2 ? " hidden" : ""}><svg viewBox="0 0 350 44" preserveAspectRatio="none" aria-hidden="true">${o.brk.map(b => `<rect class="p" x="${X(b.a).toFixed(1)}" y="2" width="${Math.max(2, X(b.b) - X(b.a)).toFixed(1)}" height="42" rx="2"/>`).join("")}${prof()}<rect class="now" y="1" height="42" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
+<div class="skls"><div class="rtnum skn4"><span><b>${skdNum(km / 1000)}</b><small>km</small></span><span><b>${up || pace}</b><small>${up ? tr("m w górę") : "km/h"}</small></span><span><b>${wdHm(walk)}</b><small>${tr("w marszu")}</small></span><span><b>${wdHm(rest)}</b><small>${tr("przerwy")}${o.brk.length > 1 ? " ×" + o.brk.length : ""}</small></span></div>
 <div class="skruns"><p class="skrun wds"><em>${hm(o.from)}</em><i style="background:${WD_COL}"></i><span>${S[0].no ? `<i class="skno" style="background:${WD_COL}">${S[0].no}</i>` : `<i class="wde"></i>`}<b>${esc(name(S[0]))}</b></span>${alt(S[0].p)}</p>${Q.map(row).join("")}</div>
 <div class="wdf">${facts.map(([a, b, c]) => `<p><span>${a}<small>${esc(c)}</small></span><b>${b}</b></p>`).join("")}</div>
 <div class="nrb"><button type="button" id="skrec">${tr("Nagranie i GPX")}</button></div></div></div>`
@@ -143,7 +148,7 @@ async function wdOpen(m, o, from) {
     hi = o.E ? V.reduce((a, v) => (v.e > a.e ? v : a)) : V.reduce((a, v) => (rnM(v.ll, V[0].ll) > rnM(a.ll, V[0].ll) ? v : a)),
     lo = o.E ? V.reduce((a, v) => (v.e < a.e ? v : a)) : V[0],
     G = {
-      runs: legs.map(l => ({ L: l.L.length > 1 ? l.L : [], E: l.E, v: null, up: null })),
+      runs: legs.map(l => ({ L: l.L.length > 1 ? l.L : [], E: flat ? null : l.E, v: null, up: null })),
       pins: S.filter(s => s.h || s.k).map(s => ({ ll: s.p.ll, no: s.no })),
       hill: [hi.ll, lo.ll]
     },
@@ -160,7 +165,7 @@ async function wdOpen(m, o, from) {
       const el = cells[j].querySelector(".skdet"),
         l = legs[j];
       if (el.firstChild) return;
-      el.innerHTML = `<div class="skd1">${M.shot && G.runs[j].L.length ? skdShape(M.shot.at[2 * j], WD_COL) : ""}<div><p class="sknr">${[...wdUp(l), l.s > 60 && `${tr("średnio")} ${skdNum((l.m / l.s) * 3.6)} km/h`].filter(Boolean).join(", ")}</p></div></div>${wdProf(l)}`;
+      el.innerHTML = `<div class="skd1">${M.shot && G.runs[j].L.length ? skdShape(M.shot.at[2 * j], WD_COL) : ""}<div><p class="sknr">${[...wdUp(l), l.s > 60 && `${tr("średnio")} ${skdNum((l.m / l.s) * 3.6)} km/h`].filter(Boolean).join(", ")}</p></div></div>${flat ? "" : wdProf(l)}`;
     },
     all = V.map(v => v.ll),
     near = o.hits[0] && o.hits[0].x.r,
@@ -186,9 +191,9 @@ async function wdOpen(m, o, from) {
     M,
     key: "s|" + m.id + "|" + Q.length,
     flat: () => skdFlat(G, net),
-    solid: () => skdShot3(p, G, net, false),
+    solid: () => (flat ? Promise.reject() : skdShot3(p, G, net, false)).catch(() => skdShot3(p, G, [], false, true)),
     all: () => wide && Q.forEach((_, j) => det(j)),
-    film: shot =>
+    film: (shot, wait) =>
       skdFilm({
         lato: true,
         r: { runs: legs.map((l, i) => ({ s: at(l.t), d: Math.max(1, l.s), m: l.m, k: [i + 1] })) },
@@ -196,18 +201,17 @@ async function wdOpen(m, o, from) {
         Q: Q.flatMap((s, i) => [{ I: [i] }, ...(s.b ? [{ b: s.b, s }] : [])]),
         S: {},
         shot,
+        wait,
         title,
         day: nrDay0(m),
         num: i => (Q[goal(i)].no ? String(Q[goal(i)].no) : "•"),
         col,
-        name: x => name(Q[goal(x.k[0] - 1)]),
+        name: x => (s => (s.h ? name(s) : title))(Q[goal(x.k[0] - 1)]),
         brk: q => [`${tr("Przerwa")} ${nrMin(Math.round((q.b.b - q.b.a) / 60))}`, where(q.s) || `${hm(q.b.a)}–${hm(q.b.b)}`],
         big: skdNum(km / 1000) + " km",
-        cells: [
-          [o.E ? String(Math.round(o.up / 10) * 10) : "–", tr("m w górę")],
-          [wdHm(walk), tr("w marszu")],
-          [wdHm(rest), tr("przerwy")]
-        ]
+        cells: [up && [String(up), tr("m w górę")], [wdHm(walk), tr("w marszu")], rest && [wdHm(rest), tr("przerwy")], [pace, "km/h"]]
+          .filter(Boolean)
+          .slice(0, 3)
       })
   });
 }
