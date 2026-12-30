@@ -2605,3 +2605,17 @@ body:not(.summer) :is(.dncg,.dnleg) .l1{background:#8dbdf0}body:not(.summer) :is
 .ksg b{font-size:var(--t15);line-height:1.15;font-weight:500}.ksg .on b{font-weight:700}.ksg small{font-size:var(--t13);line-height:1.2;color:var(--mute)}
 @media (min-width:700px) and (max-width:1099px){:is(#v-statystyki,#v-ksiazka,#v-ranking){padding-inline:max(0px,calc((100% - 820px)/2))}}
 body:not(.light) .ksm:not(.on){opacity:.4}
+
+/* komputer (przegląd proporcji): lista bez odcisków tras, kontrolki mapy i karta miejsca w tej samej skali co lista, zakładki Planów na środku */
+@media (min-width:1100px){
+body.wide .item>.flg.oi{display:none}
+body.wide .zoom{gap:6px}body.wide .zoom button{width:32px;height:32px;min-width:32px;min-height:32px;font-size:var(--t17);border-radius:var(--r1)}body.wide .zoom button .ic{width:17px;height:17px}
+body.wide #sheet .phn h2:is(.hl1,.hl2){font-size:var(--t30)}
+body.wide #sheet .phb .smdesc.open{font-size:var(--t15)!important}body.wide #sheet .phb .phqc p{font-size:var(--t15)}
+body.wide #sheet .phb .seg button{min-height:42px;padding-top:8px;padding-bottom:8px}
+body.wide #sheet :is(.hclose,.hgear){width:36px;height:36px;min-width:36px;min-height:36px}
+body.wide .rks-kinds{flex-wrap:wrap;overflow:visible}
+body.wide.wtr .mtabs{width:100%;justify-self:center;margin-left:auto;margin-right:auto}
+body.wide #trside{padding-top:14px}
+}
+@media (min-width:1560px){body.wide .tcols{grid-template-rows:auto auto 1fr}body.wide :is(.tcol1,.tc2a){grid-row:1/4}body.wide .tacts{grid-row:3;align-self:start}}
