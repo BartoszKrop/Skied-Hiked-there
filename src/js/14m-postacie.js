@@ -227,14 +227,15 @@ const wkfId = () => {
 const wkfSvg = id =>
   `<svg class="wkf" viewBox="0 0 48 48" aria-hidden="true">${id === "kropka" ? "" : `<ellipse cx="24" cy="44.500" rx="13" ry="2.500" fill="rgba(20,12,4,.28)"/>`}<g class="o" stroke-width="3">${WKF[id][1].replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${+v + 3}"`)}</g><g>${WKF[id][1]}</g></svg>`;
 /* przycisk wyboru w panelu filmu i rząd postaci pod nagłówkiem; set(id) = podmień na mapie */
-function wkfBind(pane, set) {
+function wkfBind(pane, set, zima) {
   const b = pane.querySelector(".wkfb"),
     row = pane.querySelector(".wkfr"),
     draw = () => {
-      const id = wkfId();
-      b.innerHTML = wkfSvg(id);
-      row.innerHTML = Object.keys(WKF)
-        .map(k => `<button type="button" data-f="${k}" aria-label="${tr(WKF[k][0])}" aria-pressed="${k === id}">${wkfSvg(k)}</button>`)
+      const id = zima ? WKZ.id() : wkfId(),
+        rys = k => (zima ? WKZ.svg(k, "zjazd", { lean: 0.5, cr: 0.35 }) : wkfSvg(k));
+      b.innerHTML = rys(id);
+      row.innerHTML = Object.keys(zima ? WKZ.N : WKF)
+        .map(k => `<button type="button" data-f="${k}" aria-label="${tr(zima ? WKZ.N[k] : WKF[k][0])}" aria-pressed="${k === id}">${rys(k)}</button>`)
         .join("");
     };
   b.onclick = () => {
@@ -245,7 +246,7 @@ function wkfBind(pane, set) {
     const q = e.target.closest("[data-f]");
     if (!q) return;
     try {
-      localStorage.setItem(WKF_K, q.dataset.f);
+      localStorage.setItem(zima ? WKZ.KEY : WKF_K, q.dataset.f);
     } catch (e) {}
     draw();
     set(q.dataset.f);

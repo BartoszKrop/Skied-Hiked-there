@@ -472,11 +472,36 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
   const man = document.createElement("div");
   man.className = "wkm";
   man.innerHTML = live ? "<i></i>" : "<span></span>";
+  /* dzień na nartach: postać rysowana na bieżąco (zjazd ze spokojnymi skrętami, wyciąg według rodzaju, postój) */
+  const Z0 = { id: "", key: "", ph: 0.6, l: 0, cr: 0, at: 0 },
+    jazda = (m, end) => {
+      const now = performance.now(),
+        dt = Math.min(0.1, (now - Z0.at) / 1000),
+        s = end ? { k: "stoi" } : w.jak(m),
+        z = s.k === "zjazd",
+        go = z && !calm;
+      Z0.at = now;
+      if (go) Z0.ph += dt * 1.35;
+      Z0.l += ((go ? WKZ.luk(Z0.ph) : 0) - Z0.l) * Math.min(1, dt * 7);
+      Z0.cr += ((z ? (s.v > 55 ? 0.9 : 0.35) : 0) - Z0.cr) * Math.min(1, dt * 3);
+      const l = Math.round(Z0.l * 25) / 25,
+        cr = Math.round(Z0.cr * 10) / 10,
+        sn = go && Math.abs(l) > 0.34 ? Math.floor(now / 50) : 0,
+        key = [Z0.id, s.k, WKZ.wyc(s.k) ? "" : [l, cr, sn]].join();
+      if (key === Z0.key) return;
+      Z0.key = key;
+      man.firstChild.innerHTML = WKZ.svg(Z0.id, s.k, { lean: l, cr, sp: 0.55, t: sn / 20 });
+    };
   const face = id => {
+    if (w.jak) {
+      Z0.id = id;
+      Z0.key = "";
+      man.firstChild.className = "narty";
+      return jazda(w.toM(t), ended);
+    }
     man.firstChild.className = id;
     man.firstChild.innerHTML = wkfSvg(id);
   };
-  if (!live) (face(wkfId()), wkfBind(pane, face));
   if (live) man.classList.add("me");
   const mk = new maplibregl.Marker({ element: man, ...(m3 ? { opacityWhenCovered: "1" } : {}) });
   if (m3) mk._updateOpacity = () => {}; // jak m3Calm, ale bez miejsca w kolizjach nazw (zmieniałoby się co klatkę)
@@ -510,6 +535,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     z0 = cam0.zoom, // skąd zaczyna się przybliżanie
     hold = null, // palec na mapie: kamera czeka
     prep = null; // wczytywanie przed startem: { p: procent }
+  if (!live) (face(w.jak ? WKZ.id() : wkfId()), wkfBind(pane, face, !!w.jak));
   const zoom = m3 ? 13.7 : 14.1,
     pad = () => ({ top: 40, bottom: pane.offsetHeight + 10, left: 0, right: 0 });
   const paint = force => {
@@ -533,6 +559,7 @@ ${live ? "" : `<div class="wkfr" role="group" aria-label="${tr("Kto idzie po map
     bar.style.setProperty("--p", pc.toFixed(2) + "%");
     bar.setAttribute("aria-valuenow", Math.round(pc));
     if (live) return paintLive(m, q);
+    if (w.jak) jazda(m, t >= w.sec);
     set('[data-w="t"]', hh(t >= w.sec ? w.tot : Math.floor(z.min)));
     set('[data-w="d"]', `${(m / 1000).toFixed(1).replace(".", LANG === "en" ? "." : ",")} <i>km</i>`);
     set('[data-w="e"]', `${Math.round(z.e / 5) * 5} <i>m</i>`);

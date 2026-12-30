@@ -539,6 +539,17 @@ function nrFilmPlan(m, o) {
   const w = { r: null, p: [], key, net: mlEmpty(), hard: [], V, len, at, marks, T: [], tot };
   Object.assign(w, wkFilm(len, [], marks, W ? 48 : 32));
   w.at2 = d => ({ e: val(d).e, up: 0, min: (val(d).t - t0) / 60 });
+  /* kto i jak jedzie w filmie: rodzaj wyciągu z mapy, zjazd z prędkością w km/h, postój */
+  if (W)
+    w.jak = d => {
+      const s = val(d).t,
+        u = o.U.find(u => s >= o.P[u.a][2] && s < o.P[u.b][2]),
+        a = V[at(d).i],
+        b = V[Math.min(V.length - 1, at(d).i + 1)],
+        v = b.t > a.t ? ((b.d - a.d) / (b.t - a.t)) * 3.6 : 0;
+      if (u) return { k: u.free && v < 4 ? "stoi" : WKZ.lift(psInfo(u.o.p).t) };
+      return { k: v > 5 ? "zjazd" : "stoi", v };
+    };
   w.col = W ? { 0: PS_COL[0], 1: PS_COL[1], 2: PS_COL[2], 3: PS_COL[3], 4: nrGrey, l: "#4a5568", 5: nrGrey } : null;
   w.name = k => (k === "a" ? tr("start") : k === "z" ? tr("koniec") : nrName(k));
   w.foot = esc(`${m.name}, ${nrDate(m.t0)}`);
