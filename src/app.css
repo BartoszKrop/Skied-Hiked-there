@@ -2619,3 +2619,27 @@ body.wide.wtr .mtabs{width:100%;justify-self:center;margin-left:auto;margin-righ
 body.wide #trside{padding-top:14px}
 }
 @media (min-width:1560px){body.wide .tcols{grid-template-rows:auto auto 1fr}body.wide :is(.tcol1,.tc2a){grid-row:1/4}body.wide .tacts{grid-row:3;align-self:start}}
+
+/* komputer, okna: na środku zamiast arkuszy od dołu; kontrolki wyrównane do siebie */
+@media (min-width:1100px){
+body.wide{--tin:15px}
+body.wide #acctov:not(.full):not(:has(.rtv,.rtfull)){padding:calc(var(--hh,64px) + 16px) 16px 16px!important;justify-content:flex-start!important}
+body.wide #acctov:not(.full):not(:has(.rtv,.rtfull))>.card:first-child{margin-top:auto!important}
+body.wide #acctov:not(.full):not(:has(.rtv,.rtfull))>.card:last-child{margin-bottom:auto!important}
+body.wide #appdlg.okbot{align-items:center;padding:24px!important}
+body.wide #acctov.okbot>.card.ok-form,body.wide .dlgc.ok-form{border-radius:var(--r3)!important;border-bottom:1px solid var(--line);animation:popin .22s cubic-bezier(.2,.8,.3,1) both}
+body.wide :is(.card,.dlgc).ok-form::before{display:none}
+body.wide #acctov:has(.rtv){padding:24px!important;align-items:center;justify-content:center!important}
+body.wide #acctov .card.rtv{max-width:min(960px,94vw);width:100%;height:min(820px,100%);border-radius:var(--r3)}
+body.wide #v-wyjazdy.intrip>.mtabs{display:flex}
+body.wide .zoom{top:14px}
+body.wide :is(.mapchips,.mapchips2) .btn.sm{height:32px;min-height:32px}
+body.wide .mapchips2 :is(.btn.sm,#mebtn,#nrbtn){width:32px;min-width:32px}
+body.wide #tiers #tierreg{height:var(--gf)}body.wide #tiers #tierreg button{min-height:0}
+body.wide .tkbar{padding:10px 0}
+body.wide .tpct h1.lg{font-size:var(--t30)}
+body.wide #sheet .phbar .m3b{width:36px;height:36px;min-width:36px;min-height:36px}
+body.wide .sgf{display:flex;gap:12px}body.wide .sgf .btn{min-height:40px;padding:0 18px}
+body.wide .st-act .btn{min-height:44px;border-radius:var(--r2)}
+body.wide .setq label{margin-bottom:10px}
+}
