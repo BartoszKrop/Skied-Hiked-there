@@ -298,32 +298,7 @@ document.addEventListener("click", e => {
 /* ---------- zapis dnia: liczby, Wykres albo Mapa, czas dnia, zjazdy i przerwy ---------- */
 const SKD_V = [0, 20, 35, 50, 65],
   SKD_C = ["#7dbdf2", "#3f8fe6", "#1f57b8", "#6a2fb0", "#b0124f"],
-  skdSpeedCol = v => SKD_C[SKD_V.filter(a => v >= a).length - 1] || SKD_C[0],
-  skdLeg = () =>
-    `<div class="skspd"><div>${SKD_C.map(c => `<i style="background:${c}"></i>`).join("")}</div><p>${SKD_V.map((v, i) => `<span>${v}${i === 4 ? "+ km/h" : ""}</span>`).join("")}</p></div>`;
-/* wykres dnia: wyciąg w górę (przerywana), zjazd w dół, przerwa jako jasny pas */
-function skdChart(r, sel) {
-  const R = r.runs.filter(x => x.e0 !== null);
-  if (!R.length) return `<p class="small">${tr("Brak wysokości, więc nie ma wykresu.")}</p>`;
-  const lo = Math.min(...R.map(x => x.e1)),
-    hi = Math.max(...R.map(x => x.e0)),
-    X = t => 6 + (348 * (t - r.t0)) / Math.max(1, r.t1 - r.t0),
-    Y = e => 118 - (100 * (e - lo)) / Math.max(1, hi - lo),
-    f = n => n.toFixed(1);
-  let up = "",
-    prev = [X(r.t0), Y(R[0].e1)],
-    out = "";
-  r.runs.forEach((x, i) => {
-    if (x.e0 === null) return;
-    const a = [X(x.s), Y(x.e0)],
-      b = [X(skdEnd(x)), Y(x.e1)];
-    up += `M${f(prev[0])} ${f(prev[1])}L${f(a[0])} ${f(a[1])}`;
-    out += `<g data-run="${i}" class="${i === sel ? "on" : ""}"><path class="hit" d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}"/><path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}"/></g>`;
-    prev = b;
-  });
-  const brk = r.breaks.map(b => `<rect x="${f(X(b.a))}" y="14" width="${f(Math.max(2, X(b.b) - X(b.a)))}" height="106" rx="3"/>`).join("");
-  return `<svg class="skch" viewBox="0 0 360 136" role="img" aria-label="${tr("Wykres dnia")}">${brk}<path class="up" d="${up}"/>${out}<text x="6" y="133">${skdHm(r.t0)}</text><text x="354" y="133" text-anchor="end">${skdHm(r.t1)}</text><text x="6" y="11">${hi} m</text></svg>`;
-}
+  skdSpeedCol = v => SKD_C[SKD_V.filter(a => v >= a).length - 1] || SKD_C[0];
 /* punkty jednego zjazdu z prędkością z ostatnich ≥4 s: [{q, v, m}], v w km/h, m od początku */
 function skdRunPts(TR, x) {
   for (const { t0, P } of TR) {
@@ -343,89 +318,233 @@ function skdRunPts(TR, x) {
   }
   return null;
 }
-/* mapa dnia bez podkładu z internetu: trasy i wyciągi z danych aplikacji, pod nimi ślad. Wybrany zjazd kolorami prędkości, a bez śladu cała jego trasa; zoom = tylko ten zjazd */
-function skdMap(r, TR, F, sel, zoom) {
-  const x = r.runs[sel],
-    key = f => (f.properties.t === "l" ? "" : nrKey(f.properties, f.geometry.coordinates)),
-    rode = new Set(r.runs.flatMap(z => z.k)),
-    mine = new Set(x ? x.k : []),
-    V = x && skdRunPts(TR, x),
-    /* ten sam numer trasy bywa w sąsiednim ośrodku: bez śladu bierzemy tylko trasy leżące razem */
-    pick = K => {
-      const L = F.filter(f => K.has(key(f))),
-        c = f => f.geometry.coordinates[f.geometry.coordinates.length >> 1],
-        mid = i => L.map(f => c(f)[i]).sort((a, b) => a - b)[L.length >> 1];
-      if (L.length < 3) return L;
-      const m = [mid(0), mid(1)],
-        D = L.map(f => rnM(m, c(f))),
-        lim = 800 + 2.5 * D.slice().sort((a, b) => a - b)[D.length >> 1];
-      return L.filter((f, i) => D[i] <= lim);
-    },
-    own = new Set(TR.length ? [] : pick(rode)),
-    box =
-      zoom && V
-        ? V.map(p => p.q)
-        : TR.length && !(zoom && mine.size)
-          ? TR.flatMap(t => t.P)
-          : (TR.length ? pick(mine) : [...own].filter(f => !zoom || mine.has(key(f)))).flatMap(f => f.geometry.coordinates);
-  if (!box.length) return `<p class="small">${tr("Ślad tego dnia jest tylko w telefonie, na którym go nagrano.")}</p>`;
-  let x0 = 1e9,
-    x1 = -1e9,
-    y0 = 1e9,
-    y1 = -1e9;
-  box.forEach(q => ((x0 = Math.min(x0, q[0])), (x1 = Math.max(x1, q[0])), (y0 = Math.min(y0, q[1])), (y1 = Math.max(y1, q[1]))));
-  const H = 230,
-    kx = Math.cos((y0 * Math.PI) / 180),
-    k = Math.min(312 / Math.max((x1 - x0) * kx, 0.003), (H - 48) / Math.max(y1 - y0, 0.003)),
-    cx = (x0 + x1) / 2,
-    cy = (y0 + y1) / 2,
-    X = q => 180 + (q[0] - cx) * kx * k,
-    Y = q => H / 2 - (q[1] - cy) * k,
-    at = q => `${X(q).toFixed(1)} ${Y(q).toFixed(1)}`,
-    seen = q => X(q) > -20 && X(q) < 380 && Y(q) > -20 && Y(q) < H + 20,
-    line = L => "M" + L.map(at).join("L"),
-    near = F.filter(f => f.geometry.coordinates.some(seen));
-  let base = "",
-    top = "",
-    tag = "";
-  near.forEach(f => {
-    const p = f.properties,
-      d = line(f.geometry.coordinates);
-    base += p.t === "l" ? `<path class="l" d="${d}"/>` : `<path class="r${p.c === 3 ? " k" : ""}" d="${d}" stroke="${nrRunCol(p.c)}"/>`;
-    if (own.has(f)) base += `<path class="g" d="${d}"/>`;
-    if (!V && (TR.length || own.has(f)) && mine.has(key(f))) top += `<path class="w" d="${d}"/><path class="s" d="${d}" stroke="var(--accent)"/>`;
-  });
-  TR.forEach(({ P }) => {
-    let d = "";
-    P.forEach((q, i) => (d += (i && !nrIs(q) ? "L" : "M") + at(q)));
-    base += `<path class="g" d="${d}"/>`;
-  });
-  if (V) {
-    let c = "",
-      d = "",
-      w = "";
-    const out = [];
-    V.forEach((p, i) => {
-      if (!i || p.gap) return (w += "M" + at(p.q));
-      w += "L" + at(p.q);
-      const n = skdSpeedCol(p.v);
-      if (n !== c) {
-        if (d) out.push(`<path class="s" d="${d}" stroke="${c}"/>`);
-        c = n;
-        d = "M" + at(V[i - 1].q);
-      }
-      d += "L" + at(p.q);
-    });
-    if (d) out.push(`<path class="s" d="${d}" stroke="${c}"/>`);
-    top = `<path class="w" d="${w}"/>${out.join("")}`;
-    const m = V.reduce((a, b) => (b.v > a.v ? b : a)),
-      mx = X(m.q),
-      my = Y(m.q),
-      tx = Math.max(34, Math.min(326, mx)),
-      ty = my > 34 ? my - 19 : my + 19;
-    tag = `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5"/><rect x="${(tx - 31).toFixed(1)}" y="${(ty - 10).toFixed(1)}" width="62" height="20" rx="10"/><text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle">${Math.round(x.v)} km/h</text>`;
+/* geometria dnia: dla każdego zjazdu linia (ze śladu, a bez niego cała trasa), prędkości, kolor i wyciąg przed nim; { runs: [{L, v, c, up}], trace } */
+function skdGeo(r, TR, F) {
+  const key = f => nrKey(f.properties, f.geometry.coordinates),
+    T = F.filter(f => f.properties.t !== "l"),
+    lifts = F.filter(f => f.properties.t === "l"),
+    mid = f => f.geometry.coordinates[f.geometry.coordinates.length >> 1],
+    med = L => L.slice().sort((a, b) => a - b)[L.length >> 1],
+    K = new Set(r.runs.flatMap(x => x.k)),
+    by = new Map(),
+    thin = (L, n) => (L.length <= n ? L : L.filter((_, i) => !(i % Math.ceil(L.length / n)) || i === L.length - 1));
+  /* ten sam numer trasy bywa w sąsiednim ośrodku: bez śladu bierzemy tylko trasy leżące razem */
+  let own = T.filter(f => K.has(key(f)));
+  if (own.length > 2) {
+    const m = [med(own.map(f => mid(f)[0])), med(own.map(f => mid(f)[1]))],
+      lim = 800 + 2.5 * med(own.map(f => rnM(m, mid(f))));
+    own = own.filter(f => rnM(m, mid(f)) <= lim);
   }
-  return `<svg class="skmap" viewBox="0 0 360 ${H}" role="img" aria-label="${tr("Mapa dnia")}"><g class="b">${base}</g>${top}<g class="t">${tag}</g></svg>${V ? skdLeg() : ""}${TR.length ? "" : `<p class="small">${tr("Dokładny ślad jest w telefonie, na którym powstał. Tu widać trasy, którymi jechałeś.")}</p>`}`;
+  own.forEach(f => {
+    const o = by.get(key(f));
+    if (!o || o.geometry.coordinates.length < f.geometry.coordinates.length) by.set(key(f), f);
+  });
+  /* średnia z sąsiednich odczytów: drgania GPS nie robią z trasy piły */
+  const soft = (V, P) =>
+    P.map(p => {
+      const i = V.indexOf(p),
+        N = V.slice(Math.max(0, i - 4), i + 5);
+      return i < 4 || i > V.length - 5 ? [p.q[0], p.q[1]] : [0, 1].map(k => N.reduce((s, n) => s + n.q[k], 0) / N.length);
+    });
+  let last = null,
+    trace = false;
+  const runs = r.runs.map(x => {
+    const V = skdRunPts(TR, x),
+      f = by.get(x.k[0]),
+      P = V ? thin(V, 70) : null,
+      L = P ? soft(V, P) : f ? thin(f.geometry.coordinates, 70) : [];
+    trace = trace || !!V;
+    let up = null;
+    if (L.length) {
+      let best = 500;
+      lifts.forEach(l => {
+        const c = l.geometry.coordinates;
+        [c, c.slice().reverse()].forEach(c => {
+          const a = rnM(c[c.length - 1], L[0]),
+            b = last ? rnM(c[0], last) : 100;
+          if (a < 220 && b < 350 && a + b < best) ((best = a + b), (up = { L: c, n: l.properties.n || "", k: psInfo(l.properties).t }));
+        });
+      });
+      last = L[L.length - 1];
+    }
+    return { L, V, v: P ? P.map(p => p.v) : null, c: f ? f.properties.c : 4, up };
+  });
+  return { runs, trace };
+}
+const SKW = 540,
+  SKH = 960,
+  skdPad = { top: 330, bottom: 260, left: 50, right: 50 };
+/* płaskie zdjęcie dnia (od razu, bez internetu): trasy i wyciągi z danych aplikacji na jasnym tle, w tym samym polu co 3D */
+function skdFlat(G, F) {
+  const A = G.runs.flatMap(g => g.L);
+  if (!A.length) return null;
+  const X = A.map(q => q[0]),
+    Y = A.map(q => q[1]),
+    [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+    kx = Math.cos((y0 * Math.PI) / 180),
+    w = SKW - skdPad.left - skdPad.right,
+    h = SKH - skdPad.top - skdPad.bottom,
+    k = Math.min(w / Math.max((x1 - x0) * kx, 0.004), h / Math.max(y1 - y0, 0.004)),
+    pt = q => [SKW / 2 + (q[0] - (x0 + x1) / 2) * kx * k, skdPad.top + h / 2 - (q[1] - (y0 + y1) / 2) * k],
+    cv = document.createElement("canvas"),
+    c = cv.getContext("2d");
+  cv.width = SKW * 2;
+  cv.height = SKH * 2;
+  c.scale(2, 2);
+  const g = c.createLinearGradient(0, 0, 0, SKH);
+  g.addColorStop(0, "#d3e3f6");
+  g.addColorStop(1, "#edf4fc");
+  c.fillStyle = g;
+  c.fillRect(0, 0, SKW, SKH);
+  c.lineCap = c.lineJoin = "round";
+  F.forEach(f => {
+    const L = f.geometry.coordinates.map(pt);
+    if (!L.some(p => p[0] > -40 && p[0] < SKW + 40 && p[1] > -40 && p[1] < SKH + 40)) return;
+    c.beginPath();
+    L.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0], p[1]));
+    const l = f.properties.t === "l";
+    c.setLineDash(l ? [3, 4] : []);
+    c.strokeStyle = l ? "#8fa3bf" : "#fff";
+    c.lineWidth = l ? 1 : 5;
+    c.stroke();
+  });
+  return { cv, flat: true, at: skdLines(G).map(L => L.map(pt)) };
+}
+/* wszystkie linie dnia po kolei: zjazd, wyciąg, zjazd, wyciąg… */
+const skdLines = G => G.runs.flatMap(g => [g.L, g.up ? g.up.L : []]);
+/* to samo w 3D: mapa rysuje się raz poza ekranem i znika z pamięci (o3Shot) */
+async function skdShot3(p, G, F) {
+  const A = G.runs.flatMap(g => g.L),
+    by = [q => q[0], q => q[1], q => q[0] + q[1], q => q[0] - q[1]].flatMap(f => {
+      const S = A.slice().sort((a, b) => f(a) - f(b));
+      return [S[0], S[S.length - 1]];
+    }),
+    down = G.runs.filter(g => g.L.length > 1).map(g => ({ properties: {}, geometry: { coordinates: [g.L[0], g.L[g.L.length - 1]] } }));
+  return o3Shot(p, true, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
+    up: m3Up(down, p),
+    pad: skdPad,
+    runs: F,
+    all: skdLines(G),
+    k: navigator.deviceMemory < 4 ? 2 : 2.5
+  });
+}
+/* kolejne zjazdy tą samą trasą to jeden wiersz „×4”; przerwa osobno */
+function skdGroups(r) {
+  const G = [];
+  [...r.runs.map((x, i) => ({ t: x.s, x, i })), ...r.breaks.map(b => ({ t: b.a, b }))]
+    .sort((a, b) => a.t - b.t)
+    .forEach(q => {
+      const z = G[G.length - 1];
+      if (q.b) G.push({ t: q.t, b: q.b });
+      else if (z && z.I && q.x.k[0] && r.runs[z.I[0]].k[0] === q.x.k[0]) z.I.push(q.i);
+      else G.push({ t: q.t, I: [q.i] });
+    });
+  return G;
+}
+/* kształt zjazdu do szczegółów, w tym samym ujęciu co mapa */
+function skdShape(L, c) {
+  if (!L.length) return "";
+  const X = L.map(p => p[0]),
+    Y = L.map(p => p[1]),
+    [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+    k = 52 / Math.max(x1 - x0, y1 - y0, 1),
+    P = L.map(p => [32 + (p[0] - (x0 + x1) / 2) * k, 32 + (p[1] - (y0 + y1) / 2) * k].map(v => v.toFixed(1)));
+  return `<svg class="skshp" viewBox="0 0 64 64" aria-hidden="true"><path d="M${P.map(p => p.join(" ")).join("L")}" stroke="${c}"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="4" stroke="${c}"/></svg>`;
+}
+/* mapa dnia: zdjęcie gór i na nim trasy; show(zjazd | -1, blisko) podświetla zjazd z jego wyciągiem i przesuwa kadr */
+function skdView(box, r, G, num) {
+  let S = null,
+    vb = null,
+    raf = 0,
+    url = "",
+    cur = [-1, false];
+  const f1 = v => v.toFixed(1),
+    path = L => (L.length ? "M" + L.map(p => f1(p[0]) + " " + f1(p[1])).join("L") : ""),
+    fit = (L, min, pad) => {
+      const AS = Math.max(1, box.clientWidth / (box.clientHeight || 1)) || 360 / 280;
+      const X = L.map(p => p[0]),
+        Y = L.map(p => p[1]),
+        [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+        w = Math.min(SKW, Math.max(min, (x1 - x0) * pad, (y1 - y0) * (pad + 0.08) * AS)),
+        h = w / AS;
+      return [Math.max(0, Math.min(SKW - w, (x0 + x1 - w) / 2)), Math.max(0, Math.min(SKH - h, (y0 + y1 - h) / 2 + h * 0.05)), w, h];
+    },
+    put = v => {
+      vb = v;
+      const s = box.querySelector("svg");
+      s.setAttribute("viewBox", v.map(f1).join(" "));
+      s.querySelectorAll("[data-at]").forEach(g =>
+        g.setAttribute("transform", `translate(${g.dataset.at}) scale(${(v[2] / (box.clientWidth || 360)).toFixed(3)})`)
+      );
+    },
+    draw = () => {
+      const [i, near] = cur,
+        L = i < 0 ? [] : S.at[2 * i],
+        up = i < 0 ? [] : S.at[2 * i + 1],
+        c = i < 0 ? "" : nrRunCol(G.runs[i].c),
+        v = i >= 0 && near && G.runs[i].v;
+      let line = L.length ? `<path class="s" d="${path(L)}" stroke="${c}"/>` : "";
+      if (v && L.length) {
+        line = "";
+        for (let a = 0; a < L.length - 1;) {
+          let b = a + 1;
+          while (b < L.length - 1 && skdSpeedCol(v[b + 1]) === skdSpeedCol(v[a + 1])) b++;
+          line += `<path class="s" d="${path(L.slice(a, b + 1))}" stroke="${skdSpeedCol(v[a + 1])}"/>`;
+          a = b;
+        }
+      }
+      const m = L[L.length >> 1];
+      box.querySelector(".on").innerHTML = L.length
+        ? `<path class="lw" d="${path(up)}"/><path class="l" d="${path(up)}"/><path class="w" d="${path(L)}"/>${line}<g data-at="${f1(m[0])} ${f1(m[1])}"><circle r="12" fill="${c}"/><text y="4.5" text-anchor="middle">${esc(num(i))}</text></g>`
+        : "";
+      put(vb);
+    },
+    aim = () => {
+      const [i, near] = cur,
+        L = near && i >= 0 && S.at[2 * i].length ? fit(S.at[2 * i], 150, 1.5) : fit(S.at.filter((_, k) => !(k % 2)).flat(), 250, 1.12),
+        a = vb,
+        t0 = performance.now();
+      cancelAnimationFrame(raf);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return put(L);
+      const step = n => {
+        if (!box.isConnected) return;
+        const k = Math.min(1, Math.max(0, (n - t0) / 420)),
+          e = 1 - Math.pow(1 - k, 3);
+        put(a.map((x, j) => x + (L[j] - x) * e));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+  return {
+    get shot() {
+      return S;
+    },
+    async set(s) {
+      const b = await new Promise(ok => s.cv.toBlob(ok, "image/jpeg", 0.86));
+      if (!box.isConnected || !b) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(b);
+      S = s;
+      const seen = new Set(),
+        base = r.runs.map((x, i) => {
+          const k = x.k[0] || i;
+          if (seen.has(k) || !s.at[2 * i].length) return "";
+          seen.add(k);
+          const d = path(s.at[2 * i]);
+          return `<path class="bw" d="${d}"/><path class="b" d="${d}" stroke="${nrRunCol(G.runs[i].c)}"/>`;
+        });
+      box.innerHTML = `<svg class="skmap" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr("Mapa dnia")}"><image href="${url}" width="${SKW}" height="${SKH}"/>${base.join("")}<g class="on"></g></svg><small class="sksrc">${s.flat ? "© OpenStreetMap, OpenSkiMap" : m3Src(true)}</small>`;
+      vb = fit(s.at.filter((_, k) => !(k % 2)).flat(), 250, 1.12);
+      draw();
+      if (cur[1]) aim();
+    },
+    show(i, near) {
+      if (cur[0] === i && cur[1] === near) return;
+      const go = near !== cur[1] || (near && i !== cur[0]);
+      cur = [i, near];
+      if (S) (draw(), go && aim());
+    }
+  };
 }
 /* prędkość wzdłuż jednego zjazdu */
 function skdSpeed(V, x) {
@@ -456,6 +575,7 @@ function skdSplit(r) {
 const skdNo = p =>
     p ? `<i class="skno${p.n && psIsNum(p.n) ? "" : " d"}" style="background:${nrRunCol(p.c)}">${p.n && psIsNum(p.n) ? esc(p.n) : ""}</i>` : "",
   skdMs = s => `${Math.floor(s / 60)}:${nrPad(Math.round(s % 60))}`;
+/* zapis dnia: u góry mapa z trasami i pasek godzin, pod nimi zjazdy i cienkie wyciągi. Na telefonie szczegóły zjazdu po stuknięciu, na komputerze od razu */
 async function skdOpen(id, day) {
   const r = skdDay(id, day),
     p = byIdW[id];
@@ -467,7 +587,7 @@ async function skdOpen(id, day) {
     const P = await nrPts(i).catch(() => []);
     if (P.length > 1) TR.push({ t0: Math.round(t / 1000), P });
   }
-  /* nagranie tego dnia: film i GPX */
+  /* nagranie tego dnia: GPX i poprawki */
   const rec = all.find(m => m.mode === "w" && ids.has(m.id));
   const F = p ? await psNear(p).catch(() => []) : [],
     by = new Map();
@@ -476,54 +596,131 @@ async function skdOpen(id, day) {
     const k = nrKey(f.properties, f.geometry.coordinates);
     if (!by.has(k) || (!psName(by.get(k)) && psName(f.properties))) by.set(k, f.properties);
   });
-  let tab = "chart",
-    zoom = false,
-    sel = 0;
-  r.runs.forEach((x, i) => x.v > r.runs[sel].v && (sel = i));
   const S = skdSum(r),
+    G = skdGeo(r, TR, F),
+    Q = skdGroups(r),
     of = x => (x.k[0] ? by.get(x.k[0]) : null),
     name = x => {
       const q = of(x);
       return q ? psName(q) || psTitle(q) : x.k[0] ? nrRunTitle(x.k[0]).t : tr("Zjazd poza trasami");
     },
-    items = [...r.runs.map((x, i) => ({ t: x.s, x, i })), ...r.breaks.map(b => ({ t: b.a, b }))].sort((a, b) => a.t - b.t);
+    num = i => {
+      const q = of(r.runs[i]);
+      return q && q.n && psIsNum(q.n) ? String(q.n).slice(0, 4) : String(i + 1);
+    },
+    col = i => {
+      const q = of(r.runs[i]);
+      if (q && G.runs[i].c === 4) G.runs[i].c = q.c;
+      return nrRunCol(G.runs[i].c);
+    },
+    X = t => (350 * (t - r.t0)) / Math.max(1, r.t1 - r.t0),
+    wide = matchMedia("(min-width: 900px)").matches,
+    prevEnd = i => {
+      const s = r.runs[i].s;
+      return Math.max(r.t0, ...r.runs.filter(x => skdEnd(x) <= s).map(skdEnd), ...r.breaks.filter(b => b.b <= s).map(b => b.b));
+    },
+    lift = i => {
+      const m = Math.round((r.runs[i].s - prevEnd(i)) / 60),
+        u = G.runs[i].up;
+      return m < 1 && !u
+        ? ""
+        : `<p class="skup"><i></i><span>${IC.lift}${[u && u.n ? esc(u.n) : "", m > 0 ? nrMin(m) : ""].filter(Boolean).join(", ")}</span></p>`;
+    },
+    ticks = Q.map(q =>
+      q.b
+        ? `<rect class="p" x="${X(q.b.a).toFixed(1)}" y="11" width="${Math.max(3, X(q.b.b) - X(q.b.a)).toFixed(1)}" height="6" rx="3"/>`
+        : q.I.map(i => `<rect x="${Math.min(346, X(r.runs[i].s)).toFixed(1)}" y="5" width="4" height="18" rx="2" fill="${col(i)}"/>`).join("")
+    ).join(""),
+    rows = Q.map((q, j) => {
+      if (q.b)
+        return `<div data-g="${j}"><p class="skpz">${skdHm(q.b.a)}<i></i><span>${IC.clock}<b>${tr("Przerwa")}</b>${nrMin(Math.round((q.b.b - q.b.a) / 60))}</span></p></div>`;
+      const i = q.I[0],
+        x = r.runs[i],
+        n = q.I.length;
+      return `<div data-g="${j}">${lift(i)}<button type="button" class="skrun" data-run="${j}" aria-expanded="${wide}"><em>${skdHm(x.s)}</em><i style="background:${col(i)}"></i><span>${skdNo(of(x))}<b>${esc(name(x))}</b>${n > 1 ? `<u class="n">×${n}</u>` : ""}</span><u><b>${Math.round(Math.max(...q.I.map(k => r.runs[k].v)))}</b> km/h</u></button><div class="skdet"${wide ? "" : " hidden"}></div></div>`;
+    }).join("");
   rtFrame(
     p ? p.n : tr("Dzień na nartach"),
     `${day.slice(8)}.${day.slice(5, 7)}.${day.slice(0, 4)} · ${skdHm(r.t0)}–${skdHm(r.t1)}`,
-    `<div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span></div>
-<div class="skf"><button type="button" data-skt="chart">${tr("Wykres")}</button><button type="button" data-skt="map">${tr("Mapa")}</button></div><div id="skview"></div><div id="skone"></div>${skdSplit(r)}<div class="skruns"><div class="skrh"><span>km</span><span>km/h</span><span>${tr("czas")}</span></div>${items
-      .map(q =>
-        q.b
-          ? `<div class="skbrk"><span>${tr("Przerwa")}</span>${skdHm(q.b.a)}–${skdHm(q.b.b)}</div>`
-          : `<button type="button" class="skrun" data-run="${q.i}"><em>${q.i + 1}</em><span>${skdNo(of(q.x))}<b>${esc(name(q.x))}</b></span><u>${skdNum(q.x.m / 1000)}</u><u>${Math.round(q.x.v)}</u><u>${skdMs(q.x.d)}</u></button>`
-      )
-      .join(
-        ""
-      )}</div><div class="nrb">${rec ? `<button type="button" id="skfilm">${wkIc(WK_IC.play)}${tr("Film i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div>`
+    `<div class="skday"><div id="skview"><div class="skmp"><div id="skmp"></div><div class="skmb"><button type="button" class="btn" id="skzoom" aria-pressed="false">${tr("Przybliż")}</button><button type="button" class="btn pri" id="skmov">${wkIc(WK_IC.play)}${tr("Film z dnia")}</button></div></div>
+<div class="skbr"><svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><rect class="o" x="0" y="13" width="350" height="2" rx="1"/>${ticks}<rect class="now" y="1" height="26" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
+<div class="skls"><div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span></div>
+<div class="skruns">${rows}</div>${skdSplit(r)}<div class="nrb">${rec ? `<button type="button" id="skrec">${tr("Nagranie i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div></div></div>`
   );
   $("rtcx").onclick = closeAccount;
   const view = $("skview"),
     card = view.closest(".card"),
-    draw = () => {
-      const x = r.runs[sel],
-        V = zoom && x && skdRunPts(TR, x);
-      view.innerHTML = tab === "map" ? skdMap(r, TR, F, sel, zoom) + (V ? skdSpeed(V, x) : "") : skdChart(r, sel);
-      $("skone").innerHTML = x
-        ? `<div class="skone"><div class="skoh"><b>${sel + 1}. ${esc(name(x))}</b><button type="button" class="btn sm" data-skz aria-pressed="${zoom}">${tr(zoom ? "Cały dzień" : "Powiększ")}</button></div><div class="rtnum skn4"><span><b>${Math.round(x.v)}</b><small>km/h max</small></span><span><b>${Math.round((x.m / x.d) * 3.6)}</b><small>${tr("średnio")}</small></span><span><b>${skdMs(x.d)}</b><small>${tr("czas")}</small></span><span><b>${x.dr == null ? "–" : x.dr}</b><small>${tr("m w dół")}</small></span></div></div>`
-        : "";
-      card.querySelectorAll("[data-skt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.skt === tab)));
-      card.querySelectorAll(".skrun").forEach(b => b.classList.toggle("on", +b.dataset.run === sel));
+    now = view.querySelector(".now"),
+    time = $("sktime"),
+    M = skdView($("skmp"), r, G, num),
+    cells = [...card.querySelectorAll("[data-g]")];
+  card.classList.add("skcard");
+  let sel = 0,
+    zoom = false,
+    hold = null; // po stuknięciu wybór zostaje, dopóki lista się nie przesunie
+  const det = j => {
+      const q = Q[j],
+        el = cells[j].querySelector(".skdet");
+      if (!q.I || el.firstChild) return;
+      const one = k => {
+        const x = r.runs[k];
+        return `<p class="sknr">${[skdNum(x.m / 1000) + " km", skdMs(x.d) + " min", x.dr == null ? "" : x.dr + " " + tr("m w dół"), tr("średnio") + " " + Math.round((x.m / x.d) * 3.6) + " km/h"].filter(Boolean).join(", ")}</p>`;
+      };
+      const top = q.I.reduce((a, k) => (r.runs[k].v > r.runs[a].v ? k : a)),
+        V = G.runs[top].V;
+      el.innerHTML = `<div class="skd1">${M.shot ? skdShape(M.shot.at[2 * top], col(top)) : ""}<div>${q.I.length > 1 ? q.I.map(k => `<p class="sksub"><span>${skdHm(r.runs[k].s)}</span><span>${skdMs(r.runs[k].d)} min</span><b>${Math.round(r.runs[k].v)} km/h</b></p>`).join("") : one(top)}</div></div>${V && V.length > 3 ? skdSpeed(V, r.runs[top]) : ""}`;
+    },
+    pick = j => {
+      sel = j;
+      const q = Q[j],
+        a = q.b ? q.b.a : r.runs[q.I[0]].s,
+        b = q.b ? q.b.b : r.runs[q.I[q.I.length - 1]].s;
+      cells.forEach((c, k) => c.classList.toggle("on", k === j));
+      now.setAttribute("x", Math.max(0, Math.min(344, X(a)) - 3).toFixed(1));
+      now.setAttribute("width", (Math.min(344, X(b)) - Math.min(344, X(a)) + 10).toFixed(1));
+      time.value = j;
+      time.setAttribute("aria-valuetext", skdHm(q.t));
+      M.show(q.b ? -1 : q.I[0], zoom);
+    },
+    /* wiersz „na bieżąco”: linia odniesienia jedzie z góry na dół listy, więc pierwszy i ostatni też da się wybrać */
+    scan = () => {
+      if (hold !== null && Math.abs(card.scrollTop - hold) < 24) return;
+      hold = null;
+      const c = card.getBoundingClientRect(),
+        top = wide ? c.top : view.getBoundingClientRect().bottom,
+        room = card.scrollHeight - card.clientHeight,
+        y = top + (c.bottom - top) * (room > 0 ? card.scrollTop / room : 0);
+      let j = 0;
+      cells.forEach((x, k) => x.getBoundingClientRect().top <= y && (j = k));
+      if (j !== sel) pick(j);
     };
+  let tick = 0;
+  card.addEventListener("scroll", () => (tick ||= requestAnimationFrame(() => ((tick = 0), scan()))), { passive: true });
   card.addEventListener("click", e => {
-    const t = e.target.closest("[data-skt]"),
-      n = e.target.closest("[data-run]");
-    if (t) ((tab = t.dataset.skt), (zoom = false));
-    else if (e.target.closest("[data-skz]")) ((zoom = !zoom), (tab = "map"));
-    else if (n) sel = +n.dataset.run;
-    else return;
-    draw();
+    const n = e.target.closest("[data-run]");
+    if (!n) return;
+    const j = +n.dataset.run,
+      d = cells[j].querySelector(".skdet");
+    det(j);
+    d.hidden = !d.hidden;
+    n.setAttribute("aria-expanded", String(!d.hidden));
+    hold = card.scrollTop;
+    pick(j);
   });
-  if (rec) $("skfilm").onclick = () => nrSum(rec.id);
+  time.oninput = () => {
+    const j = +time.value,
+      top = wide ? card.getBoundingClientRect().top + 60 : view.getBoundingClientRect().bottom;
+    card.scrollTop += cells[j].getBoundingClientRect().top - top - 6;
+    hold = card.scrollTop;
+    pick(j);
+  };
+  $("skzoom").onclick = () => {
+    zoom = !zoom;
+    $("skzoom").textContent = tr(zoom ? "Cały dzień" : "Przybliż");
+    $("skzoom").setAttribute("aria-pressed", String(zoom));
+    M.show(Q[sel].b ? -1 : Q[sel].I[0], zoom);
+  };
+  if (rec) $("skrec").onclick = () => nrSum(rec.id);
   $("skdel").onclick = () => {
     const old = skdRaw().find(x => x.place === id && x.day === day && !x.del && (!x.own || x.own === skdOwn())),
       again = () => curId === id && renderSheet();
@@ -537,7 +734,25 @@ async function skdOpen(id, day) {
       again();
     });
   };
-  draw();
+  pick(0);
+  const key = id + "|" + day + "|" + r.runs.length,
+    flat = SKD.shot && SKD.shot.key === key ? SKD.shot.s : skdFlat(G, F);
+  if (!flat) {
+    view.querySelector(".skmp").remove();
+    if (wide) Q.forEach((_, j) => det(j));
+    return;
+  }
+  const film = () => skdFilm({ r, G, Q, S, shot: M.shot || flat, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col });
+  $("skmov").onclick = film;
+  await M.set(flat);
+  if (wide && view.isConnected) Q.forEach((_, j) => det(j));
+  if (flat.flat && p && o3ok() && wk3ok() && navigator.onLine !== false)
+    skdShot3(p, G, F)
+      .then(s => {
+        SKD.shot = { key, s };
+        return view.isConnected && M.set(s);
+      })
+      .catch(() => {});
 }
 /* ---------- rekordy zjazdów: dodatek dla chętnych, jedna linijka na dole Statów ---------- */
 const skdStatRow = () => {

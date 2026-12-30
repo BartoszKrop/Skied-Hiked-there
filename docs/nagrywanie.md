@@ -1,6 +1,6 @@
 # Nagrywanie wyjścia: „Idę” (lato) i „Jeżdżę” (zima)
 
-Kod: `14o-slad.js` (odczyty, zapis, liczenie, bez ekranu), `14p-nagrywanie.js` (ekran w drodze), `14q-podsumowanie.js` (podsumowanie, lista, GPX, film). Flaga `NR_ON`. Test: `python3 tools/test_nagrywanie.py`.
+Kod: `14o-slad.js` (odczyty, zapis, liczenie, bez ekranu), `14p-nagrywanie.js` (ekran w drodze), `14q-podsumowanie.js` (podsumowanie, lista, GPX, film 3D). Flaga `NR_ON`. Test: `python3 tools/test_nagrywanie.py`.
 Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowiek zatwierdzi w podsumowaniu.** Prowadzenie do celu zostaje w Mapy.com.
 
 ## Droga człowieka
@@ -39,7 +39,10 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 ## Dni zjazd po zjeździe (`14r-dni.js`)
 - Po „Zapisz” dzień (godziny, zjazdy, przerwy, liczba wyciągów) idzie do `localStorage` (`skibeen.skid`), a po zalogowaniu do tabeli `ski_days` (`social27.sql`, tylko właściciel). Wysyłka: po zapisie, po zalogowaniu przy starcie, po powrocie internetu i do aplikacji. Ślady (`recs`) nagrań i importu leżą w jednym magazynie IndexedDB (import: `mode: "i"`, poza „Moje nagrania”); na innym urządzeniu dzień znajduje je po czasie (`trkOfDay`).
 - Dzień żyje razem z wizytą (`skdLive`: ten sam dzień w `dl` albo miesiąc wizyty). Usunięta wizyta go chowa, „Cofnij” oddaje, po 60 dniach znika też z konta. „Usuń zapis dnia” w zapisie dnia.
-- Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia: Wykres / Mapa, „Powiększ” (jeden zjazd z wykresem prędkości), zjazdy i przerwy. Mapa (`skdMap`) to SVG z tras i wyciągów aplikacji, bez internetu; bez śladu zaznacza trasy, którymi jechałeś. Na dole Statów „Analiza jazdy”.
+- Widać: karta ośrodka „Dni na nartach” (Wszystkie / Sezony / Lata) → zapis dnia (`skdOpen`); na dole Statów „Analiza jazdy”.
+- Zapis dnia: mapa i pasek godzin zostają u góry, pod nimi zwarta lista zjazdów z cienkimi wyciągami. Kolejne zjazdy tą samą trasą to jeden wiersz „×4” (`skdGroups`). Przewijanie listy podświetla zjazd na mapie; kształt, liczby i wykres prędkości po stuknięciu, od 900 px szerokości od razu i w dwóch kolumnach.
+- Mapa dnia (`skdView`): najpierw płaski rysunek z danych aplikacji (`skdFlat`, bez internetu), potem jedno zdjęcie gór w 3D zrobione poza ekranem (`skdShot3` → `o3Shot`), a trasy leżą na nim jako SVG. Mapa 3D znika z pamięci, więc przewijanie nie obciąża telefonu. Nazwa wyciągu jest zgadywana z końców zjazdów (`skdGeo`), bez pewności zostaje sam czas.
+- „Film z dnia” (`14t-film-dnia.js`): płótno 1080 × 1920 z tego samego zdjęcia, nagrywane w telefonie w czasie oglądania (`MediaRecorder`, mp4, w starszych przeglądarkach webm); nic nie idzie na serwer. Najwyżej 30 s: pierwszy przejazd trasą w całości, powtórki 0,3 s z „×4”, wyciągi 0,2 s. Ukryta karta wstrzymuje nagranie. Bez `MediaRecorder` film da się tylko obejrzeć.
 - Import (`hiRuns` w `10h`): GPX, trasy z export.zip (czytane po jednej przy liczeniu) i `MapRoutes` z .db → `nrDay` → te same wiersze (`src: gpx`). Kilka plików dnia się dokłada, ten sam czas się pomija, własne nagranie ma pierwszeństwo. „Cofnij” zatrzymuje liczenie i oddaje stare dni (`hiRunsBack`).
 - Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
 - Dzień trwa od pierwszego wjazdu do ostatniego zjazdu (`skdSpan`): dojazd i zapomniane „Zakończ” się nie liczą.

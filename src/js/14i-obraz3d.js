@@ -2,8 +2,8 @@
    „m3” = ośrodek, w którym byłeś (zima) albo zaliczony cel (lato); „rok3” = Twój rok: zima i lato razem, w tle góry, w których byłeś najwięcej.
    Mapa rysuje się raz poza ekranem w 1080 × 1920, przepisujemy ją na płótno i od razu usuwamy z pamięci. Bez terenu (brak sieci, stary telefon) obraz nie powstaje. */
 const o3ok = () => !!window.WebGL2RenderingContext;
-/* zdjęcie mapy: { r, mode, i cel | null } → { img, pt(ll) → [x, y] } */
-async function o3Shot(r, W, i, pts) {
+/* zdjęcie mapy: ośrodek albo hub, W zima, i = numer celu albo null, pts = punkty, które mają się zmieścić; day = dzień na nartach: { up kierunek, pad, runs linie tras, k gęstość }, wtedy same białe trasy i pt(ll) → [x, y] w polu 540 × 960 */
+async function o3Shot(r, W, i, pts, day) {
   await mlLoad();
   const box = document.createElement("div");
   box.className = "o3box";
@@ -20,7 +20,7 @@ async function o3Shot(r, W, i, pts) {
     st.layers = st.layers.filter(l => l.type !== "symbol");
     m3Style(st, r.y, 1.45, true, W);
     const h = i != null && r.hikes[i],
-      dir = W ? D.up : m3Dir(r);
+      dir = day ? day.up : W ? D.up : m3Dir(r);
     map = new maplibregl.Map({
       container: box,
       style: st,
@@ -29,7 +29,7 @@ async function o3Shot(r, W, i, pts) {
       bearing: dir,
       pitch: 66,
       maxPitch: 75,
-      pixelRatio: 2,
+      pixelRatio: day ? day.k : 2,
       interactive: false,
       attributionControl: false,
       canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true }
@@ -42,8 +42,17 @@ async function o3Shot(r, W, i, pts) {
       fit = () =>
         h
           ? m3Fly(map, h.ll, { zoom: 12.1, pitch: 66 }, { top: 300, bottom: 260 }, 0, () => false)
-          : m3Fit(map, D.p, { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 });
-    if (W) {
+          : m3Fit(map, D.p, day ? day.pad : { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 });
+    if (day) {
+      map.addSource("dz", { type: "geojson", data: { type: "FeatureCollection", features: day.runs } });
+      map.addLayer({
+        id: "dz",
+        type: "line",
+        source: "dz",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#fff", "line-width": 3, "line-opacity": 0.7 }
+      });
+    } else if (W) {
       pmWinter(map, r, D, true);
       pmFav(map);
       ["nm", "no"].forEach(l => map.getLayer(l) && map.removeLayer(l));
@@ -57,6 +66,14 @@ async function o3Shot(r, W, i, pts) {
     fit();
     await idle(9000);
     if (map.queryTerrainElevation(h ? h.ll : [r.x, r.y]) == null) throw new Error("teren");
+    if (day) {
+      const g = map.getCanvas(),
+        img = document.createElement("canvas");
+      img.width = g.width;
+      img.height = g.height;
+      img.getContext("2d").drawImage(g, 0, 0);
+      return { cv: img, at: day.all.map(L => L.map(q => (({ x, y }) => [x, y])(map.project(q)))) };
+    }
     const cv = document.createElement("canvas");
     cv.width = OBR.W;
     cv.height = OBR.H;
