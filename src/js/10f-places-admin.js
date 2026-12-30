@@ -273,6 +273,11 @@ function openAddHike(r, pre) {
       m.textContent = "Wpisz nazwę szlaku.";
       return;
     }
+    const dup = r.hikes.find(z => !z.del && hkBare(z.n) === hkBare(h.n));
+    if (dup) {
+      m.textContent = tr("To już jest w tym miejscu.") + " " + dup.n;
+      return;
+    }
     $("ahsave").disabled = true;
     m.textContent = "Zapisuję…";
     try {
@@ -769,7 +774,7 @@ function openAddSummer(q, rr) {
       return;
     }
     /* już jest: pokaż je, zamiast zostawiać z komunikatem na dole okienka */
-    const dup = place ? place.hikes.findIndex(h => !h.del && norm(h.n) === norm(n)) : -1;
+    const dup = place ? place.hikes.findIndex(h => !h.del && hkBare(h.n) === hkBare(n)) : -1;
     if (dup >= 0) {
       closeAccount();
       openSheet(place.id);

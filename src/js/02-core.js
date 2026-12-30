@@ -186,6 +186,11 @@ const norm = s =>
 [...WINTER.R, ...SUMMER.R].forEach(r => {
   r.s = norm([r.full, r.n, r.l, r.r, r.c.split(",").map(cname).join(" ")].join(" "));
 });
+/* nazwa celu do porównań: bez wysokości w nawiasie, wielkości liter i znaków diakrytycznych */
+const hkBare = n =>
+  norm(String(n || "").replace(/\s*\([^)]*\)/g, ""))
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 /* miejsca dodane z panelu admina (Supabase: extra_places) */
 const liveN = r => (r.hikes || []).filter(h => !h.del && !(h.rt && !h.own)).length; /* bez połączeń „A – B” (isLink) */
 const MERGED = {}; /* połączone ośrodki (nakładka ovr z `merge`): stare id → {to, n}; dane kont przenosi 10l-merge */
@@ -232,7 +237,9 @@ function applyExtra(rows) {
           r.hikes = r.hikes || [];
           d.addHikes.forEach(h => {
             if (!h || !h.n) return;
-            const z = r.hikes.find(z => z.n === h.n || z.on === h.n);
+            const z =
+              r.hikes.find(z => z.n === h.n || z.on === h.n) ||
+              r.hikes.find(z => !z.added && !z.del && hkBare(z.n) === hkBare(h.n)); /* ten sam cel jest już w danych */
             if (!z) r.hikes.push(Object.assign({}, h, { added: true }));
             else if (z.del) Object.assign(z, h, { del: false }); /* dodany ponownie po usunięciu */
           });

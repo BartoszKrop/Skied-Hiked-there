@@ -35,7 +35,7 @@ Zwykły skrypt (nie moduły): `src/js/NN-*.js` sklejane w kolejności nazw, funk
 - Tłumaczenia UI (klucz = polski tekst): `tools/add_translations.py plik.json` → `src/i18n/{en,de,it}.json` (nie czytaj; build robi z nich osobny plik na język, ładowany przed aplikacją tylko dla wybranego języka). Opisy PL/EN: `tools/add_descriptions.py` (`--missing KRAJ`). `tools/translation/descriptions.json` nie czytaj; po jego zmianie `python3 tools/import_descriptions.py` → `src/desc/{en,it,de}.json` (nie czytaj; `DS_EN` ma pierwszeństwo).
 - Nowy kraj w danych: `tools/countries.py`. Obraz linku: `tools/og.py`; strony miejsc: `tools/podglady.py` (po dodaniu miejsca, `docs/strona.md`).
 - **Nowe cele, miejsca, pinezki: `tools/cele.py`** (dane i tłumaczenia z jednego pliku JSON), źródła współrzędnych: `docs/gdzie.md`, „Dane miejsc i celów”.
-- Przed dodaniem miejsca sprawdź też dodane ręcznie w apce: `tools/extra.json` (kopia z bazy; odświeża ją Actions po zmianie `tools/extra.py`).
+- **Przed dodaniem miejsca lub celu sprawdź dodane ręcznie w apce**: `tools/extra.json` (kopia z bazy co noc, `ovr:<hub>` → `addHikes`; świeżo dodane sprawdź w tabeli `extra_places`). `cele.py` odrzuca powtórki, a wpis z apki zastępuje nowym, zachowując indeks.
 
 ## Dokumentacja (czytaj tylko potrzebny plik)
 | Plik | Temat |

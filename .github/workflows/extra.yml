@@ -1,6 +1,8 @@
 name: Miejsca dodane ręcznie
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
   push:
     branches: [main]
     paths: [tools/extra.py, .github/workflows/extra.yml]
