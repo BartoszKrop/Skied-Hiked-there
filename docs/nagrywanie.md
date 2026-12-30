@@ -28,6 +28,9 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 - **Przerwa** (zablokowany telefon): gdy oba końce leżą przy szlaku, droga szlakiem jest realna na ten czas (do 8 km/h) i nie dłuższa niż 3 × prosta + 300 m, luka jest uzupełniana po szlaku przerywaną linią. Jej km są podane osobno, a punkty na niej oznaczone „w przerwie”.
 - **Przerwy** (`nrRests`): co najmniej 5 min w miejscu, pauza albo zablokowany telefon bez drogi. Postój przed ruszeniem i po dojściu (do 150 m od końca śladu) nie jest przerwą: czas wyjścia liczy się od ruszenia do dojścia.
 - **Zapis dnia** (`14u-wedrowka.js`, `wdOpen`): ten sam ekran co na nartach (`skdPane`, `skdView`, `skdPics`). Pasek godzin to wykres wysokości w czasie z przerwami. Wyjście dzieli się na przystanki (start, punkty, przerwy, koniec) i odcinki między nimi (`wdPlan`); przerwa przy punkcie to jeden wiersz. Otwiera się z „Moje nagrania” po zapisaniu i z podsumowania („Zobacz dzień”).
+- **Gdzie widać wędrówki** (`14v-wedrowki.js`): karta miejsca, „Cele” → „Punkty i szlaki / Trasy / Wędrówki” (Trasy = plany, Wędrówki = to, co się odbyło) i „Twoje wędrówki” na stronie każdego punktu, przez który szedł ślad, też gdy nie był celem („tu o 08:35, przerwa 44 min”). Wejście ze strony punktu od razu wybiera go w zapisie dnia. Dni wpisane ręcznie (`hd`, pełna data) są pod spodem bez nagrania.
+- Listy biorą skrót z opisu nagrania (`m.sum`, liczy `wdSum`: punkty z czasem i przerwą, kształt), więc nie wczytują śladów i działają na innych urządzeniach. Starsze nagrania przeliczają się po kolei w tle (`wdLoad`).
+- Nazwa wędrówki = najwyższy punkt; gdy nazwa nie ma wysokości („Rysy”), decyduje wysokość ze śladu.
 - Dojazd autem na początku i końcu (ponad 8,5 m/s przez co najmniej minutę) jest odcinany, z informacją.
 
 ## Zima (`nrSki`)

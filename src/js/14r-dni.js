@@ -531,8 +531,16 @@ function skdView(box, G, { num, col, key }) {
     async set(s) {
       const b = await new Promise(ok => s.cv.toBlob(ok, "image/jpeg", 0.86));
       if (!box.isConnected || !b) return;
-      if (url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(b);
+      /* obraz gotowy, zanim zastąpi poprzedni: mapa nie mruga pustym tłem */
+      const next = URL.createObjectURL(b),
+        im = new Image();
+      im.src = next;
+      await im.decode().catch(() => {});
+      if (!box.isConnected) return URL.revokeObjectURL(next);
+      const old = url,
+        swap = !!S;
+      url = next;
+      if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
       S = s;
       const seen = new Set(),
         base = G.runs.map((x, i) => {
@@ -547,7 +555,7 @@ function skdView(box, G, { num, col, key }) {
         const [x, y] = s.at[s.at.length - 1][i];
         return `<g class="pn" data-at="${f1(x)} ${f1(y)}"><circle r="${q.no ? 8.5 : 5}"${q.no ? "" : ' class="e"'}/><text y="3.6" text-anchor="middle">${q.no || ""}</text></g>`;
       });
-      box.innerHTML = `<svg class="skmap" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr("Mapa dnia")}"><image href="${url}" width="${SKW}" height="${SKH}"/>${base.join("")}${pins.join("")}<g class="on"></g></svg><small class="sksrc">${s.flat ? "© OpenStreetMap" + (G.pins ? "" : ", OpenSkiMap") : m3Src(!G.pins)}</small>`;
+      box.innerHTML = `<svg class="skmap${swap ? " sw" : ""}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr("Mapa dnia")}"><image href="${url}" width="${SKW}" height="${SKH}"/>${base.join("")}${pins.join("")}<g class="on"></g></svg><small class="sksrc">${s.flat ? "© OpenStreetMap" + (G.pins ? "" : ", OpenSkiMap") : m3Src(!G.pins)}</small>`;
       vb = fit(s.at.filter((_, k) => !(k % 2)).flat(), 250, 1.12);
       draw();
       if (cur[1]) aim();
@@ -716,7 +724,7 @@ async function skdOpen(id, day) {
   });
 }
 /* ekran dnia (narty i wędrówka): wiersz listy ↔ mapa ↔ pasek godzin. run(j) = linia na mapie albo −1, span(j) = [od, do] na pasku 350, det(j) dopisuje szczegóły */
-function skdPane({ view, M, n, det, run, span, at }) {
+function skdPane({ view, M, n, det, run, span, at, start = 0 }) {
   const card = view.closest(".card"),
     wide = matchMedia("(min-width: 900px)").matches,
     now = view.querySelector(".now"),
@@ -760,20 +768,20 @@ function skdPane({ view, M, n, det, run, span, at }) {
     hold = card.scrollTop;
     pick(j);
   });
-  time.oninput = () => {
-    const j = +time.value,
-      top = wide ? card.getBoundingClientRect().top + 60 : view.getBoundingClientRect().bottom;
+  const go = j => {
+    const top = wide ? card.getBoundingClientRect().top + 60 : view.getBoundingClientRect().bottom;
     card.scrollTop += cells[j].getBoundingClientRect().top - top - 6;
     hold = card.scrollTop;
     pick(j);
   };
+  time.oninput = () => go(+time.value);
   $("skzoom").onclick = () => {
     zoom = !zoom;
     $("skzoom").textContent = tr(zoom ? "Cały dzień" : "Przybliż");
     $("skzoom").setAttribute("aria-pressed", String(zoom));
     M.show(run(sel), zoom);
   };
-  pick(0);
+  start ? go(start) : pick(0);
 }
 /* zdjęcie do mapy dnia: od razu płaskie, potem w 3D; film dopiero, gdy jest na czym go rysować */
 async function skdPics({ view, M, key, flat, solid, all, film }) {

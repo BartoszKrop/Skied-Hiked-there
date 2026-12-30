@@ -37,7 +37,12 @@ function nrTitle(m, o) {
     const r = byIdW[m.rid] || (o.near[0] && o.near[0].r);
     return r ? r.n : tr("Dzień na nartach");
   }
-  const h = o.hits.slice().sort((a, b) => (b.x.hgt || hikeNameHgt(b.x.h)) - (a.x.hgt || hikeNameHgt(a.x.h)))[0];
+  /* nie każdy szczyt ma wysokość w nazwie („Rysy”), wtedy liczy się wysokość ze śladu */
+  const hgt = q => {
+    const i = o.E ? o.P.findIndex(p => p[2] >= q.t) : -1;
+    return q.x.hgt || hikeNameHgt(q.x.h) || (i < 0 ? 0 : o.E[i]);
+  };
+  const h = o.hits.slice().sort((a, b) => hgt(b) - hgt(a))[0];
   return h ? hkShort(h.x.h) : tr("Wędrówka");
 }
 /* linie śladu na mapie podsumowania; { type, features } z kolorem i rodzajem: a = ślad, g = przerwa, l = wyciąg */
@@ -94,7 +99,7 @@ async function nrSum(id, st) {
     return;
   }
   m.name = nrTitle(m, o);
-  m.sum = W ? { m: o.m, n: o.D.length, sec: o.sec } : { m: o.m + o.gapM, n: o.hits.length, sec: o.sec };
+  m.sum = W ? { m: o.m, n: o.D.length, sec: o.sec } : wdSum(m, o);
   if (!nrLs() || nrLs().m.id !== id) nrMeta(m).catch(() => {});
   const map = await nrMap(m, o, here);
   if (!here()) return;
@@ -303,6 +308,7 @@ ${
       )
         return;
       await nrDel(m.id);
+      wdLoad(true);
       closeAccount();
     }
   };
@@ -351,7 +357,9 @@ async function nrSave(m, o, again) {
     }
   }
   m.st = "ok";
+  if (m.mode === "s") m.sum = wdSum(m, o);
   await nrMeta(m).catch(() => {});
+  wdLoad(true);
   if (n) {
     scheduleSave();
     renderAll();
@@ -366,6 +374,7 @@ async function nrSave(m, o, again) {
     if (sk) skdRestore(sk.id, day, sk.old);
     m.st = "end";
     await nrMeta(m).catch(() => {});
+    wdLoad(true);
     scheduleSave();
     renderAll();
     if ($("nrbody")) again();

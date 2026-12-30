@@ -1,6 +1,6 @@
 # Gdzie czego szukać (czytaj fragmentarycznie)
 
-Dni na nartach (zjazdy, lista w karcie ośrodka, zapis dnia, rekordy): `src/js/14r-dni.js`; film z dnia 9:16: `src/js/14t-film-dnia.js`. Zapis dnia na szlaku: `src/js/14u-wedrowka.js`.
+Dni na nartach (zjazdy, lista w karcie ośrodka, zapis dnia, rekordy): `src/js/14r-dni.js`; film z dnia 9:16: `src/js/14t-film-dnia.js`. Zapis dnia na szlaku: `src/js/14u-wedrowka.js`. Wędrówki na karcie miejsca i stronie punktu: `src/js/14v-wedrowki.js`.
 
 **Olbrzymie funkcje** (`renderTrips`, `renderSheet0`, `m3Open`, `renderStats`, `openTripPicker`, `openAdmin`): `f.py nazwa` daje spis części z numerami linii, potem `sed` na jeden fragment.
 

@@ -4,6 +4,11 @@ const WD_COL = "#e8590c",
     const m = Math.round(s / 60);
     return `${Math.floor(m / 60)}:${nrPad(m % 60)}`;
   };
+/* czas marszu i przerw; przerwa w środku nie jest marszem, choćby GPS drgał */
+function wdTimes(o) {
+  const rest = Math.round(o.brk.reduce((s, b) => s + b.b - b.a, 0));
+  return { rest, walk: Math.round(Math.max(1, Math.min(o.move, o.to - o.from - rest))) };
+}
 /* wyjście jako przystanki (start, punkty, przerwy, koniec) i odcinki między nimi; czasy w sekundach śladu */
 function wdPlan(m, o) {
   const { V } = nrLineOf(m, o),
@@ -24,6 +29,8 @@ function wdPlan(m, o) {
   o.hits
     .filter(h => !(m.off || []).includes(h.k))
     .forEach(h => {
+      /* dwa wpisy tego samego szczytu („Rysy” i „Rysy ze strony słowackiej”) to jeden przystanek */
+      if (S.some(x => x.h && Math.abs(x.h.t - h.t) < 900 && rnM(x.h.x.h.ll, h.x.h.ll) < 150)) return;
       const p = lerp(in_(h.t)),
         /* punkt przy przerwie, na starcie albo na końcu to jeden przystanek */
         s = S.find(x => !x.h && (x.b ? h.t > x.b.a - 900 && h.t < x.b.b + 900 : true) && near(p, x));
@@ -64,8 +71,8 @@ function wdProf(l) {
     P = l.E.map((e, i) => `${((360 * l.D[i]) / l.m).toFixed(1)} ${(84 - (62 * (e - lo)) / (hi - lo)).toFixed(1)}`).join("L");
   return `<svg class="skv wdv" viewBox="0 0 360 100" role="img" aria-label="${tr("Wysokość na odcinku")}"><path class="a" d="M0 84L${P}L360 84z"/><path class="p" d="M${P}"/><text x="0" y="12">${Math.round(Math.max(...l.E))} m</text><text x="0" y="98">0</text><text x="360" y="98" text-anchor="end">${skdNum(l.m / 1000)} km</text></svg>`;
 }
-/* ekran jednej wędrówki; o = już policzone nagranie */
-async function wdOpen(m, o) {
+/* ekran jednej wędrówki; o = już policzone nagranie, from = punkt, z którego strony się tu weszło (od razu wybrany) */
+async function wdOpen(m, o, from) {
   if (!o) {
     rtFrame(m.name || tr("Wędrówka"), nrDate(m.t0), `<p class="small">${tr("Liczę…")}</p>`);
     $("rtcx").onclick = closeAccount;
@@ -80,9 +87,7 @@ async function wdOpen(m, o) {
     Q = S.slice(1),
     X = t => (350 * (t - o.from)) / Math.max(1, o.to - o.from),
     wide = matchMedia("(min-width: 900px)").matches,
-    rest = o.brk.reduce((s, b) => s + b.b - b.a, 0),
-    /* przerwa w środku nie jest marszem, choćby GPS drgał */
-    walk = Math.max(1, Math.min(o.move, o.to - o.from - rest)),
+    { rest, walk } = wdTimes(o),
     km = o.m + o.gapM,
     title = m.name || nrTitle(m, o),
     top = o.E && V.filter(v => v.t >= o.from && v.t <= o.to).reduce((a, v) => (v.e > a.e ? v : a), V[0]),
@@ -163,7 +168,19 @@ async function wdOpen(m, o) {
     net = await pmTrails(pmBox(all, p)).catch(() => []);
   if (!view.isConnected) return;
   card.classList.add("skcard");
-  skdPane({ view, M, n: Q.length, det, run: j => (G.runs[j].L.length ? j : -1), span: j => [X(legs[j].t), X(Q[j].end)], at: j => hm(Q[j].t) });
+  skdPane({
+    view,
+    M,
+    n: Q.length,
+    det,
+    start: Math.max(
+      0,
+      Q.findIndex(s => s.h && s.h.k === from)
+    ),
+    run: j => (G.runs[j].L.length ? j : -1),
+    span: j => [X(legs[j].t), X(Q[j].end)],
+    at: j => hm(Q[j].t)
+  });
   skdPics({
     view,
     M,

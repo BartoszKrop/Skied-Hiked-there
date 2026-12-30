@@ -1547,7 +1547,9 @@ function trvCard(r, i) {
   if (way && rt0) rt0.remove();
   /* opinie na wierzchu; sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
   sec[1].insertAdjacentHTML("afterbegin", `<div class="sh">${phOpHead(...phAvg(r))}</div>`);
-  hb.prepend(...[nm, o, gl, st, about, fx, sec[1], way, sec[0]].filter(Boolean));
+  const wd = RO ? null : phEl("trvsec wdsec", wdPoint(r, i));
+  if (wd) ((wd.dataset.wdp = i), (wd.hidden = !wd.innerHTML));
+  hb.prepend(...[nm, o, gl, st, about, fx, wd, sec[1], way, sec[0]].filter(Boolean));
   head.remove();
   trvRound(r, i, hk, mine);
   const mw = q(".trvmapw");

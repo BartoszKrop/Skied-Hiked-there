@@ -161,6 +161,11 @@ with sync_playwright() as p:
       const z = skdTrim({ t0: 0, t1: 9000, runs: [{ s: 2000, d: 100 }, { s: 5000, d: 100 }], breaks: [{ a: 100, b: 1500 }, { a: 2500, b: 4000 }, { a: 5200, b: 8000 }] });
       o.zima = z.breaks.length === 1 && z.t0 === 1500 && z.t1 === 5100; return o; }""")
     check("przerwa na początku i na końcu się nie liczy", all(rest.values()), rest)
+    pts = pg.evaluate("""() => { const r = byIdS["h-zakopane"], ix = n => r.hikes.findIndex(h => h.n.startsWith(n)), a = ix("Morskie Oko"), b = ix("Rysy"), c = ix("Siklawica"), id = "h-zakopane|", was = [MODE, WDS.L];
+      WDS.L = [{ id: 1, mode: "s", st: "ok", t0: Date.UTC(2026, 6, 21, 6), name: "Rysy", sum: { m: 9000, up: 1300, sec: 9000, k: [[id + a, 600, 1200], [id + b, 8000, 0]], s: [1, 1, 9, 9] } }];
+      const o = { cel: wdPoint(r, b).includes('data-wdo="1"'), po_drodze: wdPoint(r, a).includes("20 min"), obok: !wdPoint(r, c), hub: wdPanel(r).includes('data-wdo="1"') };
+      WDS.L = was[1]; return o; }""")
+    check("wędrówka na stronie każdego punktu po drodze", all(pts.values()), pts)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };

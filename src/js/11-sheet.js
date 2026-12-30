@@ -748,12 +748,15 @@ function renderSheet0() {
             : ""
           : `<div class="sect"><div class="sh" style="justify-content:flex-start;gap:10px"><b>Opinie</b>${rateOn() ? ratingLine(r.id) : ""}</div><div id="opsec">${opinionsHtml(r.id)}</div></div>`);
   const secOn = r.id === "h-camino",
+    walks = !W && !RO,
     split = !W && (r.hikes.some(isLink) || rtOn(r));
+  if (walks) wdLoad();
   if (hkTabId !== curId) {
     hkTabId = curId;
     hkTab = "p";
     hkDf = null;
   }
+  if (hkTab === "r" && !split) hkTab = "p";
   const inTab = h => !split || isLink(h) === (hkTab === "r");
   if (!W) hkNos(r);
   const dfOf = h => (DIFF.indexOf(h.d) < 0 ? 1 : DIFF.indexOf(h.d)),
@@ -874,14 +877,16 @@ function renderSheet0() {
       : `<div data-hk="${i}" class="hike hk2 ng ${d ? "done" : ""} ${pl ? "planned" : ""} ${op ? "op" : ""}">
       <div class="hb"><button type="button" class="hkhead" data-o="${i}" aria-expanded="${op}">${metaH}</button>${descH}<div class="tk2">${tkBtns}</div>${exH}</div></div>`;
   }
-  const rtTab = rtOn(r) && hkTab === "r" && !trvOn;
+  const rtTab = rtOn(r) && hkTab === "r" && !trvOn,
+    wdN = walks ? wdCnt(r) : 0,
+    wdTab = walks && hkTab === "w" && !trvOn;
   const frsec = !showOp && !RO && friendsHtml(r.id) ? `<div id="opfr">${friendsHtml(r.id)}</div>` : "";
   const hikes = W
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Cele"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${hkHeadBtns(r, v)}</span></div>${
-          dfOn && !trvOn
+      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Cele"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${wdTab ? "" : hkHeadBtns(r, v)}</span></div>${
+          dfOn && !trvOn && !wdTab
             ? `<div class="hkf" role="group" aria-label="Trudność">${[
                 [null, "Wszystkie"],
                 [0, "Łatwe"],
@@ -893,15 +898,17 @@ function renderSheet0() {
                 .join("")}</div>`
             : ""
         }${
-          split && !trvOn
+          (split || wdN) && !trvOn
             ? `<div class="seg" style="margin:0 0 8px">${[
                 ["p", "Punkty i szlaki"],
-                ["r", rtOn(r) ? "Trasy" : "Połączenia"]
+                split && ["r", rtOn(r) ? "Trasy" : "Połączenia"],
+                walks && ["w", `Wędrówki<em>${wdN || ""}</em>`]
               ]
+                .filter(Boolean)
                 .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
                 .join("")}</div>`
             : ""
-        }${rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
+        }${wdTab ? `<div data-wdh>${wdPanel(r)}</div>` : rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab && !wdTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
