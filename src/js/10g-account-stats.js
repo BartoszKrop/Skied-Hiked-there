@@ -448,36 +448,6 @@ function szCard() {
     `</table></div>`
   );
 }
-/* trzy liczby wybranego roku pod krajobrazem: czego nie ma na szczycie, plus różnica do poprzedniego */
-function stFacts(list, sel, W, SE, YE) {
-  const i = list.findIndex(x => x.k === sel),
-    o = W ? SE[sel] : YE[sel],
-    ids = Object.keys(o.p),
-    num = n => Math.round(n).toLocaleString("pl-PL"),
-    km = W
-      ? Object.values(o.p)
-          .flat()
-          .reduce((q, x) => q + (+x.km || 0), 0)
-      : o.km,
-    c = new Set(ids.map(id => ((byId[id] || {}).c || "").split(",")[0]).filter(Boolean)).size,
-    out = W
-      ? [
-          [o.d, plur(o.d, "dzień", "dni", "dni")],
-          [km && num(km) + " km", "zjechane"],
-          [ids.length, plur(ids.length, "ośrodek", "ośrodki", "ośrodków")]
-        ]
-      : [
-          [o.n, plur(o.n, "cel", "cele", "celów")],
-          [ids.length, plur(ids.length, "miejsce", "miejsca", "miejsc")],
-          [c, plur(c, "kraj", "kraje", "krajów")]
-        ],
-    prev = list[i - 1];
-  if (prev && (!W || !!SE[sel].d === !!SE[prev.k].d)) {
-    const d = list[i].val - prev.val;
-    out.push([(d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d), `${tr("niż w")} ${prev.lab}`]);
-  }
-  return stFx(out);
-}
 const stFx = L =>
   L.filter(x => x[0])
     .slice(0, 4)
@@ -486,7 +456,7 @@ const stFx = L =>
 /* „Ja”; only = "rank": zwraca tylko listę moich rankingów i kartę wybranego (statRank) dla renderRank */
 function renderStats(only) {
   only = only === "rank";
-  if (!only && !viewOn("statystyki")) return renderRank(); // rysuje je show() przy wejściu
+  if (!only && !viewOn("statystyki")) return viewOn("ksiazka") ? renderBook() : renderRank(); // rysuje je show() przy wejściu
   const s = stats(),
     W = MODE === "w";
   const vis = R.filter(r => isVis(r.id));
@@ -524,9 +494,6 @@ function renderStats(only) {
         ["country", "Według kraju"],
         ["year", "Odwiedzone miejsca według roku"],
         ["sz", "Szarlotki"],
-        ["kgp", "Korona Gór Polski"],
-        ["kbp", "Korona Beskidów Polskich"],
-        ["ktt", "Turystyczna Korona Tatr"],
         ["stamps", "Pieczątki schronisk (test)"],
         ["cprog", "Postęp w krajach"],
         ["plr", "Polskie szlaki"]
@@ -738,20 +705,7 @@ function renderStats(only) {
             `<tr><td>${y}</td><td class="r">${years[y]} ${W ? plur(years[y], "wyjazd", "wyjazdy", "wyjazdów") : plur(years[y], "miejsce", "miejsca", "miejsc")}</td></tr>`
         )
     );
-  let rankCard =
-    pick === "sz"
-      ? szCard()
-      : pick === "kgp"
-        ? kgpCard()
-        : pick === "kbp"
-          ? kbpCard()
-          : pick === "ktt"
-            ? kttCard()
-            : pick === "stamps"
-              ? stampCard()
-              : pick === "groups"
-                ? groupsHtml()
-                : `<div class="card">${rankBody}</div>`;
+  let rankCard = pick === "sz" ? szCard() : pick === "stamps" ? stampCard() : pick === "groups" ? groupsHtml() : `<div class="card">${rankBody}</div>`;
   const planned = R.filter(r => isPlan(r.id)).length;
   const mx = (L, f) => L.reduce((m, r) => (!m || f(r) > f(m) ? r : m), null),
     shortN = r => esc(sname(r).length > 22 ? sname(r).slice(0, 21) + "…" : sname(r));
@@ -817,11 +771,7 @@ function renderStats(only) {
   const cCard = `<div class="card pgc">${cList.length ? "" : `<div class="sub">${W ? "Zaznacz ośrodki, a tu zobaczysz, ile już zaliczyłeś w każdym kraju." : "Zaznacz miejsca, a tu zobaczysz, ile już zaliczyłeś w każdym kraju."}</div>`}${cShow.map(c => bar(esc(cname(c)), cCnt[c] || 0, allC[c])).join("")}${cOpen || cRest.length > (cList.length ? 0 : 5) ? `<button class="btn" id="pgmore" style="width:100%;margin-top:8px">${cOpen ? "Pokaż tylko moje kraje" : "Pokaż wszystkie kraje (" + cs.length + ")"}</button>` : ""}</div>`;
   if (pick === "cprog") rankCard = cCard;
   if (only) return { OPTS, rankCard };
-  /* góry: zimą szczyt = sezon (wysokość: dni na nartach, bez dni liczba ośrodków), latem szczyt = rok (liczba szlaków, bez szlaków liczba miejsc) */
-  const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`,
-    num = n => Math.round(n).toLocaleString("pl-PL"),
-    place = (r, lines, val, part) =>
-      `<button type="button" class="smt-li rkl${part != null ? " wbar" : ""}" data-id="${esc(r.id)}"${part != null ? ` style="--p:${Math.max(2, Math.round(part * 100))}%"` : ""}><span><b>${esc(sname(r))}</b>${mrest(r) ? `<small>${esc(mrest(r))}</small>` : ""}${lines.map(l => `<small>${l}</small>`).join("")}</span>${val ? `<i>${val}</i>` : ""}</button>`;
+  /* sezony (zima) i lata z wizyt: dla udostępniania i wyboru roku */
   const resortsTxt = n => `${n} ${plur(n, "ośrodek", "ośrodki", "ośrodków")}`,
     placesTxt = n => `${n} ${plur(n, "miejsce", "miejsca", "miejsc")}`,
     trailsTxt = n => `${n} ${plur(n, "cel", "cele", "celów")}`,
@@ -893,113 +843,27 @@ function renderStats(only) {
       };
     });
   }
-  const sel = list.some(x => x.k === STSEL[MODE]) ? STSEL[MODE] : list.length ? list[list.length - 1].k : null,
-    cur = list.find(x => x.k === sel),
-    per = cur && W ? periodOptions().find(x => x.v === "s" + sel) : null;
-  const multi = list.length > 1,
-    vsum = r => (W ? r.k : hd(r)),
-    best = vis.slice().sort((a, b) => vsum(b) - vsum(a) || a.n.localeCompare(b.n, "pl")),
-    bval = r => (W ? num(r.k) + " km tras" : hd(r) ? trailsTxt(hd(r)) : "");
-  STM = {
-    list: multi ? list : [],
-    sel,
-    SE,
-    YE,
-    per,
-    top: multi ? [] : best.slice(0, 3).map(r => ({ id: r.id, n: sname(r), val: W ? num(r.k) + " km" : bval(r) }))
-  };
-  let season = "";
-  if (cur) {
-    const o = W ? SE[sel] : YE[sel],
-      kmOf = r => o.p[r.id].reduce((q, x) => q + (+x.km || 0), 0),
-      val = r => (W ? kmOf(r) : o.p[r.id]),
-      pl = R.filter(r => r.id in o.p).sort((a, b) =>
-        W
-          ? Math.min(...o.p[a.id].map(seMo)) - Math.min(...o.p[b.id].map(seMo)) || a.n.localeCompare(b.n, "pl")
-          : val(b) - val(a) || a.n.localeCompare(b.n, "pl")
-      ),
-      sum = pl.reduce((q, r) => q + val(r), 0),
-      cut = RKOPEN["se" + MODE] ? pl : pl.slice(0, 8);
-    season = `<h2 class="st-h">${tr(W ? "Gdzie w tym sezonie" : "Gdzie w tym roku")}</h2><div class="smt-list">${cut
-      .map(r =>
-        place(
-          r,
-          W
-            ? o.p[r.id]
-                .slice()
-                .sort((a, b) => seMo(a) - seMo(b))
-                .map(x => (+x.m ? MONTHS[+x.m - 1] : x.y) + (+x.d ? " · " + daysTxt(+x.d) : ""))
-            : [],
-          val(r) ? (W ? num(val(r)) + " km" : trailsTxt(val(r))) : "",
-          sum && pl.length > 1 ? val(r) / sum : null
-        )
-      )
-      .join(
-        ""
-      )}</div>${pl.length > 8 ? `<button type="button" class="plnk" data-semore>${RKOPEN["se" + MODE] ? "Pokaż mniej" : "Pokaż wszystkie (" + pl.length + ")"}</button>` : ""}`;
-    if (multi)
-      season += `<h2 class="st-h">${tr(W ? "Sezon po sezonie" : "Rok po roku")}</h2><table class="st-tab"><tr>${(W ? ["Sezon", "Dni", "Km", "Ośrodki"] : ["Rok", "Cele", "Miejsca", "Kraje"]).map(x => `<th scope="col">${x}</th>`).join("")}</tr>${list
-        .slice()
-        .reverse()
-        .map(x => {
-          const q = W ? SE[x.k] : YE[x.k],
-            ids = Object.keys(q.p),
-            c = W ? [q.d, Math.round(q.km), ids.length] : [q.n, ids.length, new Set(ids.map(id => byId[id].c.split(",")[0])).size];
-          return `<tr${x.k === sel ? ' class="on"' : ""}><td><button type="button" data-sk="${x.k}" aria-label="${x.aria}">${x.lab}</button></td>${c.map(n => `<td>${n ? num(n) : "–"}</td>`).join("")}</tr>`;
-        })
-        .join("")}</table>`;
-    const b1 =
-        per || (!W && !RO) ? `<button type="button" class="btn smt-share">${IC.share || IC.ext}${tr(W ? "Udostępnij sezon" : "Udostępnij rok")}</button>` : "",
-      b2 = W ? `<button type="button" class="btn senmap" data-s="${sel}">${IC.map}${tr("Na mapie")}</button>` : "";
-    season += `<div class="st-act">${b1}${b2}</div>`;
-  } else if (best.length)
-    season = `<h2 class="st-h">${tr(W ? "Twoje ośrodki" : "Twoje miejsca")}</h2><div class="smt-list">${best
-      .slice(0, 5)
-      .map(r => place(r, [], bval(r)))
-      .join("")}</div>`;
-  if (W && !multi && !RO)
-    season += `<button type="button" class="st-imp"><span><b>${tr("Masz to w innej aplikacji?")}</b><small>${tr("Wczytaj, a góry pokażą Twoje sezony")}</small></span>${IC.chev}</button>`;
+  STM = { list, sel: null, SE, YE, per: null };
   const noYear = W ? seNoY : noDate,
     view = $("v-statystyki"),
     top = view.scrollTop,
-    nC = Object.keys(cCnt).length,
-    nT = W ? 0 : vis.reduce((q, r) => q + hd(r), 0);
-  $("stsc").innerHTML =
-    `<div class="smt smt-${MODE}${multi ? "" : " none"}"><div class="smt-scroll"></div>${best.length ? "" : `<div class="smt-h"><b>${tr(W ? "Tu wyrosną Twoje sezony" : "Tu wyrosną Twoje góry")}</b></div>`}</div>`;
-  const facts = cur
-    ? stFacts(list, sel, W, SE, YE)
-    : stFx([
-        [vis.length, W ? plur(vis.length, "ośrodek", "ośrodki", "ośrodków") : plur(vis.length, "miejsce", "miejsca", "miejsc")],
-        [nC, plur(nC, "kraj", "kraje", "krajów")],
-        W ? [hi && hi.e + " m", "najwyżej"] : [nT, plur(nT, "cel", "cele", "celów")]
-      ]);
-  $("stats").innerHTML = `${facts ? `<div class="smt-row">${facts}</div>` : ""}${season}${
-    !best.length && !RO ? `<button type="button" class="btn pri smt-add">Dodaj wizytę</button>` : ""
-  }${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}
-    ${goalsHtml()}<h2 class="st-h">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>${skdStatRow()}`;
-  stMountain();
+    imp =
+      W && list.length < 2 && !RO
+        ? `<button type="button" class="st-imp"><span><b>${tr("Masz to w innej aplikacji?")}</b><small>${tr("Wczytaj, a zobaczysz swoje dni")}</small></span>${IC.chev}</button>`
+        : "",
+    rec = !RO && NR_ON ? `<button type="button" class="btn skstat" data-dnrec>${W ? IC.skis : IC.boot}<span>${tr("Moje nagrania")}</span></button>` : "";
+  if (!RO && !W) wdLoad();
+  dnRender({
+    foot: `${imp}${noYear ? `<div class="st-note"><span>${W ? "Wizyty bez roku" : "Szlaki bez daty"}</span> · ${noYear}</div>` : ""}${goalsHtml()}<h2 class="st-h">Od początku</h2><div class="st-rows">${cards.map(c => `<div class="smt-li"><span><b>${c[1]}</b></span><i>${c[0]}</i></div>`).join("")}</div>${skdStatRow()}${rec}`
+  });
   view.scrollTop = top;
-  renderRank();
 }
 /* przyciski w „Ja”: jeden nasłuch, dane z STM */
 $("v-statystyki").addEventListener("click", e => {
   const hit = s => e.target.closest(s);
-  const k = hit("[data-sk]");
-  if (k) {
-    STSEL[MODE] = +k.dataset.sk;
-    renderStats();
-    return;
-  }
   if (hit(".smt-share")) return void (MODE === "w" ? openShare("gory", STM.per) : openShare("rok", STM.sel));
   if (hit(".smt-add")) return void openQuickVisit();
   if (hit(".st-imp")) return void openHealthImport();
-  if (hit("[data-semore]")) {
-    RKOPEN["se" + MODE] = !RKOPEN["se" + MODE];
-    renderStats();
-    return;
-  }
-  const pk = hit(".rks-pk [data-id]");
-  if (pk) return void rkOpen(pk);
   const sm = hit(".senmap");
   if (sm) {
     const o = STM.SE[sm.dataset.s];

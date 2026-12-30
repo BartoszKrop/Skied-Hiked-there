@@ -13,20 +13,27 @@
 ## Kolory krajobrazu
 - Lato, jasny motyw: niebo według pory dnia (`scPora`: świt, dzień, zachód; w nocy świt). Ciemny motyw `sd`, zima `w`.
 
-## Staty → Ja (`#v-statystyki`: `#stats`, `#statfoot`)
-- Co najmniej dwa sezony (lata) z datami: góry = sezony, liczby sezonu, „Gdzie w tym sezonie” z paskami, tabela „Sezon po sezonie”. Mniej: na szczytach trzy największe miejsca (`stTop`), a zimą kafelek importu.
-- Na telefonie góry (`.scene`) są przyklejone, treść na nie wjeżdża; nagłówek dostaje tło, gdy treść do niego dojdzie (`scHeader`).
-- Jeden krajobraz (v1016, wariant A właściciela; `scSvg`, `stMountain`, `SC_K`): scena `#stsc` zaczyna się na samej górze ekranu, na telefonie pod nagłówkiem (`body.scn`: nagłówek przezroczysty, bez pasm i `#fx`; po przewinięciu `body.scx` daje mu tło). Zimą szczyt = sezon (wysokość = dni, bez dni liczba ośrodków), latem szczyt = rok (odhaczone cele, bez celów miejsca); wybrany większy, w pełnym kolorze, z chorągiewką i podpisem „3 cele”, reszta blada; wiele sezonów przewija się w bok (min. 58 px na szczyt). Stuknięcie wybiera sezon (`STSEL`). Latem w jasnym motywie poranek, w ciemnym zmierzch; zima zawsze wieczór.
-  Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.
-  Szlak liczy się w roku z daty (`hd`), bez daty tylko gdy wszystkie pobyty w miejscu są z jednego roku (inaczej „Szlaki bez daty · N”).
-- Pod sceną jasna karta (`.mtabs` jako dwa duże napisy): trzy liczby (`stFacts`: zimą km, ośrodki; latem miejsca, kraje; plus różnica do poprzedniego roku „niż w”), miejsca sezonu jako wiersze `.smt-li` (**żadnych rysunków, odcisków ani flag przy nazwach miejsc w Statach i Rankingach**, decyzja właściciela), „Pokaż na mapie” (zima), „Udostępnij” jako okrągła ikona w karcie.
-- „Od początku” (dawne kafelki), źródła danych (`#statfoot` w `src/index.html`).
+## Staty → Dni (`#v-statystyki`: `#stats`, `#statfoot`; `09e-dni.js`)
+- Zakładki `.mtabs.sttabs`: latem Dni / Książeczka / Rankingi, zimą Dni / Rankingi (książeczka zimą niepotrzebna, decyzja właściciela). „Dni” otwierają się pierwsze.
+- `dnDays()` składa wszystkie dni: zimą `dl` z importu, `skdAll()` i wizyty ręczne (bez dni, które mają swój zapis), latem nagrania `WDS.L`, cele z datą `hd` i pobyty bez celów. Cudzy profil: tylko z wizyt.
+- Trzy widoki tych samych dni (`DN.v`): dziennik `dnList`, kalendarz `dnCal`, mapa `dnMap`. Wybrany sezon/rok w `STSEL` (`"all"` = wszystkie), okno wyboru `dnYears` z górami lat (`scSvg`, wysokość = dni).
+- **Top 3** (`dnTop`, `DN_T`): miejsca 1–3 ze wszystkich dni, zimą prędkość, km, zjazdy, latem podejście, wysokość, dystans; liczone na bieżąco, więc lepszy dzień przesuwa starsze. Miejsce widać dopiero, gdy jest z kim przegrać. Też w zapisie dnia (`dnTopOf`).
+- Mapa: latem ślady i zaliczone cele na sieci `szlaki/`, kilka miejsc jednego pasma razem (`DN_RG`: Tatry, Karkonosze, Bieszczady, Pieniny); zimą trasy ośrodka z przejechanymi na wierzchu (klucze ze zjazdów i `v.rz`), bez rozpoznanych tras sam ślad. Tło tylko tam, gdzie są dane; ślad działa wszędzie. `dnDrop` zwalnia mapę przy wyjściu.
+- Kształt dnia na nartach po lewej: ze śladu, liczony w tle, `localStorage skibeen.dnsh`.
+- Pod dniami: udostępnianie, „Na ten sezon”, „Od początku”, Analiza jazdy, Moje nagrania, źródła danych.
+  Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`, `dnKey`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.
+
+## Staty → Książeczka (`#v-ksiazka`: `#book`, tylko lato; `09g-ksiazeczka.js`)
+- Korona Gór Polski (`KGP`), Turystyczna Korona Tatr (`KTT`), Korona Beskidów (`KBP`, podzbiór KGP); listy w `09b-crowns.js`. Szczyt zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw listę.
+- Pasek wszystkich szczytów według wysokości (`ksStrip`), pod nim medaliony: najpierw zdobyte. Stuknięcie otwiera stronę szczytu.
+- Rysunki w `09f-szczyty.js` (`KSZ`, 88 szczytów): kształt, udział skały i znak rozpoznawczy; kolory z pory roku pierwszego wejścia (`KSP`). Nowa korona = lista w 09b, wpis w `KSL` i rysunki w `KSZ`.
 
 ## Staty → Rankingi (`#comrank`, `09c-staty.js`, `renderRank`)
-- Otwiera się pierwsze. Przełącznik Wszyscy / Moje (`RKWHO`), wybór rankingu pod górami (`.rks-kinds`, `rkPick`; mój: `RKMY`, społeczności: `RKSEL`).
+- Przełącznik Wszyscy / Moje (`RKWHO`), wybór rankingu pod górami (`.rks-kinds`, `rkPick`; mój: `RKMY`, społeczności: `RKSEL`).
 - Podium = trzy szczyty w tym samym krajobrazie (`#rksc`, `rkPodium`); przełącznik Najlepsze / Popularne / Planowane / Trasy (tylko zima: ulubione trasy `get_run_favs`), pozostałe rankingi pod strzałką (`#rkx`): najwięcej ocen, km jednego dnia, polskie, a latem też ocen szlaków i szarlotki (`rkKinds`).
   Latem „Popularne” i „Planowane” mają przełącznik Szlaki (domyślnie) / Miejsca (`comKind`). Ptaszek = tu byłeś. Porównania ze znajomymi nie ma (właściciel: to popisywanie się).
   Na cudzym profilu bez ptaszków.
-- Kolekcje lato (`09b-crowns.js`, w „Moich rankingach”, wspólne `crownCard`): `kbpCard` – Korona Beskidów Polskich PTT (`KBP`, 9 szczytów z `KGP`), `kttCard` – Turystyczna Korona Tatr PTT (`KTT`, 60 pozycji PL+SK, pusta lista szlaków = „brak szlaku w bazie”, Orla Perć i pętle Czerwonych Wierchów zaliczają swoje szczyty), `kgpCard` – Korona Gór Polski (lista `KGP`: szczyt → szlaki `[hub, nazwa]`, zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw `KGP`); `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.
+- **Żadnych rysunków, odcisków ani flag przy nazwach miejsc w Rankingach** (decyzja właściciela).
+- Pieczątki schronisk w „Moich rankingach”: `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.
 - „Gdzie jechać dalej” (`07b-recommend.js`, dół zakładki Tier lista, pod tierami i listą życzeń, tylko zima, kraje `REC_CC`): przewidywana ocena = 3,5 + wagi wszystkich×cechy i efekt ośrodka z ocen społeczności (`recBase`) + własne wagi×cechy i podobieństwo (`REC_W`) z tierów (najmocniej)/gwiazdek/„Byłem” (najsłabiej) (jedna regresja grzbietowa; cechy `recFeat`: km, wysokość, udział łatwych i czarnych tras; siła `REC_P`, `REC_L`, `recNoise`; plus `REC_CT` za kraj, w którym ktoś był), pod nazwą kraj, km, wysokość, powód jednym zdaniem (`recWhy`: najbardziej podobny z lubianych i cecha, która go odróżnia; wzorce w `I18R`), pasek tras wg trudności (gdy jest `d`) i ocena użytkowników; prognozy nie pokazujemy; siły wag z ocen ważności właściciela, bez limitu na region; przy <3 lubianych pole dodawania ulubionych jako „Byłem”.
-- **Na ten sezon** (`09d-cele.js`): w Staty → Ja, do 3 celów; gotowe liczą się z wizyt z datą (`goalCount`), własne odhaczane ręcznie. `GOALS` na koncie (`data.goals`), znajomi ich nie dostają (RPC zwraca tylko visits/hvisits/favr).
+- **Na ten sezon** (`09d-cele.js`): w Staty → Dni, do 3 celów; gotowe liczą się z wizyt z datą (`goalCount`), własne odhaczane ręcznie. `GOALS` na koncie (`data.goals`), znajomi ich nie dostają (RPC zwraca tylko visits/hvisits/favr).

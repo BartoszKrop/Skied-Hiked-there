@@ -667,7 +667,7 @@ async function skdOpen(id, day) {
     `${day.slice(8)}.${day.slice(5, 7)}.${day.slice(0, 4)} · ${skdHm(r.t0)}–${skdHm(r.t1)}`,
     `<div class="skday"><div id="skview"><div class="skmp"><div id="skmp"></div><div class="skmb"><button type="button" class="btn" id="skzoom" aria-pressed="false">${tr("Przybliż")}</button><button type="button" class="btn pri" id="skmov">${wkIc(WK_IC.play)}${tr("Film z dnia")}</button></div></div>
 <div class="skbr"><svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><rect class="o" x="0" y="13" width="350" height="2" rx="1"/>${ticks}<rect class="now" y="1" height="26" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
-<div class="skls"><div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span></div>
+<div class="skls"><div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span></div>${RO ? "" : dnTopOf(x => x.id === id && x.day === day)}
 <div class="skruns">${rows}</div>${skdSplit(r)}<div class="nrb">${rec ? `<button type="button" id="skrec">${tr("Nagranie i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div></div></div>`
   );
   $("rtcx").onclick = closeAccount;

@@ -102,7 +102,7 @@ function focusUI() {
 }
 /* przyciski dolnego paska i ich ekrany (pierwszy otwiera się po kliknięciu); ekrany jednej grupy przełączają zakładki .mtabs */
 /* „znajomi” otwiera przycisk w nagłówku (#frbtn), w dolnym pasku nic nie jest wtedy zaznaczone */
-const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["ranking", "statystyki"] };
+const NAVG = { mapa: ["mapa", "lista"], plany: ["wyjazdy", "wyjscia", "pakowanie"], tier: ["tier"], staty: ["statystyki", "ksiazka", "ranking"] };
 const navOf = t => Object.keys(NAVG).find(k => NAVG[k].includes(t)) || "";
 /* po starcie, gdy telefon nic nie robi: zaległe ekrany (Plany, Tier lista) rysują się z wyprzedzeniem, po jednym */
 function viewsWarm() {
@@ -134,6 +134,8 @@ function viewLater(t, fn) {
   };
 }
 function show(t) {
+  if (t === "ksiazka" && MODE !== "s") t = "statystyki"; // książeczka tylko latem
+  if (t !== "statystyki") dnDrop();
   if (document.body.classList.contains("wide") && t === "lista") t = "mapa";
   if (t === "grupy") {
     statRank.w = "groups";
@@ -141,8 +143,9 @@ function show(t) {
     RKMY.w = "groups";
     t = "ranking";
   }
-  if (NAVG[t]) t = RO && t === "staty" ? "statystyki" : NAVG[t][0]; // cudzy profil: od razu „Ja”
-  if (!["mapa", "lista", "ranking", "statystyki", "wyjazdy", "wyjscia", "pakowanie", "tier", "znajomi"].includes(t) || (navOf(t) === "plany" && RO)) t = "mapa";
+  if (NAVG[t]) t = NAVG[t][0];
+  if (!["mapa", "lista", "ranking", "statystyki", "ksiazka", "wyjazdy", "wyjscia", "pakowanie", "tier", "znajomi"].includes(t) || (navOf(t) === "plany" && RO))
+    t = "mapa";
   {
     const same = !!show._t && show._t !== t && navOf(t) === navOf(show._t) && t !== "lista" && t !== "mapa";
     $("v-" + t).classList.toggle("sg", same); // zakładki w obrębie ekranu: pasek stoi, zmienia się tylko treść
@@ -159,16 +162,14 @@ function show(t) {
   }
   document.body.classList.toggle("wtr", navOf(t) === "plany");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
-  const scn = t === "statystyki" || t === "ranking";
   focusUI();
-  document.body.classList.toggle("scn", scn); // Staty: nagłówek leży na niebie krajobrazu
-  if (scn) scHeader($("v-" + t));
   if (document.body.classList.contains("wide") && t === "mapa") $("v-lista").classList.add("on");
   updateFab();
   tipHide();
   if (t === "tier") tip("tier");
   if (t === "wyjazdy") tip(tripOpen ? "wyjazd" : "plany");
   if (t === "ranking") renderRank();
+  if (t === "ksiazka") renderBook();
   Object.keys(VLATER).forEach(k => viewOn(k) && VLATER[k]());
   if (t === "statystyki") renderStats(); // rysunki miejsc dociągają się dopiero na otwartym ekranie
   if (window.__hc) window.__hc();
@@ -708,7 +709,8 @@ function setMode(m) {
   showAll = autoAll();
   buildDots();
   renderAll();
-  const cur = (document.querySelector(".view.on") || {}).id || "v-mapa";
+  let cur = (document.querySelector(".view.on") || {}).id || "v-mapa";
+  if (cur === "v-ksiazka" && m !== "s") (show("statystyki"), (cur = "v-statystyki"));
   if (cur !== "v-wyjazdy" && cur !== "v-ranking") {
     if (mapFitted) applyVB();
     else fit();

@@ -17,6 +17,7 @@ function wdSum(m, o) {
     n: S.filter(s => s.h).length,
     sec: Math.round(o.sec),
     up: o.E ? Math.round(o.up / 10) * 10 : null,
+    hi: o.E ? Math.round(max(V.map(v => v.e))) : 0,
     ...wdTimes(o),
     k: S.filter(s => s.h).map(s => [s.h.k, Math.round(s.t), s.b ? Math.round(s.b.b - s.b.a) : 0]),
     s: V.map((_, i) => i)
@@ -32,7 +33,7 @@ async function wdLoad(force) {
     sig = JSON.stringify(L.map(m => [m.id, m.name, m.sum && m.sum.k]));
   WDS.L = L;
   if (sig !== WDS.sig) ((WDS.sig = sig), wdPaint());
-  const old = L.find(m => !(m.sum && m.sum.k) && !WDS.bad.has(m.id));
+  const old = L.find(m => !(m.sum && m.sum.k && m.sum.hi != null) && !WDS.bad.has(m.id));
   if (!old || WDS.busy) return;
   WDS.busy = true;
   try {
@@ -124,6 +125,7 @@ function wdPoint(r, i) {
 }
 /* dane doszły po narysowaniu karty: podmieniają się tylko te kawałki, przewinięcie zostaje */
 function wdPaint() {
+  if (!RO && MODE === "s" && viewOn("statystyki")) renderStats();
   const r = curId && MODE === "s" && !LOW && byIdS[curId],
     sh = $("sheet");
   if (!r || !sh || RO) return;

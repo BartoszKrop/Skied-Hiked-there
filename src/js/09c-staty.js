@@ -1,7 +1,6 @@
 /* ===== Staty: „Moje” – góry sezonów (dane składa renderStats w 10g), „Rankingi” – podium i ranking społeczności ===== */
 const STSEL = { w: null, s: null }; /* wybrany sezon (zima) / rok (lato); null = najnowszy */
 let STM = null; /* dane gór i przycisków z ostatniego renderStats */
-const STX = {}; /* przewinięcie gór w bok, osobno zima i lato */
 let RKWHO = "all"; /* czyje rankingi: all = wszystkich, me = moje */
 const RKMY = { w: null, s: null }; /* wybrany mój ranking; null = pierwszy, w którym coś jest */
 const RKSEL = { w: "cr", s: "ch" }; /* wybrany ranking społeczności */
@@ -246,49 +245,8 @@ function scSvg(o) {
   const g2 = h2.map(p => [p[0], p[1] + (Math.abs(p[0] - W / 2) < W * 0.38 ? 4 : -10)]);
   return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs>${gra("n", K.nie, 0, H - 120)}${gra("p", K.p1, H - 214, H - 100)}${gra("q", K.p2, H - 180, H - 80)}${gra("dj", K.dj, top, H - 60)}${gra("dc", K.dc, top, H - 60)}${gra("bj", K.bj, yk, B - 6)}${gra("bc", K.bc, yk, B - 6)}${gra("h", K.h1, H - 80, H - 22)}${gra("g", K.h2, H - 52, H)}<radialGradient id="${id}s"><stop offset="0" stop-color="${K.sl}" stop-opacity=".95"/><stop offset=".3" stop-color="${K.sl}" stop-opacity=".4"/><stop offset="1" stop-color="${K.sl}" stop-opacity="0"/></radialGradient></defs><path fill="url(#${id}n)" d="M0 0h${W}v${H}H0z"/>${gwiazdy}<circle cx="${f(sx)}" cy="${sy}" r="120" fill="url(#${id}s)"/><circle cx="${f(sx)}" cy="${sy}" r="25" fill="${K.sl}"/><path d="${pole(p1)}" fill="url(#${id}p)"/><path d="${pole(p2)}" fill="url(#${id}q)"/>${szczyty}<path d="${las(h1, 7, 8, 19, 8)}${pole(h1)}" fill="url(#${id}h)"/><path d="${las(g2, 11, 12, 20, 5)}${drz(8, H - 28, 74)}${drz(27, H - 24, 50)}${drz(W - 11, H - 28, 66)}${drz(W - 29, H - 24, 42)}${pole(h2)}" fill="url(#${id}g)"/>${flaga}${txt}</svg>`;
 }
-/* wysokość sceny: pod nagłówkiem (na telefonie nagłówek leży na niebie) */
-const scHead = () => (matchMedia("(max-width:699px)").matches ? document.querySelector("header").offsetHeight : 0);
-const SC_H = 340,
+const SC_H = 300,
   SMT_COL = 58; /* najmniej tyle na szczyt; przy większej liczbie sezonów góry przewija się w bok */
-const ST_V = [7.4, 10, 5.6];
-/* bez dwóch sezonów z datami: na szczytach Twoje trzy największe miejsca (środek = pierwsze) */
-const stTop = (T, H, hd) =>
-  T.length
-    ? `<div class="rks-pk">${[1, 0, 2]
-        .map((i, k) => {
-          const x = T[i];
-          if (!x) return "<span></span>";
-          const y = H - 32 - (H - 32 - hd) * (0.62 + (0.38 * ST_V[k]) / 10);
-          return `<button type="button" data-id="${esc(x.id)}"><span class="rks-lab" style="bottom:${Math.round(H - y + 6)}px"><b>${esc(x.n)}</b><span>${x.val}</span></span></button>`;
-        })
-        .join("")}</div>`
-    : "";
-function stMountain() {
-  const host = $("stsc").querySelector(".smt-scroll");
-  if (!host || !STM) return;
-  const cw = host.clientWidth,
-    L = STM.list,
-    hd = scHead(),
-    n = L.length || 3,
-    W = Math.round(Math.max(cw || 390, n * SMT_COL)),
-    H = SC_H + hd;
-  STM.cw = cw;
-  STM.hd = hd;
-  $("stsc").style.setProperty("--sc-h", H + "px");
-  host.innerHTML = `<div class="smt-in" style="width:${W}px">${scSvg({
-    W,
-    H,
-    top: hd,
-    vals: L.length ? L.map(x => x.val) : ST_V,
-    k: L.length ? L.findIndex(x => x.k === STM.sel) : -1,
-    lab: L.map(x => (x.k === STM.sel ? tr(x.head) : x.peak))
-  })}${L.length ? "" : stTop(STM.top || [], H, hd)}<div class="smt-cols">${L.map(x => `<button type="button" data-sk="${x.k}" aria-pressed="${x.k === STM.sel}" aria-label="${x.aria}"><span>${x.lab}</span></button>`).join("")}</div></div>`;
-  if (cw) {
-    host.scrollLeft = STX[MODE] ?? host.scrollWidth;
-    host.onscroll = () => (STX[MODE] = host.scrollLeft);
-  }
-}
-
 /* ---------- Rankingi ---------- */
 const rkKinds = () =>
   MODE === "w"
@@ -492,13 +450,11 @@ function rkPodium() {
     T = host._top || [],
     ord = [1, 0, 2].filter(i => T[i]),
     vals = ord.length ? ord.map(i => [10, 7.4, 5.6][i]) : [7.4, 10, 5.6],
-    hd = scHead(),
-    top = hd + 20,
-    H = SC_H + hd + 20,
+    top = 14,
+    H = SC_H,
     mx = Math.max(...vals),
     B = H - 32;
   host._cw = cw;
-  host._hd = hd;
   const box = $("rksc").firstElementChild;
   box.style.setProperty("--sc-h", H + "px");
   host.innerHTML =
@@ -708,22 +664,9 @@ function rkPick(k) {
   (RKWHO === "me" ? RKMY : RKSEL)[MODE] = k;
   renderRank();
 }
-/* rysunki mają szerokość ekranu i wysokość nagłówka: po pokazaniu zakładki, zmianie rozmiaru albo nagłówka rysujemy je na nowo */
+/* podium ma szerokość ekranu: po pokazaniu zakładki i zmianie rozmiaru rysujemy je na nowo */
 function scRedraw() {
-  const h = $("stsc").querySelector(".smt-scroll");
-  if (h && h.clientWidth && STM && (h.clientWidth !== STM.cw || scHead() !== STM.hd)) stMountain();
   const r = $("rksc").querySelector(".rks-art");
-  if (r && r.clientWidth && (r.clientWidth !== r._cw || scHead() !== r._hd)) rkPodium();
+  if (r && r.clientWidth && r.clientWidth !== r._cw) rkPodium();
 }
-if (window.ResizeObserver) {
-  const ro = new ResizeObserver(scRedraw);
-  [$("stats"), $("comrank"), document.querySelector("header")].forEach(e => ro.observe(e));
-}
-/* góry stoją, treść na nie wjeżdża; nagłówek dostaje tło, gdy treść do niego dojdzie */
-["v-statystyki", "v-ranking"].forEach(id => $(id).addEventListener("scroll", () => scHeader($(id)), { passive: true }));
-function scHeader(v) {
-  document.body.classList.toggle(
-    "scx",
-    v.scrollTop > (matchMedia("(max-width:699px)").matches ? Math.max(24, v.firstElementChild.offsetHeight - 26 - scHead()) : 24)
-  );
-}
+if (window.ResizeObserver) new ResizeObserver(scRedraw).observe($("comrank"));
