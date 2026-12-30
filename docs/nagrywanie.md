@@ -26,6 +26,8 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 - **Szlak i następny punkt**: graf `rnBuild` z okolicy, najbliższy odcinek i kierunek z ostatnich 25 m.
 - **Rozejście**: do 120 m przed węzłem z co najmniej 3 drogami tabliczka dla każdej drogi oprócz tej, którą przyszedłem: strzałka, kolor, do dwóch najbliższych nazwanych punktów i czas (4,5 km/h + podejście, gdy znamy wysokość). Informacja, nie polecenie.
 - **Przerwa** (zablokowany telefon): gdy oba końce leżą przy szlaku, droga szlakiem jest realna na ten czas (do 8 km/h) i nie dłuższa niż 3 × prosta + 300 m, luka jest uzupełniana po szlaku przerywaną linią. Jej km są podane osobno, a punkty na niej oznaczone „w przerwie”.
+- **Przerwy** (`nrRests`): co najmniej 5 min w miejscu, pauza albo zablokowany telefon bez drogi. Postój przed ruszeniem i po dojściu (do 150 m od końca śladu) nie jest przerwą: czas wyjścia liczy się od ruszenia do dojścia.
+- **Zapis dnia** (`14u-wedrowka.js`, `wdOpen`): ten sam ekran co na nartach (`skdPane`, `skdView`, `skdPics`). Pasek godzin to wykres wysokości w czasie z przerwami. Wyjście dzieli się na przystanki (start, punkty, przerwy, koniec) i odcinki między nimi (`wdPlan`); przerwa przy punkcie to jeden wiersz. Otwiera się z „Moje nagrania” po zapisaniu i z podsumowania („Zobacz dzień”).
 - Dojazd autem na początku i końcu (ponad 8,5 m/s przez co najmniej minutę) jest odcinany, z informacją.
 
 ## Zima (`nrSki`)
@@ -45,7 +47,7 @@ Zasada: **nagranie nie może zginąć, a na mapę trafia dopiero to, co człowie
 - „Film z dnia” (`14t-film-dnia.js`): płótno 1080 × 1920 z tego samego zdjęcia, nagrywane w telefonie w czasie oglądania (`MediaRecorder`, mp4, w starszych przeglądarkach webm); nic nie idzie na serwer. Najwyżej 30 s: pierwszy przejazd trasą w całości, powtórki 0,3 s z „×4”, wyciągi 0,2 s. Ukryta karta wstrzymuje nagranie. Bez `MediaRecorder` film da się tylko obejrzeć.
 - Import (`hiRuns` w `10h`): GPX, trasy z export.zip (czytane po jednej przy liczeniu) i `MapRoutes` z .db → `nrDay` → te same wiersze (`src: gpx`). Kilka plików dnia się dokłada, ten sam czas się pomija, własne nagranie ma pierwszeństwo. „Cofnij” zatrzymuje liczenie i oddaje stare dni (`hiRunsBack`).
 - Pod górę poza liniami wyciągów też jest wjazdem (`nrClimbs`: ≥50 m, ≥90 s, <7 m/s), także podchodzenie z nartami (decyzja właściciela).
-- Dzień trwa od pierwszego wjazdu do ostatniego zjazdu (`skdSpan`): dojazd i zapomniane „Zakończ” się nie liczą.
+- Dzień trwa od pierwszego wjazdu do ostatniego zjazdu (`skdSpan`): dojazd i zapomniane „Zakończ” się nie liczą. Przerwa jest tylko między zjazdami (decyzja właściciela): tę przed pierwszym i po ostatnim ucina `skdTrim` przy odczycie, także w dniach zapisanych wcześniej.
 - Dzień przeniesiony do innego ośrodka (edycja importu, połączone ośrodki): zapis idzie za wizytą (`skdHeal`).
 - Postoje (`nrStays`: ≥2 min w promieniu 50 m) nie wliczają się do czasu zjazdu. Przerwy (`nrBreaks`): ręczna i sama (≥5 min); do 15 min przed wjazdem to kolejka, na wyciągu to stojący wyciąg.
 - Ręczna przerwa: co 60 s i po każdym powrocie do aplikacji jeden odczyt, ruch >150 m ją kończy. Przy zgaszonym ekranie strona nie działa, więc tego, co przejechane przed powrotem, nie ma.

@@ -399,6 +399,29 @@ function nrFill(P, g) {
   });
   return out;
 }
+/* przerwy w wędrówce (≥5 min w miejscu, pauza, zablokowany telefon bez drogi): { brk: [{a, b, i}], from, to }; postój przed ruszeniem i po dojściu się nie liczy */
+function nrRests(P) {
+  const z = P.length - 1,
+    len = [0],
+    L = nrStays(P, 0, z, NR_BREAK).map(({ i, j }) => ({ i, j }));
+  P.forEach((q, i) => {
+    if (!i) return;
+    const d = rnM(P[i - 1], q);
+    len.push(len[i - 1] + (nrIs(q) && d < 100 ? 0 : d));
+    if (nrIs(q) && d < 100 && q[2] - P[i - 1][2] >= NR_BREAK) L.push({ i: i - 1, j: i });
+  });
+  const brk = [];
+  L.sort((p, q) => p.i - q.i).forEach(q => {
+    const y = brk[brk.length - 1];
+    if (y && (q.i <= y.j || (P[q.i][2] - P[y.j][2] < 90 && rnM(P[q.i], P[y.j]) < 80))) y.j = Math.max(y.j, q.j);
+    else brk.push({ ...q });
+  });
+  let from = P[0][2],
+    to = P[z][2];
+  while (brk.length && len[brk[0].i] < 150) from = P[brk.shift().j][2];
+  while (brk.length && len[z] - len[brk[brk.length - 1].j] < 150) to = P[brk.pop().i][2];
+  return { brk: brk.map(({ i, j }) => ({ a: P[i][2], b: P[j][2], i })), from, to };
+}
 /* całe wyjście letnie; cut = false: bez odcinania dojazdu */
 async function nrWalk(all, cut = true) {
   const [a, b] = cut ? nrTrim(all) : [0, all.length - 1],
@@ -413,11 +436,14 @@ async function nrWalk(all, cut = true) {
     const c = await rtClimb(f.L).catch(() => null);
     if (c) ((f.prof = c), (st.up += Math.max(0, c.up - Math.max(0, E ? E[f.i] - E[f.i - 1] : 0))));
   }
+  const rest = nrRests(P);
   return {
     P,
     E,
     fills,
     ...st,
+    ...rest,
+    sec: rest.to - rest.from,
     gapM,
     hits: nrHits(P, nrPin(nrNear(P), g), fills),
     gaps: P.filter(q => q[5] === 1).length,

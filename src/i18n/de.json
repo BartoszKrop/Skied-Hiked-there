@@ -2808,4 +2808,16 @@
 "Udostępnij film":"Video teilen",
 "Pobierz film":"Video herunterladen",
 "Nie udało się zrobić filmu":"Das Video konnte nicht erstellt werden",
-"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"Dieser Browser kann das Video nicht speichern. Du kannst es ansehen oder den Bildschirm aufnehmen."}
+"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"Dieser Browser kann das Video nicht speichern. Du kannst es ansehen oder den Bildschirm aufnehmen.",
+"Start":"Start",
+"Koniec":"Ziel",
+"m w górę":"m bergauf",
+"w marszu":"in Bewegung",
+"przerwy":"Pausen",
+"Przerwy:":"Pausen:",
+"Najwyższy punkt":"Höchster Punkt",
+"Najdłuższa przerwa":"Längste Pause",
+"Tempo marszu":"Gehtempo",
+"bez przerw":"ohne Pausen",
+"Wysokość na odcinku":"Höhe auf dem Abschnitt",
+"m n.p.m.":"m ü. M."}

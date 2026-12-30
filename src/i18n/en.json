@@ -2812,4 +2812,16 @@
 "Udostępnij film":"Share video",
 "Pobierz film":"Download video",
 "Nie udało się zrobić filmu":"Could not make the video",
-"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"This browser cannot save the video. You can watch it or record your screen."}
+"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"This browser cannot save the video. You can watch it or record your screen.",
+"Start":"Start",
+"Koniec":"Finish",
+"m w górę":"m up",
+"w marszu":"walking",
+"przerwy":"breaks",
+"Przerwy:":"Breaks:",
+"Najwyższy punkt":"Highest point",
+"Najdłuższa przerwa":"Longest break",
+"Tempo marszu":"Walking pace",
+"bez przerw":"without breaks",
+"Wysokość na odcinku":"Elevation on this section",
+"m n.p.m.":"m a.s.l."}

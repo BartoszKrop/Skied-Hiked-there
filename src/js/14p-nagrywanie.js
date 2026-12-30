@@ -461,7 +461,9 @@ function nrLog(S, m) {
       t: d.t0,
       h: `<p><em>${i + 1}</em><span>${d.runs.length ? esc(psTitle(d.runs[0].o.p)) : tr("Zjazd")}</span><small>${nrKm(d.m)} km</small><b>${Math.round(d.vm)} km/h</b></p>`
     })),
-    ...nrBreaks(NR.P, S.U, m).map(q => ({ t: q.a, h: `<p class="brk"><em></em><span>${tr("Przerwa")}</span><small>${at(q.a)}–${at(q.b)}</small></p>` }))
+    ...nrBreaks(NR.P, S.U, m)
+      .filter(q => S.D.length && q.a >= S.D[0].t0)
+      .map(q => ({ t: q.a, h: `<p class="brk"><em></em><span>${tr("Przerwa")}</span><small>${at(q.a)}–${at(q.b)}</small></p>` }))
   ]
     .sort((a, c) => c.t - a.t)
     .map(q => q.h)

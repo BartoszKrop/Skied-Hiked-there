@@ -232,7 +232,7 @@ ${
 }`;
   } else {
     h = `<div class="rtnum">${num(nrKm(o.m + o.gapM), "km", "długość")}${num(o.E ? "↑ " + Math.round(o.up / 10) * 10 : "–", o.E ? "m" : "", "w górę")}${num(nrMin(Math.round(o.sec / 60)).replace(/(h|min)/g, "<i>$1</i>"), "", "cały czas")}</div>
-<p class="nrsub">${tr("W ruchu:")} ${nrMin(Math.round(o.move / 60))}</p>
+<p class="nrsub">${tr("W ruchu:")} ${nrMin(Math.round(o.move / 60))}${o.brk.length ? ` · ${tr("Przerwy:")} ${nrMin(Math.round(o.brk.reduce((s, b) => s + b.b - b.a, 0) / 60))}` : ""}</p>
 ${nrProf(m, o)}${notes.join("")}
 ${
   o.hits.length
@@ -251,7 +251,7 @@ ${
   const dayOf = () => skdAll().find(x => x.day === nrDay0(m) && trkOfDay(x, [m]).length);
   const canBack = !saved && !NR.on && Date.now() - (m.t0 + (m.seen || 0) * 1000) < NR_BACK;
   $("nrbody").innerHTML =
-    `${h}<div class="rtvbtns nract">${saved ? (W && dayOf() ? `<button type="button" class="btn pri" data-n="day">${tr("Zobacz dzień")}</button>` : `<span class="meok">${IC.check}${tr("Zapisane")}</span>`) : `<button type="button" class="btn pri" data-n="save">${tr("Zapisz")}</button>`}<button type="button" class="btn${saved && !(W && dayOf()) ? " pri" : ""}" data-n="film">${wkIc(WK_IC.play)}${tr("Film")}</button><button type="button" class="btn" data-n="gpx">${IC.dl}GPX</button></div>
+    `${h}<div class="rtvbtns nract">${saved ? (!W || dayOf() ? `<button type="button" class="btn pri" data-n="day">${tr("Zobacz dzień")}</button>` : `<span class="meok">${IC.check}${tr("Zapisane")}</span>`) : `<button type="button" class="btn pri" data-n="save">${tr("Zapisz")}</button>`}<button type="button" class="btn${saved && W && !dayOf() ? " pri" : ""}" data-n="film">${wkIc(WK_IC.play)}${tr("Film")}</button><button type="button" class="btn" data-n="gpx">${IC.dl}GPX</button></div>
 <div class="rtlinks nrlinks">${canBack ? `<button type="button" data-n="back">${tr("Wróć do nagrywania")}</button>` : ""}${saved ? "" : `<button type="button" data-n="mode">${tr(W ? "To była wędrówka" : "To był dzień na nartach")}</button>`}<button type="button" data-n="del">${tr("Usuń nagranie")}</button></div>`;
   $("nrbody").onclick = async e => {
     const f = e.target.closest("[data-f]"),
@@ -290,7 +290,7 @@ ${
       await nrMeta(m).catch(() => {});
       nrSum(m.id);
     } else if (n === "back") nrBack(m.id);
-    else if (n === "day") skdOpen(dayOf().place, nrDay0(m));
+    else if (n === "day") W ? skdOpen(dayOf().place, nrDay0(m)) : wdOpen(m, o);
     else if (n === "gpx") nrGpxGo(m);
     else if (n === "film") nrFilm(m, o, map, {});
     else if (n === "save") nrSave(m, o, again);
@@ -449,7 +449,13 @@ async function nrMine() {
       : `<p class="small">${tr("Nie masz jeszcze nagrań. Zacznij na mapie: „Gdzie jestem”, a potem „Idę” albo „Jeżdżę”.")}</p>`
   );
   $("rtcx").onclick = closeAccount;
-  document.querySelectorAll(".nrit").forEach(b => (b.onclick = () => nrSum(+b.dataset.id)));
+  document.querySelectorAll(".nrit").forEach(
+    b =>
+      (b.onclick = () => {
+        const m = L.find(x => x.id === +b.dataset.id);
+        return m.mode === "s" && m.st === "ok" ? wdOpen(m) : nrSum(m.id);
+      })
+  );
 }
 /* ---------- GPX ---------- */
 function nrGpx(m, P) {

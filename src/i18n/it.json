@@ -2773,4 +2773,16 @@
 "Udostępnij film":"Condividi video",
 "Pobierz film":"Scarica video",
 "Nie udało się zrobić filmu":"Impossibile creare il video",
-"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"Questo browser non può salvare il video. Puoi guardarlo o registrare lo schermo."}
+"Ta przeglądarka nie umie zapisać filmu. Możesz go obejrzeć albo nagrać ekran.":"Questo browser non può salvare il video. Puoi guardarlo o registrare lo schermo.",
+"Start":"Partenza",
+"Koniec":"Arrivo",
+"m w górę":"m in salita",
+"w marszu":"in cammino",
+"przerwy":"pause",
+"Przerwy:":"Pause:",
+"Najwyższy punkt":"Punto più alto",
+"Najdłuższa przerwa":"Pausa più lunga",
+"Tempo marszu":"Andatura",
+"bez przerw":"senza pause",
+"Wysokość na odcinku":"Quota sul tratto",
+"m n.p.m.":"m s.l.m."}

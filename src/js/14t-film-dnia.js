@@ -1,4 +1,4 @@
-/* ===== „Film z dnia” (narty, 9:16): rysowany na płótnie z gotowego zdjęcia gór (skdShot3 albo skdFlat) i od razu nagrywany w telefonie.
+/* ===== „Film z dnia” (narty i wędrówka, 9:16): rysowany na płótnie z gotowego zdjęcia gór (skdShot3 albo skdFlat) i od razu nagrywany w telefonie.
    Pierwszy przejazd trasą w całości, powtórki w przyspieszeniu z „×4”, wyciągi migiem; całość najwyżej 30 s (docs/nagrywanie.md) ===== */
 /* scenariusz: [{k, i zjazd, n który raz tą trasą, a, b w sekundach}] */
 function skfPlan(o) {
@@ -15,7 +15,7 @@ function skfPlan(o) {
         again = seen.has(key);
       seen.set(key, 1);
       if (o.shot.at[2 * i + 1].length && !j) add("up", 0.22, { i });
-      add("go", again ? 0.3 : 0.8 + Math.min(0.7, o.r.runs[i].m / 4000), { i, n: j + 1, again });
+      add("go", again ? 0.3 : 0.8 + Math.min(o.lato ? 3 : 0.7, o.r.runs[i].m / (o.lato ? 1400 : 4000)), { i, n: j + 1, again });
     });
   });
   const run = S.filter(s => s.k !== "in").reduce((a, s) => a + s.d, 0),
@@ -42,15 +42,21 @@ function skfAt(L, f) {
   const u = (x - D[i - 1]) / (D[i] - D[i - 1] || 1);
   return { p: [L[i - 1][0] + (L[i][0] - L[i - 1][0]) * u, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * u], i, u: (i - 1 + u) / (L.length - 1) };
 }
-/* postać z filmu 3D (14m-narty) jako obrazek na płótno */
+const SKF_CSS = "<style>.o,.o *{stroke:#fff}.o *{fill:#fff;stroke-linejoin:round}.o [fill=none]{fill:none}</style>";
+/* postać z filmu 3D (14m-narty, 14m-postacie) jako obrazek na płótno */
 function skfMan(st, o) {
-  const css = "<style>.o,.o *{stroke:#fff}.o *{fill:#fff;stroke-linejoin:round}.o [fill=none]{fill:none}</style>";
   return obrImg(
     WKZ.svg(WKZ.id(), st, o)
       .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" ')
-      .replace(/(<svg[^>]*>)/, "$1" + css)
+      .replace(/(<svg[^>]*>)/, "$1" + SKF_CSS)
   ).catch(() => null);
 }
+const skfHiker = () =>
+  obrImg(
+    wkfSvg(wkfId())
+      .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" ')
+      .replace(/(<svg[^>]*>)/, "$1" + SKF_CSS)
+  ).catch(() => null);
 /* cały rysunek jednej klatki: zwraca draw(c, t) i długość T */
 async function skfScene(o) {
   const { S, T } = skfPlan(o),
@@ -58,11 +64,15 @@ async function skfScene(o) {
     at = o.shot.at,
     K = o.shot.cv.width / SKW,
     lifts = [...new Set(o.G.runs.map(g => g.up && WKZ.lift(g.up.k)).filter(Boolean))],
-    [ml, mr, ...mu] = await Promise.all([
-      skfMan("zjazd", { lean: -0.6, cr: 0.4, sp: 0.55, t: 0.2 }),
-      skfMan("zjazd", { lean: 0.6, cr: 0.4, sp: 0.55, t: 0.6 }),
-      ...lifts.map(k => skfMan(k, { t: 0 }))
-    ]);
+    [ml, mr, ...mu] = await Promise.all(
+      o.lato
+        ? [skfHiker()]
+        : [
+            skfMan("zjazd", { lean: -0.6, cr: 0.4, sp: 0.55, t: 0.2 }),
+            skfMan("zjazd", { lean: 0.6, cr: 0.4, sp: 0.55, t: 0.6 }),
+            ...lifts.map(k => skfMan(k, { t: 0 }))
+          ]
+    );
   await Promise.all(["800 90px " + OBR.FD, "600 40px " + OBR.F].map(f => document.fonts.load(f, "ąż09")).concat(document.fonts.ready)).catch(() => {});
   const box = L => {
       const X = L.map(p => p[0]),
@@ -144,9 +154,9 @@ async function skfScene(o) {
           line(c, L, o.col(s.i), 14 / k, f);
         }
         const g = o.G.runs[s.i].up,
-          man = s.k === "up" ? mu[lifts.indexOf(WKZ.lift(g.k))] : Math.sin(f * 14) > 0 ? ml : mr,
+          man = o.lato ? ml : s.k === "up" ? mu[lifts.indexOf(WKZ.lift(g.k))] : Math.sin(f * 14) > 0 ? ml : mr,
           m = 150 / k;
-        if (man) c.drawImage(man, e.p[0] - m / 2, e.p[1] - m * 0.84, m, m);
+        if (man) c.drawImage(man, e.p[0] - m / 2, e.p[1] - m * (o.lato ? 0.93 + 0.03 * Math.abs(Math.sin(t * 11)) : 0.84), m, m);
       }
       c.setTransform(1, 0, 0, 1, 0, 0);
       if (s.k === "in") {
@@ -159,17 +169,20 @@ async function skfScene(o) {
         c.globalAlpha = 1;
       } else if (s.k === "br") {
         veil(c, 620, 0.8);
-        obrTxt(c, tr("Przerwa"), OBR.L, 330, 150, 900);
-        obrTxt(c, `${skdHm(s.q.b.a)}–${skdHm(s.q.b.b)}`, OBR.L, 404, 50, 900, { w: 600, f: OBR.F });
+        const [b, u] = o.lato ? o.brk(s.q) : [tr("Przerwa"), `${skdHm(s.q.b.a)}–${skdHm(s.q.b.b)}`];
+        obrTxt(c, b, OBR.L, 330, 150, 900);
+        obrTxt(c, u, OBR.L, 404, 50, 900, { w: 600, f: OBR.F });
       } else if (s.k === "out") {
         c.globalAlpha = Math.min(1, f * 6);
         veil(c, 1000, 0.9);
-        obrTxt(c, `${o.S.n} ${tr(plur(o.S.n, "zjazd", "zjazdy", "zjazdów"))}`, OBR.L, 390, 220, 940);
-        [
-          [skdNum(o.S.km), tr("km w dół")],
-          [o.S.dr.toLocaleString("pl-PL"), tr("m w dół")],
-          [String(Math.round(o.S.vm)), "km/h max"]
-        ].forEach(([b, u], j) => {
+        obrTxt(c, o.lato ? o.big : `${o.S.n} ${tr(plur(o.S.n, "zjazd", "zjazdy", "zjazdów"))}`, OBR.L, 390, 220, 940);
+        (
+          o.cells || [
+            [skdNum(o.S.km), tr("km w dół")],
+            [o.S.dr.toLocaleString("pl-PL"), tr("m w dół")],
+            [String(Math.round(o.S.vm)), "km/h max"]
+          ]
+        ).forEach(([b, u], j) => {
           obrTxt(c, b, OBR.L + j * 310, 540, 104, 290);
           obrTxt(c, u, OBR.L + j * 310, 592, 40, 290, { w: 600, f: OBR.F });
         });
@@ -179,7 +192,7 @@ async function skfScene(o) {
         c.fillStyle = v;
         c.fillRect(0, 1250, W, H - 1250);
         obrBrand(c);
-        obrTxt(c, "© OpenStreetMap, OpenSkiMap" + (o.shot.flat ? "" : ", " + tr("teren") + " Mapzen / AWS"), OBR.L, 1560, 26, 860, {
+        obrTxt(c, "© OpenStreetMap" + (o.lato ? "" : ", OpenSkiMap") + (o.shot.flat ? "" : ", " + tr("teren") + " Mapzen / AWS"), OBR.L, 1560, 26, 860, {
           w: 600,
           f: OBR.F,
           c: "#c9d6ea"
@@ -206,9 +219,10 @@ async function skfScene(o) {
         if (s.k === "go" && s.n > 1) obrTxt(c, "×" + s.n, OBR.L + bw + nw + 50, 424, 72, 150, { c: "#ffd27a" });
         if (s.k === "go") {
           const e = skfAt(at[2 * s.i], f),
-            v = g.v ? g.v[Math.round(e.u * (g.v.length - 1))] : (x.m / x.d) * 3.6;
+            w = o.lato ? g.E : g.v,
+            v = w ? w[Math.round(e.u * (w.length - 1))] : (x.m / x.d) * 3.6;
           obrTxt(c, String(Math.round(v)), 1010, 330, 150, 380, { a: "right" });
-          obrTxt(c, "km/h", 1010, 390, 44, 300, { a: "right", w: 600, f: OBR.F });
+          obrTxt(c, o.lato && w ? tr("m n.p.m.") : "km/h", 1010, 390, 44, 300, { a: "right", w: 600, f: OBR.F });
           const T1 = skdNum((km.get(s) + x.m * f) / 1000) + " km";
           c.font = `800 84px ${OBR.FD}`;
           const tw = c.measureText(T1).width;

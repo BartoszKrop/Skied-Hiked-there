@@ -27,7 +27,16 @@ const skdRaw = () => {
     ),
   skdMine = () => skdRaw().filter(r => (!r.own || r.own === skdOwn()) && !r.del),
   /* moje dni; dni zapisane bez konta przechodzą na konto po zalogowaniu */
-  skdAll = () => skdMine().filter(skdLive),
+  /* przerwa jest tylko między zjazdami: przed pierwszym dzień się jeszcze nie zaczął, po ostatnim już się skończył */
+  skdTrim = r => {
+    if (!r.runs.length) return r;
+    const a = Math.min(...r.runs.map(x => x.s)),
+      z = Math.max(...r.runs.map(skdEnd)),
+      early = r.breaks.filter(b => b.a < a),
+      t0 = Math.min(a, Math.max(r.t0, ...early.map(b => b.b)));
+    return { ...r, t0, t1: z, breaks: r.breaks.filter(b => b.a >= a && b.b <= z + 1) };
+  },
+  skdAll = () => skdMine().filter(skdLive).map(skdTrim),
   skdEnd = x => x.s + x.d + (x.w || 0),
   skdRecs = r => r.recs || (r.rec ? [{ i: r.rec, t: r.rec }] : []),
   skdDay = (id, day) => skdAll().find(r => r.place === id && r.day === day),
@@ -373,7 +382,7 @@ function skdGeo(r, TR, F) {
 }
 const SKW = 540,
   SKH = 960,
-  skdPad = { top: 330, bottom: 260, left: 50, right: 50 };
+  skdPad = { top: 345, bottom: 295, left: 50, right: 50 };
 /* płaskie zdjęcie dnia (od razu, bez internetu): trasy i wyciągi z danych aplikacji na jasnym tle, w tym samym polu co 3D */
 function skdFlat(G, F) {
   const A = G.runs.flatMap(g => g.L);
@@ -392,8 +401,8 @@ function skdFlat(G, F) {
   cv.height = SKH * 2;
   c.scale(2, 2);
   const g = c.createLinearGradient(0, 0, 0, SKH);
-  g.addColorStop(0, "#d3e3f6");
-  g.addColorStop(1, "#edf4fc");
+  g.addColorStop(0, G.pins ? "#d5e0c6" : "#d3e3f6");
+  g.addColorStop(1, G.pins ? "#eaf0df" : "#edf4fc");
   c.fillStyle = g;
   c.fillRect(0, 0, SKW, SKH);
   c.lineCap = c.lineJoin = "round";
@@ -410,18 +419,18 @@ function skdFlat(G, F) {
   });
   return { cv, flat: true, at: skdLines(G).map(L => L.map(pt)) };
 }
-/* wszystkie linie dnia po kolei: zjazd, wyciąg, zjazd, wyciąg… */
-const skdLines = G => G.runs.flatMap(g => [g.L, g.up ? g.up.L : []]);
+/* wszystkie linie dnia po kolei: zjazd, wyciąg, zjazd, wyciąg…; na końcu punkty wędrówki */
+const skdLines = G => [...G.runs.flatMap(g => [g.L, g.up ? g.up.L : []]), ...(G.pins ? [G.pins.map(q => q.ll)] : [])];
 /* to samo w 3D: mapa rysuje się raz poza ekranem i znika z pamięci (o3Shot) */
-async function skdShot3(p, G, F) {
+async function skdShot3(p, G, F, W = true) {
   const A = G.runs.flatMap(g => g.L),
     by = [q => q[0], q => q[1], q => q[0] + q[1], q => q[0] - q[1]].flatMap(f => {
       const S = A.slice().sort((a, b) => f(a) - f(b));
       return [S[0], S[S.length - 1]];
     }),
     down = G.runs.filter(g => g.L.length > 1).map(g => ({ properties: {}, geometry: { coordinates: [g.L[0], g.L[g.L.length - 1]] } }));
-  return o3Shot(p, true, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
-    up: m3Up(down, p),
+  return o3Shot(p, W, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
+    up: m3Up(G.hill ? [{ properties: {}, geometry: { coordinates: G.hill } }] : down, p),
     pad: skdPad,
     runs: F,
     all: skdLines(G),
@@ -452,7 +461,7 @@ function skdShape(L, c) {
   return `<svg class="skshp" viewBox="0 0 64 64" aria-hidden="true"><path d="M${P.map(p => p.join(" ")).join("L")}" stroke="${c}"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="4" stroke="${c}"/></svg>`;
 }
 /* mapa dnia: zdjęcie gór i na nim trasy; show(zjazd | -1, blisko) podświetla zjazd z jego wyciągiem i przesuwa kadr */
-function skdView(box, r, G, num) {
+function skdView(box, G, { num, col, key }) {
   let S = null,
     vb = null,
     raf = 0,
@@ -465,7 +474,7 @@ function skdView(box, r, G, num) {
       const X = L.map(p => p[0]),
         Y = L.map(p => p[1]),
         [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
-        w = Math.min(SKW, Math.max(min, (x1 - x0) * pad, (y1 - y0) * (pad + 0.08) * AS)),
+        w = Math.min(SKW, Math.max(min, (x1 - x0) * pad, (y1 - y0) * (pad + 0.16) * AS)),
         h = w / AS;
       return [Math.max(0, Math.min(SKW - w, (x0 + x1 - w) / 2)), Math.max(0, Math.min(SKH - h, (y0 + y1 - h) / 2 + h * 0.05)), w, h];
     },
@@ -481,7 +490,7 @@ function skdView(box, r, G, num) {
       const [i, near] = cur,
         L = i < 0 ? [] : S.at[2 * i],
         up = i < 0 ? [] : S.at[2 * i + 1],
-        c = i < 0 ? "" : nrRunCol(G.runs[i].c),
+        c = i < 0 ? "" : col(i),
         v = i >= 0 && near && G.runs[i].v;
       let line = L.length ? `<path class="s" d="${path(L)}" stroke="${c}"/>` : "";
       if (v && L.length) {
@@ -526,14 +535,19 @@ function skdView(box, r, G, num) {
       url = URL.createObjectURL(b);
       S = s;
       const seen = new Set(),
-        base = r.runs.map((x, i) => {
-          const k = x.k[0] || i;
+        base = G.runs.map((x, i) => {
+          const k = key(i);
           if (seen.has(k) || !s.at[2 * i].length) return "";
           seen.add(k);
           const d = path(s.at[2 * i]);
-          return `<path class="bw" d="${d}"/><path class="b" d="${d}" stroke="${nrRunCol(G.runs[i].c)}"/>`;
+          return `<path class="bw" d="${d}"/><path class="b" d="${d}" stroke="${col(i)}"/>`;
         });
-      box.innerHTML = `<svg class="skmap" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr("Mapa dnia")}"><image href="${url}" width="${SKW}" height="${SKH}"/>${base.join("")}<g class="on"></g></svg><small class="sksrc">${s.flat ? "© OpenStreetMap, OpenSkiMap" : m3Src(true)}</small>`;
+      /* punkty wędrówki zawsze z numerem, na trasie */
+      const pins = (G.pins || []).map((q, i) => {
+        const [x, y] = s.at[s.at.length - 1][i];
+        return `<g class="pn" data-at="${f1(x)} ${f1(y)}"><circle r="${q.no ? 8.5 : 5}"${q.no ? "" : ' class="e"'}/><text y="3.6" text-anchor="middle">${q.no || ""}</text></g>`;
+      });
+      box.innerHTML = `<svg class="skmap" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr("Mapa dnia")}"><image href="${url}" width="${SKW}" height="${SKH}"/>${base.join("")}${pins.join("")}<g class="on"></g></svg><small class="sksrc">${s.flat ? "© OpenStreetMap" + (G.pins ? "" : ", OpenSkiMap") : m3Src(!G.pins)}</small>`;
       vb = fit(s.at.filter((_, k) => !(k % 2)).flat(), 250, 1.12);
       draw();
       if (cur[1]) aim();
@@ -650,37 +664,76 @@ async function skdOpen(id, day) {
   $("rtcx").onclick = closeAccount;
   const view = $("skview"),
     card = view.closest(".card"),
-    now = view.querySelector(".now"),
-    time = $("sktime"),
-    M = skdView($("skmp"), r, G, num),
+    M = skdView($("skmp"), G, { num, col, key: i => r.runs[i].k[0] || i }),
     cells = [...card.querySelectorAll("[data-g]")];
   card.classList.add("skcard");
+  const det = j => {
+    const q = Q[j],
+      el = cells[j].querySelector(".skdet");
+    if (!q.I || el.firstChild) return;
+    const one = k => {
+      const x = r.runs[k];
+      return `<p class="sknr">${[skdNum(x.m / 1000) + " km", skdMs(x.d) + " min", x.dr == null ? "" : x.dr + " " + tr("m w dół"), tr("średnio") + " " + Math.round((x.m / x.d) * 3.6) + " km/h"].filter(Boolean).join(", ")}</p>`;
+    };
+    const top = q.I.reduce((a, k) => (r.runs[k].v > r.runs[a].v ? k : a)),
+      V = G.runs[top].V;
+    el.innerHTML = `<div class="skd1">${M.shot ? skdShape(M.shot.at[2 * top], col(top)) : ""}<div>${q.I.length > 1 ? q.I.map(k => `<p class="sksub"><span>${skdHm(r.runs[k].s)}</span><span>${skdMs(r.runs[k].d)} min</span><b>${Math.round(r.runs[k].v)} km/h</b></p>`).join("") : one(top)}</div></div>${V && V.length > 3 ? skdSpeed(V, r.runs[top]) : ""}`;
+  };
+  skdPane({
+    view,
+    M,
+    n: Q.length,
+    det,
+    run: j => (Q[j].b ? -1 : Q[j].I[0]),
+    span: j => {
+      const q = Q[j];
+      return (q.b ? [q.b.a, q.b.b] : [r.runs[q.I[0]].s, r.runs[q.I[q.I.length - 1]].s]).map(X);
+    },
+    at: j => skdHm(Q[j].t)
+  });
+  if (rec) $("skrec").onclick = () => nrSum(rec.id);
+  $("skdel").onclick = () => {
+    const old = skdRaw().find(x => x.place === id && x.day === day && !x.del && (!x.own || x.own === skdOwn())),
+      again = () => curId === id && renderSheet();
+    skdRestore(id, day, null);
+    closeAccount();
+    again();
+    undoBar("Zapis dnia usunięty", () => {
+      skdPut(skdRaw().filter(x => !(x.place === id && x.day === day && x.del && x.own === old.own)));
+      skdPut([...skdRaw(), { ...old, up: 1 }]);
+      skdSync();
+      again();
+    });
+  };
+  skdPics({
+    view,
+    M,
+    key: id + "|" + day + "|" + r.runs.length,
+    flat: () => skdFlat(G, F),
+    solid: p && (() => skdShot3(p, G, F)),
+    all: () => wide && Q.forEach((_, j) => det(j)),
+    film: shot => skdFilm({ r, G, Q, S, shot, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col })
+  });
+}
+/* ekran dnia (narty i wędrówka): wiersz listy ↔ mapa ↔ pasek godzin. run(j) = linia na mapie albo −1, span(j) = [od, do] na pasku 350, det(j) dopisuje szczegóły */
+function skdPane({ view, M, n, det, run, span, at }) {
+  const card = view.closest(".card"),
+    wide = matchMedia("(min-width: 900px)").matches,
+    now = view.querySelector(".now"),
+    time = $("sktime"),
+    cells = [...card.querySelectorAll("[data-g]")];
   let sel = 0,
     zoom = false,
     hold = null; // po stuknięciu wybór zostaje, dopóki lista się nie przesunie
-  const det = j => {
-      const q = Q[j],
-        el = cells[j].querySelector(".skdet");
-      if (!q.I || el.firstChild) return;
-      const one = k => {
-        const x = r.runs[k];
-        return `<p class="sknr">${[skdNum(x.m / 1000) + " km", skdMs(x.d) + " min", x.dr == null ? "" : x.dr + " " + tr("m w dół"), tr("średnio") + " " + Math.round((x.m / x.d) * 3.6) + " km/h"].filter(Boolean).join(", ")}</p>`;
-      };
-      const top = q.I.reduce((a, k) => (r.runs[k].v > r.runs[a].v ? k : a)),
-        V = G.runs[top].V;
-      el.innerHTML = `<div class="skd1">${M.shot ? skdShape(M.shot.at[2 * top], col(top)) : ""}<div>${q.I.length > 1 ? q.I.map(k => `<p class="sksub"><span>${skdHm(r.runs[k].s)}</span><span>${skdMs(r.runs[k].d)} min</span><b>${Math.round(r.runs[k].v)} km/h</b></p>`).join("") : one(top)}</div></div>${V && V.length > 3 ? skdSpeed(V, r.runs[top]) : ""}`;
-    },
-    pick = j => {
+  const pick = j => {
       sel = j;
-      const q = Q[j],
-        a = q.b ? q.b.a : r.runs[q.I[0]].s,
-        b = q.b ? q.b.b : r.runs[q.I[q.I.length - 1]].s;
+      const [a, b] = span(j);
       cells.forEach((c, k) => c.classList.toggle("on", k === j));
-      now.setAttribute("x", Math.max(0, Math.min(344, X(a)) - 3).toFixed(1));
-      now.setAttribute("width", (Math.min(344, X(b)) - Math.min(344, X(a)) + 10).toFixed(1));
+      now.setAttribute("x", Math.max(0, Math.min(344, a)) - 3);
+      now.setAttribute("width", Math.max(0, Math.min(344, b) - Math.min(344, a)) + 10);
       time.value = j;
-      time.setAttribute("aria-valuetext", skdHm(q.t));
-      M.show(q.b ? -1 : q.I[0], zoom);
+      time.setAttribute("aria-valuetext", at(j));
+      M.show(run(j), zoom);
     },
     /* wiersz „na bieżąco”: linia odniesienia jedzie z góry na dół listy, więc pierwszy i ostatni też da się wybrać */
     scan = () => {
@@ -718,36 +771,23 @@ async function skdOpen(id, day) {
     zoom = !zoom;
     $("skzoom").textContent = tr(zoom ? "Cały dzień" : "Przybliż");
     $("skzoom").setAttribute("aria-pressed", String(zoom));
-    M.show(Q[sel].b ? -1 : Q[sel].I[0], zoom);
-  };
-  if (rec) $("skrec").onclick = () => nrSum(rec.id);
-  $("skdel").onclick = () => {
-    const old = skdRaw().find(x => x.place === id && x.day === day && !x.del && (!x.own || x.own === skdOwn())),
-      again = () => curId === id && renderSheet();
-    skdRestore(id, day, null);
-    closeAccount();
-    again();
-    undoBar("Zapis dnia usunięty", () => {
-      skdPut(skdRaw().filter(x => !(x.place === id && x.day === day && x.del && x.own === old.own)));
-      skdPut([...skdRaw(), { ...old, up: 1 }]);
-      skdSync();
-      again();
-    });
+    M.show(run(sel), zoom);
   };
   pick(0);
-  const key = id + "|" + day + "|" + r.runs.length,
-    flat = SKD.shot && SKD.shot.key === key ? SKD.shot.s : skdFlat(G, F);
-  if (!flat) {
+}
+/* zdjęcie do mapy dnia: od razu płaskie, potem w 3D; film dopiero, gdy jest na czym go rysować */
+async function skdPics({ view, M, key, flat, solid, all, film }) {
+  const one = SKD.shot && SKD.shot.key === key ? SKD.shot.s : flat();
+  if (!one) {
     view.querySelector(".skmp").remove();
-    if (wide) Q.forEach((_, j) => det(j));
-    return;
+    return all();
   }
-  const film = () => skdFilm({ r, G, Q, S, shot: M.shot || flat, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col });
-  $("skmov").onclick = film;
-  await M.set(flat);
-  if (wide && view.isConnected) Q.forEach((_, j) => det(j));
-  if (flat.flat && p && o3ok() && wk3ok() && navigator.onLine !== false)
-    skdShot3(p, G, F)
+  $("skmov").onclick = () => film(M.shot || one);
+  await M.set(one);
+  if (!view.isConnected) return;
+  all();
+  if (one.flat && solid && o3ok() && wk3ok() && navigator.onLine !== false)
+    solid()
       .then(s => {
         SKD.shot = { key, s };
         return view.isConnected && M.set(s);

@@ -154,6 +154,13 @@ with sync_playwright() as p:
       const Q = []; for (let i = 0; i < 60; i++) Q.push([19 + SIM.g(8) / 72000, 49.6 + SIM.g(8) / 110540, i * 20, 800 + i * 2, 8]);
       return { koniec: row.t1 - row.t0 < t + 5 && !row.breaks.length, dryf: nrClimbs(Q, Q.map(q => q[3]), []).length === 0 }; }""")
     check("zapomniane „Zakończ” i dryf wysokości", all(span.values()), span)
+    rest = pg.evaluate("""() => { const o = {}, P = []; let t = 0, y = 49.2;
+      const go = n => { for (let i = 0; i < n; i++) P.push([20, (y += 0.0002), (t += 20), 900, 5]); }, stay = s => { for (let i = 0; i < s / 30; i++) P.push([20 + (i % 2) * 0.0001, y, (t += 30), 900, 5]); };
+      P.push([20, y, 0, 900, 5]); stay(900); const a = t; go(60); stay(1200); go(60); const b = t; stay(1800);
+      const r = nrRests(P); o.lato = r.brk.length === 1 && Math.abs(r.from - a) < 90 && Math.abs(r.to - b) < 90 && Math.abs(r.brk[0].b - r.brk[0].a - 1200) < 150;
+      const z = skdTrim({ t0: 0, t1: 9000, runs: [{ s: 2000, d: 100 }, { s: 5000, d: 100 }], breaks: [{ a: 100, b: 1500 }, { a: 2500, b: 4000 }, { a: 5200, b: 8000 }] });
+      o.zima = z.breaks.length === 1 && z.t0 === 1500 && z.t1 === 5100; return o; }""")
+    check("przerwa na początku i na końcu się nie liczy", all(rest.values()), rest)
     # 2. lato
     walk = pg.evaluate("""async () => {
       const T = { tras: 0, punktów: 0, trafione: 0, fałszywe: 0, luki: 0, uzupełnione: 0 };
