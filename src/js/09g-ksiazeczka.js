@@ -2,6 +2,7 @@
 const KSK = { k: "kgp" };
 const KSL = () => [
   ["kgp", "Korona Gór Polski", KGP],
+  ["ktp", "Korona Tatr Polskich", KTT.filter(x => x[2] === "Polska")],
   ["ktt", "Korona Tatr", KTT],
   ["kbp", "Korona Beskidów", KBP]
 ];

@@ -24,7 +24,7 @@
   Sezon X/X+1 = lipiec–grudzień X + styczeń–czerwiec X+1 (jak `periodOptions`, `dnKey`); wizyta bez miesiąca liczy się do sezonu kończącego się w jej roku.
 
 ## Staty → Książeczka (`#v-ksiazka`: `#book`, tylko lato; `09g-ksiazeczka.js`)
-- Korona Gór Polski (`KGP`), Turystyczna Korona Tatr (`KTT`), Korona Beskidów (`KBP`, podzbiór KGP); listy w `09b-crowns.js`. Szczyt zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw listę.
+- Korona Gór Polski (`KGP`), Korona Tatr Polskich (polskie i graniczne szczyty z `KTT`; nie ma osobnej oficjalnej listy), Turystyczna Korona Tatr (`KTT`), Korona Beskidów (`KBP`, podzbiór KGP); listy w `09b-crowns.js`. Szczyt zdobyty = odhaczony któryś szlak; przy zmianie nazwy szlaku popraw listę.
 - Pasek wszystkich szczytów według wysokości (`ksStrip`), pod nim medaliony: najpierw zdobyte. Stuknięcie otwiera stronę szczytu.
 - Rysunki w `09f-szczyty.js` (`KSZ`, 88 szczytów): kształt, udział skały i znak rozpoznawczy; kolory z pory roku pierwszego wejścia (`KSP`). Nowa korona = lista w 09b, wpis w `KSL` i rysunki w `KSZ`.
 
