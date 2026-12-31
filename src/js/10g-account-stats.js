@@ -931,7 +931,7 @@ function openBugReport() {
   };
 }
 /* analityka: anonimowa (GoatCounter, bez cookies). Pusta nazwa = wyłączona. */
-const GC = "";
+const GC = "kropek77";
 function track(ev) {
   try {
     if (!GC || !window.goatcounter || !window.goatcounter.count) return;
