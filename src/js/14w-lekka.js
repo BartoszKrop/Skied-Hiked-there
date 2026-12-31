@@ -50,15 +50,26 @@ function liteApply() {
     if (!m3m.live && Math.abs(ML.getPixelRatio() - want) > 0.01) ML.setPixelRatio(want);
   } catch (e) {}
 }
+/* więcej niż 3000 wejść w ostatnim miesiącu? Licznik GoatCounter (w jego ustawieniach musi być włączone „Allow adding visitor counts”);
+   gdy nie odpowiada, zostaje sam próg kont. */
+async function busy() {
+  try {
+    const r = await fetch("https://" + GC + ".goatcounter.com/counter/TOTAL.json?start=month");
+    return r.ok && +String((await r.json()).count).replace(/\D/g, "") > 3000;
+  } catch (e) {
+    return false;
+  }
+}
 /* w tle dociąga wszystkie szlaki i trasy (ok. 10 MB), potem mapa z bliska nie czeka na sieć.
-   Poniżej 1000 kont (`few_users`, social31.sql) każdy; potem tylko zainstalowana aplikacja (limit transferu GitHub Pages).
+   Każdy, dopóki jest mniej niż 1000 kont (`few_users`, social31.sql) i najwyżej 3000 wejść w ostatnim miesiącu
+   (`busy`); potem tylko zainstalowana aplikacja (limit transferu GitHub Pages).
    Przy oszczędzaniu danych i na 2G/3G nikt. */
 addEventListener("load", () =>
   setTimeout(async () => {
     const net = navigator.connection || {};
     if (net.saveData || /2g|3g/.test(net.effectiveType || "") || !window.caches || !navigator.serviceWorker?.controller) return;
     try {
-      if (!isStandalone() && (await store.sb.rpc("few_users")).data !== true) return;
+      if (!isStandalone() && ((await busy()) || (await store.sb.rpc("few_users")).data !== true)) return;
       const c = await caches.open("sht-data");
       for (const d of ["szlaki", "pistes"]) {
         const ids = await (await fetch(d + "/index.json")).json();
