@@ -1,5 +1,5 @@
 /* === „Gdzie jestem”: położenie liczone na urządzeniu, nigdzie nie wysyłane ani nie zapisywane ===
-   Kropka: widoczna na mapie zawsze, gdy przeglądarka ma już zgodę (`meWatch`); bez zgody pyta dopiero dotknięcie celownika.
+   GPS działa tylko po dotknięciu celownika (`meWatch.want`, do zamknięcia aplikacji), przy nagrywaniu i „Jestem na trasie”.
    Przy celu, którego nie masz jako „Byłem”, sama pojawia się karta „Jesteś przy punkcie” (`ptNear`).
    Panel po dotknięciu celownika: zimą ośrodek w pobliżu i „Dopisz dzisiejszy dzień”, latem najbliższe cele z oboma przyciskami */
 let ME = null, // {x, y} ostatnie położenie, tylko w pamięci
@@ -19,7 +19,11 @@ const mePos = p => {
 };
 /* śledzenie tylko, gdy widać mapę: w tle i na innych ekranach GPS stoi */
 function meWatch() {
-  const on = meWatch.ok && !document.hidden && ((NR.on && !NR.m.pz) || show._t === "mapa" || !show._t || NA.on);
+  const on = meWatch.ok && !document.hidden && ((NR.on && !NR.m.pz) || NA.on || (meWatch.want && (show._t === "mapa" || !show._t)));
+  if (!on && !meWatch.want && !NR.on && !NA.on && ME && !document.hidden) {
+    ME = null; // po nagrywaniu kropka nie zostaje w starym miejscu
+    meMark();
+  }
   if (on && MEW === null) {
     MEW = navigator.geolocation.watchPosition(
       mePos,
@@ -38,7 +42,7 @@ function meWatch() {
     MEW = null;
   }
 }
-/* start: bez pytania o zgodę, tylko gdy już jest */
+/* start: tylko sprawdza zgodę (bez pytania i bez włączania GPS) */
 async function meInit() {
   try {
     const q = await navigator.permissions.query({ name: "geolocation" }),
@@ -64,6 +68,7 @@ function meLocate() {
       mePanel();
     };
   if (b.classList.contains("wait")) return;
+  meWatch.want = true;
   if (ME && MEW !== null) return go();
   b.classList.add("wait");
   navigator.geolocation.getCurrentPosition(

@@ -836,7 +836,7 @@ function renderList() {
   try {
     fChips();
   } catch (e) {}
-  let a = R.filter(r => passL(r) && matchP(r, fQ));
+  let a = R.filter(r => passL(r) && matchP(r, fQ) && inView(r));
   LISTIDS = a.map(r => r.id);
   const pr = id => (visits[id] && visits[id].s === "p" ? visits[id].pr : -1);
   if (fSort === "k") a.sort((x, y) => y.k - x.k);
@@ -1003,16 +1003,74 @@ function listCtry(a, hdr) {
   listRows(rows, listEnd);
   listCnt(a);
 }
+/* „Tylko widoczne na mapie” (szeroki ekran): lista idzie za kadrem obu map */
+let LVIS = false,
+  lvisT = 0;
+const onlyView = () => LVIS && document.body.classList.contains("wide");
+function inView(r) {
+  if (!onlyView()) return true;
+  if (ML) return ML.getBounds().contains([r.x, r.y]);
+  const x = px(r.x),
+    y = py(r.y);
+  return x >= vb.x && x <= vb.x + vb.w && y >= vb.y && y <= vb.y + vb.h;
+}
+function listMoved() {
+  if (!onlyView()) return;
+  clearTimeout(lvisT);
+  lvisT = setTimeout(renderList, 250);
+}
+/* najechanie na wiersz listy pokazuje to miejsce na mapie (obwódka), bez ruszania kadru */
+{
+  let mk = null,
+    cur = "";
+  const off = () => {
+    if (mk) mk.remove();
+    mk = null;
+    cur = "";
+  };
+  const on = id => {
+    if (id === cur) return;
+    off();
+    const r = R.find(q => q.id === id);
+    if (!r || r.y == null) return;
+    cur = id;
+    if (ML) {
+      const e = document.createElement("div");
+      e.className = "lhov";
+      mk = new maplibregl.Marker({ element: e }).setLngLat([r.x, r.y]).addTo(ML);
+    } else {
+      mk = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      mk.setAttribute("cx", px(r.x));
+      mk.setAttribute("cy", py(r.y));
+      mk.setAttribute("r", 14 / scale());
+      mk.setAttribute("class", "lhovs");
+      $("map").append(mk);
+    }
+  };
+  $("list").addEventListener("mouseover", e => {
+    const it = e.target.closest(".item[data-id]");
+    if (it && document.body.classList.contains("wide")) on(it.dataset.id);
+    else off();
+  });
+  $("list").addEventListener("mouseleave", off);
+}
 function lstChips() {
   const box = $("lstat"),
     on = stSet(),
     cnt = s => R.filter(r => (s === "v" ? isVis(r.id) : isPlan(r.id))).length,
     B = (v, t, k) =>
       `<button type="button" class="fc2${k ? " on" : ""}" data-v="${v}">${tr(t)}${v === "yes" || v === "plan" ? ` <i>${cnt(v === "yes" ? "v" : "p")}</i>` : ""}</button>`;
-  box.innerHTML = B("", "Wszystkie", !on.size) + STK.map(([v, l]) => B(v, l, on.has(v))).join("");
+  box.innerHTML =
+    B("", "Wszystkie", !on.size) +
+    STK.map(([v, l]) => B(v, l, on.has(v))).join("") +
+    (document.body.classList.contains("wide") ? B("view", "Tylko widoczne na mapie", LVIS) : "");
   box.onclick = e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.dataset.v === "view") {
+      LVIS = !LVIS;
+      return renderList();
+    }
     if (b.dataset.v) return stToggle(b.dataset.v);
     if (on.size) stClear();
   };
@@ -1042,7 +1100,7 @@ function listDraw(a) {
       hdr[c] = (hdr[c] || 0) + 1;
     });
   let prevC = null;
-  if (a.length && fSort === "c" && !fQ && !filmMode) return listCtry(a, hdr);
+  if (a.length && fSort === "c" && !fQ && !filmMode && !onlyView()) return listCtry(a, hdr);
   const rows = a.length
     ? a.map(r => {
         const rc = r.c.split(",")[0],
@@ -1096,7 +1154,7 @@ function hikeFriendsRow(r, i) {
 }
 function renderHikeList() {
   const E = [];
-  R.filter(r => passL(r)).forEach(r => {
+  R.filter(r => passL(r) && inView(r)).forEach(r => {
     const v = visits[r.id] || {};
     (r.hikes || []).forEach((h, i) => {
       if (h.del) return;

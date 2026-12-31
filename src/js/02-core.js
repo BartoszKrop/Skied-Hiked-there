@@ -299,7 +299,13 @@ function applyExtra(rows) {
 try {
   applyExtra(JSON.parse(localStorage.getItem("skibeen.extra") || "[]"));
 } catch (e) {}
-async function loadExtra() {
+/* przy starcie woła to i initSb, i logowanie: druga prośba w ciągu 15 s dostaje ten sam wynik (`force` po zmianie) */
+function loadExtra(force) {
+  if (force !== true && loadExtra.p && Date.now() - loadExtra.t < 15000) return loadExtra.p;
+  loadExtra.t = Date.now();
+  return (loadExtra.p = loadExtraNow());
+}
+async function loadExtraNow() {
   try {
     const r = await store.sb.from("extra_places").select("id,mode,data");
     if (r.error || !r.data) return;

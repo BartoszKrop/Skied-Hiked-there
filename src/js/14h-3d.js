@@ -788,6 +788,7 @@ async function m3Warm(r, hi = null) {
     m3mBusy() ||
     !window.WebGL2RenderingContext ||
     net.saveData ||
+    liteLevel() ||
     /2g/.test(net.effectiveType || "") ||
     navigator.deviceMemory < 4 ||
     (!W && !m3Cfg(r))
@@ -806,6 +807,8 @@ async function m3Warm(r, hi = null) {
   P = M3PRE = { key, hi, map: null };
   const ok = () => M3PRE === P && !M3;
   try {
+    await new Promise(k => setTimeout(k, 700)); // przy szybkim przeskakiwaniu po kartach nic nie budujemy
+    if (!ok()) return;
     /* cisza: 0,6 s bez dotyku i wolna chwila przeglądarki */
     for (let n = 0; n < 60 && (Date.now() - m3Touch < 600 || SHUNTIL > Date.now()); n++) await new Promise(k => setTimeout(k, 250));
     await new Promise(k => (window.requestIdleCallback ? requestIdleCallback(k, { timeout: 1500 }) : setTimeout(k, 200)));

@@ -98,3 +98,6 @@ Pierwsze wejście (`16p-wejscie-pole.js`): zimą wiersz „Masz to w innej aplik
 
 ## Lżejsza mapa
 Gdy mapa przy przesuwaniu regularnie się przycina, aplikacja sama wyłącza najcięższe rzeczy po kolei (samoczynne 3D, cieniowanie gór, pełna ostrość) i mówi o tym raz. Na szybkim sprzęcie nic się nie zmienia; wybór ręczny jest w ustawieniach.
+
+## Położenie i nagłówek
+GPS włącza się dopiero po „Gdzie jestem” albo przy nagrywaniu. Na telefonie przesunięcie mapy chowa liczby w nagłówku, stuknięcie w nagłówek je przywraca.

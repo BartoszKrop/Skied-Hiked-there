@@ -409,7 +409,7 @@ function liveSoft() {
   if (document.hidden || now - (SOC.softT || 0) < 60000 || !socOn()) return;
   SOC.softT = now;
   try {
-    loadRatings(true);
+    loadRatings();
   } catch (e) {}
   try {
     if (SOC.friends.length || (store.friends || []).length) loadFriendsData();

@@ -238,7 +238,7 @@ function buildDots() {
 }
 const marked = id => isVis(id) || isPlan(id);
 function shownBounds() {
-  if (!filtN() && !filmMode) return { x0: px(5.5), x1: px(24.5), y0: py(54.8), y1: py(45.2) };
+  if (!filtN() && !filmMode) return { x0: px(5.5), x1: px(24.5), y0: py(54.8), y1: py(document.body.classList.contains("wide") ? 43.8 : 45.2) };
   let pts = dots.filter(d => passF(d.r));
   if (!pts.length) pts = dots;
   const xs = pts.map(d => px(d.r.x)),
@@ -312,6 +312,7 @@ function applyVB(light) {
     else if (cy0 > py(-90)) vb.y -= WH;
   }
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  listMoved();
   if (mapFitted) {
     clearTimeout(_vbSave);
     _vbSave = setTimeout(() => {

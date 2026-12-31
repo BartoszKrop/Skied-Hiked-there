@@ -208,10 +208,19 @@ async function hiNewPlaces() {
 try {
   applyExtra(JSON.parse(localStorage.getItem("skibeen.mine") || "[]"));
 } catch (e) {}
-async function loadMine() {
+async function loadMine(force) {
   try {
     const u = (await store.sb.auth.getSession()).data.session;
     if (!u) return localStorage.removeItem("skibeen.mine");
+    /* jak loadExtra: bez powtórki przy starcie */
+    if (force !== true && loadMine.u === u.user.id && Date.now() - loadMine.t < 15000) return loadMine.p;
+    loadMine.u = u.user.id;
+    loadMine.t = Date.now();
+    return await (loadMine.p = loadMineNow(u));
+  } catch (e) {}
+}
+async function loadMineNow(u) {
+  try {
     const r = await store.sb.from("import_places").select("*").eq("user_id", u.user.id);
     if (r.error || !r.data) return;
     const rows = r.data.map(x => ({ id: x.id, mode: "w", data: x.data }));

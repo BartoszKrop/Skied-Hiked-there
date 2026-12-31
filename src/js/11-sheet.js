@@ -1416,10 +1416,9 @@ function trvProf(t) {
     d = pt.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join(" ");
   return `<div class="trvk trvprof"><div class="sh"><b>Profil wysokości</b><span class="small">${hi} m ${IC.ne} · ${lo} m</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil wysokości szlaku"><path d="${d} L${W} ${H} L0 ${H} Z" class="pf"/><path d="${d}" class="pl"/></svg><div class="small"><span>start</span><span>${t.km.toString().replace(".", ",")} km</span></div><div class="small trvsrc">Trasa © OpenStreetMap · wysokości Open-Meteo · dane przybliżone</div></div>`;
 }
-/* opisy szlaków (pole o) są w osobnym pliku (build.mjs → HDESC_URL), pobierane w tle chwilę po starcie (żeby go nie spowalniać); otwarta karta odświeża się po wczytaniu */
+/* opisy szlaków (pole o) są w osobnym pliku (build.mjs → HDESC_URL), pobierane w tle od razu przy starcie; otwarta karta odświeża się po wczytaniu */
 const HDESC = window.HDESC_URL
-  ? new Promise(ok => setTimeout(ok, 2500))
-      .then(() => fetch(window.HDESC_URL))
+  ? fetch(window.HDESC_URL)
       .then(r => r.json())
       .then(M => {
         (DATA.hubs || []).forEach(h => {

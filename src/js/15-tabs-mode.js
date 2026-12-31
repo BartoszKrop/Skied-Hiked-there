@@ -56,6 +56,28 @@
     );
   };
   ["v-lista", "v-tier"].forEach(id => roll($(id)));
+  /* mapa na telefonie: po przesunięciu palcem liczby się chowają (więcej mapy), wracają po stuknięciu w nagłówek */
+  {
+    let p = null;
+    const w = $("mapwrap"),
+      at = e => [e.touches[0].clientX, e.touches[0].clientY];
+    w.addEventListener("touchstart", e => (p = e.target.closest("button, a, .legend") ? null : at(e)), { passive: true });
+    w.addEventListener(
+      "touchmove",
+      e => {
+        if (p && p !== true && Math.hypot(at(e)[0] - p[0], at(e)[1] - p[1]) > 40) p = true;
+      },
+      { passive: true }
+    );
+    w.addEventListener("touchend", e => {
+      if (p !== true || e.touches.length) return;
+      p = null;
+      if (!document.body.classList.contains("wide") && !document.body.classList.contains("hcomp")) setC(true); // po geście, żeby mapa nie drgała pod palcem
+    });
+    hd0.addEventListener("click", e => {
+      if (!e.target.closest("button") && document.body.classList.contains("hcomp")) setC(false);
+    });
+  }
   window.__hc = hc;
 }
 {

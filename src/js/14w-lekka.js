@@ -4,6 +4,12 @@
 const LITE_KEY = "skibeen.lite",
   LITE_SLOW = 45; /* ms na klatkę (ok. 22 kl./s); tryb oszczędzania energii w telefonie (33 ms) tego nie przekracza */
 var LITE;
+/* ostrość mapy: najwyżej `max` i ok. 2,6 mln pikseli (duże ekrany ze skalowaniem), nigdy poniżej 1 przez sam limit */
+function mapPix(el, max) {
+  const d = Math.min(window.devicePixelRatio || 1, max),
+    a = el ? el.clientWidth * el.clientHeight : 0;
+  return a ? Math.min(d, Math.max(1, Math.sqrt(26e5 / a))) : d;
+}
 function liteState() {
   if (LITE) return LITE;
   try {
@@ -38,11 +44,32 @@ function liteApply() {
         liteApply.hid = false;
       }
     }
-    const full = Math.min(window.devicePixelRatio || 1, 1.75),
+    const full = mapPix(ML.getContainer(), 1.75),
       want = l >= 3 ? Math.max(0.75, full * 0.7) : full;
-    if (Math.abs(ML.getPixelRatio() - want) > 0.01) ML.setPixelRatio(want);
+    /* w 3D ostrość ustawia 14k (m3mPix) */
+    if (!m3m.live && Math.abs(ML.getPixelRatio() - want) > 0.01) ML.setPixelRatio(want);
   } catch (e) {}
 }
+/* zainstalowana aplikacja: w tle dociąga wszystkie szlaki i trasy (ok. 10 MB), potem mapa z bliska nie czeka na sieć.
+   W przeglądarce nie (limit transferu GitHub Pages), przy oszczędzaniu danych i na 2G/3G też nie. */
+addEventListener("load", () =>
+  setTimeout(async () => {
+    const net = navigator.connection || {};
+    if (!isStandalone() || net.saveData || /2g|3g/.test(net.effectiveType || "") || !window.caches || !navigator.serviceWorker?.controller) return;
+    try {
+      const c = await caches.open("sht-data");
+      for (const d of ["szlaki", "pistes"]) {
+        const ids = await (await fetch(d + "/index.json")).json();
+        for (const id of ids) {
+          const u = d + "/" + id + ".json";
+          if (await c.match(new URL(u, location).href)) continue;
+          while (document.hidden || !navigator.onLine) await new Promise(k => setTimeout(k, 5000));
+          await (await fetch(u)).arrayBuffer(); // zapisuje sw.js
+        }
+      }
+    } catch (e) {}
+  }, 20000)
+);
 /* pomiar płynności na głównej mapie */
 function liteBind(map) {
   let last = 0,
@@ -51,6 +78,7 @@ function liteBind(map) {
   const from = performance.now() + 8000; /* pierwsze sekundy to wczytywanie, nie liczymy */
   map.on("movestart", () => (last = 0));
   map.on("idle", liteApply);
+  map.on("resize", liteApply);
   map.on("render", () => {
     const s = liteState(),
       now = performance.now();

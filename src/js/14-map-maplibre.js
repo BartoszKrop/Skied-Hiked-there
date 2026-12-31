@@ -530,7 +530,7 @@ async function mlStart() {
       touchPitch: false,
       renderWorldCopies: true,
       maxZoom: 17,
-      pixelRatio: Math.min(window.devicePixelRatio || 1, 1.75),
+      pixelRatio: mapPix(el, 1.75),
       fadeDuration: 120,
       refreshExpiredTiles: false
     });
@@ -548,6 +548,7 @@ async function mlStart() {
   }
   ML.touchZoomRotate.disableRotation();
   liteBind(ML);
+  ML.on("moveend", listMoved);
   ML.once("idle", mlRdy);
   ML.once("idle", () => hkStyleLoad().catch(() => {})); // styl mapy huba czeka już gotowy
   /* znikająca mapa: gdy kafelki podkładu przestają się wczytywać (nowa wersja planety OpenFreeMap, chwilowy brak sieci), odśwież źródło zamiast zostawiać samo cieniowanie */
@@ -642,7 +643,15 @@ async function mlStart() {
   });
   ["pm-p", "pu-p", "hk-p"].forEach(l => {
     ML.on("mouseenter", l, () => (ML.getCanvas().style.cursor = "pointer"));
-    ML.on("mouseleave", l, () => (ML.getCanvas().style.cursor = ""));
+    /* po najechaniu: nazwa w dymku przeglądarki */
+    ML.on("mousemove", l, e => {
+      const p = (e.features && e.features[0] && e.features[0].properties) || {};
+      ML.getCanvas().title = p.n || p.n0 || "";
+    });
+    ML.on("mouseleave", l, () => {
+      ML.getCanvas().style.cursor = "";
+      ML.getCanvas().title = "";
+    });
   });
 }
 function mlStop() {
@@ -1128,16 +1137,8 @@ function visCountries() {
 let CTRY = null;
 function mlCountries() {
   if (!ML || !ML.getSource("vis")) return;
-  const on = new Set();
-  R.forEach(r => {
-    if (isVis(r.id))
-      String(r.c || "")
-        .split(",")
-        .forEach(c => on.add(c));
-  });
-  /* obrysy (countries.json) wczytujemy dopiero, gdy jest co pokolorować */
   if (!CTRY) {
-    if (on.size && !mlCountries._l && window.CTRY_URL) {
+    if (!mlCountries._l && window.CTRY_URL) {
       mlCountries._l = 1;
       fetch(window.CTRY_URL)
         .then(r => r.json())
@@ -1151,6 +1152,13 @@ function mlCountries() {
     }
     return;
   }
+  const on = new Set();
+  R.forEach(r => {
+    if (isVis(r.id))
+      String(r.c || "")
+        .split(",")
+        .forEach(c => on.add(c));
+  });
   const sig = [...on].sort().join();
   if (mlCountries._s === sig && mlCountries._src === ML.getSource("vis")) return;
   mlCountries._s = sig;

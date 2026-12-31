@@ -123,3 +123,6 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
   - „Próba w domu” (`naSim`): marsz 60 razy szybciej ze słabym GPS, zejściem z trasy i telefonem w kieszeni; niczego nie zapisuje.
 - **Lżejsza mapa** (`14w-lekka.js`): pomiar klatek podczas ruchu; poziomy: bez samoczynnego 3D, bez cieniowania (`hs`), niższa ostrość. `skibeen.lite` (automat 30 dni, przełącznik w ustawieniach na stałe).
 - **Cache w `sw.js`**: `assets/` z odciskiem przepisywane ze starej wersji; `szlaki/` i `pistes/` w `sht-data` (przetrwa aktualizacje; po zmianie formatu kafelka zmień nazwę); reszta odświeżana z `no-cache`.
+- **Ostrość**: `mapPix` (limit ok. 2,6 mln pikseli). Na szerokim ekranie pierwszy widok sięga po południowe Alpy; „Tylko widoczne na mapie” (`06-list`, `inView`/`listMoved`) i obwódka po najechaniu na wiersz (obie mapy).
+- **GPS** tylko po „Gdzie jestem” (`meWatch.want`), przy nagrywaniu i „Jestem na trasie”.
+- **W tle** zainstalowana aplikacja dociąga `szlaki/` i `pistes/` do `sht-data`.

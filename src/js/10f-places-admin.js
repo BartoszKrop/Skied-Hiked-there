@@ -1610,7 +1610,7 @@ async function adminImports() {
         if (res.error) return toast("Nie udało się: " + res.error.message.slice(0, 80));
         row.remove();
         toast("Scalone ✓ Dni przeniosą się u autora przy następnym otwarciu.");
-        loadMine();
+        loadMine(true);
       })
   );
   box.querySelectorAll("button[data-ok]").forEach(
@@ -1624,7 +1624,7 @@ async function adminImports() {
           return toast("Nie udało się: " + res.error.message.slice(0, 80));
         }
         row.remove();
-        if (b.dataset.ok) loadExtra();
+        if (b.dataset.ok) loadExtra(true);
       })
   );
 }

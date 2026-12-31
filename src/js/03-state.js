@@ -375,8 +375,13 @@ async function attachUser1(user) {
     if (!known) showAll = autoAll();
     wipeLocal(true);
     store.rev = r.data ? r.data.updated_at : "";
-    dirty = true;
-    await flush();
+    /* zapis tylko, gdy po scaleniu dane różnią się od tych na koncie (inaczej każdy start przepisywał profil) */
+    dirty = !r.data || canon(acctData()) !== canon(rd);
+    if (dirty) await flush();
+    else {
+      acctKeep();
+      setSaveState("zapisano ✓ · konto");
+    }
     {
       const nk = String(um.nick || "").toLowerCase();
       if (nk && !store.prof.username) {
@@ -394,7 +399,9 @@ async function attachUser1(user) {
     loadFriendsData();
     loadShared(true).then(() => tryJoin());
     skdSync().then(() => trkSoon(2000));
-    loadExtra().then(loadMine).then(hiRedirects);
+    loadExtra()
+      .then(() => loadMine())
+      .then(hiRedirects);
     if (["wyjazdy", "wyjscia"].includes(show._t)) loadOutings(); // start na Planach: lista wyjść dopiero po zalogowaniu
     socStart();
     socRealtime();
@@ -462,10 +469,24 @@ async function refreshSb() {
   }
   if (b) b.disabled = false;
 }
+/* porównanie danych bez względu na kolejność kluczy (baza je przestawia) */
+function canon(v) {
+  return JSON.stringify(v, (k, x) =>
+    x && typeof x === "object" && !Array.isArray(x)
+      ? Object.fromEntries(
+          Object.keys(x)
+            .sort()
+            .map(q => [q, x[q]])
+        )
+      : x
+  );
+}
 async function pullSb() {
   if (RO || store.mode !== "sb" || !SY.att || dirty || writing || curId) return;
   try {
-    const r = await store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid).maybeSingle();
+    let q = store.sb.from("profiles").select("data,updated_at").eq("user_id", store.uid);
+    if (store.rev) q = q.neq("updated_at", store.rev); // bez zmian nie pobieramy całego profilu
+    const r = await q.maybeSingle();
     if (r.error || !r.data || r.data.updated_at === store.rev) return;
     const rd = r.data.data || {};
     wVisits = migrate(cloneJ(rd.visits));
