@@ -156,3 +156,4 @@
 - **Zaproszenie do wyjazdu** (`16m-zaproszenie.js`): `#trip/<id>.<kod>` → podgląd (`trip_preview`) z planem w 3D, „Dołącz” / „Nie teraz”; bez konta logowanie dopiero po „Dołącz”. Zaproszenie w localStorage 14 dni (`skibeen.join`, `go` = kliknięto Dołącz), więc przeżywa nową kartę i brak nicku (`saveProf` → `tryJoin`).
 - Komputer (`body.wide`, koniec `app.css`): lista po lewej bez odcisków tras (na telefonie zostają), przyciski mapy 32 px, karta miejsca w skali listy (tytuł `--t30`, tekst `--t15`), zakładki Planów wyśrodkowane, pigułki rankingów zawijają się.
 - Komputer, okna (`body.wide`): wszystkie na środku ekranu (formularze nie są arkuszami od dołu), widok trasy jako okno do 960 px; pola `--tin` 15 px, przyciski mapy 32 px, w otwartym wyjeździe zakładki Planów zostają.
+- Komputer: gdy lista jest widoczna, „Filtry” i lupa na mapie są schowane. Opinia na stronie szlaku ma ten sam wygląd co na karcie ośrodka (`.phqc`).

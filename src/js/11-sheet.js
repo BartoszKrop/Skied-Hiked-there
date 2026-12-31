@@ -360,14 +360,26 @@ function hikeOps(r, i) {
   ot.sort((a, b) => b.ord - a.ord);
   return { fr, ot };
 }
-function hikeOpsHtml(r, i, k) {
+function hikeOpsHtml(r, i, k, page) {
   const o = hikeOps(r, i),
     all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])].sort((a, b) => b[0].ord - a[0].ord); /* najpolubieńsza pierwsza */
   if (!all.length) return "";
   const n = hkN[k] || 4,
     mine = a => a[0].a && store.uid && a[0].a === store.uid;
+  const who = a =>
+      `${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}`,
+    like = a =>
+      a[0].a && !mine(a)
+        ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">${IC.heart} ${a[0].lk}</button>`
+        : a[0].lk
+          ? `<span class="small hopl0">${IC.heart} ${a[0].lk}</span>`
+          : "",
+    note = a => (a[0].hn ? `${esc(a[0].hn)}${tlBtn(a[0].hn)}` : "");
+  /* strona szlaku: opinia wygląda jak na karcie ośrodka (.phqc) */
   const row = a =>
-    `<div class="hop"><div class="hopt">${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${a[0].a && !mine(a) ? `<button type="button" class="btn sm hopl${a[0].ld ? " pri" : ""}" data-k="${esc(k)}" data-a="${esc(a[0].a)}" aria-label="Lubię tę opinię">${IC.heart} ${a[0].lk}</button>` : a[0].lk ? `<span class="small hopl0">${IC.heart} ${a[0].lk}</span>` : ""}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${esc(a[0].hn)}${tlBtn(a[0].hn)}</div>` : ""}</div>`;
+    page
+      ? `<div class="phqc"><div><i aria-hidden="true">${esc((a[0].u || "?").charAt(0).toUpperCase())}</i>${who(a)}${a[0].st ? `<span class="phs">${"★".repeat(a[0].st)}</span>` : ""}</div><div class="hopb">${a[0].hn ? `<p data-nt>${note(a)}</p>` : ""}${like(a)}</div></div>`
+      : `<div class="hop"><div class="hopt">${who(a)}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${like(a)}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${note(a)}</div>` : ""}</div>`;
   const left = all.length - n;
   return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
 }
@@ -863,11 +875,11 @@ function renderSheet0() {
           ? `<a class="hkg hkinfo" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(h.n + " " + r.n + " szlak")}">${IC.srch} Więcej informacji ${IC.ne}</a>`
           : ""),
       exH = op
-        ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
+        ? `<div class="hkx">${frH}${hikeOpsHtml(r, i, hk, trvOn) || (trvOn ? `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>` : "")}${stars}${dateTxt}${noteUi}${acts}</div>`
         : "";
     if (trvOn && !RO) {
       const trvA = `<div class="trvpills">${onMap(h) && h.ll ? `<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map} Mapy.com</a>` : ""}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x}">${IC.compass} Dojazd</a>${trvUrl(r, i) ? `<button type="button" onclick="trvShare(${i})">${IC.share || "⤴"} Udostępnij</button>` : ""}${!RO && SBC ? `<button type="button" onclick="outQuick(curId,${i})">${IC.users} ${tr("Kto ze mną?")}</button>` : ""}${h.rid && TRK_ON ? `<button type="button" class="hktrk" data-h="${i}">Pokaż trasę</button>` : ""}${whoBtn}${d && !RO ? `<button type="button" class="hkdate" data-h="${i}">${IC.cal} ${v.hd && v.hd[i] ? fmtDays(v.hd[i]) : esc(tr("Kiedy byłeś?"))}</button>` : ""}${hasMenu ? `<button type="button" class="hkgear" data-h="${i}" title="Więcej opcji" aria-label="Więcej opcji">${IC.more}</button>` : ""}</div>`;
-      const ops = hikeOpsHtml(r, i, hk) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
+      const ops = hikeOpsHtml(r, i, hk, trvOn) || `<div class="hops trvnone"><div class="small">Brak opinii o tym szlaku.</div></div>`;
       return `<div data-hk="${i}" class="hike hk2 ng op trvb ${d ? "done" : ""} ${pl ? "planned" : ""}"><div class="hb">${descH}<div class="trvsec"><div class="tk2">${tkBtns}</div>${stars}${noteUi}${trvA}</div><div class="trvsec">${frH}${ops}</div>${trvPhotoBox(h, i, r.c, r)}</div></div>`;
     }
     return RO

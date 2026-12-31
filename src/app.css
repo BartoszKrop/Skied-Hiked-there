@@ -2645,3 +2645,8 @@ body.wide .setq label{margin-bottom:10px}
 }
 /* pole dotyku małych przycisków na mapie: 44 px bez zmiany wyglądu */
 .mapchips2 :is(#msbtn,#mebtn,#nrbtn){position:relative}.mapchips2 :is(#msbtn,#mebtn,#nrbtn)::after{content:"";position:absolute;inset:-7px -3px}
+/* strona szlaku: karta opinii jak na ośrodku, serduszko po prawej od tekstu */
+.hops .phqc{margin:0}.phqc .hopb{margin-top:8px}.phqc .hopb:empty{display:none}.phqc .hopb p{flex:1;min-width:0;margin:0;font:var(--t17)/1.45 var(--fb);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}.phqc .hopb .hopl{flex:none}
+/* komputer: gdy lista jest widoczna obok mapy, jej szukanie i filtry nie dublują się na mapie */
+@media (min-width:1100px){body.wide:not(.mfs):has(#v-lista.on):not(:has(#sheet.open)) :is(#mfilt,#msbtn){display:none}}
+.phqc>div>b:has(+.hopf){flex:0 1 auto}.phqc .hopf{margin-right:auto}
