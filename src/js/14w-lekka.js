@@ -4,23 +4,23 @@
 const LITE_KEY = "skibeen.lite",
   LITE_SLOW = 45; /* ms na klatkę (ok. 22 kl./s); tryb oszczędzania energii w telefonie (33 ms) tego nie przekracza */
 var LITE;
-/* ostrość mapy: najwyżej `max` i ok. 2,6 mln pikseli (duże ekrany ze skalowaniem), nigdy poniżej 1 przez sam limit */
+/* ostrość mapy: najwyżej `max` i ok. 4,2 mln pikseli (duże ekrany ze skalowaniem), nigdy poniżej 1 przez sam limit */
 function mapPix(el, max) {
   const d = Math.min(window.devicePixelRatio || 1, max),
     a = el ? el.clientWidth * el.clientHeight : 0;
-  return a ? Math.min(d, Math.max(1, Math.sqrt(26e5 / a))) : d;
+  return a ? Math.min(d, Math.max(1, Math.sqrt(42e5 / a))) : d;
 }
 function liteState() {
   if (LITE) return LITE;
   try {
     const s = JSON.parse(localStorage.getItem(LITE_KEY) || "null");
-    if (s && (s.m || Date.now() - s.t < 30 * 864e5)) return (LITE = s);
+    if (s && (s.m || (s.v === 2 && Date.now() - s.t < 30 * 864e5))) return (LITE = s);
   } catch (e) {}
   return (LITE = { l: 0 });
 }
 const liteLevel = () => liteState().l;
 function liteSet(l, manual) {
-  LITE = { l, t: Date.now(), m: manual ? 1 : 0 };
+  LITE = { l, t: Date.now(), m: manual ? 1 : 0, v: 2 };
   try {
     localStorage.setItem(LITE_KEY, JSON.stringify(LITE));
   } catch (e) {}
@@ -83,6 +83,63 @@ addEventListener("load", () =>
     } catch (e) {}
   }, 20000)
 );
+/* Po starcie pobiera z góry najczęściej oglądane miejsce sezonu (lato Zakopane i Tatry, zima Białka Tatrzańska):
+   podkład, teren, napisy i szlaki lub trasy. Przybliżenie tam nie czeka wtedy na sieć (ok. 3 MB, kopię trzyma sw.js). */
+const SPOT = { s: [19.85, 49.19, 20.12, 49.34], w: [20.02, 49.33, 20.2, 49.45] },
+  SPOT_DONE = {};
+async function warmSpot() {
+  const net = navigator.connection || {},
+    m = MODE;
+  if (SPOT_DONE[m] || net.saveData || /2g/.test(net.effectiveType || "") || document.hidden || !navigator.onLine) return;
+  if (!navigator.serviceWorker?.controller) return;
+  SPOT_DONE[m] = 1;
+  try {
+    const [W, S, E, N] = SPOT[m],
+      tx = (x, z) => Math.floor(((x + 180) / 360) * 2 ** z),
+      ty = (y, z) => Math.floor(((1 - Math.asinh(Math.tan((y * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z),
+      get = u =>
+        fetch(u)
+          .then(r => r.arrayBuffer())
+          .catch(() => {});
+    await hkStyleLoad();
+    const tj = await (await fetch("https://tiles.openfreemap.org/planet")).json(),
+      urls = [];
+    for (let z = 8; z <= 13; z++)
+      for (let x = tx(W, z); x <= tx(E, z); x++)
+        for (let y = ty(N, z); y <= ty(S, z); y++) {
+          urls.push(tj.tiles[0].replace("{z}", z).replace("{x}", x).replace("{y}", y));
+          urls.push(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
+        }
+    for (const f of ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"])
+      for (const g of ["0-255", "256-511"]) urls.push(`https://tiles.openfreemap.org/fonts/${encodeURIComponent(f)}/${g}.pbf`);
+    /* po 4 naraz, żeby nie zapychać łącza temu, co właśnie ogląda */
+    for (let i = 0; i < urls.length; i += 4) await Promise.all(urls.slice(i, i + 4).map(get));
+    const idx = await (m === "s"
+      ? tnIdx()
+      : fetch("pistes/index.json")
+          .then(r => r.json())
+          .then(a => new Set(a)));
+    for (let i = Math.floor(W / 0.25); i <= Math.floor(E / 0.25); i++)
+      for (let j = Math.floor(S / 0.25); j <= Math.floor(N / 0.25); j++) if (idx.has(i + "_" + j)) await (m === "s" ? tnCell : psCell)(i + "_" + j);
+  } catch (e) {
+    SPOT_DONE[m] = 0;
+  }
+}
+/* szlaki i trasy wokół środka widoku czytane zawczasu: na progu są już pod ręką */
+async function warmNear() {
+  if (!ML || ML.getZoom() < 8.3) return;
+  const m = MODE,
+    c = ML.getCenter();
+  try {
+    if (m === "w" && !PS.idx) return;
+    const idx = await (m === "s" ? tnIdx() : PS.idx);
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++) {
+        const k = Math.floor(c.lng / 0.25 + i) + "_" + Math.floor(c.lat / 0.25 + j);
+        if (idx.has(k)) (m === "s" ? tnCell : psCell)(k);
+      }
+  } catch (e) {}
+}
 /* pomiar płynności na głównej mapie */
 function liteBind(map) {
   let last = 0,
@@ -91,11 +148,15 @@ function liteBind(map) {
   const from = performance.now() + 8000; /* pierwsze sekundy to wczytywanie, nie liczymy */
   map.on("movestart", () => (last = 0));
   map.on("idle", liteApply);
+  map.once("idle", () => setTimeout(warmSpot, 1500));
+  map.on("idle", () => SPOT_DONE[MODE] || setTimeout(warmSpot, 1500)); /* po zmianie sezonu; pierwsze wejście: gdy sw.js już działa */
+  map.on("moveend", warmNear);
   map.on("resize", liteApply);
   map.on("render", () => {
     const s = liteState(),
       now = performance.now();
-    if (s.m || s.l >= 3 || document.hidden || now < from || !map.isMoving()) return (last = 0);
+    /* klatki w trakcie dociągania kafelków nie mówią nic o sprzęcie */
+    if (s.m || s.l >= 3 || document.hidden || now < from || !map.isMoving() || !map.areTilesLoaded()) return (last = 0);
     if (last && now - last < 600) gaps.push(now - last); /* dłuższa przerwa to nie klatka, tylko postój */
     last = now;
     if (gaps.length < 60) return;

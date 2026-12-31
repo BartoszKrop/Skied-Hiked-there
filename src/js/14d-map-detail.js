@@ -72,7 +72,7 @@ const hkStill = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 function mlVeil(swap) {
   if (mlVeil.drop) mlVeil.drop(0);
   let done = false;
-  const go = img => {
+  const go = (img, at) => {
     if (done) return;
     done = true;
     clearTimeout(late);
@@ -83,7 +83,7 @@ function mlVeil(swap) {
       gone = true;
       mlVeil.drop = null;
       clearInterval(timer);
-      ML.off("movestart", quick);
+      ML.off("move", follow);
       if (img) {
         img.style.transition = `opacity ${ms}ms ease`;
         img.style.opacity = "0";
@@ -91,33 +91,44 @@ function mlVeil(swap) {
       }
       hkReveal();
     };
-    const quick = () => drop(120);
+    /* ktoś dalej przybliża: zdjęcie jedzie za mapą, zamiast zniknąć i odsłonić pustą (biały błysk) */
+    const follow = () => {
+      if (!img || !at || ML.getPitch() > 1 || Math.abs(ML.getBearing()) > 1) return drop(120);
+      const a = ML.project(at.a),
+        k = (ML.project(at.b).x - a.x) / at.w;
+      if (!(k > 0.25 && k < 4)) return drop(200);
+      img.style.transform = `translate(${a.x}px,${a.y}px) scale(${k})`;
+    };
     if (img) ML.getCanvas().after(img);
     mlVeil.drop = drop;
     swap();
     const t0 = Date.now();
-    ML.on("movestart", quick);
+    ML.on("move", follow);
     timer = setInterval(() => {
       const age = Date.now() - t0,
         ready = age > 200 && ML.getLayer("pm-p") && ML.areTilesLoaded();
-      if (ready || age > 2200) drop(380);
+      if (ready || age > 3500) drop(380);
     }, 90);
   };
   /* obraz płótna da się skopiować tylko w trakcie rysowania; kopia zostaje na karcie graficznej (bez kodowania JPEG), podmiana stylu już po klatce */
-  const late = setTimeout(() => go(null), 250);
+  const late = setTimeout(() => go(null), 600);
   ML.once("render", () => {
-    let img = null;
+    let img = null,
+      at = null;
     try {
       const src = ML.getCanvas();
       img = document.createElement("canvas");
       img.width = src.width;
       img.height = src.height;
       img.getContext("2d").drawImage(src, 0, 0);
-      img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
+      img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:0 0";
+      const c = ML.getContainer(),
+        w = c.clientWidth;
+      at = { w, a: ML.unproject([0, 0]), b: ML.unproject([w, 0]) };
     } catch (e) {
       img = null;
     }
-    setTimeout(go, 0, img);
+    setTimeout(go, 0, img, at);
   });
   ML.triggerRepaint();
 }

@@ -126,3 +126,7 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
 - **Ostrość**: `mapPix` (limit ok. 2,6 mln pikseli). Na szerokim ekranie pierwszy widok sięga po południowe Alpy; „Tylko widoczne na mapie” (`06-list`, `inView`/`listMoved`) i obwódka po najechaniu na wiersz (obie mapy).
 - **GPS** tylko po „Gdzie jestem” (`meWatch.want`), przy nagrywaniu i „Jestem na trasie”.
 - **W tle** `szlaki/` i `pistes/` (ok. 10 MB) trafiają do `sht-data`: u każdego, dopóki kont jest mniej niż 1000 (`few_users`) i wejść w miesiącu najwyżej 3000 (`busy`, licznik GoatCounter), potem tylko w zainstalowanej aplikacji (limit 100 GB/mies. GitHub Pages; goście nie liczą się do progu).
+
+## Wczytywanie z bliska
+- `warmSpot` (14w-lekka): po pierwszym `idle` pobiera z góry podkład, teren, czcionki i szlaki/trasy sezonu: lato Zakopane i Tatry, zima Białka Tatrzańska (`SPOT`). `warmNear` czyta kafelki szlaków/tras przy środku widoku już od zoomu 8,3.
+- `mlVeil`: zdjęcie starej mapy przy podmianie stylu jedzie za kamerą (bez białej mapy przy dalszym przybliżaniu); szlaki i trasy wchodzą miękko (`zFade`).

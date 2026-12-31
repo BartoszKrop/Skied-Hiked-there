@@ -18,7 +18,7 @@ function tnLayers() {
     source: "tn",
     minzoom: TN_Z,
     layout: round,
-    paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": w(3.4, 5.4, 9) }
+    paint: { "line-color": "#ffffff", "line-opacity": zFade(TN_Z, 0.85), "line-width": w(3.4, 5.4, 9) }
   });
   ML.addLayer({
     id: "tn-r",
@@ -28,11 +28,12 @@ function tnLayers() {
     layout: round,
     paint: {
       "line-color": TN_LCOL,
+      "line-opacity": zFade(TN_Z, 1),
       "line-width": w(1.8, 3.2, 6)
     }
   });
   TN.sig = null;
-  tnLoad(900);
+  tnLoad(0);
   /* punkty startowe (parkingi, stacje): sama etykieta, nie są miejscami */
   const SF = [];
   Object.entries(RT_STARTS).forEach(([hid, L]) =>
@@ -139,7 +140,7 @@ function tnIdx() {
 }
 async function tnLoad1() {
   if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
-  if (ML.isMoving() || mlDet.busy || mlVeil.drop || hkFly.on) return tnLoad(500);
+  if (ML.isMoving() || mlDet.busy || hkFly.on) return tnLoad(250);
   const idx = await tnIdx(),
     want = tnWanted(),
     b = m3mBounds(true),

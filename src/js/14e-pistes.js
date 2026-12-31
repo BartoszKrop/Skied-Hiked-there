@@ -20,6 +20,8 @@ function winterNear(light) {
     { ...base, id: "w-house", type: "fill", "source-layer": "building", minzoom: 13, paint: { "fill-color": light ? "#b4bfcf" : "#3b4d6b" } }
   ];
 }
+/* linie pojawiają się miękko przy przybliżaniu, nie skokiem na progu */
+const zFade = (z, v) => ["interpolate", ["linear"], ["zoom"], z, 0, z + 0.4, v];
 function psLayers() {
   if (MODE !== "w" || ML.getSource("ps")) return;
   ML.addSource("ps", { type: "geojson", data: mlEmpty(), tolerance: 0.8, maxzoom: 14, attribution: "Trasy: © OpenStreetMap, OpenSkiMap" });
@@ -33,7 +35,7 @@ function psLayers() {
     minzoom: PS_FULL,
     filter: run,
     layout: round,
-    paint: { "line-color": "#ffffff", "line-width": w(2.4, 6, 12) }
+    paint: { "line-color": "#ffffff", "line-opacity": zFade(PS_FULL, 1), "line-width": w(2.4, 6, 12) }
   });
   ML.addLayer({
     id: "ps-r",
@@ -42,7 +44,11 @@ function psLayers() {
     minzoom: PS_Z,
     filter: run,
     layout: round,
-    paint: { "line-color": ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"], "line-width": w(1.3, 3.6, 8) }
+    paint: {
+      "line-color": ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"],
+      "line-opacity": zFade(PS_Z, 1),
+      "line-width": w(1.3, 3.6, 8)
+    }
   });
   /* ulubione i najczęściej polecane: ta sama trasa, tylko grubsza, z białym brzegiem */
   const col = ["match", ["get", "c"], 0, "#2fae66", 1, "#2b72e0", 2, "#e0392f", 3, "#1c2430", "#8a93a3"];
