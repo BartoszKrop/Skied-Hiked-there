@@ -29,4 +29,4 @@ SUMMER.R.forEach(r => (byIdS[r.id] = r));
 let R = WINTER.R,
   G = WINTER.G,
   byId = byIdW;
-const APPV = "v1096";
+const APPV = "v1097";

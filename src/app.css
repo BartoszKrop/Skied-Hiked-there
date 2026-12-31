@@ -1553,11 +1553,9 @@ body.light #fabx{color:var(--white)}
 /* aktywny wyjazd: napis zamiast plusa */
 /* wielkości legendy mapy i na jej linii (decyzja właściciela); 44 px pola dotyku daje ::after */
 #fabx.fabact{width:auto;height:27px;min-height:27px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:5px;font:600 var(--t11)/1 var(--fb);max-width:calc(100vw - 28px);bottom:calc(var(--navh,64px) + 16px)}#fabx.fabact,body.light #fabx.fabact{color:var(--text)}#fabw.open #fabx.fabact{background:var(--bg2);border-color:var(--accent)}#fabw[data-k=act] #fabm{bottom:calc(var(--navh,64px) + 51px)}
-#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent)}
-/* pulsujący pierścień na przezroczystości i skali: przeglądarka nie przerysowuje przycisku w każdej klatce */
-#fabx.fabact::after{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent);pointer-events:none;animation:actping 2.4s ease-out infinite}
-@keyframes actping{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(3);opacity:0}}
-@media (prefers-reduced-motion:reduce){#fabx.fabact::after{animation:none;opacity:0}}
+#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);animation:actping 2.4s ease-out infinite}
+@keyframes actping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}70%,100%{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){#fabx.fabact::before{animation:none}}
 .fabt{padding:6px 10px 8px;margin-bottom:3px;border-bottom:1px solid var(--line);font:700 var(--t13) var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body.wide:not(.wtr) #fabx.fabact{bottom:16px}body.wide:not(.wtr) #fabw[data-k=act] #fabm{bottom:51px}
 /* mapa: Lista, Filtry (i „Usuń filtry”) w rzędzie, lupka pod nimi; na szerokim ekranie lupka z lewej, reszta za nią */
