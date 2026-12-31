@@ -47,3 +47,4 @@
 - `social25.sql`: `leave_trip(tid)`: uczestnik wychodzi z cudzego wyjazdu (zwykły UPDATE `members` odrzuca RLS). Uruchomione w bazie 26.12.
 - `ski_days` (`social27.sql`): dni na nartach zjazd po zjeździe; `tracks` (`social28.sql`): ślady nagrań i importu (`pts` spakowane, `gone` = usunięte). Obie tylko dla właściciela.
 - `social29.sql` (uruchomiony 31.12.2026): `auth.uid()` w regułach jako `(select auth.uid())`, 6 indeksów. W nowych regułach pisz tak samo.
+- `social30.sql`: innym (znajomi, profil publiczny) notatki tylko z odwiedzonych miejsc i odhaczonych szlaków (`_seen_notes`). Czeka na uruchomienie w bazie.
