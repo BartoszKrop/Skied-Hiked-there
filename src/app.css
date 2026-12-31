@@ -2643,3 +2643,5 @@ body.wide .sgf{display:flex;gap:12px}body.wide .sgf .btn{min-height:40px;padding
 body.wide .st-act .btn{min-height:44px;border-radius:var(--r2)}
 body.wide .setq label{margin-bottom:10px}
 }
+/* pole dotyku małych przycisków na mapie: 44 px bez zmiany wyglądu */
+.mapchips2 :is(#msbtn,#mebtn,#nrbtn){position:relative}.mapchips2 :is(#msbtn,#mebtn,#nrbtn)::after{content:"";position:absolute;inset:-7px -3px}

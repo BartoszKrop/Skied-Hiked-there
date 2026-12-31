@@ -1,5 +1,11 @@
-const TC = "sht-tiles", C = "sht-__VER__", LC = "sht-lib2", I18 = "__I18N__", LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
+const TC = "sht-tiles", DC = "sht-data", C = "sht-__VER__", LC = "sht-lib2", I18 = "__I18N__", LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "__ASSETS__"];
 let tn = 0;
+// Pliki z odciskiem treści w nazwie nigdy się nie zmieniają: po aktualizacji przepisujemy je ze starego cache zamiast pobierać od nowa.
+const HASHED = /\/assets\/[^/]+\.[0-9a-f]{10}\.(js|css|json)$/;
+const take = (c, u) => {
+  const url = new URL(u, location).href, net = () => c.add(new Request(url, {cache: "reload"}));
+  return HASHED.test(url) ? caches.match(url, {ignoreVary: true}).then(m => m ? c.put(url, m) : net()) : net();
+};
 // Mapa zapisana do wyjazdu (16n-bez-zasiegu.js): tylko, gdy sieć zawiedzie; kafelki planety bez numeru wersji.
 const trip = async u => {
   const k = u.replace(/(tiles\.openfreemap\.org\/planet)\/[^/]+(\/\d+\/\d+\/\d+\.pbf)$/, "$1$2");
@@ -13,8 +19,8 @@ const libs = () => caches.open(LC).then(c => c.keys().then(ks => Promise.all([
   ...ks.filter(q => !LIB.some(l => q.url.endsWith("/" + l))).map(q => c.delete(q)),
   ...LIB.map(l => c.match(new URL(l, location).href).then(m => m || c.add(l))),
 ])));
-self.addEventListener("install", e => { e.waitUntil(Promise.all([libs(), caches.open(C), oldLangs()]).then(([, c, ls]) => c.addAll(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== LC && k !== "sht-mm" && !k.startsWith("sht-trip-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("install", e => { e.waitUntil(Promise.all([libs(), caches.open(C), oldLangs()]).then(([, c, ls]) => Promise.all(SHELL.concat(ls.map(l => I18[l]).filter(Boolean)).map(u => take(c, u)))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== TC && k !== DC && k !== LC && k !== "sht-mm" && !k.startsWith("sht-trip-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Cache najpierw (szybki start, działa offline), w tle odświeżenie z sieci na następne wejście.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
@@ -36,7 +42,7 @@ self.addEventListener("fetch", e => {
       return;
     }
     if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
-      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || orTrip(fetch(r), r.url).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 0) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, 300).forEach(k => c.delete(k)); }); } return res; }))));
+      e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || orTrip(fetch(r), r.url).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 1) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, ks.length - 1200).forEach(k => c.delete(k)); }); } return res; }))));
     }
     return;
   }
@@ -49,9 +55,11 @@ self.addEventListener("fetch", e => {
   if (u.pathname.startsWith(new URL("miejsca/", location).pathname)) return; // publiczne strony miejsc (SEO): zwykłe strony statyczne
   if (u.pathname.startsWith(new URL("start/", location).pathname)) return; // strona startowa działa poza service workerem (inaczej dostawałaby powłokę aplikacji i psuła jej cache)
   const key = r.mode === "navigate" ? "./" : r;
-  e.respondWith(caches.open(C).then(c => c.match(key).then(m => {
+  // Kafelki szlaków i tras narciarskich w osobnym cache: aktualizacja aplikacji ich nie kasuje (po zmianie formatu kafelka podbij nazwę DC).
+  const data = ["szlaki/", "pistes/"].some(d => u.pathname.startsWith(new URL(d, location).pathname));
+  e.respondWith(caches.open(data ? DC : C).then(c => c.match(key).then(m => {
     if (m && /\/assets\/[^/]+\.[0-9a-f]{10}\.(js|css|json)$/.test(u.pathname)) return m; // odcisk treści w nazwie: plik się nie zmienia, bez sieci
-    const net = fetch(r.url, {cache: "no-store"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
+    const net = fetch(r.url, {cache: "no-cache"}).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
     return r.mode === "navigate" ? net.catch(() => c.match("./")) : orTrip(net, r.url);
   })));

@@ -95,3 +95,6 @@ Domyślnie jasny, zima błękitna, lato ziemisty brąz; kolor przycisków można
 Zmiana mechaniki, gestu lub animacji: popraw odpowiedni wiersz w tym samym commicie.
 
 Pierwsze wejście (`16p-wejscie-pole.js`): zimą wiersz „Masz to w innej aplikacji?” otwiera import nad tym ekranem i wraca z zaznaczonymi ośrodkami (stuknięcie ich nie odznacza). Pole „Wypisz, gdzie byłeś” dzieli tekst po przecinkach i liniach, dopasowuje z literówkami (`wpMatch`), od razu zapisuje „Byłem”; usunięcie z tekstu odznacza tylko to, co dodało pole. Przy kilku trafieniach pyta „które?”.
+
+## Lżejsza mapa
+Gdy mapa przy przesuwaniu regularnie się przycina, aplikacja sama wyłącza najcięższe rzeczy po kolei (samoczynne 3D, cieniowanie gór, pełna ostrość) i mówi o tym raz. Na szybkim sprzęcie nic się nie zmienia; wybór ręczny jest w ustawieniach.

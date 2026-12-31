@@ -17,6 +17,7 @@ try {
 } catch (e) {}
 /* 3D włącza się samo po przybliżeniu (wyłączane w ustawieniach) */
 const m3mAuto = () => {
+  if (liteLevel()) return false;
   try {
     return localStorage.getItem("skibeen.ml3dauto") !== "0";
   } catch (e) {

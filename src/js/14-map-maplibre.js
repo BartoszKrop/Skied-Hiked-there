@@ -220,7 +220,7 @@ async function mlStyle() {
         minzoom: 2.5,
         filter: ["all", ["!=", ["get", "class"], "river"], ["==", ["geometry-type"], "Point"]],
         layout: {
-          "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
+          "text-field": ["coalesce", ["get", "name:" + LANG], ["get", "name:latin"], ["get", "name"]],
           "text-font": ["Noto Sans Italic"],
           "text-size": ["step", ["zoom"], 11, 8, 13],
           "text-letter-spacing": 0.04,
@@ -547,6 +547,7 @@ async function mlStart() {
     return;
   }
   ML.touchZoomRotate.disableRotation();
+  liteBind(ML);
   ML.once("idle", mlRdy);
   ML.once("idle", () => hkStyleLoad().catch(() => {})); // styl mapy huba czeka już gotowy
   /* znikająca mapa: gdy kafelki podkładu przestają się wczytywać (nowa wersja planety OpenFreeMap, chwilowy brak sieci), odśwież źródło zamiast zostawiać samo cieniowanie */
@@ -639,7 +640,7 @@ async function mlStart() {
       ev && ev.clientY != null ? ev.clientY : p.y
     );
   });
-  ["pm-p", "pu-p"].forEach(l => {
+  ["pm-p", "pu-p", "hk-p"].forEach(l => {
     ML.on("mouseenter", l, () => (ML.getCanvas().style.cursor = "pointer"));
     ML.on("mouseleave", l, () => (ML.getCanvas().style.cursor = ""));
   });
@@ -1127,8 +1128,16 @@ function visCountries() {
 let CTRY = null;
 function mlCountries() {
   if (!ML || !ML.getSource("vis")) return;
+  const on = new Set();
+  R.forEach(r => {
+    if (isVis(r.id))
+      String(r.c || "")
+        .split(",")
+        .forEach(c => on.add(c));
+  });
+  /* obrysy (countries.json) wczytujemy dopiero, gdy jest co pokolorować */
   if (!CTRY) {
-    if (!mlCountries._l && window.CTRY_URL) {
+    if (on.size && !mlCountries._l && window.CTRY_URL) {
       mlCountries._l = 1;
       fetch(window.CTRY_URL)
         .then(r => r.json())
@@ -1142,13 +1151,6 @@ function mlCountries() {
     }
     return;
   }
-  const on = new Set();
-  R.forEach(r => {
-    if (isVis(r.id))
-      String(r.c || "")
-        .split(",")
-        .forEach(c => on.add(c));
-  });
   const sig = [...on].sort().join();
   if (mlCountries._s === sig && mlCountries._src === ML.getSource("vis")) return;
   mlCountries._s = sig;

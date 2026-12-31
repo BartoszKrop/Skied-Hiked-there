@@ -121,3 +121,5 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
   - Punkty: `naMarks` pyta po 6 s przy punkcie albo zbiorczo o minięte, `naAnswer` zapisuje „Byłem” z datą i „Cofnij”.
   - Wznowienie: `skibeen.wt` (tylko w telefonie, do 14 h), `naResume` przy starcie. Rysowanie staje między odczytami, żeby oszczędzać baterię.
   - „Próba w domu” (`naSim`): marsz 60 razy szybciej ze słabym GPS, zejściem z trasy i telefonem w kieszeni; niczego nie zapisuje.
+- **Lżejsza mapa** (`14w-lekka.js`): pomiar klatek podczas ruchu; poziomy: bez samoczynnego 3D, bez cieniowania (`hs`), niższa ostrość. `skibeen.lite` (automat 30 dni, przełącznik w ustawieniach na stałe).
+- **Cache w `sw.js`**: `assets/` z odciskiem przepisywane ze starej wersji; `szlaki/` i `pistes/` w `sht-data` (przetrwa aktualizacje; po zmianie formatu kafelka zmień nazwę); reszta odświeżana z `no-cache`.
