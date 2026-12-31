@@ -7,7 +7,6 @@ Jeśli właściciel zapyta „co mogę zmienić / co jeszcze zrobić”, przypom
 - Nominatim (wyszukiwanie miejsc w zgłoszeniach i imporcie): publiczny serwer, łącznie dla całej aplikacji maks. 1 zapytanie/s; przy większym ruchu własny lub płatny geokoder.
 - OpenFreeMap i kafelki terenu: bez gwarancji działania; sprawdzić przy większym ruchu.
 - Regulamin i polityka prywatności (`prawne/index.html`, tylko po polsku): przegląd prawnika (m.in. adres administratora, podstawa dla danych o aktywności z importu, anonimowe korzystanie nieletnich, zgłaszanie treści wg DSA), przy reklamach dopisać je i sprawdzić zgody.
-- Uruchomić `social30.sql` (notatki widoczne dla innych tylko z odwiedzonych miejsc i odhaczonych szlaków).
 - Zdjęcia, nazwy i znaki towarowe ośrodków oraz nazwa aplikacji (dostępność nazwy, znak towarowy).
 - Źródło wejścia (`skibeen.src`, tabela `signup_src`): to dane analityczne, sprawdzić, czy zapis w localStorage nie wymaga zgody (ePrivacy / art. 399 PKE); w razie potrzeby zapisywać dopiero po zgodzie lub tylko z parametru `?src=`.
 - Publiczne strony `miejsca/`: adresy są stałe (szlaki z id huba), zmiana id huba lub nazwy ośrodka zmienia adres i psuje linki w Google.
