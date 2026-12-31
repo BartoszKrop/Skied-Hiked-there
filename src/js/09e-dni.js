@@ -139,9 +139,9 @@ const DN_SH = "skibeen.dnsh",
     return `<span class="wdpic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="${d}"/><circle cx="${s[0]}" cy="${s[1]}" r="3.6"/></svg></span>`;
   };
 function dnPic(x) {
-  if (x.rec) return wdPic(x.rec);
+  if (x.rec) return ((x.rec.sum && x.rec.sum.s) || []).length > 3 ? wdPic(x.rec) : "";
   const s = x.full && dnShapes()[x.id + "|" + x.day];
-  return s && s.length > 3 ? dnSvg(s) : `<span class="wdpic">${MODE === "w" ? IC.skis : IC.boot}</span>`;
+  return s && s.length > 3 ? dnSvg(s) : ""; // bez śladu nie ma obrazka (ta sama ikona przy każdym dniu nic nie mówiła)
 }
 async function dnShape(L) {
   if (DN.busy || MODE !== "w") return;
@@ -175,6 +175,7 @@ async function dnShape(L) {
 }
 
 /* ---------- wiersz dnia ---------- */
+/* jedna linia bez ramki; obrazek tylko, gdy dzień ma ślad */
 function dnRow(x, yr) {
   const W = MODE === "w",
     d = new Date(x.day ? x.day + "T12:00" : `${x.y}-${String(x.m || 1).padStart(2, "0")}-15T12:00`),

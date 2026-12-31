@@ -176,6 +176,11 @@ function mlSoft(st) {
   mlData();
   mlCountries();
   mlRaise();
+  /* z daleka: kropki, które zbiegły się do huba, schodzą, gdy stoją już zwykłe (bez podmiany stylu nikt inny ich nie zdejmie) */
+  if (!near && ML.getSource("hka")) {
+    clearTimeout(hkFly.off);
+    hkFly.off = setTimeout(hkFlyEnd, 160);
+  }
   const end = () => {
     clearInterval(timer);
     mlSoft.end = null;
@@ -193,7 +198,7 @@ function mlSoft(st) {
   };
   const timer = setInterval(() => {
     const age = Date.now() - t0;
-    if ((age > 250 && ML && ML.areTilesLoaded()) || age > 5000) end();
+    if ((age > 250 && ML && ML.areTilesLoaded()) || age > 3000) end(); /* dłużej nie: na to czeka 3D */
   }, 90);
   mlSoft.end = end;
 }
@@ -217,6 +222,7 @@ function hkFlyEnd() {
 /* dir 1: punkty wylatują z huba na swoje miejsca, -1: wracają; kropka huba w tym czasie gaśnie / pojawia się */
 function hkFly(dir, done) {
   const end = () => {
+    hkFly.on = false;
     hkShow(1);
     if (done) done();
   };
@@ -291,7 +297,12 @@ function hkFly(dir, done) {
             /* kropki bez miejsca na nazwę nie znikają nagle, tylko gasną razem z animacją */
             ["circle-opacity", "circle-stroke-opacity"].forEach(n => ML.setPaintProperty("hk-a", n, 0));
             hkFly.off = setTimeout(hkFlyEnd, 320);
-          } else if (done) done();
+          } else {
+            /* koniec lotu: 3D (m3mReady) już nie czeka, a zbiegnięte kropki nie leżą na kropce huba */
+            hkFly.on = false;
+            ["circle-opacity", "circle-stroke-opacity"].forEach(n => ML.setPaintProperty("hk-a", n, 0));
+            if (done) done();
+          }
         }
       } catch (e) {
         end();
