@@ -93,9 +93,9 @@ function m3mBind(map) {
   map.on("moveend", () => fly() && (map._elevationFreeze = false));
   map.on("render", () => fly() && map._requestedCameraState && map._requestedCameraState.setElevation(map.transform.elevation));
 }
-/* styl gotowy na zmiany, a podmiana stylu i lot punktów skończone (najwyżej 2 s) */
+/* styl gotowy na zmiany, a podmiana stylu i lot punktów skończone (najwyżej 3,5 s) */
 async function m3mReady(map, ok) {
-  for (let i = 0; i < 120 && ok() && (!map.style || !map.style._loaded || mlDet.busy || mlSoft.end || mlVeil.drop || hkFly.on); i++)
+  for (let i = 0; i < 70 && ok() && (!map.style || !map.style._loaded || mlDet.busy || mlSoft.end || mlVeil.drop || hkFly.on); i++)
     await new Promise(k => setTimeout(k, 50));
   while (ok() && !(map.style && map.style._loaded)) await new Promise(k => setTimeout(k, 50));
 }
