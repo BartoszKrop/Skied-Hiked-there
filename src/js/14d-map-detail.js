@@ -52,6 +52,7 @@ function mlDet() {
     if (MODE === "s") trasyLoad();
   }
   if (!ML || m3mHold() || mlDetWant() === !!mlDet.on) return;
+  if (mlDet.on && (m3m.on || m3m.out)) return; /* najpierw 3D wraca na płasko (m3mOff woła potem mlDet) */
   if (mlDet.busy) return;
   if (!mlDet.on || MODE === "w") return mlTheme();
   /* oddalanie: punkty najpierw zbiegają się do huba, dopiero potem zmienia się styl */
@@ -131,6 +132,70 @@ function mlVeil(swap) {
     setTimeout(go, 0, img, at);
   });
   ML.triggerRepaint();
+}
+/* które warstwy należą do podkładu (reszta to nasze nakładki) i dla jakiego motywu i języka */
+function mlBase(st) {
+  mlTheme._base = st.layers.map(l => l.id);
+  mlTheme._sig2 = mlSig().replace("P", "");
+}
+/* przejście z daleka ↔ z bliska bez przeładowania mapy: nowe warstwy podkładu dochodzą (z bliska nad starymi, z daleka pod nimi),
+   stare znikają dopiero, gdy nowe są narysowane. Kafelki zostają, więc nie ma pustej mapy ani zdjęcia na wierzchu. */
+function mlSoft(st) {
+  if (mlSoft.end) mlSoft.end();
+  const near = !!mlDet.on,
+    base = new Set(mlTheme._base),
+    order = ML.getLayersOrder(),
+    before = near ? order.find(id => !base.has(id)) : order.find(id => base.has(id) && ML.getLayer(id).type !== "background"),
+    bg = order.find(id => ML.getLayer(id).type === "background");
+  if (st.sprite && !ML._spr) {
+    ML.setSprite(st.sprite);
+    ML._spr = 1;
+  }
+  Object.entries(st.sources).forEach(([id, src]) => ML.getSource(id) || ML.addSource(id, src));
+  const added = [];
+  st.layers.forEach(l => {
+    if (l.type === "background") return;
+    if (ML.getLayer(l.id)) ML.removeLayer(l.id); /* cieniowanie i kraje: ta sama nazwa, dane już są */
+    ML.addLayer(l, before && ML.getLayer(before) ? before : undefined);
+    added.push(l.id);
+  });
+  const keep = new Set(added),
+    old = [...base].filter(id => !keep.has(id) && id !== bg),
+    t0 = Date.now();
+  mlTheme._base = [bg, ...added].filter(Boolean);
+  if (near) hkLayers();
+  else {
+    ["hk-p", "hk-s", "hk-l", "hk-c"].forEach(id => ML.getLayer(id) && ML.removeLayer(id));
+    ["hk", "hk-tr"].forEach(id => ML.getSource(id) && ML.removeSource(id));
+  }
+  /* zimą nazwy miejscowości zostają nad trasami (jak w psLayers) */
+  if (near && ML.getLayer("ps-r")) {
+    const top = ["pm-l", "pu-l", "pm-p", "pu-p"].find(id => ML.getLayer(id));
+    ["label_village", "label_town", "label_city", "label_city_capital"].forEach(id => ML.getLayer(id) && ML.moveLayer(id, top));
+  }
+  mlData();
+  mlCountries();
+  mlRaise();
+  const end = () => {
+    clearInterval(timer);
+    mlSoft.end = null;
+    if (!ML) return;
+    old.forEach(id => ML.getLayer(id) && ML.removeLayer(id));
+    /* z daleka miejsce na kropki w kolizjach leży pod nazwami wód, przed miastami (jak w mlLayers) */
+    if (!near && ML.getLayer("wname")) ["pu-b", "pm-b"].forEach(id => ML.getLayer(id) && ML.moveLayer(id, "wname"));
+    const c = st.layers.find(l => l.type === "background");
+    if (c && bg && ML.getLayer(bg)) ML.setPaintProperty(bg, "background-color", c.paint["background-color"]);
+    liteApply();
+    tnLoad(0);
+    hkReveal();
+    mlDet.sw = false;
+    m3Chip(); // 3D dopiero na gotowej mapie z bliska
+  };
+  const timer = setInterval(() => {
+    const age = Date.now() - t0;
+    if ((age > 250 && ML && ML.areTilesLoaded()) || age > 5000) end();
+  }, 90);
+  mlSoft.end = end;
 }
 const hkShow = v => {
   if (!ML.getLayer("hk-p")) return;
@@ -215,7 +280,7 @@ function hkFly(dir, done) {
     const step = now => {
       try {
         const t = Math.min(1, (now - t0) / dur),
-          hubOp = dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1);
+          hubOp = Math.min(1, dir > 0 ? Math.max(0, 1 - t * 2) : Math.max(0, t * 2 - 1));
         ML.getSource("hka").setData(frame(t));
         ML.setPaintProperty("hk-ah", "circle-opacity", hubOp);
         ML.setPaintProperty("hk-ah", "circle-stroke-opacity", hubOp);

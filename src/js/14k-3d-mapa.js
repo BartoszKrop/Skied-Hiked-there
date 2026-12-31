@@ -60,7 +60,7 @@ function m3mChip() {
     m3m();
   };
   if (low) m3m.skip = false;
-  else if (!on && !m3m.skip && m3mAuto() && ML.getContainer().offsetParent) m3mGo();
+  else if (!on && !m3m.skip && !mlDet.sw && m3mAuto() && ML.getContainer().offsetParent) m3mGo();
   return true;
 }
 /* słuchacze dopiero przy pierwszym wejściu w 3D, raz na mapę */
@@ -95,7 +95,8 @@ function m3mBind(map) {
 }
 /* styl gotowy na zmiany, a podmiana stylu i lot punktów skończone (najwyżej 2 s) */
 async function m3mReady(map, ok) {
-  for (let i = 0; i < 40 && ok() && (!map.style || !map.style._loaded || mlDet.busy || mlVeil.drop || hkFly.on); i++) await new Promise(k => setTimeout(k, 50));
+  for (let i = 0; i < 120 && ok() && (!map.style || !map.style._loaded || mlDet.busy || mlSoft.end || mlVeil.drop || hkFly.on); i++)
+    await new Promise(k => setTimeout(k, 50));
   while (ok() && !(map.style && map.style._loaded)) await new Promise(k => setTimeout(k, 50));
 }
 const m3mSky = light => ({
@@ -375,6 +376,7 @@ async function m3mOff() {
   await m3mReady(map, ok);
   if (!ok()) return;
   m3mFlat(map);
+  mlDet();
 }
 /* zdejmuje teren ze źródłem; reszta trybu 3D zostaje (karta na wierzchu) */
 function m3mBare(map) {

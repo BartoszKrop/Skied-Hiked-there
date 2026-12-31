@@ -129,5 +129,6 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
 
 ## Wczytywanie z bliska
 - `warmSpot` (14w-lekka): po pierwszym `idle` pobiera z góry podkład, teren, czcionki i szlaki/trasy sezonu: lato Zakopane i Tatry, zima Białka Tatrzańska (`SPOT`). `warmNear` czyta kafelki szlaków/tras przy środku widoku już od zoomu 8,3.
-- `mlVeil`: zdjęcie starej mapy przy podmianie stylu jedzie za kamerą (bez białej mapy przy dalszym przybliżaniu); szlaki i trasy wchodzą miękko (`zFade`).
+- `mlSoft`: przejście z daleka ↔ z bliska to nie podmiana stylu: warstwy nowego widoku dochodzą na tę samą mapę (kafelki zostają), stare znikają po narysowaniu nowych. 3D włącza się dopiero po przejściu (`mlDet.sw`), a przy oddalaniu najpierw wraca na płasko.
+- `mlVeil` (motyw, język, 3D): zdjęcie starej mapy przy podmianie stylu jedzie za kamerą (bez białej mapy przy dalszym przybliżaniu); szlaki i trasy wchodzą miękko (`zFade`).
 - Przed startem MapLibre klasyczna mapa SVG jest ukryta (`body.mlwait`, najwyżej 10 s).

@@ -158,7 +158,7 @@ async function mlStyle() {
           "fill-opacity": cmPaint(light, sum).opacity
         }
       },
-      { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
+      { id: "far-water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
       {
         id: "hs",
         type: "hillshade",
@@ -515,6 +515,7 @@ async function mlStart() {
   const style = await stP;
   if (!mlOn) return;
   mlTheme._ap = mlSig();
+  mlBase(style);
   svg.style.display = "none";
   document.body.classList.add("mlon");
   document.body.classList.remove("mlwait");
@@ -828,6 +829,7 @@ function mlTheme() {
   if (!ML) return;
   const was = !!mlDet.on;
   mlDet.on = mlDetWant();
+  if (was !== mlDet.on) mlDet.sw = true; /* 3D czeka na koniec przejścia */
   if (mlDet.on && !was) {
     mlDet.z = hkZoom();
     setTimeout(m3Chip, 500); // 3D może wejść dopiero teraz, gdy styl jest szczegółowy
@@ -839,7 +841,19 @@ function mlTheme() {
   mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
-    const swap = () => ML && (m3mStyle(st), ML.setStyle(st, { diff: false, validate: false }));
+    /* tylko przejście z daleka ↔ z bliska: warstwy dochodzą na tę samą mapę (mlSoft); reszta (motyw, język, 3D) to pełna podmiana */
+    if (was !== mlDet.on && mlTheme._sig2 === mlSig().replace("P", "") && !m3m.on && !m3m.out && !m3mBusy()) {
+      mlDet.fly = mlDet.on && MODE === "s";
+      try {
+        mlSoft(st);
+        return;
+      } catch (e) {
+        /* styl w trakcie wczytywania: zwykła pełna podmiana niżej */
+      }
+    }
+    mlSoft.end && mlSoft.end();
+    mlBase(st);
+    const swap = () => ML && (m3mStyle(st), ML.setStyle(st, { diff: false, validate: false }), (mlDet.sw = false));
     if (was !== mlDet.on) {
       mlDet.fly = mlDet.on && MODE === "s";
       mlVeil(swap);
