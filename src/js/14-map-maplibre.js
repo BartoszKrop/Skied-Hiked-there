@@ -500,6 +500,7 @@ async function mlStart() {
   try {
     await mlLoad();
   } catch (e) {
+    document.body.classList.remove("mlwait");
     toast("Nie udało się wczytać nowej mapy");
     mlRdy();
     applyVB();
@@ -516,6 +517,7 @@ async function mlStart() {
   mlTheme._ap = mlSig();
   svg.style.display = "none";
   document.body.classList.add("mlon");
+  document.body.classList.remove("mlwait");
   try {
     ML = new maplibregl.Map({
       container: el,
@@ -536,7 +538,7 @@ async function mlStart() {
     });
   } catch (e) {
     ML = null;
-    document.body.classList.remove("mlon");
+    document.body.classList.remove("mlon", "mlwait");
     svg.style.display = "";
     el.remove();
     toast("Mapa 3D nie działa w tej przeglądarce (WebGL) – używam starej mapy");
@@ -655,6 +657,7 @@ async function mlStart() {
   });
 }
 function mlStop() {
+  document.body.classList.remove("mlwait");
   document.body.classList.remove("mlon");
   if (ML) {
     ML.remove();

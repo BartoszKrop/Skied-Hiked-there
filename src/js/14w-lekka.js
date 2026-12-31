@@ -31,6 +31,7 @@ function liteSet(l, manual) {
 }
 /* cieniowanie i ostrość; wołane też po każdej podmianie stylu */
 function liteApply() {
+  document.documentElement.classList.toggle("lite", liteLevel() > 0);
   if (!ML) return;
   const l = liteLevel();
   try {
@@ -140,6 +141,7 @@ async function warmNear() {
       }
   } catch (e) {}
 }
+liteApply();
 /* pomiar płynności na głównej mapie */
 function liteBind(map) {
   let last = 0,

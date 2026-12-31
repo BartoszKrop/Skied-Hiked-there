@@ -237,6 +237,9 @@ $("acct").onclick = openAccount;
 updateAcct();
 initListControls();
 mapInit();
+if (mlOn) document.body.classList.add("mlwait");
+/* gdyby interaktywna nie wstała (brak sieci przy pierwszym wejściu), po 10 s zostaje klasyczna */
+setTimeout(() => document.body.classList.remove("mlwait"), 10000);
 if (mlOn)
   setTimeout(() => {
     if (mlOn) mlStart();
