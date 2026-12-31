@@ -50,13 +50,15 @@ function liteApply() {
     if (!m3m.live && Math.abs(ML.getPixelRatio() - want) > 0.01) ML.setPixelRatio(want);
   } catch (e) {}
 }
-/* zainstalowana aplikacja: w tle dociąga wszystkie szlaki i trasy (ok. 10 MB), potem mapa z bliska nie czeka na sieć.
-   W przeglądarce nie (limit transferu GitHub Pages), przy oszczędzaniu danych i na 2G/3G też nie. */
+/* w tle dociąga wszystkie szlaki i trasy (ok. 10 MB), potem mapa z bliska nie czeka na sieć.
+   Poniżej 1000 kont (`few_users`, social31.sql) każdy; potem tylko zainstalowana aplikacja (limit transferu GitHub Pages).
+   Przy oszczędzaniu danych i na 2G/3G nikt. */
 addEventListener("load", () =>
   setTimeout(async () => {
     const net = navigator.connection || {};
-    if (!isStandalone() || net.saveData || /2g|3g/.test(net.effectiveType || "") || !window.caches || !navigator.serviceWorker?.controller) return;
+    if (net.saveData || /2g|3g/.test(net.effectiveType || "") || !window.caches || !navigator.serviceWorker?.controller) return;
     try {
+      if (!isStandalone() && (await store.sb.rpc("few_users")).data !== true) return;
       const c = await caches.open("sht-data");
       for (const d of ["szlaki", "pistes"]) {
         const ids = await (await fetch(d + "/index.json")).json();

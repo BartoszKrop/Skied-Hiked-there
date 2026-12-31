@@ -125,4 +125,4 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
 - **Cache w `sw.js`**: `assets/` z odciskiem przepisywane ze starej wersji; `szlaki/` i `pistes/` w `sht-data` (przetrwa aktualizacje; po zmianie formatu kafelka zmień nazwę); reszta odświeżana z `no-cache`.
 - **Ostrość**: `mapPix` (limit ok. 2,6 mln pikseli). Na szerokim ekranie pierwszy widok sięga po południowe Alpy; „Tylko widoczne na mapie” (`06-list`, `inView`/`listMoved`) i obwódka po najechaniu na wiersz (obie mapy).
 - **GPS** tylko po „Gdzie jestem” (`meWatch.want`), przy nagrywaniu i „Jestem na trasie”.
-- **W tle** zainstalowana aplikacja dociąga `szlaki/` i `pistes/` do `sht-data`.
+- **W tle** `szlaki/` i `pistes/` (ok. 10 MB) trafiają do `sht-data`: poniżej 1000 kont u każdego (`few_users`), potem tylko w zainstalowanej aplikacji (limit 100 GB/mies. GitHub Pages; goście nie liczą się do progu).
