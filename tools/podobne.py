@@ -3,8 +3,8 @@
 Użycie: python3 tools/podobne.py tatry "Kościelec"     (bez nazwy: tabela osi)"""
 import json, math, sys
 
-# oś: (waga, opis). Wagi po ocenie 20 par przez właściciela (1.01.2027): liczy się rodzaj celu i charakter miejsca, mniej wysiłek i dojście
-OSIE = {"wysilek": (0.6, "wysiłek"), "technika": (0.5, "trudność techniczna"), "ekspozycja": (0.5, "przepaście"), "widok": (1.0, "widok"), "woda": (1.2, "woda"), "surowosc": (1.2, "wysokogórski charakter"), "szczyt": (1.6, "szczyt czy dolina"), "las": (0.3, "las po drodze"), "schron": (0.2, "schronisko u celu"), "slawa": (0.5, "popularność"), "asfalt": (0.1, "asfalt i droga")}
+# oś: (waga, opis). Wagi z 100 zestawień ocenionych przez właściciela (1.01.2027), zaokrąglone i trzymane blisko rozsądnych wartości
+OSIE = {"wysilek": (1.0, "wysiłek"), "poziom": (0.8, "trudność ogólna"), "technika": (0.5, "łańcuchy i wspinanie"), "ekspozycja": (0.4, "przepaście"), "widok": (0.7, "widok"), "woda": (0.8, "woda"), "staw": (0.5, "jezioro u celu"), "surowosc": (2.4, "wysokogórski charakter"), "szczyt": (1.6, "szczyt czy dolina"), "las": (0.3, "las po drodze"), "schron": (0.3, "schronisko u celu"), "schrdr": (0.4, "schronisko po drodze"), "slawa": (0.5, "popularność"), "asfalt": (0.1, "asfalt i droga")}
 
 
 def g(x, a, b): return max(0.0, min(10.0, 10 * (x - a) / (b - a)))
@@ -28,7 +28,9 @@ def osie(c):
     elif j: w = 3.5
     if c.get("wodospad") and c["wodospad"][0] <= 150: w = max(w, 7)
     o["woda"] = min(10, max(w, min(5, 1.3 * len([x for x in c.get("wody_po") or [] if x != "?" and "Wodogrzmot" not in x]))))
+    o["poziom"] = {"ł": 0, "ś": 5, "t": 10}[c["d"][0]]; o["schrdr"] = 10 if c.get("schr_po") or c.get("schronisko") else 0
     o["szczyt"] = g(c["gora"], -150, 250); o["schron"] = 10 if c.get("schronisko") and c["schronisko"][0] <= 150 else 0
+    o["staw"] = 10 if j and j[0] <= 300 and o["szczyt"] < 5 else 0
     o["slawa"] = g(math.log10((c.get("wysw") or 300) * 1 + 40 * (c.get("zdj") or 0)), 2.5, 5.3)
     return {k: None if v is None else round(v, 1) for k, v in o.items()}
 
@@ -36,10 +38,16 @@ def osie(c):
 def odl(a, b):
     """odległość dwóch zestawów osi: 0 = takie same"""
     K = [k for k in OSIE if a[k] is not None and b[k] is not None]
-    return math.sqrt(sum(OSIE[k][0] * (a[k] - b[k]) ** 2 for k in K) / sum(OSIE[k][0] for k in K)) if len(K) >= 9 else 9  # bez zmierzonej drogi nie porównujemy
+    return math.sqrt(sum(OSIE[k][0] * (a[k] - b[k]) ** 2 for k in K) / sum(OSIE[k][0] for k in K)) if len(K) >= 12 else 9  # bez zmierzonej drogi nie porównujemy
 
 
-def podob(a, b): return round(100 * math.exp(-(odl(a, b) / 3.6) ** 2))
+OCENA = (5.0, 0.5)  # przeliczenie odległości na ocenę 1–5 właściciela
+
+
+def ocena(a, b): return max(1.0, min(5.0, OCENA[0] - OCENA[1] * odl(a, b)))
+
+
+def podob(a, b): return round(25 * (ocena(a, b) - 1))
 
 
 if __name__ == "__main__":
