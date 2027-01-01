@@ -84,6 +84,7 @@ function fabActs() {
   return [
     [IC.map, "Otwórz wyjazd", () => goTrip(t)],
     ...(NR_ON ? [[IC.rec, NR.on ? "Nagranie trwa" : "Zacznij nagrywanie", () => nrGo(t.mode || "s")]] : []),
+    [IC.pin, "Gdzie jestem", () => meLocate()],
     [IC.wallet, "Nowy wydatek", () => openQuickCost({ id: 1, tid: t.id })],
     [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)],
     ...(store.admin ? [[IC.chat, "Zapytaj AI", () => openAi()]] : [])

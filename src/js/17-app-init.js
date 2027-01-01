@@ -421,41 +421,6 @@ function mapSearch() {
     SUMMER.R.forEach(r => (r.hikes || []).forEach((h, i) => !h.del && L.push({ r, h, i, n: norm(h.n) })));
     return L;
   };
-  /* przed wpisaniem: ostatnio oglądane, zaplanowane i (gdy położenie jest już znane) najbliższe */
-  const hints = () => {
-    const seen = new Set(),
-      take = (L, n) =>
-        L.filter(r => r && !seen.has(r.id))
-          .slice(0, n)
-          .map(r => (seen.add(r.id), r)),
-      sec = (t, L) => (L.length ? head(t) + L.map(row).join("") : ""),
-      inMode = new Map(R.map(r => [r.id, r]));
-    return (
-      sec(
-        "Ostatnio oglądane",
-        take(
-          recentIds().map(id => inMode.get(id)),
-          3
-        )
-      ) +
-      sec(
-        "Planowane",
-        take(
-          R.filter(r => isPlan(r.id)),
-          3
-        )
-      ) +
-      sec(
-        "Najbliżej",
-        ME
-          ? take(
-              R.filter(r => r.y != null).sort((a, b) => km2(ME, a) - km2(ME, b)),
-              2
-            )
-          : []
-      )
-    );
-  };
   const groups = q => {
     const hit = n => (n.startsWith(q) ? 2 : 1),
       G = [],
@@ -507,7 +472,7 @@ function mapSearch() {
   const draw = () => {
     const q = norm(inp.value.trim());
     if (q.length < 2) {
-      res.innerHTML = hints();
+      res.innerHTML = ""; // bez podpowiedzi: wyskakiwały pod palcem i otwierały przypadkowe miejsce
       return;
     }
     const G = groups(q);
