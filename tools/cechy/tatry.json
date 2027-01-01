@@ -34,7 +34,11 @@
 "lod": 0.0,
 "trawa": 0.02
 },
-"jezioro": null,
+"jezioro": [
+227,
+"Małe Morskie Oko",
+0.8
+],
 "wodospad": null,
 "schronisko": [
 30,
@@ -76,6 +80,7 @@
 "trawa": 0.07
 },
 "wody_po": [
+"Małe Morskie Oko",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
 "Wyżni Wodogrzmot"
@@ -228,7 +233,8 @@
 "trawa": 0.33
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Veľké Žabie pleso Mengusovské"
 ],
 "schr_po": [
 "Chata pod Rysmi"
@@ -276,30 +282,30 @@
 "kolej": 1
 },
 "start": [
-"Murowanica",
+"Kuźnice",
 [
-19.97982,
-49.27901
+19.98094,
+49.27291
 ],
 "stop"
 ],
-"km": 14.9,
-"up": 1033,
+"km": 13.5,
+"up": 977,
 "max": 1962,
-"h": 5.7,
-"znak": 0.853,
-"asfalt": 0.1,
+"h": 5.3,
+"znak": 0.94,
+"asfalt": 0.008,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 30,
+"przep_max": 31,
 "las": {
-"las": 0.64,
-"skala": 0.01,
+"las": 0.65,
+"skala": 0.02,
 "lod": 0.0,
-"trawa": 0.32
+"trawa": 0.3
 },
 "wody_po": [],
 "schr_po": [],
@@ -344,33 +350,35 @@
 "droga": 4668,
 "txt": {},
 "start": [
-"Parking Dolina Małej Łąki / Giewont",
+"Kuźnice",
 [
-19.90488,
-49.27794
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 13.1,
-"up": 1038,
+"km": 13.2,
+"up": 978,
 "max": 1980,
-"h": 5.4,
-"znak": 1.0,
-"asfalt": 0.0,
+"h": 5.3,
+"znak": 0.939,
+"asfalt": 0.008,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
-"widocz": null,
+"widocz": 1,
 "przep45": 0,
-"przep_max": 34,
+"przep_max": 32,
 "las": {
-"las": 0.68,
-"skala": 0.0,
+"las": 0.45,
+"skala": 0.01,
 "lod": 0.0,
-"trawa": 0.32
+"trawa": 0.52
 },
 "wody_po": [],
-"schr_po": [],
+"schr_po": [
+"Schronisko PTTK Hala Kondratowa"
+],
 "q": "Q11743304",
 "jez": 8,
 "wysw": 13716,
@@ -641,22 +649,24 @@
 "up": 1297,
 "max": 2095,
 "h": 5.6,
-"znak": 1.0,
-"asfalt": 0.003,
+"znak": 0.974,
+"asfalt": 0.006,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 0.995,
-"widocz": null,
+"widocz": 1,
 "przep45": 0,
-"przep_max": 34,
+"przep_max": 32,
 "las": {
-"las": 0.46,
+"las": 0.36,
 "skala": 0.03,
 "lod": 0.0,
-"trawa": 0.51
+"trawa": 0.6
 },
 "wody_po": [],
-"schr_po": [],
+"schr_po": [
+"Schronisko PTTK Hala Kondratowa"
+],
 "q": null,
 "zdj": 7
 },
@@ -686,7 +696,11 @@
 "lod": 0.0,
 "trawa": 0.95
 },
-"jezioro": null,
+"jezioro": [
+565,
+"Vyšné Jamnícke pleso",
+0.7
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -723,7 +737,9 @@
 "lod": 0.0,
 "trawa": 0.35
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -770,35 +786,33 @@
 "widok": 1
 },
 "start": [
-"?",
+"2 - Kolejka \"Rakoń\"",
 [
-19.79045,
-49.13356
+19.81573,
+49.25972
 ],
-"park"
+"stop"
 ],
-"km": 18.7,
-"up": 1255,
+"km": 15.8,
+"up": 1297,
 "max": 2090,
-"h": 7.0,
-"znak": 0.998,
-"asfalt": 0.016,
+"h": 6.4,
+"znak": 0.999,
+"asfalt": 0.013,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.777,
+"sac_znane": 0.827,
 "widocz": 1,
-"przep45": 0,
-"przep_max": 38,
+"przep45": 75,
+"przep_max": 36,
 "las": {
-"las": 0.61,
-"skala": 0.0,
+"las": 0.4,
+"skala": 0.01,
 "lod": 0.0,
-"trawa": 0.39
+"trawa": 0.58
 },
 "wody_po": [],
-"schr_po": [
-"Koliba pod Pustým"
-],
+"schr_po": [],
 "q": "Q11134872",
 "jez": 5,
 "wysw": 5071,
@@ -867,7 +881,9 @@
 "lod": 0.0,
 "trawa": 0.21
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -1028,19 +1044,19 @@
 "widok": 1
 },
 "start": [
-"1 - Kolejka \"Rakoń\"",
+"2 - Kolejka \"Rakoń\"",
 [
-19.84092,
-49.28217
+19.81573,
+49.25972
 ],
 "stop"
 ],
-"km": 19.0,
-"up": 927,
+"km": 12.3,
+"up": 854,
 "max": 1823,
-"h": 6.2,
-"znak": 0.9,
-"asfalt": 0.363,
+"h": 4.7,
+"znak": 0.998,
+"asfalt": 0.016,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
@@ -1048,10 +1064,10 @@
 "przep45": 0,
 "przep_max": 36,
 "las": {
-"las": 0.53,
+"las": 0.5,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.47
+"trawa": 0.48
 },
 "wody_po": [],
 "schr_po": [],
@@ -1445,7 +1461,11 @@
 "lod": 0.0,
 "trawa": 0.54
 },
-"jezioro": null,
+"jezioro": [
+517,
+"Zadni Staw Gąsienicowy",
+0.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -1458,32 +1478,35 @@
 "trudne": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 21.4,
-"up": 1208,
+"km": 18.3,
+"up": 1312,
 "max": 2205,
-"h": 7.4,
-"znak": 0.992,
-"asfalt": 0.008,
-"ubz_m": 352,
+"h": 7.0,
+"znak": 0.956,
+"asfalt": 0.013,
+"ubz_m": 356,
 "sac": 5,
 "sac_znane": 1.0,
-"widocz": 1,
+"widocz": null,
 "przep45": 0,
 "przep_max": 39,
 "las": {
-"las": 0.44,
-"skala": 0.11,
+"las": 0.33,
+"skala": 0.15,
 "lod": 0.0,
-"trawa": 0.45
+"trawa": 0.51
 },
-"wody_po": [],
+"wody_po": [
+"Kurtkowiec",
+"Zielony Staw Gąsienicowy"
+],
 "schr_po": [
 "Murowaniec"
 ],
@@ -1595,7 +1618,11 @@
 "lod": 0.0,
 "trawa": 0.63
 },
-"jezioro": null,
+"jezioro": [
+349,
+"Zadni Staw Gąsienicowy",
+0.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -1607,30 +1634,30 @@
 "gran": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 19.3,
-"up": 1025,
+"km": 16.2,
+"up": 1130,
 "max": 2053,
-"h": 6.5,
-"znak": 0.991,
-"asfalt": 0.009,
+"h": 6.2,
+"znak": 0.95,
+"asfalt": 0.014,
 "ubz_m": 0,
 "sac": 4,
 "sac_znane": 1.0,
-"widocz": 1,
-"przep45": 232,
-"przep_max": 46,
+"widocz": null,
+"przep45": 267,
+"przep_max": 47,
 "las": {
-"las": 0.72,
+"las": 0.65,
 "skala": 0.04,
 "lod": 0.0,
-"trawa": 0.24
+"trawa": 0.28
 },
 "wody_po": [],
 "schr_po": [
@@ -1680,32 +1707,34 @@
 "trudne": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 20.6,
-"up": 1230,
+"km": 17.5,
+"up": 1335,
 "max": 2194,
-"h": 7.3,
-"znak": 0.992,
-"asfalt": 0.008,
-"ubz_m": 62,
+"h": 6.9,
+"znak": 0.954,
+"asfalt": 0.013,
+"ubz_m": 70,
 "sac": 5,
 "sac_znane": 1.0,
-"widocz": 1,
-"przep45": 315,
-"przep_max": 48,
+"widocz": null,
+"przep45": 331,
+"przep_max": 50,
 "las": {
-"las": 0.77,
-"skala": 0.05,
+"las": 0.71,
+"skala": 0.06,
 "lod": 0.0,
-"trawa": 0.15
+"trawa": 0.19
 },
-"wody_po": [],
+"wody_po": [
+"Czarny Staw Gąsienicowy"
+],
 "schr_po": [
 "Murowaniec"
 ],
@@ -1740,7 +1769,11 @@
 "lod": 0.02,
 "trawa": 0.63
 },
-"jezioro": null,
+"jezioro": [
+281,
+"Wyżnie Mnichowe Stawki",
+2.0
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -1780,9 +1813,11 @@
 "trawa": 0.12
 },
 "wody_po": [
+"Małe Morskie Oko",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
-"Wyżni Wodogrzmot"
+"Wyżni Wodogrzmot",
+"Wyżnie Mnichowe Stawki"
 ],
 "schr_po": [
 "Schronisko PTTK Morskie Oko",
@@ -1838,33 +1873,35 @@
 "trudne": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 25.0,
-"up": 1685,
+"km": 23.4,
+"up": 1772,
 "max": 2236,
-"h": 8.4,
-"znak": 0.993,
-"asfalt": 0.007,
-"ubz_m": 2277,
+"h": 8.2,
+"znak": 0.965,
+"asfalt": 0.01,
+"ubz_m": 2271,
 "sac": 5,
 "sac_znane": 1.0,
 "widocz": 1,
-"przep45": 382,
+"przep45": 412,
 "przep_max": 43,
 "las": {
-"las": 0.47,
-"skala": 0.16,
+"las": 0.44,
+"skala": 0.18,
 "lod": 0.0,
 "trawa": 0.37
 },
 "wody_po": [
-"?"
+"?",
+"Czarny Staw Gąsienicowy",
+"Czerwony Staw"
 ],
 "schr_po": [
 "Murowaniec"
@@ -1912,33 +1949,34 @@
 "tlum": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 21.3,
-"up": 1176,
+"km": 18.2,
+"up": 1281,
 "max": 2164,
-"h": 7.3,
-"znak": 0.992,
-"asfalt": 0.008,
-"ubz_m": 159,
+"h": 6.9,
+"znak": 0.956,
+"asfalt": 0.013,
+"ubz_m": 164,
 "sac": 5,
 "sac_znane": 1.0,
-"widocz": 1,
-"przep45": 143,
+"widocz": null,
+"przep45": 135,
 "przep_max": 39,
 "las": {
-"las": 0.59,
-"skala": 0.12,
+"las": 0.52,
+"skala": 0.14,
 "lod": 0.0,
-"trawa": 0.27
+"trawa": 0.31
 },
 "wody_po": [
-"?"
+"?",
+"Czarny Staw Gąsienicowy"
 ],
 "schr_po": [
 "Murowaniec"
@@ -1986,33 +2024,37 @@
 "woda": 1
 },
 "start": [
-"Palenica Białczańska",
+"Kuźnice",
 [
-20.10324,
-49.25521
+19.98094,
+49.27291
 ],
 "stop"
 ],
-"km": 21.0,
-"up": 1360,
+"km": 20.8,
+"up": 1366,
 "max": 2097,
 "h": 7.4,
-"znak": 0.992,
-"asfalt": 0.008,
+"znak": 0.961,
+"asfalt": 0.011,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
-"widocz": null,
-"przep45": 36,
+"widocz": 1,
+"przep45": 40,
 "przep_max": 33,
 "las": {
-"las": 0.51,
-"skala": 0.08,
+"las": 0.5,
+"skala": 0.09,
 "lod": 0.0,
-"trawa": 0.41
+"trawa": 0.4
 },
-"wody_po": [],
-"schr_po": [],
+"wody_po": [
+"Czerwony Staw"
+],
+"schr_po": [
+"Murowaniec"
+],
 "q": "Q11750039",
 "jez": 2,
 "wysw": 5554,
@@ -2044,7 +2086,11 @@
 "lod": 0.0,
 "trawa": 0.66
 },
-"jezioro": null,
+"jezioro": [
+583,
+"Zadni Staw Gąsienicowy",
+0.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -2056,32 +2102,35 @@
 "widok": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 20.0,
-"up": 1008,
+"km": 16.9,
+"up": 1113,
 "max": 2035,
-"h": 6.6,
-"znak": 0.991,
-"asfalt": 0.009,
+"h": 6.2,
+"znak": 0.952,
+"asfalt": 0.014,
 "ubz_m": 0,
 "sac": 3,
 "sac_znane": 1.0,
-"widocz": 1,
+"widocz": null,
 "przep45": 0,
-"przep_max": 39,
+"przep_max": 40,
 "las": {
-"las": 0.52,
-"skala": 0.04,
+"las": 0.4,
+"skala": 0.05,
 "lod": 0.0,
-"trawa": 0.43
+"trawa": 0.53
 },
-"wody_po": [],
+"wody_po": [
+"Kurtkowiec",
+"Zielony Staw Gąsienicowy"
+],
 "schr_po": [
 "Murowaniec"
 ],
@@ -2239,6 +2288,7 @@
 "wody_po": [
 "?",
 "Czarnostawiańska Siklawa",
+"Małe Morskie Oko",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
 "Wyżni Wodogrzmot"
@@ -2293,30 +2343,30 @@
 "schron": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 12.9,
-"up": 473,
-"max": 1498,
-"h": 3.8,
-"znak": 0.987,
-"asfalt": 0.013,
+"km": 10.2,
+"up": 606,
+"max": 1560,
+"h": 3.5,
+"znak": 0.921,
+"asfalt": 0.023,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 13,
+"przep_max": 28,
 "las": {
-"las": 0.89,
+"las": 0.8,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.11
+"trawa": 0.16
 },
 "wody_po": [],
 "schr_po": [
@@ -2353,7 +2403,11 @@
 "lod": 0.0,
 "trawa": 0.25
 },
-"jezioro": null,
+"jezioro": [
+26,
+"Czarny Staw Gąsienicowy",
+31.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -2365,32 +2419,34 @@
 "woda": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 17.5,
-"up": 597,
+"km": 14.5,
+"up": 702,
 "max": 1627,
-"h": 5.0,
-"znak": 0.99,
-"asfalt": 0.01,
+"h": 4.6,
+"znak": 0.944,
+"asfalt": 0.016,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
-"widocz": 1,
+"widocz": null,
 "przep45": 0,
-"przep_max": 30,
+"przep_max": 31,
 "las": {
-"las": 0.86,
+"las": 0.8,
 "skala": 0.01,
 "lod": 0.0,
-"trawa": 0.09
+"trawa": 0.13
 },
-"wody_po": [],
+"wody_po": [
+"Czarny Staw Gąsienicowy"
+],
 "schr_po": [
 "Murowaniec"
 ],
@@ -2425,7 +2481,11 @@
 "lod": 0.0,
 "trawa": 0.43
 },
-"jezioro": null,
+"jezioro": [
+4,
+"Zielony Staw Gąsienicowy",
+5.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -2438,32 +2498,35 @@
 "cisza": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 17.3,
-"up": 646,
+"km": 14.2,
+"up": 757,
 "max": 1674,
-"h": 5.1,
-"znak": 0.99,
-"asfalt": 0.01,
+"h": 4.7,
+"znak": 0.943,
+"asfalt": 0.017,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
-"widocz": 1,
+"widocz": null,
 "przep45": 0,
-"przep_max": 15,
+"przep_max": 27,
 "las": {
-"las": 0.73,
+"las": 0.58,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.27
+"trawa": 0.39
 },
-"wody_po": [],
+"wody_po": [
+"Kurtkowiec",
+"Zielony Staw Gąsienicowy"
+],
 "schr_po": [
 "Murowaniec"
 ],
@@ -2498,7 +2561,11 @@
 "lod": 0.0,
 "trawa": 0.58
 },
-"jezioro": null,
+"jezioro": [
+357,
+"Czarny Staw pod Rysami",
+27.7
+],
 "wodospad": [
 352,
 "Czarnostawiańska Siklawa"
@@ -2542,6 +2609,7 @@
 "wody_po": [
 "?",
 "Czarnostawiańska Siklawa",
+"Małe Morskie Oko",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
 "Wyżni Wodogrzmot"
@@ -2581,7 +2649,11 @@
 "lod": 0.0,
 "trawa": 0.75
 },
-"jezioro": null,
+"jezioro": [
+439,
+"Czarny Staw Polski",
+18.6
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -2658,7 +2730,11 @@
 "lod": 0.0,
 "trawa": 0.22
 },
-"jezioro": null,
+"jezioro": [
+434,
+"Przedni Staw Polski",
+13.6
+],
 "wodospad": [
 0,
 "Siklawa"
@@ -2760,30 +2836,30 @@
 "schron": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 12.9,
-"up": 473,
-"max": 1498,
-"h": 3.7,
-"znak": 0.987,
-"asfalt": 0.013,
+"km": 10.2,
+"up": 612,
+"max": 1560,
+"h": 3.3,
+"znak": 0.921,
+"asfalt": 0.023,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 13,
+"przep_max": 28,
 "las": {
-"las": 0.9,
+"las": 0.8,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.1
+"trawa": 0.16
 },
 "wody_po": [],
 "schr_po": [
@@ -2832,30 +2908,30 @@
 "tlum": 1
 },
 "start": [
-"1 - Kolejka \"Rakoń\"",
+"2 - Kolejka \"Rakoń\"",
 [
-19.84092,
-49.28217
+19.81573,
+49.25972
 ],
 "stop"
 ],
-"km": 9.5,
-"up": 131,
+"km": 2.8,
+"up": 58,
 "max": 1051,
-"h": 2.3,
-"znak": 0.799,
-"asfalt": 0.727,
+"h": 0.7,
+"znak": 0.993,
+"asfalt": 0.072,
 "ubz_m": 0,
 "sac": null,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 11,
+"przep_max": 12,
 "las": {
-"las": 0.52,
+"las": 0.32,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.47
+"trawa": 0.58
 },
 "wody_po": [],
 "schr_po": [],
@@ -3057,30 +3133,30 @@
 "schron": 1
 },
 "start": [
-"Murowanica",
+"Kuźnice",
 [
-19.97982,
-49.27901
+19.98094,
+49.27291
 ],
 "stop"
 ],
-"km": 12.8,
-"up": 885,
+"km": 12.1,
+"up": 848,
 "max": 1830,
-"h": 4.3,
-"znak": 0.914,
-"asfalt": 0.058,
-"ubz_m": 128,
+"h": 4.1,
+"znak": 0.967,
+"asfalt": 0.005,
+"ubz_m": 121,
 "sac": 3,
 "sac_znane": 1.0,
 "widocz": 1,
-"przep45": 267,
-"przep_max": 44,
+"przep45": 259,
+"przep_max": 46,
 "las": {
-"las": 0.62,
-"skala": 0.0,
+"las": 0.63,
+"skala": 0.01,
 "lod": 0.0,
-"trawa": 0.37
+"trawa": 0.35
 },
 "wody_po": [],
 "schr_po": [
@@ -3212,33 +3288,34 @@
 "lanc": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 22.1,
-"up": 1191,
+"km": 20.7,
+"up": 1265,
 "max": 2164,
-"h": 6.9,
-"znak": 0.992,
-"asfalt": 0.134,
-"ubz_m": 154,
+"h": 6.7,
+"znak": 0.976,
+"asfalt": 0.144,
+"ubz_m": 166,
 "sac": 5,
-"sac_znane": 0.998,
+"sac_znane": 0.997,
 "widocz": 1,
-"przep45": 138,
+"przep45": 134,
 "przep_max": 37,
 "las": {
-"las": 0.56,
-"skala": 0.1,
+"las": 0.54,
+"skala": 0.11,
 "lod": 0.0,
-"trawa": 0.32
+"trawa": 0.34
 },
 "wody_po": [
 "?",
+"Czarny Staw Gąsienicowy",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
 "Siklawa",
@@ -3316,7 +3393,9 @@
 "lod": 0.0,
 "trawa": 0.33
 },
-"wody_po": [],
+"wody_po": [
+"Smreczyński Staw"
+],
 "schr_po": [
 "Schronisko PTTK na Hali Ornak"
 ],
@@ -3364,19 +3443,19 @@
 "droga": 3984,
 "txt": {},
 "start": [
-"1 - Kolejka \"Rakoń\"",
+"2 - Kolejka \"Rakoń\"",
 [
-19.84092,
-49.28217
+19.81573,
+49.25972
 ],
 "stop"
 ],
-"km": 18.1,
-"up": 973,
+"km": 14.7,
+"up": 900,
 "max": 1857,
-"h": 5.6,
-"znak": 0.946,
-"asfalt": 0.39,
+"h": 4.8,
+"znak": 0.997,
+"asfalt": 0.251,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 0.998,
@@ -3384,12 +3463,14 @@
 "przep45": 0,
 "przep_max": 34,
 "las": {
-"las": 0.68,
+"las": 0.7,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.3
+"trawa": 0.29
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Schronisko PTTK na Polanie Chochołowskiej",
 "Ťatliakova chata"
@@ -3518,30 +3599,30 @@
 "tlum": 1
 },
 "start": [
-"Murowanica",
+"Kuźnice",
 [
-19.97982,
-49.27901
+19.98094,
+49.27291
 ],
 "stop"
 ],
-"km": 9.1,
-"up": 387,
+"km": 7.7,
+"up": 350,
 "max": 1349,
-"h": 2.8,
-"znak": 0.758,
-"asfalt": 0.164,
+"h": 2.4,
+"znak": 0.895,
+"asfalt": 0.014,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 29,
+"przep_max": 30,
 "las": {
-"las": 0.76,
+"las": 0.79,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.19
+"trawa": 0.14
 },
 "wody_po": [],
 "schr_po": [
@@ -3716,7 +3797,11 @@
 "lod": 0.0,
 "trawa": 0.09
 },
-"jezioro": null,
+"jezioro": [
+3,
+"Smreczyński Staw",
+1.0
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -3756,7 +3841,9 @@
 "lod": 0.0,
 "trawa": 0.34
 },
-"wody_po": [],
+"wody_po": [
+"Smreczyński Staw"
+],
 "schr_po": [
 "Schronisko PTTK na Hali Ornak"
 ],
@@ -4165,35 +4252,33 @@
 "lanc": 1
 },
 "start": [
-"?",
+"2 - Kolejka \"Rakoń\"",
 [
-19.79045,
-49.13356
+19.81573,
+49.25972
 ],
-"park"
+"stop"
 ],
-"km": 20.3,
-"up": 1249,
-"max": 2134,
-"h": 7.3,
-"znak": 0.975,
-"asfalt": 0.015,
+"km": 15.5,
+"up": 1229,
+"max": 2130,
+"h": 6.3,
+"znak": 0.999,
+"asfalt": 0.013,
 "ubz_m": 0,
 "sac": 3,
-"sac_znane": 0.871,
-"widocz": 2,
-"przep45": 263,
-"przep_max": 49,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
 "las": {
-"las": 0.41,
-"skala": 0.0,
+"las": 0.37,
+"skala": 0.01,
 "lod": 0.0,
-"trawa": 0.58
+"trawa": 0.61
 },
 "wody_po": [],
-"schr_po": [
-"Koliba pod Klinom"
-],
+"schr_po": [],
 "q": "Q3544114",
 "jez": 11,
 "wysw": 17262,
@@ -4237,34 +4322,32 @@
 "gran": 1
 },
 "start": [
-"?",
+"2 - Kolejka \"Rakoń\"",
 [
-19.90323,
-49.14278
+19.81573,
+49.25972
 ],
-"park"
+"stop"
 ],
-"km": 19.2,
-"up": 1168,
-"max": 2092,
-"h": 6.9,
-"znak": 0.994,
-"asfalt": 0.035,
+"km": 17.8,
+"up": 1214,
+"max": 2093,
+"h": 6.6,
+"znak": 0.999,
+"asfalt": 0.011,
 "ubz_m": 0,
 "sac": 3,
-"sac_znane": 0.852,
-"widocz": 1,
+"sac_znane": 0.983,
+"widocz": null,
 "przep45": 0,
-"przep_max": 31,
+"przep_max": 40,
 "las": {
-"las": 0.36,
+"las": 0.24,
 "skala": 0.01,
 "lod": 0.0,
-"trawa": 0.63
+"trawa": 0.74
 },
-"wody_po": [
-"?"
-],
+"wody_po": [],
 "schr_po": [],
 "q": "Q9183560",
 "jez": 6,
@@ -4335,9 +4418,11 @@
 "trawa": 0.21
 },
 "wody_po": [
+"Małe Morskie Oko",
 "Niżni Wodogrzmot",
 "Pośredni Wodogrzmot",
-"Wyżni Wodogrzmot"
+"Wyżni Wodogrzmot",
+"Wyżnie Mnichowe Stawki"
 ],
 "schr_po": [
 "Schronisko PTTK Morskie Oko",
@@ -4388,35 +4473,33 @@
 "kolej": 1
 },
 "start": [
-"?",
+"Kuźnice",
 [
-20.03424,
-49.28709
+19.98094,
+49.27291
 ],
-"park"
+"stop"
 ],
-"km": 18.7,
-"up": 949,
+"km": 14.9,
+"up": 1011,
 "max": 1974,
-"h": 6.2,
-"znak": 0.991,
-"asfalt": 0.009,
+"h": 5.6,
+"znak": 0.919,
+"asfalt": 0.007,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 1.0,
-"widocz": 1,
+"sac_znane": 0.974,
+"widocz": null,
 "przep45": 0,
-"przep_max": 21,
+"przep_max": 30,
 "las": {
-"las": 0.72,
-"skala": 0.03,
+"las": 0.59,
+"skala": 0.02,
 "lod": 0.0,
-"trawa": 0.26
+"trawa": 0.35
 },
 "wody_po": [],
-"schr_po": [
-"Murowaniec"
-],
+"schr_po": [],
 "q": "Q9169549",
 "jez": 6,
 "wysw": 7635,
@@ -4460,35 +4543,33 @@
 "gran": 1
 },
 "start": [
-"?",
+"2 - Kolejka \"Rakoń\"",
 [
-19.79045,
-49.13356
+19.81573,
+49.25972
 ],
-"park"
+"stop"
 ],
-"km": 18.8,
-"up": 1100,
-"max": 1983,
-"h": 6.6,
-"znak": 1.0,
-"asfalt": 0.016,
+"km": 13.1,
+"up": 1027,
+"max": 1982,
+"h": 5.3,
+"znak": 0.998,
+"asfalt": 0.015,
 "ubz_m": 0,
-"sac": 3,
-"sac_znane": 0.861,
+"sac": 2,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 28,
+"przep_max": 33,
 "las": {
-"las": 0.49,
+"las": 0.46,
 "skala": 0.01,
 "lod": 0.0,
-"trawa": 0.5
+"trawa": 0.51
 },
 "wody_po": [],
-"schr_po": [
-"Koliba pod Klinom"
-],
+"schr_po": [],
 "q": "Q11744818",
 "jez": 5,
 "wysw": 5533,
@@ -4608,19 +4689,19 @@
 "trudne": 1
 },
 "start": [
-"1 - Kolejka \"Rakoń\"",
+"2 - Kolejka \"Rakoń\"",
 [
-19.84092,
-49.28217
+19.81573,
+49.25972
 ],
 "stop"
 ],
-"km": 16.5,
-"up": 846,
+"km": 9.8,
+"up": 772,
 "max": 1722,
-"h": 5.5,
-"znak": 0.885,
-"asfalt": 0.417,
+"h": 4.0,
+"znak": 0.998,
+"asfalt": 0.02,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
@@ -4628,10 +4709,10 @@
 "przep45": 0,
 "przep_max": 32,
 "las": {
-"las": 0.65,
+"las": 0.67,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.35
+"trawa": 0.3
 },
 "wody_po": [],
 "schr_po": [],
@@ -4666,7 +4747,11 @@
 "lod": 0.0,
 "trawa": 0.03
 },
-"jezioro": null,
+"jezioro": [
+25,
+"Popradské pleso",
+10.9
+],
 "wodospad": null,
 "schronisko": [
 196,
@@ -4709,7 +4794,8 @@
 "trawa": 0.21
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Popradské pleso"
 ],
 "schr_po": [],
 "q": "Q265976",
@@ -4779,7 +4865,8 @@
 "trawa": 0.33
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Veľké Žabie pleso Mengusovské"
 ],
 "schr_po": [
 "Chata pod Rysmi"
@@ -4958,7 +5045,11 @@
 "lod": 0.0,
 "trawa": 0.31
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Veľké Hincovo pleso",
+39.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5030,7 +5121,11 @@
 "lod": 0.0,
 "trawa": 0.14
 },
-"jezioro": null,
+"jezioro": [
+381,
+"Popradské pleso",
+10.9
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5066,7 +5161,8 @@
 "trawa": 0.17
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Popradské pleso"
 ],
 "schr_po": [],
 "q": null,
@@ -5098,7 +5194,11 @@
 "lod": 0.0,
 "trawa": 0.06
 },
-"jezioro": null,
+"jezioro": [
+318,
+"Nové Štrbské pleso",
+3.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5242,7 +5342,11 @@
 "lod": 0.0,
 "trawa": 0.14
 },
-"jezioro": null,
+"jezioro": [
+418,
+"Vyšné Wahlenbergovo pleso",
+9.3
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5254,32 +5358,34 @@
 "lanc": 1
 },
 "start": [
-"?",
+"Štrba, Štrbské Pleso, hotel FIS",
 [
-20.06367,
-49.12388
+20.06136,
+49.1277
 ],
-"park"
+"stop"
 ],
-"km": 13.7,
-"up": 952,
+"km": 12.9,
+"up": 940,
 "max": 2299,
-"h": 5.3,
-"znak": 1.0,
-"asfalt": 0.095,
-"ubz_m": 69,
+"h": 5.1,
+"znak": 0.997,
+"asfalt": 0.035,
+"ubz_m": 71,
 "sac": 3,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
 "przep_max": 32,
 "las": {
-"las": 0.36,
-"skala": 0.34,
+"las": 0.34,
+"skala": 0.37,
 "lod": 0.0,
-"trawa": 0.27
+"trawa": 0.25
 },
 "wody_po": [
+"Capie pleso",
+"Pleso nad Skokom",
 "Vodopád Skok"
 ],
 "schr_po": [],
@@ -5314,7 +5420,11 @@
 "lod": 0.0,
 "trawa": 0.58
 },
-"jezioro": null,
+"jezioro": [
+202,
+"Pleso nad Skokom",
+1.1
+],
 "wodospad": [
 0,
 "Vodopád Skok"
@@ -5329,30 +5439,30 @@
 "woda": 1
 },
 "start": [
-"?",
+"Štrba, Štrbské Pleso, hotel FIS",
 [
-20.06367,
-49.12388
+20.06136,
+49.1277
 ],
-"park"
+"stop"
 ],
-"km": 8.3,
-"up": 427,
+"km": 7.5,
+"up": 414,
 "max": 1782,
-"h": 2.8,
-"znak": 1.0,
-"asfalt": 0.157,
-"ubz_m": 12,
+"h": 2.6,
+"znak": 0.995,
+"asfalt": 0.06,
+"ubz_m": 11,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
 "przep_max": 26,
 "las": {
-"las": 0.66,
+"las": 0.64,
 "skala": 0.03,
 "lod": 0.0,
-"trawa": 0.25
+"trawa": 0.27
 },
 "wody_po": [
 "Vodopád Skok"
@@ -5428,7 +5538,8 @@
 "trawa": 0.32
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Popradské pleso"
 ],
 "schr_po": [],
 "q": "Q1226783",
@@ -5462,7 +5573,11 @@
 "lod": 0.0,
 "trawa": 0.4
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Veľké Žabie pleso Mengusovské",
+4.6
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5500,7 +5615,8 @@
 "trawa": 0.38
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Veľké Žabie pleso Mengusovské"
 ],
 "schr_po": [],
 "q": "Q3566620",
@@ -5575,7 +5691,8 @@
 "trawa": 0.39
 },
 "wody_po": [
-"Poprad"
+"Poprad",
+"Veľké Žabie pleso Mengusovské"
 ],
 "schr_po": [
 "Chata pod Rysmi"
@@ -5689,7 +5806,11 @@
 "lod": 0.0,
 "trawa": 0.52
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Jamské pleso",
+1.2
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -5728,7 +5849,9 @@
 "lod": 0.0,
 "trawa": 0.69
 },
-"wody_po": [],
+"wody_po": [
+"Jamské pleso"
+],
 "schr_po": [],
 "q": "Q11716858",
 "jez": 4,
@@ -5902,7 +6025,11 @@
 "lod": 0.0,
 "trawa": 0.28
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Nižné Temnosmrečinské pleso",
+21.5
+],
 "wodospad": [
 214,
 "?"
@@ -5944,6 +6071,7 @@
 },
 "wody_po": [
 "Medvedí kúpeľ",
+"Nižné Temnosmrečinské pleso",
 "Vajanského vodopád"
 ],
 "schr_po": [],
@@ -6051,7 +6179,11 @@
 "lod": 0.0,
 "trawa": 0.72
 },
-"jezioro": null,
+"jezioro": [
+558,
+"Zadni Staw Polski",
+10.7
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -6169,7 +6301,11 @@
 "lod": 0.0,
 "trawa": 0.34
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Skalnaté pleso",
+2.2
+],
 "wodospad": null,
 "schronisko": [
 280,
@@ -6182,34 +6318,42 @@
 "droga": 3557,
 "txt": {},
 "start": [
-"?",
+"Hrebienok",
 [
-20.28242,
-49.16989
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 11.0,
-"up": 856,
+"km": 12.0,
+"up": 548,
 "max": 1757,
-"h": 4.5,
-"znak": 0.974,
-"asfalt": 0.245,
+"h": 3.7,
+"znak": 0.978,
+"asfalt": 0.016,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.794,
+"sac_znane": 0.996,
 "widocz": null,
 "przep45": 0,
-"przep_max": 24,
+"przep_max": 42,
 "las": {
-"las": 0.49,
-"skala": 0.01,
+"las": 0.69,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.41
+"trawa": 0.27
 },
-"wody_po": [],
+"wody_po": [
+"?",
+"Obrovský vodopád",
+"Skalnaté pleso",
+"Ľad v Slnečnej zákrute"
+],
 "schr_po": [
-"Skalnatá chata"
+"Bilíkova chata",
+"Rainerova chata",
+"Skalnatá chata",
+"Zamkovského chata"
 ],
 "q": "Q579576",
 "jez": 9,
@@ -6242,7 +6386,11 @@
 "lod": 0.02,
 "trawa": 0.45
 },
-"jezioro": null,
+"jezioro": [
+168,
+"Prostredné Spišské pleso",
+3.7
+],
 "wodospad": null,
 "schronisko": [
 0,
@@ -6258,34 +6406,36 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 17.1,
-"up": 1107,
+"km": 13.1,
+"up": 813,
 "max": 2001,
-"h": 6.2,
-"znak": 0.996,
-"asfalt": 0.03,
-"ubz_m": 9,
+"h": 4.6,
+"znak": 0.99,
+"asfalt": 0.015,
+"ubz_m": 13,
 "sac": 2,
-"sac_znane": 0.876,
+"sac_znane": 0.994,
 "widocz": null,
 "przep45": 0,
-"przep_max": 41,
+"przep_max": 42,
 "las": {
-"las": 0.5,
-"skala": 0.16,
+"las": 0.46,
+"skala": 0.17,
 "lod": 0.0,
-"trawa": 0.33
+"trawa": 0.36
 },
 "wody_po": [
 "?",
+"Nižné Spišské pleso",
 "Obrovský vodopád",
+"Prostredné Spišské pleso",
 "Ľad v Slnečnej zákrute"
 ],
 "schr_po": [
@@ -6344,30 +6494,30 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 10.1,
-"up": 531,
+"km": 6.1,
+"up": 251,
 "max": 1476,
-"h": 3.3,
-"znak": 0.993,
-"asfalt": 0.051,
+"h": 1.8,
+"znak": 0.979,
+"asfalt": 0.031,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.799,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
 "przep_max": 42,
 "las": {
-"las": 0.62,
+"las": 0.6,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.34
+"trawa": 0.38
 },
 "wody_po": [
 "?",
@@ -6410,7 +6560,11 @@
 "lod": 0.0,
 "trawa": 0.14
 },
-"jezioro": null,
+"jezioro": [
+5,
+"Zelené pleso",
+2.6
+],
 "wodospad": null,
 "schronisko": [
 92,
@@ -6450,7 +6604,9 @@
 "lod": 0.0,
 "trawa": 0.11
 },
-"wody_po": [],
+"wody_po": [
+"Zelené pleso"
+],
 "schr_po": [
 "Chata pri Zelenom plese"
 ],
@@ -6502,30 +6658,30 @@
 "kolej": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 4.4,
-"up": 239,
+"km": 0.4,
+"up": 0,
 "max": 1274,
-"h": 1.5,
-"znak": 0.985,
-"asfalt": 0.087,
+"h": 0.1,
+"znak": 0.673,
+"asfalt": 0.162,
 "ubz_m": 0,
-"sac": 1,
-"sac_znane": 0.537,
+"sac": null,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
 "przep_max": 16,
 "las": {
-"las": 0.65,
+"las": 0.67,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.25
+"trawa": 0.11
 },
 "wody_po": [],
 "schr_po": [
@@ -6576,30 +6732,30 @@
 "trudne": 1
 },
 "start": [
-"Starý Smokovec",
+"Hrebienok",
 [
-20.22043,
-49.14156
+20.2246,
+49.1581
 ],
 "stop"
 ],
-"km": 14.1,
-"up": 1405,
+"km": 12.2,
+"up": 1205,
 "max": 2421,
-"h": 6.6,
-"znak": 0.993,
-"asfalt": 0.018,
+"h": 5.6,
+"znak": 0.979,
+"asfalt": 0.022,
 "ubz_m": 0,
 "sac": 3,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 37,
+"przep_max": 38,
 "las": {
-"las": 0.44,
-"skala": 0.3,
+"las": 0.36,
+"skala": 0.34,
 "lod": 0.0,
-"trawa": 0.22
+"trawa": 0.28
 },
 "wody_po": [],
 "schr_po": [],
@@ -6652,30 +6808,30 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 6.7,
-"up": 367,
+"km": 2.7,
+"up": 102,
 "max": 1333,
-"h": 2.2,
-"znak": 0.966,
-"asfalt": 0.077,
+"h": 0.8,
+"znak": 0.893,
+"asfalt": 0.071,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.672,
+"sac_znane": 0.941,
 "widocz": null,
 "przep45": 0,
-"przep_max": 42,
+"przep_max": 43,
 "las": {
-"las": 0.62,
+"las": 0.59,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.31
+"trawa": 0.36
 },
 "wody_po": [],
 "schr_po": [
@@ -6751,7 +6907,9 @@
 "lod": 0.0,
 "trawa": 0.12
 },
-"wody_po": [],
+"wody_po": [
+"Zelené pleso"
+],
 "schr_po": [
 "Chata pri Zelenom plese"
 ],
@@ -6800,34 +6958,42 @@
 "rodzina": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.28242,
-49.16989
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 16.2,
-"up": 1203,
+"km": 17.2,
+"up": 899,
 "max": 2003,
-"h": 6.3,
-"znak": 0.983,
-"asfalt": 0.17,
+"h": 5.6,
+"znak": 0.985,
+"asfalt": 0.014,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.86,
+"sac_znane": 0.997,
 "widocz": null,
 "przep45": 0,
-"przep_max": 35,
+"przep_max": 41,
 "las": {
-"las": 0.28,
-"skala": 0.26,
+"las": 0.45,
+"skala": 0.22,
 "lod": 0.0,
-"trawa": 0.4
+"trawa": 0.31
 },
-"wody_po": [],
+"wody_po": [
+"?",
+"Obrovský vodopád",
+"Skalnaté pleso",
+"Ľad v Slnečnej zákrute"
+],
 "schr_po": [
-"Skalnatá chata"
+"Bilíkova chata",
+"Rainerova chata",
+"Skalnatá chata",
+"Zamkovského chata"
 ],
 "q": "Q3068016",
 "jez": 7,
@@ -6860,7 +7026,11 @@
 "lod": 0.0,
 "trawa": 0.12
 },
-"jezioro": null,
+"jezioro": [
+1,
+"Veľké Biele pleso",
+1.7
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -6897,7 +7067,9 @@
 "lod": 0.0,
 "trawa": 0.1
 },
-"wody_po": [],
+"wody_po": [
+"Veľké Biele pleso"
+],
 "schr_po": [],
 "q": "Q9372916",
 "jez": 4,
@@ -6930,7 +7102,11 @@
 "lod": 0.0,
 "trawa": 0.25
 },
-"jezioro": null,
+"jezioro": [
+280,
+"Skalnaté pleso",
+2.2
+],
 "wodospad": null,
 "schronisko": [
 0,
@@ -6946,34 +7122,41 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.28242,
-49.16989
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 10.2,
-"up": 821,
+"km": 11.1,
+"up": 522,
 "max": 1725,
-"h": 4.3,
-"znak": 0.986,
-"asfalt": 0.265,
+"h": 3.5,
+"znak": 0.989,
+"asfalt": 0.017,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.781,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 23,
+"przep_max": 42,
 "las": {
-"las": 0.53,
-"skala": 0.01,
+"las": 0.74,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.41
+"trawa": 0.25
 },
-"wody_po": [],
+"wody_po": [
+"?",
+"Obrovský vodopád",
+"Ľad v Slnečnej zákrute"
+],
 "schr_po": [
-"Skalnatá chata"
+"Bilíkova chata",
+"Rainerova chata",
+"Skalnatá chata",
+"Zamkovského chata"
 ],
 "q": "Q751617",
 "jez": 5,
@@ -7024,30 +7207,30 @@
 "woda": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 7.8,
-"up": 392,
+"km": 3.8,
+"up": 118,
 "max": 1371,
-"h": 2.5,
-"znak": 0.992,
-"asfalt": 0.065,
+"h": 1.0,
+"znak": 0.967,
+"asfalt": 0.05,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.74,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
 "przep_max": 42,
 "las": {
-"las": 0.54,
+"las": 0.41,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.4
+"trawa": 0.55
 },
 "wody_po": [
 "?",
@@ -7124,6 +7307,8 @@
 "trawa": 0.37
 },
 "wody_po": [
+"Dlhé pleso",
+"Velické pleso",
 "Velický vodopád"
 ],
 "schr_po": [],
@@ -7158,7 +7343,11 @@
 "lod": 0.0,
 "trawa": 0.37
 },
-"jezioro": null,
+"jezioro": [
+529,
+"Zamrznute pleso",
+2.4
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7196,6 +7385,8 @@
 "trawa": 0.33
 },
 "wody_po": [
+"Dlhé pleso",
+"Velické pleso",
 "Velický vodopád"
 ],
 "schr_po": [],
@@ -7230,7 +7421,11 @@
 "lod": 0.0,
 "trawa": 0.14
 },
-"jezioro": null,
+"jezioro": [
+308,
+"Zamrznute pleso",
+2.4
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7268,6 +7463,8 @@
 "trawa": 0.36
 },
 "wody_po": [
+"Dlhé pleso",
+"Velické pleso",
 "Velický vodopád"
 ],
 "schr_po": [],
@@ -7302,7 +7499,11 @@
 "lod": 0.0,
 "trawa": 0.26
 },
-"jezioro": null,
+"jezioro": [
+487,
+"Zamrznute pleso",
+2.4
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7316,35 +7517,41 @@
 "trudne": 1
 },
 "start": [
-"Parkovisko Sliezsky dom",
+"Hrebienok",
 [
-20.1845,
-49.12566
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
 "km": 16.0,
-"up": 1314,
-"max": 2255,
-"h": 6.6,
-"znak": 1.0,
-"asfalt": 0.052,
-"ubz_m": 88,
-"sac": 5,
+"up": 1020,
+"max": 2259,
+"h": 5.9,
+"znak": 0.992,
+"asfalt": 0.012,
+"ubz_m": 32,
+"sac": 3,
 "sac_znane": 1.0,
-"widocz": null,
-"przep45": 88,
-"przep_max": 42,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 41,
 "las": {
-"las": 0.38,
-"skala": 0.29,
+"las": 0.53,
+"skala": 0.17,
 "lod": 0.0,
-"trawa": 0.32
+"trawa": 0.29
 },
 "wody_po": [
-"Velický vodopád"
+"Dlhé pleso",
+"Prostredné Zbojnícke pleso",
+"Sesterské pleso"
 ],
-"schr_po": [],
+"schr_po": [
+"Bilíkova chata",
+"Rainerova chata",
+"Zbojnícka chata"
+],
 "q": "Q723097",
 "jez": 5,
 "wysw": 3132,
@@ -7376,7 +7583,11 @@
 "lod": 0.0,
 "trawa": 0.14
 },
-"jezioro": null,
+"jezioro": [
+388,
+"Modré pleso",
+0.5
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7389,34 +7600,37 @@
 "trudne": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 20.4,
-"up": 1443,
+"km": 16.4,
+"up": 1148,
 "max": 2298,
-"h": 7.7,
-"znak": 0.997,
-"asfalt": 0.025,
-"ubz_m": 143,
+"h": 6.2,
+"znak": 0.992,
+"asfalt": 0.012,
+"ubz_m": 139,
 "sac": 4,
-"sac_znane": 0.881,
+"sac_znane": 0.976,
 "widocz": null,
 "przep45": 0,
-"przep_max": 41,
+"przep_max": 42,
 "las": {
-"las": 0.4,
-"skala": 0.29,
+"las": 0.35,
+"skala": 0.33,
 "lod": 0.0,
-"trawa": 0.3
+"trawa": 0.31
 },
 "wody_po": [
 "?",
+"Nižné Spišské pleso",
 "Obrovský vodopád",
+"Prostredné Spišské pleso",
+"Veľké Spišské pleso",
 "Ľad v Slnečnej zákrute"
 ],
 "schr_po": [
@@ -7456,7 +7670,11 @@
 "lod": 0.0,
 "trawa": 0.25
 },
-"jezioro": null,
+"jezioro": [
+313,
+"Modré pleso",
+0.5
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7466,33 +7684,46 @@
 "droga": 6279,
 "txt": {},
 "start": [
-"?",
+"Hrebienok",
 [
-20.14162,
-49.26364
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 21.8,
-"up": 1377,
-"max": 2356,
-"h": 8.0,
-"znak": 1.0,
-"asfalt": 0.177,
-"ubz_m": 0,
+"km": 16.8,
+"up": 1214,
+"max": 2363,
+"h": 6.4,
+"znak": 0.992,
+"asfalt": 0.011,
+"ubz_m": 260,
 "sac": 2,
-"sac_znane": 1.0,
-"widocz": 1,
-"przep45": 0,
-"przep_max": 35,
+"sac_znane": 0.977,
+"widocz": null,
+"przep45": 32,
+"przep_max": 42,
 "las": {
-"las": 0.39,
-"skala": 0.12,
+"las": 0.36,
+"skala": 0.31,
 "lod": 0.0,
-"trawa": 0.48
+"trawa": 0.33
 },
-"wody_po": [],
-"schr_po": [],
+"wody_po": [
+"?",
+"Modré pleso",
+"Nižné Spišské pleso",
+"Obrovský vodopád",
+"Prostredné Spišské pleso",
+"Veľké Spišské pleso",
+"Ľad v Slnečnej zákrute"
+],
+"schr_po": [
+"Bilíkova chata",
+"Rainerova chata",
+"Téryho chata",
+"Zamkovského chata"
+],
 "q": "Q220762",
 "jez": 6,
 "wysw": 7331,
@@ -7524,7 +7755,11 @@
 "lod": 0.0,
 "trawa": 0.28
 },
-"jezioro": null,
+"jezioro": [
+89,
+"Velické pleso",
+3.9
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7561,7 +7796,9 @@
 "lod": 0.0,
 "trawa": 0.13
 },
-"wody_po": [],
+"wody_po": [
+"Velické pleso"
+],
 "schr_po": [],
 "q": null,
 "zdj": 15
@@ -7592,7 +7829,11 @@
 "lod": 0.0,
 "trawa": 0.35
 },
-"jezioro": null,
+"jezioro": [
+1,
+"Velické pleso",
+3.9
+],
 "wodospad": [
 343,
 "Velický vodopád"
@@ -7632,7 +7873,9 @@
 "lod": 0.0,
 "trawa": 0.13
 },
-"wody_po": [],
+"wody_po": [
+"Velické pleso"
+],
 "schr_po": [],
 "q": "Q3490738",
 "jez": 7,
@@ -7665,7 +7908,11 @@
 "lod": 0.0,
 "trawa": 0.57
 },
-"jezioro": null,
+"jezioro": [
+343,
+"Velické pleso",
+3.9
+],
 "wodospad": [
 0,
 "Velický vodopád"
@@ -7706,6 +7953,7 @@
 "trawa": 0.24
 },
 "wody_po": [
+"Velické pleso",
 "Velický vodopád"
 ],
 "schr_po": [],
@@ -7738,7 +7986,11 @@
 "lod": 0.0,
 "trawa": 0.4
 },
-"jezioro": null,
+"jezioro": [
+0,
+"Dlhé pleso",
+1.6
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7776,6 +8028,8 @@
 "trawa": 0.41
 },
 "wody_po": [
+"Dlhé pleso",
+"Velické pleso",
 "Velický vodopád"
 ],
 "schr_po": [],
@@ -7810,7 +8064,11 @@
 "lod": 0.0,
 "trawa": 0.31
 },
-"jezioro": null,
+"jezioro": [
+1,
+"Batizovské pleso",
+5.1
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -7848,7 +8106,9 @@
 "lod": 0.0,
 "trawa": 0.12
 },
-"wody_po": [],
+"wody_po": [
+"Batizovské pleso"
+],
 "schr_po": [],
 "q": "Q539137",
 "jez": 7,
@@ -7881,7 +8141,11 @@
 "lod": 0.0,
 "trawa": 0.28
 },
-"jezioro": null,
+"jezioro": [
+100,
+"Sesterské pleso",
+0.5
+],
 "wodospad": null,
 "schronisko": [
 0,
@@ -7898,32 +8162,35 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 15.9,
-"up": 982,
+"km": 11.9,
+"up": 707,
 "max": 1960,
-"h": 5.7,
-"znak": 0.996,
-"asfalt": 0.032,
-"ubz_m": 16,
+"h": 4.2,
+"znak": 0.989,
+"asfalt": 0.016,
+"ubz_m": 12,
 "sac": 2,
-"sac_znane": 0.872,
+"sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
 "przep_max": 41,
 "las": {
-"las": 0.68,
+"las": 0.7,
 "skala": 0.07,
 "lod": 0.0,
 "trawa": 0.23
 },
-"wody_po": [],
+"wody_po": [
+"Dlhé pleso",
+"Sesterské pleso"
+],
 "schr_po": [
 "Bilíkova chata",
 "Rainerova chata",
@@ -7978,30 +8245,30 @@
 "schron": 1
 },
 "start": [
-"?",
+"Hrebienok",
 [
-20.22142,
-49.14151
+20.2246,
+49.1581
 ],
-"park"
+"stop"
 ],
-"km": 4.8,
-"up": 239,
+"km": 0.8,
+"up": 0,
 "max": 1274,
-"h": 1.6,
-"znak": 0.986,
-"asfalt": 0.161,
+"h": 0.2,
+"znak": 0.835,
+"asfalt": 0.578,
 "ubz_m": 0,
-"sac": 1,
-"sac_znane": 0.574,
+"sac": null,
+"sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 19,
+"przep_max": 26,
 "las": {
-"las": 0.67,
+"las": 0.75,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.24
+"trawa": 0.08
 },
 "wody_po": [],
 "schr_po": [
@@ -8399,7 +8666,11 @@
 "lod": 0.0,
 "trawa": 0.12
 },
-"jezioro": null,
+"jezioro": [
+400,
+"Veľké Roháčske pleso",
+2.8
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -8438,7 +8709,9 @@
 "lod": 0.0,
 "trawa": 0.06
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -8471,7 +8744,11 @@
 "lod": 0.0,
 "trawa": 0.89
 },
-"jezioro": null,
+"jezioro": [
+491,
+"Vyšné Jamnícke pleso",
+0.7
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -8509,7 +8786,9 @@
 "lod": 0.0,
 "trawa": 0.4
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -8582,7 +8861,9 @@
 "lod": 0.0,
 "trawa": 0.48
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -8617,7 +8898,11 @@
 "lod": 0.0,
 "trawa": 0.95
 },
-"jezioro": null,
+"jezioro": [
+565,
+"Vyšné Jamnícke pleso",
+0.7
+],
 "wodospad": null,
 "schronisko": null,
 "kolejka": [
@@ -8655,7 +8940,9 @@
 "lod": 0.0,
 "trawa": 0.35
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -8728,7 +9015,9 @@
 "lod": 0.0,
 "trawa": 0.5
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -9080,7 +9369,9 @@
 "lod": 0.0,
 "trawa": 0.46
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -9153,7 +9444,9 @@
 "lod": 0.0,
 "trawa": 0.43
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
@@ -9264,7 +9557,11 @@
 "lod": 0.0,
 "trawa": 0.05
 },
-"jezioro": null,
+"jezioro": [
+101,
+"Ťatliakovo jazero",
+0.5
+],
 "wodospad": null,
 "schronisko": [
 0,
@@ -9304,7 +9601,9 @@
 "lod": 0.0,
 "trawa": 0.1
 },
-"wody_po": [],
+"wody_po": [
+"Ťatliakovo jazero"
+],
 "schr_po": [
 "Ťatliakova chata"
 ],
