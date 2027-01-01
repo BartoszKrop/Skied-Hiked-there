@@ -243,7 +243,7 @@ def main():
     print("celów", len(C))
     T = Teren(13); T.load((box[0], box[1], box[2], box[3])); F = Teren(11); F.load((box[0] - .2, box[1] - .3, box[2] + .2, box[3] + .3))
     G, pos, H, ok = siec(box, T)
-    Z = ov(f'[out:json][timeout:280];(nwr["natural"~"^(peak|saddle)$"]["wikidata"]{bb};nwr["mountain_pass"]["wikidata"]{bb};nwr["waterway"="waterfall"]{bb};nwr["tourism"~"^(alpine_hut|wilderness_hut|viewpoint|attraction)$"]{bb};nwr["amenity"~"^(parking|restaurant)$"]{bb};nwr["highway"="bus_stop"]{bb};nwr["railway"~"^(station|halt|tram_stop)$"]{bb};nwr["aerialway"="station"]{bb};nwr["natural"="cave_entrance"]["wikidata"]{bb};nwr["place"="locality"]["wikidata"]{bb};nwr["natural"="valley"]["wikidata"]{bb};);out body center;') + [{**e, "center": {"lon": (e["bounds"]["minlon"] + e["bounds"]["maxlon"]) / 2, "lat": (e["bounds"]["minlat"] + e["bounds"]["maxlat"]) / 2}} for e in ov(f'[out:json][timeout:280];wr["natural"="water"]{bb};out body bb;') if "bounds" in e]
+    Z = ov(f'[out:json][timeout:280];(nwr["natural"~"^(peak|saddle)$"]["wikidata"]{bb};nwr["mountain_pass"]["wikidata"]{bb};nwr["waterway"="waterfall"]{bb};nwr["tourism"~"^(alpine_hut|wilderness_hut|viewpoint|attraction)$"]{bb};nwr["amenity"~"^(parking|restaurant)$"]{bb};nwr["highway"="bus_stop"]{bb};nwr["railway"~"^(station|halt|tram_stop)$"]{bb};nwr["aerialway"="station"]{bb};nwr["natural"="cave_entrance"]["wikidata"]{bb};nwr["place"="locality"]["wikidata"]{bb};nwr["natural"="valley"]["wikidata"]{bb};);out body center;') + [{**e, "center": {"lon": (e["bounds"]["minlon"] + e["bounds"]["maxlon"]) / 2, "lat": (e["bounds"]["minlat"] + e["bounds"]["maxlat"]) / 2}} for e in ov(f'[out:json][timeout:280];wr["natural"="water"]{bb};out geom;') if "bounds" in e]
     print("punktów OSM", len(Z))
     K = {k: [] for k in ("park", "stop", "woda", "wodosp", "schron", "vp", "kolej")}; W = []
     for e in Z:
@@ -257,20 +257,27 @@ def main():
             b = e.get("bounds")
             if t.get("water") in ("river", "stream", "canal", "wastewater", "basin", "reservoir_covered"): continue
             a = m((b["minlon"], b["minlat"]), (b["maxlon"], b["minlat"])) * m((b["minlon"], b["minlat"]), (b["minlon"], b["maxlat"])) / 1e4 if b else 0
-            if a >= 0.5: K["woda"].append(((n or "?", round(a, 1)), ll))
+            # odległość liczona do brzegu, nie do środka
+            if a >= 0.5: K["woda"] += [((n or "?", round(a, 1)), (g["lon"], g["lat"])) for r in [e.get("geometry") or [], *[x.get("geometry") or [] for x in e.get("members", [])]] for g in r if g]
         if t.get("tourism") in ("alpine_hut", "wilderness_hut"): K["schron"] += r
         if t.get("tourism") == "viewpoint": K["vp"] += r
         if t.get("aerialway") == "station": K["kolej"] += r
     print({k: len(v) for k, v in K.items()}, "z wikidata", len(W))
     BG = Blisko([(n, pos[n]) for n in G], 0.003); BR = Blisko([(n, pos[n]) for n in ok], 0.003); B = {k: Blisko(v) for k, v in K.items()}
     # starty: parking albo przystanek przy drodze dostępnej autem
-    S = {}
+    S, SK = {}, {}
+    KR = sorted({h["c"] for h in D["hubs"] if any(c["hub"] == h["id"] for c in C)}); kraj = {h["id"]: h["c"] for h in D["hubs"]}; BK = {}
+    for k in KR:  # start ma być w kraju ośrodka (Rysy z Zakopanego: od Palenicy, nie od Szczyrbskiego)
+        BK[k] = Blisko([(1, ((e.get("center") or e)["lon"], (e.get("center") or e)["lat"])) for e in ov(f'[out:json][timeout:280];area["ISO3166-1"="{k}"]["admin_level"="2"]->.a;(nwr["amenity"="parking"](area.a){bb};node["highway"="bus_stop"](area.a){bb};node["railway"~"^(station|halt|tram_stop)$"](area.a){bb};);out center;')], 0.003)
     for kind in ("park", "stop"):
         for n, ll in K[kind]:
             if kind == "park" and not BR.w(ll, 120): continue  # przystanek może stać przy drodze tylko dla autobusów (Kuźnice)
-            for d, g in BG.w(ll, 120)[:1]: S.setdefault(g, (kind, n, ll))
-    print("startów", len(S))
-    _, P0 = dijkstra(G, pos, H, S); D1, P1 = dijkstra(G, pos, H, S, rev=True)
+            for d, g in BG.w(ll, 120)[:1]: 
+                S.setdefault(g, (kind, n, ll))
+                for k in KR:
+                    if BK[k].w(ll, 15): SK.setdefault(k, {}).setdefault(g, (kind, n, ll))
+    print("startów", len(S), {k: len(v) for k, v in SK.items()})
+    DROGI = {k: (dijkstra(G, pos, H, v)[1], dijkstra(G, pos, H, v, rev=True)[1]) for k, v in [*SK.items(), (None, S)]}
     WC = Pokrycie()
     by = {(c["hub"], c["key"]): c for c in C}
     for c in C:
@@ -279,13 +286,16 @@ def main():
         c["szlak"] = bool(mk) and mk[0][0] <= 60
         c["wys"] = z_nazwy(c["n"]) or round(T.h(*ll)); c["gora"] = nagorowanie(T, ll); c["kier"], c["zasieg"] = widok(F, ll)
         c["las500"] = WC.udzial([ll] + [off(ll, r, a * math.pi / 8) for r in (120, 250, 375, 500) for a in range(16)])
-        w = B["woda"].w(ll, 600); c["jezioro"] = [round(w[0][0]), *w[0][1]] if w else None
+        w = B["woda"].w(ll, 600); w = max(w, key=lambda x: min(x[1][1], 20) / (60 + x[0])) if w else None; c["jezioro"] = [round(w[0]), *w[1]] if w else None
         x = B["wodosp"].w(ll, 400); c["wodospad"] = [round(x[0][0]), x[0][1]] if x else None
         x = B["schron"].w(ll, 400); c["schronisko"] = [round(x[0][0]), x[0][1]] if x else None
         x = B["kolej"].w(ll, 15000); c["kolejka"] = [round(x[0][0]), x[0][1]] if x else None
         x = BR.w(ll, 15000); c["droga"] = round(x[0][0]) if x else None
         c["txt"] = {k: 1 for k, v in TXT.items() if re.search(v, c["opis"] or "", re.I)}
         if g[1] is None: continue
+        kr = kraj[c["hub"]] if kraj[c["hub"]] in SK else None
+        if g[1] not in DROGI[kr][0] and g[1] not in SK.get(kr, {}): kr = None
+        P0, P1 = DROGI[kr]
         if c["rt"]:  # trasa przez kilka punktów i powrót do najbliższego startu
             stops = []
             for q in c["rt"]:
