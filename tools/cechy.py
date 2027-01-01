@@ -243,7 +243,7 @@ def main():
     print("celów", len(C))
     T = Teren(13); T.load((box[0], box[1], box[2], box[3])); F = Teren(11); F.load((box[0] - .2, box[1] - .3, box[2] + .2, box[3] + .3))
     G, pos, H, ok = siec(box, T)
-    Z = ov(f'[out:json][timeout:280];(nwr["natural"~"^(peak|saddle)$"]["wikidata"]{bb};nwr["mountain_pass"]["wikidata"]{bb};nwr["natural"="water"]{bb};nwr["waterway"="waterfall"]{bb};nwr["tourism"~"^(alpine_hut|wilderness_hut|viewpoint|attraction)$"]{bb};nwr["amenity"~"^(parking|restaurant)$"]{bb};nwr["highway"="bus_stop"]{bb};nwr["railway"~"^(station|halt|tram_stop)$"]{bb};nwr["aerialway"="station"]{bb};nwr["natural"="cave_entrance"]["wikidata"]{bb};nwr["place"="locality"]["wikidata"]{bb};nwr["natural"="valley"]["wikidata"]{bb};);out body bb center;')
+    Z = ov(f'[out:json][timeout:280];(nwr["natural"~"^(peak|saddle)$"]["wikidata"]{bb};nwr["mountain_pass"]["wikidata"]{bb};nwr["waterway"="waterfall"]{bb};nwr["tourism"~"^(alpine_hut|wilderness_hut|viewpoint|attraction)$"]{bb};nwr["amenity"~"^(parking|restaurant)$"]{bb};nwr["highway"="bus_stop"]{bb};nwr["railway"~"^(station|halt|tram_stop)$"]{bb};nwr["aerialway"="station"]{bb};nwr["natural"="cave_entrance"]["wikidata"]{bb};nwr["place"="locality"]["wikidata"]{bb};nwr["natural"="valley"]["wikidata"]{bb};);out body center;') + [{**e, "center": {"lon": (e["bounds"]["minlon"] + e["bounds"]["maxlon"]) / 2, "lat": (e["bounds"]["minlat"] + e["bounds"]["maxlat"]) / 2}} for e in ov(f'[out:json][timeout:280];wr["natural"="water"]{bb};out body bb;') if "bounds" in e]
     print("punktów OSM", len(Z))
     K = {k: [] for k in ("park", "stop", "woda", "wodosp", "schron", "vp", "kolej")}; W = []
     for e in Z:
@@ -267,7 +267,7 @@ def main():
     S = {}
     for kind in ("park", "stop"):
         for n, ll in K[kind]:
-            if not BR.w(ll, 120): continue
+            if kind == "park" and not BR.w(ll, 120): continue  # przystanek może stać przy drodze tylko dla autobusów (Kuźnice)
             for d, g in BG.w(ll, 120)[:1]: S.setdefault(g, (kind, n, ll))
     print("startów", len(S))
     _, P0 = dijkstra(G, pos, H, S); D1, P1 = dijkstra(G, pos, H, S, rev=True)
