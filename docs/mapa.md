@@ -135,3 +135,4 @@ Filtry → Warstwy mapy (cztery obrazki, `layerThumbs`; `setView("z")`, `snowMod
 - `mlSoft`: przejście z daleka ↔ z bliska to nie podmiana stylu: warstwy nowego widoku dochodzą na tę samą mapę (kafelki zostają), stare znikają po narysowaniu nowych. 3D włącza się dopiero po przejściu (`mlDet.sw`), a przy oddalaniu najpierw wraca na płasko.
 - `mlVeil` (motyw, język, 3D): zdjęcie starej mapy przy podmianie stylu jedzie za kamerą (bez białej mapy przy dalszym przybliżaniu); szlaki i trasy wchodzą miękko (`zFade`).
 - Przed startem MapLibre klasyczna mapa SVG jest ukryta (`body.mlwait`, najwyżej 10 s).
+- **Łączniki** (`tools/szlaki_luki.py`, Actions `szlaki-luki.yml`, samo rusza po „Sieć szlaków”): gdzie szlak urywa się, bo kawałek prowadzi drogą spoza relacji, dokłada tę drogę z OSM (do 600 m) jako wiersz `[5, linia, "", -1]`. Dzięki temu układanie trasy przechodzi dalej.

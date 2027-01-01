@@ -1,0 +1,33 @@
+name: Łączniki szlaków (dziury w sieci)
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Sieć szlaków"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [tools/szlaki_luki.py]
+permissions:
+  contents: write
+concurrency:
+  group: szlaki-siec
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() { git add szlaki; git diff --cached --quiet || { git commit -qm "$1"; git pull --rebase -q; git push -q; }; }
+          python -u tools/szlaki_luki.py 7.5 46.4 8.6 47.1
+          save "Łączniki szlaków: okolice Grindelwaldu"
+          python -u tools/szlaki_luki.py
+          save "Łączniki szlaków: cała sieć (OSM)"
