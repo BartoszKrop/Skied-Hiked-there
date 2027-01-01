@@ -339,19 +339,10 @@ function openQuickVisit(pre, st0) {
     toast("Dodano: " + sel.n);
   };
 }
-/* szybki wydatek: kategoria wypełnia „Co”, stuknięcie w walutę przełącza, a wiersz „Płacisz Ty, na N osób” mówi, co jest w rozwinięciu */
+/* szybki wydatek: kategoria wypełnia „Co”, waluta to lista do wyboru (najpierw waluta wyjazdu i już użyte), a wiersz „Płacisz Ty, na N osób” mówi, co jest w rozwinięciu */
 function qcWire(root, t, shared, me) {
-  const inp = $("qccu"),
-    btn = $("qccub"),
-    all = inp.dataset.all.split(",").filter(Boolean),
-    cur = () => (btn.textContent = CSYM[inp.value] || inp.value);
-  cur();
-  inp.addEventListener("change", cur);
-  btn.onclick = () => {
-    inp.value = all[(all.indexOf(inp.value) + 1) % all.length];
-    inp.dispatchEvent(new Event("change"));
-    $("qca").focus();
-  };
+  ddEnh($("qccu"));
+  $("qccu").nextElementSibling.firstChild.setAttribute("aria-label", tr("Waluta"));
   const w = $("qcw"),
     mark = () => root.querySelectorAll(".qccat").forEach(b => b.setAttribute("aria-pressed", tr(b.dataset.c) === w.value));
   root.querySelectorAll(".qccat").forEach(
@@ -418,10 +409,10 @@ function openQuickCost(st) {
       [ski ? "Karnet" : "Bilety", IC.tag],
       ["Zakupy", IC.cart]
     ],
-    all = allC(t);
+    all = [...new Set([cur, ...t.costs.map(c => cNorm(c.cu || cur)), ...allC(t)])].filter(k => allC(t).includes(k));
   /* najpierw kwota; kategorie pod nią; płacący i podział w jednym zdaniu, rozwijanym */
   ovBox().innerHTML = `<div class="card qcd ok-form" style="width:min(440px,94vw);max-height:90vh;overflow:auto"><h3>${st.shop ? "Ile kosztowało?" : "Dodaj wydatek"}</h3>
-    <div class="qcamt"><input id="qca" class="qcbig" inputmode="decimal" placeholder="0" aria-label="Kwota" value="${esc(st.a || "")}"><button type="button" id="qccub" class="qccub" aria-label="${esc(tr("Waluta"))}" ${all.length > 1 ? "" : "disabled"}></button><input type="hidden" id="qccu" data-all="${esc(all.join(","))}" value="${esc(cu0)}"></div>
+    <div class="qcamt"><input id="qca" class="qcbig" inputmode="decimal" placeholder="0" aria-label="Kwota" value="${esc(st.a || "")}"><select id="qccu" class="sel" aria-label="${esc(tr("Waluta"))}" data-all="${esc(all.join(","))}">${opts(all, k => `<option value="${esc(k)}" data-short="${esc(CSYM[k] || k)}" ${k === cu0 ? "selected" : ""}>${esc(CSYM[k] && CSYM[k] !== k ? k + " · " + CSYM[k] : k)}</option>`)}</select></div>
     <div class="small qcconv" id="qcconv"></div>
     <div class="qccats"${st.shop ? " hidden" : ""}>${chips.map(([c, ic]) => `<button type="button" class="qccat" data-c="${c}" aria-pressed="false">${ic}<span>${c}</span></button>`).join("")}</div>
     <input id="qcw" class="lin qcw" placeholder="Co (np. obiad)" aria-label="Co" maxlength="80" value="${esc(st.w || "")}">

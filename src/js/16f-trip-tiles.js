@@ -1,4 +1,4 @@
-/* === Plany → Wyjazdy: okładki wyjazdów (najbliższy duży, dalsze i zakończone małe), najbliższe wyjście === */
+/* === Plany → Wyjazdy: okładki wyjazdów (najbliższy duży, dalsze małe, zakończone w wąskich wierszach), najbliższe wyjście === */
 const lumHex = hex => {
   const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -26,7 +26,7 @@ function tripMark(x) {
   const cv = tripCover(x);
   return `<span class="plk${cv.d}" style="background:${cv.bg}">${cv.e}</span>`;
 }
-/* kind: "" duża okładka, "m" mała, "p" mała zakończona */
+/* kind: "" duża okładka, "m" mała, "p" wąski wiersz zakończonego */
 function tripTileHtml(x, kind) {
   const w = tripWhen(x),
     n = x.name || tr("Wyjazd"),
@@ -39,6 +39,8 @@ function tripTileHtml(x, kind) {
       : kind === "p"
         ? new Date(x.from + "T12:00:00").toLocaleDateString(LOC(), { month: "long", year: "numeric" })
         : tripSpan(x);
+  if (kind === "p")
+    return `<button type="button" class="tpc plt plr" data-id="${esc(x.id)}"><span class="tpca"></span><b>${esc(n)}</b><small>${esc(when)}</small></button>`;
   if (ppl.length > 1) pcAssign(ppl);
   const low = (kind || !w.t ? "" : `<span class="plw">${esc(w.t)}</span>`) + (tripIsNew(x) ? `<span class="pln">${tr("nowe")}</span>` : "") + tripMark(x);
   return `<button type="button" class="tpc plt${kind ? " plm" : ""}" data-id="${esc(x.id)}"><span class="tpca"></span><span class="tpct"><b${n.length > (kind ? 15 : 26) ? ' class="lg"' : ""}>${esc(n)}</b><small>${esc(when)}</small></span>${low ? `<span class="plx">${low}</span>` : ""}${
@@ -120,7 +122,7 @@ function tripListHtml() {
     show = plAll || past.length < 5 ? past : past.slice(0, 4);
   return `<div class="plv">${next.length ? tripTileHtml(next[0], "") : ""}${mzHtml(all)}<div class="plg">${rest.map(x => tripTileHtml(x, "m")).join("")}${next.length ? `<button type="button" class="pladd${rest.length % 2 ? "" : " w"}" id="tnew">${IC.plus}<span>Nowy wyjazd</span></button>` : ""}</div>${next.length ? "" : pusteHtml()}<div id="plout"></div>${
     past.length
-      ? `<h2 class="plh">Zakończone</h2><div class="plg">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
+      ? `<h2 class="plh">Zakończone</h2><div class="plrs">${show.map(x => tripTileHtml(x, "p")).join("")}</div>${show.length < past.length ? `<button type="button" class="plnk" id="plall">${tr("Pokaż wszystkie")} (${past.length})</button>` : ""}`
       : ""
   }</div>`;
 }
