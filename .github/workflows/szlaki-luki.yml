@@ -31,5 +31,9 @@ jobs:
           save "Łączniki szlaków: okolice Grindelwaldu"
       - run: |
           save() { git add szlaki; git diff --cached --quiet || { git commit -qm "$1"; git pull --rebase -q; git push -q; }; }
-          python -u tools/szlaki_luki.py
-          save "Łączniki szlaków: cała sieć (OSM)"
+          # pasami z zapisem po każdym: przerwany przebieg (limit 6 h) niczego nie traci, a następny pomija gotowe; koniec przed limitem
+          for b in "19 48.9 20.6 49.6" "5 43 7 49" "7 43 8 49" "8 43 9 49" "9 43 10 49" "10 43 11 49" "11 43 12 49" "12 43 13 49" "13 43 14.5 49" "14.5 43 17 49" "14 48.9 17 52" "17 48.9 25 52" ""; do
+            [ $SECONDS -gt 17000 ] && break
+            python -u tools/szlaki_luki.py $b || continue
+            save "Łączniki szlaków: $([ -n "$b" ] && echo "pas $b" || echo "cała sieć (OSM)")"
+          done

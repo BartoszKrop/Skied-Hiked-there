@@ -67,6 +67,6 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 - Podgląd wyglądu karty osoby bez konta: w Playwright ustaw `PC` na sztucznych danych (`PC.open=true; PC.u="x"; PC.mode="w"; PC.d={visits:{<id miejsca>:{s:"v",stays:[{y:2024,m:2,d:3,km:40,vm:60}],r:4}},hvisits:{}}; PC.cnt={followers:1,following:1,is_public:true}; pcBox().classList.add("on"); pcRender()`), potem jeden zrzut. Panel ustawień: `openAccount()` (po ~1 s).
 - Zrzut tylko, gdy zmienia się wygląd; jeden, wycięty. Publikacja: `tools/ship.sh`; sama dokumentacja: zwykły commit bez `ship.sh` (bez podbicia wersji i buildu).
 
-## Karty cech i podobieństwo (próba, aplikacja nie czyta)
+## Karty cech i podobieństwo („Podobne miejsca”)
 - `tools/cechy.py` (Actions `cechy.yml`, parametr: `tatry` albo id huba) → `tools/cechy/<region>.json`: droga od parkingu lub przystanku, trudność, łańcuchy, przepaście, widok, woda, las, popularność. Tylko cele ze współrzędnymi.
 - `tools/podobne.py tatry "Kościelec"`: najbardziej podobne cele; wagi w `OSIE`. Łączy pomiary z `tools/cechy/<region>-wiedza.json` (oceny AI: rodzaj miejsca, skała, łańcuchy, ekspozycja, spokój; `pomin` = tylko dla wspinaczy lub z przewodnikiem). Położenie się nie liczy. Wyniki: projekt, `rekomendacje-gust-koncepcja.md`.

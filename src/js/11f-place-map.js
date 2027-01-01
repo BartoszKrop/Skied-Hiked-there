@@ -1578,7 +1578,7 @@ function trvCard(r, i) {
       if (b) rtView(r, b.dataset.rtv);
     };
   sec[0].remove();
-  hb.prepend(...[nm, fx, late, o, gl, st, acts, note, when, sec[1], whoL, way, rts, wd].filter(Boolean));
+  hb.prepend(...[nm, fx, late, o, gl, st, acts, note, when, sec[1], whoL, way, rts, simSec(r, i), wd].filter(Boolean));
   ["trvh", "trvmapw", "trvnav", "trvoth"].forEach(c => q("." + c) && q("." + c).remove());
   sh.prepend(pb, top);
   phBody(sh, top, [

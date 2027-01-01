@@ -2871,4 +2871,11 @@
 "do":"up to",
 "Kolory na mapie":"Colours on the map",
 "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kropki na tym przycisku mówią, co jest teraz na mapie</b>, a po stuknięciu wybierzesz, co pokazać.":"Green marks places you've been to, yellow your plans, blue the ones you haven't visited yet. <b>The dots on this button tell you what the map is showing</b>; tap it to choose.",
-"Zapytaj AI":"Ask AI"}
+"Zapytaj AI":"Ask AI",
+"Podobne miejsca":"Similar places",
+"krótsza wycieczka":"shorter trip",
+"dłuższa wycieczka":"longer trip",
+"Dolina":"Valley",
+"Polana":"Meadow",
+"Schronisko":"Mountain hut",
+"Jaskinia":"Cave"}

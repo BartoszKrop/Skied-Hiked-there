@@ -1462,12 +1462,13 @@ const HDESC = window.HDESC_URL
 let TRV = null;
 function trvOpen(id, i) {
   const sh = $("sheet");
-  TRV = { id, i, back: TRV ? TRV.back : sh ? sh.scrollTop : 0, low: !!(TRV && TRV.low) };
+  TRV = { id, i, back: TRV ? TRV.back : sh ? sh.scrollTop : 0, low: !!(TRV && TRV.low), from: TRV && TRV.from };
   renderSheet();
   if (sh) sh.scrollTop = 0;
 }
 function trvClose() {
   if (M3BACK) return M3BACK(); // strona otwarta z karty w oknie 3D: z powrotem do tej samej karty
+  if (TRV && TRV.from) return simBack(TRV.from);
   const b = TRV ? TRV.back : 0;
   TRV = null;
   renderSheet();

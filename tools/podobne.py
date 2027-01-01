@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Podobieństwo celów letnich → osie 0–10 i najbliższe miejsca. Próba do koncepcji poleceń, aplikacja tego nie czyta.
+"""Podobieństwo celów letnich → osie 0–10 i najbliższe miejsca. Zapis dla aplikacji („Podobne miejsca” na stronie celu): python3 tools/podobne.py tatry --zapisz → src/podobne.json.
 Dane: tools/cechy/<region>.json (pomiary, cechy.py) + <region>-wiedza.json (oceny AI z wiedzy o miejscach: rodzaj celu, skała, łańcuchy, ekspozycja, spokój).
 Położenie celowo się nie liczy (decyzja właściciela). Użycie: python3 tools/podobne.py tatry "Kościelec"     (bez nazwy: tabela osi)"""
 import json, math, sys
@@ -53,8 +53,28 @@ def wczytaj(region):
     return C
 
 
+TYPY = ["szczyt", "przelecz", "jezioro", "dolina", "polana", "schronisko", "wodospad", "jaskinia"]
+
+
+def zapisz(C, ile=4, prog=60):
+    """„hub|indeks” → [[hub, indeks, rodzaj, czas]]: czas -1 krótsza, 0 podobna, 1 dłuższa wycieczka; bez tego samego miejsca pod inną nazwą"""
+    def m(a, b): return math.hypot((a["ll"][0] - b["ll"][0]) * 72.6, (a["ll"][1] - b["ll"][1]) * 111.3)
+    W = {}
+    for a in C:
+        if a["o"]["wysilek"] is None: continue
+        L = []
+        for c in sorted(C, key=lambda c: odl(a["o"], c["o"])):
+            if c is a or podob(a["o"], c["o"]) < prog or len(L) == ile: continue
+            if any(m(c, x) < 0.7 for x in [a, *[y for y, _ in L]]): continue
+            d = c["h"] - a["h"]; L.append((c, 0 if abs(d) < 1.5 and 0.6 < c["h"] / a["h"] < 1.7 else 1 if d > 0 else -1))
+        if L: W[f'{a["hub"]}|{a["i"]}'] = [[c["hub"], c["i"], TYPY.index(c["o"]["typ"]), t] for c, t in L]
+    json.dump(W, open("src/podobne.json", "w", encoding="utf-8"), separators=(",", ":"))
+    print("celów z podobnymi:", len(W), "z", len(C))
+
+
 if __name__ == "__main__":
     C = wczytaj(sys.argv[1])
+    if "--zapisz" in sys.argv: sys.exit(zapisz(C))
     if len(sys.argv) < 3:
         for c in C: print(c["n"][:34].ljust(35), " ".join(f"{k[:5]} {v if k == 'typ' else '-' if v is None else round(v)}" for k, v in c["o"].items()))
     else:
