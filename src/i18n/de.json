@@ -2874,4 +2874,10 @@
 "Dolina":"Tal",
 "Polana":"Alm",
 "Schronisko":"Berghütte",
-"Jaskinia":"Höhle"}
+"Jaskinia":"Höhle",
+"Trasy całego ośrodka":"Alle Pisten des Skigebiets",
+"dzień sezonu według km":"Tag der Saison nach km",
+"Zjazdów z tego dnia jeszcze nie ma":"Noch keine Abfahrten von diesem Tag",
+"Ten dzień ma tylko kilometry i prędkość. Wczytaj jeszcze raz plik, z którego go dodałeś: dni się nie powtórzą, a jeśli jest w nim ślad GPS, dojdą zjazdy, mapa i film z dnia.":"Dieser Tag hat nur Kilometer und Geschwindigkeit. Lade die Datei, aus der er stammt, noch einmal: Tage werden nicht doppelt angelegt, und falls sie eine GPS-Spur enthält, kommen Abfahrten, Karte und Tagesfilm dazu.",
+"Dołóż zjazdy":"Abfahrten ergänzen",
+"Otwórz ośrodek":"Skigebiet öffnen"}

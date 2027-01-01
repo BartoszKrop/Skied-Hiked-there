@@ -258,7 +258,7 @@ const skdSeason = d => {
   /* rok tylko przy dniach sprzed tego roku */
   skdDate = d => `${d.slice(8)}.${d.slice(5, 7)}${d.slice(0, 4) === String(new Date().getFullYear()) ? "" : "." + d.slice(2, 4)}`,
   skdRow = x =>
-    `<${x.full ? `button type="button" data-skd="${esc(x.place)}|${x.day}"` : "div"} class="skdn"><b>${skdDate(x.day)}</b><span>${x.t0 ? `${skdHm(x.t0)}–${skdHm(x.t1)}` : ""}</span><b>${skdNum(+x.km || 0)} km</b><b>${x.vm ? Math.round(x.vm) + " km/h" : ""}</b><i>${x.full ? "›" : ""}</i></${x.full ? "button" : "div"}>`;
+    `<button type="button" data-skd="${esc(x.place)}|${x.day}" class="skdn"><b>${skdDate(x.day)}</b><span>${x.t0 ? `${skdHm(x.t0)}–${skdHm(x.t1)}` : ""}</span><b>${skdNum(+x.km || 0)} km</b><b>${x.vm ? Math.round(x.vm) + " km/h" : ""}</b><i>›</i></button>`;
 function skdListHtml(L) {
   if (SKD.f === "all") return L.map(skdRow).join("");
   const G = new Map();
@@ -600,9 +600,9 @@ const skdNo = p =>
   skdMs = s => `${Math.floor(s / 60)}:${nrPad(Math.round(s % 60))}`;
 /* zapis dnia: u góry mapa z trasami i pasek godzin, pod nimi zjazdy i cienkie wyciągi. Na telefonie szczegóły zjazdu po stuknięciu, na komputerze od razu */
 async function skdOpen(id, day) {
-  const r = skdDay(id, day),
+  const r = RO ? null : skdDay(id, day),
     p = byIdW[id];
-  if (!r) return;
+  if (!r) return skdLite(id, day); // dzień z samymi sumami
   const all = await trkAll().catch(() => []),
     ids = new Map([...skdRecs(r).map(q => [q.i, q.t]), ...trkOfDay(r, all).map(m => [m.id, m.t0])]),
     TR = [];
@@ -668,7 +668,7 @@ async function skdOpen(id, day) {
     `<div class="skday"><div id="skview"><div class="skmp"><div id="skmp"></div><div class="skmb"><button type="button" class="btn" id="skzoom" aria-pressed="false">${tr("Przybliż")}</button><button type="button" class="btn pri" id="skmov">${wkIc(WK_IC.play)}${tr("Film z dnia")}</button></div></div>
 <div class="skbr"><svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><rect class="o" x="0" y="13" width="350" height="2" rx="1"/>${ticks}<rect class="now" y="1" height="26" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
 <div class="skls"><div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span></div>${RO ? "" : dnTopOf(x => x.id === id && x.day === day)}
-<div class="skruns">${rows}</div>${skdSplit(r)}<div class="nrb">${rec ? `<button type="button" id="skrec">${tr("Nagranie i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div></div></div>`
+<div class="skruns">${rows}</div>${skdSplit(r)}${skdStrip(id, day)}<div class="nrb">${rec ? `<button type="button" id="skrec">${tr("Nagranie i GPX")}</button>` : ""}<button type="button" id="skdel">${tr("Usuń zapis dnia")}</button></div></div></div>`
   );
   $("rtcx").onclick = closeAccount;
   const view = $("skview"),
@@ -676,6 +676,7 @@ async function skdOpen(id, day) {
     M = skdView($("skmp"), G, { num, col, key: i => r.runs[i].k[0] || i }),
     cells = [...card.querySelectorAll("[data-g]")];
   card.classList.add("skcard");
+  skdStripBind(card);
   const det = j => {
     const q = Q[j],
       el = cells[j].querySelector(".skdet");

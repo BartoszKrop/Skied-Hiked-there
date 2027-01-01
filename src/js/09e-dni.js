@@ -195,7 +195,7 @@ function dnRow(x, yr) {
         ? [x.km && dnNum(x.km) + " km", x.sec && nrMin(Math.round(x.sec / 60))]
         : [x.I && r && esc(sname(r)), cnt && `${cnt} ${tr(plur(cnt, "dzień", "dni", "dni"))}`],
     val = W ? (x.vm ? [Math.round(x.vm), "km/h"] : null) : x.up ? [x.up, tr("m w górę")] : null,
-    act = x.rec ? `data-wdo="${x.rec.id}"` : x.full ? `data-skd="${esc(x.id)}|${x.day}"` : `data-id="${esc(x.id)}"${x.I ? ` data-hi="${x.I[0]}"` : ""}`;
+    act = x.rec ? `data-wdo="${x.rec.id}"` : W && x.day ? `data-skd="${esc(x.id)}|${x.day}"` : `data-id="${esc(x.id)}"${x.I ? ` data-hi="${x.I[0]}"` : ""}`;
   return `<div class="dnr"><span class="dnd"><b class="${typeof big === "number" ? "" : "s"}">${big}</b><small>${low}</small></span><button type="button" class="dnc" ${act}><span class="dnc1"><span data-dnp="${esc(x.id)}|${x.day}">${dnPic(x)}</span><span class="dnn"><b>${esc(x.n)}</b><small>${sub.filter(Boolean).join(", ")}</small></span>${val ? `<span class="dnv"><b>${val[0]}</b><small>${val[1]}</small></span>` : ""}</span>${dnTopHtml(x)}</button></div>`;
 }
 
@@ -256,7 +256,7 @@ function dnCal(L, keys) {
 }
 const dnSel = q => (q || []).map(x => dnRow(x)).join("");
 
-/* mapa: latem ślady i zaliczone cele na sieci szlaków, zimą trasy ośrodka z przejechanymi na wierzchu; tło tylko tam, gdzie są dane */
+/* mapa: latem ślady i zaliczone cele na sieci szlaków (MapLibre), zimą lekki rysunek krajów z kółkami ośrodków (dnWMap) */
 function dnRegs(L) {
   const M = new Map();
   L.forEach(x => {
@@ -273,7 +273,7 @@ const dnMapHtml = L => {
   const G = dnRegs(L);
   if (!G.length) return "";
   if (!G.some(g => g.k === DN.reg)) DN.reg = (G.find(g => g.L.some(x => x.rec || x.full)) || G[0]).k;
-  return `<div class="rks-kinds dnmc">${G.map(g => `<button type="button" data-dng="${esc(g.k)}" aria-pressed="${g.k === DN.reg}">${esc(g.n)}</button>`).join("")}</div><div id="dnmap"></div><div id="dnml">${dnMapList(G)}</div>`;
+  return `<div class="rks-kinds dnmc">${G.map(g => `<button type="button" data-dng="${esc(g.k)}" aria-pressed="${g.k === DN.reg}">${esc(g.n)}</button>`).join("")}</div><div id="dnmap"${MODE === "w" ? ' class="dnw"' : ""}></div><div id="dnml">${dnMapList(G)}</div>`;
 };
 const dnMapList = G => {
   const g = G.find(q => q.k === DN.reg);
@@ -301,55 +301,29 @@ const dnLine = async id => {
 };
 /* dane mapy dla jednego miejsca: { bg: sieć w tle, on: przebyte, pt: kropki, B: kadr } */
 async function dnMapData(g) {
-  const W = MODE === "w",
-    F = [],
+  const F = [],
     on = [],
     pt = [],
     B = [],
     line = (C, c, x) => on.push({ type: "Feature", properties: { c, x }, geometry: { type: "LineString", coordinates: C } });
-  if (W) {
-    const p = byId[g.k],
-      all = RO ? [] : await trkAll().catch(() => []),
-      keys = new Set(Object.values((visits[g.k] && visits[g.k].rz) || {}).flatMap(o => Object.keys(o)));
-    const days = g.L.filter(x => x.full).map(x => skdDay(x.id, x.day));
-    days.forEach(r => r && r.runs.forEach(x => x.k.forEach(k => k && keys.add(k))));
-    (await psNear(p).catch(() => [])).forEach(f => {
-      const hit = f.properties.t !== "l" && keys.has(nrKey(f.properties, f.geometry.coordinates));
-      if (hit) {
-        on.push({ type: "Feature", properties: { c: PS_COL[f.properties.c] || nrGrey, x: "" }, geometry: f.geometry });
-        f.geometry.coordinates.forEach(l => B.push(...(Array.isArray(l[0]) ? l : [l])));
-      } else F.push(f);
-    });
-    /* bez rozpoznanych tras: sam ślad */
-    if (!on.length)
-      for (const r of days)
-        if (r)
-          for (const i of new Set([...skdRecs(r).map(q => q.i), ...trkOfDay(r, all).map(m => m.id)])) {
-            const C = await dnLine(i);
-            if (C.length > 1) (line(C, "#2b72e0", r.place + "|" + r.day), B.push(...C));
-          }
-    if (!on.length) (pt.push([p.x, p.y, sname(p)]), F.forEach(f => f.geometry.coordinates.forEach(l => B.push(...(Array.isArray(l[0]) ? l : [l])))));
-    if (!B.length) B.push([p.x - 0.03, p.y - 0.02], [p.x + 0.03, p.y + 0.02]);
-  } else {
-    for (const x of g.L) {
-      if (!x.rec) continue;
-      const C = await dnLine(x.rec.id);
-      if (C.length > 1) (line(C, "#e8590c", String(x.rec.id)), B.push(...C));
-    }
-    g.ids.forEach(id => {
-      const r = byId[id],
-        I = new Set(g.L.flatMap(x => (x.id === id && x.I) || []));
-      g.L.forEach(x => x.rec && ((x.rec.sum && x.rec.sum.k) || []).forEach(([k]) => k.split("|")[0] === id && I.add(+k.split("|")[1])));
-      I.forEach(i => r.hikes[i] && r.hikes[i].ll && (pt.push([...r.hikes[i].ll, hkShort(r.hikes[i])]), B.push(r.hikes[i].ll)));
-    });
-    if (!B.length) g.ids.forEach(id => B.push([byId[id].x - 0.03, byId[id].y - 0.02], [byId[id].x + 0.03, byId[id].y + 0.02]));
-    const cell = v => Math.floor(v / TN_CELL),
-      idx = await tnIdx(),
-      K = [];
-    const [a, b, c, d] = dnBox(B);
-    for (let i = cell(a); i <= cell(c); i++) for (let j = cell(b); j <= cell(d); j++) if (idx.has(i + "_" + j)) K.push(i + "_" + j);
-    F.push(...(await Promise.all(K.slice(0, 9).map(tnCell))).flat());
+  for (const x of g.L) {
+    if (!x.rec) continue;
+    const C = await dnLine(x.rec.id);
+    if (C.length > 1) (line(C, "#e8590c", String(x.rec.id)), B.push(...C));
   }
+  g.ids.forEach(id => {
+    const r = byId[id],
+      I = new Set(g.L.flatMap(x => (x.id === id && x.I) || []));
+    g.L.forEach(x => x.rec && ((x.rec.sum && x.rec.sum.k) || []).forEach(([k]) => k.split("|")[0] === id && I.add(+k.split("|")[1])));
+    I.forEach(i => r.hikes[i] && r.hikes[i].ll && (pt.push([...r.hikes[i].ll, hkShort(r.hikes[i])]), B.push(r.hikes[i].ll)));
+  });
+  if (!B.length) g.ids.forEach(id => B.push([byId[id].x - 0.03, byId[id].y - 0.02], [byId[id].x + 0.03, byId[id].y + 0.02]));
+  const cell = v => Math.floor(v / TN_CELL),
+    idx = await tnIdx(),
+    K = [];
+  const [a, b, c, d] = dnBox(B);
+  for (let i = cell(a); i <= cell(c); i++) for (let j = cell(b); j <= cell(d); j++) if (idx.has(i + "_" + j)) K.push(i + "_" + j);
+  F.push(...(await Promise.all(K.slice(0, 9).map(tnCell))).flat());
   return { bg: F, on, pt, B };
 }
 const dnBox = B => B.reduce((a, p) => [Math.min(a[0], p[0]), Math.min(a[1], p[1]), Math.max(a[2], p[0]), Math.max(a[3], p[1])], [180, 90, -180, -90]);
@@ -364,9 +338,90 @@ function dnTidy(map) {
     hit ? (t.style.visibility = "hidden") : on.push(a);
   });
 }
+/* zima: kraje i kółka ośrodków (wielkość = dni); bez kafelków, więc od razu i bez zasięgu. Stuknięcie pokazuje dni ośrodka pod mapą */
+async function dnWMap(box, L) {
+  const G = dnRegs(L)
+      .filter(g => byId[g.k])
+      .map(g => ({ g, r: byId[g.k], d: g.L.reduce((a, x) => a + (x.c || 0), 0) || 1 }))
+      .sort((a, b) => b.d - a.d),
+    land = await ctryGet();
+  if (!box.isConnected || MODE !== "w" || !G.length) return;
+  const W = 360,
+    H = 300,
+    my = y => (Math.log(Math.tan(Math.PI / 4 + (y * Math.PI) / 360)) * 180) / Math.PI,
+    X = G.map(q => q.r.x),
+    Y = G.map(q => my(q.r.y)),
+    [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+    k = Math.min((W - 90) / Math.max(x1 - x0, 2.6), (H - 84) / Math.max(y1 - y0, 2)),
+    at = (x, m) => [W / 2 + (x - (x0 + x1) / 2) * k, H / 2 - (m - (y0 + y1) / 2) * k],
+    f = v => v.toFixed(1),
+    rings = Object.values(land)
+      .flatMap(P => P.map(p => p[0].map(q => at(q[0], my(Math.max(-80, Math.min(80, q[1])))))))
+      .filter(
+        R =>
+          Math.max(...R.map(q => q[0])) > -20 &&
+          Math.min(...R.map(q => q[0])) < W + 20 &&
+          Math.max(...R.map(q => q[1])) > -20 &&
+          Math.min(...R.map(q => q[1])) < H + 20
+      ),
+    /* kraje, w których się jeździło, są lekko podbarwione */
+    been = R =>
+      G.some(q =>
+        (([x, y]) =>
+          R.reduce(
+            (s, a, i) => ((b => a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0])(R[(i || R.length) - 1]) ? !s : s),
+            false
+          ))(at(q.r.x, my(q.r.y)))
+      ),
+    path = L => L.map(R => "M" + R.map(q => f(q[0]) + " " + f(q[1])).join("L") + "z").join(""),
+    top = Math.max(...G.map(q => q.d)),
+    used = [],
+    C = G.map(q => {
+      const [x, y] = at(q.r.x, my(q.r.y));
+      return { ...q, x, y, R: 6 + 13 * Math.sqrt(q.d / top) };
+    });
+  /* sąsiednie ośrodki rozsuwają się, żeby każdy dało się stuknąć */
+  for (let n = 0; n < 60; n++)
+    for (let i = 0; i < C.length; i++)
+      for (let j = i + 1; j < C.length; j++) {
+        const a = C[i],
+          b = C[j],
+          dx = b.x - a.x || 0.1,
+          dy = b.y - a.y || 0.1,
+          l = Math.hypot(dx, dy),
+          o = (a.R + b.R + 2 - l) / 2;
+        if (o > 0) ((a.x -= (dx / l) * o), (a.y -= (dy / l) * o), (b.x += (dx / l) * o), (b.y += (dy / l) * o));
+      }
+  C.forEach(c => ((c.x = Math.max(c.R + 2, Math.min(W - c.R - 2, c.x))), (c.y = Math.max(c.R + 2, Math.min(H - c.R - 2, c.y)))));
+  C.forEach(c => used.push([c.x - c.R, c.y - c.R, c.x + c.R, c.y + c.R, c]));
+  C.forEach(c => {
+    /* nazwa pod, nad albo obok kółka; gdzie się nie mieści, zostaje samo kółko */
+    const n = c.g.n,
+      w = n.length * 5.9 + 4;
+    for (const [dx, dy, a] of [
+      [0, c.R + 12, 0],
+      [0, -c.R - 5, 0],
+      [c.R + 4, 4, 1],
+      [-c.R - 4, 4, -1]
+    ]) {
+      const l = c.x + dx - (a === 1 ? 0 : a ? w : w / 2),
+        b = [l, c.y + dy - 10, l + w, c.y + dy + 3];
+      if (b[0] < 3 || b[2] > W - 3 || b[1] < 2 || b[3] > H - 2 || used.some(u => u[4] !== c && b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]))
+        continue;
+      used.push([...b, null]);
+      c.t = `<text x="${f(c.x + dx)}" y="${f(c.y + dy)}" text-anchor="${a === 1 ? "start" : a ? "end" : "middle"}">${esc(n)}</text>`;
+      break;
+    }
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="${tr("Mapa")}"><path class="ld0" d="${path(rings)}"/><path class="ld0 be" d="${path(rings.filter(been))}"/>${C.map(
+    c =>
+      `<g data-dng="${esc(c.g.k)}" aria-pressed="${c.g.k === DN.reg}"><circle class="h" cx="${f(c.x)}" cy="${f(c.y)}" r="${f(Math.max(c.R, 15))}"/><circle class="c" cx="${f(c.x)}" cy="${f(c.y)}" r="${f(c.R)}"/>${c.R > 9 ? `<text class="n" x="${f(c.x)}" y="${f(c.y + 4)}" text-anchor="middle">${c.d}</text>` : ""}${c.t || ""}</g>`
+  ).join("")}</svg>`;
+}
 async function dnMap(L) {
   const box = $("dnmap");
   if (!box) return;
+  if (MODE === "w") return dnWMap(box, L);
   const g = dnRegs(L).find(q => q.k === DN.reg),
     here = () => box.isConnected && DN.reg === (g && g.k),
     fc = f => ({ type: "FeatureCollection", features: f });
@@ -414,7 +469,7 @@ async function dnMap(L) {
         layout = { "line-cap": "round", "line-join": "round" };
       ["dnb", "dno"].forEach(id => map.addSource(id, { type: "geojson", data: fc([]) }));
       [
-        ["dnb", "dnb", w(0.4), MODE === "w" ? "#7d92b3" : "#8f8468"],
+        ["dnb", "dnb", w(0.4), "#8f8468"],
         ["dnc", "dno", w(1.9), "#ffffff"],
         ["dno", "dno", w(1.1), ["get", "c"]]
       ].forEach(([id, source, width, color]) => map.addLayer({ id, source, type: "line", layout, paint: { "line-width": width, "line-color": color } }));
@@ -432,7 +487,6 @@ async function dnMap(L) {
         )[0],
         x = f && f.properties.x;
       if (!x) return;
-      if (MODE === "w") return void skdOpen(...x.split("|"));
       const m = (WDS.L || []).find(q => String(q.id) === x);
       if (m) wdOpen(m);
     });
@@ -567,9 +621,13 @@ $("v-statystyki").addEventListener("click", e => {
   }
   if (b.dataset.dng) {
     DN.reg = b.dataset.dng;
-    document.querySelectorAll("#stats [data-dng]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll("#stats [data-dng]").forEach(x => {
+      const on = x.dataset.dng === DN.reg;
+      x.setAttribute("aria-pressed", on);
+      if (on && x !== b && x.tagName === "BUTTON") x.parentNode.scrollLeft = x.offsetLeft - 60;
+    });
     $("dnml").innerHTML = dnMapList(dnRegs(DN.L));
-    return void dnMap(DN.L);
+    return void (MODE === "s" && dnMap(DN.L));
   }
   DN.open = !DN.open;
   renderStats();

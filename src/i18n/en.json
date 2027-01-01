@@ -2878,4 +2878,10 @@
 "Dolina":"Valley",
 "Polana":"Meadow",
 "Schronisko":"Mountain hut",
-"Jaskinia":"Cave"}
+"Jaskinia":"Cave",
+"Trasy całego ośrodka":"All runs in the resort",
+"dzień sezonu według km":"day of the season by km",
+"Zjazdów z tego dnia jeszcze nie ma":"No runs from this day yet",
+"Ten dzień ma tylko kilometry i prędkość. Wczytaj jeszcze raz plik, z którego go dodałeś: dni się nie powtórzą, a jeśli jest w nim ślad GPS, dojdą zjazdy, mapa i film z dnia.":"This day only has kilometres and speed. Load the file you added it from again: days won't be duplicated, and if it contains a GPS track, you'll get the runs, the map and the day film.",
+"Dołóż zjazdy":"Add runs",
+"Otwórz ośrodek":"Open resort"}

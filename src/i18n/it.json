@@ -2839,4 +2839,10 @@
 "Dolina":"Valle",
 "Polana":"Prato",
 "Schronisko":"Rifugio",
-"Jaskinia":"Grotta"}
+"Jaskinia":"Grotta",
+"Trasy całego ośrodka":"Tutte le piste del comprensorio",
+"dzień sezonu według km":"giorno della stagione per km",
+"Zjazdów z tego dnia jeszcze nie ma":"Ancora nessuna discesa di questo giorno",
+"Ten dzień ma tylko kilometry i prędkość. Wczytaj jeszcze raz plik, z którego go dodałeś: dni się nie powtórzą, a jeśli jest w nim ślad GPS, dojdą zjazdy, mapa i film z dnia.":"Questo giorno ha solo chilometri e velocità. Carica di nuovo il file da cui lo hai aggiunto: i giorni non si ripetono e, se contiene una traccia GPS, si aggiungono discese, mappa e film del giorno.",
+"Dołóż zjazdy":"Aggiungi discese",
+"Otwórz ośrodek":"Apri comprensorio"}
