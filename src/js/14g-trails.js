@@ -188,7 +188,7 @@ function tnHi(id, map = ML) {
         );
       }
       if (id == null && map !== ML) return map.removeLayer(l);
-      map.setFilter(l, ["==", ["get", "i"], id == null ? -1 : id]);
+      map.setFilter(l, ["==", ["get", "i"], id == null ? -9 : id]);
     });
     if (map === ML) mlRaise();
   } catch (e) {}
@@ -241,7 +241,7 @@ function tnTap(pt, ll, map = ML) {
     [pt.x + d, pt.y + d]
   ];
   if (main && ML.getLayer("pm-p") && ML.queryRenderedFeatures(box(22), { layers: ["pm-p", "pu-p"].filter(l => ML.getLayer(l)) }).length) return false;
-  const f = map.queryRenderedFeatures(box(10), { layers: [layer] });
+  const f = map.queryRenderedFeatures(box(10), { layers: [layer] }).filter(x => x.properties.i !== -1); // -1 = łącznik (tools/szlaki_luki.py), to nie szlak
   if (!f.length) return false;
   const seen = new Set(),
     L = f.filter(x => !seen.has(x.properties.i) && seen.add(x.properties.i)).slice(0, 4);
