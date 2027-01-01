@@ -101,6 +101,11 @@ def main():
             for a, b in zip(I, I[1:]): N[a][b] = N[b][a] = M(pos[a], pos[b])
         for p in L:
             K = sorted((M(pos[n], p), n) for x in range(-1, 2) for y in range(-1, 2) for n in near.get((p[0] // 100 + x, p[1] // 100 + y), ()))
+            dbg = any(M(p, (int(v.split(",")[0]), int(v.split(",")[1]))) < 30 for v in os.environ.get("LUKI_DBG", "").split())
+            if dbg:
+                print("DBG", p, "najbliższy węzeł", K[:2], "dróg w pobliżu", len(W))
+                for w in W:
+                    if min(M((c["lon"] * 1e5, c["lat"] * 1e5), p) for c in w["geometry"]) < 90: print("   ", w["id"], w.get("tags"), [(round(c["lon"] * 1e5), round(c["lat"] * 1e5)) for c in w["geometry"]][:12])
             if not K or K[0][0] > 15: continue
             have = zasieg(p, 3 * MAX + 200); D, P, Q, hit = {K[0][1]: 0}, {}, [(0, K[0][1])], None
             while Q:
@@ -110,10 +115,11 @@ def main():
                     z = snap(pos[a], 12)
                     if z:
                         old = min(have.get(z[1], 1e9) + M(pos[a], z[1]), have.get(z[2], 1e9) + M(pos[a], z[2]))
-                        if old > max(2 * d, d + 120): hit = a; break
+                        if old > max(1.5 * d, d + 40): hit = a; break
                         if old <= d * 1.1 + 15: continue  # nadal ten sam szlak
                 for b, l in N[a].items():
                     if d + l < D.get(b, 1e9): D[b] = d + l; P[b] = a; heapq.heappush(Q, (d + l, b))
+            if dbg: print("DBG wynik", hit is not None, "zasięg dróg", len(D), [(pos[n], round(d), round(min((have.get(q, 1e9) + M(pos[n], q) for q in have), default=1e9))) for n, d in list(D.items())[:40]])
             if hit is None: continue
             T = [pos[hit]]; n = hit
             while n in P: n = P[n]; T.append(pos[n])
