@@ -145,6 +145,76 @@ async function warmSpot() {
     SPOT_DONE[m] = 0;
   }
 }
+/* zapas na oddalanie: mapa z bliska trzyma w pamięci kilka kafelków z dalszych poziomów wokół środka. Przy oddalaniu MapLibre rysuje je od razu
+   (trochę nieostre), zamiast pokazać białe tło, aż dojdą właściwe. Kafelki idą prosto do pamięci podręcznej źródła, bez rysowania */
+const UNDER = [
+  [11, 1],
+  [9, 0],
+  [7, 0]
+];
+/* MapLibre 5.24 sięga po dalszy kafelek z pamięci dopiero, gdy właściwy już przyszedł, więc do tego czasu w kadrze jest dziura. Tu bierze go od razu */
+function underPatch(map) {
+  const M = Object.values(map.style.tileManagers)[0],
+    P = M && Object.getPrototypeOf(M);
+  if (!P || P._under || !P._updateRetainedTiles) return;
+  const old = (P._under = P._updateRetainedTiles);
+  P._updateRetainedTiles = function (ideal, z) {
+    const keep = old.call(this, ideal, z);
+    for (const e of ideal) {
+      const t = this._inViewTiles.getTileById(e.key);
+      if (t && t.hasData()) continue;
+      for (let r = e.overscaledZ - 1; r >= Math.max(this._source.minzoom, e.overscaledZ - 8); r--) {
+        const n = e.scaledTo(r),
+          q = this._inViewTiles.getTileById(n.key);
+        if (!(q && q.hasData()) && !this._outOfViewCache.has(n)) continue;
+        if (!q) this._addTile(n);
+        keep[n.key] = n;
+        break;
+      }
+    }
+    return keep;
+  };
+}
+async function warmUnder(map) {
+  const z0 = map.getZoom(),
+    net = navigator.connection || {};
+  if (z0 < 9.5 || warmUnder.on || map.isMoving() || net.saveData || /2g/.test(net.effectiveType || "")) return;
+  warmUnder.on = true;
+  try {
+    const m = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter());
+    for (const [z, ring] of UNDER) {
+      if (z > z0 - 1) continue;
+      const k = 2 ** z,
+        /* ring = 1: 3 × 3 wokół środka, inaczej 2 × 2 po bliższej stronie */
+        side = v => (ring ? [-1, 0, 1].map(d => Math.floor(v) + d) : [Math.round(v) - 1, Math.round(v)]);
+      for (const id of ["omt", "dem", "dem3"]) {
+        const M = map.style.tileManagers[id],
+          one = M && M._inViewTiles.getAllTiles()[0];
+        if (!one || !M._outOfViewCache.max) continue;
+        await Promise.all(
+          side(m.x * k).flatMap(x =>
+            side(m.y * k).map(async y => {
+              const T = one.tileID.constructor,
+                q = new T(z, 0, z, ((x % k) + k) % k, y);
+              if (y < 0 || y >= k || M._inViewTiles.getTileById(q.key) || M._outOfViewCache.getByKey(q.key)) return;
+              const t = new one.constructor(q, M._source.tileSize);
+              await M._loadTile(t, q.key, t.state);
+              M._clearTileReloadTimer(q.key);
+              if (map.style.tileManagers[id] !== M || !t.hasData() || M._inViewTiles.getTileById(q.key) || M._outOfViewCache.getByKey(q.key))
+                return M._unloadTile(t);
+              M._outOfViewCache.add(q, t);
+            })
+          )
+        );
+        if (map.isMoving()) return;
+      }
+    }
+  } catch (e) {
+    console.warn("zapas mapy:", e);
+  } finally {
+    warmUnder.on = false;
+  }
+}
 /* szlaki i trasy wokół środka widoku czytane zawczasu: na progu są już pod ręką */
 async function warmNear() {
   if (!ML || ML.getZoom() < 8.3) return;
@@ -172,6 +242,8 @@ function liteBind(map) {
   map.once("idle", () => setTimeout(warmSpot, 1500));
   map.on("idle", () => SPOT_DONE[MODE] || setTimeout(warmSpot, 1500)); /* po zmianie sezonu; pierwsze wejście: gdy sw.js już działa */
   map.on("moveend", warmNear);
+  map.once("load", () => underPatch(map));
+  map.on("idle", () => warmUnder(map));
   map.on("resize", liteApply);
   map.on("render", () => {
     const s = liteState(),

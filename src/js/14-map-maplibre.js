@@ -535,7 +535,8 @@ async function mlStart() {
       maxZoom: 17,
       pixelRatio: mapPix(el, 1.75),
       fadeDuration: 120,
-      refreshExpiredTiles: false
+      refreshExpiredTiles: false,
+      maxTileCacheZoomLevels: 7
     });
   } catch (e) {
     ML = null;
