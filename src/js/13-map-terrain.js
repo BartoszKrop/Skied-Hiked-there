@@ -567,22 +567,11 @@ function fChips() {
     );
   });
 }
-/* kropki na „Filtry”: które kolory miejsc są teraz na mapie (zastępują dawną legendę) */
-function mapDots() {
-  if (snowMode || frMode) return "";
-  const own = fStat === "mine" || (fStat === "all" && !showAll),
-    on = {
-      v: fStat !== "plan" && fStat !== "no" && !lgOff.has("v"),
-      p: fStat !== "yes" && fStat !== "no" && !lgOff.has("p"),
-      u: !own && fStat !== "yes" && fStat !== "plan" && !lgOff.has("u")
-    };
-  return `<i id="mdots">${["v", "p", "u"].map(c => (on[c] ? `<i class="${c}"></i>` : "")).join("")}</i>`;
-}
 function updateMapUI() {
   try {
     fChips();
   } catch (e) {}
-  $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "") + mapDots();
+  $("mfilt").innerHTML = IC.filt + " " + tr("Filtry") + (filtN() ? " · " + filtN() : "");
   $("mfilt").classList.toggle("on", !!filtN());
   $("mall").textContent = tr(filtN() || (fStat !== "all" && fStat !== "mine") ? "Usuń filtry" : "Pokaż wszystkie");
   $("mall").style.display = filtN() || (snowMode ? fStat !== "all" && fStat !== "mine" : !showAll || lgOff.size || fStat !== "all") ? "" : "none";

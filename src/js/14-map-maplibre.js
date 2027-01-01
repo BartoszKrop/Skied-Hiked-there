@@ -594,7 +594,6 @@ async function mlStart() {
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
   ML.on("moveend", m3Chip);
-  ML.on("moveend", () => $("mapwrap").classList.toggle("near", ML.getZoom() >= 11.5)); // „Nagrywaj” dopiero z bliska
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
   ML.on("idle", () => lfLoad(ML));
   ML.on("moveend", () => {
@@ -839,7 +838,7 @@ function mlTheme() {
   if (mlSig() === mlTheme._ap) return;
   mlTheme._ap = mlSig();
   const t = (mlTheme._t = (mlTheme._t || 0) + 1);
-  mlStyle().then(st => {
+  return mlStyle().then(st => {
     if (!ML || t !== mlTheme._t) return;
     /* bez porównywania stylów: potrafiło się wyłożyć na naszych źródłach i zostawić zaciętą mapę */
     /* tylko przejście z daleka ↔ z bliska: warstwy dochodzą na tę samą mapę (mlSoft); reszta (motyw, język, 3D) to pełna podmiana */

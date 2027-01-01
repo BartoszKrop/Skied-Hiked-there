@@ -507,10 +507,7 @@ function mapSearch() {
   const draw = () => {
     const q = norm(inp.value.trim());
     if (q.length < 2) {
-      res.innerHTML =
-        (navigator.geolocation
-          ? `<button type="button" class="msme" data-me>${`<span class="msf msh">${IC.pin}</span>`}<span class="msn"><b>${tr("Gdzie jestem")}</b></span></button>`
-          : "") + hints();
+      res.innerHTML = hints();
       return;
     }
     const G = groups(q);
@@ -564,9 +561,8 @@ function mapSearch() {
   };
   res.onclick = e => {
     if (e.target.closest("[data-add]")) return add();
-    const b = e.target.closest("button[data-id],button[data-go],button[data-me]");
+    const b = e.target.closest("button[data-id],button[data-go]");
     if (!b) return;
-    if (b.dataset.me !== undefined) return (close(), meLocate());
     if (b.dataset.go) open(b.dataset.go, b.dataset.k);
     else pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
   };
@@ -587,6 +583,8 @@ if (window.ResizeObserver) {
 $("msbtn").onclick = mapSearch;
 $("mebtn").onclick = meLocate;
 $("nrbtn").hidden = !NR_ON || RO;
+$("aibtn").hidden = true; // pokazuje go updateFab, na razie tylko administratorowi
+$("aibtn").onclick = () => openAi();
 $("nrbtn").onclick = () => nrGo(MODE);
 document.querySelectorAll(".legend [data-sk]").forEach(
   b =>

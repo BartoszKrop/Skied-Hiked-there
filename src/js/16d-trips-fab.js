@@ -85,7 +85,8 @@ function fabActs() {
     [IC.map, "Otwórz wyjazd", () => goTrip(t)],
     ...(NR_ON ? [[IC.rec, NR.on ? "Nagranie trwa" : "Zacznij nagrywanie", () => nrGo(t.mode || "s")]] : []),
     [IC.wallet, "Nowy wydatek", () => openQuickCost({ id: 1, tid: t.id })],
-    [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)]
+    [IC.cart, "Rzecz do kupienia", () => openQuickShop(t)],
+    ...(store.admin ? [[IC.chat, "Zapytaj AI", () => openAi()]] : [])
   ];
 }
 const tripClosed = t => !!(t.closed || (!t.shared && t.fin));
@@ -228,11 +229,12 @@ function updateFab() {
   document.body.classList.toggle("intrip", show._t === "wyjazdy" && fabRound()); // na telefonie okładka zastępuje nagłówek aplikacji
   $("v-wyjazdy").classList.toggle("intrip", fabRound()); // w otwartym wyjeździe bez zakładek Wyjazdy/Wyjścia
   focusUI();
+  $("aibtn").hidden = RO || !store.admin; // czat przed udostępnieniem wszystkim: docs/supabase.md
   const k = fabKind();
   if (w.dataset.k !== k) {
     const b = $("fabx");
     b.classList.toggle("fabact", k === "act");
-    b.innerHTML = k === "act" ? `<span class="fl1">${tr("Aktywny wyjazd")}</span><span class="fl2">${tr("Wyjazd")}</span>` : IC.plus;
+    b.innerHTML = k === "act" ? "<span>Aktywny wyjazd</span>" : IC.plus;
     if (k === "act") b.removeAttribute("aria-label");
     else b.setAttribute("aria-label", tr("Dodaj"));
   }

@@ -42,6 +42,7 @@ function hkZoom() {
 /* Od progu szczegółowy podkład w kolorach sezonu; latem do tego pinezki szlaków, zimą na wierzchu własne trasy (14e-pistes.js) */
 /* włączony widok nie wyłącza się od samego przesunięcia nad hub z wyższym progiem: liczy się niższy z progów (z włączenia i bieżący) */
 const mlDetWant = () => {
+  if (mlDet.go && mlDet.go.det) return true; /* mapa właśnie leci z bliska (14x-dolot) */
   const z = ML.getZoom();
   if (z < (mlDet.on ? 6.5 - HK_HYS : 6.5)) return false; /* najniższy możliwy próg: bez liczenia hubów */
   return z >= (mlDet.on ? Math.min(mlDet.z || HK_DEF, hkZoom()) - HK_HYS : hkZoom());
@@ -192,7 +193,7 @@ function mlSoft(st) {
     if (c && bg && ML.getLayer(bg)) ML.setPaintProperty(bg, "background-color", c.paint["background-color"]);
     liteApply();
     tnLoad(0);
-    hkReveal();
+    if (!mlDet.go) hkReveal();
     mlDet.sw = false;
     m3Chip(); // 3D dopiero na gotowej mapie z bliska
   };
@@ -793,7 +794,7 @@ function hkNames() {
 }
 const hkNoName = (t, names) => ["case", ["in", ["coalesce", ["get", "name:latin"], ["get", "name"], ""], ["literal", names]], "", t];
 /* z bliska kropka huba znika, gdy ma choć jeden własny punkt na mapie (hub to tylko zgrupowanie) */
-const hkHides = r => !!mlDet.on && MODE === "s" && hkList(r).some(([, k]) => hkCat(r.id, k) !== null);
+const hkHides = r => !!mlDet.on && !(mlDet.go && !mlDet.go.show) && MODE === "s" && hkList(r).some(([, k]) => hkCat(r.id, k) !== null);
 const hkState = (rid, k) => {
   const v = visits[rid] || {};
   return v.done && v.done[k] ? "v" : v.hp && v.hp[k] ? "p" : "";

@@ -144,7 +144,7 @@ function psCell(k) {
   return p;
 }
 async function psLoad() {
-  if (!ML || !ML.getSource("ps") || ML.getZoom() < PS_Z) return;
+  if (!ML || !ML.getSource("ps") || (mlDet.go || { zoom: ML.getZoom() }).zoom < PS_Z) return;
   if (!PS.idx) {
     PS.idx = fetch("pistes/index.json")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))

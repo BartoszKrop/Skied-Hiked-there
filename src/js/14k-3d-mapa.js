@@ -290,9 +290,9 @@ function m3mPix(map, v) {
 const m3mKlatka = map => new Promise(k => (map.once("render", () => setTimeout(k, 30)), map.triggerRepaint()));
 const m3mDone = map => new Promise(k => (map.isMoving() ? map.once("moveend", k) : k()));
 /* kafelki terenu z kadru, najwyżej 2,5 s */
-async function m3mTiles(map, ok) {
+async function m3mTiles(map, ok, lot) {
   /* przy kolorze z shadera spóźniony kafelek sam miękko wyrasta (14l), więc po chwili wystarczy ziemia pod środkiem mapy */
-  for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")) && !(i > 7 && m3fJest(map)); i++)
+  for (let i = 0; i < 32 && ok() && !(map.getSource("dem3") && map.isSourceLoaded("dem3")) && !(i > (lot ? -1 : 7) && m3fJest(map)); i++)
     await new Promise(k => setTimeout(k, 80));
 }
 /* przechylenie do widoku 3D. Dotknięcie mapy albo inny lot przerywa ruch, więc próbujemy znowu, gdy mapa stanie (inaczej zostawało 3D oglądane
@@ -322,7 +322,9 @@ async function m3mKolor(map, fala, ok) {
 async function m3mGo() {
   const map = ML,
     n = (m3m.n = (m3m.n || 0) + 1),
+    lot = m3m.lot, // po dolocie (14x) kafelki są już pobrane: góry nie czekają
     ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
+  m3m.lot = false;
   if (m3m.map !== map) Object.assign(m3m, { map, k: 0, f: 0, ext: [], mv: [], st: null, out: false, live: false });
   m3m.on = true;
   m3m.park = m3m.skos = false;
@@ -341,9 +343,9 @@ async function m3mGo() {
   /* pierwsza klatka z terenem (kompilacja grafiki) przed ruchem, nie w jego trakcie */
   await m3mKlatka(map);
   if (!ok()) return;
-  const fala = m3fFala(map, 1, ok, 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
+  const fala = m3fFala(map, 1, ok, map.getPitch() > 50 ? 0 : 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
   await m3mSkos(map, ok);
-  await m3mTiles(map, ok);
+  await m3mTiles(map, ok, lot);
   if (!ok()) return;
   m3mPokaz(map, 1);
   await m3mKlatka(map); // malowanie terenu przed ruchem, nie w jego trakcie
@@ -450,10 +452,11 @@ async function m3mPark() {
 const m3mBusy = () => !!((m3m.on && !m3m.park) || m3m.out);
 /* zakres mapy. W 3D getBounds sięga po horyzont: do zapamiętania widoku bierzemy to, co byłoby widać z góry, a do danych (far) okolicę środka z zapasem do przodu */
 function m3mBounds(far) {
-  if (!m3m.on && !m3m.out) return ML.getBounds();
-  const c = maplibregl.MercatorCoordinate.fromLngLat(ML.getCenter()),
+  const go = far && mlDet.go; // w trakcie lotu dane bierzemy dla celu
+  if (!m3m.on && !m3m.out && !go) return ML.getBounds();
+  const c = maplibregl.MercatorCoordinate.fromLngLat(go ? go.center : ML.getCenter()),
     el = ML.getContainer(),
-    s = 1 / (512 * 2 ** ML.getZoom()),
+    s = 1 / (512 * 2 ** (go ? go.zoom : ML.getZoom())),
     w = (el.clientWidth || 390) * s,
     h = (el.clientHeight || 600) * s,
     a = (ML.getBearing() * Math.PI) / 180,

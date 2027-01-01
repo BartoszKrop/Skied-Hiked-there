@@ -139,8 +139,9 @@ function tnIdx() {
   return TN.idx;
 }
 async function tnLoad1() {
-  if (!ML || !ML.getSource("tn") || ML.getZoom() < TN_Z) return;
-  if (ML.isMoving() || mlDet.busy || hkFly.on) return tnLoad(250);
+  const go = mlDet.go; /* w trakcie lotu szlaki celu wczytują się od razu */
+  if (!ML || !ML.getSource("tn") || (go ? go.zoom : ML.getZoom()) < TN_Z) return;
+  if ((ML.isMoving() && !go) || mlDet.busy || hkFly.on) return tnLoad(250);
   const idx = await tnIdx(),
     want = tnWanted(),
     b = m3mBounds(true),
@@ -148,7 +149,7 @@ async function tnLoad1() {
     cell = v => Math.floor(v / TN_CELL);
   for (let i = cell(b.getWest()); i <= cell(b.getEast()); i++)
     for (let j = cell(b.getSouth()); j <= cell(b.getNorth()); j++) if (idx.has(i + "_" + j) && want.has(i + "_" + j)) keys.push(i + "_" + j);
-  const c = ML.getCenter(); /* najwyżej 12 kafelków, najbliższe środka */
+  const c = go ? go.center : ML.getCenter(); /* najwyżej 12 kafelków, najbliższe środka */
   keys.sort((p, q) => d2(p) - d2(q));
   keys.length = Math.min(keys.length, 12);
   keys.sort();

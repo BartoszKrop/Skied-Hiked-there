@@ -99,16 +99,8 @@ function flyPlace(id, hi = null) {
   if (near) return card();
   if (LOW) closeSheet();
   mapFitted = true;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches,
-    far = Math.abs(ML.getZoom() - c.zoom),
-    o = { center: c.center, zoom: h ? Math.max(c.zoom, Math.min(ML.getZoom(), c.zoom + 1.5)) : c.zoom, offset: [0, side ? 0 : -60] };
-  requestAnimationFrame(() => {
-    if (n !== FLYN) return;
-    ML.resize();
-    ML.once("moveend", () => setTimeout(card, 0));
-    if (still) ML.jumpTo(o);
-    else ML.flyTo({ ...o, duration: Math.min(1700, 800 + far * 170), essential: true });
-  });
+  if (h) c.zoom = Math.max(c.zoom, Math.min(ML.getZoom(), c.zoom + 1.5));
+  requestAnimationFrame(() => n === FLYN && flyRun(c, [0, side ? 0 : -60], () => setTimeout(card, 0)));
 }
 /* układanie trasy na głównej mapie od podanych punktów; bez mapy z kafelków zostaje zwykły kreator */
 function trGo(r, p) {
@@ -122,10 +114,8 @@ function trGo(r, p) {
   TR = { r, p: p.slice(), h: [], dest: p.length === 1 };
   trBar();
   requestAnimationFrame(() => {
-    ML.resize();
-    ML.once("moveend", trDraw);
     trDraw();
-    ML.flyTo({ ...c, offset: [0, -40], duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100, essential: true });
+    flyRun(c, [0, -40], trDraw);
   });
 }
 /* ---------- plan dnia układanej trasy: godzina wyjścia, powrót na tle zachodu i godzina przy każdym punkcie ---------- */
