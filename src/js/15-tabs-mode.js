@@ -86,7 +86,7 @@ function focusUI() {
   const b = document.body,
     on =
       !b.classList.contains("wide") &&
-      ((!!TR && show._t === "mapa") || (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) || fabRound()) &&
+      (((!!TR || !!RV) && show._t === "mapa") || (show._t === "pakowanie" && PACKS.some(x => x.id === packOpen)) || fabRound()) &&
       !$("tour");
   if (b.classList.contains("foc") === on) return;
   const box = ML && show._t === "mapa" && ML.getContainer(),

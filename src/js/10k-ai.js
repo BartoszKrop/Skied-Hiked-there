@@ -110,7 +110,12 @@ async function aiContext() {
               r.n,
               r.c,
               isFinite(r.y) && isFinite(r.x) ? `${(+r.y).toFixed(1)},${(+r.x).toFixed(1)}` : "",
-              W ? r.k || "" : (r.hikes || []).map(h => h.n).join("; ") + (RT_STARTS[r.id] ? " /STARTY: " + RT_STARTS[r.id].map(x => x[0]).join("; ") : ""),
+              W
+                ? r.k || ""
+                : (r.hikes || [])
+                    .filter(h => !h.del)
+                    .map(h => h.n + aiTag(h))
+                    .join("; ") + (RT_STARTS[r.id] ? " /STARTY: " + RT_STARTS[r.id].map(x => x[0]).join("; ") : ""),
               W && r.e ? r.e + " m" : "",
               q && q.n ? `ocena ${(+q.a).toFixed(1)} z ${q.n}` : "",
               c && c.v ? `byli ${c.v}` : "",
@@ -126,7 +131,14 @@ async function aiContext() {
       .map(p => (p[k] ? `${p.tag}: ${p[k]}` : ""))
       .filter(Boolean)
       .join("\n");
-  return { mode: MODE, visited: join("vis"), planned: join("plan"), places: parts.map(p => p.places).join("\n"), info: parts.map(p => p.info).join("\n") };
+  return {
+    mode: MODE,
+    taste: aiTaste(),
+    visited: join("vis"),
+    planned: join("plan"),
+    places: parts.map(p => p.places).join("\n"),
+    info: parts.map(p => p.info).join("\n")
+  };
 }
 // propozycja wyjazdu: model dopisuje na końcu „PLAN: {json}”; aplikacja sama dopasowuje nazwy do bazy i zapisuje wyjazd
 function aiParsePlan(text) {
@@ -147,7 +159,7 @@ function aiParsePlan(text) {
     skipped = [];
   (Array.isArray(j.items) ? j.items : []).slice(0, 60).forEach(x => {
     const r = L.find(p => norm(p.n) === norm(String(x.place || ""))),
-      h = r && !W ? (r.hikes || []).find(k => norm(k.n) === norm(String(x.hike || ""))) : null;
+      h = r && !W ? (r.hikes || []).find(k => norm(k.n) === norm(aiBare(x.hike))) : null;
     if (!r || (!W && !h)) return skipped.push(String(x.hike || x.place || "?"));
     items.push({ p: r.id, n: W ? r.n : h.n, day: Math.max(1, Math.min(21, Math.round(+x.day) || 1)) });
   });
@@ -229,7 +241,7 @@ function aiParseRoute(text) {
     r = SUMMER.R.find(p => norm(p.n) === norm(String(j.place || "")));
   if (!r || !r.hikes) return { text: head, route: null };
   const pool = rtPool(r),
-    clean = v => norm(String(v || "").replace(/\s*\([^)]*\)/g, "")),
+    clean = v => norm(aiBare(v).replace(/\s*\([^)]*\)/g, "")),
     keys = [],
     skipped = [];
   (Array.isArray(j.points) ? j.points : []).slice(0, RT_MAX).forEach(n => {

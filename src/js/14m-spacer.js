@@ -194,7 +194,8 @@ function wkBtn(r, t, again, walk) {
     .then(async w => {
       if (!w || !b.isConnected) return;
       const solid = window.WebGL2RenderingContext && (st => route3d(r, t, () => again(), { ...st, flat: x => again(x) })),
-        flat = st => {
+        flat = async st => {
+          await rvOwn(r, t);
           if (st.go) {
             naBegin(w, t);
             st = { live: NA };
@@ -224,6 +225,7 @@ function wkBtn(r, t, again, walk) {
           flat({ live: NA });
         };
       }
+      if (walk) await rvOwn(r, t);
       for (let i = 0; walk && i < 60 && b.isConnected; i++) {
         const m = ($("rtmap") || {}).rtMl;
         if (m && m.isStyleLoaded()) return flat(walk);

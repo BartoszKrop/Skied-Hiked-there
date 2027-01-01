@@ -396,7 +396,7 @@ function rtProfTap(e, el) {
     g = el.querySelector(".rtpg"),
     sh = el.closest("#trsh, #rtsh, .m3rt"), // w kreatorze profil jest pod mapą
     in3 = sh && sh.matches(".m3rt"),
-    map = in3 ? M3 && M3.map : sh && sh.id === "trsh" ? ML : ($("rtmap") || {}).rtMl;
+    map = in3 ? M3 && M3.map : sh && (sh.id === "trsh" || (RV && sh.id === "rtsh")) ? ML : ($("rtmap") || {}).rtMl;
   if (!o || !g) return;
   const b = g.getBoundingClientRect(),
     len = o.prof[o.prof.length - 1][0],

@@ -344,9 +344,10 @@ const trPick = (r, p, pt, ll, map = ML) => {
 };
 /* nazwa punktu trasy stoi dalej, bo krążek z numerem jest większy niż kropka */
 function trOff() {
-  const X = TR ? [...new Set(TR.p)].map(k => rtFind(TR.r, k)).filter(Boolean) : [],
+  const Q = RV || TR,
+    X = Q ? [...new Set(Q.p)].map(k => rtFind(Q.r, k)).filter(Boolean) : [],
     st = X.filter(x => x.start && !x.own).map(rtShort),
-    hk = X.filter(x => x.i != null).map(x => TR.r.id + "|" + x.i);
+    hk = X.filter(x => x.i != null).map(x => Q.r.id + "|" + x.i);
   return {
     st: st.length ? ["case", ["in", ["get", "n"], ["literal", st]], ["literal", [0, 1.6]], ["literal", [0, 0.9]]] : [0, 0.9],
     /* odstęp nazwy maleje razem z kropką (hkZ) */
@@ -357,15 +358,16 @@ function trOff() {
 }
 function trDraw() {
   if (!ML || !ML.getStyle()) return;
-  const O = trOff();
+  const Q = RV || TR, // podgląd trasy (11i) albo układanie
+    O = trOff();
   if (ML.getLayer("st-l")) ML.setLayoutProperty("st-l", "text-offset", O.st);
   if (ML.getLayer("hk-p")) ML.setLayoutProperty("hk-p", "text-radial-offset", O.hk);
-  rtMarks(ML, TR && TR.r, TR ? TR.p : [], m3mMark);
-  const T = TR,
-    P = TR && TR.p.join();
-  Promise.resolve(TR ? rtLine(TR.r, TR.p) : null)
+  rtMarks(ML, Q && Q.r, Q ? Q.p : [], m3mMark);
+  const P = Q && Q.p.join();
+  Promise.resolve(Q ? rtLine(Q.r, Q.p) : null)
     .then(l => {
-      if (!ML || T !== TR || (TR && TR.p.join() !== P)) return;
+      const N = RV || TR;
+      if (!ML || N !== Q || (N && N.p.join() !== P)) return;
       const at = ML_TOP.indexOf("rl-l");
       rtLineOn(
         ML,
@@ -467,7 +469,7 @@ function trHoldBind() {
   const stop = () => clearTimeout(t),
     down = e => {
       stop();
-      if (RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
+      if (RV || RO || MODE !== "s" || !ML.getLayer("tn-r") || ML.getZoom() < TN_Z) return;
       if (e.originalEvent.touches && e.originalEvent.touches.length > 1) return;
       at = e.point;
       ll = e.lngLat;
@@ -498,6 +500,7 @@ function trHoldBind() {
 /* true = stuknięcie zużyte przez układanie trasy */
 function trTap(pt, ll) {
   if (Date.now() - trHeld < 900) return true;
+  if (RV) return true; // podgląd trasy: stuknięcia nic nie zmieniają
   if (!TR) return false;
   if (MODE !== "s") return (trEnd(), false);
   const k = trPick(TR.r, TR.p, pt, ll),

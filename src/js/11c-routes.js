@@ -579,25 +579,28 @@ ${rtActs(npt, r, t, save ? `<button type="button" class="btn pri" id="rtsave2">$
       $("rtlw").hidden = !on;
       $("rtsum").setAttribute("aria-expanded", String(on));
     };
-  $("rtvh").onclick = $("rtsum").onclick = () => flip();
+  /* na głównej mapie (11i) panel można jeszcze zsunąć do samej nazwy i liczb, żeby odsłonić mapę */
+  const step = up => {
+    if (sh.classList.contains("min")) return up && sh.classList.remove("min");
+    if (!up && $("rtlw").hidden && sh.closest(".rvm")) return sh.classList.add("min");
+    flip(up);
+  };
+  $("rtvh").onclick = () => (sh.classList.contains("min") ? step(true) : sh.closest(".rvm") ? step(false) : flip());
+  $("rtsum").onclick = () => (sh.classList.contains("min") ? step(true) : flip());
   let y0 = null;
   sh.addEventListener("pointerdown", e => (y0 = e.target.closest("button,a,.rtlw") && !e.target.closest(".rtvh") ? null : e.clientY));
   sh.addEventListener("pointerup", e => {
     if (y0 === null) return;
     const d = e.clientY - y0;
     y0 = null;
-    if (Math.abs(d) > 30) flip(d < 0);
+    if (Math.abs(d) > 30) step(d < 0);
   });
   if ($("rtmore"))
     $("rtmore").onclick = () => {
       const L = sh.querySelector(".rtvlinks");
       L.hidden = !L.hidden;
     };
-  rtMap(
-    r,
-    () => t.p,
-    () => {}
-  );
+  if (o.walk || !rvOpen(r, t.p)) rvOwn(r, t);
   const walk = o.walk;
   delete o.walk;
   if (!o.draft) offRoute(r, t);
