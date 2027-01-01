@@ -271,6 +271,7 @@ def main():
         BK[k] = Blisko([(1, ((e.get("center") or e)["lon"], (e.get("center") or e)["lat"])) for e in ov(f'[out:json][timeout:280];area["ISO3166-1"="{k}"]["admin_level"="2"]->.a;(nwr["amenity"="parking"](area.a){bb};node["highway"="bus_stop"](area.a){bb};node["railway"~"^(station|halt|tram_stop)$"](area.a){bb};);out center;')], 0.003)
     for kind in ("park", "stop"):
         for n, ll in K[kind]:
+            if re.match(r"\d+ - Kolejka", n): continue  # kolejka turystyczna w Dolinie Chochołowskiej to nie dojazd
             if kind == "park" and not BR.w(ll, 120): continue  # przystanek może stać przy drodze tylko dla autobusów (Kuźnice)
             for d, g in BG.w(ll, 120)[:1]: 
                 S.setdefault(g, (kind, n, ll))
