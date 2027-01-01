@@ -309,9 +309,7 @@ function sheetRatings() {
     sh = $("sheet");
   if (LOW || !r) return renderSheet();
   hikeCounts(r);
-  const o = $("opsec"),
-    h = o && o.closest(".sect") && o.closest(".sect").querySelector(".sh");
-  if (h) h.innerHTML = phOpHead(...phAvg(r));
+  phLeadFill(r);
   if (MODE === "s") hikeRefresh(Object.keys(RATEH[r.id] || {}).map(Number));
 }
 function hikeOps(r, i) {
@@ -364,7 +362,7 @@ function hikeOpsHtml(r, i, k, page) {
   const o = hikeOps(r, i),
     all = [...o.fr.map(x => [x, 1]), ...o.ot.map(x => [x, 0])].sort((a, b) => b[0].ord - a[0].ord); /* najpolubieńsza pierwsza */
   if (!all.length) return "";
-  const n = hkN[k] || 4,
+  const n = hkN[k] || (page ? 3 : 4),
     mine = a => a[0].a && store.uid && a[0].a === store.uid;
   const who = a =>
       `${a[0].u ? `<b class="nick" data-u="${esc(a[0].u)}">@${esc(a[0].u)}</b>` : `<b class="hopan">${tr("Anonim")}</b>`}${a[1] ? ` <span class="hopf">znajomy</span>` : ""}`,
@@ -375,12 +373,16 @@ function hikeOpsHtml(r, i, k, page) {
           ? `<span class="small hopl0">${IC.heart} ${a[0].lk}</span>`
           : "",
     note = a => (a[0].hn ? `${esc(a[0].hn)}${tlBtn(a[0].hn)}` : "");
-  /* strona szlaku: opinia wygląda jak na karcie ośrodka (.phqc) */
   const row = a =>
-    page
-      ? `<div class="phqc"><div><i aria-hidden="true">${esc((a[0].u || "?").charAt(0).toUpperCase())}</i>${who(a)}${a[0].st ? `<span class="phs">${"★".repeat(a[0].st)}</span>` : ""}</div><div class="hopb">${a[0].hn ? `<p data-nt>${note(a)}</p>` : ""}${like(a)}</div></div>`
-      : `<div class="hop"><div class="hopt">${who(a)}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${like(a)}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${note(a)}</div>` : ""}</div>`;
+    `<div class="hop"><div class="hopt">${who(a)}${a[0].st ? ` <span class="hkmy">${"★".repeat(a[0].st)}</span>` : ""}${like(a)}</div>${a[0].hn ? `<div class="small" data-nt style="white-space:pre-wrap">${note(a)}</div>` : ""}</div>`;
   const left = all.length - n;
+  if (page)
+    return `<div class="hops">${all
+      .slice(0, n)
+      .map(a => opRow({ u: a[0].u, st: a[0].st, t: a[0].hn, f: a[1], a: mine(a) ? "" : a[0].a, lk: a[0].lk, ld: a[0].ld, k }))
+      .join(
+        ""
+      )}${left > 0 ? `<button type="button" class="pgall hopmore" data-k="${esc(k)}" data-all="1">${tr("Pokaż wszystkie")} (${all.length})</button>` : ""}</div>`;
   return `<div class="hops"><div class="small frh">Opinie · ${all.length}</div>${all.slice(0, n).map(row).join("")}${left > 0 ? `<button type="button" class="btn sm hopmore" data-k="${esc(k)}">Pokaż następne (${Math.min(4, left)})</button>` : ""}</div>`;
 }
 async function likeHikeOp(k, author) {
@@ -530,6 +532,7 @@ function hkStat(r, v) {
   return { marked, total, filt: !RO && store.authed && marked > 0 && marked < total && hkMine.has(r.id) };
 }
 function hkHeadBtns(r, v) {
+  if (hkSeg) return "";
   const s = hkStat(r, v);
   return `${!RO && store.authed && s.marked > 0 && s.marked < s.total ? `<button type="button" class="btn sm hkall">${s.filt ? "Pokaż wszystkie" : "Tylko moje"}</button>` : ""}${r.id === "h-camino" || r.hikes.length < 4 ? "" : `<button class="btn sm" id="hkdir" type="button" onclick="toggleHkDir()">${hkDir > 0 ? "Od łatwych ↓" : "Od trudnych ↑"}</button>`}`;
 }
@@ -542,7 +545,9 @@ const hkNos = r => {
     .filter(k => !r.hikes[k].del && !isLink(r.hikes[k]))
     .forEach((k, n) => (HKNO.m[k] = n + 1));
 };
-let hkDf = null; /* filtr trudności na stronie miejsca: null albo 0–2 */
+let hkDf = null; /* część listy celów na stronie miejsca: null (wszystkie), "m" (moje) albo 0–2 (trudność) */
+let hkSeg = false; /* lista ma przełącznik Moje / Łatwe / Średnie / Trudne */
+const hkMore = new Set(); /* „miejsce|część” z rozwiniętą całą listą (domyślnie 5 celów) */
 const hikeShape = (r, v) => [curId, MODE, hkTab, hkDf, !!v, v && v.s, hkStat(r, v).filt, !!TRV].join("|");
 function hikeRedraw(i) {
   const sh = $("sheet"),
@@ -567,6 +572,8 @@ function hikeCounts(r) {
     f.innerHTML = placeFacts(r)
       .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`)
       .join("");
+  const mb = document.querySelector('#sheet .hkf [data-df="m"] b');
+  if (mb) mb.textContent = hkStat(r, v).marked;
   if (h) {
     h.innerHTML = hkHeadBtns(r, v);
     hkAllBind(h, r);
@@ -621,7 +628,7 @@ function hikeBind(root, r) {
     b =>
       (b.onclick = e => {
         e.stopPropagation();
-        openHubMap(r, +b.dataset.h);
+        flyPlace(r.id, +b.dataset.h);
       })
   );
   root.querySelectorAll(".hktrk").forEach(
@@ -662,7 +669,8 @@ function hikeBind(root, r) {
           i = +b.dataset.h,
           v = visits[r.id],
           kept = arHas(r.id, i) || (!!v && ARK.some(k => v[k] && v[k][i]));
-        p.innerHTML = `<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button><button class="aci" data-a="s">${IC.sos}<span>${tr("Pomoc w górach")}</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}${kept ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
+        const PA = TRV && TRV.id === r.id && TRV.i === i ? pgActs(r, i) : [];
+        p.innerHTML = `${PA.map((a, n) => `<button class="aci" data-pa="${n}">${a.ic}<span>${tr(a.l)}</span></button>`).join("")}<button class="aci" data-a="t">${IC.plus}<span>Dodaj do wyjazdu</span></button><button class="aci" data-a="s">${IC.sos}<span>${tr("Pomoc w górach")}</span></button>${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd lub poprawkę</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="f">${IC.edit}<span>Edytuj szlak (admin)</span></button><button class="aci bad" data-a="d">${IC.trash}<span>Usuń szlak (admin)</span></button>` : ""}${kept ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const bb = b.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - bb.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -671,7 +679,8 @@ function hikeBind(root, r) {
           const bt = ev.target.closest("button");
           if (!bt) return;
           hideNickPop();
-          if (bt.dataset.a === "s") sosOpen(r.c);
+          if (bt.dataset.pa) PA[+bt.dataset.pa].fn();
+          else if (bt.dataset.a === "s") sosOpen(r.c);
           else if (bt.dataset.a === "t") pickTripFor(r.id, h.n);
           else if (bt.dataset.a === "x") arForget(r.id, i);
           else if (bt.dataset.a === "e") openHikeReport(r, h);
@@ -683,11 +692,11 @@ function hikeBind(root, r) {
   root.querySelectorAll(".hopmore").forEach(
     b =>
       (b.onclick = () => {
-        hkN[b.dataset.k] = (hkN[b.dataset.k] || 4) + 4;
+        hkN[b.dataset.k] = b.dataset.all ? 999 : (hkN[b.dataset.k] || 4) + 4;
         hikeRedraw(+b.dataset.k.slice(b.dataset.k.lastIndexOf(":") + 1));
       })
   );
-  root.querySelectorAll(".hopl").forEach(
+  root.querySelectorAll(".hopl,.hops .opk").forEach(
     b =>
       (b.onclick = e => {
         e.stopPropagation();
@@ -774,7 +783,13 @@ function renderSheet0() {
   const dfOf = h => (DIFF.indexOf(h.d) < 0 ? 1 : DIFF.indexOf(h.d)),
     dfs = W || r.id === "h-camino" ? [] : [0, 1, 2].filter(k => r.hikes.some(h => !h.del && inTab(h) && dfOf(h) === k)),
     dfOn = dfs.length > 1 && r.hikes.filter(h => !h.del && inTab(h)).length > 3;
-  if (!dfOn) hkDf = null;
+  const isMine = i => !!v && !!((v.done && v.done[i]) || (v.hp && v.hp[i])),
+    mineN = W ? 0 : r.hikes.filter((h, i) => !h.del && inTab(h) && isMine(i)).length;
+  hkSeg = dfOn && !RO;
+  if (!hkSeg) hkDf = null;
+  else if (hkDf === null || (hkDf !== "m" && !dfs.includes(hkDf))) hkDf = mineN ? "m" : dfs[0];
+  const moreK = r.id + "|" + hkTab + hkDf;
+  let left = 0;
   let lastSec = null,
     lastDf = -2;
   const { marked: hkMarked, total: hkTotal, filt: hkFilt } = hkStat(r, v);
@@ -782,16 +797,22 @@ function renderSheet0() {
   const hikeVis = i => {
     const h = r.hikes[i];
     if (h.del || (trvOn && TRV.i !== i) || (!trvOn && !inTab(h))) return false;
-    if (!trvOn && hkDf !== null && dfOf(h) !== hkDf) return false;
+    if (!trvOn && hkDf === "m" && !isMine(i)) return false;
+    if (!trvOn && hkDf !== null && hkDf !== "m" && dfOf(h) !== hkDf) return false;
     const d = !!(v && v.done[i]),
       pl = !!(v && v.hp && v.hp[i]);
     return !(RO && !d) && !(hkFilt && !d && !pl && !trvOn);
   };
+  let shown = 0;
   const hikeCards = W
     ? ""
     : hikeOrder(r)
         .map(i => {
           if (!hikeVis(i)) return "";
+          if (hkSeg && !trvOn && hkDf !== "m" && !hkMore.has(moreK) && shown++ >= 5) {
+            left++;
+            return "";
+          }
           const h = r.hikes[i];
           const dfi = DIFF.indexOf(h.d),
             dfh =
@@ -897,30 +918,27 @@ function renderSheet0() {
     ? ""
     : RO && !hikeCards
       ? ""
-      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh"><b>${RO ? "Gdzie był" : "Cele"}</b><span class="hkh" style="display:flex;gap:6px;margin-left:auto;flex:none;white-space:nowrap">${wdTab ? "" : hkHeadBtns(r, v)}</span></div>${
-          dfOn && !trvOn && !wdTab
-            ? `<div class="hkf" role="group" aria-label="Trudność">${[
-                [null, "Wszystkie"],
-                [0, "Łatwe"],
-                [1, "Średnie"],
-                [2, "Trudne"]
-              ]
-                .filter(([k]) => k === null || dfs.includes(k))
-                .map(([k, l]) => `<button type="button" data-df="${k ?? ""}" aria-pressed="${hkDf === k}">${l}</button>`)
-                .join("")}</div>`
-            : ""
-        }${
+      : `<div class="sect hks${trvOn ? " trvk" : ""}"><div class="sh">${
           (split || wdN) && !trvOn
-            ? `<div class="seg" style="margin:0 0 8px">${[
-                ["p", "Punkty i szlaki"],
+            ? `<div class="pgt" role="group" aria-label="${RO ? "Gdzie był" : "Cele"}">${[
+                ["p", RO ? "Gdzie był" : "Cele"],
                 split && ["r", rtOn(r) ? "Trasy" : "Połączenia"],
-                walks && ["w", `Wędrówki<em>${wdN || ""}</em>`]
+                walks && ["w", `Wędrówki${wdN ? ` <em>${wdN}</em>` : ""}`]
               ]
                 .filter(Boolean)
-                .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" data-tab="${k}">${l}</button>`)
+                .map(([k, l]) => `<button type="button" class="hktab${hkTab === k ? " on" : ""}" aria-pressed="${hkTab === k}" data-tab="${k}">${l}</button>`)
+                .join("")}</div>`
+            : `<b>${RO ? "Gdzie był" : "Cele"}</b>`
+        }<span class="hkh">${wdTab ? "" : hkHeadBtns(r, v)}</span></div>${
+          hkSeg && !trvOn && !wdTab && !rtTab
+            ? `<div class="hkf" role="group" aria-label="Trudność">${[["m", "Moje"], ...dfs.map(k => [k, ["Łatwe", "Średnie", "Trudne"][k]])]
+                .map(
+                  ([k, l]) =>
+                    `<button type="button" data-df="${k}" aria-pressed="${hkDf === k}"><b>${k === "m" ? mineN : r.hikes.filter(h => !h.del && inTab(h) && dfOf(h) === k).length}</b>${l}</button>`
+                )
                 .join("")}</div>`
             : ""
-        }${wdTab ? `<div data-wdh>${wdPanel(r)}</div>` : rtTab ? rtPanel(r) : hikeCards}${!RO && SBC && store.sb && !rtTab && !wdTab ? `<button type="button" class="btn sm hkmiss" style="margin-top:10px;width:100%">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
+        }${wdTab ? `<div data-wdh>${wdPanel(r)}</div>` : rtTab ? rtPanel(r) : hikeCards || (hkSeg ? `<div class="small pge">${tr("Zaznacz „Byłem” albo „Planuję” przy celu, a pojawi się tutaj.")}</div>` : "")}${left && !wdTab && !rtTab ? `<button type="button" class="pgall" data-more="${moreK}">${tr("Pokaż wszystkie")} (${left + 5})</button>` : ""}${!RO && SBC && store.sb && !rtTab && !wdTab ? `<button type="button" class="pgl hkmiss">＋ Dodaj brakujący punkt lub szlak</button>` : ""}</div>`;
   const sks0 = W ? [] : [...new Set(r.hikes.map(h => h.sk).filter(Boolean))];
   const sks = RO ? sks0.filter(sk => v && v.sz && v.sz[sk]) : sks0;
   const szList = () =>
@@ -1051,7 +1069,7 @@ function renderSheet0() {
           document.body.append(p);
         }
         const canRep = !RO && SBC && store.sb;
-        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${RO ? "" : `<button class="aci" data-a="c">${IC.compare}<span>Porównaj z…</span></button>`}${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}${!RO && (visits[r.id] || ARCH[arKey(r.id)]) ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
+        p.innerHTML = `<button class="aci" data-a="m">${IC.map}<span>Pokaż na mapie</span></button><button class="aci" data-a="n">${IC.compass}<span>Nawiguj (Mapy Google)</span></button>${W && !RO && SBC ? `<button class="aci" data-a="o">${IC.users}<span>${tr("Kto ze mną?")}</span></button>` : ""}${RO ? "" : `<button class="aci" data-a="c">${IC.compare}<span>Porównaj z…</span></button>`}${canRep ? `<button class="aci" data-a="e">${IC.warn}<span>Zgłoś błąd w danych</span></button>` : ""}${canRep && store.admin ? `<button class="aci" data-a="a">${IC.edit}<span>Edytuj dane (admin)</span></button>${byIdW[r.id] && !String(r.id).startsWith("x-w-imp-") ? `<button class="aci" data-a="g">${IC.link}<span>Połącz z… (admin)</span></button>` : ""}<button class="aci bad" data-a="d">${IC.trash}<span>Usuń ośrodek (admin)</span></button>` : ""}${!RO && (visits[r.id] || ARCH[arKey(r.id)]) ? `<button class="aci bad" data-a="x">${IC.trash}<span>Usuń na stałe</span></button>` : ""}`;
         p.style.display = "flex";
         const b = hg.getBoundingClientRect();
         p.style.right = Math.max(8, window.innerWidth - b.right) + "px"; // od prawej: dłuższe tłumaczenie rozszerza menu w lewo
@@ -1062,13 +1080,10 @@ function renderSheet0() {
           hideNickPop();
           if (bt.dataset.a === "x") arForget(r.id);
           else if (bt.dataset.a === "c") openCompare(r.id);
+          else if (bt.dataset.a === "o") outQuick(r.id);
           else if (bt.dataset.a === "n") window.open("https://www.google.com/maps/search/?api=1&query=" + r.y + "," + r.x, "_blank", "noopener");
           else if (bt.dataset.a === "m") {
-            closeSheet();
-            show("mapa");
-            try {
-              mapGoTo(r);
-            } catch (e) {}
+            flyPlace(r.id);
           } else if (bt.dataset.a === "a") {
             closeSheet();
             openEditPlace(r, null);
@@ -1087,7 +1102,7 @@ function renderSheet0() {
         };
       };
   }
-  if (!RO && SBC && store.sb && $("opsec")) loadOpinions(r.id);
+  if (!RO && SBC && store.sb && (W || rateOn())) loadOpinions(r.id);
   if (!W) loadHikeOps(r.id);
   document.querySelectorAll("#sheet .hkmap").forEach(
     b =>
@@ -1105,6 +1120,13 @@ function renderSheet0() {
         renderSheet();
       })
   );
+  document.querySelectorAll("#sheet [data-more]").forEach(
+    b =>
+      (b.onclick = () => {
+        hkMore.add(b.dataset.more);
+        renderSheet();
+      })
+  );
   document.querySelectorAll("#sheet .hkmiss").forEach(
     b =>
       (b.onclick = () => {
@@ -1119,7 +1141,7 @@ function renderSheet0() {
       f.onclick = e => {
         const b = e.target.closest("[data-df]");
         if (!b) return;
-        hkDf = b.dataset.df === "" ? null : +b.dataset.df;
+        hkDf = b.dataset.df === "m" ? "m" : +b.dataset.df;
         const min = $("sheet").querySelector(".phb").offsetHeight;
         renderSheet();
         $("sheet").querySelector(".phb").style.minHeight = min + "px"; // krótsza lista nie przesuwa strony pod palcem
@@ -1678,7 +1700,7 @@ function trvWiki(host, q) {
 const trvFiles = q =>
   trvWiki(
     "commons.wikimedia.org",
-    `${q}&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=330&iiextmetadatafilter=Artist%7CLicenseShortName%7CCategories`
+    `${q}&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=640&iiextmetadatafilter=Artist%7CLicenseShortName%7CCategories`
   );
 /* artykuły Wikipedii o tym miejscu (po nazwie, w promieniu 3 km) */
 function trvHits(lang, lat, lon, names) {
@@ -1864,7 +1886,19 @@ function trvPhotos() {
         ends();
       };
       ends();
-      trvDrag(strip);
+      const big = el.closest(".pgh");
+      trvDrag(strip, !!big);
+      if (big) {
+        big.classList.add("has");
+        bl.onclick = () => strip.scrollBy({ left: -strip.clientWidth, behavior: "smooth" });
+        br.onclick = () => strip.scrollBy({ left: strip.clientWidth, behavior: "smooth" });
+        const c = document.createElement("span"),
+          n = () => (c.textContent = Math.round(strip.scrollLeft / (strip.clientWidth || 1)) + 1 + " / " + L.length);
+        c.className = "pgk";
+        el.append(c);
+        strip.addEventListener("scroll", n, { passive: true });
+        n();
+      }
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
@@ -1875,7 +1909,7 @@ function trvPhotos() {
 }
 /* pasek przesuwany palcem i myszą w kodzie. Palec: zdarzenia touch z preventDefault od pierwszego ruchu w bok,
    żeby przeglądarka nie przejęła gestu po kilku pikselach (tak robiło pointercancel); ruch w pionie zostaje dla niej */
-function trvDrag(row) {
+function trvDrag(row, snap) {
   let g = null,
     raf = 0,
     moved = false;
@@ -1904,6 +1938,15 @@ function trvDrag(row) {
       if (!g) return;
       /* rozpęd po szybkim machnięciu */
       let v = moved && t - g.t < 80 ? Math.max(-60, Math.min(60, g.v * 16)) : 0;
+      if (snap) {
+        /* jedno zdjęcie na ekran: zatrzymuje się na najbliższym, po machnięciu na następnym */
+        const w = row.clientWidth || 1,
+          a = Math.round(g.from / w),
+          b = Math.abs(v) > 4 ? a + Math.sign(v) : Math.round(row.scrollLeft / w);
+        g = null;
+        if (moved) row.scrollTo({ left: Math.max(a - 1, Math.min(a + 1, b)) * w, behavior: "smooth" });
+        return;
+      }
       g = null;
       const glide = () => {
         if (Math.abs(v) < 0.6 || !row.isConnected) return;

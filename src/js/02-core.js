@@ -71,6 +71,8 @@ const IC = {
   link: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   cloud: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg>',
   ski: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="4" r="2"/><path d="M13.5 8.5 8.5 11l4 3-2 4.5"/><path d="m13.5 8.5 2 3.5h3.5"/><path d="m3 16 15.3 5.4a2.6 2.6 0 0 0 2.7-.6"/></svg>',
+  route:
+    '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>',
   boot: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h7v7l6 2.6a4 4 0 0 1 2.5 3.7V17H4V9z"/><path d="M4 17v4h16.5v-4"/><path d="M9 6.5h3M9 10h3"/></svg>',
   lift: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5 21.5 2.5"/><path d="M12 4v5"/><rect x="4.5" y="9" width="15" height="11.5" rx="3"/><path d="M4.5 14.5h15M12 9v5.5"/></svg>',
   pie: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13 18 5.5a9.5 9.5 0 0 1 3.5 7.5z"/><path d="M2.5 13v6h19v-6"/><path d="M2.5 16h19"/></svg>',

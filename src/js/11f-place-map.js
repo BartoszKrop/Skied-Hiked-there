@@ -197,11 +197,6 @@ function lowDraw() {
   const B = (s, ic, t) => `<button type="button" data-s="${s}" class="${st === s ? "on" : ""}" aria-pressed="${st === s}">${ic} ${tr(t)}</button>`;
   c.querySelector(".lwb").innerHTML = RO ? "" : B("v", CHK, "Byłem") + B("p", IC.plan, "Planuję");
   lowAsk(c, r, st);
-  const old = c.querySelector(".m3b"),
-    b3 = m3Btn(r, LOWH);
-  if (old) old.remove();
-  if (b3) c.append(b3);
-  c.classList.toggle("has3", !!b3);
 }
 /* po „Byłem”: kiedy i jak było, dwa niskie rzędy do pominięcia (znikają z kartą). Zimą sezon (rok bez miesiąca = sezon kończący się w tym roku,
    bieżący sezon = bieżący miesiąc), latem rok; ośrodek i całe miejsce → stays, punkt huba → hd[i] / hr[i] */
@@ -620,9 +615,7 @@ function placeMap(r, hi = null) {
     el.setAttribute("aria-label", tr("Otwórz mapę"));
     el.innerHTML = `${mmHill(r.id)}<span class="mmbox"></span><span class="mmat">© OpenFreeMap, OpenMapTiles, OpenStreetMap</span>`;
     el.onclick = () => {
-      const r = byId[curId];
-      if (window.WebGL2RenderingContext && (MODE === "w" || m3Cfg(r))) return open3d(r, TRV && TRV.id === r.id ? TRV.i : null);
-      MODE === "w" || !r.hikes.some(onMap) ? openPlaceMap(r) : openHubMap(r);
+      flyPlace(curId); // jedna mapa w całej aplikacji: główna, przybliżona na to miejsce
     };
     M.hi = hi;
     MINI = M;
@@ -1184,8 +1177,7 @@ function placeCard(r, v) {
   top.append(placeMap(r));
   if (q(".snav")) top.append(q(".snav"));
   sh.prepend(bar, top); // pasek „wstecz” i menu zostaje u góry przy przewijaniu
-  const b3 = m3Btn(r);
-  if (b3) top.append(b3);
+  top.insertAdjacentHTML("beforeend", `<span class="pgm">${IC.map}${tr("Na mapie")}</span>`);
   /* nazwa na obrazie gór */
   const nm = document.createElement("div"),
     h2 = hero.querySelector("h2");
@@ -1198,15 +1190,9 @@ function placeCard(r, v) {
   if (desc && !desc.classList.length) {
     desc.className = "smdesc open";
   } else desc = null;
-  /* liczby są już w linii faktów, zostaje podział trudności */
   tiles.querySelectorAll(".tile:not(.dbt),.pst").forEach(t => t.remove());
   if (W) tiles.innerHTML = pisteBar(r);
-  if (!tiles.children.length) tiles.remove();
-  if (been && W) {
-    const d = v.stays.reduce((a, s) => a + (+s.d || 0), 0),
-      b = q('#sstat [data-s="v"]');
-    if (d && b) b.append(`, ${tr(d + " " + plur(d, "dzień", "dni", "dni"))}`);
-  }
+  if (!W || !tiles.children.length) tiles.remove();
   const first = q(".stay.ro");
   if (first) {
     const box = document.createElement("div");
@@ -1217,36 +1203,74 @@ function placeCard(r, v) {
   const rate = q("#sstars") && q("#sstars").closest(".fld"),
     note = [...sh.querySelectorAll(":scope>.fld")].find(f => f !== rate),
     wx = q(".wxn");
-  if (rate) rate.classList.add("clrate");
   if (link) {
     link.classList.add("offs");
     link.removeAttribute("style");
+    if (W && r.w) link.firstChild.textContent = r.w.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " ";
   }
-  /* wariant G: nazwa i opis, byłeś?, co mówią inni, cele z numerami jak na mapie; dalej Twoje wizyty i reszta */
-  const visit = [sect("#saddstay"), rate, note, q(":scope>.rcat")],
-    about = phAbout(null, tiles.isConnected ? tiles : null, wx),
-    who = q("#opfr"),
-    act = [q("#sstat") || q(".two"), q(".frwant"), q(".outq")],
+  /* wariant A: miejsce (fakty, opis, link, Byłem/Planuję), moja notatka, opinie, trasy albo cele; wizyty zwinięte, bo mało kto je wpisuje */
+  const stays = sect("#saddstay"),
+    mine = been && !RO ? pgNote(q("#sstars"), note && note.querySelector(".nview")) : null,
+    act = [q("#sstat") || q(".two"), q(".frwant")],
     fav = q("#favruns"),
     ops = sect("#opsec"),
     hikes = q(".hks"),
-    fx = W ? phFacts(placeFacts(r).filter(x => !String(x[0]).startsWith("★"))) : null,
-    lead = ops ? null : phLead();
-  if (ops) ops.querySelector(".sh").innerHTML = phOpHead(...phAvg(r));
+    lead = phLead(),
+    fr = friendsAt(r.id);
+  let who = q("#opfr");
+  if (!who && fr.length) {
+    who = phEl("", friendsHtml(r.id));
+    who.id = "opfr";
+  }
+  if (ops) ops.remove();
+  if (rate) rate.remove();
+  if (note) note.remove();
+  const oq = q(".outq");
+  if (oq) oq.remove(); // „Kto ze mną?” jest w menu ⋮
+  let runs = null;
+  if (W && (fav || tiles.children.length)) {
+    runs = phEl("sect pgr", `<div class="sh"><b>${tr("Trasy")}</b>${r.k ? `<span>${Math.round(r.k)} km</span>` : ""}</div>`);
+    runs.append(...[tiles.children.length ? tiles : null, fav].filter(Boolean));
+  }
+  const last = ((v && v.stays) || []).slice().sort((a, b) => (+b.y || 0) - (+a.y || 0) || (+b.m || 0) - (+a.m || 0))[0],
+    visit =
+      stays &&
+      pgDet(
+        "vis",
+        W ? "Moje wizyty" : "Kiedy byłem",
+        v.stays.length,
+        last && last.y ? `${tr("ostatnio")} ${esc(fmtYM(String(last.y), last.m ? String(last.m).padStart(2, "0") : ""))}` : "",
+        stays
+      ),
+    about = phAbout(null, wx);
   hero.remove();
-  [nm, desc, link, ...act, fx, ...(ops ? [ops] : [lead, W ? who : null]), W ? fav : hikes, ...visit, about, ops || W ? null : who]
+  [nm, desc, link, ...act, mine, ...(W ? [lead, who, runs] : [hikes, lead, who]), visit, q(":scope>.rcat"), about]
     .filter(Boolean)
     .forEach(e => close.before(e));
   fitName(h2);
+  if (desc && !W) pgClamp(desc);
   if (row && row !== link) row.remove();
   obrBtn(r, v);
   phBody(sh, top, [
-    ["Opinie", ops || lead],
-    [W ? "Trasy" : "Cele", W ? fav : hikes],
-    ["O miejscu", about],
-    ["Moje", been ? visit.find(Boolean) : null]
+    ["Opinie", lead],
+    [W ? "Trasy" : "Cele", W ? runs : hikes],
+    ["Moje", mine]
   ]);
   phLeadFill(r);
+}
+/* długi opis miejsca latem: dwie linie i „Cały opis”, żeby cele były bliżej */
+function pgClamp(d) {
+  const k = "ds|" + curId;
+  if (PGO.has(k) || d.textContent.length < 130) return;
+  const b = phEl("pgc");
+  b.innerHTML = `<button type="button">${tr("Cały opis")}</button>`;
+  d.classList.add("cut");
+  d.after(b);
+  b.firstChild.onclick = () => {
+    PGO.add(k);
+    d.classList.remove("cut");
+    b.remove();
+  };
 }
 /* ---------- wspólny układ strony ośrodka, miejsca i szczytu: góry w 3D zostają pod spodem, treść na nie wjeżdża ---------- */
 const phEl = (c, html = "") => {
@@ -1283,40 +1307,42 @@ function placeFacts(r) {
   if (fr) L.push([fr, tr(plur(fr, "znajomy", "znajomych", "znajomych"))]);
   return L.slice(0, 4);
 }
-/* najlepszy głos: najpierw znajomy z tekstem, potem najbardziej lubiana opinia */
+/* opinie z tekstem na stronie miejsca: najpierw znajomi, potem najbardziej lubiane; latem z nazwą celu */
 function phVoices(r) {
-  const X = [];
-  if (TRV && TRV.id === r.id) {
-    const o = hikeOps(r, TRV.i);
-    o.fr.forEach(x => X.push({ u: x.u, st: x.st, t: x.hn, o: x.ord + 1e6 }));
-    o.ot.forEach(x => X.push({ u: x.u, st: x.st, t: x.hn, o: x.ord }));
-  } else {
-    friendsAt(r.id).forEach(x => {
-      const t = (x.e.n || "").trim();
-      if (t) X.push({ u: x.u, st: x.e.r, t, o: 1e6 });
-      if (MODE === "s")
-        Object.keys(x.e.hn || {}).forEach(i => {
-          const h = r.hikes[i],
-            n = (x.e.hn[i] || "").trim();
-          if (h && !h.del && n && x.e.done && x.e.done[i]) X.push({ u: x.u, st: (x.e.hr || {})[i], t: n, w: hkShort(h), o: 1e6 - 1 });
-        });
-    });
-    const fl = frLow();
-    if (MODE === "w" || rateOn())
-      ((OPN[opKey(r.id)] || {}).list || []).forEach(x => {
-        const t = String(x.note || "").trim();
-        if (t && x.author !== store.uid && !fl.includes(String(x.username || "").toLowerCase())) X.push({ u: x.username, st: x.rating, t, o: opOrd(x) });
+  const X = [],
+    fl = frLow(),
+    low = u => String(u || "").toLowerCase(),
+    W = MODE === "w",
+    L = W || rateOn() ? (OPN[opKey(r.id)] || {}).list || [] : (HOP[r.id] || {}).list || [],
+    lk = z => (z ? { a: z.author, lk: +z.likes || 0, ld: !!z.liked } : {});
+  friendsAt(r.id).forEach(x => {
+    const t = (x.e.n || "").trim();
+    if (t) X.push({ u: x.u, st: x.e.r, t, f: 1, o: 1e6, ...lk(W || rateOn() ? L.find(z => low(z.username) === low(x.u)) : null) });
+    if (!W)
+      Object.keys(x.e.hn || {}).forEach(i => {
+        const h = r.hikes[i],
+          n = (x.e.hn[i] || "").trim();
+        if (h && !h.del && n && x.e.done && x.e.done[i])
+          X.push({
+            u: x.u,
+            st: (x.e.hr || {})[i],
+            t: n,
+            w: hkShort(h),
+            i,
+            k: r.id + ":" + i,
+            f: 1,
+            o: 1e6 - 1,
+            ...lk(L.find(z => +z.hike === +i && low(z.username) === low(x.u)))
+          });
       });
-    else
-      ((HOP[r.id] || {}).list || []).forEach(x => {
-        const t = String(x.note || "").trim(),
-          h = r.hikes[+x.hike];
-        if (t && h && !h.del && x.author !== store.uid && !fl.includes(String(x.username || "").toLowerCase()))
-          X.push({ u: x.username, st: +x.rating, t, w: hkShort(h), o: opOrd(x) });
-      });
-  }
-  X.sort((a, b) => b.o - a.o);
-  return X;
+  });
+  L.forEach(x => {
+    const t = String(x.note || "").trim(),
+      h = W || rateOn() ? null : r.hikes[+x.hike];
+    if (!t || x.author === store.uid || fl.includes(low(x.username)) || (!W && !rateOn() && (!h || h.del))) return;
+    X.push({ u: x.username, st: +x.rating, t, o: opOrd(x), ...lk(x), ...(h ? { w: hkShort(h), i: +x.hike, k: r.id + ":" + x.hike } : {}) });
+  });
+  return X.sort((a, b) => b.o - a.o);
 }
 /* średnia i liczba ocen: ośrodek albo szlak; latem miejsce = wszystkie jego szlaki razem */
 function phAvg(r) {
@@ -1330,14 +1356,17 @@ function phAvg(r) {
     n = L.reduce((k, x) => k + x.n, 0);
   return [n ? L.reduce((k, x) => k + x.a * x.n, 0) / n : 0, n];
 }
-const phOpHead = (a, n) => `<b class="phoh">${tr("Co mówią inni")}</b>${n ? `<span class="phoa"><b>${fmtAvg(a)}</b> ★ ${nRat(n)}</span>` : ""}`;
+const phOpHead = (a, n) => `<b class="phoh">${tr("Opinie")}</b>${n ? `<span class="phoa" title="${nRat(n)}"><i>★</i> <b>${fmtAvg(a)}</b> (${n})</span>` : ""}`;
 /* nad nazwą nic nie leży: kraj i ile celów za Tobą */
 function placeSub(r) {
   const c = r.c
     .split(",")
     .map(c => esc(tr(cname(c))))
     .join(", ");
-  if (MODE === "w") return [c, r.g.length ? esc(r.g[r.g.length - 1]) : ""].filter(Boolean).join(" · ");
+  if (MODE === "w")
+    return [c, r.k ? `${Math.round(r.k)} km ${tr("tras")}` : "", r.e ? `${tr("do")} ${r.e} m` : "", r.g.length ? esc(r.g[r.g.length - 1]) : ""]
+      .filter(Boolean)
+      .join(" · ");
   const n = liveN(r),
     d = doneIx(r, visits[r.id]).length;
   return `${c}, ${d ? `${tr("byłeś w")} ${d} ${tr("z")} ${n}` : `${n} ${tr(plur(n, "cel", "cele", "celów"))}`}`;
@@ -1347,24 +1376,19 @@ function phLeadFill(r) {
   if (!b || !r) return;
   const X = phVoices(r),
     [a, n] = phAvg(r),
-    all = b.dataset.all === "1",
-    cut = t => (all || t.length <= 170 ? t : t.slice(0, 168).replace(/\s+\S*$/, "") + "…");
+    all = b.dataset.all === "1";
   b.hidden = !X.length && !n;
   if (b.hidden) return;
-  b.innerHTML = `<div class="sh">${phOpHead(a, n)}</div>${(all ? X : X.slice(0, 1))
-    .map(
-      x =>
-        `<div class="phqc"><div><i aria-hidden="true">${esc((x.u || "?").charAt(0).toUpperCase())}</i>${x.u ? `<b class="nick" data-u="${esc(x.u)}">@${esc(x.u)}</b>` : `<b>${tr("Anonim")}</b>`}${x.st ? `<span class="phs">${"★".repeat(x.st)}</span>` : ""}</div><p>${esc(cut(x.t))}</p>${x.w ? `<small>${esc(x.w)}</small>` : ""}</div>`
-    )
-    .join(
-      ""
-    )}${X.length > 1 || (X[0] && X[0].t.length > 170) ? `<button type="button" class="phqm">${all ? tr("Pokaż mniej") : `${tr("Wszystkie opinie")} (${X.length})`}</button>` : ""}`;
-  const m = b.querySelector(".phqm");
-  if (m)
-    m.onclick = () => {
+  b.innerHTML = `<div class="sh">${phOpHead(a, n)}</div>${(all ? X : X.slice(0, 3)).map(opRow).join("") || `<div class="small">${tr("Brak opinii z tekstem.")}</div>`}${X.length > 3 ? `<button type="button" class="pgall">${all ? tr("Pokaż mniej") : `${tr("Pokaż wszystkie")} (${X.length})`}</button>` : ""}`;
+  b.onclick = e => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.matches(".pgall")) {
       b.dataset.all = all ? "" : "1";
       phLeadFill(r);
-    };
+    } else if (t.matches(".opk")) t.dataset.k ? likeHikeOp(t.dataset.k, t.dataset.a) : likeOpinion(r.id, t.dataset.a);
+    else if (t.matches(".opw")) trvOpen(r.id, +t.dataset.hk);
+  };
 }
 
 /* treść w jednym pudełku nad obrazem i przyciski do części strony (zostają u góry przy przewijaniu) */
@@ -1416,64 +1440,21 @@ function phBody(sh, top, tabs) {
   });
   b.prepend(n);
 }
-/* strona szczytu w tym samym układzie: mapa miejsca podjeżdża do niego */
-/* zamiast pigułek cztery okrągłe przyciski zależne od statusu; reszta działań pod „Więcej” */
-let TRVR = ""; // cel i status przy ostatnim rysowaniu: po zmianie statusu przyciski przenikają
-function trvRound(r, i, hk, mine) {
-  const p = hk.querySelector(".trvpills");
-  if (!p) return;
+/* działania strony celu, które są pod ⋮ (dojazd, kto ze mną, obraz, wyślij…) */
+function pgActs(r, i) {
   const h = r.hikes[i],
-    v = sVisits[r.id],
-    trk = p.querySelector(".hktrk"),
-    who = hikeWho(r, i),
-    date = v && v.hd && v.hd[i] ? fmtDays(v.hd[i]) : "",
-    A = {
-      mapy: h.ll && onMap(h) && { ic: IC.map, l: "Trasa", full: "Mapy.com", href: mapyTo(h.ll) },
-      go: { ic: IC.plane, l: "Dojazd", href: "https://www.google.com/maps/dir/?api=1&destination=" + (h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x) },
-      with: SBC && { ic: IC.users, l: "Kto ze mną", fn: () => outQuick(curId, i) },
-      date: mine && { ic: IC.cal, l: date || "Kiedy?", full: date ? tr("Kiedy byłem") + ": " + date : "Kiedy byłeś?", raw: !!date, fn: () => hikeDateEdit(i) },
-      img: mine && h.ll && o3ok() && { ic: IC.img, l: "Obraz", full: "Obraz 9:16", fn: () => openShare("m3", { r, i }) },
-      send: trvUrl(r, i) && { ic: IC.share, l: "Wyślij", full: "Udostępnij", fn: () => trvShare(i) },
-      trk: trk && { ic: IC.pin, l: "Pokaż trasę", fn: () => trk.click() },
-      who: who.length && { ic: IC.users, l: "Kto był", sub: nickList(who), fn: () => openHikeWho(r, i) }
+    mine = hkState(r.id, i) === "v";
+  return [
+    {
+      ic: IC.plane,
+      l: "Dojazd",
+      fn: () => window.open("https://www.google.com/maps/dir/?api=1&destination=" + (h.ll ? h.ll[1] + "," + h.ll[0] : r.y + "," + r.x), "_blank", "noopener")
     },
-    main = (mine ? ["date", "img", "send"] : ["mapy", "go", "with"]).filter(k => A[k]),
-    rest = Object.keys(A).filter(k => A[k] && !main.includes(k)),
-    txt = a => (a.raw && !a.full ? esc(a.l) : tr(a.full || a.l)),
-    el = (a, cls, inner) =>
-      a.href ? `<a class="${cls}" target="_blank" rel="noopener" href="${a.href}">${inner}</a>` : `<button type="button" class="${cls}">${inner}</button>`,
-    row = document.createElement("div"),
-    key = r.id + "|" + i;
-  row.className = "trvr" + (TRVR && TRVR !== key + mine && TRVR.startsWith(key) ? " fade" : "");
-  TRVR = key + mine;
-  row.innerHTML =
-    main.map(k => el(A[k], "trvb1", `<i>${A[k].ic}</i><span>${A[k].raw ? esc(A[k].l) : tr(A[k].l)}</span>`)).join("") +
-    `<button type="button" class="trvb1 trvmore"><i>${IC.more}</i><span>${tr("Więcej")}</span></button>`;
-  main.forEach((k, n) => A[k].fn && (row.children[n].onclick = A[k].fn));
-  const more = row.lastChild;
-  more.onclick = () => {
-    let m = $("nickpop");
-    if (!m) {
-      m = document.createElement("div");
-      m.id = "nickpop";
-      document.body.append(m);
-    }
-    m.innerHTML = rest.map(k => el(A[k], "aci", `${A[k].ic}<span>${txt(A[k])}${A[k].sub ? `<small>${A[k].sub}</small>` : ""}</span>`)).join("");
-    rest.forEach(
-      (k, n) =>
-        (m.children[n].onclick = e => {
-          e.stopPropagation();
-          hideNickPop();
-          if (A[k].fn) A[k].fn();
-        })
-    );
-    m.onclick = null;
-    m.style.display = "flex";
-    const b = more.getBoundingClientRect();
-    m.style.right = Math.max(8, innerWidth - b.right) + "px";
-    m.style.top = (b.bottom + 6 + m.offsetHeight > innerHeight ? Math.max(8, b.top - 6 - m.offsetHeight) : b.bottom + 6) + "px";
-  };
-  p.replaceWith(row);
+    SBC && { ic: IC.users, l: "Kto ze mną?", fn: () => outQuick(r.id, i) },
+    mine && h.ll && o3ok() && { ic: IC.img, l: "Obraz 9:16", fn: () => openShare("m3", { r, i }) },
+    trvUrl(r, i) && { ic: IC.share, l: "Udostępnij", fn: () => trvShare(i) },
+    h.rid && TRK_ON && { ic: IC.pin, l: "Pokaż trasę", fn: () => openTrack(h.rid, h.n) }
+  ].filter(Boolean);
 }
 /* droga przez kolejne punkty trasy (h.rt): które masz za sobą, stuknięcie otwiera punkt */
 function trvWay(r, h) {
@@ -1494,30 +1475,22 @@ function trvWay(r, h) {
   };
   return e;
 }
+/* strona celu: zdjęcia i mapka w rogu, fakty w jednym rzędzie, opis, Byłem/Planuję, Ułóż trasę i Mapy.com, notatka, opinie, trasa */
 function trvCard(r, i) {
   const sh = $("sheet"),
     h = r.hikes[i],
     q = s => sh.querySelector(s),
-    bar = q(".trvbar"),
-    head = q(".trvh"),
     hk = q(".trvb"),
-    T = trasa(r, h),
     hg = hikeNameHgt(h),
-    top = phEl("phtop trvk"),
-    nm = phEl(
-      "phn lo",
-      `<h2>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</h2><div class="phsub">${[r.n.replace(/\s*\([^)]*\)/g, "").trim(), h.d && tr(h.d), h.t, hg && hg + " m"].filter(Boolean).map(esc).join(", ")}${h.sk ? " · " + esc(h.sk) : ""}</div>`
-    ),
-    back = bar.querySelector(".trvback"),
-    gear = q(".trvpills .hkgear"),
+    top = phEl("pgh trvk", mmHill(r.id)),
     pb = phEl("phbar trvk"),
     st = phEl("phst"),
-    set = (e, t) => {
-      e.className =
-        "tick" + (e.classList.contains("plan") ? " plan" : "") + (e.classList.contains("on") ? " on" : "") + (e.classList.contains("pon") ? " pon" : "");
-      e.innerHTML = (e.classList.contains("plan") ? IC.plan : CHK) + tr(t);
-      st.append(e);
-    };
+    back = q(".trvback"),
+    gear = q(".trvpills .hkgear"),
+    nm = phEl(
+      "phn lo",
+      `<h2>${esc(hg ? h.n.replace(/\s*\(\d{3,4}\s?m\)/, "") : h.n)}</h2><div class="phsub">${[r.n.replace(/\s*\([^)]*\)/g, "").trim(), tr(cname(r.c.split(",")[0])), h.sk].filter(Boolean).map(esc).join(" · ")}</div>`
+    );
   back.className = "hclose";
   back.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
   back.setAttribute("aria-label", tr("Wróć") + ": " + r.n);
@@ -1526,45 +1499,96 @@ function trvCard(r, i) {
     gear.className = "hgear hkgear";
     pb.append(gear);
   }
-  const b3 = h.ll && m3Btn(r, i);
-  if (b3) pb.lastElementChild === back ? pb.append(b3) : pb.lastElementChild.before(b3);
-  if (b3) setTimeout(() => TRV && TRV.id === r.id && TRV.i === i && m3Warm(r, i), 900); // góry gotowe przed stuknięciem w „3D”
-  const tk = [...hk.querySelectorAll(".tk2 .tick")];
-  if (tk[0]) set(tk[0], "Byłem");
-  if (tk[1]) set(tk[1], "Planuję");
+  hk.querySelectorAll(".tk2 .tick").forEach((e, n) => {
+    e.className =
+      "tick" +
+      ["plan", "on", "pon"]
+        .filter(c => e.classList.contains(c))
+        .map(c => " " + c)
+        .join("");
+    e.innerHTML = (n ? IC.plan : CHK) + tr(n ? "Planuję" : "Byłem");
+    st.append(e);
+  });
   const pie = hk.querySelector(".hkpie");
   if (pie) st.append(pie);
-  const fx = phFacts([T && [String(T.km).replace(".", ",") + " km", tr("długość")], T && ["↑ " + T.up + " m", tr("podejście")]].filter(Boolean).slice(0, 4)),
+  const lat = h.ll ? h.ll[1] : r.y,
+    lon = h.ll ? h.ll[0] : r.x,
+    set = sunset(lat, lon),
+    go = startBy(h, lat, lon),
+    T = trasa(r, h),
+    fx = phFacts(
+      [
+        h.d && [`<i class="ddot d${Math.max(0, DIFF.indexOf(h.d))}"></i>${esc(tr(h.d))}`, tr("trudność")],
+        h.t && [esc(h.t), tr("czas")],
+        hg && [hg + " m", tr("wysokość")],
+        T && [String(T.km).replace(".", ",") + " km", tr("długość")],
+        set && [set, tr("zachód dziś")]
+      ]
+        .filter(Boolean)
+        .slice(0, 4)
+    ),
+    late = go ? phEl("pgs", go.at ? `${tr("Wyjdź najpóźniej o")} ${go.at}` : IC.warn + tr("Dziś dzień jest za krótki na tę trasę")) : null,
     o = hk.querySelector(".hkd"),
-    about = phAbout(null, h.ll || r.y ? phEl("wxn", sunTag(h.ll ? h.ll[1] : r.y, h.ll ? h.ll[0] : r.x, "sunt", false, h)) : null),
-    sec = hk.querySelectorAll(".trvsec"),
-    way = trvWay(r, h);
-  if (o) o.className = "smdesc open";
-  const gl = hk.querySelector(".hkg");
-  const hb = hk.querySelector(".hb"),
+    gl = hk.querySelector(".hkg"),
+    hb = hk.querySelector(".hb"),
     mine = hk.classList.contains("done"),
-    rt0 = hb.querySelector(":scope>.small");
+    sec = hk.querySelectorAll(".trvsec"),
+    way = trvWay(r, h),
+    rt0 = hb.querySelector(":scope>.small"),
+    nv = hk.querySelector(".nview"),
+    txt = nv && !nv.matches(".nvempty") && !nv.querySelector(".empty"),
+    note = mine || txt ? pgNote(hk.querySelector(".szs.hs"), nv) : null,
+    ph = hk.querySelector(".trvph"),
+    who = hikeWho(r, i);
+  if (o) o.className = "smdesc open";
   if (way && rt0) rt0.remove();
-  /* opinie na wierzchu; sec[0]: gwiazdki, notatka, przyciski; sec[1]: znajomi i opinie */
+  if (ph) top.append(ph);
+  if (h.ll) top.append(pgThumb(r, i));
+  const key = rtOn(r) && h.ll ? (rtPool(r).find(x => x.i === i) || {}).k : null,
+    acts = h.ll
+      ? phEl(
+          "pga",
+          `${key ? `<button type="button" class="pri" data-rtn>${IC.route}${tr("Ułóż trasę")}</button>` : ""}<a target="_blank" rel="noopener" href="${mapyTo(h.ll)}">${IC.map}Mapy.com</a>`
+        )
+      : null;
+  if (acts && key) acts.firstChild.onclick = () => trGo(r, [key]);
+  const v = sVisits[r.id],
+    hd = v && v.hd && v.hd[i],
+    when = mine
+      ? phEl(
+          "pgw",
+          `${IC.boot}<span>${hd ? `${tr("Byłeś tu")} <b>${fmtDays(hd)}</b>` : tr("Byłeś tu")}</span><button type="button" class="hkdate" data-h="${i}">${tr(hd ? "Zmień" : "Dodaj datę")}</button>`
+        )
+      : null,
+    whoL = who.length ? phEl("pgwho", `<button type="button" class="hkwho" data-h="${i}">${pgWho(who.map(x => x.u || x))}</button>`) : null,
+    wd = phEl("trvsec wdsec", wdPoint(r, i));
   sec[1].insertAdjacentHTML("afterbegin", `<div class="sh">${phOpHead(...phAvg(r))}</div>`);
-  const wd = RO ? null : phEl("trvsec wdsec", wdPoint(r, i));
-  if (wd) ((wd.dataset.wdp = i), (wd.hidden = !wd.innerHTML));
-  hb.prepend(...[nm, o, gl, st, about, fx, wd, sec[1], way, sec[0]].filter(Boolean));
-  head.remove();
-  trvRound(r, i, hk, mine);
-  const mw = q(".trvmapw");
-  if (mw) mw.remove();
+  ((wd.dataset.wdp = i), (wd.hidden = !wd.innerHTML));
+  /* zapisane trasy przez ten cel */
+  const mineR = key ? (ROUTES[r.id] || []).filter(t => t.p.includes(key)) : [],
+    rts = mineR.length
+      ? phEl(
+          "trvsec",
+          `<div class="sh"><b class="phoh">${tr("Moje trasy")}</b></div>${mineR.map(t => `<button type="button" class="pgrt" data-rtv="${esc(t.id)}">${IC.route}<span><b>${esc(t.name)}</b><small>${t.p.length} ${tr(plur(t.p.length, "punkt", "punkty", "punktów"))}</small></span><i>›</i></button>`).join("")}`
+        )
+      : null;
+  if (rts)
+    rts.onclick = e => {
+      const b = e.target.closest("[data-rtv]");
+      if (b) rtView(r, b.dataset.rtv);
+    };
+  sec[0].remove();
+  hb.prepend(...[nm, fx, late, o, gl, st, acts, note, when, sec[1], whoL, way, rts, wd].filter(Boolean));
+  ["trvh", "trvmapw", "trvnav", "trvoth"].forEach(c => q("." + c) && q("." + c).remove());
   sh.prepend(pb, top);
   phBody(sh, top, [
     ["Opinie", sec[1]],
-    ["Droga", way],
-    ["Moje", mine ? sec[0] : null],
-    ["W pobliżu", q(".trvoth")]
+    [way ? "Droga" : "Trasy", way || rts],
+    ["Moje", note]
   ]);
   fitName(nm.firstChild);
   sh.querySelectorAll(":scope>.phb>:not(.trvk):not(.pht)").forEach(e => (e.hidden = true));
   q(".phb").classList.add("trvk");
-  phLeadFill(r);
 }
 /* zima: pasek trudności z procentami (km tras z OpenSkiMap) */
 function pisteBar(r) {

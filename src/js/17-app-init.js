@@ -407,28 +407,7 @@ function mapSearch() {
       showAll = true;
     }
     mapRefresh();
-    mapGoTo(r);
-    setTimeout(
-      () => {
-        if (hi == null) return mapOpen(id);
-        openSheet(id);
-        if (hi != null) {
-          hkOpen.add(r.id + ":" + hi);
-          renderSheet();
-        }
-        if (hi != null)
-          setTimeout(() => {
-            const el = document.querySelector(`#sheet .hkhead[data-o="${hi}"]`);
-            if (el) {
-              const h = el.closest(".hike") || el;
-              h.scrollIntoView({ block: "center", behavior: "smooth" });
-              h.classList.add("hkflash");
-              setTimeout(() => h.classList.remove("hkflash"), 1600);
-            }
-          }, 320);
-      },
-      document.body.classList.contains("wide") ? 0 : 450
-    );
+    flyPlace(id, hi);
   };
   const row = r =>
       `<button data-id="${esc(r.id)}"><span class="msf">${flag(r.c.split(",")[0])}</span><span class="msn"><b>${esc(r.n)}</b><small>${esc(r.c.split(",").map(cname).join(", "))}</small></span>${marked(r.id) ? `<i class="msd ${isVis(r.id) ? "v" : "p"}"></i>` : ""}</button>`,
@@ -528,7 +507,10 @@ function mapSearch() {
   const draw = () => {
     const q = norm(inp.value.trim());
     if (q.length < 2) {
-      res.innerHTML = hints();
+      res.innerHTML =
+        (navigator.geolocation
+          ? `<button type="button" class="msme" data-me>${`<span class="msf msh">${IC.pin}</span>`}<span class="msn"><b>${tr("Gdzie jestem")}</b></span></button>`
+          : "") + hints();
       return;
     }
     const G = groups(q);
@@ -582,8 +564,9 @@ function mapSearch() {
   };
   res.onclick = e => {
     if (e.target.closest("[data-add]")) return add();
-    const b = e.target.closest("button[data-id],button[data-go]");
+    const b = e.target.closest("button[data-id],button[data-go],button[data-me]");
     if (!b) return;
+    if (b.dataset.me !== undefined) return (close(), meLocate());
     if (b.dataset.go) open(b.dataset.go, b.dataset.k);
     else pick(b.dataset.id, b.dataset.h != null ? +b.dataset.h : null);
   };

@@ -524,8 +524,7 @@ function qSug() {
         bx.style.display = "none";
         $("q").blur();
         if (b.dataset.reg) return regMap(reg);
-        if (b.dataset.i) goHike(b.dataset.id, +b.dataset.i);
-        else openSheet(b.dataset.id);
+        listGo(b.dataset.id, b.dataset.i ? +b.dataset.i : null);
       })
   );
 }
@@ -683,15 +682,7 @@ function initListControls() {
     /* lista szlaków → strona klikniętego szlaku; miejsce znalezione tylko po nazwie punktu → od razu ten punkt */
     const r = byId[id],
       hit = !t && MODE === "s" && fQ && !matchR(r, fQ) ? pointHit(r, fQ) : "";
-    if (MODE === "s" && it.dataset.hi != null) {
-      openSheet(id);
-      trvOpen(id, +it.dataset.hi);
-    } else if (hit)
-      goHike(
-        id,
-        r.hikes.findIndex(h => !h.del && h.n === hit)
-      );
-    else openSheet(id);
+    listGo(id, MODE === "s" && it.dataset.hi != null ? +it.dataset.hi : hit ? r.hikes.findIndex(h => !h.del && h.n === hit) : null);
   });
 }
 function emptyFix() {

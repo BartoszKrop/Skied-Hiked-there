@@ -594,6 +594,7 @@ async function mlStart() {
   ML.on("load", mlDet);
   ML.on("moveend", mlDet);
   ML.on("moveend", m3Chip);
+  ML.on("moveend", () => $("mapwrap").classList.toggle("near", ML.getZoom() >= 11.5)); // „Nagrywaj” dopiero z bliska
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
   ML.on("idle", () => lfLoad(ML));
   ML.on("moveend", () => {
@@ -634,7 +635,7 @@ async function mlStart() {
       L = c.filter(x => x.d < c[0].d + 12).slice(0, 5);
     if (L.length < 2) {
       const pm = c.find(x => x.pm && x.d < c[0].d + 12) || c[0];
-      mapOpen(pm.id);
+      flyPlace(pm.id);
       return;
     }
     const ev = e.originalEvent;
@@ -999,7 +1000,7 @@ function tapAt(cx, cy) {
   c.sort((p, q) => p.dist - q.dist);
   const L = c.filter(x => x.dist < c[0].dist + 12).slice(0, 5);
   if (L.length < 2) {
-    mapOpen(c[0].d.r.id);
+    flyPlace(c[0].d.r.id);
     return;
   }
   tapPick(
@@ -1036,7 +1037,7 @@ function tapPick(ids, cx, cy) {
     const t = e.target.closest("button");
     if (t) {
       close();
-      mapOpen(t.dataset.id);
+      flyPlace(t.dataset.id);
     }
   };
 }

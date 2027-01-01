@@ -358,9 +358,9 @@ const TOUR = [
   {
     v: "mapa",
     kr: 1,
-    s: ".legend",
-    t: "Legenda to przełącznik",
-    x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kliknij kolor w legendzie, żeby ukryć albo pokazać punkty tego rodzaju</b>, na przykład tylko Twoje plany albo same nieodwiedzone."
+    s: "#mfilt",
+    t: "Kolory na mapie",
+    x: "Zielony to miejsca, w których byłeś, żółty to planowane, niebieski to jeszcze nie. <b>Kropki na tym przycisku mówią, co jest teraz na mapie</b>, a po stuknięciu wybierzesz, co pokazać."
   },
   {
     v: "mapa",

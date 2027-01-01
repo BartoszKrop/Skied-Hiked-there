@@ -232,7 +232,7 @@ function updateFab() {
   if (w.dataset.k !== k) {
     const b = $("fabx");
     b.classList.toggle("fabact", k === "act");
-    b.innerHTML = k === "act" ? "<span>Aktywny wyjazd</span>" : IC.plus;
+    b.innerHTML = k === "act" ? `<span class="fl1">${tr("Aktywny wyjazd")}</span><span class="fl2">${tr("Wyjazd")}</span>` : IC.plus;
     if (k === "act") b.removeAttribute("aria-label");
     else b.setAttribute("aria-label", tr("Dodaj"));
   }

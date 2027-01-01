@@ -15,7 +15,7 @@ Mountained to „gdzie już byłem i gdzie chcę być” w górach. Ma dwa świa
 | Czynność | Jak | Co się dzieje |
 |---|---|---|
 | Odhaczenie miejsca lub szlaku | „Byłem” / „Planuję” na karcie | zmienia liczniki, kolor kropki na mapie, staty i rankingi |
-| Strona szlaku | stuknięcie w szlak na liście lub w wyszukiwarce (na mapie najpierw niska karta) | od razu pełna strona szlaku, mapa się nie rusza (poza wyszukiwarką) |
+| Wybór miejsca lub szlaku | stuknięcie na mapie, na liście lub w wyszukiwarce | mapa płynnie leci na miejsce i pokazuje niską kartę; stuknięcie w kartę otwiera pełną stronę |
 | Następny / poprzedni szlak | przesunięcie w bok | oszczędza wracanie do listy |
 | Zamknięcie karty | przesunięcie w dół lub ✕ | wraca się tam, gdzie się było |
 | Data, ocena, notatka | na karcie, po „Byłem” | z nich powstają sezony i rankingi (`karta.md`, `statystyki.md`) |

@@ -297,7 +297,7 @@ async function psCard(r) {
   const box = $("favruns");
   if (!box) return;
   const open = PS_OPEN.has(r.id),
-    head = `<button type="button" class="btn favbtn" aria-expanded="${open}">${tr(open ? "Ukryj trasy" : "Wszystkie trasy")}</button>`;
+    head = k => `<button type="button" class="pgo favbtn" aria-expanded="${open}"><b>${tr("Wszystkie trasy")} <i>${k}</i></b>${IC.chev}</button>`;
   const draw = body => {
     if ($("favruns") !== box) return;
     const h = (PSR[r.id] = body);
@@ -330,16 +330,16 @@ async function psCard(r) {
   const rec = all
       .filter(p => n(p) || FAVR[p.k])
       .sort((a, b) => n(b) - n(a) || !!FAVR[b.k] - !!FAVR[a.k])
-      .slice(0, 3),
+      .slice(0, 1),
     recH = rec.length
-      ? `<div class="sh"><b>${tr("Polecane trasy")}</b></div>${rec
+      ? `${rec
           .map(
             p =>
-              `<div class="favr rec"><i class="prb" style="background:${PS_COL[p.c] || "#8a93a3"}"></i><b>${esc(psTitle(p))} <span>${esc(tr(["zielona", "niebieska", "czerwona", "czarna"][p.c] || ""))}</span></b>${psHeart(p, n(p))}</div>`
+              `<div class="favr rec"><i class="prb" style="background:${PS_COL[p.c] || "#8a93a3"}"></i><b>${esc(psTitle(p))} <span>${tr(n(p) ? "najbardziej lubiana" : "Twoja ulubiona")}</span></b>${psHeart(p, n(p))}</div>`
           )
           .join("")}`
       : "";
-  if (!open) return draw(recH + head);
+  if (!open) return draw(recH + head(all.length));
   const groups = [
     [3, "Czarne"],
     [2, "Czerwone"],
@@ -355,7 +355,7 @@ async function psCard(r) {
       .map(p => `<div class="favr"><b>${esc(psTitle(p))}</b>${psHeart(p, n(p))}</div>`)
       .join("")}${L.length > shown.length ? `<button type="button" class="favmore" data-all="${key}">${tr("Pokaż wszystkie")} (${L.length})</button>` : ""}`;
   });
-  draw(recH + head + (groups.join("") || `<div class="small" style="margin:8px 2px">${tr("Brak danych o trasach")}</div>`));
+  draw(recH + head(all.length) + (groups.join("") || `<div class="small" style="margin:8px 2px">${tr("Brak danych o trasach")}</div>`));
 }
 const psRunAt = pt =>
   ML.queryRenderedFeatures(

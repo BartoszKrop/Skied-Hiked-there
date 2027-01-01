@@ -499,7 +499,10 @@ function trTap(pt, ll) {
   if (Date.now() - trHeld < 900) return true;
   if (!TR) return false;
   if (MODE !== "s") return (trEnd(), false);
-  const n = rtTog(TR.p, trPick(TR.r, TR.p, pt, ll));
+  const k = trPick(TR.r, TR.p, pt, ll),
+    /* trasa ze strony celu: pierwszy stuknięty punkt (i każdy parking) to start, cel zostaje na końcu */
+    st = TR.dest && !TR.p.includes(k) && TR.p.length < RT_MAX && (TR.p.length === 1 || (rtFind(TR.r, k) || {}).start),
+    n = st ? [k, ...TR.p] : rtTog(TR.p, k);
   if (n) n.length ? trSet(n) : trEnd();
   return true;
 }

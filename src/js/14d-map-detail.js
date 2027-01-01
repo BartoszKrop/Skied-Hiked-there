@@ -921,7 +921,7 @@ function hkTap(p) {
       { layers: ML.getLayer("hk-l") ? ["hk-l"] : [] }
     );
     if (!ML.getLayer("hk-l") || !l.length) return false;
-    mapOpen(l[0].properties.r, +l[0].properties.k);
+    flyPlace(l[0].properties.r, +l[0].properties.k);
     return true;
   }
   const dist = x => {
@@ -929,7 +929,7 @@ function hkTap(p) {
       return Math.hypot(q.x - p.x, q.y - p.y);
     },
     { r: rid, k } = f.sort((a, b) => dist(a) - dist(b))[0].properties;
-  mapOpen(rid, +k);
+  flyPlace(rid, +k);
   return true;
 }
 /* dymek punktu (mapka huba): nazwa otwiera szczegóły, po prawej ikonki „byłem” i „planuję” */

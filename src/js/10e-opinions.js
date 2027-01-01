@@ -218,8 +218,6 @@ function friendsHtml(id) {
   if (!r || RO) return "";
   const fa = friendsAt(id);
   if (!fa.length) return "";
-  const meV = !!(v && v.s === "v"),
-    n = fa.length;
   const lkOf = u => ((OPN[opKey(id)] || {}).list || []).find(z => String(z.username).toLowerCase() === String(u).toLowerCase());
   /* osoba: nagłówek (nick, ile i kiedy), pod nim ocenione lub opisane cele, reszta jedną szarą linijką */
   const clip = t => esc(t.length > 160 ? t.slice(0, 159) + "…" : t) + tlBtn(t),
@@ -248,9 +246,7 @@ function friendsHtml(id) {
     })
     .join("");
   const inner = rows;
-  return meV
-    ? `<details class="frdet"${W ? " open" : ""}><summary><b>${tr("Kto był")}</b> ${n}</summary><div class="frcard">${inner}</div></details>`
-    : `<details class="frdet"><summary><b>${tr("Kto był")}</b> ${n}</summary><div class="frcard">${inner}</div></details>`;
+  return `<details class="frdet"><summary>${pgWho(fa.map(x => x.u))}</summary><div class="frcard">${inner}</div></details>`;
 }
 function bindOpinions(id) {
   document.querySelectorAll("#opfr .opl, #opsec .opl").forEach(b => (b.onclick = () => likeOpinion(id, b.dataset.a)));
@@ -271,12 +267,16 @@ function bindOpinions(id) {
     };
 }
 function paintOpinions(id) {
-  if (curId !== id) return;
-  const b = $("opsec");
-  if (!b) return;
-  const f = $("opfr");
-  if (f) f.innerHTML = friendsHtml(id);
-  b.innerHTML = opinionsHtml(id);
+  if (curId !== id || LOW) return;
+  const b = $("opsec"),
+    f = $("opfr");
+  if (f) {
+    const d = f.querySelector("details"),
+      o = d && d.open;
+    f.innerHTML = friendsHtml(id);
+    if (f.firstChild) f.firstChild.open = !!o;
+  }
+  if (b) b.innerHTML = opinionsHtml(id);
   phLeadFill(byId[id]);
   bindOpinions(id);
 }

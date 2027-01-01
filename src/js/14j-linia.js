@@ -329,7 +329,7 @@ function rtEstHtml(key, q) {
   if (!q) return `<div class="rtnone">${tr("Tych punktów nie łączą znakowane szlaki, więc nie policzę długości i czasu.")}</div>`;
   return `<div class="rtnum">${c(u(q.km, "km"), tr("długość"))}${q.t ? c("↑ " + u(q.up, "m"), "↓ " + q.down + " m") + c(q.t.replace(/(h|min)/g, "<i>$1</i>"), tr("szacowany czas")) : ""}</div>${
     RTE.prof.has(key) ? `<div class="rtprof" data-k="${esc(key)}" onclick="rtProfTap(event, this)">${rtProfSvg(key)}</div>` : ""
-  }${RTE.chain.has(key) ? `<div class="rtwarn" role="alert">${IC.warn}<span>${tr("Na trasie są łańcuchy lub inne ubezpieczenia")}<small><i></i>${tr("na czerwono")}${RTE.chain.get(key).m >= 50 ? `, ${tr("razem ok.")} ${rtHardM(RTE.chain.get(key).m)}` : ""}</small></span></div>` : ""}`;
+  }${RTE.chain.has(key) ? `<div class="rtwarn" role="alert">${IC.warn}<span>${tr("Na trasie są łańcuchy lub inne ubezpieczenia")}<small><i></i>${tr("na czerwono")}${RTE.chain.get(key).m >= 50 ? `, ${tr("razem ok.")} ${rtHardM(RTE.chain.get(key).m)}` : ""}</small></span></div>` : ""}${rtDay(key)}`;
 }
 const rtHardM = m => (m < 1000 ? Math.round(m / 50) * 50 + " m" : (m / 1000).toFixed(1).replace(".", LANG === "en" ? "." : ",") + " km");
 /* blok z szacunkiem; dopełnia się sam po policzeniu */
@@ -351,7 +351,9 @@ function rtEst(r, p) {
         el.innerHTML = h;
         el.classList.add("in");
       });
+      rtDayFill();
     });
+  if (had) setTimeout(rtDayFill);
   return `<div class="rtest" data-k="${esc(key)}">${p.length > 1 ? rtEstHtml(key, had) : ""}</div>`;
 }
 /* profil wysokości: linia, krążki punktów trasy, wysokość najwyższego miejsca, pod osią kilometry */

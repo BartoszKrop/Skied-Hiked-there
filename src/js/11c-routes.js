@@ -85,7 +85,7 @@ ${sug.length ? `<div class="small cap rtcap">Sugerowane</div>${sug.map(x => row(
 function rtBind(r) {
   const n = document.querySelector("#sheet .rtnew");
   /* jedno miejsce do układania: góry w 3D; bez 3D zwykły kreator (zostaje też do edycji zapisanych) */
-  const make = p => (window.WebGL2RenderingContext && m3Cfg(r) ? open3d(r, null, undefined, p, true) : rtBuild(r, p));
+  const make = p => trGo(r, p || []);
   if (n) n.onclick = () => make([]);
   document.querySelectorAll("#sheet [data-rt]").forEach(
     b =>
@@ -229,7 +229,7 @@ function rtCard(el, r, p, btn) {
   if (p.length < 2) {
     el._open = false;
     el.classList.remove("open");
-    el.innerHTML = `<div class="rthd">${p.length ? rtNo(r, p, p[0]) : `<b class="rtno st">1</b>`}<span class="rtsum"><b>${p.length ? esc(rtShort(rtFind(r, p[0]))) : tr("Ułóż trasę")}</b><small>${tr(p.length ? "Stuknij kolejny punkt na mapie" : "Stuknij pierwszy punkt na mapie")}</small></span>${p.length ? undo : ""}${btn || ""}</div>`;
+    el.innerHTML = `<div class="rthd">${p.length ? rtNo(r, p, p[0]) : `<b class="rtno st">1</b>`}<span class="rtsum"><b>${p.length ? esc(rtShort(rtFind(r, p[0]))) : tr("Ułóż trasę")}</b><small>${tr(p.length ? (TR && TR.dest ? "Stuknij na mapie, skąd ruszasz" : "Stuknij kolejny punkt na mapie") : "Stuknij pierwszy punkt na mapie")}</small></span>${p.length ? undo : ""}${btn || ""}</div>`;
     return;
   }
   el.classList.toggle("open", open);

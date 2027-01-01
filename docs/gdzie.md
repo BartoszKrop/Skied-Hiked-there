@@ -27,6 +27,7 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 | Moja trasa | lista, zapis, widok `11c-routes` (`rtView`, `rtBuild`; dodawanie i usuwanie punktu `rtTog`, `rtDrop`) · krążki, lista i panel `rtNo`, `rtRows`, `rtCard`, `rtMarks` · z dużej mapy `14g` (`trTap`, `trHoldBind`) · linia po szlakach `14j` (`rtLine`) · film „Przejdź trasę” `14m` (`wkPlan`, `wkOpen`) · „Jestem na trasie” `14n` (`naRead`, `naAt`, `naHint`) |
 | Trasy narciarskie, ulubione | `14e-pistes`: `psTap`, `psToggle`, `psCard` · w 3D `m3Runs` |
 | Gdzie jestem | `16l-tutaj` |
+| Wygląd stron miejsca i szlaku, dolot, plan dnia trasy | `11h-strona`: `pgDet`, `pgNote`, `opRow`, `pgThumb`, `flyPlace`, `trGo`, `rtDay` · podgląd na mapie bez sieci: `tools/lot.py` |
 | Nagrywanie „Idę” / „Jeżdżę” | odczyty, zapis i liczenie `14o-slad` (`nrStep`, `nrWalk`, `nrSki`) · w drodze `14p-nagrywanie` (`nrStart`, `nrPaint`, `nrAhead`, `nrDark`) · podsumowanie, zapis, lista, GPX, film `14q-podsumowanie` (`nrSum`, `nrSave`, `nrFilm`) · CSS `.nr…` |
 | Statystyki | `10g`: `renderStats` · `09e-dni` Staty → Dni (`dnDays`, `dnTop`, `dnMap`) · `09g-ksiazeczka` + `09f-szczyty` · `09c-staty`: Staty → Rankingi `renderRank`/`rkData` · zakładka Tier lista `07-ranking` (`renderTiers`) |
 | Grań, okładki wyjazdów, odciski ośrodków, wysokości szlaków | `05b-sceny` (`docs/ui.md`, „Klocki przebudowy”) |
