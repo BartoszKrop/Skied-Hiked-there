@@ -34,7 +34,7 @@ const skdRaw = () => {
       z = Math.max(...r.runs.map(skdEnd)),
       early = r.breaks.filter(b => b.a < a),
       t0 = Math.min(a, Math.max(r.t0, ...early.map(b => b.b)));
-    return { ...r, t0, t1: z, breaks: r.breaks.filter(b => b.a >= a && b.b <= z + 1) };
+    return { ...r, t0, t1: z, breaks: r.breaks.filter(b => b.a >= a && b.b <= z + 1 && (b.hand || b.b - b.a >= NR_BRKW)) };
   },
   skdAll = () => skdMine().filter(skdLive).map(skdTrim),
   skdEnd = x => x.s + x.d + (x.w || 0),
@@ -82,7 +82,7 @@ function skdFromDay(m, o, place, day) {
     runs,
     breaks: nrBreaks(o.P, o.U, m)
       .map(b => ({ a: Math.max(b.a, span[0]), b: Math.min(b.b, span[1]), hand: b.hand ? 1 : 0 }))
-      .filter(b => b.b - b.a >= (b.hand ? 1 : NR_BREAK)) // postój po ostatnim zjeździe to już nie przerwa
+      .filter(b => b.b - b.a >= (b.hand ? 1 : NR_BRKW)) // postój po ostatnim zjeździe to już nie przerwa
       .map(b => ({ ...b, a: t0 + Math.round(b.a), b: t0 + Math.round(b.b) })),
     recs: m.id ? [{ i: m.id, t: m.t0 }] : []
   };
@@ -416,8 +416,22 @@ function skdFlat(G, F) {
     c.strokeStyle = l ? "#8fa3bf" : "#fff";
     c.lineWidth = l ? 1 : 5;
     c.stroke();
+    /* trasa ośrodka blado w swoim kolorze, przejechane leżą na niej pełnym */
+    if (l || G.pins) return;
+    c.globalAlpha = 0.45;
+    c.strokeStyle = nrRunCol(f.properties.c);
+    c.lineWidth = 2;
+    c.stroke();
+    c.globalAlpha = 1;
   });
   return { cv, flat: true, at: skdLines(G).map(L => L.map(pt)) };
+}
+/* ośrodek, w którym naprawdę leżą zjazdy dnia (trasy mają w kluczu jego skrót), gdy to inny niż zapisany: sąsiad z tego samego regionu */
+function skdAt(r) {
+  const N = {};
+  r.runs.forEach(x => x.k[0] && (N[x.k[0].split("|")[0]] = (N[x.k[0].split("|")[0]] || 0) + 1));
+  const top = Object.entries(N).sort((a, b) => b[1] - a[1])[0];
+  return (top && top[1] > r.runs.length / 2 && WINTER.R.find(q => q.id.slice(0, 8) === top[0])) || byIdW[r.place];
 }
 /* wszystkie linie dnia po kolei: zjazd, wyciąg, zjazd, wyciąg…; na końcu punkty wędrówki */
 const skdLines = G => [...G.runs.flatMap(g => [g.L, g.up ? g.up.L : []]), ...(G.pins ? [G.pins.map(q => q.ll)] : [])];
@@ -429,14 +443,25 @@ async function skdShot3(p, G, F, W = true, ulice = false) {
       return [S[0], S[S.length - 1]];
     }),
     down = G.runs.filter(g => g.L.length > 1).map(g => ({ properties: {}, geometry: { coordinates: [g.L[0], g.L[g.L.length - 1]] } }));
-  return o3Shot(p, W, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
-    ulice,
-    up: ulice ? 0 : m3Up(G.hill ? [{ properties: {}, geometry: { coordinates: G.hill } }] : down, p),
-    pad: skdPad,
-    runs: F,
-    all: skdLines(G),
-    k: navigator.deviceMemory < 4 ? 2 : 2.5
-  });
+  const shot = pitch =>
+      o3Shot(p, W, null, [...by, ...A.filter((_, i) => !(i % Math.ceil(A.length / 40)))], {
+        ulice,
+        up: ulice ? 0 : m3Up(G.hill ? [{ properties: {}, geometry: { coordinates: G.hill } }] : down, p),
+        pad: skdPad,
+        runs: F,
+        all: skdLines(G),
+        k: navigator.deviceMemory < 4 ? 2 : 2.5,
+        pitch
+      }),
+    /* stroma dolina potrafi wypchnąć kamerę: gdy zjazdy wypadły z kadru, drugie podejście z góry, a potem zostaje płaska mapa */
+    seen = s => {
+      const P = s.at.flat();
+      return P.filter(q => q[0] > -20 && q[0] < SKW + 20 && q[1] > 0 && q[1] < SKH).length > 0.9 * P.length;
+    };
+  let s = await shot();
+  if (!seen(s)) s = await shot(45);
+  if (!seen(s)) throw new Error("zjazdy poza kadrem");
+  return s;
 }
 /* kolejne zjazdy tą samą trasą to jeden wiersz „×4”; przerwa osobno */
 function skdGroups(r) {
@@ -612,7 +637,8 @@ async function skdOpen(id, day) {
   }
   /* nagranie tego dnia: GPX i poprawki */
   const rec = all.find(m => m.mode === "w" && ids.has(m.id));
-  const F = p ? await psNear(p).catch(() => []) : [],
+  const at = skdAt(r) || p, // mapa, góry i film z ośrodka, w którym się jeździło
+    F = [...new Set((await Promise.all([...new Set([p, at])].filter(Boolean).map(q => psNear(q).catch(() => [])))).flat())],
     by = new Map();
   F.forEach(f => {
     if (f.properties.t === "l") return;
@@ -664,7 +690,7 @@ async function skdOpen(id, day) {
     }).join("");
   rtFrame(
     p ? p.n : tr("Dzień na nartach"),
-    `${day.slice(8)}.${day.slice(5, 7)}.${day.slice(0, 4)} · ${skdHm(r.t0)}–${skdHm(r.t1)}`,
+    `${day.slice(8)}.${day.slice(5, 7)}.${day.slice(0, 4)} · ${skdHm(r.t0)}–${skdHm(r.t1)}${at && at !== p ? ` · ${tr("trasy")}: ${at.n}` : ""}`,
     `<div class="skday"><div id="skview"><div class="skmp"><div id="skmp"></div><div class="skmb"><button type="button" class="btn" id="skzoom" aria-pressed="false">${tr("Przybliż")}</button><button type="button" class="btn pri" id="skmov">${wkIc(WK_IC.play)}${tr("Film z dnia")}</button></div></div>
 <div class="skbr"><svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><rect class="o" x="0" y="13" width="350" height="2" rx="1"/>${ticks}<rect class="now" y="1" height="26" rx="5"/></svg><input type="range" id="sktime" min="0" max="${Q.length - 1}" value="0" aria-label="${tr("Godzina dnia")}"></div></div>
 <div class="skls"><div class="rtnum skn4"><span><b>${S.n}</b><small>${tr(plur(S.n, "zjazd", "zjazdy", "zjazdów"))}</small></span><span><b>${skdNum(S.km)}</b><small>${tr("km w dół")}</small></span><span><b>${S.dr}</b><small>${tr("m w dół")}</small></span><span><b>${Math.round(S.vm)}</b><small>km/h max</small></span></div>${RO ? "" : dnTopOf(x => x.id === id && x.day === day)}
@@ -720,9 +746,9 @@ async function skdOpen(id, day) {
     M,
     key: id + "|" + day + "|" + r.runs.length,
     flat: () => skdFlat(G, F),
-    solid: p && (() => skdShot3(p, G, F)),
+    solid: at && (() => skdShot3(at, G, F)),
     all: () => wide && Q.forEach((_, j) => det(j)),
-    film: (shot, wait) => skdFilm({ r, G, Q, S, shot, wait, title: p ? sname(p) : tr("Dzień na nartach"), day, name, num, col })
+    film: (shot, wait) => skdFilm({ r, G, Q, S, shot, wait, title: at ? sname(at) : tr("Dzień na nartach"), day, name, num, col })
   });
 }
 /* ekran dnia (narty i wędrówka): wiersz listy ↔ mapa ↔ pasek godzin. run(j) = linia na mapie albo −1, span(j) = [od, do] na pasku 350, det(j) dopisuje szczegóły */

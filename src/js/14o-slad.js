@@ -6,7 +6,8 @@ const NR_ACC = 50, // m: gorszy odczyt pomijamy
   NR_IN = 60, // m od celu = byłem przy nim
   NR_LAKE = 200, // jezioro ma pinezkę na środku
   NR_BACK = 3 * 3600e3; // po tylu ms bez odczytu nie wznawiamy, tylko pokazujemy podsumowanie
-const NR_BREAK = 300; // s
+const NR_BREAK = 300, // s, postój na szlaku
+  NR_BRKW = 900; // s, przerwa na nartach (decyzja właściciela: od 15 min)
 const NR = { on: false, m: null, P: [], tail: [], n: 0 }; // m = opis nagrania {id, mode, t0, st: rec|end|ok, seen, pz, hits, off}, tail = punkty jeszcze poza IndexedDB, n = ile paczek już tam jest
 /* ---------- zapis ---------- */
 const nrDb = () =>
@@ -632,7 +633,7 @@ function nrStays(P, a, b, min) {
 /* przerwy: włączone ręcznie (m.brk) i postoje ≥5 min; do 15 min przed wjazdem to kolejka, a na wyciągu to stojący wyciąg */
 function nrBreaks(P, U, m) {
   const hand = ((m && m.brk) || []).filter(b => b[1] > b[0]).map(b => ({ a: b[0], b: b[1], hand: true })),
-    out = nrStays(P, 0, P.length - 1, NR_BREAK)
+    out = nrStays(P, 0, P.length - 1, NR_BRKW)
       .map(({ i, j }) => ({ i, j, a: P[i][2], b: P[j][2] }))
       .filter(
         q =>

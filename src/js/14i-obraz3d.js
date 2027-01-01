@@ -53,7 +53,7 @@ async function o3Shot(r, W, i, pts, day) {
       bounds: D.b,
       fitBoundsOptions: { padding: { top: 330, bottom: 330, left: 40, right: 60 }, bearing: dir, maxZoom: day && day.ulice ? 16.5 : 13 },
       bearing: dir,
-      pitch: day && day.ulice ? 48 : 66,
+      pitch: day && day.ulice ? 48 : (day && day.pitch) || 66,
       maxPitch: 75,
       pixelRatio: day ? day.k : 2,
       interactive: false,
@@ -71,13 +71,34 @@ async function o3Shot(r, W, i, pts, day) {
           : m3Fit(map, D.p, day ? day.pad : { top: pts ? 375 : 330, bottom: 385, left: 40, right: 60 }, day ? (day.ulice ? 16.5 : 14.3) : undefined);
     if (day) {
       map.addSource("dz", { type: "geojson", data: { type: "FeatureCollection", features: day.runs } });
-      map.addLayer({
-        id: "dz",
-        type: "line",
-        source: "dz",
-        layout: { "line-join": "round", "line-cap": "round" },
-        paint: { "line-color": "#fff", "line-width": 3, "line-opacity": 0.7 }
-      });
+      /* wszystkie trasy w swoich kolorach, ale blado: białe ginęły na śniegu; przejechane leżą na nich pełnym kolorem */
+      const layout = { "line-join": "round", "line-cap": "round" },
+        runs = ["!=", ["get", "t"], "l"];
+      if (!W) map.addLayer({ id: "dz", type: "line", source: "dz", layout, paint: { "line-color": "#fff", "line-width": 3, "line-opacity": 0.7 } });
+      else
+        map.addLayer({ id: "dz", type: "line", source: "dz", filter: runs, layout, paint: { "line-color": "#fff", "line-width": 4.5, "line-opacity": 0.9 } });
+      if (W)
+        map.addLayer({
+          id: "dz1",
+          type: "line",
+          source: "dz",
+          filter: runs,
+          layout,
+          paint: {
+            "line-color": ["match", ["get", "c"], 0, PS_COL[0], 1, PS_COL[1], 2, PS_COL[2], 3, PS_COL[3], "#8a93a3"],
+            "line-width": 2,
+            "line-opacity": 0.55
+          }
+        });
+      if (W)
+        map.addLayer({
+          id: "dz2",
+          type: "line",
+          source: "dz",
+          filter: ["==", ["get", "t"], "l"],
+          layout,
+          paint: { "line-color": "#5b6f8f", "line-width": 1, "line-opacity": 0.5 }
+        });
     } else if (W) {
       pmWinter(map, r, D, true);
       pmFav(map);
@@ -91,7 +112,7 @@ async function o3Shot(r, W, i, pts, day) {
     await idle(12000);
     fit();
     await idle(9000);
-    if (!(day && day.ulice) && map.queryTerrainElevation(h ? h.ll : [r.x, r.y]) == null) throw new Error("teren");
+    if (!(day && day.ulice) && map.queryTerrainElevation(h ? h.ll : pts ? pts[pts.length >> 1] : [r.x, r.y]) == null) throw new Error("teren");
     if (day) {
       const g = map.getCanvas(),
         img = document.createElement("canvas");
