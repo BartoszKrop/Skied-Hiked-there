@@ -69,4 +69,4 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 
 ## Karty cech i podobieństwo (próba, aplikacja nie czyta)
 - `tools/cechy.py` (Actions `cechy.yml`, parametr: `tatry` albo id huba) → `tools/cechy/<region>.json`: droga od parkingu lub przystanku, trudność, łańcuchy, przepaście, widok, woda, las, popularność. Tylko cele ze współrzędnymi.
-- `tools/podobne.py tatry "Kościelec"`: osie 0–10 i najbardziej podobne cele; wagi w `OSIE`. Opis i wyniki: projekt, `rekomendacje-gust-koncepcja.md`.
+- `tools/podobne.py tatry "Kościelec"`: najbardziej podobne cele; wagi w `OSIE`. Łączy pomiary z `tools/cechy/<region>-wiedza.json` (oceny AI: rodzaj miejsca, skała, łańcuchy, ekspozycja, spokój; `pomin` = tylko dla wspinaczy lub z przewodnikiem). Położenie się nie liczy. Wyniki: projekt, `rekomendacje-gust-koncepcja.md`.
