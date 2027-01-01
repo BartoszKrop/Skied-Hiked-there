@@ -3,8 +3,8 @@
 Użycie: python3 tools/podobne.py tatry "Kościelec"     (bez nazwy: tabela osi)"""
 import json, math, sys
 
-# oś: (waga, opis). Wagi z 100 zestawień ocenionych przez właściciela (1.01.2027), zaokrąglone i trzymane blisko rozsądnych wartości
-OSIE = {"wysilek": (1.0, "wysiłek"), "poziom": (0.8, "trudność ogólna"), "technika": (0.5, "łańcuchy i wspinanie"), "ekspozycja": (0.4, "przepaście"), "widok": (0.7, "widok"), "woda": (0.8, "woda"), "staw": (0.5, "jezioro u celu"), "surowosc": (2.4, "wysokogórski charakter"), "szczyt": (1.6, "szczyt czy dolina"), "las": (0.3, "las po drodze"), "schron": (0.3, "schronisko u celu"), "schrdr": (0.4, "schronisko po drodze"), "slawa": (0.5, "popularność"), "asfalt": (0.1, "asfalt i droga")}
+# oś: (waga, opis). Wagi z ocen właściciela (1.01.2027); sprawdzać tylko na miejscach, w których był, zaokrąglone i trzymane blisko rozsądnych wartości
+OSIE = {"wysilek": (1.0, "wysiłek"), "poziom": (0.4, "trudność ogólna"), "technika": (0.8, "łańcuchy i wspinanie"), "ekspozycja": (0.4, "przepaście"), "widok": (0.7, "widok"), "woda": (0.8, "woda"), "staw": (0.5, "jezioro u celu"), "surowosc": (2.4, "wysokogórski charakter"), "szczyt": (1.6, "szczyt czy dolina"), "las": (0.3, "las po drodze"), "schron": (0.3, "schronisko u celu"), "schrdr": (0.4, "schronisko po drodze"), "slawa": (0.5, "popularność"), "asfalt": (0.1, "asfalt i droga")}
 
 
 def g(x, a, b): return max(0.0, min(10.0, 10 * (x - a) / (b - a)))
@@ -17,8 +17,8 @@ def osie(c):
         o["wysilek"] = g(c["h"], 0.5, 9); sac = c.get("sac") or 1; d = c["d"][0]
         # strome skały bez łańcuchów są trudniejsze niż z łańcuchami (Kościelec); nasza trudność pilnuje granic, bo teren z 10–20 m bywa mylący
         bez = 2 if d == "t" and c["przep45"] >= 100 and c["ubz_m"] < 50 else 0
-        lo, hi = {"ł": (0, 3), "ś": (1, 6.5), "t": (3, 10)}[d]
-        o["technika"] = max(lo, min(hi, {1: 0, 2: 2, 3: 4, 4: 7, 5: 9, 6: 10}[sac] + bez + (1 if c["ubz_m"] > 800 else 0)))
+        lo, hi = {"ł": (0, 3), "ś": (1, 8), "t": (3, 10)}[d]
+        o["technika"] = max(lo, min(hi, {1: 0, 2: 2, 3: 3.5, 4: 8, 5: 9, 6: 10}[sac] + bez + (1 if c["ubz_m"] > 800 else 0)))
         o["ekspozycja"] = min({"ł": 2, "ś": 6, "t": 10}[d], 2.2 * math.log1p(c["przep45"] / 25) + (2.5 if sac >= 4 else 0) + (1.5 if c["ubz_m"] >= 50 else 0) + g(c["przep_max"], 30, 55) * 0.25)
         o["las"] = g(c["las"]["las"], 0.2, 1); o["asfalt"] = g(c["asfalt"], 0, 0.7)
     o["widok"] = 0.6 * 10 * min(1, c["kier"] / 0.9) + 0.4 * g(math.log1p(c["zasieg"]), 0.6, 2.6)
