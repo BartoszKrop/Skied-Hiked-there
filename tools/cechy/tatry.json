@@ -93,7 +93,7 @@
 "q": "Q3475532",
 "jez": 5,
 "wysw": 4783,
-"zdj": 74
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -250,7 +250,7 @@
 "q": "Q672936",
 "jez": 53,
 "wysw": 197949,
-"zdj": 45
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -390,7 +390,7 @@
 "q": "Q11743304",
 "jez": 8,
 "wysw": 13716,
-"zdj": 27
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -720,30 +720,30 @@
 "widok": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 16.9,
-"up": 1099,
+"km": 23.9,
+"up": 1174,
 "max": 2036,
-"h": 6.2,
-"znak": 0.999,
-"asfalt": 0.012,
+"h": 7.8,
+"znak": 0.91,
+"asfalt": 0.295,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 28,
+"przep_max": 27,
 "las": {
-"las": 0.54,
-"skala": 0.01,
+"las": 0.57,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.43
+"trawa": 0.4
 },
 "wody_po": [],
 "schr_po": [
@@ -752,7 +752,7 @@
 "q": "Q2783579",
 "jez": 11,
 "wysw": 15077,
-"zdj": 1
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -792,30 +792,30 @@
 "widok": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 15.8,
-"up": 1297,
+"km": 22.7,
+"up": 1372,
 "max": 2090,
-"h": 6.4,
-"znak": 0.999,
-"asfalt": 0.013,
+"h": 7.9,
+"znak": 0.906,
+"asfalt": 0.31,
 "ubz_m": 0,
 "sac": 2,
-"sac_znane": 0.827,
+"sac_znane": 0.88,
 "widocz": 1,
-"przep45": 75,
+"przep45": 40,
 "przep_max": 36,
 "las": {
-"las": 0.4,
-"skala": 0.01,
+"las": 0.46,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.58
+"trawa": 0.51
 },
 "wody_po": [],
 "schr_po": [],
@@ -862,30 +862,30 @@
 "widok": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 16.8,
-"up": 945,
+"km": 23.7,
+"up": 1020,
 "max": 1857,
-"h": 5.7,
-"znak": 0.999,
-"asfalt": 0.012,
+"h": 7.2,
+"znak": 0.91,
+"asfalt": 0.298,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 29,
+"przep_max": 27,
 "las": {
-"las": 0.61,
+"las": 0.62,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.37
+"trawa": 0.35
 },
 "wody_po": [],
 "schr_po": [
@@ -894,7 +894,7 @@
 "q": "Q9303722",
 "jez": 5,
 "wysw": 6102,
-"zdj": 0
+"zdj": 1
 },
 {
 "hub": "h-zakopane",
@@ -935,19 +935,19 @@
 "rodzina": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 13.1,
-"up": 693,
+"km": 20.0,
+"up": 768,
 "max": 1629,
-"h": 4.4,
-"znak": 0.98,
-"asfalt": 0.015,
+"h": 5.9,
+"znak": 0.881,
+"asfalt": 0.352,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
@@ -955,10 +955,10 @@
 "przep45": 0,
 "przep_max": 24,
 "las": {
-"las": 0.69,
+"las": 0.65,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.29
+"trawa": 0.31
 },
 "wody_po": [],
 "schr_po": [
@@ -967,7 +967,7 @@
 "q": "Q11702821",
 "jez": 6,
 "wysw": 15516,
-"zdj": 0
+"zdj": 1
 },
 {
 "hub": "h-zakopane",
@@ -1050,19 +1050,19 @@
 "widok": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 12.3,
-"up": 854,
+"km": 19.2,
+"up": 928,
 "max": 1823,
-"h": 4.7,
-"znak": 0.998,
-"asfalt": 0.016,
+"h": 6.2,
+"znak": 0.889,
+"asfalt": 0.367,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
@@ -1070,17 +1070,17 @@
 "przep45": 0,
 "przep_max": 36,
 "las": {
-"las": 0.5,
+"las": 0.53,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.48
+"trawa": 0.44
 },
 "wody_po": [],
 "schr_po": [],
 "q": "Q11799298",
 "jez": 3,
 "wysw": 11179,
-"zdj": 0
+"zdj": 1
 },
 {
 "hub": "h-zakopane",
@@ -1291,7 +1291,7 @@
 "q": "Q17619460",
 "jez": 7,
 "wysw": 21614,
-"zdj": 0
+"zdj": 8
 },
 {
 "hub": "h-zakopane",
@@ -1440,7 +1440,7 @@
 "q": "Q1765870",
 "jez": 9,
 "wysw": 23089,
-"zdj": 0
+"zdj": 6
 },
 {
 "hub": "h-zakopane",
@@ -1599,7 +1599,7 @@
 "q": "Q3504334",
 "jez": 7,
 "wysw": 14534,
-"zdj": 7
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -1677,7 +1677,7 @@
 "q": "Q3695958",
 "jez": 6,
 "wysw": 24366,
-"zdj": 0
+"zdj": 28
 },
 {
 "hub": "h-zakopane",
@@ -1752,7 +1752,7 @@
 "q": "Q11826359",
 "jez": 4,
 "wysw": 850,
-"zdj": 22
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -1838,7 +1838,7 @@
 "q": "Q6885977",
 "jez": 9,
 "wysw": 17089,
-"zdj": 4
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -2000,7 +2000,7 @@
 "q": "Q9387604",
 "jez": 2,
 "wysw": 19007,
-"zdj": 4
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -2399,7 +2399,7 @@
 "q": "Q9334426",
 "jez": 4,
 "wysw": 7791,
-"zdj": 0
+"zdj": 45
 },
 {
 "hub": "h-zakopane",
@@ -2647,7 +2647,7 @@
 "q": "Q981116",
 "jez": 9,
 "wysw": 27085,
-"zdj": 19
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -2729,7 +2729,7 @@
 "q": "Q16540447",
 "jez": 6,
 "wysw": 44828,
-"zdj": 5
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -2893,7 +2893,7 @@
 "Murowaniec"
 ],
 "q": null,
-"zdj": 0
+"zdj": 46
 },
 {
 "hub": "h-zakopane",
@@ -2935,30 +2935,30 @@
 "tlum": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 2.8,
-"up": 58,
+"km": 9.7,
+"up": 133,
 "max": 1051,
-"h": 0.7,
-"znak": 0.993,
-"asfalt": 0.072,
+"h": 2.4,
+"znak": 0.78,
+"asfalt": 0.725,
 "ubz_m": 0,
 "sac": null,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 12,
+"przep_max": 11,
 "las": {
-"las": 0.32,
+"las": 0.52,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.58
+"trawa": 0.39
 },
 "wody_po": [],
 "schr_po": [],
@@ -3043,7 +3043,7 @@
 "q": "Q9336843",
 "jez": 5,
 "wysw": 6322,
-"zdj": 5
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -3192,7 +3192,7 @@
 "q": "Q9334393",
 "jez": 3,
 "wysw": 3031,
-"zdj": 0
+"zdj": 6
 },
 {
 "hub": "h-zakopane",
@@ -3353,7 +3353,7 @@
 "Murowaniec"
 ],
 "q": null,
-"zdj": 0
+"zdj": 46
 },
 {
 "hub": "h-zakopane",
@@ -3471,30 +3471,30 @@
 "droga": 3984,
 "txt": {},
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 16.8,
-"up": 926,
+"km": 23.7,
+"up": 1001,
 "max": 1857,
-"h": 5.3,
-"znak": 0.999,
-"asfalt": 0.012,
+"h": 6.9,
+"znak": 0.91,
+"asfalt": 0.298,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": 1,
 "przep45": 0,
-"przep_max": 30,
+"przep_max": 27,
 "las": {
 "las": 0.62,
 "skala": 0.0,
 "lod": 0.0,
-"trawa": 0.37
+"trawa": 0.35
 },
 "wody_po": [],
 "schr_po": [
@@ -3503,7 +3503,7 @@
 "q": "Q9303722",
 "jez": 5,
 "wysw": 6102,
-"zdj": 1
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -3724,7 +3724,7 @@
 "wody_po": [],
 "schr_po": [],
 "q": null,
-"zdj": 14
+"zdj": 0
 },
 {
 "hub": "h-zakopane",
@@ -4278,30 +4278,30 @@
 "lanc": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 15.5,
-"up": 1229,
+"km": 22.5,
+"up": 1304,
 "max": 2130,
-"h": 6.3,
-"znak": 0.999,
-"asfalt": 0.013,
+"h": 7.8,
+"znak": 0.905,
+"asfalt": 0.314,
 "ubz_m": 0,
 "sac": 3,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 33,
+"przep_max": 32,
 "las": {
-"las": 0.37,
-"skala": 0.01,
+"las": 0.43,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.61
+"trawa": 0.53
 },
 "wody_po": [],
 "schr_po": [],
@@ -4348,30 +4348,30 @@
 "gran": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 17.8,
-"up": 1214,
+"km": 24.7,
+"up": 1289,
 "max": 2093,
-"h": 6.6,
-"znak": 0.999,
-"asfalt": 0.011,
+"h": 8.2,
+"znak": 0.913,
+"asfalt": 0.285,
 "ubz_m": 0,
 "sac": 3,
-"sac_znane": 0.983,
+"sac_znane": 0.988,
 "widocz": null,
 "przep45": 0,
 "przep_max": 40,
 "las": {
-"las": 0.24,
+"las": 0.3,
 "skala": 0.01,
 "lod": 0.0,
-"trawa": 0.74
+"trawa": 0.67
 },
 "wody_po": [],
 "schr_po": [],
@@ -4534,7 +4534,7 @@
 "q": "Q9169549",
 "jez": 6,
 "wysw": 7635,
-"zdj": 0
+"zdj": 22
 },
 {
 "hub": "h-zakopane",
@@ -4574,37 +4574,37 @@
 "gran": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 13.1,
-"up": 1027,
+"km": 20.0,
+"up": 1102,
 "max": 1982,
-"h": 5.3,
-"znak": 0.998,
-"asfalt": 0.015,
+"h": 6.8,
+"znak": 0.893,
+"asfalt": 0.352,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
 "widocz": null,
 "przep45": 0,
-"przep_max": 33,
+"przep_max": 32,
 "las": {
-"las": 0.46,
-"skala": 0.01,
+"las": 0.51,
+"skala": 0.0,
 "lod": 0.0,
-"trawa": 0.51
+"trawa": 0.45
 },
 "wody_po": [],
 "schr_po": [],
 "q": "Q11744818",
 "jez": 5,
 "wysw": 5533,
-"zdj": 0
+"zdj": 7
 },
 {
 "hub": "h-zakopane",
@@ -4725,19 +4725,19 @@
 "trudne": 1
 },
 "start": [
-"2 - Kolejka \"Rakoń\"",
+"?",
 [
-19.81573,
-49.25972
+19.84265,
+49.28284
 ],
-"stop"
+"park"
 ],
-"km": 9.8,
-"up": 772,
+"km": 16.8,
+"up": 847,
 "max": 1722,
-"h": 4.0,
-"znak": 0.998,
-"asfalt": 0.02,
+"h": 5.5,
+"znak": 0.872,
+"asfalt": 0.421,
 "ubz_m": 0,
 "sac": 2,
 "sac_znane": 1.0,
@@ -4745,7 +4745,7 @@
 "przep45": 0,
 "przep_max": 32,
 "las": {
-"las": 0.67,
+"las": 0.65,
 "skala": 0.0,
 "lod": 0.0,
 "trawa": 0.3
@@ -4837,7 +4837,7 @@
 "q": "Q265976",
 "jez": 15,
 "wysw": 19884,
-"zdj": 55
+"zdj": 0
 },
 {
 "hub": "h-strbske",
@@ -4985,7 +4985,7 @@
 "q": "Q845990",
 "jez": 32,
 "wysw": 61710,
-"zdj": 16
+"zdj": 0
 },
 {
 "hub": "h-strbske",
@@ -5369,7 +5369,7 @@
 "q": "Q723092",
 "jez": 7,
 "wysw": 13847,
-"zdj": 7
+"zdj": 0
 },
 {
 "hub": "h-strbske",
@@ -5448,7 +5448,7 @@
 "q": "Q9182712",
 "jez": 4,
 "wysw": 7636,
-"zdj": 11
+"zdj": 0
 },
 {
 "hub": "h-strbske",
@@ -5602,7 +5602,7 @@
 "q": "Q1226783",
 "jez": 8,
 "wysw": 6491,
-"zdj": 0
+"zdj": 6
 },
 {
 "hub": "h-strbske",
@@ -5839,7 +5839,7 @@
 "q": "Q112017366",
 "jez": 5,
 "wysw": 2223,
-"zdj": 0
+"zdj": 9
 },
 {
 "hub": "h-strbske",
@@ -5917,7 +5917,7 @@
 "q": "Q11716858",
 "jez": 4,
 "wysw": 1221,
-"zdj": 0
+"zdj": 1
 },
 {
 "hub": "h-podbanske",
@@ -6294,7 +6294,7 @@
 "q": "Q723102",
 "jez": 6,
 "wysw": 2281,
-"zdj": 0
+"zdj": 2
 },
 {
 "hub": "h-tlomnica",
@@ -6338,7 +6338,7 @@
 "q": "Q1072105",
 "jez": 28,
 "wysw": 59922,
-"zdj": 0
+"zdj": 12
 },
 {
 "hub": "h-tlomnica",
@@ -6423,7 +6423,7 @@
 "q": "Q579576",
 "jez": 9,
 "wysw": 15229,
-"zdj": 0
+"zdj": 76
 },
 {
 "hub": "h-tlomnica",
@@ -6512,7 +6512,7 @@
 "q": "Q843100",
 "jez": 7,
 "wysw": 13952,
-"zdj": 0
+"zdj": 28
 },
 {
 "hub": "h-tlomnica",
@@ -6597,7 +6597,7 @@
 "q": "Q1414193",
 "jez": 6,
 "wysw": 4747,
-"zdj": 2
+"zdj": 0
 },
 {
 "hub": "h-tlomnica",
@@ -6678,7 +6678,7 @@
 "q": "Q9391056",
 "jez": 5,
 "wysw": 41058,
-"zdj": 0
+"zdj": 41
 },
 {
 "hub": "h-tlomnica",
@@ -6827,7 +6827,7 @@
 "q": "Q770572",
 "jez": 13,
 "wysw": 22281,
-"zdj": 0
+"zdj": 6
 },
 {
 "hub": "h-tlomnica",
@@ -6981,7 +6981,7 @@
 "q": "Q722853",
 "jez": 8,
 "wysw": 11868,
-"zdj": 31
+"zdj": 0
 },
 {
 "hub": "h-tlomnica",
@@ -7063,7 +7063,7 @@
 "q": "Q3068016",
 "jez": 7,
 "wysw": 4725,
-"zdj": 13
+"zdj": 0
 },
 {
 "hub": "h-tlomnica",
@@ -7459,7 +7459,7 @@
 "q": "Q720940",
 "jez": 7,
 "wysw": 9517,
-"zdj": 0
+"zdj": 14
 },
 {
 "hub": "h-smokovec",
@@ -7536,8 +7536,8 @@
 "schr_po": [],
 "q": "Q721764",
 "jez": 5,
-"wysw": 6165,
-"zdj": 0
+"wysw": 6470,
+"zdj": 12
 },
 {
 "hub": "h-smokovec",
@@ -7867,7 +7867,7 @@
 ],
 "schr_po": [],
 "q": null,
-"zdj": 15
+"zdj": 0
 },
 {
 "hub": "h-smokovec",
@@ -7946,7 +7946,7 @@
 "q": "Q3490738",
 "jez": 7,
 "wysw": 3591,
-"zdj": 19
+"zdj": 0
 },
 {
 "hub": "h-smokovec",
@@ -8024,7 +8024,7 @@
 ],
 "schr_po": [],
 "q": null,
-"zdj": 0
+"zdj": 17
 },
 {
 "hub": "h-smokovec",
@@ -8102,7 +8102,7 @@
 "q": "Q9249495",
 "jez": 3,
 "wysw": 658,
-"zdj": 0
+"zdj": 9
 },
 {
 "hub": "h-smokovec",
@@ -8179,7 +8179,7 @@
 "q": "Q539137",
 "jez": 7,
 "wysw": 3768,
-"zdj": 13
+"zdj": 0
 },
 {
 "hub": "h-smokovec",
@@ -8265,7 +8265,7 @@
 "q": "Q72767",
 "jez": 5,
 "wysw": 6947,
-"zdj": 0
+"zdj": 11
 },
 {
 "hub": "h-smokovec",
@@ -8552,7 +8552,7 @@
 "q": "Q815098",
 "jez": 13,
 "wysw": 9704,
-"zdj": 0
+"zdj": 5
 },
 {
 "hub": "h-zdiar",
@@ -8628,7 +8628,7 @@
 "q": "Q9334479",
 "jez": 4,
 "wysw": 2254,
-"zdj": 0
+"zdj": 12
 },
 {
 "hub": "h-zuberec",
@@ -8782,7 +8782,7 @@
 "Ťatliakova chata"
 ],
 "q": null,
-"zdj": 17
+"zdj": 0
 },
 {
 "hub": "h-zuberec",
@@ -8936,7 +8936,7 @@
 "q": "Q3501678",
 "jez": 6,
 "wysw": 4379,
-"zdj": 1
+"zdj": 0
 },
 {
 "hub": "h-zuberec",
@@ -9227,7 +9227,7 @@
 "q": "Q9179220",
 "jez": 6,
 "wysw": 2153,
-"zdj": 4
+"zdj": 0
 },
 {
 "hub": "h-zuberec",
@@ -9444,7 +9444,7 @@
 "q": "Q3281051",
 "jez": 6,
 "wysw": 1171,
-"zdj": 0
+"zdj": 2
 },
 {
 "hub": "h-zuberec",
@@ -9595,7 +9595,7 @@
 "q": "Q3490592",
 "jez": 5,
 "wysw": 639,
-"zdj": 0
+"zdj": 7
 },
 {
 "hub": "h-zuberec",
@@ -9830,7 +9830,7 @@
 "q": "Q738461",
 "jez": 4,
 "wysw": 2039,
-"zdj": 0
+"zdj": 3
 },
 {
 "hub": "h-ziarska",
@@ -9985,7 +9985,7 @@
 "q": "Q3505179",
 "jez": 4,
 "wysw": 230,
-"zdj": 0
+"zdj": 2
 }
 ]
 }
