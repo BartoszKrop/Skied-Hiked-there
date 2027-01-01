@@ -27,7 +27,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           save() { git add szlaki; git diff --cached --quiet || { git commit -qm "$1"; git pull --rebase -q; git push -q; }; }
-          LUKI_DBG="785033,4668278 785017,4668230 802969,4661953 802965,4661916" python -u tools/szlaki_luki.py 7.5 46.4 8.6 47.1
+          LUKI_DBG="802454,4662162 802240,4663761 803151,4662442 794840,4658907 797573,4663635" python -u tools/szlaki_luki.py 7.5 46.4 8.6 47.1
           save "Łączniki szlaków: okolice Grindelwaldu"
+      - run: |
+          save() { git add szlaki; git diff --cached --quiet || { git commit -qm "$1"; git pull --rebase -q; git push -q; }; }
           python -u tools/szlaki_luki.py
           save "Łączniki szlaków: cała sieć (OSM)"

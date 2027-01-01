@@ -11,7 +11,7 @@ OV = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/
 def ov(q):
     for t in range(6):
         try:
-            time.sleep(1.5)
+            time.sleep(3)
             return json.loads(urllib.request.urlopen(urllib.request.Request(OV[t % 2], data=urllib.parse.urlencode({"data": q}).encode(), headers=UA), timeout=240).read())["elements"]
         except Exception as e: print("  overpass:", str(e)[:80], flush=True); time.sleep(20 + 20 * t)
     return None
@@ -82,7 +82,13 @@ def main():
             for b, l in N:
                 if d + l < D.get(b, 1e9): D[b] = d + l; heapq.heappush(Q, (d + l, b))
         return D
-    E = [p for p in A if len(A[p]) == 1 and inb(p) and not snap(p, 25, p)]
+    V = collections.defaultdict(list)
+    for p in A: V[p[0] // 400, p[1] // 300].append(p)
+    def warto(p):
+        """czy w pobliżu jest szlak, do którego siecią daleko albo wcale (koniec doczepiony do innego szlaku też może mieć dziurę za sobą)"""
+        have = zasieg(p, 1.5 * R + 100)
+        return any(d <= R and have.get(q, 1e9) > max(1.5 * d, d + 40) for x in range(-1, 2) for y in range(-1, 2) for q in V.get((p[0] // 400 + x, p[1] // 300 + y), ()) for d in [M(p, q)])
+    E = [p for p in A if len(A[p]) == 1 and inb(p) and warto(p)]
     E.sort(key=lambda p: (p[0] // 25000, p[1] // 25000, p[1], p[0]))
     print("urwanych końców:", len(E), flush=True)
     new, brak, B = [], 0, 40
