@@ -84,10 +84,29 @@ addEventListener("load", () =>
     } catch (e) {}
   }, 20000)
 );
-/* Po starcie pobiera z góry najczęściej oglądane miejsce sezonu (lato Zakopane i Tatry, zima Białka Tatrzańska):
-   podkład, teren, napisy i szlaki lub trasy. Przybliżenie tam nie czeka wtedy na sieć (ok. 3 MB, kopię trzyma sw.js). */
+/* Po starcie pobiera z góry miejsce, które pewnie zaraz otworzysz: z trwającego lub najbliższego wyjazdu, inaczej ostatnio oglądane,
+   inaczej najczęściej oglądane w sezonie (lato Zakopane i Tatry, zima Białka Tatrzańska): podkład, teren, napisy i szlaki lub trasy. Przybliżenie tam nie czeka wtedy na sieć (ok. 3 MB, kopię trzyma sw.js). */
 const SPOT = { s: [19.85, 49.19, 20.12, 49.34], w: [20.02, 49.33, 20.2, 49.45] },
   SPOT_DONE = {};
+/* ramka jak w SPOT wokół miejsca użytkownika; null = nie wiadomo */
+function warmMine(m) {
+  const B = m === "w" ? byIdW : byIdS,
+    td = tripToday(),
+    t = allTrips()
+      .filter(x => !x.demo && x.mode === m && x.from && (x.to || x.from) >= td)
+      .sort((a, b) => a.from.localeCompare(b.from))[0],
+    r =
+      (t && (t.items || []).map(i => B[i.p]).find(Boolean)) ||
+      recentIds()
+        .map(id => B[id])
+        .find(Boolean);
+  if (!r || !isFinite(r.x) || !isFinite(r.y)) return null;
+  const P = (r.hikes || []).filter(h => h.ll && !h.del).map(h => h.ll), // latem środek celów, a nie miasta
+    mid = (i, d) => (P.length ? P.map(q => q[i]).sort((a, b) => a - b)[P.length >> 1] : d),
+    x = mid(0, r.x),
+    y = mid(1, r.y);
+  return [x - 0.12, y - 0.07, x + 0.12, y + 0.07];
+}
 async function warmSpot() {
   const net = navigator.connection || {},
     m = MODE;
@@ -95,7 +114,7 @@ async function warmSpot() {
   if (!navigator.serviceWorker?.controller) return;
   SPOT_DONE[m] = 1;
   try {
-    const [W, S, E, N] = SPOT[m],
+    const [W, S, E, N] = warmMine(m) || SPOT[m],
       tx = (x, z) => Math.floor(((x + 180) / 360) * 2 ** z),
       ty = (y, z) => Math.floor(((1 - Math.asinh(Math.tan((y * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z),
       get = u =>
