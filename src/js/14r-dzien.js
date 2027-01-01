@@ -11,7 +11,7 @@ function skdStrip(id, day) {
   return `<div class="skse"><h4 class="nrh4">${tr("Sezon")} ${dnLab(k)} <small>${L.length} ${tr(plur(L.length, "dzień", "dni", "dni"))}</small></h4><div class="sksb">${L.map(
     x => {
       const on = x.id === id && x.day === day;
-      return `<button type="button" data-sks="${esc(x.id)}|${x.day}"${on ? ' aria-current="true"' : ""} aria-label="${esc(wdDate(x.day))}, ${esc(x.n)}, ${skdNum(x.km || 0)} km"><i style="height:${Math.max(5, Math.round((100 * (x.km || 0)) / max))}%"></i><small>${+x.day.slice(8)}.${x.day.slice(5, 7)}</small></button>`;
+      return `<button type="button" data-sks="${esc(x.id)}|${x.day}"${on ? ' aria-current="true"' : ""} aria-label="${esc(wdDate(x.day))}, ${esc(x.n)}, ${skdNum(x.km || 0)} km"><i style="height:${Math.max(4, Math.round((82 * (x.km || 0)) / max))}px"></i><small>${+x.day.slice(8)}.${x.day.slice(5, 7)}</small></button>`;
     }
   ).join("")}</div></div>`;
 }
@@ -68,7 +68,13 @@ ${skdStrip(id, day)}${
     net = navigator.connection || {};
   await M.set(was || skdFlat(G, F));
   if (was || !box.isConnected || !o3ok() || net.saveData || /2g/.test(net.effectiveType || "") || navigator.onLine === false) return;
+  /* góry w 3D dopiero, gdy ktoś został na tym dniu, i jedne naraz: szybkie przeskakiwanie słupków nie zapycha telefonu */
+  await new Promise(ok => setTimeout(ok, 700));
+  while (SKD.sh3 && box.isConnected) await new Promise(ok => setTimeout(ok, 400));
+  if (!box.isConnected) return;
+  SKD.sh3 = true;
   const s = await skdShot3(p, G, F).catch(e => (console.warn("mapa ośrodka:", e), null));
+  SKD.sh3 = false;
   if (!s) return;
   SKD.lite = { id, s };
   if (box.isConnected) M.set(s);
