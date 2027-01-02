@@ -1,0 +1,79 @@
+{
+"region": "h-ca-west-coast-trail",
+"box": [
+48.70659,
+-125.23674,
+48.866589999999995,
+-124.99673999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-west-coast-trail",
+"i": 0,
+"n": "West Coast Trail",
+"key": "West Coast Trail",
+"ll": [
+-125.11674,
+48.78659
+],
+"d": "trudna",
+"t": "6–8 dni",
+"ct": "g",
+"rt": null,
+"opis": "Szlak przez plaże, drabiny i błoto na dzikim wybrzeżu Pacyfiku. Wymaga pozwolenia.",
+"snap": 4,
+"szlak": true,
+"wys": 35,
+"gora": -7,
+"kier": 0.33,
+"zasieg": 3.9,
+"las500": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 741,
+"txt": {
+"lanc": 1,
+"cisza": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-125.11394,
+48.79314
+],
+"park"
+],
+"km": 2.1,
+"up": 30,
+"max": 29,
+"h": 0.5,
+"znak": 0.859,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.836,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.53,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
