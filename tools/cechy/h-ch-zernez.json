@@ -1,0 +1,219 @@
+{
+"region": "h-ch-zernez",
+"box": [
+46.59638,
+10.122200000000001,
+46.75638,
+10.3622
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-zernez",
+"i": 1,
+"n": "Margunet",
+"key": "Margunet",
+"ll": [
+10.2422,
+46.67638
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla z punktem widokowym nad doliną Ofenpass w Szwajcarskim Parku Narodowym. W parku można spotkać koziorożce i świstaki.",
+"snap": 14,
+"szlak": true,
+"wys": 2323,
+"gora": 20,
+"kier": 0.36,
+"zasieg": 4.6,
+"las500": {
+"las": 0.05,
+"skala": 0.26,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5783,
+"?"
+],
+"droga": 1922,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Stabelchod P8",
+[
+10.22981,
+46.66094
+],
+"stop"
+],
+"km": 6.7,
+"up": 458,
+"max": 2329,
+"h": 2.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.66,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 13
+},
+{
+"hub": "h-ch-scuol",
+"i": 1,
+"n": "S-charl – Ofenpass (limbowy las Tamangur)",
+"key": "S-charl – Ofenpass (limbowy las Tamangur)",
+"ll": [
+10.33476,
+46.71547
+],
+"d": "średnia",
+"t": "ok. 5,5 h",
+"ct": "g",
+"rt": [
+"Ofenpass"
+],
+"opis": "Ok. 14 km przez Val S-charl i najwyższy w Europie las limby do Ofenpass; wygodny powrót autobusem pocztowym.",
+"snap": 2,
+"szlak": true,
+"wys": 1815,
+"gora": -162,
+"kier": 0.19,
+"zasieg": 1.9,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6365,
+"?"
+],
+"droga": 8674,
+"txt": {
+"las": 1
+},
+"start": [
+"?",
+[
+10.29201,
+46.63973
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2162,
+"h": 0.0,
+"znak": 0.476,
+"asfalt": 0.476,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-scuol",
+"i": 5,
+"n": "Ofenpass",
+"key": "Ofenpass",
+"ll": [
+10.29217,
+46.63977
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Engadyną a Val Müstair, przy granicy Szwajcarskiego Parku Narodowego.",
+"snap": 0,
+"szlak": true,
+"wys": 2163,
+"gora": -28,
+"kier": 0.42,
+"zasieg": 4.5,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2458,
+"?"
+],
+"droga": 0,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+10.29201,
+46.63973
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2163,
+"h": 0.0,
+"znak": 0.476,
+"asfalt": 0.476,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
