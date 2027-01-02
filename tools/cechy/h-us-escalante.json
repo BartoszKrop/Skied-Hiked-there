@@ -1,0 +1,145 @@
+{
+"region": "h-us-escalante",
+"box": [
+37.58168,
+-111.54042,
+37.90931,
+-111.29728999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-escalante",
+"i": 0,
+"n": "Lower Calf Creek Falls",
+"key": "Lower Calf Creek Falls",
+"ll": [
+-111.42042,
+37.82931
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "w",
+"rt": null,
+"opis": "Szlak wzdłuż rzeki do 38-metrowego wodospadu w czerwonym kanionie. Gęsta roślinność przy rzece.",
+"snap": 54,
+"szlak": false,
+"wys": 1733,
+"gora": -74,
+"kier": 0.0,
+"zasieg": 0.6,
+"las500": {
+"las": 0.0,
+"skala": 0.45,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Lower Calf Creek Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 521,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-111.41503,
+37.79368
+],
+"park"
+],
+"km": 9.7,
+"up": 118,
+"max": 1700,
+"h": 2.4,
+"znak": 0.0,
+"asfalt": 0.056,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.04,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.92
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3916011",
+"jez": 3,
+"wysw": 1558,
+"zdj": 24
+},
+{
+"hub": "h-us-escalante",
+"i": 2,
+"n": "Zebra Slot Canyon",
+"key": "Zebra Slot Canyon",
+"ll": [
+-111.41729,
+37.66168
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąski kanion o paskowanych ścianach, miejscami z brodzeniem w wodzie.",
+"snap": 0,
+"szlak": false,
+"wys": 1583,
+"gora": -26,
+"kier": 0.14,
+"zasieg": 2.1,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3496,
+"txt": {},
+"start": [
+"Zebra/Tunnel Slot Trailhead",
+[
+-111.44572,
+37.63913
+],
+"park"
+],
+"km": 8.1,
+"up": 84,
+"max": 1632,
+"h": 1.9,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.84,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 15
+}
+]
+}
