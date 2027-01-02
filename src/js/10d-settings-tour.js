@@ -136,7 +136,7 @@ function openMapSources() {
     ["https://www.openstreetmap.org/copyright", "© współtwórcy OpenStreetMap", "Dane mapy, licencja ODbL"],
     ["https://openmaptiles.org", "© OpenMapTiles · OpenFreeMap", "Kafelki mapy"],
     ["https://openskimap.org", "OpenSkiMap", "Trasy i wyciągi"],
-    ["https://registry.opendata.aws/terrain-tiles/", "Mapzen Terrain Tiles (AWS)", "Ukształtowanie terenu"],
+    ["https://mapterhorn.com/attribution", "© Mapterhorn", "Ukształtowanie terenu"],
     ["prawne/#zrodla", "Wszystkie źródła i licencje", ""]
   ];
   ovBox().innerHTML = `<div class="card" style="width:min(420px,94vw)"><h3>Źródła mapy</h3><div class="acl">${L.map(

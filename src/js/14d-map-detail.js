@@ -652,14 +652,8 @@ async function mlDetailStyle() {
     if (l.source === "openmaptiles") l.source = "omt";
   });
   src.vis = { type: "geojson", data: mlEmpty() };
-  src.dem = {
-    type: "raster-dem",
-    tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
-    encoding: "terrarium",
-    tileSize: 512,
-    maxzoom: 13,
-    attribution: "Teren: Mapzen / AWS"
-  };
+  demBind();
+  src.dem = { ...DEM_SRC };
   const at = st.layers.findIndex(l => l.type === "line" || l.type === "symbol");
   st.layers.splice(at < 0 ? st.layers.length : at, 0, {
     id: "hs",

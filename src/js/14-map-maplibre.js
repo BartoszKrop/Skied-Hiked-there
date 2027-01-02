@@ -137,14 +137,7 @@ async function mlStyle() {
     sources: {
       vis: { type: "geojson", data: mlEmpty(), tolerance: 0.2 },
       omt: src,
-      dem: {
-        type: "raster-dem",
-        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
-        encoding: "terrarium",
-        tileSize: 512,
-        maxzoom: 13,
-        attribution: "Teren: Mapzen / AWS"
-      }
+      dem: { ...DEM_SRC }
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": C.bg } },
@@ -506,6 +499,7 @@ async function mlStart() {
     applyVB();
     return;
   }
+  demBind();
   let el = $("mlmap");
   if (!el) {
     el = document.createElement("div");

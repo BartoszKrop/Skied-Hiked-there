@@ -30,9 +30,9 @@ async def main():
             try:
                 if "/styles/" in u: return await r.fulfill(body=ST, content_type="application/json", headers=H)
                 if u.split("?")[0].endswith("/planet"): return await r.fulfill(body=json.dumps({"tilejson": "3.0.0", "tiles": ["https://tiles.openfreemap.org/planet/v/{z}/{x}/{y}.pbf"], "minzoom": 0, "maxzoom": 14}), content_type="application/json", headers=H)
-                if "elevation-tiles" in u or u.endswith(".pbf") and "/planet/" in u:
+                if ("elevation-tiles" in u or "mapterhorn" in u) or u.endswith(".pbf") and "/planet/" in u:
                     got.setdefault(u, time.time() + D); await asyncio.sleep(max(0, got[u] - time.time()))
-                    return await r.fulfill(body=DEM if u.endswith("png") else b"", content_type="image/png" if u.endswith("png") else "application/x-protobuf", headers=H)
+                    return await r.fulfill(body=DEM if u.endswith(("png","webp")) else b"", content_type="image/png" if u.endswith(("png","webp")) else "application/x-protobuf", headers=H)
                 await r.abort()
             except Exception: pass
         await pg.route("**/*", h)

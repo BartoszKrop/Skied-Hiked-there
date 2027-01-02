@@ -198,7 +198,7 @@ async function skfScene(o) {
           "© OpenStreetMap" +
             (o.lato ? "" : ", OpenSkiMap") +
             (o.shot.flat ? "" : ", OpenMapTiles") +
-            (o.shot.flat || o.shot.ulice ? "" : ", " + tr("teren") + " Mapzen / AWS"),
+            (o.shot.flat || o.shot.ulice ? "" : ", " + tr("teren") + " Mapterhorn"),
           OBR.L,
           1560,
           26,

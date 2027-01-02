@@ -18,7 +18,7 @@ with sync_playwright() as p:
     def h(r):
         u=r.request.url
         if '127.0.0.1' in u: return r.continue_()
-        if 'elevation-tiles' in u: return r.fulfill(body=DEM,content_type="image/png",headers={"access-control-allow-origin":"*"})
+        if ("elevation-tiles" in u or "mapterhorn" in u): return r.fulfill(body=DEM,content_type="image/png",headers={"access-control-allow-origin":"*"})
         if 'styles/liberty' in u: return r.fulfill(body=ST,content_type="application/json",headers={"access-control-allow-origin":"*"})
         r.abort()
     pg.route("**/*",h)

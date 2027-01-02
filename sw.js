@@ -1,4 +1,4 @@
-const TC = "sht-tiles", DC = "sht-data", C = "sht-v1114", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.e5e18d63a8.js","de":"assets/i18n-de.2cc785f21a.js","it":"assets/i18n-it.8c601031e0.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.51bc0e551f.js", "assets/data.cea998e53d.js", "assets/app.fde206360e.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.4c92002220.json", "assets/trasy.ca3d163bab.json", "assets/podobne.feac989b8a.json"];
+const TC = "sht-tiles", DC = "sht-data", C = "sht-v1115", LC = "sht-lib2", I18 = {"en":"assets/i18n-en.e5e18d63a8.js","de":"assets/i18n-de.2cc785f21a.js","it":"assets/i18n-it.8c601031e0.js"}, LIB = ["lib/supabase-js-2.121.0.js", "lib/maplibre-gl-5.24.2.js", "lib/maplibre-gl-5.24.2.css"], SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/app.7917ac4784.js", "assets/data.cea998e53d.js", "assets/app.b314d1de20.css", "assets/countries.cd4cc9ef9b.json", "assets/hdesc.4c92002220.json", "assets/trasy.ca3d163bab.json", "assets/podobne.feac989b8a.json"];
 let tn = 0;
 // Pliki z odciskiem treści w nazwie nigdy się nie zmieniają: po aktualizacji przepisujemy je ze starego cache zamiast pobierać od nowa.
 const HASHED = /\/assets\/[^/]+\.[0-9a-f]{10}\.(js|css|json)$/;
@@ -41,7 +41,7 @@ self.addEventListener("fetch", e => {
       }));
       return;
     }
-    if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
+    if (/\.(pbf|png|webp)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|tiles\.mapterhorn\.com|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
       e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || orTrip(fetch(r), r.url).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 1) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, ks.length - 1200).forEach(k => c.delete(k)); }); } return res; }))));
     }
     return;

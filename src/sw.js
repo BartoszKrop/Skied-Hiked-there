@@ -41,7 +41,7 @@ self.addEventListener("fetch", e => {
       }));
       return;
     }
-    if (/\.(pbf|png)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
+    if (/\.(pbf|png|webp)$/.test(u.pathname) && /^(tiles\.openfreemap\.org|tiles\.mapterhorn\.com|s3\.amazonaws\.com)$/.test(u.hostname) || (u.hostname === "tiles.openfreemap.org" && u.pathname.startsWith("/fonts/"))) {
       e.respondWith(caches.open(TC).then(c => c.match(r).then(m => m || orTrip(fetch(r), r.url).then(res => { if (res.ok && res.type !== "opaque") { c.put(r, res.clone()); if (++tn % 100 === 1) c.keys().then(ks => { if (ks.length > 1500) ks.slice(0, ks.length - 1200).forEach(k => c.delete(k)); }); } return res; }))));
     }
     return;

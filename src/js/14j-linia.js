@@ -213,31 +213,35 @@ const RTE = { num: new Map(), tiles: new Map(), chain: new Map(), prof: new Map(
 function rtEleTile(x, y) {
   const k = x + "/" + y;
   if (!RTE.tiles.has(k)) {
-    const g = new Promise((ok, no) => {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = c.height = 256;
-        const q = c.getContext("2d", { willReadFrequently: true });
-        q.drawImage(img, 0, 0);
-        ok(q.getImageData(0, 0, 256, 256).data);
-      };
-      img.onerror = no;
-      img.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/${x}/${y}.png`;
-    });
+    const g = demGet("11/" + k, null, true).then(
+      d =>
+        new Promise((ok, no) => {
+          const img = new Image(),
+            u = URL.createObjectURL(new Blob([d]));
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = c.height = 512;
+            const q = c.getContext("2d", { willReadFrequently: true });
+            q.drawImage(img, 0, 0);
+            URL.revokeObjectURL(u);
+            ok(q.getImageData(0, 0, 512, 512).data);
+          };
+          img.onerror = no;
+          img.src = u;
+        })
+    );
     RTE.tiles.set(k, g);
     g.catch(() => RTE.tiles.delete(k));
   }
   return RTE.tiles.get(k);
 }
 async function rtEle([lon, lat]) {
-  const n = 4096,
+  const n = 2048,
     s = Math.sin((lat * Math.PI) / 180),
     x = ((lon + 180) / 360) * n,
     y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n,
     d = await rtEleTile(Math.floor(x), Math.floor(y)),
-    i = (Math.floor((y % 1) * 256) * 256 + Math.floor((x % 1) * 256)) * 4;
+    i = (Math.floor((y % 1) * 512) * 512 + Math.floor((x % 1) * 512)) * 4;
   return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;
 }
 /* punkty co ok. 50 m wzdłuż linii, ich wysokości → {up, down} w metrach */

@@ -388,7 +388,7 @@ function m3fKafelki(map, F) {
       kaf.set(T.key, k);
     }
     /* ile metrów ma piksel wysokości; z daleka zbocza stromsze, tak jak w cieniowaniu MapLibre */
-    k.g = jest ? (0.625 * 2 ** (0.3 * (14 - d.tileID.canonical.z)) * 2 ** d.tileID.canonical.z * d.dem.dim) / (40075016 * F.cos) : 0;
+    k.g = jest ? (0.625 * 2 ** (0.3 * (14 - Math.min(12, T.canonical.z - 1))) * 2 ** d.tileID.canonical.z * d.dem.dim) / (40075016 * F.cos) : 0;
     ok.forEach((o, i) => {
       if (skryte)
         k.v[i] = i === 3 ? 1 : +o; // trasy i szlaki z płaskiej mapy zostają widoczne

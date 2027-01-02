@@ -167,7 +167,7 @@ function o3Head(c, small, name) {
   N.L.forEach(l => (obrTxt(c, l, OBR.L - 3, y, s, OBR.R - OBR.L + 60), (y += s * 0.96)));
 }
 const o3Foot = c => {
-  obrTxt(c, "© OpenStreetMap, " + tr("teren") + " Mapzen / AWS", OBR.R, 1556, 26, 700, { a: "right", w: 600, f: OBR.F, c: "#c9d6ea" });
+  obrTxt(c, "© OpenStreetMap, " + tr("teren") + " Mapterhorn", OBR.R, 1556, 26, 700, { a: "right", w: 600, f: OBR.F, c: "#c9d6ea" });
   obrBrand(c);
 };
 function o3Pin(c, [x, y], t) {

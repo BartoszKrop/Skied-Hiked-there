@@ -17,7 +17,7 @@ OFF = {"on": False}
 def net(r):
     u = r.request.url
     if "127.0.0.1" in u and not (OFF["on"] and ("/szlaki/" in u or "/pistes/" in u)): return r.continue_()
-    if "elevation-tiles" in u and not OFF["on"]: return r.fulfill(body=DEM, content_type="image/png", headers=CORS)
+    if ("elevation-tiles" in u or "mapterhorn" in u) and not OFF["on"]: return r.fulfill(body=DEM, content_type="image/png", headers=CORS)
     r.abort()
 bad = []
 def check(name, ok, info=""):

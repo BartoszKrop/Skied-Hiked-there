@@ -56,8 +56,7 @@ async function offList(t) {
     offTiles(P, z, z < 10 ? d * 2.5 : d).forEach(k => vec && U.push([vec.replace("{z}/{x}/{y}", k), "https://tiles.openfreemap.org/planet/" + k + ".pbf"]));
   /* trasa: przy samej linii też najbliższe przybliżenie, na takim działa „Jestem na trasie” */
   if (t.pts) offTiles(P, 14, 0.006).forEach(k => vec && U.push([vec.replace("{z}/{x}/{y}", k), "https://tiles.openfreemap.org/planet/" + k + ".pbf"]));
-  for (let z = 7; z <= 12; z++)
-    offTiles(P, z, z < 11 ? d * 2.5 : d * 1.6).forEach(k => U.push(["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/" + k + ".png"]));
+  for (let z = 6; z <= 11; z++) offTiles(P, z, z < 10 ? d * 2.5 : d * 1.6).forEach(k => U.push([DEM_URL(k)]));
   const f = new Set(["Noto Sans Regular"]);
   (st.layers || []).forEach(l => {
     const q = l.layout && l.layout["text-font"];

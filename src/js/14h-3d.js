@@ -192,7 +192,7 @@ function m3Style(st, y, wys = 1.25, light = document.body.classList.contains("li
   /* łąki, parki i zabudowa to setki poszarpanych plam: w 3D zbędne i drogie, zostaje kolor od wysokości, woda i drogi */
   st.layers = st.layers.filter(l => l.type !== "fill-extrusion" && !(l.type === "fill" && /^(landcover|landuse|park|building)$/.test(l["source-layer"] || "")));
   /* osobne źródło: cieniowanie i teren mają inną gęstość kafelków */
-  st.sources.dem3 = { ...st.sources.dem, tileSize: 256, maxzoom: 12 };
+  st.sources.dem3 = { ...DEM_3D };
   /* mocniejsze cienie i kolor od wysokości: lasy, hale, skała */
   const at = st.layers.findIndex(l => l.id === "hs");
   const P = m3Pal(light, W);
@@ -592,7 +592,7 @@ const m3Src = W =>
   ]
     .map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`)
     .join(", ")
-    .replace(/^/, "© ") + ", Mapzen";
+    .replace(/^/, "© ") + ", Mapterhorn";
 /* kompas: z 3D na płasko (północ u góry), a na płasko pokazuje „3D” i wraca do poprzedniego widoku */
 function m3Flat(map, box, b, ms, ok, hit) {
   const e = box.querySelector(".maplibregl-ctrl-compass"),
@@ -623,7 +623,11 @@ function m3Flat(map, box, b, ms, ok, hit) {
 /* kafelki wokół celu do pamięci przeglądarki i service workera (te same adresy, o które poprosi mapa) */
 async function m3Pre(map, ll) {
   const src = ["omt", "dem3"].map(k => (map.getSource(k) || {}).tiles),
-    U = [11, 12].flatMap(z => offTiles([ll], z, z > 11 ? 0.04 : 0.02).flatMap(k => src.map(q => q && q[0].replace("{z}/{x}/{y}", k)).filter(Boolean)));
+    U = [11, 12].flatMap(z =>
+      offTiles([ll], z, z > 11 ? 0.04 : 0.02).flatMap(k =>
+        src.map(q => q && !(z > 11 && q[0].startsWith("dem")) && demHttp(q[0].replace("{z}/{x}/{y}", k))).filter(Boolean)
+      )
+    );
   let i = 0;
   const one = async () => {
     while (i < U.length)

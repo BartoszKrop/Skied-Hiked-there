@@ -21,7 +21,7 @@ with sync_playwright() as p:
     def h(r):
         u = r.request.url
         if "127.0.0.1" in u: return r.continue_()
-        if "elevation-tiles" in u: return r.fulfill(body=DEM, content_type="image/png", headers=H)
+        if ("elevation-tiles" in u or "mapterhorn" in u): return r.fulfill(body=DEM, content_type="image/png", headers=H)
         if "styles/" in u: return r.fulfill(body=ST, content_type="application/json", headers=H)
         if "upload.wikimedia" in u: return r.fulfill(body=img([(90, 130, 170), (150, 120, 90), (90, 140, 90)][ord(u[-5]) % 3], (640, 420)), content_type="image/png", headers=H)
         r.abort()

@@ -7,28 +7,28 @@ function flyWarm(c, z, tilt) {
     src = ML.getSource("omt"),
     el = ML.getContainer(),
     m = maplibregl.MercatorCoordinate.fromLngLat(c),
-    L = [],
-    add = (url, k) => {
+    /* daj(k, zapas): kafelki poziomu k w kadrze celu, od środka; w pochyleniu widać szerzej i dalej */
+    daj = (k, f) => {
       const n = 2 ** k,
         s = 512 * 2 ** (z - k), // bok kafelka na ekranie
-        dx = (el.clientWidth / 2 / s) * (tilt ? 1.8 : 1.3), // zapas poza ekran: w pochyleniu widać szerzej
-        dy = el.clientHeight / 2 / s;
+        dx = (el.clientWidth / 2 / s) * (tilt ? 1.8 : 1.3),
+        dy = el.clientHeight / 2 / s,
+        L = [];
       for (let x = Math.floor(m.x * n - dx); x <= Math.floor(m.x * n + dx); x++)
         for (let y = Math.max(0, Math.floor(m.y * n - dy * (tilt ? 2 : 1))); y <= Math.min(n - 1, Math.floor(m.y * n + dy)); y++)
-          L.push([
-            Math.hypot((x + 0.5) / n - m.x, (y + 0.5) / n - m.y),
-            url
-              .replace("{z}", k)
-              .replace("{x}", ((x % n) + n) % n)
-              .replace("{y}", y)
-          ]);
+          L.push([Math.hypot((x + 0.5) / n - m.x, (y + 0.5) / n - m.y), [k, ((x % n) + n) % n, y]]);
+      L.sort((a, b) => a[0] - b[0])
+        .slice(0, 36)
+        .forEach(q => f(q[1]));
     },
-    dem = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+    dem = q => demGet(q.join("/"), null, true).catch(() => {});
   if (net.saveData || /2g/.test(net.effectiveType || "")) return;
-  if (src && src.tiles) add(src.tiles[0], Math.min(14, Math.floor(z)));
-  add(dem, Math.min(13, Math.round(z)));
-  if (tilt) add(dem, Math.min(12, Math.round(z + 1))); // teren 3D ma gęstsze kafelki (m3mDem)
-  [...new Set(L.sort((a, b) => a[0] - b[0]).map(q => q[1]))].slice(0, 72).forEach(u => fetch(u).catch(() => {}));
+  /* najpierw grube góry (cztery pliki na cały kadr), potem dokładne */
+  if (tilt) demGrube(c, z).forEach(dem);
+  if (src && src.tiles)
+    daj(Math.min(14, Math.floor(z)), q => fetch(src.tiles[0].replace("{z}", q[0]).replace("{x}", q[1]).replace("{y}", q[2])).catch(() => {}));
+  daj(Math.min(12, Math.round(z - 1)), dem); // cieniowanie
+  if (tilt) daj(Math.min(11, Math.floor(z) - 1), dem); // teren 3D
 }
 /* mapa leci do c = { center, zoom }; done() po zatrzymaniu. Nowy lot unieważnia poprzedni */
 async function flyRun(c, offset, done) {
@@ -45,6 +45,12 @@ async function flyRun(c, offset, done) {
   if (G.det && !mlDet.on && flat && !mlDet.busy) await Promise.race([Promise.resolve(mlTheme()).catch(() => {}), new Promise(k => setTimeout(k, 250))]);
   if (mlDet.go !== G || !ML) return;
   MODE === "s" ? tnLoad(0) : psLoad();
+  /* teren celu rozpakowuje się w trakcie lotu: po wylądowaniu góry ruszają od razu */
+  if (tilt)
+    try {
+      if (!ML.getSource("dem3")) ML.addSource("dem3", m3mDem());
+      demPodklad(ML, ll, c.zoom);
+    } catch (e) {}
   const near = () => !G.show && ML.getZoom() > c.zoom - 1.6 && flyShow(G),
     end = () => {
       ML.off("move", near);

@@ -1825,6 +1825,7 @@ function trvPhotos() {
       const L = trvPick(list, ph()),
         adm = !!store.admin,
         nHide = (ph().hide || []).length;
+      if (!L.length) el.closest(".pgh")?.classList.add("nof"); // bez zdjęć: rysunek gór
       if (!L.length && !(adm && nHide)) return void (el.hidden = true);
       el.innerHTML = `<div class="small">${esc(tr("Zdjęcia z okolicy"))} · Wikimedia Commons${adm && nHide ? ` · <button type="button" class="trvphu">Przywróć ukryte (${nHide})</button>` : ""}</div><div class="trvphr">${L.map(
         (x, k) =>
@@ -1903,10 +1904,13 @@ function trvPhotos() {
     };
   if (TRVPH_OK.has(key)) draw(TRVPH_OK.get(key));
   else
-    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean), top, el.dataset.c).then(({ list, full }) => {
-      if (full && list.length) TRVPH_OK.set(key, list);
-      draw(list);
-    });
+    trvPhotoList(key, ll, el.dataset.n.split("|").filter(Boolean), top, el.dataset.c).then(
+      ({ list, full }) => {
+        if (full && list.length) TRVPH_OK.set(key, list);
+        draw(list);
+      },
+      () => draw([])
+    );
 }
 /* pasek przesuwany palcem i myszą w kodzie. Palec: zdarzenia touch z preventDefault od pierwszego ruchu w bok,
    żeby przeglądarka nie przejęła gestu po kilku pikselach (tak robiło pointercancel); ruch w pionie zostaje dla niej */

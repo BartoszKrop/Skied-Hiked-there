@@ -128,8 +128,8 @@ async function warmSpot() {
       for (let x = tx(W, z); x <= tx(E, z); x++)
         for (let y = ty(N, z); y <= ty(S, z); y++) {
           urls.push(tj.tiles[0].replace("{z}", z).replace("{x}", x).replace("{y}", y));
-          urls.push(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
         }
+    for (let z = 7; z <= 12; z++) for (let x = tx(W, z); x <= tx(E, z); x++) for (let y = ty(N, z); y <= ty(S, z); y++) urls.push(DEM_URL([z, x, y].join("/")));
     for (const f of ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"])
       for (const g of ["0-255", "256-511"]) urls.push(`https://tiles.openfreemap.org/fonts/${encodeURIComponent(f)}/${g}.pbf`);
     /* po 4 naraz, żeby nie zapychać łącza temu, co właśnie ogląda */

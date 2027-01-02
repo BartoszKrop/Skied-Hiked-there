@@ -706,7 +706,7 @@ async function pmStart(M, box, live) {
     if (d3) {
       m3Style(st, M.r.y, 1.5);
       /* mapka u góry karty: teren z ok. 4× mniejszej liczby kafelków, żeby pokazała się szybciej (duże okno ma pełny) */
-      st.sources.dem3 = { ...st.sources.dem3, tileSize: 512, maxzoom: 11 };
+      st.sources.dem3 = { ...st.sources.dem3, tileSize: 512, maxzoom: 10 };
     }
     const map = (M.map = new maplibregl.Map({
       container: box,

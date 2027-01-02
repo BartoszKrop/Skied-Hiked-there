@@ -1067,7 +1067,7 @@ async function wkLoad(map, w, say, ok) {
       if (u)
         P.forEach((q, i) =>
           offTiles([q], z, d).forEach(x => {
-            const s = u.replace("{z}/{x}/{y}", x);
+            const s = demHttp(u.replace("{z}/{x}/{y}", x));
             if (!seen.has(s)) (seen.add(s), U.push([i, s]));
           })
         );
@@ -1079,9 +1079,9 @@ async function wkLoad(map, w, say, ok) {
   add("omt", 12, 0.035);
   add("omt", 13, 0.018);
   if (!m3) add("omt", 14, 0.012);
-  add(dem, 11, 0.05);
-  add(dem, 12, 0.03);
-  if (!m3) add(dem, 13, 0.018);
+  add(dem, 10, 0.05);
+  add(dem, 11, 0.03);
+  if (!m3) add(dem, 12, 0.018);
   U.sort((a, b) => a[0] - b[0]);
   const t0 = performance.now();
   let i = 0,

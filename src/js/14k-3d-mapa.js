@@ -107,7 +107,7 @@ const m3mSky = light => ({
   "horizon-fog-blend": 0.6,
   "fog-ground-blend": 0.75
 });
-const m3mDem = dem => ({ ...dem, tileSize: 256, maxzoom: 12 }); // jak w m3Style: osobne źródło, inna gęstość niż cieniowanie
+const m3mDem = () => ({ ...DEM_3D }); // jak w m3Style: osobne źródło, inna gęstość niż cieniowanie
 /* dawne pokrycie terenu jako warstwy mapy, zapas na wypadek, gdy kolor z shadera (14l-kolor-3d.js) jest wyłączony albo zawiódł. Kolory z tej samej
    palety (m3Pal): od wysokości, a latem z bliska lasy, skały i lodowce. v = 0: przezroczyste (pojawiają się razem z górami) */
 const M3M_KRYT = ["m3hm", "m3las", "m3skala", "m3lod"];
@@ -148,9 +148,16 @@ function m3mPokaz(map, v) {
 }
 /* teren na mapie, na razie płaski (k = 0): góry wyrastają dopiero, gdy są kafelki */
 function m3mLay(map) {
-  if (!map.getSource("dem3")) map.addSource("dem3", m3mDem(map.getSource("dem").serialize()));
+  if (!map.getSource("dem3")) map.addSource("dem3", m3mDem());
   if (map.terrain) return;
-  map.setTerrain({ source: "dem3", exaggeration: M3M_UP * m3m.k });
+  /* setTerrain zaczyna od wyrzucenia kafelków źródła, a te z dolotu (demPodklad) są świeże i gotowe */
+  const M = map.style.tileManagers.dem3;
+  M.reload = () => {};
+  try {
+    map.setTerrain({ source: "dem3", exaggeration: M3M_UP * m3m.k });
+  } finally {
+    delete M.reload;
+  }
   map.setSky(m3mSky(document.body.classList.contains("light")));
   if (m3fOn(map)) {
     const W = m3fWarstwy();
@@ -224,7 +231,7 @@ function m3mStyle(st) {
   }
   /* druga podmiana, zanim pierwsza się wczytała (motyw i tryb naraz), też dostaje teren */
   if ((!T && !m3m.styl) || !m3m.on || m3m.park) return;
-  st.sources.dem3 = m3mDem(st.sources.dem);
+  st.sources.dem3 = m3mDem();
   const at = st.layers.findIndex(l => l.id === m3mPod(st.layers)),
     hs = st.layers.find(l => l.id === "hs"),
     fala = M3F && !m3fOn.bad,
@@ -340,11 +347,14 @@ async function m3mGo() {
   map.setMaxPitch(68); // płycej przy horyzoncie = mniej kafelków
   m3mHands(map, true);
   m3mLay(map);
+  const grube = demPodklad(map);
   /* pierwsza klatka z terenem (kompilacja grafiki) przed ruchem, nie w jego trakcie */
   await m3mKlatka(map);
   if (!ok()) return;
   const fala = m3fFala(map, 1, ok, map.getPitch() > 50 ? 0 : 300); // kolor rusza jeszcze w trakcie przechylania i pilnuje się sam
   await m3mSkos(map, ok);
+  /* na grube góry całego kadru czekamy chwilę: lepiej wszystko razem 0,3 s później niż po kawałku */
+  await Promise.race([grube, new Promise(k => setTimeout(k, 1500))]);
   await m3mTiles(map, ok, lot);
   if (!ok()) return;
   m3mPokaz(map, 1);
