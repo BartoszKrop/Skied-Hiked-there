@@ -1,0 +1,59 @@
+{
+"region": "h-ch-lavaux",
+"box": [
+46.40832,
+6.60968,
+46.56832,
+6.84968
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-lavaux",
+"i": 0,
+"n": "Lutry – Cully",
+"key": "Lutry – Cully",
+"ll": [
+6.72968,
+46.48832
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Lutry",
+"Cully"
+],
+"opis": "Szlak między winnicami i wioskami nad jeziorem, z możliwością degustacji.",
+"snap": 36,
+"szlak": true,
+"wys": 384,
+"gora": -26,
+"kier": 0.44,
+"zasieg": 8.4,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+171,
+"Le Léman",
+209528.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 34,
+"txt": {
+"woda": 1
+},
+"brak": "punkty trasy",
+"q": "Q10948129",
+"jez": 6,
+"wysw": 550,
+"zdj": 49
+}
+]
+}
