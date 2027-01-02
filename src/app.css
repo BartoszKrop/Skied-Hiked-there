@@ -2423,7 +2423,9 @@ body.foc #trips{padding-bottom:calc(14px + var(--safe-b,0px))}body.foc .tkbar{pa
 .rtat{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4);box-sizing:border-box}
 .rtvbtns{display:flex;flex-wrap:wrap;gap:8px}.rtvbtns .btn,.rtvb2 .btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}.rtvbtns .btn{flex:1 1 auto;min-height:46px;padding:0 8px;font-weight:600}.rtvbtns .btn:not(.pri):not(.on){background:none}.rtvbtns .pri{flex-grow:2;font-weight:700}.rtvbtns .ic{width:17px;height:17px;flex:none}
 .rtvb2{display:flex;justify-content:center;gap:4px;margin-top:4px}.rtvb2 .btn{min-height:44px;padding:0 14px;border:0;background:none;color:var(--acctx);font-size:var(--t15);font-weight:600}.rtvb2:empty{display:none}
-.rtvsh>.rtsum{flex:none;margin-top:-6px}.rtvsh .rtol{max-height:min(30dvh,264px)}
+.rtvsh>.rtsum{flex:none;margin-top:-6px}
+/* widok trasy: rozwinięta lista nie wjeżdża na liczby i profil, przewija się cały panel */
+.rtvsh:has(>#rtlw){overflow-y:auto;overscroll-behavior:contain}.rtvsh:has(>#rtlw)>*{flex-shrink:0}.rtvsh>#rtlw .rtol{max-height:none;overflow:visible}
 .rtmw{position:relative;margin-bottom:10px}.rtmw .rtmap{margin:0}.rtmt{position:absolute;z-index:2;left:10px;top:10px;display:flex;align-items:center;gap:8px}.rtmt :is(#rtundo,#rtpin){background:var(--bg2);color:var(--text);border:0;box-shadow:0 1px 6px rgba(var(--rk),.28)}#rtundo[hidden]{display:none}#rtpin{min-height:40px;padding:0 12px;border-radius:999px}#rtpin.pri{background:var(--accent);color:var(--bg2)}
 #rtsel+.rtq{margin-top:8px}#rtres .rtsg{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;min-height:44px;padding:8px 4px}
 @media(prefers-reduced-motion:no-preference){:is(.rtmk,.rtpin).new .rtno{animation:rtpop .32s cubic-bezier(.3,1.5,.5,1)}.rtest.in .rtnum{animation:rtfade .25s}.rtest.in .rtpg svg{transform-origin:0 100%;animation:rtgrow .4s cubic-bezier(.2,.8,.3,1)}.rtest.in :is(.rtpg .rtno,.rtpg em){animation:rtfade .3s .15s backwards}}
