@@ -52,16 +52,6 @@ function m3Near(r) {
   });
   return out;
 }
-function m3Btn(r, hi = null) {
-  if (!window.WebGL2RenderingContext || (MODE === "s" && !m3Cfg(r))) return null;
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "m3b";
-  b.textContent = "3D";
-  b.setAttribute("aria-label", tr("Zobacz góry w 3D"));
-  b.onclick = () => open3d(r, hi);
-  return b;
-}
 function m3Drop() {
   if (!M3) return;
   const m = M3;
@@ -750,28 +740,6 @@ function m3Route(map, r, card, P, back, build) {
     }
   };
 }
-/* ---- okno 3D gotowe przed stuknięciem ----
-   Gdy mała mapka na karcie już stoi i nikt nie dotyka ekranu, w tle powstaje duża mapa tego miejsca (niewidoczna, wielkości ekranu): styl, teren,
-   kafelki i szlaki. m3Open tylko ją przejmuje, więc tworzenie mapy i kompilacja grafiki nie wypadają po stuknięciu. Zawsze najwyżej jedna;
-   znika z kartą, po zmianie miejsca i gdy aplikacja schodzi z ekranu. Bez niej przy oszczędzaniu danych, 2G i słabym telefonie. */
-let M3PRE = null,
-  m3Touch = 0;
-["touchstart", "touchmove", "scroll", "wheel", "mousedown", "keydown"].forEach(e =>
-  addEventListener(e, () => (m3Touch = Date.now()), { capture: true, passive: true })
-);
-document.addEventListener("visibilitychange", () => (document.hidden ? m3WarmDrop() : m3Again(1500)));
-const m3Key = r => [r.id, MODE, document.body.classList.contains("light"), LANG].join("|");
-function m3WarmDrop() {
-  const P = M3PRE;
-  M3PRE = null;
-  if (!P || !P.map) return;
-  P.map.remove();
-  P.box.remove();
-}
-/* po zamknięciu okna albo powrocie do aplikacji: znowu gotowe, jeśli karta dalej jest otwarta */
-function m3Again(ms) {
-  setTimeout(() => !M3 && !document.hidden && curId && MINI && MINI.map && MINI.done && m3Warm(MINI.r, MINI.hi), ms);
-}
 /* gdzie okno się otwiera: na celu albo na całym miejscu */
 const m3View = (cf, at, own) => ({ center: at || cf.c, zoom: at ? Math.min(13, Math.max(own ? 12 : 0, cf.z + 1.2)) : cf.z, bearing: cf.b, pitch: 60 });
 const M3_OPT = () => ({
@@ -784,73 +752,6 @@ const m3Text = st =>
   st.layers.forEach(l => {
     if (l.type === "symbol") l.paint = { ...l.paint, "text-opacity": 1 };
   });
-async function m3Warm(r, hi = null) {
-  const W = MODE === "w",
-    net = navigator.connection || {};
-  if (
-    M3 ||
-    m3mBusy() ||
-    !window.WebGL2RenderingContext ||
-    net.saveData ||
-    liteLevel() ||
-    /2g/.test(net.effectiveType || "") ||
-    navigator.deviceMemory < 4 ||
-    (!W && !m3Cfg(r))
-  )
-    return;
-  const key = m3Key(r),
-    at = !W && hi != null && r.hikes[hi] ? r.hikes[hi].ll || null : null;
-  let P = M3PRE;
-  if (P && P.key === key) {
-    /* ta sama karta, inny szlak: tylko kadr */
-    if (P.map && P.hi !== hi) P.map.jumpTo(m3View(P.cf, at));
-    P.hi = hi;
-    return;
-  }
-  m3WarmDrop();
-  P = M3PRE = { key, hi, map: null };
-  const ok = () => M3PRE === P && !M3;
-  try {
-    await new Promise(k => setTimeout(k, 700)); // przy szybkim przeskakiwaniu po kartach nic nie budujemy
-    if (!ok()) return;
-    /* cisza: 0,6 s bez dotyku i wolna chwila przeglądarki */
-    for (let n = 0; n < 60 && (Date.now() - m3Touch < 600 || SHUNTIL > Date.now()); n++) await new Promise(k => setTimeout(k, 250));
-    await new Promise(k => (window.requestIdleCallback ? requestIdleCallback(k, { timeout: 1500 }) : setTimeout(k, 200)));
-    if (!ok()) return;
-    const C = mlStyle.C,
-      [st, D] = await Promise.all([mlDetailStyle(), W ? pmRuns(r) : pmGeo(r)]);
-    if (C) mlStyle.C = C;
-    if (!ok()) return;
-    if (!W) pmTrails(D.b); // pliki szlaków zostają w pamięci (tnCell)
-    m3Style(st, r.y);
-    m3Text(st);
-    P.cf = W || !m3Cfg(r) ? m3Box(D.b, W ? D.up : m3Dir(r)) : m3Cfg(r);
-    P.box = document.createElement("div");
-    P.box.className = "m3map m3pre";
-    P.box.setAttribute("aria-hidden", "true");
-    document.body.append(P.box);
-    const a = P.hi === hi ? at : !W && P.hi != null ? r.hikes[P.hi].ll : null,
-      map = (P.map = new maplibregl.Map({ container: P.box, style: st, ...m3View(P.cf, a), minZoom: 9, ...M3_OPT() }));
-    map.on("style.load", () => {
-      P.ok = true;
-      if (!ok()) return;
-      P.mesh = true;
-      m3Mesh(map);
-      if (!a) m3Fit(map, D.p, { top: 110, bottom: 190, left: 18, right: 18 });
-    });
-  } catch (e) {
-    if (M3PRE === P) m3WarmDrop();
-  }
-}
-/* gotowa mapa dla tego okna albo null; zwolniona inna */
-function m3Take(o) {
-  const P = M3PRE;
-  if (!P || !P.map || o.own || P.key !== m3Key(o.r)) return (m3WarmDrop(), null);
-  M3PRE = null;
-  P.box.classList.remove("m3pre");
-  P.box.removeAttribute("aria-hidden");
-  return P;
-}
 /* okno 3D z kartami: { t tytuł, r miejsce (teren, kierunek, sieć szlaków), cards(D) → [{k, ll | line, n, no, html, act}], sel, own = tylko punkty z kart, po numerach,
    route = można układać trasę (zaczęte punkty) } */
 async function m3Open(o) {
@@ -870,21 +771,16 @@ async function m3Open(o) {
     h.tabIndex = 0;
     h.onclick = () => (closeAccount(), openSheet(r.id));
   }
-  const pre = m3Take(o);
-  if (pre) ov.querySelector(".m3map").replaceWith(pre.box);
   const box = ov.querySelector(".m3map"),
     kb = ov.querySelector(".m3k"),
     kl = ov.querySelector(".m3kl"),
-    M = (M3 = { map: pre ? pre.map : null }),
+    M = (M3 = { map: null }),
     ok = () => M3 === M;
   m3mSync();
-  /* zmiana rozmiaru od razu rysuje całą klatkę: tylko gdy okno nie zajmuje całego ekranu */
-  if (pre && (box.clientWidth !== pre.map.getCanvas().clientWidth || box.clientHeight !== pre.map.getCanvas().clientHeight)) pre.map.resize();
   /* każde zamknięcie (✕, tło, „wstecz”, inne okno) zwalnia mapę */
   M.ob = new MutationObserver(() => {
     if (!ok() || (box.isConnected && ov.style.display !== "none")) return;
     m3Drop();
-    m3Again(900);
   });
   M.ob.observe(ov, { attributes: true, attributeFilter: ["style"], childList: true });
   try {
@@ -913,19 +809,13 @@ async function m3Open(o) {
       ),
       moved = !!o.cam;
     const at0 = o.sel != null && L[cur] && L[cur].k === o.sel ? L[cur].ll : null;
-    if (!pre) {
-      m3Style(st, r.y);
-      m3Text(st);
-    }
+    m3Style(st, r.y);
+    m3Text(st);
     /* po wejściu nic nie jest zaznaczone, chyba że okno otwarto na konkretnym celu */
     let picked = o.sel != null && !!L[cur] && L[cur].k === o.sel;
     const view = { ...m3View(cf, at0, o.own), ...(o.cam ? { center: o.cam.c, zoom: o.cam.z, bearing: o.cam.b, pitch: o.cam.p } : {}) },
       room = m3Room(cf.box, L.concat(nb)),
-      map = pre ? pre.map : (M.map = new maplibregl.Map({ container: box, style: st, ...view, minZoom: o.own ? 6 : 9, maxBounds: room, ...M3_OPT() }));
-    if (pre) {
-      map.setMaxBounds(room);
-      if (at0 || o.cam) map.jumpTo(view);
-    }
+      map = (M.map = new maplibregl.Map({ container: box, style: st, ...view, minZoom: o.own ? 6 : 9, maxBounds: room, ...M3_OPT() }));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     m3Light(map);
     m3Pace(map);
@@ -1153,7 +1043,7 @@ async function m3Open(o) {
     };
     const start = () => {
       M.ready = true;
-      if (!pre || !pre.mesh) m3Mesh(map);
+      m3Mesh(map);
       m3Hide(map);
       bar();
       fit();
@@ -1260,8 +1150,7 @@ async function m3Open(o) {
         else tnTap(e.point, e.lngLat, map);
       });
     };
-    if (pre && pre.ok) start();
-    else map.on("style.load", start);
+    map.on("style.load", start);
   } catch (e) {
     if (!ok()) return;
     m3Drop();

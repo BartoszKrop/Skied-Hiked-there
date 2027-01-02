@@ -1,6 +1,7 @@
 # Przegląd
 
 **Wdrożone 2.01 (v1121):** 1, 2, 3, 5, 6, 7, 11, 12, 13 i menu z 15. Punkt 4 odpada: to czas samej biblioteki, nie naszej łaty.
+**Wdrożone 2.01 (v1122):** 8 (mapka karty wielokrotnego użytku, obraz co do piksela ten sam) i usunięta ukryta mapa `m3Warm`, której nikt już nie używał. Punkt 9 odłożony: warianty shaderów zależą od włączonego terenu, więc składanie na zapas może dać zły wariant; wrócić, gdy miernik (10) pokaże, że to boli na telefonie.
 
 ## Płynność mapy i animacje (2.01.2027, wieczór)
 

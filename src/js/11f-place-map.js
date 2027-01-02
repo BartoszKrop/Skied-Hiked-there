@@ -554,11 +554,70 @@ if (lwTop()) history.replaceState(null, "", location.href);
 
 /* ---------- mapa u góry pełnego widoku: teren, drogi i miejscowości z podkładu 14d, na tym trasy (zima) albo szlaki i punkty (lato) ---------- */
 let MINI = null;
+/* zdjęta mapka czeka chwilę na następne miejsce: nowa karta dostaje ją z gotową grafiką (kontekst i shadery), zamiast budować mapę od zera.
+   Zawsze najwyżej jedna; znika po 45 s, przy chowaniu aplikacji, na słabym telefonie od razu */
+let MMOLD = null;
 function miniDrop() {
-  if (MINI && MINI.map) MINI.map.remove();
+  const M = MINI;
   MINI = null;
-  m3WarmDrop();
+  if (M && M.map) {
+    mmFree();
+    if (M.h && M.ok && !document.hidden && !liteLevel() && !(navigator.deviceMemory < 4)) {
+      mmClean(M);
+      MMOLD = { map: M.map, h: M.h, box: M.el.querySelector(".mmbox"), t: setTimeout(mmFree, 45000) };
+    } else M.map.remove();
+  }
   m3mSync();
+}
+function mmFree() {
+  const o = MMOLD;
+  MMOLD = null;
+  if (!o) return;
+  clearTimeout(o.t);
+  o.map.remove();
+}
+document.addEventListener("visibilitychange", () => document.hidden && mmFree());
+/* wszystko, co poprzednie miejsce podpięło do mapy: zdarzenia i znaczniki */
+function mmTrack(map) {
+  const h = [];
+  ["on", "once"].forEach(k => {
+    const f = map[k];
+    map[k] = function (...a) {
+      if (typeof a[a.length - 1] === "function") h.push(a);
+      return f.apply(this, a);
+    };
+  });
+  return h;
+}
+function mmClean(M) {
+  const map = M.map;
+  map.stop();
+  if (M.pin) M.pin.remove();
+  M.h.splice(0).forEach(a => map.off(...a));
+  if (map.m3mk) map.m3mk.clear();
+  map.lfOn = map.lfSig = false;
+}
+/* mapka po poprzednim miejscu z nowym stylem i kadrem albo null */
+function mmTake(M, box, st, D, cam) {
+  const o = MMOLD;
+  MMOLD = null;
+  if (!o) return null;
+  clearTimeout(o.t);
+  const map = o.map;
+  try {
+    if (!cam || map.painter.context.gl.isContextLost()) throw 0;
+    M.h = o.h;
+    box.replaceWith(o.box);
+    map.setTerrain(null);
+    map.resize();
+    map.setStyle(st, { diff: false });
+    map.jumpTo({ ...map.cameraForBounds(D.b, { padding: cam.pad, maxZoom: 13, bearing: cam.dir }), bearing: cam.dir, pitch: 60 });
+    return map;
+  } catch (e) {
+    if (o.box.isConnected) o.box.replaceWith(box);
+    map.remove();
+    return null;
+  }
 }
 /* ekran wczytywania mapki: krajobraz 3D z trójkątów wyrasta rzędami z płaskiego terenu, potem po graniach przechodzi światło, aż mapa będzie gotowa.
    Rzędy animuje samo transform/opacity, więc ruch nie staje, gdy telefon buduje mapę. Kształt zależy od miejsca (id) */
@@ -644,7 +703,6 @@ function placeMap(r, hi = null) {
       MINI.hi = hi;
       const M = MINI;
       if (M.fit) setTimeout(() => M.fit(900), 60);
-      if (M.done) m3Warm(r, hi);
     }
   }
   requestAnimationFrame(() => MINI && MINI.map && MINI.map.resize());
@@ -670,7 +728,6 @@ const mmShown = M => M.el && M.el.classList.add("on");
 function mmKeep(M, map, save) {
   M.done = true;
   mmShown(M);
-  setTimeout(() => MINI === M && m3Warm(M.r, M.hi), 700);
   const img = M.el.querySelector(".mmpost");
   if (img) {
     img.classList.add("out");
@@ -721,18 +778,22 @@ async function pmStart(M, box, live) {
       /* mapka u góry karty: teren z ok. 4× mniejszej liczby kafelków, żeby pokazała się szybciej (duże okno ma pełny) */
       st.sources.dem3 = { ...st.sources.dem3, tileSize: 512, maxzoom: 10 };
     }
-    const map = (M.map = new maplibregl.Map({
-      container: box,
-      style: st,
-      bounds: D.b,
-      fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: dir } : {}) },
-      ...(d3 ? { bearing: dir, pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 1.5) } : {}),
-      interactive: live,
-      dragRotate: false,
-      pitchWithRotate: false,
-      touchPitch: false,
-      attributionControl: live ? { compact: true } : false
-    }));
+    const old = live ? null : mmTake(M, box, st, D, d3 && { pad, dir }),
+      map = (M.map =
+        old ||
+        new maplibregl.Map({
+          container: box,
+          style: st,
+          bounds: D.b,
+          fitBoundsOptions: { padding: live ? 40 : pad, maxZoom: d3 ? 13 : 14, ...(d3 ? { bearing: dir } : {}) },
+          ...(d3 ? { bearing: dir, pitch: 60, maxPitch: 75, pixelRatio: Math.min(devicePixelRatio || 1, 1.5) } : {}),
+          interactive: live,
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+          attributionControl: live ? { compact: true } : false
+        }));
+    if (!live && !old) M.h = mmTrack(map);
     if (live) {
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");

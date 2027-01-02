@@ -336,7 +336,6 @@ async function m3mGo() {
   m3m.on = true;
   m3m.park = m3m.skos = false;
   m3mChip();
-  m3WarmDrop();
   m3mBind(map);
   await m3Still(map);
   await m3mReady(map, ok);
@@ -447,7 +446,6 @@ async function m3mPark() {
   const n = ++m3m.n,
     ok = () => m3m.n === n && ML === map && m3m.on && !m3m.park;
   m3m.park = false;
-  m3WarmDrop();
   if (!m3m.skos || map.getPitch() < 1) return m3mGo(); // karta otwarta w trakcie wchodzenia w 3D
   m3mLay(map);
   const fala = m3fFala(map, 1, ok);
@@ -458,7 +456,7 @@ async function m3mPark() {
   await m3mRise(map, 1, 500, ok);
   await m3mKolor(map, fala, ok);
 }
-/* główna mapa ma teraz teren: bez trzeciej mapy w tle (m3Warm) */
+/* główna mapa ma teraz teren albo właśnie go oddaje */
 const m3mBusy = () => !!((m3m.on && !m3m.park) || m3m.out);
 /* zakres mapy. W 3D getBounds sięga po horyzont: do zapamiętania widoku bierzemy to, co byłoby widać z góry, a do danych (far) okolicę środka z zapasem do przodu */
 function m3mBounds(far) {
