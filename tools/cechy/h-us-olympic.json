@@ -1,0 +1,221 @@
+{
+"region": "h-us-olympic",
+"box": [
+47.796690000000005,
+-123.93986000000001,
+48.07033,
+-123.40911
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-olympic",
+"i": 1,
+"n": "Hurricane Hill",
+"key": "Hurricane Ridge – Hurricane Hill",
+"ll": [
+-123.52911,
+47.99033
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Z parkingu na Hurricane Ridge krótka trasa na grzbiet z widokiem na góry Olympic. Często spotkasz tu kozice górskie, a ostatni fragment jest dość stromy.",
+"snap": 6,
+"szlak": true,
+"wys": 1752,
+"gora": 204,
+"kier": 0.89,
+"zasieg": 13.4,
+"las500": {
+"las": 0.34,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1738,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Olympic National Park - Hurricane Ridge",
+[
+-123.51763,
+47.97629
+],
+"park"
+],
+"km": 5.2,
+"up": 225,
+"max": 1756,
+"h": 1.6,
+"znak": 0.94,
+"asfalt": 0.976,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.981,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q49038128",
+"jez": 2,
+"wysw": 1148,
+"zdj": 6
+},
+{
+"hub": "h-us-olympic",
+"i": 2,
+"n": "Sol Duc Falls",
+"key": "Sol Duc Falls",
+"ll": [
+-123.81986,
+47.95176
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Szlak przez stary las do wodospadu w trzech strumieniach. Krótki, w lesie.",
+"snap": 11,
+"szlak": true,
+"wys": 599,
+"gora": -159,
+"kier": 0.19,
+"zasieg": 2.1,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Sol Duc Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 1171,
+"txt": {
+"las": 1,
+"woda": 1
+},
+"start": [
+"Olympic National Park - Sol Duc River Valley",
+[
+-123.83612,
+47.95538
+],
+"park"
+],
+"km": 2.7,
+"up": 47,
+"max": 623,
+"h": 0.7,
+"znak": 0.934,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Sol Duc Falls"
+],
+"schr_po": [],
+"q": "Q97487859",
+"jez": 0,
+"wysw": 0,
+"zdj": 13
+},
+{
+"hub": "h-us-olympic",
+"i": 3,
+"n": "Hoh River Trail",
+"key": "Hoh River Trail",
+"ll": [
+-123.69489,
+47.87669
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ok. 28 km w jedną stronę wzdłuż rzeki przez las deszczowy do Glacier Meadows, bazy wypraw na Mount Olympus.",
+"snap": 21,
+"szlak": false,
+"wys": 410,
+"gora": -153,
+"kier": 0.28,
+"zasieg": 2.5,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 13558,
+"txt": {
+"las": 1
+},
+"start": [
+"?",
+[
+-123.93452,
+47.85998
+],
+"park"
+],
+"km": 42.1,
+"up": 459,
+"max": 467,
+"h": 10.1,
+"znak": 0.002,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Mineral Creek Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
