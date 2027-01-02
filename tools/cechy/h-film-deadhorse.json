@@ -1,0 +1,77 @@
+{
+"region": "h-film-deadhorse",
+"box": [
+38.40768,
+-109.85560000000001,
+38.567679999999996,
+-109.6156
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-film-deadhorse",
+"i": 0,
+"n": "Dead Horse Point Rim Trail",
+"key": "Dead Horse Point Rim Trail",
+"ll": [
+-109.7356,
+38.48768
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wzdłuż krawędzi kanionu. W Mission: Impossible 2 Ethan Hunt wspina się tu na ścianę.",
+"snap": 9,
+"szlak": false,
+"wys": 1807,
+"gora": 125,
+"kier": 0.56,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Basin Overlook Parking",
+[
+-109.73624,
+38.48842
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 1810,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 15
+}
+]
+}
