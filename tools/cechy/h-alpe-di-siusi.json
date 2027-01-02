@@ -1,0 +1,4018 @@
+{
+"region": "h-alpe-di-siusi",
+"box": [
+46.417190000000005,
+11.45444,
+46.643969999999996,
+11.87717
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-alpe-di-siusi",
+"i": 1,
+"n": "Dookoła Sassolungo",
+"key": "Dookoła Sassolungo",
+"ll": [
+11.75717,
+46.51016
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka wokół masywu Sassolungo (Langkofel), z przełęczami i widokami na Val Gardena. Zajmuje cały dzień, ale nie jest techniczna.",
+"snap": 14,
+"szlak": true,
+"wys": 2173,
+"gora": -28,
+"kier": 0.28,
+"zasieg": 3.0,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1,
+"Sasso Levante"
+],
+"droga": 20,
+"txt": {
+"widok": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 2176,
+"h": 0.0,
+"znak": 0.216,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 3,
+"n": "Compatsch – Saltria",
+"key": "Compatsch – Saltria",
+"ll": [
+11.66935,
+46.53205
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Compatsch",
+"Saltria"
+],
+"opis": "Spokojne przejście przez największą górską łąkę Europy, z widokiem na Sciliar i Sassolungo. Dobre w każdej pogodzie, bez trudności.",
+"snap": 27,
+"szlak": true,
+"wys": 1677,
+"gora": -60,
+"kier": 0.47,
+"zasieg": 3.5,
+"las500": {
+"las": 0.15,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+186,
+"Floralpina"
+],
+"droga": 2938,
+"txt": {
+"widok": 1,
+"cisza": 1,
+"trudne": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 4,
+"n": "Rifugio Zallinger",
+"key": "Rifugio Zallinger",
+"ll": [
+11.68783,
+46.51115
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w rejonie Alpe di Siusi, wśród łąk z widokiem na Sassolungo.",
+"snap": 72,
+"szlak": false,
+"wys": 2032,
+"gora": -25,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+547,
+"Florian"
+],
+"droga": 4381,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 6.6,
+"up": 248,
+"max": 2054,
+"h": 1.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.19,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 5,
+"n": "Schlern",
+"key": "Schlern",
+"ll": [
+11.57507,
+46.51228
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaski, masywny szczyt nad Alpe di Siusi, jeden z symboli Południowego Tyrolu.",
+"snap": 46,
+"szlak": true,
+"wys": 2529,
+"gora": 188,
+"kier": 0.78,
+"zasieg": 11.5,
+"las500": {
+"las": 0.02,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+572,
+"?"
+],
+"droga": 2379,
+"txt": {},
+"start": [
+"?",
+[
+11.61838,
+46.5398
+],
+"park"
+],
+"km": 17.8,
+"up": 966,
+"max": 2539,
+"h": 5.7,
+"znak": 0.998,
+"asfalt": 0.047,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.24,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.73
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Schlernhaus - Rifugio Bolzano"
+],
+"q": null,
+"zdj": 29
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 8,
+"n": "Puflatsch – Bullaccia",
+"key": "Puflatsch – Bullaccia",
+"ll": [
+11.61718,
+46.55184
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Łagodny szlak panoramiczny po zachodniej części płaskowyżu, z widokiem na Sciliar i Sassolungo.",
+"snap": 35,
+"szlak": true,
+"wys": 2099,
+"gora": 99,
+"kier": 0.67,
+"zasieg": 7.3,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Puflatsch - Bullaccia"
+],
+"droga": 825,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+11.61765,
+46.54299
+],
+"park"
+],
+"km": 3.3,
+"up": 235,
+"max": 2098,
+"h": 1.3,
+"znak": 1.0,
+"asfalt": 0.426,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.445,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 10,
+"n": "Schlernhaus",
+"key": "Schlernhaus",
+"ll": [
+11.57444,
+46.50694
+],
+"d": "średnia",
+"t": "6 h",
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na płaskowyżu Schlern (2457 m), niedaleko najwyższego punktu masywu. Podejście z Compatsch przez łąki, potem zakosami na skalne plateau.",
+"snap": 9,
+"szlak": true,
+"wys": 2448,
+"gora": 96,
+"kier": 0.58,
+"zasieg": 8.2,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+45,
+"Schlernhaus - Rifugio Bolzano"
+],
+"kolejka": [
+21,
+"?"
+],
+"droga": 2961,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.61838,
+46.5398
+],
+"park"
+],
+"km": 16.7,
+"up": 891,
+"max": 2456,
+"h": 5.3,
+"znak": 0.997,
+"asfalt": 0.05,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.999,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.25,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Schlernhaus - Rifugio Bolzano"
+],
+"q": "Q1583697",
+"jez": 3,
+"wysw": 3292,
+"zdj": 9
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 11,
+"n": "Tierser Alpl",
+"key": "Tierser Alpl",
+"ll": [
+11.63278,
+46.49719
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko z czerwonym dachem pod zębami Denti di Terrarossa (2444 m), na przejściu z Alpe di Siusi w stronę Catinaccio.",
+"snap": 11,
+"szlak": true,
+"wys": 2438,
+"gora": 49,
+"kier": 0.22,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+7,
+"Tierser Alpl Hütte - Rifugio Alpe di Tires"
+],
+"kolejka": [
+1950,
+"Punta d'Oro / Goldknopf"
+],
+"droga": 3905,
+"txt": {
+"schron": 1
+},
+"start": [
+"Saltria",
+[
+11.66923,
+46.53175
+],
+"stop"
+],
+"km": 13.1,
+"up": 762,
+"max": 2439,
+"h": 4.6,
+"znak": 0.997,
+"asfalt": 0.216,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.07,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [
+"Tierser Alpl Hütte - Rifugio Alpe di Tires"
+],
+"q": "Q1344152",
+"jez": 4,
+"wysw": 3314,
+"zdj": 10
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 12,
+"n": "Denti di Terrarossa (2653 m)",
+"key": "Denti di Terrarossa (2653 m)",
+"ll": [
+11.63187,
+46.49902
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Poszarpany rząd skalnych zębów nad południowym skrajem Alpe di Siusi. Przez przełęcz obok prowadzi szlak, na same szczyty tylko z doświadczeniem.",
+"snap": 7,
+"szlak": true,
+"wys": 2653,
+"gora": 159,
+"kier": 0.58,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 0.51,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+210,
+"Tierser Alpl Hütte - Rifugio Alpe di Tires"
+],
+"kolejka": [
+1768,
+"Punta d'Oro / Goldknopf"
+],
+"droga": 4036,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Saltria",
+[
+11.66923,
+46.53175
+],
+"stop"
+],
+"km": 13.9,
+"up": 931,
+"max": 2571,
+"h": 5.1,
+"znak": 0.997,
+"asfalt": 0.204,
+"ubz_m": 424,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.05,
+"skala": 0.19,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [],
+"schr_po": [
+"Tierser Alpl Hütte - Rifugio Alpe di Tires"
+],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 13,
+"n": "Rifugio Sasso Piatto",
+"key": "Rifugio Sasso Piatto",
+"ll": [
+11.70075,
+46.50443
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na przełęczy Giogo di Fassa (2300 m), u podnóża Sasso Piatto. Widok na całą Alpe di Siusi, dalej prowadzi stąd Friedrich-August-Weg.",
+"snap": 23,
+"szlak": true,
+"wys": 2303,
+"gora": 67,
+"kier": 0.53,
+"zasieg": 5.1,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+11,
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"kolejka": [
+1746,
+"Florian"
+],
+"droga": 3740,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 8.8,
+"up": 487,
+"max": 2304,
+"h": 3.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.18,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"q": "Q2098796",
+"jez": 1,
+"wysw": 847,
+"zdj": 6
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 14,
+"n": "Sasso Piatto (2969 m)",
+"key": "Sasso Piatto (2969 m)",
+"ll": [
+11.71222,
+46.51639
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z charakterystyczną pochyłą płytą opadającą ku Alpe di Siusi. Długie, strome podejście po skale i osypisku od schroniska Sasso Piatto.",
+"snap": 401,
+"szlak": false,
+"wys": 2969,
+"gora": 412,
+"kier": 0.69,
+"zasieg": 10.2,
+"las500": {
+"las": 0.02,
+"skala": 0.85,
+"lod": 0.05,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+938,
+"?"
+],
+"droga": 3441,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 12.3,
+"up": 903,
+"max": 2720,
+"h": 4.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.11,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"q": "Q365711",
+"jez": 9,
+"wysw": 10080,
+"zdj": 11
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 15,
+"n": "Rifugio Vicenza",
+"key": "Rifugio Vicenza",
+"ll": [
+11.72367,
+46.51991
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2253 m) w skalnym kotle między Sassolungo a Sasso Piatto, otoczone pionowymi ścianami.",
+"snap": 21,
+"szlak": true,
+"wys": 2236,
+"gora": -199,
+"kier": 0.17,
+"zasieg": 2.3,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.06,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Utia de Dantersasc - Langkofelhütte - Rifugio Vicenza"
+],
+"kolejka": [
+22,
+"?"
+],
+"droga": 2740,
+"txt": {
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 7.6,
+"up": 454,
+"max": 2253,
+"h": 2.7,
+"znak": 0.84,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [
+"Utia de Dantersasc - Langkofelhütte - Rifugio Vicenza"
+],
+"q": "Q1805311",
+"jez": 3,
+"wysw": 3537,
+"zdj": 17
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 16,
+"n": "Hexenbänke",
+"key": "Hexenbänke",
+"ll": [
+11.6159,
+46.56397
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalne ławy czarownic na północnym skraju Puflatsch, z widokiem na Val Gardena. Najłatwiej dojść z Compatsch.",
+"snap": 44,
+"szlak": true,
+"wys": 2157,
+"gora": 222,
+"kier": 0.89,
+"zasieg": 12.0,
+"las500": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1005,
+"Hexe"
+],
+"droga": 1303,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.61765,
+46.54299
+],
+"park"
+],
+"km": 7.2,
+"up": 294,
+"max": 2150,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.198,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.708,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 17,
+"n": "Mont Sëuc",
+"key": "Mont Sëuc",
+"ll": [
+11.66471,
+46.55805
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy przy górnej stacji kolejki z Ortisei, z klasyczną panoramą Alpe di Siusi, Sassolungo i Sasso Piatto.",
+"snap": 0,
+"szlak": true,
+"wys": 1983,
+"gora": 162,
+"kier": 0.86,
+"zasieg": 8.9,
+"las500": {
+"las": 0.71,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+432,
+"?",
+0.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Mont Sëuc"
+],
+"droga": 1312,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Ritsch",
+[
+11.64566,
+46.54051
+],
+"stop"
+],
+"km": 6.3,
+"up": 159,
+"max": 2009,
+"h": 1.7,
+"znak": 0.974,
+"asfalt": 0.381,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.967,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.07,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 14
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 18,
+"n": "Punta d'Oro",
+"key": "Punta d'Oro",
+"ll": [
+11.63756,
+46.51451
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Trawiaste wzniesienie w południowej części Alpe di Siusi, pod Denti di Terrarossa, z widokiem na Schlern i cały płaskowyż.",
+"snap": 218,
+"szlak": false,
+"wys": 2203,
+"gora": 92,
+"kier": 0.67,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Punta d'Oro / Goldknopf"
+],
+"droga": 3130,
+"txt": {
+"widok": 1
+},
+"start": [
+"Ritsch",
+[
+11.64563,
+46.5402
+],
+"stop"
+],
+"km": 8.4,
+"up": 306,
+"max": 2152,
+"h": 2.4,
+"znak": 1.0,
+"asfalt": 0.227,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 19,
+"n": "Spitzbühl",
+"key": "Spitzbühl",
+"ll": [
+11.60082,
+46.52921
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wzniesienie na zachodnim skraju Alpe di Siusi, naprzeciw ścian Schlern i turni Santnera.",
+"snap": 46,
+"szlak": true,
+"wys": 1922,
+"gora": 177,
+"kier": 0.58,
+"zasieg": 8.2,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Spitzbühl"
+],
+"droga": 1056,
+"txt": {},
+"start": [
+"?",
+[
+11.6045,
+46.5382
+],
+"stop"
+],
+"km": 3.3,
+"up": 207,
+"max": 1926,
+"h": 1.2,
+"znak": 1.0,
+"asfalt": 0.858,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.19,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-seceda",
+"i": 1,
+"n": "Seceda – Troier Hütte",
+"key": "Seceda – Troier Hütte",
+"ll": [
+11.72776,
+46.597
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Seceda",
+"Troier Hütte"
+],
+"opis": "Szlak grzbietowy z widokiem na Odle (Geisler), kończący się przy schronisku. Spokojniejsza wersja po drugiej stronie Seceda niż tłoczny punkt widokowy.",
+"snap": 70,
+"szlak": false,
+"wys": 2395,
+"gora": 159,
+"kier": 0.44,
+"zasieg": 5.0,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+281,
+"Seceda"
+],
+"droga": 3286,
+"txt": {
+"widok": 1,
+"schron": 1,
+"tlum": 1,
+"cisza": 1
+},
+"start": [
+"Cristauta",
+[
+11.72487,
+46.56639
+],
+"park"
+],
+"km": 12.2,
+"up": 696,
+"max": 2440,
+"h": 3.9,
+"znak": 0.985,
+"asfalt": 0.117,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.16,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-seceda",
+"i": 2,
+"n": "Puez-Odle",
+"key": "Puez – Odle",
+"ll": [
+11.79677,
+46.61072
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka pod grupą Odle, po wysokich płaskowyżach Puez-Odle. Dobre widoki, mniej ludzi niż przy Seceda, ale dłuższy i bardziej górski dzień.",
+"snap": 451,
+"szlak": false,
+"wys": 2112,
+"gora": -76,
+"kier": 0.14,
+"zasieg": 3.3,
+"las500": {
+"las": 0.37,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4696,
+"Cisles"
+],
+"droga": 3528,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.76543,
+46.63574
+],
+"park"
+],
+"km": 10.9,
+"up": 799,
+"max": 2318,
+"h": 4.1,
+"znak": 0.97,
+"asfalt": 0.031,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.682,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.34,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-seceda",
+"i": 3,
+"n": "Seceda",
+"key": "Seceda",
+"ll": [
+11.72578,
+46.60059
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet w grupie Odle z widokiem na poszarpane turnie, dostępny kolejką z Ortisei.",
+"snap": 215,
+"szlak": false,
+"wys": 2471,
+"gora": 277,
+"kier": 0.97,
+"zasieg": 12.5,
+"las500": {
+"las": 0.02,
+"skala": 0.38,
+"lod": 0.02,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+112,
+"Fermeda"
+],
+"droga": 3461,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Cristauta",
+[
+11.72487,
+46.56639
+],
+"park"
+],
+"km": 12.3,
+"up": 714,
+"max": 2440,
+"h": 4.3,
+"znak": 0.998,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.24,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2263528",
+"jez": 6,
+"wysw": 51063,
+"zdj": 0
+},
+{
+"hub": "h-seceda",
+"i": 4,
+"n": "Troier Hütte",
+"key": "Troier Hütte",
+"ll": [
+11.73954,
+46.59803
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod turniami Odle, w rejonie Secedy.",
+"snap": 11,
+"szlak": true,
+"wys": 2281,
+"gora": 14,
+"kier": 0.33,
+"zasieg": 4.6,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+981,
+"Fermeda"
+],
+"droga": 3490,
+"txt": {
+"schron": 1
+},
+"start": [
+"Cristauta",
+[
+11.72487,
+46.56639
+],
+"park"
+],
+"km": 9.9,
+"up": 556,
+"max": 2281,
+"h": 3.4,
+"znak": 0.997,
+"asfalt": 0.032,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-seceda",
+"i": 5,
+"n": "Rifugio Firenze",
+"key": "Rifugio Firenze",
+"ll": [
+11.75833,
+46.58753
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście z Santa Cristina do schroniska pod ścianami Puez-Odle, przez zielone łąki.",
+"snap": 16,
+"szlak": true,
+"wys": 2029,
+"gora": -75,
+"kier": 0.17,
+"zasieg": 3.4,
+"las500": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+3,
+"Ncisles - Regensburger - Firenze"
+],
+"kolejka": [
+797,
+"Cisles"
+],
+"droga": 2617,
+"txt": {
+"schron": 1
+},
+"start": [
+"Daunëi, Sciuz",
+[
+11.75076,
+46.56492
+],
+"stop"
+],
+"km": 7.0,
+"up": 322,
+"max": 2031,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"wody_po": [],
+"schr_po": [
+"Juac",
+"Ncisles - Regensburger - Firenze"
+],
+"q": "Q1306778",
+"jez": 4,
+"wysw": 2338,
+"zdj": 9
+},
+{
+"hub": "h-seceda",
+"i": 6,
+"n": "Resciesa",
+"key": "Resciesa",
+"ll": [
+11.66222,
+46.60028
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Panoramiczny szlak po płaskowyżu nad Val Gardena, z widokiem na Sassolungo i Odle.",
+"snap": 7,
+"szlak": true,
+"wys": 2163,
+"gora": 92,
+"kier": 0.47,
+"zasieg": 6.2,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+19,
+"Utia Resciesa - Schutzhütte Raschötz - Rifugio Resciesa"
+],
+"kolejka": [
+2815,
+"Ortisei"
+],
+"droga": 2173,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.67938,
+46.59782
+],
+"stop"
+],
+"km": 2.9,
+"up": 56,
+"max": 2163,
+"h": 0.7,
+"znak": 0.88,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.88,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.3,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [],
+"schr_po": [
+"Utia Resciesa - Schutzhütte Raschötz - Rifugio Resciesa"
+],
+"q": "Q1298839",
+"jez": 3,
+"wysw": 814,
+"zdj": 13
+},
+{
+"hub": "h-seceda",
+"i": 7,
+"n": "Rifugio Puez",
+"key": "Rifugio Puez",
+"ll": [
+11.82924,
+46.59012
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórskie podejście do schroniska na skalnym płaskowyżu Puez, z widokiem na Sella.",
+"snap": 11,
+"szlak": true,
+"wys": 2484,
+"gora": 53,
+"kier": 0.14,
+"zasieg": 2.1,
+"las500": {
+"las": 0.0,
+"skala": 0.69,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Utia de Puez"
+],
+"kolejka": [
+2941,
+"Stella Alpina"
+],
+"droga": 4037,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.85437,
+46.55789
+],
+"park"
+],
+"km": 11.0,
+"up": 832,
+"max": 2483,
+"h": 4.3,
+"znak": 0.997,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.9,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.0,
+"skala": 0.38,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [
+"Lech de Ciampëi"
+],
+"schr_po": [
+"Utia de Puez"
+],
+"q": "Q1537657",
+"jez": 4,
+"wysw": 1862,
+"zdj": 6
+},
+{
+"hub": "h-seceda",
+"i": 8,
+"n": "Sass Rigais (3025 m)",
+"key": "Sass Rigais (3025 m)",
+"ll": [
+11.76702,
+46.60887
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt grupy Odle, jeden z nielicznych trzytysięczników Dolomitów z ubezpieczoną drogą. Tylko ze sprzętem na via ferratę.",
+"snap": 13,
+"szlak": true,
+"wys": 3025,
+"gora": 422,
+"kier": 0.97,
+"zasieg": 14.5,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.02,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3116,
+"Cisles"
+],
+"droga": 2876,
+"txt": {
+"lanc": 1
+},
+"start": [
+"Daunëi, Sciuz",
+[
+11.75076,
+46.56492
+],
+"stop"
+],
+"km": 14.3,
+"up": 1298,
+"max": 2921,
+"h": 6.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 1021,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 196,
+"przep_max": 48,
+"las": {
+"las": 0.29,
+"skala": 0.19,
+"lod": 0.0,
+"trawa": 0.51
+},
+"wody_po": [],
+"schr_po": [
+"Juac",
+"Ncisles - Regensburger - Firenze"
+],
+"q": "Q1935898",
+"jez": 10,
+"wysw": 10323,
+"zdj": 24
+},
+{
+"hub": "h-seceda",
+"i": 9,
+"n": "Col Raiser",
+"key": "Col Raiser",
+"ll": [
+11.74532,
+46.58478
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Hala pod turniami Odle przy górnej stacji kolejki z Santa Cristina. Stąd odchodzą szlaki na Secedę i do Rifugio Firenze.",
+"snap": 0,
+"szlak": true,
+"wys": 2091,
+"gora": 66,
+"kier": 0.39,
+"zasieg": 4.5,
+"las500": {
+"las": 0.23,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Col Raiser"
+],
+"droga": 2123,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Cristauta",
+[
+11.72487,
+46.56639
+],
+"park"
+],
+"km": 6.7,
+"up": 369,
+"max": 2091,
+"h": 2.3,
+"znak": 0.996,
+"asfalt": 0.047,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.995,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 45
+},
+{
+"hub": "h-val-di-funes",
+"i": 0,
+"n": "Adolf-Munkel-Weg",
+"key": "Adolf-Munkel-Weg",
+"ll": [
+11.77004,
+46.62139
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak u stóp ścian Odle, z widokiem na grupę Geisler, prowadzący przez las i łąki. Łatwa i spokojna trasa z Zannser Alm.",
+"snap": 5,
+"szlak": true,
+"wys": 1937,
+"gora": -72,
+"kier": 0.28,
+"zasieg": 1.6,
+"las500": {
+"las": 0.68,
+"skala": 0.2,
+"lod": 0.02,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4004,
+"Fermeda"
+],
+"droga": 1556,
+"txt": {
+"widok": 1,
+"las": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+11.76424,
+46.63489
+],
+"park"
+],
+"km": 5.0,
+"up": 265,
+"max": 1947,
+"h": 1.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.738,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-val-di-funes",
+"i": 2,
+"n": "Geisleralm",
+"key": "Geisleralm",
+"ll": [
+11.7495,
+46.62099
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Łąki z schroniskiem dokładnie naprzeciw turni Odle.",
+"snap": 20,
+"szlak": true,
+"wys": 1992,
+"gora": 118,
+"kier": 0.42,
+"zasieg": 4.7,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2830,
+"Fermeda"
+],
+"droga": 1717,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.76424,
+46.63489
+],
+"park"
+],
+"km": 7.0,
+"up": 355,
+"max": 1990,
+"h": 2.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.64,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q108036617",
+"jez": 1,
+"wysw": 1090,
+"zdj": 0
+},
+{
+"hub": "h-val-di-funes",
+"i": 3,
+"n": "Schlüterhütte",
+"key": "Schlüterhütte",
+"ll": [
+11.80458,
+46.63532
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na przełęczy między Funes a Val Badia.",
+"snap": 18,
+"szlak": true,
+"wys": 2289,
+"gora": 36,
+"kier": 0.25,
+"zasieg": 3.0,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Schlüterhütte - Rifugio Genova"
+],
+"kolejka": [
+6936,
+"?"
+],
+"droga": 2810,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.76543,
+46.63574
+],
+"park"
+],
+"km": 7.5,
+"up": 604,
+"max": 2288,
+"h": 3.1,
+"znak": 0.996,
+"asfalt": 0.028,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.664,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.47
+},
+"wody_po": [],
+"schr_po": [
+"Schlüterhütte - Rifugio Genova"
+],
+"q": "Q2245510",
+"jez": 3,
+"wysw": 1980,
+"zdj": 11
+},
+{
+"hub": "h-val-di-funes",
+"i": 5,
+"n": "Zannes (Zanser Alm)",
+"key": "Zannes (Zanser Alm)",
+"ll": [
+11.76567,
+46.63566
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka doliną do pasterskiej chaty pod ścianami Odle, przez łąki i las.",
+"snap": 3,
+"szlak": true,
+"wys": 1684,
+"gora": -138,
+"kier": 0.08,
+"zasieg": 2.4,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3974,
+"?"
+],
+"droga": 3,
+"txt": {
+"las": 1,
+"schron": 1
+},
+"start": [
+"Zanser Alm - Malga Zannes",
+[
+11.76548,
+46.63565
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1684,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-carezza",
+"i": 1,
+"n": "Catinaccio – Rifugio Vajolet",
+"key": "Catinaccio – Rifugio Vajolet",
+"ll": [
+11.63276,
+46.4586
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Rifugio Vajolet"
+],
+"opis": "Wejście pod Torri del Vajolet w masywie Catinaccio (Rosengarten), jedna z klasyków Dolomitów. Widok na trzy wieże i skaliste ściany, szczególnie wieczorem, gdy skały płoną czerwienią (enrosadira).",
+"snap": 33,
+"szlak": true,
+"wys": 2227,
+"gora": -157,
+"kier": 0.08,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.72,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+6,
+"Rifugio Vajolet"
+],
+"kolejka": [
+2402,
+"Kabinenbahn König Laurin 2 - Cabinovia König Laurin 2"
+],
+"droga": 2397,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+11.68945,
+46.44633
+],
+"park"
+],
+"km": 12.9,
+"up": 732,
+"max": 2232,
+"h": 4.1,
+"znak": 0.329,
+"asfalt": 0.672,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.998,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.43,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Gardeccia",
+"Rifugio Paul Preuss",
+"Rifugio Stella Alpina",
+"Rifugio Vajolet"
+],
+"q": "Q3935664",
+"jez": 3,
+"wysw": 3757,
+"zdj": 0
+},
+{
+"hub": "h-carezza",
+"i": 3,
+"n": "Rifugio Vajolet",
+"key": "Rifugio Vajolet",
+"ll": [
+11.63276,
+46.4586
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w masywie Catinaccio (Rosengarten), pod wieżami Vajolet.",
+"snap": 33,
+"szlak": true,
+"wys": 2227,
+"gora": -157,
+"kier": 0.08,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.72,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+6,
+"Rifugio Vajolet"
+],
+"kolejka": [
+2402,
+"Kabinenbahn König Laurin 2 - Cabinovia König Laurin 2"
+],
+"droga": 2397,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.68945,
+46.44633
+],
+"park"
+],
+"km": 12.9,
+"up": 732,
+"max": 2232,
+"h": 4.5,
+"znak": 0.329,
+"asfalt": 0.672,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.998,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.43,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Gardeccia",
+"Rifugio Paul Preuss",
+"Rifugio Stella Alpina",
+"Rifugio Vajolet"
+],
+"q": "Q3935664",
+"jez": 3,
+"wysw": 3757,
+"zdj": 37
+},
+{
+"hub": "h-carezza",
+"i": 6,
+"n": "Rifugio Roda di Vaèl",
+"key": "Rifugio Roda di Vaèl",
+"ll": [
+11.63025,
+46.42018
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2283 m) na południowym krańcu Catinaccio, pod czerwoną ścianą Roda di Vaèl. Spokojne podejście z Rifugio Paolina.",
+"snap": 8,
+"szlak": true,
+"wys": 2273,
+"gora": 56,
+"kier": 0.39,
+"zasieg": 5.7,
+"las500": {
+"las": 0.03,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+10,
+"Rifugio Roda di Vael"
+],
+"kolejka": [
+24,
+"?"
+],
+"droga": 2216,
+"txt": {
+"schron": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+11.67239,
+46.42114
+],
+"park"
+],
+"km": 9.5,
+"up": 858,
+"max": 2273,
+"h": 4.2,
+"znak": 0.972,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.871,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.63,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [],
+"schr_po": [
+"Baita Marino Pederiva",
+"Malga Vael",
+"Rifugio Roda di Vael"
+],
+"q": "Q2483343",
+"jez": 4,
+"wysw": 1937,
+"zdj": 0
+},
+{
+"hub": "h-marmolada",
+"i": 2,
+"n": "Lago Fedaia",
+"key": "Lago Fedaia",
+"ll": [
+11.8698,
+46.45901
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro zaporowe na przełęczy Fedaia, u stóp Marmolady.",
+"snap": 159,
+"szlak": false,
+"wys": 2025,
+"gora": -131,
+"kier": 0.11,
+"zasieg": 2.2,
+"las500": {
+"las": 0.17,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+146,
+"Lago di Fedaia - Lech de Fedaa",
+155.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1573,
+"Portavescovo"
+],
+"droga": 263,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+11.86538,
+46.45851
+],
+"park"
+],
+"km": 0.5,
+"up": 0,
+"max": 2058,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 44,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago di Fedaia - Lech de Fedaa"
+],
+"schr_po": [
+"Rifugio Cima Undici"
+],
+"q": "Q1399844",
+"jez": 7,
+"wysw": 15619,
+"zdj": 7
+},
+{
+"hub": "h-marmolada",
+"i": 4,
+"n": "Rifugio Contrin",
+"key": "Rifugio Contrin",
+"ll": [
+11.81589,
+46.42976
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka dolinami do schroniska pod Marmoladą, przez łąki i skalne ściany.",
+"snap": 23,
+"szlak": true,
+"wys": 2018,
+"gora": -82,
+"kier": 0.06,
+"zasieg": 2.4,
+"las500": {
+"las": 0.69,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Contrin"
+],
+"kolejka": [
+1950,
+"?"
+],
+"droga": 2985,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.78775,
+46.45803
+],
+"park"
+],
+"km": 9.6,
+"up": 553,
+"max": 2016,
+"h": 3.3,
+"znak": 0.973,
+"asfalt": 0.032,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.945,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.61,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.35
+},
+"wody_po": [],
+"schr_po": [
+"?",
+"Rifugio Contrin"
+],
+"q": "Q3935467",
+"jez": 2,
+"wysw": 1770,
+"zdj": 17
+},
+{
+"hub": "h-marmolada",
+"i": 6,
+"n": "Punta Rocca (3265 m)",
+"key": "Punta Rocca (3265 m)",
+"ll": [
+11.86238,
+46.43365
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Taras widokowy pod wierzchołkiem Marmolady, na który wjeżdża kolejka z Malga Ciapela. Najwyższy punkt Dolomitów dostępny bez wspinaczki.",
+"snap": 471,
+"szlak": false,
+"wys": 3265,
+"gora": 372,
+"kier": 0.56,
+"zasieg": 9.8,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.46,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Punta Rocca"
+],
+"droga": 2618,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.86564,
+46.45738
+],
+"park"
+],
+"km": 15.5,
+"up": 1921,
+"max": 2871,
+"h": 6.6,
+"znak": 0.914,
+"asfalt": 0.0,
+"ubz_m": 124,
+"sac": 5,
+"sac_znane": 0.98,
+"widocz": 4,
+"przep45": 116,
+"przep_max": 42,
+"las": {
+"las": 0.05,
+"skala": 0.67,
+"lod": 0.11,
+"trawa": 0.27
+},
+"wody_po": [
+"Lago di Fedaia - Lech de Fedaa"
+],
+"schr_po": [
+"Rifugio Cima Undici"
+],
+"q": null,
+"zdj": 21
+},
+{
+"hub": "h-it-altabadia",
+"i": 4,
+"n": "Sassongher (2665 m)",
+"key": "Sassongher (2665 m)",
+"ll": [
+11.86401,
+46.56806
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Strzelisty szczyt górujący nad Corvarą, symbol Alta Badia. Końcówka jest skalna i ubezpieczona linami.",
+"snap": 3,
+"szlak": true,
+"wys": 2665,
+"gora": 396,
+"kier": 0.78,
+"zasieg": 10.2,
+"las500": {
+"las": 0.06,
+"skala": 0.77,
+"lod": 0.02,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+788,
+"Col Pradat"
+],
+"droga": 1322,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+11.85437,
+46.55789
+],
+"park"
+],
+"km": 7.8,
+"up": 826,
+"max": 2538,
+"h": 3.8,
+"znak": 0.995,
+"asfalt": 0.035,
+"ubz_m": 24,
+"sac": 5,
+"sac_znane": 0.86,
+"widocz": 1,
+"przep45": 236,
+"przep_max": 55,
+"las": {
+"las": 0.0,
+"skala": 0.44,
+"lod": 0.03,
+"trawa": 0.55
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1263458",
+"jez": 7,
+"wysw": 9367,
+"zdj": 0
+},
+{
+"hub": "h-it-altabadia",
+"i": 7,
+"n": "Rifugio Franz Kostner",
+"key": "Rifugio Franz Kostner",
+"ll": [
+11.84852,
+46.51862
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2536 m) na wschodnim tarasie Selli nad Corvarą, w połowie drogi na Piz Boè.",
+"snap": 16,
+"szlak": true,
+"wys": 2512,
+"gora": 25,
+"kier": 0.47,
+"zasieg": 6.9,
+"las500": {
+"las": 0.0,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+3,
+"Rifugio Franz Kostner al Vallon"
+],
+"kolejka": [
+416,
+"Vallon"
+],
+"droga": 1866,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.8722,
+46.5134
+],
+"park"
+],
+"km": 6.5,
+"up": 660,
+"max": 2533,
+"h": 3.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.22,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.51
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Rifugio Bec de Roces",
+"Rifugio Franz Kostner al Vallon"
+],
+"q": "Q1445876",
+"jez": 2,
+"wysw": 1163,
+"zdj": 8
+},
+{
+"hub": "h-it-selva",
+"i": 0,
+"n": "Passo Gardena",
+"key": "Passo Gardena",
+"ll": [
+11.80944,
+46.55
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz (2121 m) między Val Gardena a Alta Badia, na trasie Sellarondy. Początek szlaków na Gran Cir i do Rifugio Pisciadù.",
+"snap": 25,
+"szlak": true,
+"wys": 2119,
+"gora": -43,
+"kier": 0.25,
+"zasieg": 3.7,
+"las500": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+235,
+"Cir"
+],
+"droga": 25,
+"txt": {
+"gran": 1
+},
+"start": [
+"Mëisules",
+[
+11.8093,
+46.5496
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 2122,
+"h": 0.0,
+"znak": 0.324,
+"asfalt": 0.324,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1416427",
+"jez": 14,
+"wysw": 28913,
+"zdj": 0
+},
+{
+"hub": "h-it-selva",
+"i": 1,
+"n": "Gran Cir (2592 m)",
+"key": "Gran Cir (2592 m)",
+"ll": [
+11.80278,
+46.55875
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższa z turni nad Passo Gardena, z widokiem na masyw Sella. Krótkie, strome podejście z ubezpieczonymi fragmentami.",
+"snap": 197,
+"szlak": false,
+"wys": 2592,
+"gora": 68,
+"kier": 0.28,
+"zasieg": 2.2,
+"las500": {
+"las": 0.03,
+"skala": 0.6,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+523,
+"Val Setus"
+],
+"droga": 963,
+"txt": {
+"widok": 1,
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"Jëuf de Frea - Grödnerjoch - Passo Gardena",
+[
+11.80635,
+46.54973
+],
+"stop"
+],
+"km": 2.5,
+"up": 288,
+"max": 2414,
+"h": 1.3,
+"znak": 0.978,
+"asfalt": 0.008,
+"ubz_m": 26,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.02,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 21
+},
+{
+"hub": "h-it-selva",
+"i": 2,
+"n": "Rifugio Pisciadù",
+"key": "Rifugio Pisciadù",
+"ll": [
+11.82139,
+46.53611
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2585 m) przy jeziorku na skalnym tarasie Selli. Z Passo Gardena stromym żlebem z linami.",
+"snap": 6,
+"szlak": true,
+"wys": 2577,
+"gora": 40,
+"kier": 0.31,
+"zasieg": 3.9,
+"las500": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.14,
+"trawa": 0.17
+},
+"jezioro": [
+59,
+"Lech de Pisciadù - Pisciadùsee - Lago del Pisciadù",
+1.5
+],
+"wodospad": null,
+"schronisko": [
+47,
+"Utia Pisciadù - Pisciadù Hütte - Rifugio Franco Cavazza al Pisciadù"
+],
+"kolejka": [
+1415,
+"Plans - Frara"
+],
+"droga": 1204,
+"txt": {
+"woda": 1,
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Mëisules",
+[
+11.8093,
+46.5496
+],
+"park"
+],
+"km": 5.4,
+"up": 576,
+"max": 2607,
+"h": 2.5,
+"znak": 0.958,
+"asfalt": 0.0,
+"ubz_m": 306,
+"sac": 6,
+"sac_znane": 0.963,
+"widocz": 3,
+"przep45": 153,
+"przep_max": 61,
+"las": {
+"las": 0.04,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [
+"Lech de Pisciadù - Pisciadùsee - Lago del Pisciadù"
+],
+"schr_po": [
+"Utia Pisciadù - Pisciadù Hütte - Rifugio Franco Cavazza al Pisciadù"
+],
+"q": "Q1543381",
+"jez": 4,
+"wysw": 2485,
+"zdj": 48
+},
+{
+"hub": "h-it-selva",
+"i": 3,
+"n": "Passo Sella",
+"key": "Passo Sella",
+"ll": [
+11.75713,
+46.50663
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Sassolungo a masywem Sella, na trasie Sellarondy. Początek Friedrich-August-Weg i obejścia Sassolungo.",
+"snap": 5,
+"szlak": true,
+"wys": 2210,
+"gora": 4,
+"kier": 0.44,
+"zasieg": 4.5,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+76,
+"Carlo Valentini"
+],
+"kolejka": [
+266,
+"Furcela de Saslonch"
+],
+"droga": 1,
+"txt": {},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2211,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini"
+],
+"q": null,
+"zdj": 38
+},
+{
+"hub": "h-it-selva",
+"i": 4,
+"n": "Città dei Sassi",
+"key": "Città dei Sassi",
+"ll": [
+11.7524,
+46.51584
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Labirynt głazów pod ścianą Sassolungo, pozostałość po dawnym obrywie skalnym.",
+"snap": 35,
+"szlak": true,
+"wys": 2254,
+"gora": 0,
+"kier": 0.56,
+"zasieg": 5.6,
+"las500": {
+"las": 0.08,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1,
+"Città dei Sassi"
+],
+"droga": 689,
+"txt": {},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 2.3,
+"up": 60,
+"max": 2239,
+"h": 0.6,
+"znak": 0.943,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.988,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 30
+},
+{
+"hub": "h-it-selva",
+"i": 5,
+"n": "Forcella Sassolungo (2681 m)",
+"key": "Forcella Sassolungo (2681 m)",
+"ll": [
+11.73948,
+46.51449
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąska przełęcz między turniami Sassolungo, do której dojeżdża stara kolejka z Passo Sella. W dół ścieżka schodzi do Rifugio Vicenza.",
+"snap": 0,
+"szlak": true,
+"wys": 2681,
+"gora": 156,
+"kier": 0.47,
+"zasieg": 6.0,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+18,
+"Ütia Toni Demetz"
+],
+"kolejka": [
+0,
+"?"
+],
+"droga": 1389,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 4.5,
+"up": 556,
+"max": 2734,
+"h": 2.4,
+"znak": 0.951,
+"asfalt": 0.0,
+"ubz_m": 256,
+"sac": 3,
+"sac_znane": 0.856,
+"widocz": 1,
+"przep45": 106,
+"przep_max": 48,
+"las": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [],
+"schr_po": [
+"Ütia Toni Demetz"
+],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-it-selva",
+"i": 6,
+"n": "Ciampinoi",
+"key": "Ciampinoi",
+"ll": [
+11.75242,
+46.53874
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet nad Selvą na wprost północnej ściany Sassolungo, z górną stacją kolejki.",
+"snap": 11,
+"szlak": true,
+"wys": 2226,
+"gora": 185,
+"kier": 0.83,
+"zasieg": 7.7,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Sochers - Ciampinoi"
+],
+"droga": 1337,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 8.3,
+"up": 204,
+"max": 2226,
+"h": 2.2,
+"znak": 0.988,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.995,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.09,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [],
+"schr_po": [
+"Emilio-Comici-Hütte - Rifugio Emilio Comici"
+],
+"q": null,
+"zdj": 22
+},
+{
+"hub": "h-it-canazei",
+"i": 0,
+"n": "Piz Boè (3152 m)",
+"key": "Piz Boè (3152 m)",
+"ll": [
+11.82798,
+46.50901
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt masywu Sella, uchodzi za najłatwiejszy trzytysięcznik Dolomitów. Najkrócej z Sass Pordoi, pod szczytem kilka ubezpieczonych miejsc.",
+"snap": 19,
+"szlak": true,
+"wys": 3152,
+"gora": 270,
+"kier": 0.92,
+"zasieg": 13.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.22,
+"trawa": 0.0
+},
+"jezioro": [
+492,
+"Léch Dlacè - Eissee",
+0.6
+],
+"wodospad": null,
+"schronisko": [
+13,
+"Rifugio Capanna Piz Fassa"
+],
+"kolejka": [
+1826,
+"Sass Pordoi"
+],
+"droga": 1794,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+11.82811,
+46.49135
+],
+"park"
+],
+"km": 6.0,
+"up": 904,
+"max": 3105,
+"h": 3.7,
+"znak": 0.838,
+"asfalt": 0.099,
+"ubz_m": 519,
+"sac": 4,
+"sac_znane": 0.764,
+"widocz": 2,
+"przep45": 117,
+"przep_max": 50,
+"las": {
+"las": 0.0,
+"skala": 0.55,
+"lod": 0.12,
+"trawa": 0.45
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Rifugio Capanna Piz Fassa"
+],
+"q": "Q25387188",
+"jez": 3,
+"wysw": 2341,
+"zdj": 27
+},
+{
+"hub": "h-it-canazei",
+"i": 1,
+"n": "Sass Pordoi (2950 m)",
+"key": "Sass Pordoi (2950 m)",
+"ll": [
+11.80659,
+46.50151
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaski skalny taras nad Passo Pordoi, na który wjeżdża kolejka linowa. Panorama od Marmolady po Sassolungo.",
+"snap": 149,
+"szlak": false,
+"wys": 2950,
+"gora": 424,
+"kier": 0.64,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.06,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+146,
+"Rifugio Maria"
+],
+"kolejka": [
+162,
+"Sass Pordoi"
+],
+"droga": 1147,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81174,
+46.48788
+],
+"stop"
+],
+"km": 5.7,
+"up": 691,
+"max": 2922,
+"h": 3.0,
+"znak": 1.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.965,
+"widocz": 2,
+"przep45": 122,
+"przep_max": 47,
+"las": {
+"las": 0.0,
+"skala": 0.67,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Forcella Pordoi"
+],
+"q": "Q2225709",
+"jez": 6,
+"wysw": 15353,
+"zdj": 0
+},
+{
+"hub": "h-it-canazei",
+"i": 2,
+"n": "Passo Pordoi",
+"key": "Passo Pordoi",
+"ll": [
+11.8125,
+46.4875
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz (2239 m) między Canazei a Arabbą, na trasie Sellarondy. Początek szlaku na Piz Boè i ścieżki Viel del Pan.",
+"snap": 4,
+"szlak": true,
+"wys": 2244,
+"gora": -33,
+"kier": 0.33,
+"zasieg": 3.9,
+"las500": {
+"las": 0.0,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+169,
+"Saletei"
+],
+"droga": 4,
+"txt": {},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81197,
+46.48755
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 2244,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1193166",
+"jez": 24,
+"wysw": 42697,
+"zdj": 56
+},
+{
+"hub": "h-it-canazei",
+"i": 3,
+"n": "Rifugio Boè",
+"key": "Rifugio Boè",
+"ll": [
+11.82342,
+46.51462
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2873 m) w środku kamienistego płaskowyżu Sella, w krajobrazie jak na Księżycu.",
+"snap": 10,
+"szlak": true,
+"wys": 2864,
+"gora": 62,
+"kier": 0.06,
+"zasieg": 1.9,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.15,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+10,
+"Rifugio Boé"
+],
+"kolejka": [
+1989,
+"Sass Pordoi"
+],
+"droga": 2468,
+"txt": {
+"schron": 1
+},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81174,
+46.48788
+],
+"stop"
+],
+"km": 9.2,
+"up": 734,
+"max": 2888,
+"h": 3.7,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": 2,
+"przep45": 86,
+"przep_max": 45,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.21,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Boé",
+"Rifugio Forcella Pordoi"
+],
+"q": "Q3935426",
+"jez": 3,
+"wysw": 3047,
+"zdj": 0
+},
+{
+"hub": "h-it-canazei",
+"i": 4,
+"n": "Friedrich-August-Weg",
+"key": "Friedrich-August-Weg",
+"ll": [
+11.74522,
+46.50026
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Widokowa ścieżka u podnóża Sassolungo i Sasso Piatto, z Passo Sella do schroniska Sasso Piatto. Po drodze kilka schronisk i widok na Marmoladę.",
+"snap": 26,
+"szlak": true,
+"wys": 2282,
+"gora": 19,
+"kier": 0.28,
+"zasieg": 3.7,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+17,
+"Rifugio Federico Augusto"
+],
+"kolejka": [
+101,
+"Gabia"
+],
+"droga": 1092,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 2.7,
+"up": 105,
+"max": 2306,
+"h": 0.8,
+"znak": 0.977,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.91
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini",
+"Rifugio Federico Augusto",
+"Rifugio Salei"
+],
+"q": null,
+"zdj": 51
+},
+{
+"hub": "h-it-canazei",
+"i": 5,
+"n": "Col Rodella",
+"key": "Col Rodella",
+"ll": [
+11.75129,
+46.49586
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy nad Campitello i Canazei, z kolejką z doliny. Widać stąd Sellę, Sassolungo, Catinaccio i Marmoladę.",
+"snap": 18,
+"szlak": true,
+"wys": 2400,
+"gora": 205,
+"kier": 0.64,
+"zasieg": 6.9,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+95,
+"Rifugio Des Alpes"
+],
+"kolejka": [
+0,
+"Col Rodella"
+],
+"droga": 1199,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 3.3,
+"up": 182,
+"max": 2395,
+"h": 1.1,
+"znak": 0.708,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.932,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.0,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini",
+"Rifugio Des Alpes",
+"Rifugio Salei"
+],
+"q": "Q3682472",
+"jez": 5,
+"wysw": 3452,
+"zdj": 20
+},
+{
+"hub": "h-it-canazei",
+"i": 6,
+"n": "Rifugio Antermoia",
+"key": "Rifugio Antermoia",
+"ll": [
+11.6639,
+46.4769
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w surowej dolinie Antermoia w sercu Catinaccio, kilka minut od jeziora o tej samej nazwie.",
+"snap": 15,
+"szlak": true,
+"wys": 2499,
+"gora": 20,
+"kier": 0.19,
+"zasieg": 3.1,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.02,
+"trawa": 0.12
+},
+"jezioro": [
+206,
+"Lago di Antermoia - Lech de Antermoa",
+3.5
+],
+"wodospad": null,
+"schronisko": [
+16,
+"Rifugio Antermoia"
+],
+"kolejka": [
+416,
+"?"
+],
+"droga": 3402,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.69172,
+46.45081
+],
+"park"
+],
+"km": 13.4,
+"up": 1141,
+"max": 2513,
+"h": 5.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.965,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.27,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Lago di Antermoia - Lech de Antermoa",
+"Spina del Lago"
+],
+"schr_po": [
+"Rifugio Antermoia"
+],
+"q": "Q3935404",
+"jez": 3,
+"wysw": 2056,
+"zdj": 23
+},
+{
+"hub": "h-it-canazei",
+"i": 7,
+"n": "Catinaccio d'Antermoia (3002 m)",
+"key": "Catinaccio d'Antermoia (3002 m)",
+"ll": [
+11.64383,
+46.47409
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt grupy Catinaccio. Wejście via ferratą, tylko ze sprzętem i doświadczeniem.",
+"snap": 2,
+"szlak": true,
+"wys": 3002,
+"gora": 194,
+"kier": 0.67,
+"zasieg": 10.3,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.02,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+388,
+"Rifugio Passo Principe - Grasleitenpasshütte"
+],
+"kolejka": [
+1972,
+"?"
+],
+"droga": 3099,
+"txt": {
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+11.68945,
+46.44633
+],
+"park"
+],
+"km": 15.9,
+"up": 1780,
+"max": 2855,
+"h": 7.4,
+"znak": 0.904,
+"asfalt": 0.045,
+"ubz_m": 787,
+"sac": 5,
+"sac_znane": 0.509,
+"widocz": 3,
+"przep45": 209,
+"przep_max": 45,
+"las": {
+"las": 0.2,
+"skala": 0.69,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q499252",
+"jez": 11,
+"wysw": 6736,
+"zdj": 0
+},
+{
+"hub": "h-it-canazei",
+"i": 8,
+"n": "Rifugio Gardeccia",
+"key": "Rifugio Gardeccia",
+"ll": [
+11.64014,
+46.4472
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na polanie pod ścianami Catinaccio (1949 m), brama do doliny Vajolet i jej słynnych turni.",
+"snap": 23,
+"szlak": true,
+"wys": 1952,
+"gora": -159,
+"kier": 0.14,
+"zasieg": 2.8,
+"las500": {
+"las": 0.55,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Gardeccia"
+],
+"kolejka": [
+1917,
+"Pramartin"
+],
+"droga": 3355,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.68945,
+46.44633
+],
+"park"
+],
+"km": 9.0,
+"up": 459,
+"max": 1954,
+"h": 3.0,
+"znak": 0.04,
+"asfalt": 0.963,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.997,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.53,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Gardeccia",
+"Rifugio Stella Alpina"
+],
+"q": "Q305225",
+"jez": 4,
+"wysw": 1528,
+"zdj": 21
+},
+{
+"hub": "h-it-arabba",
+"i": 1,
+"n": "Porta Vescovo",
+"key": "Porta Vescovo",
+"ll": [
+11.86711,
+46.47311
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna stacja kolejki z Arabby na wprost lodowca Marmolady. Stąd odchodzi widokowa ścieżka Viel del Pan.",
+"snap": 35,
+"szlak": true,
+"wys": 2454,
+"gora": 93,
+"kier": 0.58,
+"zasieg": 5.4,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+70,
+"Rifugio Luigi Gorza"
+],
+"kolejka": [
+0,
+"Portavescovo"
+],
+"droga": 1022,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Pian di Fedaia Rifugio Marmolada (Lago di Fedaia)",
+[
+11.8622,
+46.46399
+],
+"stop"
+],
+"km": 3.7,
+"up": 393,
+"max": 2457,
+"h": 1.8,
+"znak": 0.925,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.817,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.95
+},
+"wody_po": [
+"Lago di Fedaia - Lech de Fedaa"
+],
+"schr_po": [
+"Rifugio Luigi Gorza",
+"Rifugio Marmolada Castiglioni"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-arabba",
+"i": 3,
+"n": "Passo Campolongo",
+"key": "Passo Campolongo",
+"ll": [
+11.87417,
+46.52
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Łagodna przełęcz (1875 m) między Arabbą a Corvarą, na trasie Sellarondy. Początek szlaków przez łąki Pralongià.",
+"snap": 52,
+"szlak": true,
+"wys": 1844,
+"gora": -105,
+"kier": 0.19,
+"zasieg": 2.2,
+"las500": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+19,
+"Cherz II"
+],
+"droga": 16,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Passo Campolongo",
+[
+11.87374,
+46.51943
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 1849,
+"h": 0.0,
+"znak": 0.844,
+"asfalt": 0.156,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-it-renon",
+"i": 1,
+"n": "Rittner Horn",
+"key": "Rittner Horn",
+"ll": [
+11.46135,
+46.61504
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na łagodny grzbiet z panoramą na Dolomity i Alpy Ötztalskie. Można wrócić kolejką.",
+"snap": 26,
+"szlak": true,
+"wys": 2235,
+"gora": 108,
+"kier": 0.86,
+"zasieg": 12.6,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+39,
+"Rittner Horn Haus - Rifugio Corno del Renon"
+],
+"kolejka": [
+21,
+"?"
+],
+"droga": 2748,
+"txt": {
+"widok": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Huber Kreuz",
+[
+11.49689,
+46.61029
+],
+"park"
+],
+"km": 8.7,
+"up": 614,
+"max": 2240,
+"h": 3.4,
+"znak": 0.995,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [
+"Rittner Horn Haus - Rifugio Corno del Renon"
+],
+"q": "Q2155315",
+"jez": 8,
+"wysw": 8311,
+"zdj": 0
+}
+]
+}
