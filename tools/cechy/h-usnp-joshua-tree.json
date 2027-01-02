@@ -1,0 +1,217 @@
+{
+"region": "h-usnp-joshua-tree",
+"box": [
+33.90612,
+-116.29537,
+34.11092,
+-116.01473
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-joshua-tree",
+"i": 0,
+"n": "Ryan Mountain",
+"key": "Ryan Mountain",
+"ll": [
+-116.13473,
+33.98612
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Widoki na pustynię Mojave. Krótkie wejście, często wietrznie.",
+"snap": 4,
+"szlak": true,
+"wys": 1664,
+"gora": 160,
+"kier": 0.81,
+"zasieg": 10.3,
+"las500": {
+"las": 0.0,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1564,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-116.13626,
+34.00278
+],
+"park"
+],
+"km": 4.7,
+"up": 327,
+"max": 1667,
+"h": 1.8,
+"znak": 0.973,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.985,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.0,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q22078113",
+"jez": 3,
+"wysw": 1709,
+"zdj": 17
+},
+{
+"hub": "h-usnp-joshua-tree",
+"i": 1,
+"n": "Hidden Valley",
+"key": "Hidden Valley",
+"ll": [
+-116.17537,
+34.01881
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pętla wśród granitowych skał i drzew Joshua, dawna kryjówka bydlęcych złodziei.",
+"snap": 397,
+"szlak": false,
+"wys": 1262,
+"gora": -15,
+"kier": 0.17,
+"zasieg": 1.3,
+"las500": {
+"las": 0.0,
+"skala": 0.48,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 402,
+"txt": {
+"gran": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-116.16794,
+34.01084
+],
+"park"
+],
+"km": 1.9,
+"up": 34,
+"max": 1303,
+"h": 0.5,
+"znak": 0.796,
+"asfalt": 0.059,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-usnp-joshua-tree",
+"i": 2,
+"n": "Barker Dam",
+"key": "Barker Dam",
+"ll": [
+-116.14636,
+34.03092
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótka pętla do zbiornika z petroglifami i dziką przyrodą.",
+"snap": 25,
+"szlak": true,
+"wys": 1303,
+"gora": -11,
+"kier": 0.39,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.55,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": [
+1,
+"Barker Pool",
+4.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 737,
+"txt": {
+"cisza": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-116.14191,
+34.0249
+],
+"park"
+],
+"km": 1.9,
+"up": 8,
+"max": 1309,
+"h": 0.4,
+"znak": 0.869,
+"asfalt": 0.119,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.27,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [
+"Barker Pool"
+],
+"schr_po": [],
+"q": null,
+"zdj": 67
+}
+]
+}
