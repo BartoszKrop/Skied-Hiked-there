@@ -1,0 +1,77 @@
+{
+"region": "h-bonneville",
+"box": [
+40.6648,
+-114.14374000000001,
+40.824799999999996,
+-113.90374
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-bonneville",
+"i": 0,
+"n": "Bonneville Salt Flats",
+"key": "Bonneville Salt Flats",
+"ll": [
+-114.02374,
+40.7448
+],
+"d": "łatwa",
+"t": "1 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer po białej, utwardzonej soli do horyzontu, najlepszy o wschodzie lub zachodzie słońca. Po deszczu powierzchnia zamienia się w lustro. W filmie Na krańcu świata to Szafka Davy'ego Jonesa.",
+"snap": 12,
+"szlak": false,
+"wys": 1302,
+"gora": -28,
+"kier": 0.5,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 0.88,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 529,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-114.04087,
+40.74616
+],
+"park"
+],
+"km": 4.7,
+"up": 80,
+"max": 1395,
+"h": 1.2,
+"znak": 0.0,
+"asfalt": 0.097,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.75,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
