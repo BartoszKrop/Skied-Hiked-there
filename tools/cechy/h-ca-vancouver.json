@@ -1,0 +1,296 @@
+{
+"region": "h-ca-vancouver",
+"box": [
+49.21164,
+-123.26863,
+49.45314,
+-122.81782
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-vancouver",
+"i": 0,
+"n": "Grouse Grind",
+"key": "Grouse Grind",
+"ll": [
+-123.0914,
+49.37314
+],
+"d": "średnia",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Stroma trasa schodami na szczyt Grouse Mountain, zwana matką natury. Wielu miejscowych biega ją dla rekordu.",
+"snap": 2,
+"szlak": true,
+"wys": 523,
+"gora": -43,
+"kier": 0.44,
+"zasieg": 6.0,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+554,
+"?"
+],
+"droga": 492,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+-123.09952,
+49.37211
+],
+"park"
+],
+"km": 1.8,
+"up": 224,
+"max": 521,
+"h": 1.0,
+"znak": 0.769,
+"asfalt": 0.181,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ca-vancouver",
+"i": 1,
+"n": "Lynn Canyon",
+"key": "Lynn Canyon",
+"ll": [
+-123.01977,
+49.34374
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "k",
+"rt": null,
+"opis": "Las z mostem wiszącym nad kanionem w North Vancouver. Bezpłatny.",
+"snap": 14,
+"szlak": true,
+"wys": 131,
+"gora": -28,
+"kier": 0.33,
+"zasieg": 2.3,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+502,
+"?",
+1.4
+],
+"wodospad": [
+375,
+"Twin Falls"
+],
+"schronisko": null,
+"kolejka": [
+5249,
+"?"
+],
+"droga": 128,
+"txt": {
+"las": 1
+},
+"start": [
+"Impark",
+[
+-123.01809,
+49.34294
+],
+"park"
+],
+"km": 0.5,
+"up": 0,
+"max": 129,
+"h": 0.1,
+"znak": 0.456,
+"asfalt": 0.274,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.838,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 36
+},
+{
+"hub": "h-ca-vancouver",
+"i": 2,
+"n": "Quarry Rock",
+"key": "Quarry Rock",
+"ll": [
+-122.93782,
+49.33442
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótka wycieczka z Deep Cove na skałę z widokiem na zatokę Indian Arm.",
+"snap": 34,
+"szlak": true,
+"wys": 114,
+"gora": 24,
+"kier": 0.58,
+"zasieg": 5.6,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3298,
+"Lodge Chair"
+],
+"droga": 306,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-122.95659,
+49.33827
+],
+"park"
+],
+"km": 4.1,
+"up": 181,
+"max": 306,
+"h": 1.2,
+"znak": 0.783,
+"asfalt": 0.197,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.976,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 7
+},
+{
+"hub": "h-ca-vancouver",
+"i": 3,
+"n": "Stanley Park Seawall",
+"key": "Stanley Park Seawall",
+"ll": [
+-123.14863,
+49.29164
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ok. 9 km promenady dookoła parku, z widokami na miasto i góry.",
+"snap": 8,
+"szlak": true,
+"wys": 5,
+"gora": -1,
+"kier": 0.81,
+"zasieg": 8.4,
+"las500": {
+"las": 0.26,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": [
+502,
+"Lost Lagoon",
+24.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9630,
+"?"
+],
+"droga": 36,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-123.14512,
+49.29116
+],
+"park"
+],
+"km": 0.7,
+"up": 8,
+"max": 14,
+"h": 0.2,
+"znak": 0.19,
+"asfalt": 0.948,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 24
+}
+]
+}
