@@ -4,6 +4,7 @@
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, pierwsze wejście, błędy strony).
 - Trasy, „Jestem na trasie” i trasa w wyjeździe: `python3 tools/test_nawigacja.py` (udawany GPS, najpierw build).
 - Nagrywanie (zjazdy, punkty, awarie; ok. 5 min): `python3 tools/test_nagrywanie.py`, sztuczne ślady w `tools/nagrywanie_sim.js`.
+- Płynność na prawdziwym telefonie: Ustawienia → Mapa → „Miernik płynności” (tylko admin, `14y-miernik.js`): wiersz na każdy gest, „Kopiuj” daje raport.
 - Mapy i 3D: `python3 tools/test3d.py ID_MIEJSCA [w|s] ["JS"] [plik.png]` (`docs/mapa.md`).
 - Zrzuty ekranów na sztucznych danych (atrapa Supabase, bez sieci): `python3 tools/ekrany.py /tmp/x -m w,s -t light,dark -e lista,karta -l de` → stykówki `arkusz-*.png`; `--audyt` zamiast zrzutów sprawdza rozmiary pisma, rogi, pola dotyku, kontrast, wystający tekst i liczbę pełnych przycisków; `--ml` = mapa interaktywna z lokalnej paczki `maplibre-gl`. Listę ekranów (`S`) uzupełniaj przy nowych widokach. Kontrast „obraz w tle” i `color()` bywa fałszywym alarmem.
 - Przeglądarka testowa ma język angielski: przed `goto` ustaw `localStorage skibeen.lang = "pl"` (`add_init_script`), a `skibeen.tour = "1"` wyłącza poradnik przy starcie.
