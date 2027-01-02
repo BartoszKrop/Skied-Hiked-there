@@ -1,0 +1,477 @@
+{
+"region": "h-cinque-terre",
+"box": [
+44.03996,
+9.492040000000001,
+44.24991,
+9.82869
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-cinque-terre",
+"i": 0,
+"n": "Monterosso – Vernazza (Sentiero Azzurro)",
+"key": "Monterosso – Vernazza (Sentiero Azzurro)",
+"ll": [
+9.68278,
+44.13494
+],
+"d": "średnia",
+"t": "1,5–2 h",
+"ct": "g",
+"rt": [
+"Monterosso",
+"Vernazza"
+],
+"opis": "Najpopularniejszy odcinek Błękitnej Ścieżki, z widokami na morze i tarasy winnic. Wstęp na szlak jest płatny.",
+"snap": 39,
+"szlak": true,
+"wys": 13,
+"gora": -80,
+"kier": 0.5,
+"zasieg": 7.7,
+"las500": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 863,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"Monterosso",
+[
+9.64899,
+44.14589
+],
+"stop"
+],
+"km": 4.2,
+"up": 343,
+"max": 191,
+"h": 1.5,
+"znak": 0.93,
+"asfalt": 0.221,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 546,
+"przep_max": 51,
+"las": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"golfo del frate"
+],
+"schr_po": [],
+"q": "Q3971270",
+"jez": 5,
+"wysw": 1775,
+"zdj": 0
+},
+{
+"hub": "h-cinque-terre",
+"i": 1,
+"n": "Sentiero Rosso – Levanto – Monterosso",
+"key": "Sentiero Rosso – Levanto – Monterosso",
+"ll": [
+9.61204,
+44.16991
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Levanto",
+"Monterosso"
+],
+"opis": "Widokowa trasa wzdłuż wybrzeża, mniej uczęszczana niż Azzurro. Dłuższa, z podejściami.",
+"snap": 124,
+"szlak": false,
+"wys": 8,
+"gora": -44,
+"kier": 0.44,
+"zasieg": 4.5,
+"las500": {
+"las": 0.28,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+9.61379,
+44.16955
+],
+"stop"
+],
+"km": 5.5,
+"up": 364,
+"max": 364,
+"h": 1.8,
+"znak": 0.967,
+"asfalt": 0.313,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.56,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 22
+},
+{
+"hub": "h-cinque-terre",
+"i": 2,
+"n": "Vernazza – Corniglia (Sentiero Azzurro)",
+"key": "Vernazza – Corniglia (Sentiero Azzurro)",
+"ll": [
+9.70869,
+44.11996
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Vernazza",
+"Corniglia"
+],
+"opis": "Odcinek ze schodami nad morzem; w sezonie wymagany bilet Cinque Terre Card.",
+"snap": 101,
+"szlak": false,
+"wys": 69,
+"gora": -10,
+"kier": 0.56,
+"zasieg": 9.5,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 38,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Vernazza",
+[
+9.68454,
+44.13503
+],
+"stop"
+],
+"km": 3.6,
+"up": 250,
+"max": 225,
+"h": 1.2,
+"znak": 0.955,
+"asfalt": 0.106,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 300,
+"przep_max": 48,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-cinque-terre",
+"i": 3,
+"n": "Monterosso",
+"key": "Monterosso",
+"ll": [
+9.64899,
+44.14589
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Największe miasteczko Cinque Terre, z plażą i starówką nad morzem.",
+"snap": 24,
+"szlak": true,
+"wys": 23,
+"gora": -34,
+"kier": 0.33,
+"zasieg": 6.9,
+"las500": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 24,
+"txt": {},
+"start": [
+"Monterosso",
+[
+9.64899,
+44.14589
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 19,
+"h": 0.0,
+"znak": 0.154,
+"asfalt": 0.154,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3970216",
+"jez": 6,
+"wysw": 2553,
+"zdj": 249
+},
+{
+"hub": "h-cinque-terre",
+"i": 4,
+"n": "Vernazza",
+"key": "Vernazza",
+"ll": [
+9.68278,
+44.13494
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Miasteczko Cinque Terre z małym portem i kolorowymi domami.",
+"snap": 39,
+"szlak": true,
+"wys": 13,
+"gora": -80,
+"kier": 0.5,
+"zasieg": 7.7,
+"las500": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 863,
+"txt": {},
+"start": [
+"Vernazza",
+[
+9.68454,
+44.13503
+],
+"stop"
+],
+"km": 0.3,
+"up": 8,
+"max": 33,
+"h": 0.1,
+"znak": 0.355,
+"asfalt": 0.363,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3971270",
+"jez": 5,
+"wysw": 1775,
+"zdj": 0
+},
+{
+"hub": "h-cinque-terre",
+"i": 5,
+"n": "Levanto",
+"key": "Levanto",
+"ll": [
+9.61204,
+44.16991
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Nadmorskie miasteczko na północ od Cinque Terre, dobry początek wędrówki do Monterosso.",
+"snap": 124,
+"szlak": false,
+"wys": 8,
+"gora": -44,
+"kier": 0.44,
+"zasieg": 4.5,
+"las500": {
+"las": 0.28,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2,
+"txt": {},
+"start": [
+"?",
+[
+9.61379,
+44.16955
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 12,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 22
+},
+{
+"hub": "h-cinque-terre",
+"i": 6,
+"n": "Corniglia",
+"key": "Corniglia",
+"ll": [
+9.70869,
+44.11996
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wioska Cinque Terre położona wysoko na klifie, prowadzą do niej długie schody.",
+"snap": 101,
+"szlak": false,
+"wys": 69,
+"gora": -10,
+"kier": 0.56,
+"zasieg": 9.5,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 38,
+"txt": {},
+"start": [
+"?",
+[
+9.70899,
+44.12039
+],
+"stop"
+],
+"km": 0.1,
+"up": 8,
+"max": 95,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.689,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 157
+}
+]
+}
