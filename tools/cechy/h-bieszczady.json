@@ -1,0 +1,565 @@
+{
+"region": "h-bieszczady",
+"box": [
+48.99208,
+22.04778,
+49.39412,
+22.88879
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-bieszczady",
+"i": 0,
+"n": "Połonina Wetlińska",
+"key": "Połonina Wetlińska",
+"ll": [
+22.54375,
+49.16103
+],
+"d": "średnia",
+"t": "3–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Grzbietowa wędrówka po połoninie z widokiem na całe Bieszczady, ze schroniskiem Chatka Puchatka. W dobrą pogodę widać ukraińskie Karpaty.",
+"snap": 31,
+"szlak": true,
+"wys": 1159,
+"gora": 82,
+"kier": 0.58,
+"zasieg": 8.2,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1872,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Brzegi Górne, Przełęcz Wyżna",
+[
+22.54856,
+49.1418
+],
+"stop"
+],
+"km": 6.2,
+"up": 387,
+"max": 1216,
+"h": 2.1,
+"znak": 0.989,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.854,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-bieszczady",
+"i": 1,
+"n": "Tarnica",
+"key": "Tarnica",
+"ll": [
+22.72632,
+49.07477
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "j",
+"rt": null,
+"opis": "Najwyższy szczyt polskich Bieszczadów (1346 m), start w Wołosatem. Podejście łagodne, a z góry widać połoniny i Ukrainę.",
+"snap": 8,
+"szlak": true,
+"wys": 1320,
+"gora": 166,
+"kier": 0.81,
+"zasieg": 13.3,
+"las500": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.86
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2952,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Wołosate wieś",
+[
+22.6848,
+49.06288
+],
+"stop"
+],
+"km": 8.8,
+"up": 579,
+"max": 1321,
+"h": 3.3,
+"znak": 1.0,
+"asfalt": 0.028,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.953,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q577655",
+"jez": 16,
+"wysw": 44984,
+"zdj": 0
+},
+{
+"hub": "h-bieszczady",
+"i": 2,
+"n": "Połonina Caryńska",
+"key": "Połonina Caryńska",
+"ll": [
+22.60906,
+49.13449
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Widokowa połonina z Berehy Górnych, jedna z najbardziej uczęszczanych tras Bieszczad.",
+"snap": 46,
+"szlak": true,
+"wys": 1215,
+"gora": 124,
+"kier": 0.72,
+"zasieg": 10.8,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1438,
+"txt": {
+"widok": 1
+},
+"start": [
+"Brzegi Górne, Ii",
+[
+22.59211,
+49.12513
+],
+"stop"
+],
+"km": 3.9,
+"up": 386,
+"max": 1234,
+"h": 1.8,
+"znak": 0.991,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-bieszczady",
+"i": 3,
+"n": "Wielka Rawka (1307 m)",
+"key": "Wielka Rawka (1307 m)",
+"ll": [
+22.57578,
+49.09998
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt na granicy z Ukrainą i Słowacją, z panoramą połonin i dzikich lasów. Dłuższe podejście z Ustrzyk Górnych.",
+"snap": 10,
+"szlak": true,
+"wys": 1307,
+"gora": 132,
+"kier": 0.83,
+"zasieg": 11.9,
+"las500": {
+"las": 0.62,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2912,
+"txt": {
+"widok": 1,
+"gran": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+22.59131,
+49.1248
+],
+"park"
+],
+"km": 8.3,
+"up": 449,
+"max": 1289,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.306,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Bacówka PTTK Pod Małą Rawką"
+],
+"q": "Q9372827",
+"jez": 6,
+"wysw": 5338,
+"zdj": 9
+},
+{
+"hub": "h-bieszczady",
+"i": 4,
+"n": "Smerek (1222 m)",
+"key": "Smerek (1222 m)",
+"ll": [
+22.48014,
+49.18627
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Smereczem z szeroką panoramą doliny Wetlinki, na szlaku z Przełęczy Orłowicza. Wygodny jako pętla z Wetliny.",
+"snap": 115,
+"szlak": false,
+"wys": 1222,
+"gora": 167,
+"kier": 1.0,
+"zasieg": 13.9,
+"las500": {
+"las": 0.23,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2166,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+22.4633,
+49.15996
+],
+"park"
+],
+"km": 9.6,
+"up": 561,
+"max": 1198,
+"h": 3.4,
+"znak": 1.0,
+"asfalt": 0.031,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.726,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9338647",
+"jez": 4,
+"wysw": 6009,
+"zdj": 11
+},
+{
+"hub": "h-bieszczady",
+"i": 5,
+"n": "Halicz (1333 m)",
+"key": "Halicz (1333 m)",
+"ll": [
+22.76879,
+49.07208
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak z Przełęczy Bukowskiej z widokiem na Połoninę Bukowską i Rozsypaniec. Bardziej odludny niż Tarnica.",
+"snap": 0,
+"szlak": true,
+"wys": 1333,
+"gora": 146,
+"kier": 0.94,
+"zasieg": 15.7,
+"las500": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.86
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4765,
+"txt": {
+"widok": 1
+},
+"start": [
+"Wołosate wieś",
+[
+22.6848,
+49.06288
+],
+"stop"
+],
+"km": 16.4,
+"up": 867,
+"max": 1313,
+"h": 5.1,
+"znak": 1.0,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.558,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5642081",
+"jez": 9,
+"wysw": 4305,
+"zdj": 0
+},
+{
+"hub": "h-bieszczady",
+"i": 6,
+"n": "Jeziorka Duszatyńskie",
+"key": "Jeziorka Duszatyńskie",
+"ll": [
+22.16778,
+49.31412
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "j",
+"rt": null,
+"opis": "Spacer do osuwiskowych jeziorek w lesie, powstałych w 1907 r. po osuwisku. Spokojna, krótka trasa, dobra po deszczu.",
+"snap": 9,
+"szlak": true,
+"wys": 723,
+"gora": -67,
+"kier": 0.08,
+"zasieg": 1.7,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+16,
+"Jeziorka Duszatyńskie",
+14.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3658,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"parking płatny 30 zł",
+[
+22.1166,
+49.31276
+],
+"park"
+],
+"km": 8.5,
+"up": 228,
+"max": 725,
+"h": 2.3,
+"znak": 1.0,
+"asfalt": 0.05,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.098,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.93,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"?",
+"Jeziorka Duszatyńskie",
+"Jeziorko Duszatyńskie Dolne",
+"Jeziorko Duszatyńskie Górne"
+],
+"schr_po": [],
+"q": "Q11726054",
+"jez": 1,
+"wysw": 6130,
+"zdj": 0
+},
+{
+"hub": "h-bieszczady",
+"i": 7,
+"n": "Krzemień (1335 m)",
+"key": "Krzemień (1335 m)",
+"ll": [
+22.73852,
+49.0861
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak graniczny z szerokim widokiem na Ukrainę i Bieszczady Zachodnie. Dłuższy dzień, ale mało ludzi.",
+"snap": 83,
+"szlak": false,
+"wys": 1335,
+"gora": 131,
+"kier": 0.72,
+"zasieg": 12.6,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4453,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"Wołosate wieś",
+[
+22.6848,
+49.06288
+],
+"stop"
+],
+"km": 10.8,
+"up": 821,
+"max": 1300,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.023,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.918,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.62
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5159023",
+"jez": 7,
+"wysw": 2048,
+"zdj": 1
+}
+]
+}
