@@ -1,0 +1,1987 @@
+{
+"region": "h-slezanie",
+"box": [
+50.176,
+15.7667,
+51.0238,
+21.0166
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-karpacz",
+"i": 9,
+"n": "Skalnik (945 m)",
+"key": "Skalnik (945 m)",
+"ll": [
+15.90006,
+50.80848
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Rudaw Janowickich, w Koronie Gór Polski. Łagodne leśne podejście, na szczycie skałki z widokiem na Karkonosze.",
+"snap": 30,
+"szlak": true,
+"wys": 945,
+"gora": 108,
+"kier": 0.97,
+"zasieg": 16.2,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8445,
+"Lesní hřeben"
+],
+"droga": 1016,
+"txt": {
+"widok": 1,
+"las": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+15.90925,
+50.80125
+],
+"park"
+],
+"km": 4.4,
+"up": 194,
+"max": 940,
+"h": 1.4,
+"znak": 1.0,
+"asfalt": 0.076,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.485,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9337576",
+"jez": 4,
+"wysw": 7143,
+"zdj": 4
+},
+{
+"hub": "h-klodzko",
+"i": 0,
+"n": "Szczeliniec Wielki (919 m)",
+"key": "Szczeliniec Wielki (919 m)",
+"ll": [
+16.34101,
+50.48481
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Skalne labirynty Gór Stołowych, ok. 600 stopni, z wąskimi szczelinami i punktem widokowym nad Kotliną Kłodzką. Dobry w deszczowy dzień, bo skały dają schronienie.",
+"snap": 7,
+"szlak": true,
+"wys": 919,
+"gora": 115,
+"kier": 0.64,
+"zasieg": 11.1,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+129,
+"Schronisko PTTK \"Na Szczelińcu\""
+],
+"kolejka": null,
+"droga": 396,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+16.3349,
+50.48608
+],
+"park"
+],
+"km": 1.8,
+"up": 147,
+"max": 899,
+"h": 0.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.917,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK \"Na Szczelińcu\""
+],
+"q": "Q478005",
+"jez": 9,
+"wysw": 61312,
+"zdj": 83
+},
+{
+"hub": "h-klodzko",
+"i": 1,
+"n": "Błędne Skały",
+"key": "Błędne Skały",
+"ll": [
+16.29058,
+50.47827
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "k",
+"rt": null,
+"opis": "Skalne miasto z wąskimi szczelinami, w którym łatwo się zgubić, i krótką, łatwą trasą dla rodzin. Kręcono tu sceny Opowieści z Narnii.",
+"snap": 184,
+"szlak": false,
+"wys": 850,
+"gora": 80,
+"kier": 0.64,
+"zasieg": 10.8,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 216,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+16.28526,
+50.47747
+],
+"park"
+],
+"km": 1.9,
+"up": 53,
+"max": 846,
+"h": 0.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.996,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9183625",
+"jez": 8,
+"wysw": 18555,
+"zdj": 29
+},
+{
+"hub": "h-klodzko",
+"i": 2,
+"n": "Śnieżnik (1425 m)",
+"key": "Śnieżnik (1425 m)",
+"ll": [
+16.8489,
+50.207
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Masywu Śnieżnika, z Międzygórza lub Kamienicy. Widok na Sudety, w tym Karkonosze, w dobrą pogodę.",
+"snap": 70,
+"szlak": false,
+"wys": 1425,
+"gora": 139,
+"kier": 0.56,
+"zasieg": 8.7,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4518,
+"?"
+],
+"droga": 2965,
+"txt": {
+"widok": 1
+},
+"start": [
+"Parkingi pod skocznią",
+[
+16.789,
+50.22008
+],
+"park"
+],
+"km": 11.6,
+"up": 695,
+"max": 1416,
+"h": 4.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.526,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.76,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [
+"Na Śnieżniku"
+],
+"q": "Q1397501",
+"jez": 23,
+"wysw": 88768,
+"zdj": 39
+},
+{
+"hub": "h-klodzko",
+"i": 3,
+"n": "Szczeliniec – Błędne Skały – Radkowskie Skały",
+"key": "Szczeliniec – Błędne Skały – Radkowskie Skały",
+"ll": [
+16.39365,
+50.47994
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "k",
+"rt": [
+"Szczeliniec Wielki (919 m)",
+"Błędne Skały",
+"Radkowskie Skały"
+],
+"opis": "Dłuższa pętla po Górach Stołowych łącząca dwa najsłynniejsze skalne labirynty z Radkowskimi Skałami. Warto zacząć wcześnie.",
+"snap": 47,
+"szlak": true,
+"wys": 599,
+"gora": 17,
+"kier": 0.39,
+"zasieg": 6.5,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 233,
+"txt": {
+"tlum": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+16.3349,
+50.48608
+],
+"park"
+],
+"km": 15.7,
+"up": 362,
+"max": 899,
+"h": 4.1,
+"znak": 0.58,
+"asfalt": 0.434,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.855,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK \"Na Szczelińcu\""
+],
+"q": "Q11833492",
+"jez": 2,
+"wysw": 804,
+"zdj": 0
+},
+{
+"hub": "h-klodzko",
+"i": 4,
+"n": "Jagodna",
+"key": "Góry Bystrzyckie – Jagodna",
+"ll": [
+16.56442,
+50.25246
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Korony Gór Polski z wieżą widokową, mało uczęszczany. Dobre miejsce na spokojną wycieczkę po Sudetach.",
+"snap": 27,
+"szlak": true,
+"wys": 971,
+"gora": 80,
+"kier": 0.75,
+"zasieg": 10.4,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3713,
+"?"
+],
+"droga": 780,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+16.53677,
+50.27664
+],
+"park"
+],
+"km": 8.6,
+"up": 173,
+"max": 972,
+"h": 2.2,
+"znak": 0.972,
+"asfalt": 0.28,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Jagodna"
+],
+"q": "Q11716157",
+"jez": 4,
+"wysw": 9696,
+"zdj": 1
+},
+{
+"hub": "h-klodzko",
+"i": 5,
+"n": "Kłodzka Góra (765 m)",
+"key": "Kłodzka Góra (765 m)",
+"ll": [
+16.7533,
+50.4517
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Bardzkich, w Koronie Gór Polski. Krótka trasa przez las.",
+"snap": 18,
+"szlak": true,
+"wys": 765,
+"gora": 94,
+"kier": 0.83,
+"zasieg": 14.8,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1550,
+"txt": {
+"las": 1
+},
+"start": [
+"?",
+[
+16.765,
+50.43167
+],
+"park"
+],
+"km": 5.4,
+"up": 284,
+"max": 747,
+"h": 1.8,
+"znak": 0.952,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.471,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11752132",
+"jez": 2,
+"wysw": 8989,
+"zdj": 0
+},
+{
+"hub": "h-klodzko",
+"i": 6,
+"n": "Rudawiec (1106 m)",
+"key": "Rudawiec (1106 m)",
+"ll": [
+16.9759,
+50.2441
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Bialskich, na granicy z Czechami, w Koronie Gór Polski. Długie leśne podejście, zwykle z Bielic.",
+"snap": 58,
+"szlak": true,
+"wys": 1106,
+"gora": 59,
+"kier": 0.67,
+"zasieg": 7.4,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8732,
+"Ramzová"
+],
+"droga": 1980,
+"txt": {
+"gran": 1,
+"las": 1
+},
+"start": [
+"?",
+[
+16.9968,
+50.26435
+],
+"park"
+],
+"km": 9.9,
+"up": 359,
+"max": 1102,
+"h": 2.9,
+"znak": 1.0,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.326,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q9323684",
+"jez": 5,
+"wysw": 6206,
+"zdj": 3
+},
+{
+"hub": "h-klodzko",
+"i": 7,
+"n": "Kowadło (989 m)",
+"key": "Kowadło (989 m)",
+"ll": [
+17.0092,
+50.2645
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Złotych, na granicy z Czechami, w Koronie Gór Polski. Leśna trasa, często łączona z Rudawcem.",
+"snap": 203,
+"szlak": false,
+"wys": 989,
+"gora": 64,
+"kier": 0.33,
+"zasieg": 2.8,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9056,
+"Ramzová"
+],
+"droga": 520,
+"txt": {
+"gran": 1,
+"las": 1
+},
+"start": [
+"?",
+[
+16.9968,
+50.26435
+],
+"park"
+],
+"km": 3.8,
+"up": 204,
+"max": 937,
+"h": 1.3,
+"znak": 1.0,
+"asfalt": 0.054,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.567,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q11744454",
+"jez": 3,
+"wysw": 5679,
+"zdj": 3
+},
+{
+"hub": "h-klodzko",
+"i": 8,
+"n": "Radkowskie Skały",
+"key": "Radkowskie Skały",
+"ll": [
+16.39365,
+50.47994
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Grupa skał o fantazyjnych kształtach w Górach Stołowych, mniej zatłoczona niż Szczeliniec i Błędne Skały.",
+"snap": 47,
+"szlak": true,
+"wys": 599,
+"gora": 17,
+"kier": 0.39,
+"zasieg": 6.5,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 233,
+"txt": {
+"tlum": 1
+},
+"start": [
+"?",
+[
+16.38744,
+50.47573
+],
+"park"
+],
+"km": 2.4,
+"up": 78,
+"max": 701,
+"h": 0.7,
+"znak": 0.261,
+"asfalt": 0.772,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11833492",
+"jez": 2,
+"wysw": 804,
+"zdj": 6
+},
+{
+"hub": "h-slezanie",
+"i": 0,
+"n": "Ślęża (718 m)",
+"key": "Ślęża (718 m)",
+"ll": [
+16.7075,
+50.86409
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Święta góra Dolnego Śląska, z pozostałościami kultu pogańskiego i schroniskiem na szczycie. Wyraźnie wznosi się nad równiną.",
+"snap": 8,
+"szlak": true,
+"wys": 718,
+"gora": 112,
+"kier": 0.81,
+"zasieg": 15.7,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+191,
+"Dom Turysty PTTK na Ślęży"
+],
+"kolejka": null,
+"droga": 1854,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+16.69897,
+50.84605
+],
+"park"
+],
+"km": 5.6,
+"up": 310,
+"max": 692,
+"h": 1.9,
+"znak": 0.901,
+"asfalt": 0.059,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.912,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q387148",
+"jez": 22,
+"wysw": 92626,
+"zdj": 79
+},
+{
+"hub": "h-slezanie",
+"i": 1,
+"n": "Łysica (614 m)",
+"key": "Łysica (614 m)",
+"ll": [
+20.8966,
+50.8916
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Świętokrzyskich, ze Świętym Krzyżem i klasztorem na sąsiedniej górze. Łatwa trasa, ładna jesienią.",
+"snap": 4,
+"szlak": true,
+"wys": 614,
+"gora": 87,
+"kier": 0.83,
+"zasieg": 15.0,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1535,
+"txt": {},
+"start": [
+"Parking Klasztorny",
+[
+20.88076,
+50.90112
+],
+"park"
+],
+"km": 3.9,
+"up": 237,
+"max": 601,
+"h": 1.4,
+"znak": 0.987,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.102,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.04
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q384265",
+"jez": 10,
+"wysw": 48332,
+"zdj": 33
+},
+{
+"hub": "h-slezanie",
+"i": 2,
+"n": "Skopiec (724 m)",
+"key": "Skopiec (724 m)",
+"ll": [
+15.8867,
+50.9438
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Kaczawskich, wieża widokowa i szeroki widok. Dobre, spokojne podejście.",
+"snap": 122,
+"szlak": false,
+"wys": 724,
+"gora": 72,
+"kier": 0.61,
+"zasieg": 9.1,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 761,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+15.87779,
+50.93985
+],
+"park"
+],
+"km": 1.8,
+"up": 62,
+"max": 707,
+"h": 0.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.53,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-slezanie",
+"i": 3,
+"n": "Orlica (1084 m)",
+"key": "Orlica (1084 m)",
+"ll": [
+16.3631,
+50.3526
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Orlickich, na granicy z Czechami, ze schroniskiem i wieżą widokową. Bardziej odludna część Sudetów.",
+"snap": 57,
+"szlak": true,
+"wys": 1084,
+"gora": 74,
+"kier": 0.53,
+"zasieg": 6.9,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8144,
+"?"
+],
+"droga": 431,
+"txt": {
+"widok": 1,
+"gran": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+16.38089,
+50.34751
+],
+"park"
+],
+"km": 3.1,
+"up": 110,
+"max": 1043,
+"h": 0.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1451932",
+"jez": 5,
+"wysw": 10443,
+"zdj": 0
+},
+{
+"hub": "h-slezanie",
+"i": 5,
+"n": "Biskupia Kopa (889 m)",
+"key": "Biskupia Kopa (889 m)",
+"ll": [
+17.4228,
+50.256
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Opawskich, na granicy z Czechami, w Koronie Gór Polski. Podejście z Jarnołtówka, na szczycie kamienna wieża widokowa.",
+"snap": 68,
+"szlak": false,
+"wys": 889,
+"gora": 54,
+"kier": 0.58,
+"zasieg": 7.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2536,
+"?"
+],
+"droga": 318,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+17.43308,
+50.27866
+],
+"park"
+],
+"km": 7.0,
+"up": 397,
+"max": 780,
+"h": 2.4,
+"znak": 0.689,
+"asfalt": 0.028,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.975,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-sowie",
+"i": 0,
+"n": "Wielka Sowa (1015 m)",
+"key": "Wielka Sowa (1015 m)",
+"ll": [
+16.48556,
+50.68028
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Sowich z wieżą widokową.",
+"snap": 11,
+"szlak": true,
+"wys": 1015,
+"gora": 86,
+"kier": 0.83,
+"zasieg": 14.8,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4054,
+"?"
+],
+"droga": 1416,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+16.47377,
+50.66473
+],
+"park"
+],
+"km": 4.8,
+"up": 201,
+"max": 1008,
+"h": 1.4,
+"znak": 0.927,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.34,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko Górskie Orzeł"
+],
+"q": "Q989527",
+"jez": 13,
+"wysw": 24101,
+"zdj": 0
+},
+{
+"hub": "h-sowie",
+"i": 1,
+"n": "Zamek Grodno i Zagórze Śląskie",
+"key": "Zamek Grodno i Zagórze Śląskie",
+"ll": [
+16.40492,
+50.75423
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Zamek Grodno"
+],
+"opis": "Spacer nad jeziorem Bystrzyckim do zamku Grodno.",
+"snap": 65,
+"szlak": false,
+"wys": 377,
+"gora": -23,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": [
+209,
+"Gliniak - zbiornik wodny PZW",
+2.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13482,
+"?"
+],
+"droga": 18,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 439,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 14
+},
+{
+"hub": "h-sowie",
+"i": 2,
+"n": "Zamek Grodno",
+"key": "Zamek Grodno",
+"ll": [
+16.41048,
+50.74938
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Średniowieczny zamek na wzgórzu w Zagórzu Śląskim, nad Jeziorem Bystrzyckim.",
+"snap": 22,
+"szlak": true,
+"wys": 441,
+"gora": 37,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+280,
+"Jezioro Bystrzyckie (Jezioro Lubachowskie)",
+172.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13341,
+"?"
+],
+"droga": 204,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 440,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q951156",
+"jez": 9,
+"wysw": 13001,
+"zdj": 0
+},
+{
+"hub": "h-walbrzych",
+"i": 0,
+"n": "Chełmiec (851 m)",
+"key": "Chełmiec (851 m)",
+"ll": [
+16.21097,
+50.77955
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Korony Gór Polski nad Wałbrzychem z wieżą widokową.",
+"snap": 12,
+"szlak": true,
+"wys": 851,
+"gora": 172,
+"kier": 1.0,
+"zasieg": 16.7,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6133,
+"?"
+],
+"droga": 1513,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+16.20229,
+50.76117
+],
+"park"
+],
+"km": 5.7,
+"up": 244,
+"max": 848,
+"h": 1.7,
+"znak": 0.943,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.678,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1071478",
+"jez": 5,
+"wysw": 13860,
+"zdj": 8
+},
+{
+"hub": "h-walbrzych",
+"i": 1,
+"n": "Zamek Książ – Pełcznica",
+"key": "Zamek Książ – Pełcznica",
+"ll": [
+16.31897,
+50.86215
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Zamek Książ"
+],
+"opis": "Zespół zamkowy z tarasami i spacerem przez Książański Park Krajobrazowy.",
+"snap": 255,
+"szlak": false,
+"wys": 280,
+"gora": -7,
+"kier": 0.5,
+"zasieg": 5.2,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 37,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Mikulicza",
+[
+16.29239,
+50.85011
+],
+"stop"
+],
+"km": 3.3,
+"up": 74,
+"max": 370,
+"h": 0.9,
+"znak": 0.969,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.147,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.93,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-walbrzych",
+"i": 2,
+"n": "Waligóra (936 m)",
+"key": "Waligóra (936 m)",
+"ll": [
+16.27809,
+50.68082
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Kamiennych, w Koronie Gór Polski. Krótkie, ale strome podejście od schroniska Andrzejówka na Przełęczy Trzech Dolin.",
+"snap": 4,
+"szlak": true,
+"wys": 936,
+"gora": 109,
+"kier": 0.67,
+"zasieg": 10.7,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6326,
+"?"
+],
+"droga": 452,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+16.27792,
+50.68555
+],
+"park"
+],
+"km": 1.1,
+"up": 114,
+"max": 907,
+"h": 0.5,
+"znak": 0.935,
+"asfalt": 0.157,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.52,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [
+"Andrzejówka"
+],
+"q": "Q9370545",
+"jez": 5,
+"wysw": 10436,
+"zdj": 6
+},
+{
+"hub": "h-walbrzych",
+"i": 3,
+"n": "Zamek Książ",
+"key": "Zamek Książ",
+"ll": [
+16.29185,
+50.84222
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z największych zamków w Polsce, na skale nad przełomem Pełcznicy, z tarasami i podziemiami.",
+"snap": 154,
+"szlak": false,
+"wys": 394,
+"gora": 9,
+"kier": 0.11,
+"zasieg": 1.7,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14016,
+"?"
+],
+"droga": 124,
+"txt": {},
+"start": [
+"Mikulicza",
+[
+16.29239,
+50.85011
+],
+"stop"
+],
+"km": 3.3,
+"up": 74,
+"max": 370,
+"h": 0.9,
+"znak": 0.969,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.147,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q738109",
+"jez": 31,
+"wysw": 165850,
+"zdj": 0
+},
+{
+"hub": "h-adrspach",
+"i": 0,
+"n": "Adršpašské skály",
+"key": "Adršpašské skály",
+"ll": [
+16.12293,
+50.61522
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Labirynt piaskowcowych wież, w tym wodospad i jezioro.",
+"snap": 8,
+"szlak": true,
+"wys": 512,
+"gora": -35,
+"kier": 0.03,
+"zasieg": 1.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+50,
+"Pískovna",
+5.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+12429,
+"?"
+],
+"droga": 115,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.12235,
+50.61658
+],
+"park"
+],
+"km": 0.4,
+"up": 0,
+"max": 513,
+"h": 0.1,
+"znak": 0.829,
+"asfalt": 0.232,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [
+"?",
+"Pískovna"
+],
+"schr_po": [],
+"q": "Q356427",
+"jez": 17,
+"wysw": 40902,
+"zdj": 0
+},
+{
+"hub": "h-adrspach",
+"i": 1,
+"n": "Teplické skály",
+"key": "Teplické skály",
+"ll": [
+16.14735,
+50.59486
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Skalne miasto z wieżą widokową i ścieżką wśród głazów.",
+"snap": 11,
+"szlak": true,
+"wys": 501,
+"gora": -82,
+"kier": 0.06,
+"zasieg": 0.9,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14591,
+"?"
+],
+"droga": 23,
+"txt": {
+"widok": 1
+},
+"start": [
+"Teplické skály",
+[
+16.14817,
+50.59539
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 502,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 0.743,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q18430230",
+"jez": 1,
+"wysw": 49,
+"zdj": 1
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 0,
+"n": "Ojców – Maczuga Herkulesa",
+"key": "Ojców – Maczuga Herkulesa",
+"ll": [
+19.78299,
+50.2429
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Ojców",
+"Maczuga Herkulesa"
+],
+"opis": "Skałki i jaskinie wokół Ojcowskiego Parku Narodowego.",
+"snap": 28,
+"szlak": true,
+"wys": 392,
+"gora": -41,
+"kier": 0.03,
+"zasieg": 0.6,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+364,
+"?",
+4.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {},
+"start": [
+"Parking \"Pod Zamkiem\"",
+[
+19.83137,
+50.21121
+],
+"park"
+],
+"km": 6.5,
+"up": 149,
+"max": 464,
+"h": 1.7,
+"znak": 0.754,
+"asfalt": 0.589,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.637,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q6725877",
+"jez": 9,
+"wysw": 33211,
+"zdj": 0
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 1,
+"n": "Zamek Ogrodzieniec",
+"key": "Jura – Zamek Ogrodzieniec",
+"ll": [
+19.55289,
+50.45317
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Ruiny średniowiecznego zamku na szlaku Orlich Gniazd.",
+"snap": 70,
+"szlak": false,
+"wys": 459,
+"gora": 18,
+"kier": 0.69,
+"zasieg": 8.8,
+"las500": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 217,
+"txt": {},
+"start": [
+"?",
+[
+19.54807,
+50.45323
+],
+"park"
+],
+"km": 0.8,
+"up": 8,
+"max": 448,
+"h": 0.2,
+"znak": 0.86,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q21155924",
+"jez": 16,
+"wysw": 49805,
+"zdj": 0
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 2,
+"n": "Ojców",
+"key": "Ojców",
+"ll": [
+19.82948,
+50.20962
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wieś w Dolinie Prądnika z ruinami zamku, wapiennymi skałami i siedzibą Ojcowskiego Parku Narodowego.",
+"snap": 26,
+"szlak": true,
+"wys": 333,
+"gora": -69,
+"kier": 0.0,
+"zasieg": 0.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 200,
+"txt": {},
+"start": [
+"Parking \"Pod Zamkiem\"",
+[
+19.83137,
+50.21121
+],
+"park"
+],
+"km": 0.5,
+"up": 9,
+"max": 343,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.313,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 63
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 3,
+"n": "Maczuga Herkulesa",
+"key": "Maczuga Herkulesa",
+"ll": [
+19.78299,
+50.2429
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Samotna wapienna skała pod zamkiem w Pieskowej Skale, najbardziej znany symbol Jury.",
+"snap": 28,
+"szlak": true,
+"wys": 392,
+"gora": -41,
+"kier": 0.03,
+"zasieg": 0.6,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+364,
+"?",
+4.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {},
+"start": [
+"?",
+[
+19.78309,
+50.24245
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 386,
+"h": 0.0,
+"znak": 0.441,
+"asfalt": 0.407,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.83,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q6725877",
+"jez": 9,
+"wysw": 33211,
+"zdj": 0
+}
+]
+}
