@@ -1,0 +1,208 @@
+{
+"region": "h-pl-ojcow",
+"box": [
+49.973690000000005,
+19.704079999999998,
+50.1849,
+20.05319
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pl-ojcow",
+"i": 0,
+"n": "Dolina Prądnika – Skała Kraków",
+"key": "Dolina Prądnika – Skała Kraków",
+"ll": [
+19.93319,
+50.1049
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Dolina Prądnika",
+"Skała Kraków"
+],
+"opis": "Ścieżki wśród skał i jaskiń.",
+"snap": 22,
+"szlak": false,
+"wys": 223,
+"gora": -6,
+"kier": 0.61,
+"zasieg": 7.3,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 247,
+"txt": {},
+"start": [
+"Witkowice 01",
+[
+19.94229,
+50.10737
+],
+"stop"
+],
+"km": 13.8,
+"up": 92,
+"max": 291,
+"h": 3.2,
+"znak": 0.095,
+"asfalt": 0.902,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.983,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 0.34,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.04
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pl-ojcow",
+"i": 1,
+"n": "Dolina Prądnika",
+"key": "Dolina Prądnika",
+"ll": [
+19.93319,
+50.1049
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Główna dolina Ojcowskiego Parku Narodowego z wapiennymi ostańcami, jaskiniami i zamkami. Łatwy spacer.",
+"snap": 22,
+"szlak": false,
+"wys": 223,
+"gora": -6,
+"kier": 0.61,
+"zasieg": 7.3,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 247,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Witkowice 01",
+[
+19.94229,
+50.10737
+],
+"stop"
+],
+"km": 1.5,
+"up": 9,
+"max": 238,
+"h": 0.4,
+"znak": 0.0,
+"asfalt": 0.639,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.878,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.76,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-pl-ojcow",
+"i": 2,
+"n": "Skała Kraków",
+"key": "Skała Kraków",
+"ll": [
+19.82408,
+50.05369
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wapienna formacja skalna w Dolinie Prądnika, jeden z przystanków spaceru po Ojcowskim Parku Narodowym.",
+"snap": 140,
+"szlak": false,
+"wys": 299,
+"gora": 38,
+"kier": 0.78,
+"zasieg": 11.8,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 140,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Obserwatorium 02",
+[
+19.82706,
+50.05356
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 291,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
