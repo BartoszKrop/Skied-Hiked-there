@@ -1,0 +1,437 @@
+{
+"region": "h-ordesa",
+"box": [
+42.5509,
+-0.13968,
+42.730959999999996,
+0.13538999999999998
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-gavarnie",
+"i": 1,
+"n": "Brèche de Roland",
+"key": "Brèche de Roland",
+"ll": [
+-0.03397,
+42.69108
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "k",
+"rt": null,
+"opis": "Znane przejście w skalnej ścianie na granicy francusko-hiszpańskiej.",
+"snap": 2,
+"szlak": true,
+"wys": 2788,
+"gora": 109,
+"kier": 0.61,
+"zasieg": 7.3,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.02,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2991,
+"Pic des Tentes"
+],
+"droga": 2823,
+"txt": {
+"gran": 1
+},
+"start": [
+"Parking du col des Tentes",
+[
+-0.05093,
+42.71368
+],
+"park"
+],
+"km": 11.1,
+"up": 649,
+"max": 2790,
+"h": 3.8,
+"znak": 0.993,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.0,
+"skala": 0.68,
+"lod": 0.03,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [
+"Refuge de la Breche de Roland"
+],
+"q": "Q2356799",
+"jez": 19,
+"wysw": 37765,
+"zdj": 17
+},
+{
+"hub": "h-gavarnie",
+"i": 2,
+"n": "Grande Cascade – Cirque de Gavarnie",
+"key": "Grande Cascade – Cirque de Gavarnie",
+"ll": [
+-0.0103,
+42.69574
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "k",
+"rt": [
+"Cyrk Gavarnie",
+"Grande Cascade de Gavarnie"
+],
+"opis": "Z wioski Gavarnie ok. dwóch godzin marszu wzdłuż rzeki do hotelu u wejścia do amfiteatru, a dalej w stronę podnóża wodospadu. Najlepsza w czerwcu, kiedy topnieje śnieg.",
+"snap": 71,
+"szlak": false,
+"wys": 1711,
+"gora": -347,
+"kier": 0.17,
+"zasieg": 1.8,
+"las500": {
+"las": 0.09,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": [
+250,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+3357,
+"TSF4 du Belvédère"
+],
+"droga": 3849,
+"txt": {
+"woda": 1
+},
+"brak": "punkty trasy",
+"q": "Q1093112",
+"jez": 24,
+"wysw": 70619,
+"zdj": 4
+},
+{
+"hub": "h-gavarnie",
+"i": 3,
+"n": "Cirque de Troumouse",
+"key": "Cirque de Troumouse",
+"ll": [
+0.12024,
+42.7223
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Jeden z największych cyrków lodowcowych Pirenejów, mniej tłoczny niż Gavarnie.",
+"snap": 225,
+"szlak": false,
+"wys": 2186,
+"gora": -150,
+"kier": 0.22,
+"zasieg": 3.0,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": [
+546,
+"?",
+1.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+11830,
+"Téléski Raille"
+],
+"droga": 5628,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Parking du col des Tentes",
+[
+-0.05093,
+42.71368
+],
+"park"
+],
+"km": 63.1,
+"up": 5362,
+"max": 3037,
+"h": 23.0,
+"znak": 0.784,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 0.981,
+"widocz": 6,
+"przep45": 659,
+"przep_max": 45,
+"las": {
+"las": 0.08,
+"skala": 0.51,
+"lod": 0.01,
+"trawa": 0.41
+},
+"wody_po": [
+"?",
+"La Larri",
+"Lago de Marboré",
+"Lagos de la Munia"
+],
+"schr_po": [
+"Refuge de la Breche de Roland",
+"Refugio de la Larri"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-gavarnie",
+"i": 4,
+"n": "Grande Cascade de Gavarnie",
+"key": "Grande Cascade de Gavarnie",
+"ll": [
+-0.00445,
+42.69332
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Jeden z najwyższych wodospadów we Francji, w skalnym amfiteatrze Cyrku Gavarnie.",
+"snap": 154,
+"szlak": false,
+"wys": 2142,
+"gora": -144,
+"kier": 0.28,
+"zasieg": 3.4,
+"las500": {
+"las": 0.06,
+"skala": 0.48,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": [
+0,
+"La Grande Cascade de Gavarnie"
+],
+"schronisko": null,
+"kolejka": [
+3864,
+"TSF4 du Belvédère"
+],
+"droga": 4352,
+"txt": {
+"woda": 1
+},
+"start": [
+"Parking du col des Tentes",
+[
+-0.05093,
+42.71368
+],
+"park"
+],
+"km": 20.4,
+"up": 1219,
+"max": 2278,
+"h": 6.6,
+"znak": 0.627,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.879,
+"widocz": 5,
+"przep45": 329,
+"przep_max": 47,
+"las": {
+"las": 0.14,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q1496402",
+"jez": 18,
+"wysw": 18678,
+"zdj": 4
+},
+{
+"hub": "h-ordesa",
+"i": 0,
+"n": "Cola de Caballo",
+"key": "Cola de Caballo",
+"ll": [
+0.01539,
+42.65096
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Dolina Ordesa z wodospadami, klasyczna trasa do Cola de Caballo.",
+"snap": 123,
+"szlak": false,
+"wys": 1834,
+"gora": -210,
+"kier": 0.06,
+"zasieg": 1.1,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Cascada Cola de Caballo"
+],
+"schronisko": null,
+"kolejka": [
+8680,
+"TSF4 du Belvédère"
+],
+"droga": 5998,
+"txt": {
+"woda": 1
+},
+"start": [
+"Bus Miradores",
+[
+-0.01679,
+42.62629
+],
+"stop"
+],
+"km": 17.9,
+"up": 844,
+"max": 2241,
+"h": 5.4,
+"znak": 0.703,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 143,
+"przep_max": 42,
+"las": {
+"las": 0.0,
+"skala": 0.13,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [
+"Cascada Cola de Caballo"
+],
+"schr_po": [
+"Refugio de Goriz"
+],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-ordesa",
+"i": 1,
+"n": "Faja de Pelay",
+"key": "Faja de Pelay",
+"ll": [
+-0.01968,
+42.6309
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Półka skalna wysoko nad doliną Arazas, z widokami na całą dolinę Ordesa i jej wodospady. Część ścieżki biegnie wąskimi półkami nad urwiskiem, więc nie jest to trasa dla osób z lękiem wysokości. Dobra na dłuższy dzień w dobrej pogodzie.",
+"snap": 113,
+"szlak": false,
+"wys": 2026,
+"gora": 29,
+"kier": 0.28,
+"zasieg": 2.9,
+"las500": {
+"las": 0.38,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9731,
+"Pic des Tentes"
+],
+"droga": 3721,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-0.05956,
+42.64933
+],
+"park"
+],
+"km": 24.3,
+"up": 1207,
+"max": 1936,
+"h": 7.4,
+"znak": 0.532,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.989,
+"widocz": 2,
+"przep45": 384,
+"przep_max": 47,
+"las": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"wody_po": [
+"Cascada de Arripas",
+"Cascada de la Cueva",
+"Cascada del Estrecho",
+"Gradas de Soaso"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
