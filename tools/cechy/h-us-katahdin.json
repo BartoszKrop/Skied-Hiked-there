@@ -1,0 +1,77 @@
+{
+"region": "h-us-katahdin",
+"box": [
+45.823550000000004,
+-69.03969000000001,
+45.98355,
+-68.79969
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-katahdin",
+"i": 0,
+"n": "Katahdin (Knife Edge)",
+"key": "Katahdin (Knife Edge)",
+"ll": [
+-68.91969,
+45.90355
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wejście na najwyższą górę Maine, koniec Appalachian Trail, z wąskim skalnym grzbietem Knife Edge.",
+"snap": 14,
+"szlak": true,
+"wys": 1577,
+"gora": 260,
+"kier": 0.72,
+"zasieg": 12.1,
+"las500": {
+"las": 0.08,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.75
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4622,
+"txt": {},
+"start": [
+"?",
+[
+-68.96433,
+45.87357
+],
+"park"
+],
+"km": 12.6,
+"up": 1213,
+"max": 1602,
+"h": 5.8,
+"znak": 0.997,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.973,
+"widocz": 2,
+"przep45": 158,
+"przep_max": 46,
+"las": {
+"las": 0.52,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1858056",
+"jez": 28,
+"wysw": 67207,
+"zdj": 73
+}
+]
+}
