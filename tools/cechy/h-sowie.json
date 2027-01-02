@@ -1,0 +1,237 @@
+{
+"region": "h-sowie",
+"box": [
+50.600280000000005,
+16.28492,
+50.83423,
+16.60556
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-sowie",
+"i": 0,
+"n": "Wielka Sowa (1015 m)",
+"key": "Wielka Sowa (1015 m)",
+"ll": [
+16.48556,
+50.68028
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Sowich z wieżą widokową.",
+"snap": 11,
+"szlak": true,
+"wys": 1015,
+"gora": 86,
+"kier": 0.83,
+"zasieg": 14.8,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4054,
+"?"
+],
+"droga": 1416,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+16.47377,
+50.66473
+],
+"park"
+],
+"km": 4.8,
+"up": 201,
+"max": 1008,
+"h": 1.4,
+"znak": 0.927,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.34,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko Górskie Orzeł"
+],
+"q": "Q989527",
+"jez": 13,
+"wysw": 24101,
+"zdj": 29
+},
+{
+"hub": "h-sowie",
+"i": 1,
+"n": "Zamek Grodno i Zagórze Śląskie",
+"key": "Zamek Grodno i Zagórze Śląskie",
+"ll": [
+16.40492,
+50.75423
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Zamek Grodno"
+],
+"opis": "Spacer nad jeziorem Bystrzyckim do zamku Grodno.",
+"snap": 65,
+"szlak": false,
+"wys": 377,
+"gora": -23,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": [
+209,
+"Gliniak - zbiornik wodny PZW",
+2.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14005,
+"?"
+],
+"droga": 18,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 439,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-sowie",
+"i": 2,
+"n": "Zamek Grodno",
+"key": "Zamek Grodno",
+"ll": [
+16.41048,
+50.74938
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Średniowieczny zamek na wzgórzu w Zagórzu Śląskim, nad Jeziorem Bystrzyckim.",
+"snap": 22,
+"szlak": true,
+"wys": 441,
+"gora": 37,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+280,
+"Jezioro Bystrzyckie (Jezioro Lubachowskie)",
+172.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13341,
+"?"
+],
+"droga": 204,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 440,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q951156",
+"jez": 9,
+"wysw": 13001,
+"zdj": 86
+}
+]
+}
