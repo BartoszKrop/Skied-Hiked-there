@@ -1,0 +1,383 @@
+{
+"region": "h-zawoja",
+"box": [
+49.49302,
+19.39651,
+49.66769,
+19.649330000000003
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-zawoja",
+"i": 1,
+"n": "Babia Góra – Markowe Szczawiny",
+"key": "Babia Góra – Markowe Szczawiny",
+"ll": [
+19.51651,
+49.58769
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Markowe Szczawiny",
+"Babia Góra"
+],
+"opis": "Najpopularniejsza droga na Diablak z Zawoi przez schronisko Markowe Szczawiny, ok. 5 godzin w obie strony. Szczyt jest najwyższy w Beskidach polskich.",
+"snap": 23,
+"szlak": true,
+"wys": 1189,
+"gora": 33,
+"kier": 0.5,
+"zasieg": 5.8,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+21,
+"Schronisko PTTK Markowe Szczawiny"
+],
+"kolejka": [
+3887,
+"?"
+],
+"droga": 2104,
+"txt": {
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+19.51777,
+49.608
+],
+"park"
+],
+"km": 10.4,
+"up": 1015,
+"max": 1712,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 156,
+"sac": 3,
+"sac_znane": 0.563,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Markowe Szczawiny"
+],
+"q": "Q11770385",
+"jez": 1,
+"wysw": 1538,
+"zdj": 10
+},
+{
+"hub": "h-zawoja",
+"i": 2,
+"n": "Babia Góra – Perć Akademików",
+"key": "Babia Góra – Perć Akademików",
+"ll": [
+19.52933,
+49.57302
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Perć Akademików",
+"Babia Góra"
+],
+"opis": "Wymagający wariant z ubezpieczeniami; bez doświadczenia lepiej unikać.",
+"snap": 9,
+"szlak": true,
+"wys": 1708,
+"gora": 195,
+"kier": 0.81,
+"zasieg": 14.6,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4789,
+"?"
+],
+"droga": 3879,
+"txt": {
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+19.51777,
+49.608
+],
+"park"
+],
+"km": 10.4,
+"up": 1015,
+"max": 1712,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 156,
+"sac": 3,
+"sac_znane": 0.563,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Markowe Szczawiny"
+],
+"q": "Q595780",
+"jez": 27,
+"wysw": 170622,
+"zdj": 107
+},
+{
+"hub": "h-zawoja",
+"i": 3,
+"n": "Babia Góra",
+"key": "Babia Góra",
+"ll": [
+19.52933,
+49.57302
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Beskidów Zachodnich (1725 m), zwany Diablakiem. Rozległa panorama, ale pogoda potrafi się tu gwałtownie zmieniać.",
+"snap": 9,
+"szlak": true,
+"wys": 1708,
+"gora": 195,
+"kier": 0.81,
+"zasieg": 14.6,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4789,
+"?"
+],
+"droga": 3879,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+19.58265,
+49.58725
+],
+"park"
+],
+"km": 9.3,
+"up": 676,
+"max": 1712,
+"h": 3.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.2,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.7,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q595780",
+"jez": 27,
+"wysw": 170622,
+"zdj": 0
+},
+{
+"hub": "h-zawoja",
+"i": 4,
+"n": "Markowe Szczawiny",
+"key": "Markowe Szczawiny",
+"ll": [
+19.51651,
+49.58769
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko PTTK pod północnymi stokami Babiej Góry i najczęstsza baza wypadowa na szczyt.",
+"snap": 23,
+"szlak": true,
+"wys": 1189,
+"gora": 33,
+"kier": 0.5,
+"zasieg": 5.8,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+21,
+"Schronisko PTTK Markowe Szczawiny"
+],
+"kolejka": [
+3887,
+"?"
+],
+"droga": 2104,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+19.51777,
+49.608
+],
+"park"
+],
+"km": 6.4,
+"up": 473,
+"max": 1190,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.012,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.772,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Markowe Szczawiny"
+],
+"q": "Q11770385",
+"jez": 1,
+"wysw": 1538,
+"zdj": 10
+},
+{
+"hub": "h-zawoja",
+"i": 5,
+"n": "Perć Akademików",
+"key": "Perć Akademików",
+"ll": [
+19.52441,
+49.57535
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najtrudniejsze podejście na Babią Górę, z łańcuchami i klamrami. Szlak jednokierunkowy w górę, zamykany na zimę.",
+"snap": 2,
+"szlak": true,
+"wys": 1459,
+"gora": -12,
+"kier": 0.33,
+"zasieg": 5.2,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4696,
+"?"
+],
+"droga": 3541,
+"txt": {
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+19.51777,
+49.608
+],
+"park"
+],
+"km": 10.2,
+"up": 775,
+"max": 1459,
+"h": 4.1,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 25,
+"sac": 3,
+"sac_znane": 0.852,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Markowe Szczawiny"
+],
+"q": null,
+"zdj": 0
+}
+]
+}
