@@ -1,0 +1,153 @@
+{
+"region": "h-adrspach",
+"box": [
+50.51486,
+16.00293,
+50.69522,
+16.26735
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-adrspach",
+"i": 0,
+"n": "Adršpašské skály",
+"key": "Adršpašské skály",
+"ll": [
+16.12293,
+50.61522
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Labirynt piaskowcowych wież, w tym wodospad i jezioro.",
+"snap": 8,
+"szlak": true,
+"wys": 512,
+"gora": -35,
+"kier": 0.03,
+"zasieg": 1.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+50,
+"Pískovna",
+5.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 115,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.12235,
+50.61658
+],
+"park"
+],
+"km": 0.4,
+"up": 0,
+"max": 513,
+"h": 0.1,
+"znak": 0.829,
+"asfalt": 0.232,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [
+"?",
+"Pískovna"
+],
+"schr_po": [],
+"q": "Q356427",
+"jez": 17,
+"wysw": 40902,
+"zdj": 0
+},
+{
+"hub": "h-adrspach",
+"i": 1,
+"n": "Teplické skály",
+"key": "Teplické skály",
+"ll": [
+16.14735,
+50.59486
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Skalne miasto z wieżą widokową i ścieżką wśród głazów.",
+"snap": 11,
+"szlak": true,
+"wys": 501,
+"gora": -82,
+"kier": 0.06,
+"zasieg": 0.9,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 23,
+"txt": {
+"widok": 1
+},
+"start": [
+"Teplické skály",
+[
+16.14817,
+50.59539
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 502,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 0.743,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q18430230",
+"jez": 1,
+"wysw": 49,
+"zdj": 0
+}
+]
+}
