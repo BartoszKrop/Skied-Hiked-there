@@ -1,0 +1,146 @@
+{
+"region": "h-sierra-nevada",
+"box": [
+36.92075,
+-3.48569,
+37.136019999999995,
+-3.14291
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-sierra-nevada",
+"i": 0,
+"n": "Mulhacén (3479 m)",
+"key": "Mulhacén (3479 m)",
+"ll": [
+-3.26291,
+37.00075
+],
+"d": "trudna",
+"t": "7–10 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt kontynentalnej Hiszpanii, na który wchodzi się bez sprzętu wspinaczkowego, najczęściej od strony Hoya del Portillo lub Capileiry. Latem trasa jest długa i gorąca, a wiosną zalega śnieg. Wyruszaj wcześnie rano.",
+"snap": 12,
+"szlak": true,
+"wys": 3479,
+"gora": -140,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.65,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+11141,
+"Telesilla Laguna"
+],
+"droga": 12,
+"txt": {},
+"start": [
+"Trevélez",
+[
+-3.26466,
+36.99905
+],
+"stop"
+],
+"km": 0.6,
+"up": 9,
+"max": 1452,
+"h": 0.2,
+"znak": 0.699,
+"asfalt": 0.881,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 13
+},
+{
+"hub": "h-sierra-nevada",
+"i": 1,
+"n": "Veleta (3396 m)",
+"key": "Veleta (3396 m)",
+"ll": [
+-3.36569,
+37.05602
+],
+"d": "trudna",
+"t": "5–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na jeden z najwyższych szczytów Półwyspu Iberyjskiego.",
+"snap": 1,
+"szlak": true,
+"wys": 3396,
+"gora": 262,
+"kier": 1.0,
+"zasieg": 12.3,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+280,
+"Telesilla Laguna"
+],
+"droga": 4434,
+"txt": {},
+"start": [
+"Posiciones del Veleta",
+[
+-3.37038,
+37.06577
+],
+"stop"
+],
+"km": 3.1,
+"up": 281,
+"max": 3371,
+"h": 1.4,
+"znak": 0.992,
+"asfalt": 0.317,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 128,
+"przep_max": 55,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1420262",
+"jez": 25,
+"wysw": 27038,
+"zdj": 5
+}
+]
+}
