@@ -1,0 +1,974 @@
+{
+"region": "h-ch-praettigau",
+"box": [
+46.82765,
+9.707360000000001,
+47.09267,
+9.997449999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-brandnertal-ratikon",
+"i": 2,
+"n": "Lünersee – Totalphütte (Schesaplana)",
+"key": "Lünersee – Totalphütte (Schesaplana)",
+"ll": [
+9.72703,
+47.05269
+],
+"d": "średnia",
+"t": "ok. 4 h",
+"ct": "g",
+"rt": [
+"Lünersee dookoła",
+"Totalphütte",
+"Schesaplana"
+],
+"opis": "Etap szlaku Rätikon: przez Lünerkrinne i nad Lünersee do Totalphütte u stóp Schesaplany; ok. 7,6 km i 855 m w górę.",
+"snap": 13,
+"szlak": true,
+"wys": 2381,
+"gora": 0,
+"kier": 0.22,
+"zasieg": 2.7,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.08,
+"trawa": 0.15
+},
+"jezioro": [
+93,
+"Totalpsee",
+2.5
+],
+"wodospad": [
+364,
+"Ausgang Totalpstollen"
+],
+"schronisko": [
+0,
+"Totalphütte"
+],
+"kolejka": [
+28,
+"?"
+],
+"droga": 6684,
+"txt": {
+"tlum": 1
+},
+"brak": "punkty trasy",
+"q": "Q2445519",
+"jez": 1,
+"wysw": 2249,
+"zdj": 33
+},
+{
+"hub": "h-at-brandnertal-ratikon",
+"i": 3,
+"n": "Totalphütte",
+"key": "Totalphütte",
+"ll": [
+9.72703,
+47.05269
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko nad jeziorem Lünersee, u stóp Schesaplany.",
+"snap": 13,
+"szlak": true,
+"wys": 2381,
+"gora": 0,
+"kier": 0.22,
+"zasieg": 2.7,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.08,
+"trawa": 0.15
+},
+"jezioro": [
+93,
+"Totalpsee",
+2.5
+],
+"wodospad": [
+364,
+"Ausgang Totalpstollen"
+],
+"schronisko": [
+0,
+"Totalphütte"
+],
+"kolejka": [
+28,
+"?"
+],
+"droga": 6684,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Brand Lünerseebahn",
+[
+9.75501,
+47.06692
+],
+"stop"
+],
+"km": 10.1,
+"up": 813,
+"max": 2382,
+"h": 4.2,
+"znak": 0.985,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 18,
+"przep_max": 41,
+"las": {
+"las": 0.2,
+"skala": 0.19,
+"lod": 0.02,
+"trawa": 0.58
+},
+"wody_po": [
+"Lünersee",
+"Totalpsee"
+],
+"schr_po": [
+"Totalphütte"
+],
+"q": "Q2445519",
+"jez": 1,
+"wysw": 2249,
+"zdj": 0
+},
+{
+"hub": "h-ch-praettigau",
+"i": 0,
+"n": "Sulzfluh (2817 m)",
+"key": "Sulzfluh (2817 m)",
+"ll": [
+9.83969,
+47.01267
+],
+"d": "trudna",
+"t": "7–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wapienny szczyt Rätikonu na granicy z Austrią, z widokiem na Drei Türme i Drusenfluh. Zwykle z Carschinahütte; wymaga kondycji i pewnej pogody.",
+"snap": 0,
+"szlak": true,
+"wys": 2817,
+"gora": 428,
+"kier": 0.94,
+"zasieg": 15.5,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.14,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2834,
+"?"
+],
+"droga": 1888,
+"txt": {
+"widok": 1,
+"gran": 1,
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"St. Antönien, Partnun Alpenrösli",
+[
+9.85799,
+46.99822
+],
+"stop"
+],
+"km": 8.0,
+"up": 1061,
+"max": 2816,
+"h": 4.5,
+"znak": 1.0,
+"asfalt": 0.032,
+"ubz_m": 56,
+"sac": 3,
+"sac_znane": 0.886,
+"widocz": 3,
+"przep45": 106,
+"przep_max": 52,
+"las": {
+"las": 0.0,
+"skala": 0.31,
+"lod": 0.05,
+"trawa": 0.69
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674680",
+"jez": 11,
+"wysw": 5490,
+"zdj": 0
+},
+{
+"hub": "h-ch-praettigau",
+"i": 1,
+"n": "Carschinahütte (pod Sulzfluh)",
+"key": "Carschinahütte (pod Sulzfluh)",
+"ll": [
+9.82736,
+47.00708
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Schronisko tuż pod ścianami Sulzfluh, dobry cel na jeden dzień lub nocleg przed wejściem na szczyt.",
+"snap": 43,
+"szlak": true,
+"wys": 2223,
+"gora": -7,
+"kier": 0.44,
+"zasieg": 4.5,
+"las500": {
+"las": 0.0,
+"skala": 0.31,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Carschinahütte"
+],
+"kolejka": [
+3953,
+"?"
+],
+"droga": 2249,
+"txt": {
+"schron": 1
+},
+"start": [
+"St. Antönien, Bärgli",
+[
+9.81922,
+46.98442
+],
+"stop"
+],
+"km": 6.9,
+"up": 118,
+"max": 2233,
+"h": 1.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.03,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"wody_po": [
+"Carschinasee"
+],
+"schr_po": [
+"Carschinahütte"
+],
+"q": "Q1045387",
+"jez": 1,
+"wysw": 855,
+"zdj": 8
+},
+{
+"hub": "h-ch-praettigau",
+"i": 3,
+"n": "Prättigauer Höhenweg (etap z Madrisa)",
+"key": "Prättigauer Höhenweg (etap z Madrisa)",
+"ll": [
+9.85004,
+46.99163
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Etap szlaku wysokogórskiego wzdłuż południowej strony Rätikonu, z kwiecistymi halami w stronę Obersäss; zwykle z kolejką Madrisa.",
+"snap": 2,
+"szlak": true,
+"wys": 1663,
+"gora": -138,
+"kier": 0.08,
+"zasieg": 2.1,
+"las500": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3976,
+"?"
+],
+"droga": 109,
+"txt": {
+"tlum": 1,
+"kolej": 1
+},
+"start": [
+"St. Antönien, Äbi",
+[
+9.85322,
+46.99266
+],
+"stop"
+],
+"km": 1.1,
+"up": 8,
+"max": 1676,
+"h": 0.3,
+"znak": 0.957,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ch-praettigau",
+"i": 5,
+"n": "Madrisa",
+"key": "Madrisa",
+"ll": [
+9.87745,
+46.90972
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Teren wycieczkowy i szczyt nad Klosters, z kolejką i widokiem na Rätikon.",
+"snap": 241,
+"szlak": false,
+"wys": 2226,
+"gora": 109,
+"kier": 0.53,
+"zasieg": 7.3,
+"las500": {
+"las": 0.0,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+354,
+"Saaser Alp Zügenhüttli"
+],
+"droga": 2635,
+"txt": {
+"widok": 1,
+"tlum": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.87664,
+46.88414
+],
+"park"
+],
+"km": 14.8,
+"up": 1019,
+"max": 2152,
+"h": 5.7,
+"znak": 0.959,
+"asfalt": 0.065,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.625,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.26,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-ch-praettigau",
+"i": 7,
+"n": "Mässplatte",
+"key": "Mässplatte",
+"ll": [
+9.85194,
+46.90765
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowe miejsce w Prättigau, cel spokojnej wycieczki.",
+"snap": 2,
+"szlak": true,
+"wys": 1957,
+"gora": 106,
+"kier": 0.64,
+"zasieg": 7.6,
+"las500": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"jezioro": null,
+"wodospad": [
+198,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+741,
+"?"
+],
+"droga": 1521,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+9.87664,
+46.88414
+],
+"park"
+],
+"km": 13.9,
+"up": 898,
+"max": 1969,
+"h": 5.0,
+"znak": 0.997,
+"asfalt": 0.074,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.598,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-at-montafon",
+"i": 1,
+"n": "Schweizer Tor i Drei Türme",
+"key": "Schweizer Tor i Drei Türme",
+"ll": [
+9.81015,
+47.02334
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Schweizer Tor",
+"Drei Türme"
+],
+"opis": "Klasyka Rätikonu: przełęcz graniczna Schweizer Tor pod trzema wapiennymi wieżami Drei Türme, z widokiem na Sulzfluh i Drusenfluh.",
+"snap": 80,
+"szlak": false,
+"wys": 2786,
+"gora": 456,
+"kier": 0.78,
+"zasieg": 12.7,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.12,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4134,
+"Militärseilbahn Stegentobel-Girenfürkli Talstation Z406"
+],
+"droga": 4323,
+"txt": {
+"widok": 1,
+"gran": 1,
+"tlum": 1
+},
+"start": [
+"Alpengasthof Rellstal",
+[
+9.79984,
+47.07395
+],
+"stop"
+],
+"km": 20.1,
+"up": 1614,
+"max": 2772,
+"h": 7.2,
+"znak": 0.791,
+"asfalt": 0.116,
+"ubz_m": 60,
+"sac": 6,
+"sac_znane": 1.0,
+"widocz": 5,
+"przep45": 84,
+"przep_max": 36,
+"las": {
+"las": 0.11,
+"skala": 0.15,
+"lod": 0.08,
+"trawa": 0.71
+},
+"wody_po": [
+"?",
+"Staubecken Latschau"
+],
+"schr_po": [
+"Gauenhütte",
+"Gauertalhaus",
+"Lindauer Hütte"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-at-montafon",
+"i": 2,
+"n": "Zimba (2643 m)",
+"key": "Zimba (2643 m)",
+"ll": [
+9.7889,
+47.09136
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Strzelisty szczyt nad Vandans, zwany „Matterhornem Vorarlbergu”. Wymaga pewnego kroku i dobrej pogody.",
+"snap": 0,
+"szlak": false,
+"wys": 2643,
+"gora": 513,
+"kier": 1.0,
+"zasieg": 14.3,
+"las500": {
+"las": 0.02,
+"skala": 0.38,
+"lod": 0.05,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3733,
+"Lünerseebahn Talstation"
+],
+"droga": 4732,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.79857,
+47.07534
+],
+"stop"
+],
+"km": 9.7,
+"up": 1246,
+"max": 2628,
+"h": 5.2,
+"znak": 0.0,
+"asfalt": 0.005,
+"ubz_m": 1396,
+"sac": 6,
+"sac_znane": 0.682,
+"widocz": 5,
+"przep45": 242,
+"przep_max": 59,
+"las": {
+"las": 0.14,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Heinrich-Hueter-Hütte"
+],
+"q": "Q203400",
+"jez": 9,
+"wysw": 6933,
+"zdj": 1
+},
+{
+"hub": "h-at-montafon",
+"i": 3,
+"n": "Golm",
+"key": "Golm",
+"ll": [
+9.87111,
+47.07571
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Góra w Montafonie z kolejką, początek wędrówek po Rätikonie.",
+"snap": 389,
+"szlak": false,
+"wys": 997,
+"gora": -50,
+"kier": 0.67,
+"zasieg": 5.4,
+"las500": {
+"las": 0.45,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": [
+108,
+"Staubecken Latschau",
+16.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+45,
+"Golmerbahn"
+],
+"droga": 26,
+"txt": {
+"tlum": 1,
+"kolej": 1
+},
+"start": [
+"Latschau Kraftwerk",
+[
+9.87556,
+47.07451
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 994,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Staubecken Latschau"
+],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-at-montafon",
+"i": 4,
+"n": "Douglass-Hütte",
+"key": "Douglass-Hütte",
+"ll": [
+9.75477,
+47.05968
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w Rätikonie, niedaleko jeziora Lünersee.",
+"snap": 7,
+"szlak": true,
+"wys": 1977,
+"gora": 7,
+"kier": 0.17,
+"zasieg": 2.5,
+"las500": {
+"las": 0.08,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": [
+31,
+"Lünersee",
+237.3
+],
+"wodospad": null,
+"schronisko": [
+4,
+"Douglasshütte"
+],
+"kolejka": [
+38,
+"Lünerseebahn Bergstation"
+],
+"droga": 6772,
+"txt": {
+"woda": 1,
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"Brand Lünerseebahn",
+[
+9.75501,
+47.06692
+],
+"stop"
+],
+"km": 4.0,
+"up": 407,
+"max": 1980,
+"h": 1.9,
+"znak": 0.963,
+"asfalt": 0.065,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 15,
+"przep_max": 45,
+"las": {
+"las": 0.41,
+"skala": 0.14,
+"lod": 0.03,
+"trawa": 0.4
+},
+"wody_po": [
+"Lünersee"
+],
+"schr_po": [
+"Douglasshütte"
+],
+"q": null,
+"zdj": 47
+},
+{
+"hub": "h-at-montafon",
+"i": 5,
+"n": "Schweizer Tor",
+"key": "Schweizer Tor",
+"ll": [
+9.78434,
+47.03857
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna przełęcz na granicy Austrii i Szwajcarii.",
+"snap": 0,
+"szlak": true,
+"wys": 2139,
+"gora": -14,
+"kier": 0.36,
+"zasieg": 5.3,
+"las500": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.02,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3258,
+"Lünerseebahn Bergstation"
+],
+"droga": 5420,
+"txt": {
+"gran": 1
+},
+"start": [
+"Alpengasthof Rellstal",
+[
+9.79984,
+47.07395
+],
+"stop"
+],
+"km": 11.2,
+"up": 653,
+"max": 2151,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.999,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.01,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q22548239",
+"jez": 3,
+"wysw": 1595,
+"zdj": 12
+},
+{
+"hub": "h-at-montafon",
+"i": 6,
+"n": "Drei Türme",
+"key": "Drei Türme",
+"ll": [
+9.81015,
+47.02334
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Trzy wapienne wieże Rätikonu.",
+"snap": 80,
+"szlak": false,
+"wys": 2786,
+"gora": 456,
+"kier": 0.78,
+"zasieg": 12.7,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.12,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4134,
+"Militärseilbahn Stegentobel-Girenfürkli Talstation Z406"
+],
+"droga": 4323,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Wanderparkplatz",
+[
+9.87487,
+47.07275
+],
+"park"
+],
+"km": 19.1,
+"up": 1760,
+"max": 2777,
+"h": 8.6,
+"znak": 0.818,
+"asfalt": 0.244,
+"ubz_m": 67,
+"sac": 6,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 36,
+"przep_max": 39,
+"las": {
+"las": 0.29,
+"skala": 0.23,
+"lod": 0.12,
+"trawa": 0.44
+},
+"wody_po": [
+"?",
+"Staubecken Latschau"
+],
+"schr_po": [
+"Gauenhütte",
+"Gauertalhaus",
+"Lindauer Hütte"
+],
+"q": null,
+"zdj": 3
+}
+]
+}
