@@ -1,0 +1,224 @@
+{
+"region": "h-us-mount-washington",
+"box": [
+44.178830000000005,
+-71.43891,
+44.35299,
+-71.16456
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mount-washington",
+"i": 0,
+"n": "Mount Washington, Tuckerman Ravine",
+"key": "Mount Washington, Tuckerman Ravine",
+"ll": [
+-71.29609,
+44.26186
+],
+"d": "trudna",
+"t": "7–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście przez cyrk lodowcowy na szczyt z obserwatorium pogodowym. Rekordowy wiatr.",
+"snap": 15,
+"szlak": true,
+"wys": 1346,
+"gora": -185,
+"kier": 0.08,
+"zasieg": 1.0,
+"las500": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4360,
+"txt": {},
+"start": [
+"Summit",
+[
+-71.30296,
+44.27013
+],
+"stop"
+],
+"km": 3.1,
+"up": 562,
+"max": 1910,
+"h": 1.6,
+"znak": 0.918,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.065,
+"widocz": null,
+"przep45": 44,
+"przep_max": 45,
+"las": {
+"las": 0.11,
+"skala": 0.3,
+"lod": 0.0,
+"trawa": 0.59
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7851107",
+"jez": 3,
+"wysw": 18154,
+"zdj": 2
+},
+{
+"hub": "h-us-mount-washington",
+"i": 2,
+"n": "Huntington Ravine",
+"key": "Huntington Ravine",
+"ll": [
+-71.28456,
+44.27299
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najbardziej wymagający szlak na Mount Washington, ze skalnymi progami, ekspozycją i wspinaczką.",
+"snap": 69,
+"szlak": false,
+"wys": 1262,
+"gora": -153,
+"kier": 0.17,
+"zasieg": 2.1,
+"las500": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 5188,
+"txt": {
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"Summit",
+[
+-71.30296,
+44.27013
+],
+"stop"
+],
+"km": 5.0,
+"up": 675,
+"max": 1911,
+"h": 2.2,
+"znak": 0.943,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.041,
+"widocz": null,
+"przep45": 33,
+"przep_max": 45,
+"las": {
+"las": 0.19,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.69
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5945453",
+"jez": 4,
+"wysw": 3295,
+"zdj": 0
+},
+{
+"hub": "h-us-mount-washington",
+"i": 3,
+"n": "Lakes of the Clouds",
+"key": "Lakes of the Clouds",
+"ll": [
+-71.31891,
+44.25883
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak grzbietem Presidential Range do schroniska AMC nad jeziorkami.",
+"snap": 12,
+"szlak": true,
+"wys": 1533,
+"gora": 64,
+"kier": 0.33,
+"zasieg": 5.8,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": [
+67,
+"Upper Lake of the Clouds",
+1.1
+],
+"wodospad": null,
+"schronisko": [
+5,
+"Lakes of the Clouds Hut"
+],
+"kolejka": null,
+"droga": 2748,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Summit",
+[
+-71.30296,
+44.27013
+],
+"stop"
+],
+"km": 4.6,
+"up": 370,
+"max": 1911,
+"h": 1.6,
+"znak": 0.954,
+"asfalt": 0.024,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.035,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.11,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [
+"Upper Lake of the Clouds"
+],
+"schr_po": [
+"Lakes of the Clouds Hut"
+],
+"q": "Q96901491",
+"jez": 0,
+"wysw": 0,
+"zdj": 0
+}
+]
+}
