@@ -1,0 +1,2100 @@
+{
+"region": "h-lauterbrunnen",
+"box": [
+46.423590000000004,
+7.71517,
+46.676559999999995,
+8.03321
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-grindelwald",
+"i": 0,
+"n": "First – Bachalpsee",
+"key": "First – Bachalpsee",
+"ll": [
+7.99991,
+46.67388
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"First",
+"Bachalpsee"
+],
+"opis": "Jezioro z widokiem na Schreckhorn i Wetterhorn, spacer z górnej stacji First.",
+"snap": 10,
+"szlak": true,
+"wys": 2615,
+"gora": 223,
+"kier": 0.83,
+"zasieg": 11.5,
+"las500": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.06,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5621,
+"Grindelwald Terminal"
+],
+"droga": 2067,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 1,
+"n": "Eiger Trail",
+"key": "Eiger Trail",
+"ll": [
+7.97123,
+46.57522
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Zejście pod północną ścianą Eigera, słynną z historii wspinaczkowej. Szlak zaczyna się przy Eigergletscher i kończy w Alpiglen, z widokiem na Grindelwald.",
+"snap": 1,
+"szlak": true,
+"wys": 2277,
+"gora": 94,
+"kier": 0.64,
+"zasieg": 6.8,
+"las500": {
+"las": 0.02,
+"skala": 0.18,
+"lod": 0.08,
+"trawa": 0.78
+},
+"jezioro": [
+465,
+"Fallbodensee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+304,
+"Eigergletscher (Arvengarten)"
+],
+"droga": 4124,
+"txt": {
+"widok": 1
+},
+"start": [
+"Eigergletscher",
+[
+7.97486,
+46.5748
+],
+"stop"
+],
+"km": 0.8,
+"up": 38,
+"max": 2317,
+"h": 0.2,
+"znak": 0.348,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.18,
+"skala": 0.55,
+"lod": 0.0,
+"trawa": 0.27
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 2,
+"n": "Männlichen – Kleine Scheidegg",
+"key": "Männlichen – Kleine Scheidegg",
+"ll": [
+7.96131,
+46.58525
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "g",
+"rt": [
+"Männlichen",
+"Kleine Scheidegg"
+],
+"opis": "Płaski grzbietowy spacer z widokiem na Eiger, Mönch i Jungfrau. Kończy się w Kleine Scheidegg, skąd jedzie kolej na Jungfraujoch.",
+"snap": 0,
+"szlak": true,
+"wys": 2057,
+"gora": -10,
+"kier": 0.61,
+"zasieg": 5.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+149,
+"Kleine Scheidegg (Lauberhorn)"
+],
+"droga": 2805,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Kleine Scheidegg",
+[
+7.9609,
+46.5851
+],
+"stop"
+],
+"km": 10.8,
+"up": 429,
+"max": 2282,
+"h": 3.1,
+"znak": 0.971,
+"asfalt": 0.086,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 63,
+"przep_max": 43,
+"las": {
+"las": 0.01,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.91
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Stöcki Grindelwaldblick"
+],
+"q": "Q869540",
+"jez": 26,
+"wysw": 37805,
+"zdj": 313
+},
+{
+"hub": "h-grindelwald",
+"i": 4,
+"n": "Bussalp – Faulhorn",
+"key": "Bussalp – Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Bussalp",
+"Faulhorn"
+],
+"opis": "Podejście z Bussalp nad Grindelwaldem na Faulhorn (2681 m), z widokiem na Eiger i jezioro Brienz. Na szczycie stoi stare górskie schronisko.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5745,
+"Grindelwald Terminal"
+],
+"droga": 2158,
+"txt": {
+"widok": 1,
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 8.5,
+"up": 835,
+"max": 2633,
+"h": 3.3,
+"znak": 0.998,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 18
+},
+{
+"hub": "h-grindelwald",
+"i": 6,
+"n": "Schynige Platte – Faulhorn",
+"key": "Schynige Platte – Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Schynige Platte",
+"Faulhorn"
+],
+"opis": "Klasyk Oberlandu: z Schynige Platte grzbietem aż do First lub Faulhornu. Tło to Eiger, Mönch i Jungfrau, a trasa ma kilka odcinków wymagających kondycji.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5745,
+"Grindelwald Terminal"
+],
+"droga": 2158,
+"txt": {
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"Schynige Platte",
+[
+7.91117,
+46.65226
+],
+"stop"
+],
+"km": 14.7,
+"up": 808,
+"max": 2633,
+"h": 4.6,
+"znak": 0.995,
+"asfalt": 0.023,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.941,
+"widocz": null,
+"przep45": 286,
+"przep_max": 44,
+"las": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.01,
+"trawa": 0.94
+},
+"wody_po": [],
+"schr_po": [
+"Berghaus Männdlenen"
+],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 18
+},
+{
+"hub": "h-grindelwald",
+"i": 7,
+"n": "First Cliff Walk i Bachsee",
+"key": "First Cliff Walk i Bachsee",
+"ll": [
+8.02332,
+46.66984
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": [
+"First Cliff Walk",
+"Bachalpsee"
+],
+"opis": "Kładka przyklejona do skały nad przepaścią przy stacji First, potem spacer do jeziora Bachalpsee. Przy dobrej pogodzie Schreckhorn odbija się w wodzie.",
+"snap": 29,
+"szlak": true,
+"wys": 2278,
+"gora": -86,
+"kier": 0.25,
+"zasieg": 3.6,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.8
+},
+"jezioro": [
+31,
+"Bachalpsee",
+28.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5005,
+"Grindelwald Terminal"
+],
+"droga": 2912,
+"txt": {
+"gran": 1,
+"woda": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 10,
+"n": "Grosse Scheidegg – First",
+"key": "Grosse Scheidegg – First",
+"ll": [
+7.99991,
+46.67388
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Grosse Scheidegg",
+"First"
+],
+"opis": "Łagodny spacer po pastwiskach między Grosse Scheidegg a First. Po drodze krowy z dzwonkami i widok na Wetterhorn.",
+"snap": 10,
+"szlak": true,
+"wys": 2615,
+"gora": 223,
+"kier": 0.83,
+"zasieg": 11.5,
+"las500": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.06,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5621,
+"Grindelwald Terminal"
+],
+"droga": 2067,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-grindelwald",
+"i": 12,
+"n": "Bachalpsee",
+"key": "Bachalpsee",
+"ll": [
+8.02095,
+46.66958
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro w którym odbijają się Schreckhorn i okoliczne szczyty, jeden z najpopularniejszych celów regionu.",
+"snap": 124,
+"szlak": false,
+"wys": 2261,
+"gora": -125,
+"kier": 0.19,
+"zasieg": 2.8,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": [
+91,
+"Bachalpsee",
+28.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4966,
+"Grindelwald Terminal"
+],
+"droga": 2798,
+"txt": {
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Rasthysi",
+[
+8.02222,
+46.64696
+],
+"stop"
+],
+"km": 9.9,
+"up": 819,
+"max": 2332,
+"h": 4.0,
+"znak": 0.994,
+"asfalt": 0.057,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.214,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.13,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [
+"Bachalpsee"
+],
+"schr_po": [],
+"q": "Q690976",
+"jez": 12,
+"wysw": 20130,
+"zdj": 21
+},
+{
+"hub": "h-grindelwald",
+"i": 13,
+"n": "Männlichen",
+"key": "Männlichen",
+"ll": [
+7.93804,
+46.61814
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy grzbiet między Grindelwaldem a Lauterbrunnen, naprzeciw Eigeru, Mönchu i Jungfrau.",
+"snap": 3,
+"szlak": true,
+"wys": 2282,
+"gora": 327,
+"kier": 1.0,
+"zasieg": 11.6,
+"las500": {
+"las": 0.08,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+593,
+"Männlichen"
+],
+"droga": 587,
+"txt": {
+"widok": 1
+},
+"start": [
+"Kleine Scheidegg",
+[
+7.9609,
+46.5851
+],
+"stop"
+],
+"km": 10.8,
+"up": 447,
+"max": 2282,
+"h": 3.1,
+"znak": 0.971,
+"asfalt": 0.086,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 32,
+"przep_max": 43,
+"las": {
+"las": 0.02,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Stöcki Grindelwaldblick"
+],
+"q": "Q117417",
+"jez": 19,
+"wysw": 11253,
+"zdj": 63
+},
+{
+"hub": "h-grindelwald",
+"i": 14,
+"n": "Kleine Scheidegg",
+"key": "Kleine Scheidegg",
+"ll": [
+7.96131,
+46.58525
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz z węzłem kolejowym pod północną ścianą Eigeru, punkt startowy kolei na Jungfraujoch.",
+"snap": 0,
+"szlak": true,
+"wys": 2057,
+"gora": -10,
+"kier": 0.61,
+"zasieg": 5.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+149,
+"Kleine Scheidegg (Lauberhorn)"
+],
+"droga": 2805,
+"txt": {},
+"start": [
+"Kleine Scheidegg",
+[
+7.9609,
+46.5851
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 2058,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q869540",
+"jez": 26,
+"wysw": 37805,
+"zdj": 313
+},
+{
+"hub": "h-grindelwald",
+"i": 17,
+"n": "Bussalp",
+"key": "Bussalp",
+"ll": [
+7.99104,
+46.65045
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska polana z gospodą nad Grindelwaldem, przy drodze w stronę Faulhornu.",
+"snap": 35,
+"szlak": true,
+"wys": 1796,
+"gora": -21,
+"kier": 0.33,
+"zasieg": 4.6,
+"las500": {
+"las": 0.05,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3539,
+"Grindelwald Terminal"
+],
+"droga": 29,
+"txt": {},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1800,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-grindelwald",
+"i": 18,
+"n": "Faulhorn",
+"key": "Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z historycznym hotelem górskim i szeroką panoramą od Alp Berneńskich po jeziora Thun i Brienz.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5745,
+"Grindelwald Terminal"
+],
+"droga": 2158,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 8.5,
+"up": 835,
+"max": 2635,
+"h": 4.0,
+"znak": 0.998,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 19,
+"n": "Schynige Platte",
+"key": "Schynige Platte",
+"ll": [
+7.91117,
+46.65226
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet nad Interlaken z koleją zębatą, ogrodem alpejskim i widokiem na Eiger, Mönch i Jungfrau.",
+"snap": 20,
+"szlak": true,
+"wys": 1983,
+"gora": 231,
+"kier": 0.72,
+"zasieg": 10.1,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4886,
+"Männlichen"
+],
+"droga": 1920,
+"txt": {
+"widok": 1
+},
+"start": [
+"Schynige Platte",
+[
+7.91117,
+46.65226
+],
+"stop"
+],
+"km": 0.3,
+"up": 9,
+"max": 1984,
+"h": 0.1,
+"znak": 0.813,
+"asfalt": 0.36,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q617181",
+"jez": 11,
+"wysw": 12976,
+"zdj": 136
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 1,
+"n": "Mürren – Gimmelwald – Lauterbrunnen",
+"key": "Mürren – Gimmelwald – Lauterbrunnen",
+"ll": [
+7.9078,
+46.5939
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "w",
+"rt": [
+"Mürren",
+"Gimmelwald"
+],
+"opis": "Wioski bez samochodów i widoki na Eiger, Mönch i Jungfrau, na końcu zejście do doliny.",
+"snap": 37,
+"szlak": true,
+"wys": 804,
+"gora": -204,
+"kier": 0.33,
+"zasieg": 2.5,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1216,
+"Innerwengen"
+],
+"droga": 8,
+"txt": {
+"widok": 1
+},
+"start": [
+"Mürren",
+[
+7.89712,
+46.56369
+],
+"stop"
+],
+"km": 5.1,
+"up": 280,
+"max": 1639,
+"h": 1.6,
+"znak": 0.973,
+"asfalt": 0.851,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.845,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.37,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 2,
+"n": "Grütschalp – Mürren",
+"key": "Grütschalp – Mürren",
+"ll": [
+7.89288,
+46.55914
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "w",
+"rt": [
+"Grütschalp",
+"Mürren"
+],
+"opis": "Płaski spacer przy torze kolejki, z widokiem na Eiger, Mönch i Jungfrau. Mürren jest wsią bez samochodów.",
+"snap": 28,
+"szlak": true,
+"wys": 1632,
+"gora": 111,
+"kier": 0.56,
+"zasieg": 4.6,
+"las500": {
+"las": 0.28,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+189,
+"Schilthornbahn"
+],
+"droga": 811,
+"txt": {
+"widok": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Winteregg",
+[
+7.896,
+46.58182
+],
+"stop"
+],
+"km": 7.8,
+"up": 199,
+"max": 1651,
+"h": 2.1,
+"znak": 0.989,
+"asfalt": 0.231,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.43,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 3,
+"n": "Trümmelbachfälle",
+"key": "Trümmelbachfälle",
+"ll": [
+7.91321,
+46.57001
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Wodospady płynące wewnątrz skały, oglądane z windy i kładek. Odcinek lodowcowej wody ma dziesięć kaskad.",
+"snap": 56,
+"szlak": true,
+"wys": 850,
+"gora": -275,
+"kier": 0.17,
+"zasieg": 2.1,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": [
+47,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1826,
+"?"
+],
+"droga": 132,
+"txt": {
+"woda": 1
+},
+"start": [
+"Sandbach",
+[
+7.90992,
+46.56862
+],
+"stop"
+],
+"km": 0.8,
+"up": 19,
+"max": 846,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.443,
+"ubz_m": 187,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q38141",
+"jez": 22,
+"wysw": 22436,
+"zdj": 82
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 4,
+"n": "Schilthorn – Mürren (zejście)",
+"key": "Schilthorn – Mürren (zejście)",
+"ll": [
+7.89288,
+46.55914
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "w",
+"rt": [
+"Schilthorn",
+"Mürren"
+],
+"opis": "Zejście z Birg lub Schilthornu do Mürren z widokiem na Eiger, Mönch i Jungfrau.",
+"snap": 28,
+"szlak": true,
+"wys": 1632,
+"gora": 111,
+"kier": 0.56,
+"zasieg": 4.6,
+"las500": {
+"las": 0.28,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+189,
+"Schilthornbahn"
+],
+"droga": 811,
+"txt": {
+"widok": 1
+},
+"start": [
+"Mürren",
+[
+7.89712,
+46.56369
+],
+"stop"
+],
+"km": 15.8,
+"up": 1336,
+"max": 2932,
+"h": 5.7,
+"znak": 0.951,
+"asfalt": 0.107,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.959,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.07,
+"skala": 0.38,
+"lod": 0.04,
+"trawa": 0.47
+},
+"wody_po": [
+"?",
+"Grauseeli"
+],
+"schr_po": [
+"Schilthornhütte"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 5,
+"n": "Obersteinberg – Tanzbödeli",
+"key": "Obersteinberg – Tanzbödeli",
+"ll": [
+7.88788,
+46.52705
+],
+"d": "średnia",
+"t": "5 h",
+"ct": "g",
+"rt": [
+"Obersteinberg",
+"Tanzbödeli"
+],
+"opis": "Odludna dolina z widokiem na Breithorn i Tschingelhorn, pętla przez Stechelberg.",
+"snap": 0,
+"szlak": true,
+"wys": 2088,
+"gora": 272,
+"kier": 0.94,
+"zasieg": 5.6,
+"las500": {
+"las": 0.12,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2260,
+"?"
+],
+"droga": 2279,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Stechelberg Hotel",
+[
+7.90236,
+46.54552
+],
+"stop"
+],
+"km": 13.6,
+"up": 1386,
+"max": 2085,
+"h": 5.3,
+"znak": 0.987,
+"asfalt": 0.038,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.578,
+"widocz": 2,
+"przep45": 660,
+"przep_max": 53,
+"las": {
+"las": 0.6,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"?",
+"Sefinenfall"
+],
+"schr_po": [
+"Berggasthaus Tschingelhorn",
+"Berghotel Obersteinberg"
+],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 6,
+"n": "Mürren",
+"key": "Mürren",
+"ll": [
+7.89288,
+46.55914
+],
+"d": "średnia",
+"t": null,
+"ct": "w",
+"rt": null,
+"opis": "Wieś bez ruchu samochodowego na skalnym tarasie, naprzeciw Eigeru, Mönchu i Jungfrau.",
+"snap": 28,
+"szlak": true,
+"wys": 1632,
+"gora": 111,
+"kier": 0.56,
+"zasieg": 4.6,
+"las500": {
+"las": 0.28,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+189,
+"Schilthornbahn"
+],
+"droga": 811,
+"txt": {},
+"start": [
+"Mürren",
+[
+7.89712,
+46.56369
+],
+"stop"
+],
+"km": 1.4,
+"up": 8,
+"max": 1639,
+"h": 0.3,
+"znak": 0.92,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.25,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 90
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 7,
+"n": "Gimmelwald",
+"key": "Gimmelwald",
+"ll": [
+7.894,
+46.54686
+],
+"d": "średnia",
+"t": null,
+"ct": "w",
+"rt": null,
+"opis": "Mała, cicha wieś bez samochodów nad doliną Lauterbrunnen, z drewnianymi domami.",
+"snap": 58,
+"szlak": true,
+"wys": 1332,
+"gora": 65,
+"kier": 0.47,
+"zasieg": 3.6,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": [
+364,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+48,
+"?"
+],
+"droga": 446,
+"txt": {
+"cisza": 1
+},
+"start": [
+"Mürren",
+[
+7.89712,
+46.56369
+],
+"stop"
+],
+"km": 5.1,
+"up": 274,
+"max": 1639,
+"h": 1.6,
+"znak": 0.973,
+"asfalt": 0.851,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.845,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.37,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.47
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 69
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 8,
+"n": "Grütschalp",
+"key": "Grütschalp",
+"ll": [
+7.89071,
+46.59656
+],
+"d": "łatwa",
+"t": null,
+"ct": "w",
+"rt": null,
+"opis": "Stacja na krawędzi doliny, gdzie kolejka z Lauterbrunnen łączy się z koleją do Mürren.",
+"snap": 32,
+"szlak": true,
+"wys": 1497,
+"gora": -32,
+"kier": 0.47,
+"zasieg": 4.3,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1709,
+"Winteregg (Talst. Maulerhubel)"
+],
+"droga": 1199,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Winteregg",
+[
+7.896,
+46.58182
+],
+"stop"
+],
+"km": 4.0,
+"up": 69,
+"max": 1587,
+"h": 1.0,
+"znak": 0.983,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.31,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3096596",
+"jez": 7,
+"wysw": 1364,
+"zdj": 21
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 9,
+"n": "Schilthorn",
+"key": "Schilthorn",
+"ll": [
+7.83517,
+46.55728
+],
+"d": "średnia",
+"t": null,
+"ct": "w",
+"rt": null,
+"opis": "Szczyt (2970 m) z obrotową restauracją znaną z filmu o Jamesie Bondzie i panoramą Alp Berneńskich.",
+"snap": 18,
+"szlak": true,
+"wys": 2936,
+"gora": 364,
+"kier": 1.0,
+"zasieg": 12.5,
+"las500": {
+"las": 0.0,
+"skala": 0.91,
+"lod": 0.11,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10,
+"Skyline View Platform"
+],
+"droga": 5045,
+"txt": {
+"widok": 1
+},
+"start": [
+"Mürren",
+[
+7.89712,
+46.56369
+],
+"stop"
+],
+"km": 15.7,
+"up": 1330,
+"max": 2933,
+"h": 6.7,
+"znak": 0.98,
+"asfalt": 0.061,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.1,
+"skala": 0.42,
+"lod": 0.04,
+"trawa": 0.44
+},
+"wody_po": [
+"?",
+"Grauseeli"
+],
+"schr_po": [
+"Schilthornhütte"
+],
+"q": "Q674801",
+"jez": 24,
+"wysw": 50613,
+"zdj": 0
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 10,
+"n": "Obersteinberg",
+"key": "Obersteinberg",
+"ll": [
+7.88542,
+46.51854
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska gospoda w dzikiej, górnej części doliny, otoczona wodospadami i lodowcowymi ścianami.",
+"snap": 13,
+"szlak": true,
+"wys": 1791,
+"gora": -6,
+"kier": 0.53,
+"zasieg": 3.0,
+"las500": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+43,
+"Berghotel Obersteinberg"
+],
+"kolejka": [
+3219,
+"?"
+],
+"droga": 3216,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"Stechelberg Hotel",
+[
+7.90236,
+46.54552
+],
+"stop"
+],
+"km": 11.1,
+"up": 915,
+"max": 1788,
+"h": 4.7,
+"znak": 0.985,
+"asfalt": 0.041,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.968,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.7,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Tschingelhorn"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 11,
+"n": "Tanzbödeli",
+"key": "Tanzbödeli",
+"ll": [
+7.88788,
+46.52705
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąski trawiasty grzbiet nad doliną, widokowe miejsce wymagające pewnego kroku.",
+"snap": 0,
+"szlak": true,
+"wys": 2088,
+"gora": 272,
+"kier": 0.94,
+"zasieg": 5.6,
+"las500": {
+"las": 0.12,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2260,
+"?"
+],
+"droga": 2279,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Stechelberg Hotel",
+[
+7.90236,
+46.54552
+],
+"stop"
+],
+"km": 11.8,
+"up": 1376,
+"max": 2087,
+"h": 5.9,
+"znak": 0.985,
+"asfalt": 0.049,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.392,
+"widocz": 1,
+"przep45": 523,
+"przep_max": 54,
+"las": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [
+"?",
+"Sefinenfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-lauterbrunnen",
+"i": 12,
+"n": "Oberhornsee",
+"key": "Oberhornsee",
+"ll": [
+7.87322,
+46.50359
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokie jezioro na końcu doliny Lauterbrunnen.",
+"snap": 34,
+"szlak": true,
+"wys": 2063,
+"gora": -16,
+"kier": 0.31,
+"zasieg": 3.3,
+"las500": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.02,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5057,
+"?"
+],
+"droga": 5104,
+"txt": {
+"woda": 1
+},
+"start": [
+"Stechelberg Hotel",
+[
+7.90236,
+46.54552
+],
+"stop"
+],
+"km": 15.5,
+"up": 1170,
+"max": 2060,
+"h": 6.3,
+"znak": 0.989,
+"asfalt": 0.029,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.751,
+"widocz": null,
+"przep45": 20,
+"przep_max": 38,
+"las": {
+"las": 0.54,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [
+"Talbachfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-kandersteg",
+"i": 0,
+"n": "Blüemlisalphütte",
+"key": "Blüemlisalphütte",
+"ll": [
+7.77164,
+46.51016
+],
+"d": "trudna",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome podejście z Oeschinensee do schroniska pod lodowcem Blüemlisalp, na ok. 2800 m. Wymaga wcześniejszego startu i kondycji.",
+"snap": 6,
+"szlak": true,
+"wys": 2815,
+"gora": 135,
+"kier": 0.64,
+"zasieg": 7.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.42,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Blüemlisalphütte"
+],
+"kolejka": [
+7123,
+"Skyline View Platform"
+],
+"droga": 4094,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Griesalp",
+[
+7.76166,
+46.54745
+],
+"stop"
+],
+"km": 12.3,
+"up": 1396,
+"max": 2816,
+"h": 6.3,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.11,
+"skala": 0.42,
+"lod": 0.02,
+"trawa": 0.46
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Blüemlisalphütte"
+],
+"q": "Q887175",
+"jez": 1,
+"wysw": 1179,
+"zdj": 27
+},
+{
+"hub": "h-lotschental",
+"i": 0,
+"n": "Fafleralp – Gletscherstafel",
+"key": "Fafleralp – Gletscherstafel",
+"ll": [
+7.86399,
+46.43538
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Fafleralp",
+"Gletscherstafel"
+],
+"opis": "Dolina z widokiem na lodowiec Langgletscher, w mało uczęszczanym Lötschental. Wioski z drewnianymi domami zachowały lokalne tradycje.",
+"snap": 45,
+"szlak": true,
+"wys": 1785,
+"gora": -118,
+"kier": 0.58,
+"zasieg": 4.3,
+"las500": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8190,
+"Gandegg"
+],
+"droga": 12499,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 1.8,
+"up": 35,
+"max": 1806,
+"h": 0.5,
+"znak": 0.933,
+"asfalt": 0.607,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.86,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-lotschental",
+"i": 1,
+"n": "Lötschentaler Höhenweg",
+"key": "Lötschentaler Höhenweg",
+"ll": [
+7.86074,
+46.43511
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska wędrówka z widokami na Bietschhorn i dolinę. Wymaga całego dnia.",
+"snap": 2,
+"szlak": true,
+"wys": 1771,
+"gora": -116,
+"kier": 0.44,
+"zasieg": 3.7,
+"las500": {
+"las": 0.54,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7939,
+"Gandegg"
+],
+"droga": 12588,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 0.4,
+"up": 0,
+"max": 1771,
+"h": 0.1,
+"znak": 0.674,
+"asfalt": 0.26,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.473,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-lotschental",
+"i": 3,
+"n": "Fafleralp",
+"key": "Fafleralp",
+"ll": [
+7.85456,
+46.43488
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Koniec drogi w dolinie Lötschental, wśród modrzewi i potoków, baza wycieczek pod lodowiec.",
+"snap": 27,
+"szlak": true,
+"wys": 1797,
+"gora": -88,
+"kier": 0.5,
+"zasieg": 3.7,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7466,
+"Gandegg"
+],
+"droga": 12738,
+"txt": {
+"woda": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 1.5,
+"up": 35,
+"max": 1806,
+"h": 0.4,
+"znak": 0.918,
+"asfalt": 0.744,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.828,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.15,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-lotschental",
+"i": 4,
+"n": "Gletscherstafel",
+"key": "Gletscherstafel",
+"ll": [
+7.86399,
+46.43538
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Cel wędrówki w głębi doliny, pod jęzorem lodowca Lang.",
+"snap": 45,
+"szlak": true,
+"wys": 1785,
+"gora": -118,
+"kier": 0.58,
+"zasieg": 4.3,
+"las500": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8190,
+"Gandegg"
+],
+"droga": 12499,
+"txt": {},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1776,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+}
+]
+}
