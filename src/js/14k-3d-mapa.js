@@ -484,6 +484,15 @@ function m3mSeen(f) {
     px = (40075016 * Math.cos((ll[1] * Math.PI) / 180)) / (512 * 2 ** ML.getZoom());
   return rnM([g.lng, g.lat], ll) < Math.max(150, 25 * px);
 }
+/* stuknięte kropki: najpierw widoczne; gdy takich nie ma, także przygaszona „za górą”, jeśli palec trafił prosto w nią */
+function m3mPick(F, p) {
+  const seen = F.filter(m3mSeen);
+  if (seen.length) return seen;
+  return F.filter(f => {
+    const q = ML.project(f.geometry.coordinates);
+    return Math.hypot(q.x - p.x, q.y - p.y) <= 16;
+  });
+}
 /* znacznik na głównej mapie: w 3D nie czyta z karty graficznej, czy zasłania go góra (jak m3Calm) */
 function m3mMark(m) {
   if (m3m.flag) m._updateOpacity = () => {};

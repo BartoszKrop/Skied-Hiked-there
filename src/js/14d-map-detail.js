@@ -899,13 +899,16 @@ function hkData() {
 }
 function hkTap(p) {
   if (!ML.getLayer("hk-p")) return false;
-  const f = ML.queryRenderedFeatures(
-    [
-      [p.x - 22, p.y - 22],
-      [p.x + 22, p.y + 22]
-    ],
-    { layers: ["hk-p"] }
-  ).filter(m3mSeen);
+  const f = m3mPick(
+    ML.queryRenderedFeatures(
+      [
+        [p.x - 22, p.y - 22],
+        [p.x + 22, p.y + 22]
+      ],
+      { layers: ["hk-p"] }
+    ),
+    p
+  );
   if (!f.length) {
     /* stuknięcie w linię szlaku otwiera tę samą podstronę */
     const l = ML.queryRenderedFeatures(

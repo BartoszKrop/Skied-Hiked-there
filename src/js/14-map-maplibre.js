@@ -608,13 +608,16 @@ async function mlStart() {
   ML.on("click", e => {
     if (trTap(e.point, e.lngLat) || psTap(e.point, e.lngLat) || hkTap(e.point) || tnTap(e.point, e.lngLat)) return;
     const p = e.point,
-      f = ML.queryRenderedFeatures(
-        [
-          [p.x - 22, p.y - 22],
-          [p.x + 22, p.y + 22]
-        ],
-        { layers: ["sn-p", "pm-p", "pu-p"].filter(l => ML.getLayer(l)) }
-      ).filter(m3mSeen);
+      f = m3mPick(
+        ML.queryRenderedFeatures(
+          [
+            [p.x - 22, p.y - 22],
+            [p.x + 22, p.y + 22]
+          ],
+          { layers: ["sn-p", "pm-p", "pu-p"].filter(l => ML.getLayer(l)) }
+        ),
+        p
+      );
     if (!f.length) {
       if (!lfTap(ML, p, e.lngLat)) emptyMapTap();
       return;
