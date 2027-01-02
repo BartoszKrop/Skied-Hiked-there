@@ -1,0 +1,86 @@
+{
+"region": "h-ca-niagara",
+"box": [
+43.08177,
+-79.16409,
+43.241769999999995,
+-78.92408999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-niagara",
+"i": 0,
+"n": "Niagara Gorge Trail",
+"key": "Niagara Gorge Trail",
+"ll": [
+-79.04409,
+43.16177
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak w wąwozie rzeki Niagara pod wodospadami. Kamienie i wirujące wody.",
+"snap": 10,
+"szlak": false,
+"wys": 118,
+"gora": -15,
+"kier": 0.31,
+"zasieg": 4.7,
+"las500": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": [
+42,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+4729,
+"?"
+],
+"droga": 147,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-79.07127,
+43.09128
+],
+"park"
+],
+"km": 26.3,
+"up": 258,
+"max": 188,
+"h": 6.3,
+"znak": 0.0,
+"asfalt": 0.935,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 123,
+"przep_max": 34,
+"las": {
+"las": 0.03,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"?",
+"Forebay Canal"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
