@@ -1682,6 +1682,8 @@ body.wide .tpc#tpc{height:260px}
 #sheet.tolow,#sheetbg.tolow{pointer-events:none}#lowc.bye{pointer-events:none;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .2s}#lowc.in{animation:lowin .24s cubic-bezier(.2,.8,.2,1)}@keyframes lowin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#lowc.in,.selp{animation:none}}
 body.lowopen .legend{opacity:0;pointer-events:none}body.lowopen #fabw{display:none!important}
+/* legenda bez rozmycia tła: Safari na iPhonie po powrocie z opacity 0 rysowało sam rozmyty pasek bez napisów */
+#mapwrap .legend:not(.sn){-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(var(--pn),.8)}
 .lwh{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:92px;padding:20px 0 0;border:0;background:none;color:var(--text);text-align:left;font:500 var(--t15)/1.35 var(--fb);cursor:pointer}
 .lwg{position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
 .lwo{flex:none;width:72px}.lwt{flex:1;min-width:0}.lwv{flex:none;width:22px;height:22px;color:var(--mute)}
