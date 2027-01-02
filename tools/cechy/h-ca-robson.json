@@ -1,0 +1,50 @@
+{
+"region": "h-ca-robson",
+"box": [
+52.987570000000005,
+-119.32047,
+53.14757,
+-119.08046999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-robson",
+"i": 0,
+"n": "Berg Lake Trail",
+"key": "Berg Lake Trail",
+"ll": [
+-119.20047,
+53.06757
+],
+"d": "średnia",
+"t": "1–3 dni",
+"ct": "g",
+"rt": null,
+"opis": "Ok. 42 km tam i z powrotem do turkusowego Berg Lake pod Mount Robson, przez Kinney Lake i wodospady. Potrzebne rezerwacje na nocleg.",
+"snap": 7,
+"szlak": true,
+"wys": 935,
+"gora": -163,
+"kier": 0.33,
+"zasieg": 4.1,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 2
+}
+]
+}
