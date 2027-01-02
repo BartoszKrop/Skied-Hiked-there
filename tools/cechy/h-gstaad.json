@@ -1,0 +1,883 @@
+{
+"region": "h-gstaad",
+"box": [
+46.30895,
+7.09735,
+46.491659999999996,
+7.64843
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-kandersteg",
+"i": 3,
+"n": "Bunderchrinde",
+"key": "Bunderchrinde",
+"ll": [
+7.626,
+46.48236
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Adelboden a Kandersteg, trasa przez pastwiska i skały. Dobra dla tych, którzy chcą zobaczyć mniej oczywiste zakątki Oberlandu.",
+"snap": 1,
+"szlak": true,
+"wys": 2365,
+"gora": 127,
+"kier": 0.5,
+"zasieg": 6.4,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.06,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5055,
+"Oey"
+],
+"droga": 2101,
+"txt": {},
+"start": [
+"?",
+[
+7.60086,
+46.49061
+],
+"park"
+],
+"km": 5.5,
+"up": 611,
+"max": 2365,
+"h": 2.8,
+"znak": 0.986,
+"asfalt": 0.014,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.02,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1005355",
+"jez": 3,
+"wysw": 758,
+"zdj": 6
+},
+{
+"hub": "h-kandersteg",
+"i": 4,
+"n": "Sunnbüel – Gemmipass",
+"key": "Sunnbüel – Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Sunnbüel",
+"Gemmipass"
+],
+"opis": "Trasa po zboczach z widokiem na Valais i czterotysięczniki, kończy się na przełęczy Gemmi nad Leukerbad. Prowadzi między dwoma kantonami.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1
+},
+"brak": "punkty trasy",
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-kandersteg",
+"i": 6,
+"n": "Gemmipass",
+"key": "Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Oberlandem Berneńskim a Valais, stary szlak handlowy zakończony urwiskiem nad Leukerbad.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 7.3,
+"up": 1332,
+"max": 2263,
+"h": 4.4,
+"znak": 0.987,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2039,
+"przep_max": 52,
+"las": {
+"las": 0.19,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-gstaad",
+"i": 0,
+"n": "Lauenensee",
+"key": "Lauenensee",
+"ll": [
+7.33235,
+46.39512
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spokojne jezioro nad Gstaad, otoczone lasem. Krótka, łatwa pętla.",
+"snap": 164,
+"szlak": false,
+"wys": 1377,
+"gora": -84,
+"kier": 0.36,
+"zasieg": 2.5,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": [
+112,
+"Lauenensee",
+14.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1289,
+"?"
+],
+"droga": 683,
+"txt": {
+"las": 1,
+"woda": 1,
+"cisza": 1,
+"petla": 1
+},
+"start": [
+"Lauenensee",
+[
+7.34118,
+46.3938
+],
+"stop"
+],
+"km": 1.4,
+"up": 0,
+"max": 1389,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.441,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.53,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.47
+},
+"wody_po": [
+"Lauenensee",
+"kleiner Lauenensee"
+],
+"schr_po": [],
+"q": "Q487809",
+"jez": 8,
+"wysw": 5836,
+"zdj": 19
+},
+{
+"hub": "h-gstaad",
+"i": 1,
+"n": "Wildstrubel – Iffigenalp",
+"key": "Wildstrubel – Iffigenalp",
+"ll": [
+7.44115,
+46.39945
+],
+"d": "trudna",
+"t": "7–9 h",
+"ct": "g",
+"rt": [
+"Iffigenalp",
+"Wildstrubel"
+],
+"opis": "Wysokogórska trasa z lodowcowymi widokami nad Lenk. Wymaga całego dnia i dobrej pogody.",
+"snap": 15,
+"szlak": true,
+"wys": 1605,
+"gora": -147,
+"kier": 0.06,
+"zasieg": 1.4,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Iffigenalp"
+],
+"kolejka": [
+3946,
+"Leiterli"
+],
+"droga": 55,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Iffigenalp",
+[
+7.4412,
+46.40011
+],
+"stop"
+],
+"km": 20.9,
+"up": 1788,
+"max": 3201,
+"h": 7.6,
+"znak": 0.586,
+"asfalt": 0.006,
+"ubz_m": 84,
+"sac": 4,
+"sac_znane": 0.99,
+"widocz": 6,
+"przep45": 1779,
+"przep_max": 54,
+"las": {
+"las": 0.24,
+"skala": 0.43,
+"lod": 0.16,
+"trawa": 0.33
+},
+"wody_po": [
+"?",
+"Flueseeli",
+"Rawilseeli",
+"Simmenfälle"
+],
+"schr_po": [
+"Blattlihütte",
+"Iffigenalp",
+"Wildstrubelhütte"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-gstaad",
+"i": 2,
+"n": "Iffigfall",
+"key": "Iffigfall",
+"ll": [
+7.44314,
+46.41166
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wodospad nad Lenk, dojście od Iffigenalp. Krótki spacer przez las i łąki.",
+"snap": 36,
+"szlak": true,
+"wys": 1415,
+"gora": -114,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Iffigfall"
+],
+"schronisko": null,
+"kolejka": [
+3116,
+"?"
+],
+"droga": 50,
+"txt": {
+"las": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Ritzdole",
+[
+7.44488,
+46.41032
+],
+"stop"
+],
+"km": 0.4,
+"up": 44,
+"max": 1484,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Iffigfall"
+],
+"schr_po": [],
+"q": "Q1409718",
+"jez": 2,
+"wysw": 902,
+"zdj": 8
+},
+{
+"hub": "h-gstaad",
+"i": 3,
+"n": "Iffigenalp",
+"key": "Iffigenalp",
+"ll": [
+7.44147,
+46.39983
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoka hala w górnej dolinie za Lenk, z górską gospodą i wodospadami.",
+"snap": 20,
+"szlak": true,
+"wys": 1603,
+"gora": -141,
+"kier": 0.06,
+"zasieg": 1.4,
+"las500": {
+"las": 0.63,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+48,
+"Iffigenalp"
+],
+"kolejka": [
+3931,
+"Leiterli"
+],
+"droga": 20,
+"txt": {
+"woda": 1
+},
+"start": [
+"Iffigenalp",
+[
+7.4412,
+46.40011
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 1606,
+"h": 0.0,
+"znak": 0.489,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [
+"Iffigenalp"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-gstaad",
+"i": 4,
+"n": "Wildstrubel",
+"key": "Wildstrubel",
+"ll": [
+7.52843,
+46.40051
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Lodowcowy trzytysięcznik nad Lenk. Długa wyprawa dla doświadczonych, ze sprzętem i najlepiej z przewodnikiem.",
+"snap": 0,
+"szlak": false,
+"wys": 3207,
+"gora": 238,
+"kier": 0.89,
+"zasieg": 13.5,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.49,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4534,
+"Plaine-Morte"
+],
+"droga": 4869,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+7.47648,
+46.42632
+],
+"park"
+],
+"km": 16.9,
+"up": 2081,
+"max": 3204,
+"h": 9.1,
+"znak": 0.622,
+"asfalt": 0.011,
+"ubz_m": 42,
+"sac": 3,
+"sac_znane": 0.975,
+"widocz": null,
+"przep45": 630,
+"przep_max": 53,
+"las": {
+"las": 0.45,
+"skala": 0.3,
+"lod": 0.01,
+"trawa": 0.24
+},
+"wody_po": [
+"?",
+"Flueseeli",
+"Simmenfälle"
+],
+"schr_po": [],
+"q": "Q15286",
+"jez": 19,
+"wysw": 9049,
+"zdj": 44
+},
+{
+"hub": "h-gstaad",
+"i": 5,
+"n": "Arnensee",
+"key": "Arnensee",
+"ll": [
+7.21735,
+46.38895
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spokojne jezioro nad Feutersoey.",
+"snap": 236,
+"szlak": false,
+"wys": 1546,
+"gora": -126,
+"kier": 0.14,
+"zasieg": 1.6,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+213,
+"Arnensee",
+91.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2770,
+"?"
+],
+"droga": 616,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+7.21963,
+46.39529
+],
+"park"
+],
+"km": 1.5,
+"up": 49,
+"max": 1596,
+"h": 0.4,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 102,
+"przep_max": 58,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"Arnensee"
+],
+"schr_po": [],
+"q": "Q390449",
+"jez": 9,
+"wysw": 8003,
+"zdj": 1
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 0,
+"n": "Gemmipass – Daubensee",
+"key": "Gemmipass – Daubensee",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": [
+"Gemmipass",
+"Daubensee"
+],
+"opis": "Spacer po płaskowyżu z jeziorem Daubensee, z widokiem na Alpy Walijskie.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 12.2,
+"up": 1487,
+"max": 2289,
+"h": 5.2,
+"znak": 0.996,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 4768,
+"przep_max": 52,
+"las": {
+"las": 0.13,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Daubensee"
+],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 2,
+"n": "Gemmipass",
+"key": "Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Przełęcz nad Leukerbad z kolejką i panoramą czterotysięczników Valais.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 7.3,
+"up": 1332,
+"max": 2263,
+"h": 4.4,
+"znak": 0.987,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2039,
+"przep_max": 52,
+"las": {
+"las": 0.19,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 3,
+"n": "Daubensee",
+"key": "Daubensee",
+"ll": [
+7.61919,
+46.41163
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Górskie jezioro za przełęczą Gemmi, z łatwą ścieżką wzdłuż brzegu.",
+"snap": 184,
+"szlak": false,
+"wys": 2200,
+"gora": -103,
+"kier": 0.14,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+138,
+"Daubensee",
+128.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1075,
+"Daubensee"
+],
+"droga": 2772,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 12.1,
+"up": 1474,
+"max": 2289,
+"h": 5.5,
+"znak": 0.992,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2378,
+"przep_max": 52,
+"las": {
+"las": 0.13,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Daubensee"
+],
+"schr_po": [],
+"q": "Q672064",
+"jez": 10,
+"wysw": 3643,
+"zdj": 10
+}
+]
+}
