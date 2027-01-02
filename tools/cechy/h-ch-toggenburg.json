@@ -1,0 +1,1681 @@
+{
+"region": "h-ch-toggenburg",
+"box": [
+47.073640000000005,
+8.965290000000001,
+47.3384,
+9.43277
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-alpstein",
+"i": 2,
+"n": "Seealpsee i Ebenalp",
+"key": "Seealpsee i Ebenalp",
+"ll": [
+9.41099,
+47.28421
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Seealpsee",
+"Ebenalp"
+],
+"opis": "Jezioro Seealpsee w głębi doliny i jaskinia Wildkirchli, w której dawniej mieszkali pustelnicy. Całość da się zrobić z kolejką na Ebenalp.",
+"snap": 23,
+"szlak": true,
+"wys": 1591,
+"gora": 265,
+"kier": 0.67,
+"zasieg": 8.4,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+115,
+"Berggasthaus Ebenalp"
+],
+"kolejka": [
+65,
+"Ebenalp"
+],
+"droga": 1120,
+"txt": {
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 10.9,
+"up": 851,
+"max": 1587,
+"h": 3.8,
+"znak": 0.985,
+"asfalt": 0.295,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.822,
+"widocz": 1,
+"przep45": 1689,
+"przep_max": 57,
+"las": {
+"las": 0.59,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [
+"Seealpsee"
+],
+"schr_po": [
+"Berggasthaus Aescher-Wildkirchli",
+"Berggasthaus Ebenalp"
+],
+"q": "Q487183",
+"jez": 11,
+"wysw": 7695,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 3,
+"n": "Säntis (2502 m)",
+"key": "Säntis (2502 m)",
+"ll": [
+9.34324,
+47.24944
+],
+"d": "średnia",
+"t": "wjazd lub 6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Alpsteinu, widać z niego sześć krajów w pogodny dzień. Można wjechać kolejką albo wejść pieszo ze Schwägalp.",
+"snap": 34,
+"szlak": true,
+"wys": 2502,
+"gora": 296,
+"kier": 0.97,
+"zasieg": 16.3,
+"las500": {
+"las": 0.0,
+"skala": 0.68,
+"lod": 0.08,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+81,
+"Berggasthaus Alter Säntis"
+],
+"kolejka": [
+89,
+"Säntis"
+],
+"droga": 1853,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.31959,
+47.25604
+],
+"park"
+],
+"km": 9.3,
+"up": 1158,
+"max": 2429,
+"h": 4.9,
+"znak": 0.969,
+"asfalt": 0.009,
+"ubz_m": 213,
+"sac": 3,
+"sac_znane": 0.989,
+"widocz": 3,
+"przep45": 992,
+"przep_max": 57,
+"las": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Alter Säntis",
+"Berggasthaus Tierwies"
+],
+"q": "Q15224",
+"jez": 29,
+"wysw": 75429,
+"zdj": 187
+},
+{
+"hub": "h-alpstein",
+"i": 5,
+"n": "Hundstein – Meglisalp",
+"key": "Hundstein – Meglisalp",
+"ll": [
+9.38577,
+47.25585
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Hundstein",
+"Meglisalp"
+],
+"opis": "Szlak do Meglisalp, wsi bez dróg, z kościółkiem i schroniskiem w sercu Alpsteinu. Przechodzisz przez wysokie przełęcze.",
+"snap": 9,
+"szlak": true,
+"wys": 1520,
+"gora": -86,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": [
+343,
+"?"
+],
+"schronisko": [
+28,
+"Meglisalp"
+],
+"kolejka": [
+202,
+"Transportbahn Meglisalp"
+],
+"droga": 4297,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 16.0,
+"up": 1597,
+"max": 2084,
+"h": 6.2,
+"znak": 0.986,
+"asfalt": 0.111,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 2280,
+"przep_max": 53,
+"las": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [
+"?",
+"Seealpsee"
+],
+"schr_po": [
+"Meglisalp"
+],
+"q": "Q56599848",
+"jez": 1,
+"wysw": 207,
+"zdj": 7
+},
+{
+"hub": "h-alpstein",
+"i": 6,
+"n": "Lisengrat (Säntis – Altmann)",
+"key": "Lisengrat (Säntis – Altmann)",
+"ll": [
+9.35356,
+47.24434
+],
+"d": "trudna",
+"t": "ok. 7 h",
+"ct": "g",
+"rt": [
+"Säntis (2502 m)",
+"Altmann"
+],
+"opis": "Grań między Säntisem i Altmannem, jedna z najpiękniejszych tras Alpsteinu. Z odcinkami zabezpieczonymi i dużą ekspozycją.",
+"snap": 8,
+"szlak": true,
+"wys": 2196,
+"gora": 145,
+"kier": 0.36,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.48,
+"lod": 0.02,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+828,
+"?"
+],
+"droga": 2810,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+9.31959,
+47.25604
+],
+"park"
+],
+"km": 13.7,
+"up": 1564,
+"max": 2429,
+"h": 5.7,
+"znak": 0.964,
+"asfalt": 0.013,
+"ubz_m": 1494,
+"sac": 4,
+"sac_znane": 0.978,
+"widocz": 4,
+"przep45": 1750,
+"przep_max": 54,
+"las": {
+"las": 0.04,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.79
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Alter Säntis",
+"Berggasthaus Rotsteinpass",
+"Berggasthaus Tierwies"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 12,
+"n": "Fälensee",
+"key": "Fälensee",
+"ll": [
+9.42554,
+47.25433
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długie górskie jezioro pod stromymi ścianami, z gospodą na brzegu.",
+"snap": 66,
+"szlak": false,
+"wys": 1502,
+"gora": -46,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": [
+140,
+"Fählensee",
+45.5
+],
+"wodospad": null,
+"schronisko": [
+2,
+"Clubheim Fälensee"
+],
+"kolejka": [
+2306,
+"Kleinhütten Transportbahn"
+],
+"droga": 3223,
+"txt": {
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 11.0,
+"up": 1391,
+"max": 1738,
+"h": 4.9,
+"znak": 0.984,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 15,
+"przep_max": 42,
+"las": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [
+"?",
+"Fählensee"
+],
+"schr_po": [
+"Clubheim Fälensee"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 13,
+"n": "Seealpsee",
+"key": "Seealpsee",
+"ll": [
+9.40077,
+47.26827
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jedno z najpiękniejszych jezior Alpstein, z odbiciem skalnych szczytów w wodzie.",
+"snap": 123,
+"szlak": false,
+"wys": 1144,
+"gora": -253,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": [
+110,
+"Seealpsee",
+31.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1086,
+"?"
+],
+"droga": 2529,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 7.0,
+"up": 331,
+"max": 1163,
+"h": 2.2,
+"znak": 0.967,
+"asfalt": 0.506,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.85,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"wody_po": [
+"Seealpsee"
+],
+"schr_po": [],
+"q": "Q870267",
+"jez": 10,
+"wysw": 33860,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 14,
+"n": "Ebenalp",
+"key": "Ebenalp",
+"ll": [
+9.41099,
+47.28421
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy grzbiet z kolejką z Wasserauen, punkt wyjścia do Äscher i na Schäfler.",
+"snap": 23,
+"szlak": true,
+"wys": 1591,
+"gora": 265,
+"kier": 0.67,
+"zasieg": 8.4,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+115,
+"Berggasthaus Ebenalp"
+],
+"kolejka": [
+65,
+"Ebenalp"
+],
+"droga": 1120,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Lehmen/Triebern",
+[
+9.3932,
+47.29342
+],
+"stop"
+],
+"km": 7.2,
+"up": 621,
+"max": 1589,
+"h": 3.1,
+"znak": 0.988,
+"asfalt": 0.277,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.754,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.76,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q487183",
+"jez": 11,
+"wysw": 7695,
+"zdj": 130
+},
+{
+"hub": "h-alpstein",
+"i": 15,
+"n": "Schäfler",
+"key": "Schäfler",
+"ll": [
+9.39034,
+47.276
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ostry grzbiet ze schroniskiem i słynnym widokiem na skalne pasma Alpstein i Säntis.",
+"snap": 18,
+"szlak": true,
+"wys": 1875,
+"gora": 337,
+"kier": 0.72,
+"zasieg": 9.6,
+"las500": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+72,
+"Schäfler"
+],
+"kolejka": [
+78,
+"?"
+],
+"droga": 2802,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Lehmen/Triebern",
+[
+9.3932,
+47.29342
+],
+"stop"
+],
+"km": 11.1,
+"up": 923,
+"max": 1886,
+"h": 4.7,
+"znak": 0.979,
+"asfalt": 0.127,
+"ubz_m": 22,
+"sac": 2,
+"sac_znane": 0.701,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.44,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.56
+},
+"wody_po": [],
+"schr_po": [
+"Schäfler"
+],
+"q": "Q1625268",
+"jez": 5,
+"wysw": 3561,
+"zdj": 5
+},
+{
+"hub": "h-alpstein",
+"i": 17,
+"n": "Hundstein",
+"key": "Hundstein",
+"ll": [
+9.40202,
+47.25251
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko i skalisty szczyt w środkowym paśmie Alpstein, z dala od największych tłumów.",
+"snap": 6,
+"szlak": true,
+"wys": 2009,
+"gora": 256,
+"kier": 0.36,
+"zasieg": 5.0,
+"las500": {
+"las": 0.03,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1343,
+"Transportbahn Meglisalp"
+],
+"droga": 3866,
+"txt": {
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 14.3,
+"up": 1566,
+"max": 2084,
+"h": 6.5,
+"znak": 0.988,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 686,
+"przep_max": 52,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q1637690",
+"jez": 9,
+"wysw": 932,
+"zdj": 2
+},
+{
+"hub": "h-alpstein",
+"i": 18,
+"n": "Meglisalp",
+"key": "Meglisalp",
+"ll": [
+9.38577,
+47.25585
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska osada z gospodą i kaplicą w sercu Alpstein, pod Säntisem.",
+"snap": 9,
+"szlak": true,
+"wys": 1520,
+"gora": -86,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": [
+343,
+"?"
+],
+"schronisko": [
+28,
+"Meglisalp"
+],
+"kolejka": [
+202,
+"Transportbahn Meglisalp"
+],
+"droga": 4297,
+"txt": {},
+"start": [
+"?",
+[
+9.42699,
+47.28426
+],
+"park"
+],
+"km": 11.6,
+"up": 891,
+"max": 1520,
+"h": 4.4,
+"znak": 0.98,
+"asfalt": 0.303,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 1155,
+"przep_max": 58,
+"las": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.6
+},
+"wody_po": [
+"?",
+"Seealpsee"
+],
+"schr_po": [
+"Meglisalp"
+],
+"q": "Q56599848",
+"jez": 1,
+"wysw": 207,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 20,
+"n": "Altmann",
+"key": "Altmann",
+"ll": [
+9.37157,
+47.23954
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Drugi co do wysokości szczyt Alpstein. Skalne podejście wymaga doświadczenia i braku lęku wysokości.",
+"snap": 93,
+"szlak": false,
+"wys": 2326,
+"gora": 281,
+"kier": 0.69,
+"zasieg": 11.3,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+599,
+"Rotsteinpass"
+],
+"droga": 3263,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.35146,
+47.2051
+],
+"park"
+],
+"km": 12.1,
+"up": 1475,
+"max": 2347,
+"h": 6.1,
+"znak": 0.973,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.98,
+"widocz": 2,
+"przep45": 56,
+"przep_max": 41,
+"las": {
+"las": 0.12,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16672",
+"jez": 15,
+"wysw": 4376,
+"zdj": 0
+},
+{
+"hub": "h-alpstein",
+"i": 25,
+"n": "Schwägalp",
+"key": "Schwägalp",
+"ll": [
+9.31925,
+47.25613
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz u stóp Säntisu i dolna stacja kolejki na szczyt.",
+"snap": 16,
+"szlak": true,
+"wys": 1356,
+"gora": -56,
+"kier": 0.28,
+"zasieg": 2.6,
+"las500": {
+"las": 0.23,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+131,
+"Säntis-Schwebebahn"
+],
+"droga": 23,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.31961,
+47.25658
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 1360,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 64
+},
+{
+"hub": "h-pizol",
+"i": 1,
+"n": "Chäserrugg",
+"key": "Chäserrugg",
+"ll": [
+9.31277,
+47.15481
+],
+"d": "łatwa",
+"t": "wjazd lub 3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Churfirsten z widokiem na Walensee i Alpy. Wjazd kolejką z Unterwasser lub wejście pieszo.",
+"snap": 6,
+"szlak": true,
+"wys": 2249,
+"gora": 222,
+"kier": 0.78,
+"zasieg": 11.0,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+37,
+"Chäserugg (Ruggschopf)"
+],
+"droga": 2195,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.4,
+"up": 918,
+"max": 2249,
+"h": 4.8,
+"znak": 0.984,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.859,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q352243",
+"jez": 12,
+"wysw": 8417,
+"zdj": 95
+},
+{
+"hub": "h-pizol",
+"i": 2,
+"n": "Wildhaus – Gamserrugg",
+"key": "Wildhaus – Gamserrugg",
+"ll": [
+9.33336,
+47.15823
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Gamserrugg"
+],
+"opis": "Szczyt nad Toggenburgiem, z widokiem na Säntis. Dobra jednodniowa wycieczka.",
+"snap": 223,
+"szlak": false,
+"wys": 2073,
+"gora": 159,
+"kier": 0.61,
+"zasieg": 7.2,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+366,
+"Gamserrugg"
+],
+"droga": 3328,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+9.37624,
+47.16277
+],
+"park"
+],
+"km": 10.4,
+"up": 736,
+"max": 1990,
+"h": 3.5,
+"znak": 0.993,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.1,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15056252",
+"jez": 5,
+"wysw": 997,
+"zdj": 3
+},
+{
+"hub": "h-pizol",
+"i": 5,
+"n": "Gamserrugg",
+"key": "Gamserrugg",
+"ll": [
+9.33336,
+47.15823
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z kolejką nad Walensee, z widokiem na jezioro i pasmo Churfirsten.",
+"snap": 223,
+"szlak": false,
+"wys": 2073,
+"gora": 159,
+"kier": 0.61,
+"zasieg": 7.2,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+366,
+"Gamserrugg"
+],
+"droga": 3328,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.37624,
+47.16277
+],
+"park"
+],
+"km": 10.4,
+"up": 736,
+"max": 1990,
+"h": 4.1,
+"znak": 0.993,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.1,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15056252",
+"jez": 5,
+"wysw": 997,
+"zdj": 3
+},
+{
+"hub": "h-elm",
+"i": 1,
+"n": "Mürtschenstock",
+"key": "Mürtschenstock",
+"ll": [
+9.1472,
+47.07885
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt i szlak widokowy nad Walensee. Wymaga dobrego dnia i kondycji.",
+"snap": null,
+"szlak": false,
+"wys": 2238,
+"gora": 356,
+"kier": 0.69,
+"zasieg": 9.6,
+"las500": {
+"las": 0.03,
+"skala": 0.43,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+871,
+"?"
+],
+"droga": 1893,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-flumserberg",
+"i": 1,
+"n": "Walensee",
+"key": "Walensee – ścieżka nad brzegiem",
+"ll": [
+9.21988,
+47.12554
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak wzdłuż północnego brzegu jeziora, miejscami wykuty w skale tuż nad wodą i prowadzący tunelami. Mikroklimat sprzyja winnicom i figom; bardzo ładny przy niepewnej pogodzie w górach.",
+"snap": 373,
+"szlak": false,
+"wys": 415,
+"gora": -45,
+"kier": 0.61,
+"zasieg": 5.8,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+368,
+"Walensee",
+4803.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+819,
+"?"
+],
+"droga": 1186,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+9.15505,
+47.1363
+],
+"park"
+],
+"km": 11.5,
+"up": 815,
+"max": 726,
+"h": 3.9,
+"znak": 0.947,
+"asfalt": 0.117,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 598,
+"przep_max": 53,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"?",
+"Walensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 0,
+"n": "Chäserrugg – Hinterrugg (pętla z Unterwasser)",
+"key": "Chäserrugg – Hinterrugg (pętla z Unterwasser)",
+"ll": [
+9.30525,
+47.15364
+],
+"d": "trudna",
+"t": "ok. 8 h",
+"ct": "g",
+"rt": [
+"Chäserrugg",
+"Hinterrugg"
+],
+"opis": "Ok. 17,3 km i 1420 m w górę po grzbiecie Churfirsten; Hinterrugg (2306 m) to najwyższy szczyt grupy.",
+"snap": 8,
+"szlak": true,
+"wys": 2233,
+"gora": 298,
+"kier": 0.69,
+"zasieg": 10.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+572,
+"Chäserrugg (Iltios)"
+],
+"droga": 1908,
+"txt": {},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.2,
+"up": 1001,
+"max": 2284,
+"h": 4.1,
+"znak": 0.886,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.928,
+"widocz": 1,
+"przep45": 115,
+"przep_max": 43,
+"las": {
+"las": 0.13,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q385301",
+"jez": 13,
+"wysw": 1929,
+"zdj": 0
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 4,
+"n": "Toggenburger Höhenweg",
+"key": "Toggenburger Höhenweg",
+"ll": [
+9.08529,
+47.24563
+],
+"d": "trudna",
+"t": "6 etapów",
+"ct": "g",
+"rt": null,
+"opis": "Szlak wzdłuż doliny Thur z widokiem w dół na zieloną dolinę; jeden z najpiękniejszych i najtrudniejszych szlaków regionu.",
+"snap": 7,
+"szlak": true,
+"wys": 1218,
+"gora": 40,
+"kier": 0.53,
+"zasieg": 6.7,
+"las500": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1697,
+"Himmelstörli"
+],
+"droga": 668,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.06222,
+47.24466
+],
+"park"
+],
+"km": 3.8,
+"up": 179,
+"max": 1305,
+"h": 1.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.914,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.47,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.53
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 5,
+"n": "Ofenloch",
+"key": "Ofenloch (wąwóz)",
+"ll": [
+9.26864,
+47.2584
+],
+"d": "średnia",
+"t": "szac. 4–5 h",
+"ct": "k",
+"rt": null,
+"opis": "Odludny wąwóz między Neckertal a Toggenburgiem, nazywany Wielkim Kanionem wschodniej Szwajcarii.",
+"snap": 49,
+"szlak": true,
+"wys": 1216,
+"gora": -82,
+"kier": 0.11,
+"zasieg": 1.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": [
+58,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+3704,
+"Schwägalp"
+],
+"droga": 1561,
+"txt": {},
+"start": [
+"Seebensäge",
+[
+9.25103,
+47.24586
+],
+"stop"
+],
+"km": 6.5,
+"up": 422,
+"max": 1274,
+"h": 2.2,
+"znak": 0.991,
+"asfalt": 0.084,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 25,
+"przep_max": 43,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q1669081",
+"jez": 1,
+"wysw": 1555,
+"zdj": 13
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 6,
+"n": "Chäserrugg",
+"key": "Chäserrugg",
+"ll": [
+9.31277,
+47.15481
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt Churfirsten z kolejką i restauracją, nad Walensee.",
+"snap": 6,
+"szlak": true,
+"wys": 2249,
+"gora": 222,
+"kier": 0.78,
+"zasieg": 11.0,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+37,
+"Chäserugg (Ruggschopf)"
+],
+"droga": 2195,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.4,
+"up": 918,
+"max": 2249,
+"h": 4.8,
+"znak": 0.984,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.859,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q352243",
+"jez": 12,
+"wysw": 8417,
+"zdj": 95
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 7,
+"n": "Hinterrugg",
+"key": "Hinterrugg",
+"ll": [
+9.30525,
+47.15364
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Sąsiad Chäserruggu i najwyższy z Churfirstenów, z panoramą jeziora Walensee.",
+"snap": 8,
+"szlak": true,
+"wys": 2233,
+"gora": 298,
+"kier": 0.69,
+"zasieg": 10.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+572,
+"Chäserrugg (Iltios)"
+],
+"droga": 1908,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 9.6,
+"up": 967,
+"max": 2267,
+"h": 4.5,
+"znak": 0.755,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 131,
+"przep_max": 46,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q385301",
+"jez": 13,
+"wysw": 1929,
+"zdj": 8
+},
+{
+"hub": "h-ch-schnebelhorn",
+"i": 2,
+"n": "Schnebelhorn (1292 m)",
+"key": "Schnebelhorn (1292 m)",
+"ll": [
+8.984,
+47.335
+],
+"d": "średnia",
+"t": "",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt kantonu Zurych z szeroką panoramą.",
+"snap": 387,
+"szlak": false,
+"wys": 1292,
+"gora": -85,
+"kier": 0.08,
+"zasieg": 1.1,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5576,
+"Atzmännig Schutt (Talstation)"
+],
+"droga": 1732,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+9.01637,
+47.33129
+],
+"park"
+],
+"km": 8.6,
+"up": 363,
+"max": 1179,
+"h": 2.5,
+"znak": 0.97,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.73,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+}
+]
+}
