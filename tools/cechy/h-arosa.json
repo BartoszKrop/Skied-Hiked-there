@@ -1,0 +1,1074 @@
+{
+"region": "h-arosa",
+"box": [
+46.62022,
+9.518780000000001,
+46.897909999999996,
+10.09066
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-arosa",
+"i": 0,
+"n": "Weisshorn – Arosa",
+"key": "Weisshorn – Arosa",
+"ll": [
+9.67814,
+46.77972
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Weisshorn"
+],
+"opis": "Szczyt nad Arosą, przejście grzbietem z widokiem na Alpy. Wjazd kolejką z Arosy.",
+"snap": 91,
+"szlak": false,
+"wys": 1748,
+"gora": -30,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": [
+391,
+"Obersee",
+10.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+357,
+"Arosa"
+],
+"droga": 33,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Arosa, Gada",
+[
+9.66175,
+46.77468
+],
+"stop"
+],
+"km": 8.3,
+"up": 768,
+"max": 2628,
+"h": 3.1,
+"znak": 0.978,
+"asfalt": 0.082,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.522,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.02,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 98
+},
+{
+"hub": "h-arosa",
+"i": 1,
+"n": "Schwarzhorn – Fanezmeta",
+"key": "Schwarzhorn – Fanezmeta",
+"ll": [
+9.94175,
+46.7358
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Schwarzhorn",
+"Fanezmeta"
+],
+"opis": "Widokowa wędrówka w Rätikonie, w stronę Austrii. Dużo skał i kwiatów.",
+"snap": 3,
+"szlak": true,
+"wys": 3075,
+"gora": 331,
+"kier": 1.0,
+"zasieg": 13.4,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.15,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7703,
+"Jatzhorn"
+],
+"droga": 1428,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"brak": "punkty trasy",
+"q": "Q691093",
+"jez": 15,
+"wysw": 5322,
+"zdj": 36
+},
+{
+"hub": "h-arosa",
+"i": 2,
+"n": "Strelapass",
+"key": "Strelapass",
+"ll": [
+9.79621,
+46.81293
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Davos a Arosą, z widokiem na Schiahorn. Można wrócić kolejką.",
+"snap": 0,
+"szlak": true,
+"wys": 2344,
+"gora": 20,
+"kier": 0.39,
+"zasieg": 5.8,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+43,
+"Strelapass"
+],
+"kolejka": [
+428,
+"?"
+],
+"droga": 2142,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Weissfluhjoch",
+[
+9.80582,
+46.83293
+],
+"stop"
+],
+"km": 5.8,
+"up": 381,
+"max": 2661,
+"h": 1.9,
+"znak": 0.902,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.979,
+"widocz": 1,
+"przep45": 281,
+"przep_max": 49,
+"las": {
+"las": 0.0,
+"skala": 0.75,
+"lod": 0.11,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [
+"Strelapass"
+],
+"q": "Q2355793",
+"jez": 3,
+"wysw": 1266,
+"zdj": 8
+},
+{
+"hub": "h-arosa",
+"i": 3,
+"n": "Bärentritt – Schatzalp",
+"key": "Bärentritt – Schatzalp",
+"ll": [
+9.81497,
+46.80139
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": [
+"Bärentritt",
+"Schatzalp"
+],
+"opis": "Spacer wokół Davos, do dawnego sanatorium Schatzalp, które inspirowało Czarodziejską górę Manna. Idzie się łatwo.",
+"snap": 10,
+"szlak": true,
+"wys": 1878,
+"gora": 29,
+"kier": 0.5,
+"zasieg": 5.1,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+181,
+"Schatzalp"
+],
+"droga": 585,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Davos Wiesen, Valdanna",
+[
+9.72439,
+46.7022
+],
+"stop"
+],
+"km": 17.4,
+"up": 692,
+"max": 1878,
+"h": 5.0,
+"znak": 0.613,
+"asfalt": 0.519,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.995,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.44,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-arosa",
+"i": 4,
+"n": "Schiahorn (2709 m)",
+"key": "Schiahorn (2709 m)",
+"ll": [
+9.80403,
+46.81791
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Davos z charakterystyczną barierą lawinową; z góry widać Davos i Landwasser, często też koziorożce.",
+"snap": 1,
+"szlak": true,
+"wys": 2709,
+"gora": 271,
+"kier": 0.83,
+"zasieg": 13.0,
+"las500": {
+"las": 0.02,
+"skala": 0.68,
+"lod": 0.08,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+837,
+"Hauptertäli"
+],
+"droga": 2436,
+"txt": {
+"widok": 1
+},
+"start": [
+"Weissfluhjoch",
+[
+9.80582,
+46.83293
+],
+"stop"
+],
+"km": 8.3,
+"up": 702,
+"max": 2667,
+"h": 3.0,
+"znak": 0.932,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.985,
+"widocz": 1,
+"przep45": 166,
+"przep_max": 48,
+"las": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.05,
+"trawa": 0.18
+},
+"wody_po": [],
+"schr_po": [
+"Strelapass"
+],
+"q": "Q16701",
+"jez": 9,
+"wysw": 718,
+"zdj": 0
+},
+{
+"hub": "h-arosa",
+"i": 5,
+"n": "Joriseen – Winterlücke",
+"key": "Joriseen – Winterlücke",
+"ll": [
+9.96129,
+46.76778
+],
+"d": "trudna",
+"t": "4–5 h",
+"ct": "j",
+"rt": [
+"Joriseen",
+"Winterlücke"
+],
+"opis": "Pętla ok. 11 km do wysokogórskich jezior Jöri, ok. 830 m w górę, przez przełęcz Winterlücke.",
+"snap": 2,
+"szlak": true,
+"wys": 2779,
+"gora": 96,
+"kier": 0.67,
+"zasieg": 7.3,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.34,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5626,
+"Pischa"
+],
+"droga": 1521,
+"txt": {
+"woda": 1,
+"petla": 1
+},
+"start": [
+"Wägerhus/Abzw. Jöriseen",
+[
+9.9415,
+46.76568
+],
+"stop"
+],
+"km": 10.7,
+"up": 827,
+"max": 2779,
+"h": 3.8,
+"znak": 0.984,
+"asfalt": 0.0,
+"ubz_m": 54,
+"sac": 3,
+"sac_znane": 0.984,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.0,
+"skala": 0.48,
+"lod": 0.08,
+"trawa": 0.52
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q22628003",
+"jez": 1,
+"wysw": 0,
+"zdj": 9
+},
+{
+"hub": "h-arosa",
+"i": 7,
+"n": "Weisshorn",
+"key": "Weisshorn",
+"ll": [
+9.63878,
+46.78959
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt nad Arosą, na który wjeżdża kolejka.",
+"snap": 11,
+"szlak": true,
+"wys": 2622,
+"gora": 295,
+"kier": 1.0,
+"zasieg": 10.5,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.02,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"Weisshornbahn Bergstation"
+],
+"droga": 2123,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Arosa, Gada",
+[
+9.66175,
+46.77468
+],
+"stop"
+],
+"km": 8.5,
+"up": 768,
+"max": 2628,
+"h": 3.8,
+"znak": 0.991,
+"asfalt": 0.143,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.04,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q670223",
+"jez": 16,
+"wysw": 6575,
+"zdj": 139
+},
+{
+"hub": "h-arosa",
+"i": 9,
+"n": "Schwarzhorn",
+"key": "Schwarzhorn",
+"ll": [
+9.94175,
+46.7358
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalisty szczyt koło przełęczy Flüela, popularny trzytysięcznik z rozległą panoramą.",
+"snap": 3,
+"szlak": true,
+"wys": 3075,
+"gora": 331,
+"kier": 1.0,
+"zasieg": 13.4,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.15,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7703,
+"Jatzhorn"
+],
+"droga": 1428,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"Abzw. Schwarzhorn",
+[
+9.96194,
+46.74416
+],
+"stop"
+],
+"km": 7.4,
+"up": 734,
+"max": 3078,
+"h": 3.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.44,
+"lod": 0.01,
+"trawa": 0.56
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q691093",
+"jez": 15,
+"wysw": 5322,
+"zdj": 36
+},
+{
+"hub": "h-arosa",
+"i": 11,
+"n": "Bärentritt",
+"key": "Bärentritt",
+"ll": [
+9.72469,
+46.70022
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ścieżka i gospoda wśród lasu w pobliżu Davos, łatwy spacer.",
+"snap": 1,
+"szlak": true,
+"wys": 1228,
+"gora": -159,
+"kier": 0.22,
+"zasieg": 2.6,
+"las500": {
+"las": 0.86,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": [
+22,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+6571,
+"Davos Glaris (Talst.Jatzmeder)"
+],
+"droga": 173,
+"txt": {
+"las": 1,
+"rodzina": 1
+},
+"start": [
+"Davos Wiesen, Valdanna",
+[
+9.72439,
+46.7022
+],
+"stop"
+],
+"km": 1.2,
+"up": 79,
+"max": 1292,
+"h": 0.4,
+"znak": 0.978,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.67,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-arosa",
+"i": 12,
+"n": "Schatzalp",
+"key": "Schatzalp",
+"ll": [
+9.81497,
+46.80139
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Taras nad Davos z kolejką linowo-terenową i ogrodem alpejskim.",
+"snap": 10,
+"szlak": true,
+"wys": 1878,
+"gora": 29,
+"kier": 0.5,
+"zasieg": 5.1,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+181,
+"Schatzalp"
+],
+"droga": 585,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Schatzalp",
+[
+9.8155,
+46.80126
+],
+"stop"
+],
+"km": 0.3,
+"up": 9,
+"max": 1878,
+"h": 0.1,
+"znak": 0.928,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.682,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 153
+},
+{
+"hub": "h-arosa",
+"i": 13,
+"n": "Joriseen",
+"key": "Joriseen",
+"ll": [
+9.97066,
+46.77942
+],
+"d": "trudna",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Grupa turkusowych jezior polodowcowych w wysokiej dolinie nad Klosters.",
+"snap": 70,
+"szlak": false,
+"wys": 2490,
+"gora": -33,
+"kier": 0.11,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.25,
+"lod": 0.03,
+"trawa": 0.55
+},
+"jezioro": [
+38,
+"?",
+15.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5156,
+"Pischa"
+],
+"droga": 2555,
+"txt": {
+"woda": 1
+},
+"start": [
+"Wägerhus/Abzw. Jöriseen",
+[
+9.9415,
+46.76568
+],
+"stop"
+],
+"km": 10.1,
+"up": 782,
+"max": 2720,
+"h": 3.5,
+"znak": 0.967,
+"asfalt": 0.0,
+"ubz_m": 55,
+"sac": 3,
+"sac_znane": 0.967,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.0,
+"skala": 0.29,
+"lod": 0.03,
+"trawa": 0.71
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 9
+},
+{
+"hub": "h-arosa",
+"i": 14,
+"n": "Winterlücke",
+"key": "Winterlücke",
+"ll": [
+9.96129,
+46.76778
+],
+"d": "trudna",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Wysoka przełęcz w skalnym terenie, dla wytrzymałych piechurów.",
+"snap": 2,
+"szlak": true,
+"wys": 2779,
+"gora": 96,
+"kier": 0.67,
+"zasieg": 7.3,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.34,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5626,
+"Pischa"
+],
+"droga": 1521,
+"txt": {},
+"start": [
+"Wägerhus/Abzw. Jöriseen",
+[
+9.9415,
+46.76568
+],
+"stop"
+],
+"km": 6.5,
+"up": 569,
+"max": 2777,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.55,
+"lod": 0.0,
+"trawa": 0.45
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q22628003",
+"jez": 1,
+"wysw": 0,
+"zdj": 9
+},
+{
+"hub": "h-ch-lenzerheide",
+"i": 0,
+"n": "Parpaner Rothorn (2861 m)",
+"key": "Parpaner Rothorn (2861 m)",
+"ll": [
+9.59706,
+46.74293
+],
+"d": "średnia",
+"t": "wjazd lub 3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wjazd kolejką lub marsz na szczyt nad Lenzerheide z widokiem na Alpy Retyckie. Dalej grań w stronę Weisshorn.",
+"snap": 11,
+"szlak": true,
+"wys": 2861,
+"gora": 237,
+"kier": 0.75,
+"zasieg": 11.6,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.03,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+39,
+"Rothorn"
+],
+"droga": 2835,
+"txt": {
+"widok": 1,
+"gran": 1,
+"kolej": 1
+},
+"start": [
+"Obertor/Heimberg",
+[
+9.56106,
+46.75723
+],
+"stop"
+],
+"km": 12.0,
+"up": 1290,
+"max": 2817,
+"h": 5.9,
+"znak": 1.0,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.71,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.21,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.53
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674518",
+"jez": 14,
+"wysw": 3766,
+"zdj": 8
+},
+{
+"hub": "h-ch-lenzerheide",
+"i": 1,
+"n": "Parpaner Rothorn – Weisshorn (grań)",
+"key": "Parpaner Rothorn – Weisshorn (grań)",
+"ll": [
+9.63878,
+46.78959
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Parpaner Rothorn (2861 m)",
+"Weisshorn"
+],
+"opis": "Wysokogórska ścieżka grzbietem z odcinkami zabezpieczonymi linami (m.in. Tritt). Wymaga pewnego kroku.",
+"snap": 11,
+"szlak": true,
+"wys": 2622,
+"gora": 295,
+"kier": 1.0,
+"zasieg": 10.5,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.02,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"Weisshornbahn Bergstation"
+],
+"droga": 2123,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Obertor/Heimberg",
+[
+9.56106,
+46.75723
+],
+"stop"
+],
+"km": 19.1,
+"up": 1755,
+"max": 2817,
+"h": 7.2,
+"znak": 0.988,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.588,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.06,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [],
+"schr_po": [
+"Hörnlihütte"
+],
+"q": "Q670223",
+"jez": 16,
+"wysw": 6575,
+"zdj": 139
+},
+{
+"hub": "h-ch-lenzerheide",
+"i": 3,
+"n": "Weisshorn",
+"key": "Weisshorn",
+"ll": [
+9.63878,
+46.78959
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w otoczeniu Lenzerheide z szerokim widokiem na góry Gryzonii.",
+"snap": 11,
+"szlak": true,
+"wys": 2622,
+"gora": 295,
+"kier": 1.0,
+"zasieg": 10.5,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.02,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"Weisshornbahn Bergstation"
+],
+"droga": 2123,
+"txt": {
+"widok": 1
+},
+"start": [
+"Arosa, Gada",
+[
+9.66175,
+46.77468
+],
+"stop"
+],
+"km": 8.5,
+"up": 768,
+"max": 2628,
+"h": 3.8,
+"znak": 0.991,
+"asfalt": 0.143,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.04,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q670223",
+"jez": 16,
+"wysw": 6575,
+"zdj": 139
+}
+]
+}
