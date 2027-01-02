@@ -1,0 +1,87 @@
+{
+"region": "h-jeseniky",
+"box": [
+49.98849,
+17.11378,
+50.148489999999995,
+17.35378
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-jeseniky",
+"i": 1,
+"n": "Petrovy kameny",
+"key": "Petrovy kameny",
+"ll": [
+17.23378,
+50.06849
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Formacje skalne z szerokim widokiem, popularne na krótki wypad.",
+"snap": 249,
+"szlak": false,
+"wys": 1424,
+"gora": 71,
+"kier": 0.42,
+"zasieg": 6.8,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+50,
+"?"
+],
+"droga": 389,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+17.24184,
+50.07025
+],
+"park"
+],
+"km": 2.7,
+"up": 133,
+"max": 1432,
+"h": 0.9,
+"znak": 0.933,
+"asfalt": 0.124,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.124,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.07,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [],
+"schr_po": [
+"Hotel Figura",
+"Ovčárna",
+"Veronika"
+],
+"q": "Q4049",
+"jez": 6,
+"wysw": 7118,
+"zdj": 0
+}
+]
+}
