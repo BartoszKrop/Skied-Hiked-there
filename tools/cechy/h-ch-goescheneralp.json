@@ -1,0 +1,315 @@
+{
+"region": "h-ch-goescheneralp",
+"box": [
+46.56487,
+8.33778,
+46.72641,
+8.60447
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-meiringen",
+"i": 0,
+"n": "Triftbrücke",
+"key": "Triftbrücke (most wiszący)",
+"ll": [
+8.35739,
+46.6944
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Most wiszący o długości 170 m i wysokości 100 m nad Triftsee; można podjechać kolejką Gadmen–Nessental.",
+"snap": 12,
+"szlak": true,
+"wys": 1680,
+"gora": -177,
+"kier": 0.17,
+"zasieg": 1.9,
+"las500": {
+"las": 0.02,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": [
+39,
+"Triftsee",
+39.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14267,
+"Wiggen"
+],
+"droga": 12002,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+8.38791,
+46.57713
+],
+"park"
+],
+"km": 36.9,
+"up": 2550,
+"max": 3066,
+"h": 12.4,
+"znak": 0.237,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 6,
+"sac_znane": 0.995,
+"widocz": null,
+"przep45": 1553,
+"przep_max": 52,
+"las": {
+"las": 0.0,
+"skala": 0.65,
+"lod": 0.33,
+"trawa": 0.35
+},
+"wody_po": [
+"?",
+"Triftsee"
+],
+"schr_po": [],
+"q": "Q684774",
+"jez": 10,
+"wysw": 8050,
+"zdj": 94
+},
+{
+"hub": "h-ch-andermatt",
+"i": 6,
+"n": "Teufelsbrücke",
+"key": "Teufelsbrücke",
+"ll": [
+8.59029,
+46.64736
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Słynny most nad rwącą Reuss w wąwozie Schöllenen, owiany legendą.",
+"snap": 10,
+"szlak": true,
+"wys": 1416,
+"gora": -194,
+"kier": 0.22,
+"zasieg": 1.6,
+"las500": {
+"las": 0.25,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1126,
+"Talstation Gütsch-Express"
+],
+"droga": 35,
+"txt": {},
+"start": [
+"?",
+[
+8.59037,
+46.64659
+],
+"park"
+],
+"km": 0.4,
+"up": 17,
+"max": 1428,
+"h": 0.1,
+"znak": 0.54,
+"asfalt": 0.713,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q14565076",
+"jez": 9,
+"wysw": 14294,
+"zdj": 62
+},
+{
+"hub": "h-ch-goescheneralp",
+"i": 0,
+"n": "Göscheneralpsee (pętla wokół jeziora)",
+"key": "Göscheneralpsee (pętla wokół jeziora)",
+"ll": [
+8.48447,
+46.64641
+],
+"d": "łatwa",
+"t": "szac. 2,5–3,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla wokół jeziora (8–12 km, zależnie od wariantu) pod granitowymi ścianami.",
+"snap": 396,
+"szlak": false,
+"wys": 1780,
+"gora": -115,
+"kier": 0.36,
+"zasieg": 3.0,
+"las500": {
+"las": 0.06,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+195,
+"Göscheneralpsee",
+234.6
+],
+"wodospad": [
+263,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+4005,
+"Hutzgenboden"
+],
+"droga": 1320,
+"txt": {
+"gran": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"Dammagletscher",
+[
+8.49915,
+46.64923
+],
+"stop"
+],
+"km": 3.8,
+"up": 177,
+"max": 1932,
+"h": 1.1,
+"znak": 0.593,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.988,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"wody_po": [
+"Göscheneralpsee"
+],
+"schr_po": [],
+"q": "Q43176",
+"jez": 6,
+"wysw": 5413,
+"zdj": 15
+},
+{
+"hub": "h-ch-goescheneralp",
+"i": 1,
+"n": "Dammahütte",
+"key": "Dammahütte",
+"ll": [
+8.45778,
+46.64487
+],
+"d": "średnia",
+"t": "ok. 4:15 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście ok. 11 km do schroniska SAC Dammahütte pod lodowcem Damma.",
+"snap": 6,
+"szlak": true,
+"wys": 2448,
+"gora": 248,
+"kier": 0.67,
+"zasieg": 5.2,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Dammahütte SAC"
+],
+"kolejka": [
+6043,
+"Hutzgenboden"
+],
+"droga": 3345,
+"txt": {
+"schron": 1
+},
+"start": [
+"Grundablass",
+[
+8.4979,
+46.64752
+],
+"stop"
+],
+"km": 11.1,
+"up": 747,
+"max": 2446,
+"h": 4.1,
+"znak": 0.995,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 345,
+"przep_max": 46,
+"las": {
+"las": 0.04,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.86
+},
+"wody_po": [
+"Göscheneralpsee"
+],
+"schr_po": [
+"Dammahütte SAC"
+],
+"q": "Q1158616",
+"jez": 1,
+"wysw": 604,
+"zdj": 0
+}
+]
+}
