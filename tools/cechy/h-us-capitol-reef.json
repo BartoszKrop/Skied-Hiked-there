@@ -1,0 +1,275 @@
+{
+"region": "h-us-capitol-reef",
+"box": [
+38.12954,
+-111.35677000000001,
+38.37106,
+-111.04861
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-capitol-reef",
+"i": 0,
+"n": "Hickman Bridge",
+"key": "Hickman Bridge",
+"ll": [
+-111.234,
+38.29106
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Naturalny most skalny o rozpiętości 41 m, na krótkiej i łatwej trasie od Fruita. Dobrze oznaczona ścieżka, odpowiednia dla większości osób.",
+"snap": 15,
+"szlak": false,
+"wys": 1740,
+"gora": -31,
+"kier": 0.17,
+"zasieg": 1.9,
+"las500": {
+"las": 0.03,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 246,
+"txt": {},
+"start": [
+"Hickman Bridge Trailhead",
+[
+-111.22816,
+38.28874
+],
+"park"
+],
+"km": 2.8,
+"up": 115,
+"max": 1732,
+"h": 0.8,
+"znak": 0.0,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.0,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 18
+},
+{
+"hub": "h-us-capitol-reef",
+"i": 1,
+"n": "Cassidy Arch",
+"key": "Cassidy Arch",
+"ll": [
+-111.22549,
+38.26108
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "k",
+"rt": null,
+"opis": "Stromy szlak do łuku skalnego nad kanionem. Wolno wejść na łuk.",
+"snap": 0,
+"szlak": false,
+"wys": 1817,
+"gora": 37,
+"kier": 0.25,
+"zasieg": 2.3,
+"las500": {
+"las": 0.05,
+"skala": 0.49,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": [
+39,
+"?"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 838,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+-111.22905,
+38.24826
+],
+"park"
+],
+"km": 11.1,
+"up": 323,
+"max": 1823,
+"h": 3.0,
+"znak": 0.0,
+"asfalt": 0.17,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 909,
+"przep_max": 61,
+"las": {
+"las": 0.04,
+"skala": 0.61,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 25
+},
+{
+"hub": "h-us-capitol-reef",
+"i": 2,
+"n": "Cohab Canyon",
+"key": "Cohab Canyon",
+"ll": [
+-111.23677,
+38.28432
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "k",
+"rt": null,
+"opis": "Krótki szlak przez wąski kanion z widokami. Boczne wejście do dolin.",
+"snap": 6,
+"szlak": false,
+"wys": 1736,
+"gora": -16,
+"kier": 0.06,
+"zasieg": 1.1,
+"las500": {
+"las": 0.05,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 425,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hickman Bridge Trailhead",
+[
+-111.22816,
+38.28874
+],
+"park"
+],
+"km": 2.8,
+"up": 101,
+"max": 1735,
+"h": 0.8,
+"znak": 0.0,
+"asfalt": 0.154,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.12,
+"skala": 0.19,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 50
+},
+{
+"hub": "h-us-capitol-reef",
+"i": 3,
+"n": "Capitol Gorge",
+"key": "Capitol Gorge",
+"ll": [
+-111.16861,
+38.20954
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaski spacer wąwozem, w którym skały noszą podpisy dawnych podróżników.",
+"snap": 0,
+"szlak": true,
+"wys": 1658,
+"gora": -134,
+"kier": 0.0,
+"zasieg": 0.4,
+"las500": {
+"las": 0.02,
+"skala": 0.55,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2245,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-111.19452,
+38.20849
+],
+"park"
+],
+"km": 7.5,
+"up": 116,
+"max": 1723,
+"h": 1.9,
+"znak": 0.01,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.01,
+"skala": 0.27,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
