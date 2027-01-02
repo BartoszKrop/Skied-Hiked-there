@@ -1,0 +1,229 @@
+{
+"region": "h-gran-paradiso",
+"box": [
+45.3754,
+7.18327,
+45.67408,
+7.7609
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-gran-paradiso",
+"i": 0,
+"n": "Cascate di Lillaz",
+"key": "Lillaz – Cascate",
+"ll": [
+7.3901,
+45.59408
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer do wodospadów w Lillaz, dobre na pół dnia. W okolicy jest też podejście do Valnontey.",
+"snap": 32,
+"szlak": true,
+"wys": 1612,
+"gora": -163,
+"kier": 0.17,
+"zasieg": 2.6,
+"las500": {
+"las": 0.31,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1783,
+"Bois de Sylvenoire"
+],
+"droga": 23,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+7.39067,
+45.59525
+],
+"park"
+],
+"km": 0.3,
+"up": 0,
+"max": 1613,
+"h": 0.1,
+"znak": 0.095,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 3,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-gran-paradiso",
+"i": 1,
+"n": "Rifugio Vittorio Sella",
+"key": "Rifugio Vittorio Sella",
+"ll": [
+7.30327,
+45.5802
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka przez Valnontey do schroniska w sercu parku narodowego. Często widać koziorożce.",
+"snap": 15,
+"szlak": true,
+"wys": 2586,
+"gora": -112,
+"kier": 0.22,
+"zasieg": 3.0,
+"las500": {
+"las": 0.0,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.8
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Vittorio Sella"
+],
+"kolejka": [
+4852,
+"Montseuc"
+],
+"droga": 2748,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+7.34076,
+45.58622
+],
+"park"
+],
+"km": 11.4,
+"up": 913,
+"max": 2587,
+"h": 4.8,
+"znak": 1.0,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.998,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.28,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.62
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Rifugio Vittorio Sella"
+],
+"q": "Q1410393",
+"jez": 5,
+"wysw": 2003,
+"zdj": 21
+},
+{
+"hub": "h-gran-paradiso",
+"i": 2,
+"n": "Alta Via 2",
+"key": "Alta Via 2 – etap Cogne",
+"ll": [
+7.6409,
+45.4554
+],
+"d": "trudna",
+"t": "8–10 h",
+"ct": "g",
+"rt": null,
+"opis": "Etap Alta Via 2 w Aosta, wysokogórska trasa, wymaga doświadczenia i dobrej pogody. Widoki na Gran Paradiso.",
+"snap": 2,
+"szlak": true,
+"wys": 2059,
+"gora": 174,
+"kier": 0.61,
+"zasieg": 11.4,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3183,
+"Arcansel, stazione di monte"
+],
+"droga": 1681,
+"txt": {
+"widok": 1,
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+7.64731,
+45.44003
+],
+"park"
+],
+"km": 5.3,
+"up": 649,
+"max": 2059,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.981,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
