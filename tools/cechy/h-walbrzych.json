@@ -1,0 +1,520 @@
+{
+"region": "h-walbrzych",
+"box": [
+50.60082,
+16.09097,
+50.94215,
+16.43897
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-sowie",
+"i": 1,
+"n": "Zamek Grodno i Zagórze Śląskie",
+"key": "Zamek Grodno i Zagórze Śląskie",
+"ll": [
+16.40492,
+50.75423
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Zamek Grodno"
+],
+"opis": "Spacer nad jeziorem Bystrzyckim do zamku Grodno.",
+"snap": 65,
+"szlak": false,
+"wys": 377,
+"gora": -23,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": [
+209,
+"Gliniak - zbiornik wodny PZW",
+2.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13482,
+"?"
+],
+"droga": 18,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 439,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-sowie",
+"i": 2,
+"n": "Zamek Grodno",
+"key": "Zamek Grodno",
+"ll": [
+16.41048,
+50.74938
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Średniowieczny zamek na wzgórzu w Zagórzu Śląskim, nad Jeziorem Bystrzyckim.",
+"snap": 22,
+"szlak": true,
+"wys": 441,
+"gora": 37,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+280,
+"Jezioro Bystrzyckie (Jezioro Lubachowskie)",
+172.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13744,
+"?"
+],
+"droga": 204,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.40509,
+50.75335
+],
+"stop"
+],
+"km": 1.4,
+"up": 61,
+"max": 440,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.571,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q951156",
+"jez": 9,
+"wysw": 13001,
+"zdj": 86
+},
+{
+"hub": "h-walbrzych",
+"i": 0,
+"n": "Chełmiec (851 m)",
+"key": "Chełmiec (851 m)",
+"ll": [
+16.21097,
+50.77955
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Korony Gór Polski nad Wałbrzychem z wieżą widokową.",
+"snap": 12,
+"szlak": true,
+"wys": 851,
+"gora": 172,
+"kier": 1.0,
+"zasieg": 16.7,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6133,
+"?"
+],
+"droga": 1513,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+16.20229,
+50.76117
+],
+"park"
+],
+"km": 5.7,
+"up": 244,
+"max": 848,
+"h": 1.7,
+"znak": 0.943,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.678,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1071478",
+"jez": 5,
+"wysw": 13860,
+"zdj": 8
+},
+{
+"hub": "h-walbrzych",
+"i": 1,
+"n": "Zamek Książ – Pełcznica",
+"key": "Zamek Książ – Pełcznica",
+"ll": [
+16.31897,
+50.86215
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Zamek Książ"
+],
+"opis": "Zespół zamkowy z tarasami i spacerem przez Książański Park Krajobrazowy.",
+"snap": 255,
+"szlak": false,
+"wys": 280,
+"gora": -7,
+"kier": 0.5,
+"zasieg": 5.2,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 37,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Mikulicza",
+[
+16.29239,
+50.85011
+],
+"stop"
+],
+"km": 3.3,
+"up": 74,
+"max": 370,
+"h": 0.9,
+"znak": 0.969,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.147,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.93,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 22
+},
+{
+"hub": "h-walbrzych",
+"i": 2,
+"n": "Waligóra (936 m)",
+"key": "Waligóra (936 m)",
+"ll": [
+16.27809,
+50.68082
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gór Kamiennych, w Koronie Gór Polski. Krótkie, ale strome podejście od schroniska Andrzejówka na Przełęczy Trzech Dolin.",
+"snap": 4,
+"szlak": true,
+"wys": 936,
+"gora": 109,
+"kier": 0.67,
+"zasieg": 10.7,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6326,
+"?"
+],
+"droga": 452,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+16.27792,
+50.68555
+],
+"park"
+],
+"km": 1.1,
+"up": 114,
+"max": 907,
+"h": 0.5,
+"znak": 0.935,
+"asfalt": 0.157,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.52,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [
+"Andrzejówka"
+],
+"q": "Q9370545",
+"jez": 5,
+"wysw": 10436,
+"zdj": 0
+},
+{
+"hub": "h-walbrzych",
+"i": 3,
+"n": "Zamek Książ",
+"key": "Zamek Książ",
+"ll": [
+16.29185,
+50.84222
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z największych zamków w Polsce, na skale nad przełomem Pełcznicy, z tarasami i podziemiami.",
+"snap": 154,
+"szlak": false,
+"wys": 394,
+"gora": 9,
+"kier": 0.11,
+"zasieg": 1.7,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14016,
+"?"
+],
+"droga": 124,
+"txt": {},
+"start": [
+"Mikulicza",
+[
+16.29239,
+50.85011
+],
+"stop"
+],
+"km": 3.3,
+"up": 74,
+"max": 370,
+"h": 0.9,
+"znak": 0.969,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.147,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q738109",
+"jez": 31,
+"wysw": 165850,
+"zdj": 381
+},
+{
+"hub": "h-adrspach",
+"i": 0,
+"n": "Adršpašské skály",
+"key": "Adršpašské skály",
+"ll": [
+16.12293,
+50.61522
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Labirynt piaskowcowych wież, w tym wodospad i jezioro.",
+"snap": 8,
+"szlak": true,
+"wys": 512,
+"gora": -35,
+"kier": 0.03,
+"zasieg": 1.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+50,
+"Pískovna",
+5.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13187,
+"?"
+],
+"droga": 115,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+16.12235,
+50.61658
+],
+"park"
+],
+"km": 0.4,
+"up": 0,
+"max": 513,
+"h": 0.1,
+"znak": 0.829,
+"asfalt": 0.232,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [
+"?",
+"Pískovna"
+],
+"schr_po": [],
+"q": "Q356427",
+"jez": 17,
+"wysw": 40902,
+"zdj": 82
+}
+]
+}
