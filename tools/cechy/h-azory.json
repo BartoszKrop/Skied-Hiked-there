@@ -1,0 +1,365 @@
+{
+"region": "h-azory",
+"box": [
+37.68687,
+-25.91487,
+37.93891,
+-25.36179
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-azory",
+"i": 1,
+"n": "Lagoa do Fogo",
+"key": "Lagoa do Fogo",
+"ll": [
+-25.48179,
+37.76687
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Zejście do jeziora w kalderze wulkanu Fogo, powrót tą samą trasą pod górę. Latem można się kąpać na plaży nad jeziorem.",
+"snap": 207,
+"szlak": false,
+"wys": 572,
+"gora": -57,
+"kier": 0.0,
+"zasieg": 1.2,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+146,
+"Lagoa do Fogo",
+263.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 625,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-25.48784,
+37.77076
+],
+"park"
+],
+"km": 2.2,
+"up": 135,
+"max": 700,
+"h": 0.7,
+"znak": 0.0,
+"asfalt": 0.084,
+"ubz_m": 7,
+"sac": 2,
+"sac_znane": 0.592,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.61,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [
+"Lagoa do Fogo"
+],
+"schr_po": [],
+"q": null,
+"zdj": 83
+},
+{
+"hub": "h-azory",
+"i": 2,
+"n": "Sete Cidades – Miradouro da Vista do Rei",
+"key": "Sete Cidades – Miradouro da Vista do Rei",
+"ll": [
+-25.49552,
+37.77813
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": [
+"Miradouro da Vista do Rei"
+],
+"opis": "Punkt widokowy nad kraterowymi jeziorami Zielonym i Niebieskim na São Miguel.",
+"snap": 8,
+"szlak": false,
+"wys": 564,
+"gora": 50,
+"kier": 0.53,
+"zasieg": 9.1,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 8,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-25.79551,
+37.83935
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 538,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 44
+},
+{
+"hub": "h-azory",
+"i": 3,
+"n": "Pico (2351 m)",
+"key": "Pico (2351 m)",
+"ll": [
+-25.75164,
+37.81921
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Portugalii na wyspie Pico, wejście z przewodnikiem lub GPS.",
+"snap": 427,
+"szlak": false,
+"wys": 2351,
+"gora": 111,
+"kier": 0.75,
+"zasieg": 14.9,
+"las500": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": [
+500,
+"Lagoa Rasa",
+4.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1134,
+"txt": {},
+"start": [
+"?",
+[
+-25.75864,
+37.83477
+],
+"park"
+],
+"km": 3.6,
+"up": 90,
+"max": 811,
+"h": 1.0,
+"znak": 0.912,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.912,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"Lagoa Rasa",
+"Lagoa das Empadadas",
+"Lagoa das Éguas Sul",
+"Lagoa do Canário"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-azory",
+"i": 5,
+"n": "Sete Cidades",
+"key": "Sete Cidades",
+"ll": [
+-25.78756,
+37.85891
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Kaldera z dwoma jeziorami na São Miguel, jeden z symboli Azorów.",
+"snap": 272,
+"szlak": false,
+"wys": 257,
+"gora": -17,
+"kier": 0.0,
+"zasieg": 2.3,
+"las500": {
+"las": 0.15,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+140,
+"Lagoa Azul",
+634.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 296,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-25.78886,
+37.85457
+],
+"park"
+],
+"km": 2.3,
+"up": 16,
+"max": 273,
+"h": 0.5,
+"znak": 0.0,
+"asfalt": 0.246,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [
+"Lagoa Azul",
+"Lagoa Verde"
+],
+"schr_po": [],
+"q": null,
+"zdj": 43
+},
+{
+"hub": "h-azory",
+"i": 6,
+"n": "Miradouro da Vista do Rei",
+"key": "Miradouro da Vista do Rei",
+"ll": [
+-25.79487,
+37.83935
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Punkt widokowy na jeziora w kalderze Sete Cidades.",
+"snap": 27,
+"szlak": true,
+"wys": 542,
+"gora": 125,
+"kier": 0.64,
+"zasieg": 8.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+395,
+"Lagoa Verde",
+125.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 15,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-25.79551,
+37.83935
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 538,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 103
+}
+]
+}
