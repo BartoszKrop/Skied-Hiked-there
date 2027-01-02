@@ -1,0 +1,305 @@
+{
+"region": "h-us-tahoe",
+"box": [
+38.825970000000005,
+-120.24236,
+39.022149999999996,
+-119.86524
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-tahoe",
+"i": 0,
+"n": "Eagle Lake",
+"key": "Eagle Lake",
+"ll": [
+-120.12236,
+38.94215
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak przez las granitowy do alpejskiego jeziora. Nad jeziorem Tahoe.",
+"snap": 117,
+"szlak": false,
+"wys": 2126,
+"gora": -157,
+"kier": 0.0,
+"zasieg": 0.9,
+"las500": {
+"las": 0.49,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+66,
+"Eagle Lake",
+11.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1334,
+"txt": {
+"gran": 1,
+"las": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-120.11293,
+38.95192
+],
+"park"
+],
+"km": 3.4,
+"up": 125,
+"max": 2134,
+"h": 1.0,
+"znak": 0.0,
+"asfalt": 0.016,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.057,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.97,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [
+"Eagle Lake",
+"Lower Eagle Falls",
+"Upper Eagle Falls"
+],
+"schr_po": [],
+"q": "Q5325151",
+"jez": 3,
+"wysw": 790,
+"zdj": 3
+},
+{
+"hub": "h-us-tahoe",
+"i": 1,
+"n": "Mount Tallac",
+"key": "Mount Tallac",
+"ll": [
+-120.09902,
+38.90597
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na szczyt z widokiem na całe jezioro Tahoe. Długie podejście.",
+"snap": 8,
+"szlak": false,
+"wys": 2960,
+"gora": 269,
+"kier": 1.0,
+"zasieg": 15.0,
+"las500": {
+"las": 0.37,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13885,
+"?"
+],
+"droga": 2343,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-120.08021,
+38.87716
+],
+"park"
+],
+"km": 10.7,
+"up": 962,
+"max": 2960,
+"h": 4.7,
+"znak": 0.0,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.191,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.65,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [
+"Lily Lake"
+],
+"schr_po": [],
+"q": "Q3322135",
+"jez": 7,
+"wysw": 8752,
+"zdj": 4
+},
+{
+"hub": "h-us-tahoe",
+"i": 2,
+"n": "Rubicon Trail",
+"key": "Rubicon Trail",
+"ll": [
+-119.98524,
+38.92886
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak nad brzegiem Lake Tahoe od D.L. Bliss do Emerald Bay.",
+"snap": 47,
+"szlak": false,
+"wys": 1906,
+"gora": 0,
+"kier": 0.89,
+"zasieg": 10.2,
+"las500": {
+"las": 0.68,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3751,
+"?"
+],
+"droga": 47,
+"txt": {},
+"start": [
+"?",
+[
+-119.98191,
+38.92738
+],
+"park"
+],
+"km": 0.8,
+"up": 0,
+"max": 1909,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 0.848,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 1,
+"las": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-us-tahoe",
+"i": 3,
+"n": "Cascade Falls",
+"key": "Cascade Falls",
+"ll": [
+-120.10095,
+38.93485
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótki spacer do wodospadu z widokiem na Cascade Lake i Lake Tahoe.",
+"snap": 70,
+"szlak": false,
+"wys": 2052,
+"gora": -99,
+"kier": 0.17,
+"zasieg": 3.5,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+315,
+"Cascade Lake",
+166.0
+],
+"wodospad": [
+0,
+"Cascade Falls"
+],
+"schronisko": null,
+"kolejka": [
+13763,
+"?"
+],
+"droga": 966,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Bayview Trailhead Parking",
+[
+-120.09978,
+38.94386
+],
+"park"
+],
+"km": 2.2,
+"up": 49,
+"max": 2113,
+"h": 0.6,
+"znak": 0.0,
+"asfalt": 0.042,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.049,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
