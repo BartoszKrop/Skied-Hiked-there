@@ -2,19 +2,18 @@
 "180faeea32aba7b22fbe1438b0a3a82f6a2a4ad8": {
 "n": "Skicircus Saalbach-Hinterglemm Leogang Fieberbrunn",
 "c": "AT",
+"osm": "Skicircus Saalbach-Hinterglemm Leogang Fieberbrunn",
 "odl_km": 4.7,
-"k_apka": 270,
-"nazwa": "Skicircus Saalbach-Hinterglemm Leogang Fieberbrunn",
-"min": 795.2,
-"max": 2090.1,
-"trasy": {
-"advanced": 7.4,
-"easy": 147.5,
-"freeride": 14.8,
-"intermediate": 69.1,
-"novice": 1.7,
-"other": 42.3
-},
+"km": 270,
+"kolory": [
+0.009,
+0.627,
+0.323,
+0.04
+],
+"kolory_z": "apka",
+"gora": 2096,
+"dol": 795.2,
 "wyciagi": {
 "chair_lift": 22,
 "drag_lift": 6,
@@ -28,18 +27,18 @@
 "37ee9c6ba5b44864ba844f804938a8b815f8b717": {
 "n": "SkiWelt Wilder Kaiser - Brixental",
 "c": "AT",
+"osm": "SkiWelt Wilder Kaiser - Brixental",
 "odl_km": 0.9,
-"k_apka": 275,
-"nazwa": "SkiWelt Wilder Kaiser - Brixental",
-"min": 609.1,
-"max": 1865.2,
-"trasy": {
-"advanced": 8.4,
-"easy": 113.2,
-"freeride": 10.8,
-"intermediate": 105.9,
-"novice": 0.1
-},
+"km": 275,
+"kolory": [
+0.0,
+0.5,
+0.461,
+0.039
+],
+"kolory_z": "apka",
+"gora": 1869,
+"dol": 609.1,
 "wyciagi": {
 "chair_lift": 32,
 "drag_lift": 1,
@@ -54,20 +53,18 @@
 "a6e33a705cdc20bfc2dfa1e690f066bd8e1caa5b": {
 "n": "Tignes - Val d'Isère",
 "c": "FR",
+"osm": "Tignes - Val d'Isère",
 "odl_km": 1.8,
-"k_apka": 300,
-"nazwa": "Tignes - Val d'Isère",
-"min": 1558.8,
-"max": 3447.2,
-"trasy": {
-"advanced": 20.7,
-"easy": 94.8,
-"expert": 11.4,
-"freeride": 6.6,
-"intermediate": 65.3,
-"novice": 21.6,
-"other": 0.6
-},
+"km": 300,
+"kolory": [
+0.101,
+0.443,
+0.305,
+0.15
+],
+"kolory_z": "openskimap",
+"gora": 3456,
+"dol": 1558.8,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 38,
@@ -83,18 +80,18 @@
 "fc76f378a2f19efc5228c60d97c895dde82ac2c5": {
 "n": "Zermatt - Breuil-Cervinia",
 "c": "CH,IT",
+"osm": "Zermatt - Breuil-Cervinia, Breuil-Cervinia Ski Paradise",
 "odl_km": 1.6,
-"k_apka": 322,
-"nazwa": "Zermatt - Breuil-Cervinia, Breuil-Cervinia Ski Paradise",
-"min": 1558.8,
-"max": 3872.3,
-"trasy": {
-"advanced": 16.0,
-"easy": 44.9,
-"freeride": 24.1,
-"intermediate": 145.8,
-"novice": 0.6
-},
+"km": 322,
+"kolory": [
+0.005,
+0.232,
+0.694,
+0.069
+],
+"kolory_z": "apka",
+"gora": 3899,
+"dol": 1558.8,
 "wyciagi": {
 "cable_car": 8,
 "chair_lift": 22,
@@ -110,19 +107,18 @@
 "0345d73f7a4bf0f49815ccb16306a3ec6371544b": {
 "n": "Espace Diamant",
 "c": "FR",
+"osm": "Espace Diamant",
 "odl_km": 1.7,
-"k_apka": 192,
-"nazwa": "Espace Diamant",
-"min": 1007,
-"max": 2048.4,
-"trasy": {
-"advanced": 10.8,
-"easy": 98.3,
-"freeride": 6.4,
-"intermediate": 46.3,
-"novice": 28.2,
-"other": 0.0
-},
+"km": 192,
+"kolory": [
+0.154,
+0.535,
+0.252,
+0.059
+],
+"kolory_z": "openskimap",
+"gora": 2069,
+"dol": 1007,
 "wyciagi": {
 "chair_lift": 28,
 "drag_lift": 5,
@@ -135,20 +131,18 @@
 "f47f7e05cc676b25b6a00f77f0b86a897f03018c": {
 "n": "La Plagne",
 "c": "FR",
+"osm": "La Plagne",
 "odl_km": 0.5,
-"k_apka": 225,
-"nazwa": "La Plagne",
-"min": 1216.7,
-"max": 3057.7,
-"trasy": {
-"advanced": 19.3,
-"easy": 116.5,
-"expert": 7.1,
-"freeride": 1.7,
-"intermediate": 40.7,
-"novice": 2.6,
-"other": 0.0
-},
+"km": 225,
+"kolory": [
+0.014,
+0.626,
+0.219,
+0.142
+],
+"kolory_z": "openskimap",
+"gora": 3167,
+"dol": 1216.7,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 29,
@@ -162,20 +156,18 @@
 "1eeb56a80185ff1dff644357f9f747842d0f620c": {
 "n": "KitzSki",
 "c": "AT",
+"osm": "KitzSki",
 "odl_km": 8.8,
-"k_apka": 188,
-"nazwa": "KitzSki",
-"min": 762.4,
-"max": 1992.5,
-"trasy": {
-"advanced": 37.3,
-"easy": 91.0,
-"expert": 6.6,
-"freeride": 0.6,
-"intermediate": 68.1,
-"novice": 2.2,
-"other": 0.4
-},
+"km": 188,
+"kolory": [
+0.011,
+0.443,
+0.332,
+0.214
+],
+"kolory_z": "apka",
+"gora": 2000,
+"dol": 762.4,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 28,
@@ -188,20 +180,18 @@
 "fa9477e20c9caa871737f7a1348b911870394799": {
 "n": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon",
 "c": "CH",
+"osm": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon",
 "odl_km": 1.9,
-"k_apka": 412,
-"nazwa": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon",
-"min": 847.1,
-"max": 3304.2,
-"trasy": {
-"advanced": 15.7,
-"easy": 65.7,
-"expert": 1.2,
-"freeride": 36.2,
-"intermediate": 83.8,
-"novice": 0.2,
-"other": 1.1
-},
+"km": 412,
+"kolory": [
+0.001,
+0.394,
+0.503,
+0.101
+],
+"kolory_z": "openskimap",
+"gora": 3330,
+"dol": 847.1,
 "wyciagi": {
 "cable_car": 6,
 "chair_lift": 16,
@@ -218,19 +208,18 @@
 "efaa82d7ae8e42868f19ed2abb8001f518a404d0": {
 "n": "Le Grand Massif",
 "c": "FR",
+"osm": "Le Grand Massif",
 "odl_km": 2.1,
-"k_apka": 265,
-"nazwa": "Le Grand Massif",
-"min": 687.1,
-"max": 2483.9,
-"trasy": {
-"advanced": 14.7,
-"easy": 79.7,
-"freeride": 0.2,
-"intermediate": 58.1,
-"novice": 21.2,
-"other": 1.4
-},
+"km": 265,
+"kolory": [
+0.122,
+0.459,
+0.334,
+0.085
+],
+"kolory_z": "openskimap",
+"gora": 2480,
+"dol": 687.1,
 "wyciagi": {
 "chair_lift": 21,
 "drag_lift": 3,
@@ -242,18 +231,18 @@
 "e587928ea763f20b3232a5069c5d2438d09b6908": {
 "n": "Serfaus Fiss Ladis",
 "c": "AT",
+"osm": "Serfaus Fiss Ladis",
 "odl_km": 0.5,
-"k_apka": 186,
-"nazwa": "Serfaus Fiss Ladis",
-"min": 1222.4,
-"max": 2816.6,
-"trasy": {
-"advanced": 23.8,
-"easy": 38.4,
-"freeride": 21.1,
-"intermediate": 87.1,
-"other": 1.8
-},
+"km": 186,
+"kolory": [
+0.0,
+0.286,
+0.569,
+0.146
+],
+"kolory_z": "apka",
+"gora": 2828,
+"dol": 1222.4,
 "wyciagi": {
 "chair_lift": 17,
 "gondola": 11,
@@ -266,20 +255,18 @@
 "dec537b602584db89d89ab114a619f1ae356398e": {
 "n": "Les Arcs",
 "c": "FR",
+"osm": "Les Arcs",
 "odl_km": 0.5,
-"k_apka": 200,
-"nazwa": "Les Arcs",
-"min": 1221.6,
-"max": 3204.9,
-"trasy": {
-"advanced": 16.1,
-"easy": 92.1,
-"expert": 4.8,
-"freeride": 0.4,
-"intermediate": 50.5,
-"novice": 3.7,
-"other": 0.2
-},
+"km": 200,
+"kolory": [
+0.022,
+0.551,
+0.302,
+0.125
+],
+"kolory_z": "openskimap",
+"gora": 3226,
+"dol": 1221.6,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 23,
@@ -294,19 +281,18 @@
 "4ae9b0cba5454d6f0921bf413c33a267f1d63cca": {
 "n": "Arosa Lenzerheide",
 "c": "CH",
+"osm": "Arosa Lenzerheide",
 "odl_km": 2.2,
-"k_apka": 225,
-"nazwa": "Arosa Lenzerheide",
-"min": 1239.6,
-"max": 2853.6,
-"trasy": {
-"advanced": 13.3,
-"easy": 83.2,
-"freeride": 4.4,
-"intermediate": 58.6,
-"novice": 2.3,
-"other": 0.2
-},
+"km": 225,
+"kolory": [
+0.011,
+0.545,
+0.354,
+0.089
+],
+"kolory_z": "apka",
+"gora": 2865,
+"dol": 1239.6,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 18,
@@ -321,19 +307,18 @@
 "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5": {
 "n": "Silvretta Arena Ischgl/Samnaun",
 "c": "AT,CH",
+"osm": "Silvretta Arena Ischgl/Samnaun",
 "odl_km": 0.8,
-"k_apka": 239,
-"nazwa": "Silvretta Arena Ischgl/Samnaun",
-"min": 1351.5,
-"max": 2867.5,
-"trasy": {
-"advanced": 27.0,
-"easy": 41.3,
-"freeride": 9.1,
-"intermediate": 84.5,
-"novice": 1.3,
-"other": 0.8
-},
+"km": 239,
+"kolory": [
+0.008,
+0.268,
+0.548,
+0.175
+],
+"kolory_z": "apka",
+"gora": 2872,
+"dol": 1351.5,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 25,
@@ -347,20 +332,18 @@
 "1164f5d49e7b6c2d5f7ae7db3943116e7e15438e": {
 "n": "Alpe d'Huez Grand Domaine",
 "c": "FR",
+"osm": "Alpe d'Huez Grand Domaine",
 "odl_km": 0.9,
-"k_apka": 250,
-"nazwa": "Alpe d'Huez Grand Domaine",
-"min": 1123.6,
-"max": 3305.9,
-"trasy": {
-"advanced": 35.2,
-"easy": 48.8,
-"expert": 0.6,
-"freeride": 2.3,
-"intermediate": 45.2,
-"novice": 40.1,
-"other": 2.8
-},
+"km": 250,
+"kolory": [
+0.236,
+0.287,
+0.266,
+0.211
+],
+"kolory_z": "openskimap",
+"gora": 3330,
+"dol": 1123.6,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 15,
@@ -376,19 +359,18 @@
 "94cb050e1e20e04e822c14216840885aea2eafcc": {
 "n": "Serre-Chevalier",
 "c": "FR",
+"osm": "Serre-Chevalier",
 "odl_km": 0.8,
-"k_apka": 250,
-"nazwa": "Serre-Chevalier",
-"min": 1218.6,
-"max": 2764.5,
-"trasy": {
-"advanced": 15.5,
-"easy": 53.9,
-"freeride": 1.5,
-"intermediate": 45.2,
-"novice": 40.1,
-"other": 1.0
-},
+"km": 250,
+"kolory": [
+0.259,
+0.348,
+0.292,
+0.1
+],
+"kolory_z": "openskimap",
+"gora": 2800,
+"dol": 1218.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 20,
@@ -402,19 +384,18 @@
 "125d02338620dc079d5d635595a099370161bf83": {
 "n": "Estació d'Esquí Baqueira-Beret",
 "c": "ES",
+"osm": "Estació d'Esquí Baqueira-Beret",
 "odl_km": 0.9,
-"k_apka": 153,
-"nazwa": "Estació d'Esquí Baqueira-Beret",
-"min": 1504.3,
-"max": 2599.8,
-"trasy": {
-"advanced": 13.8,
-"easy": 64.7,
-"expert": 2.6,
-"freeride": 8.6,
-"intermediate": 60.1,
-"novice": 4.8
-},
+"km": 153,
+"kolory": [
+0.033,
+0.443,
+0.412,
+0.112
+],
+"kolory_z": "openskimap",
+"gora": 2600,
+"dol": 1504.3,
 "wyciagi": {
 "chair_lift": 18,
 "drag_lift": 4,
@@ -428,18 +409,18 @@
 "775634f8f5f5b0724ecd27d82909b2008d58f7d5": {
 "n": "Les Sybelles",
 "c": "FR",
+"osm": "Les Sybelles",
 "odl_km": 1.0,
-"k_apka": 275,
-"nazwa": "Les Sybelles",
-"min": 1083.4,
-"max": 2587,
-"trasy": {
-"advanced": 12.2,
-"easy": 77.3,
-"intermediate": 38.8,
-"novice": 20.7,
-"other": 0.1
-},
+"km": 275,
+"kolory": [
+0.139,
+0.519,
+0.26,
+0.082
+],
+"kolory_z": "openskimap",
+"gora": 2620,
+"dol": 1083.4,
 "wyciagi": {
 "chair_lift": 28,
 "drag_lift": 19,
@@ -451,19 +432,18 @@
 "d5ff708ce6a4ab382afaeb81310e7317494b6fbb": {
 "n": "Laax",
 "c": "CH",
+"osm": "Laax",
 "odl_km": 1.3,
-"k_apka": 176,
-"nazwa": "Laax",
-"min": 1081.9,
-"max": 2973.6,
-"trasy": {
-"advanced": 11.9,
-"easy": 57.4,
-"freeride": 27.7,
-"intermediate": 53.1,
-"novice": 0.1,
-"other": 2.0
-},
+"km": 176,
+"kolory": [
+0.001,
+0.475,
+0.429,
+0.096
+],
+"kolory_z": "apka",
+"gora": 3018,
+"dol": 1081.9,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 7,
@@ -477,20 +457,18 @@
 "23365b5cea5dad5b58d9ffc5506ff573f96cb70b": {
 "n": "Courchevel",
 "c": "FR",
+"osm": "Courchevel",
 "odl_km": 0.8,
-"k_apka": 151.4,
-"nazwa": "Courchevel",
-"min": 1257.6,
-"max": 2694.6,
-"trasy": {
-"advanced": 16.0,
-"easy": 57.3,
-"expert": 0.5,
-"freeride": 2.0,
-"intermediate": 46.3,
-"novice": 31.9,
-"other": 1.0
-},
+"km": 151.4,
+"kolory": [
+0.21,
+0.377,
+0.305,
+0.109
+],
+"kolory_z": "openskimap",
+"gora": 2702,
+"dol": 1257.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 16,
@@ -505,19 +483,18 @@
 "e13d9d82f727b3101571e54b9aeeb900a8286337": {
 "n": "Méribel",
 "c": "FR",
+"osm": "Méribel",
 "odl_km": 1.0,
-"k_apka": 142,
-"nazwa": "Méribel",
-"min": 1132.4,
-"max": 2919.6,
-"trasy": {
-"advanced": 13.1,
-"easy": 61.9,
-"freeride": 3.9,
-"intermediate": 45.1,
-"novice": 17.7,
-"other": 2.3
-},
+"km": 142,
+"kolory": [
+0.128,
+0.449,
+0.327,
+0.095
+],
+"kolory_z": "openskimap",
+"gora": 2920,
+"dol": 1132.4,
 "wyciagi": {
 "chair_lift": 17,
 "gondola": 14,
@@ -529,19 +506,18 @@
 "3ab7375c4734163405f0f77a7c5a6afdfd600b73": {
 "n": "Val Thorens - Orelle",
 "c": "FR",
+"osm": "Val Thorens - Orelle",
 "odl_km": 2.3,
-"k_apka": 141,
-"nazwa": "Val Thorens - Orelle",
-"min": 1726,
-"max": 3220.6,
-"trasy": {
-"advanced": 7.5,
-"easy": 70.4,
-"freeride": 1.6,
-"intermediate": 46.5,
-"novice": 14.2,
-"other": 0.1
-},
+"km": 141,
+"kolory": [
+0.102,
+0.508,
+0.335,
+0.054
+],
+"kolory_z": "openskimap",
+"gora": 3221,
+"dol": 1726,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 12,
@@ -553,18 +529,18 @@
 "97a14cedc5b0e781e9bd9857df1426b9376c7462": {
 "n": "Megève",
 "c": "FR",
+"osm": "Megève",
 "odl_km": 1.0,
-"k_apka": 185,
-"nazwa": "Megève",
-"min": 819.7,
-"max": 2370.7,
-"trasy": {
-"advanced": 13.1,
-"easy": 42.2,
-"freeride": 7.8,
-"intermediate": 50.4,
-"novice": 23.8
-},
+"km": 185,
+"kolory": [
+0.184,
+0.326,
+0.389,
+0.101
+],
+"kolory_z": "openskimap",
+"gora": 2353,
+"dol": 819.7,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 18,
@@ -578,17 +554,18 @@
 "de4f884c40976fe9d18c23d0bab174c1d6b79218": {
 "n": "GrandValira",
 "c": "AD,FR",
+"osm": "GrandValira",
 "odl_km": 0.7,
-"k_apka": 136,
-"nazwa": "GrandValira",
-"min": 1674.3,
-"max": 2618.7,
-"trasy": {
-"advanced": 18.0,
-"easy": 65.9,
-"intermediate": 46.9,
-"novice": 5.1
-},
+"km": 136,
+"kolory": [
+0.038,
+0.485,
+0.345,
+0.132
+],
+"kolory_z": "openskimap",
+"gora": 2619,
+"dol": 1674.3,
 "wyciagi": {
 "chair_lift": 28,
 "drag_lift": 4,
@@ -602,18 +579,18 @@
 "0c1ee22aff92dce160be7b206226d0e3b73328b2": {
 "n": "Galibier-Thabor",
 "c": "FR",
+"osm": "Galibier-Thabor",
 "odl_km": 1.0,
-"k_apka": 160,
-"nazwa": "Galibier-Thabor",
-"min": 1406,
-"max": 2737.9,
-"trasy": {
-"advanced": 10.2,
-"easy": 58.3,
-"intermediate": 41.1,
-"novice": 21.4,
-"other": 0.3
-},
+"km": 160,
+"kolory": [
+0.163,
+0.445,
+0.314,
+0.078
+],
+"kolory_z": "openskimap",
+"gora": 2750,
+"dol": 1406,
 "wyciagi": {
 "chair_lift": 17,
 "drag_lift": 1,
@@ -626,20 +603,18 @@
 "9d0b2c5e0fcac9deba9c727a834cac4b43a5d2c9": {
 "n": "Forêt Blanche : Vars/Risoul",
 "c": "FR",
+"osm": "Forêt Blanche : Vars/Risoul",
 "odl_km": 0.2,
-"k_apka": 185,
-"nazwa": "Forêt Blanche : Vars/Risoul",
-"min": 1632.2,
-"max": 2722.3,
-"trasy": {
-"advanced": 6.3,
-"easy": 64.8,
-"expert": 1.1,
-"freeride": 1.6,
-"intermediate": 35.3,
-"novice": 21.7,
-"other": 0.3
-},
+"km": 185,
+"kolory": [
+0.168,
+0.502,
+0.273,
+0.057
+],
+"kolory_z": "openskimap",
+"gora": 2750,
+"dol": 1632.2,
 "wyciagi": {
 "chair_lift": 18,
 "drag_lift": 2,
@@ -652,17 +627,18 @@
 "04d84a3789b94eba19ce3c951fece8117d931c03": {
 "n": "Alta Badia",
 "c": "IT",
+"osm": "Alta Badia",
 "odl_km": 0.2,
-"k_apka": 130,
-"nazwa": "Alta Badia",
-"min": 1340.7,
-"max": 2525.5,
-"trasy": {
-"advanced": 4.5,
-"easy": 74.4,
-"intermediate": 31.4,
-"other": 17.1
-},
+"km": 130,
+"kolory": [
+0.0,
+0.675,
+0.285,
+0.041
+],
+"kolory_z": "openskimap",
+"gora": 2778,
+"dol": 1340.7,
 "wyciagi": {
 "chair_lift": 29,
 "drag_lift": 1,
@@ -675,18 +651,18 @@
 "f5fcc0e543cfb0e4d50280c286081c27d975697f": {
 "n": "Le Grand Domaine",
 "c": "FR",
+"osm": "Le Grand Domaine",
 "odl_km": 1.3,
-"k_apka": 165,
-"nazwa": "Le Grand Domaine",
-"min": 1219.1,
-"max": 2515.6,
-"trasy": {
-"advanced": 9.0,
-"easy": 65.2,
-"intermediate": 23.4,
-"novice": 27.3,
-"other": 0.2
-},
+"km": 165,
+"kolory": [
+0.219,
+0.522,
+0.187,
+0.072
+],
+"kolory_z": "openskimap",
+"gora": 2514,
+"dol": 1219.1,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 13,
@@ -700,19 +676,18 @@
 "bbbfaa27816f58cfdfecc5b692b0ee59dde891f5": {
 "n": "Zillertal Arena",
 "c": "AT",
+"osm": "Zillertal Arena",
 "odl_km": 2.6,
-"k_apka": 150.1,
-"nazwa": "Zillertal Arena",
-"min": 571.6,
-"max": 2500.7,
-"trasy": {
-"advanced": 10.2,
-"easy": 46.0,
-"freeride": 0.4,
-"intermediate": 68.0,
-"novice": 1.2,
-"other": 0.1
-},
+"km": 150.1,
+"kolory": [
+0.009,
+0.36,
+0.55,
+0.082
+],
+"kolory_z": "apka",
+"gora": 2500,
+"dol": 571.6,
 "wyciagi": {
 "chair_lift": 17,
 "drag_lift": 1,
@@ -726,18 +701,18 @@
 "075db540453d13b0e660135085f40523940b95ba": {
 "n": "Les Ménuires",
 "c": "FR",
+"osm": "Les Ménuires",
 "odl_km": 0.7,
-"k_apka": 120.3,
-"nazwa": "Les Ménuires",
-"min": 1385.9,
-"max": 2838.4,
-"trasy": {
-"advanced": 9.3,
-"easy": 73.6,
-"freeride": 9.4,
-"intermediate": 19.0,
-"novice": 9.0
-},
+"km": 120.3,
+"kolory": [
+0.081,
+0.664,
+0.171,
+0.084
+],
+"kolory_z": "openskimap",
+"gora": 3051,
+"dol": 1385.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 11,
@@ -750,17 +725,18 @@
 "c5107fc2eb3f59b23211a3251a229b06d36f765c": {
 "n": "Lech/Zürs",
 "c": "AT",
+"osm": "Lech/Zürs",
 "odl_km": 1.1,
-"k_apka": 119.6,
-"nazwa": "Lech/Zürs",
-"min": 1430,
-"max": 2435.5,
-"trasy": {
-"advanced": 16.8,
-"easy": 48.8,
-"intermediate": 53.9,
-"other": 0.1
-},
+"km": 119.6,
+"kolory": [
+0.0,
+0.408,
+0.451,
+0.141
+],
+"kolory_z": "openskimap",
+"gora": 2441,
+"dol": 1430,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 14,
@@ -775,19 +751,18 @@
 "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b": {
 "n": "Val Gardena",
 "c": "IT",
+"osm": "Val Gardena, Gröden, Gherdëina",
 "odl_km": 1.1,
-"k_apka": 181,
-"nazwa": "Val Gardena, Gröden, Gherdëina",
-"min": 1257.8,
-"max": 2506.6,
-"trasy": {
-"advanced": 15.3,
-"easy": 35.9,
-"freeride": 0.8,
-"intermediate": 54.7,
-"novice": 0.2,
-"other": 11.7
-},
+"km": 181,
+"kolory": [
+0.008,
+0.378,
+0.453,
+0.161
+],
+"kolory_z": "apka",
+"gora": 2518,
+"dol": 1257.8,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 19,
@@ -801,17 +776,18 @@
 "0e7ba1fd10a2afbc6e188d1f9936f843cc665583": {
 "n": "Mayrhofen Hippach",
 "c": "AT",
+"osm": "Mayrhofen Hippach",
 "odl_km": 1.2,
-"k_apka": 142,
-"nazwa": "Mayrhofen Hippach",
-"min": 615.5,
-"max": 2468,
-"trasy": {
-"advanced": 12.6,
-"easy": 53.0,
-"intermediate": 53.0,
-"novice": 0.6
-},
+"km": 142,
+"kolory": [
+0.007,
+0.444,
+0.444,
+0.106
+],
+"kolory_z": "apka",
+"gora": 2500,
+"dol": 615.5,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 17,
@@ -827,18 +803,18 @@
 "02196b1e0dd473176e265318bc9c06e22df53ace": {
 "n": "Cortina d'Ampezzo",
 "c": "IT",
+"osm": "Cortina d'Ampezzo",
 "odl_km": 4.1,
-"k_apka": 120,
-"nazwa": "Cortina d'Ampezzo",
-"min": 858.7,
-"max": 2727.4,
-"trasy": {
-"advanced": 6.6,
-"easy": 18.5,
-"freeride": 4.5,
-"intermediate": 42.4,
-"other": 6.4
-},
+"km": 120,
+"kolory": [
+0.0,
+0.274,
+0.628,
+0.098
+],
+"kolory_z": "openskimap",
+"gora": 2828,
+"dol": 858.7,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 15,
@@ -851,20 +827,18 @@
 "0476a1aa89a08fae0039137271c0f9dd37b5d96f": {
 "n": "Les Deux Alpes",
 "c": "FR",
+"osm": "Les Deux Alpes",
 "odl_km": 1.7,
-"k_apka": 220,
-"nazwa": "Les Deux Alpes",
-"min": 1284,
-"max": 3511.1,
-"trasy": {
-"advanced": 8.5,
-"easy": 62.6,
-"expert": 2.6,
-"freeride": 4.1,
-"intermediate": 19.3,
-"novice": 17.9,
-"other": 1.5
-},
+"km": 220,
+"kolory": [
+0.161,
+0.564,
+0.174,
+0.1
+],
+"kolory_z": "openskimap",
+"gora": 3523,
+"dol": 1284,
 "wyciagi": {
 "chair_lift": 13,
 "drag_lift": 2,
@@ -879,17 +853,18 @@
 "5ee4bbf3ab3be8e91b05b56e05180dd4ee735335": {
 "n": "Estación de Esquí y Montaña de Sierra Nevada",
 "c": "ES",
+"osm": "Estación de Esquí y Montaña de Sierra Nevada",
 "odl_km": 0.3,
-"k_apka": 106.4,
-"nazwa": "Estación de Esquí y Montaña de Sierra Nevada",
-"min": 2138.4,
-"max": 3300.1,
-"trasy": {
-"advanced": 4.1,
-"easy": 44.4,
-"intermediate": 50.0,
-"novice": 9.8
-},
+"km": 106.4,
+"kolory": [
+0.09,
+0.41,
+0.462,
+0.038
+],
+"kolory_z": "openskimap",
+"gora": 3300,
+"dol": 2138.4,
 "wyciagi": {
 "chair_lift": 14,
 "gondola": 2,
@@ -901,18 +876,18 @@
 "78e5f98d8527df7216b08962f372659abcd4f711": {
 "n": "Sölden",
 "c": "AT",
+"osm": "Sölden",
 "odl_km": 0.8,
-"k_apka": 144.1,
-"nazwa": "Sölden",
-"min": 1345.5,
-"max": 3246.9,
-"trasy": {
-"advanced": 13.9,
-"easy": 58.7,
-"intermediate": 32.3,
-"novice": 0.2,
-"other": 1.0
-},
+"km": 144.1,
+"kolory": [
+0.009,
+0.499,
+0.377,
+0.115
+],
+"kolory_z": "apka",
+"gora": 3340,
+"dol": 1345.5,
 "wyciagi": {
 "chair_lift": 13,
 "funicular": 2,
@@ -926,20 +901,18 @@
 "0f46917975b8dab5e541edf6469105c3c091ec22": {
 "n": "Formigal",
 "c": "ES",
+"osm": "Formigal",
 "odl_km": 0.4,
-"k_apka": 104.3,
-"nazwa": "Formigal",
-"min": 1501.5,
-"max": 2263.8,
-"trasy": {
-"advanced": 30.9,
-"easy": 27.3,
-"expert": 2.6,
-"freeride": 4.8,
-"intermediate": 35.7,
-"novice": 1.3,
-"other": 1.8
-},
+"km": 104.3,
+"kolory": [
+0.013,
+0.279,
+0.365,
+0.343
+],
+"kolory_z": "openskimap",
+"gora": 2397,
+"dol": 1501.5,
 "wyciagi": {
 "chair_lift": 13,
 "drag_lift": 7,
@@ -949,18 +922,18 @@
 "45c1ed53a5c947daeb9df201306473ac8b059788": {
 "n": "Espace Liberté",
 "c": "FR,CH",
+"osm": "Châtel",
 "odl_km": 2.0,
-"k_apka": 102.4,
-"nazwa": "Châtel",
-"min": 1126.5,
-"max": 2094.4,
-"trasy": {
-"advanced": 6.7,
-"easy": 22.9,
-"intermediate": 27.7,
-"novice": 6.2,
-"other": 0.0
-},
+"km": 102.4,
+"kolory": [
+0.175,
+0.382,
+0.397,
+0.047
+],
+"kolory_z": "apka",
+"gora": 2100,
+"dol": 1126.5,
 "wyciagi": {
 "chair_lift": 14,
 "drag_lift": 7,
@@ -972,18 +945,18 @@
 "e61adbd637839187e907618f82887995b324f482": {
 "n": "Silvretta Montafon",
 "c": "AT",
+"osm": "Silvretta Montafon",
 "odl_km": 2.5,
-"k_apka": 141.6,
-"nazwa": "Silvretta Montafon",
-"min": 689.1,
-"max": 2420.8,
-"trasy": {
-"advanced": 28.2,
-"easy": 54.7,
-"freeride": 1.1,
-"intermediate": 43.0,
-"novice": 0.2
-},
+"km": 141.6,
+"kolory": [
+0.004,
+0.482,
+0.362,
+0.153
+],
+"kolory_z": "apka",
+"gora": 2430,
+"dol": 689.1,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 18,
@@ -996,18 +969,18 @@
 "3768b8c925737d2bdad4ea978f036485c508a6b3": {
 "n": "Drei Zinnen - Tre Cime",
 "c": "IT",
+"osm": "Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime",
 "odl_km": 3.4,
-"k_apka": 86.4,
-"nazwa": "Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime",
-"min": 1134.8,
-"max": 2221,
-"trasy": {
-"advanced": 9.3,
-"easy": 46.8,
-"intermediate": 27.9,
-"novice": 0.2,
-"other": 17.4
-},
+"km": 86.4,
+"kolory": [
+0.002,
+0.556,
+0.331,
+0.11
+],
+"kolory_z": "openskimap",
+"gora": 2225,
+"dol": 1134.8,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 1,
@@ -1020,16 +993,18 @@
 "66e672470add74c3e6a2bd8d4c1bb07cc4721728": {
 "n": "St. Anton/St. Christoph/Stuben",
 "c": "AT",
+"osm": "St. Anton/St. Christoph/Stuben",
 "odl_km": 3.3,
-"k_apka": 99,
-"nazwa": "St. Anton/St. Christoph/Stuben",
-"min": 1281.6,
-"max": 2642.3,
-"trasy": {
-"advanced": 18.0,
-"easy": 45.0,
-"intermediate": 36.0
-},
+"km": 99,
+"kolory": [
+0.0,
+0.392,
+0.436,
+0.172
+],
+"kolory_z": "apka",
+"gora": 2642,
+"dol": 1281.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 15,
@@ -1042,18 +1017,18 @@
 "9cb83fdd2a49011eec76e3d1bbc2af8f582888a9": {
 "n": "La Clusaz",
 "c": "FR",
+"osm": "La Clusaz",
 "odl_km": 0.6,
-"k_apka": 125,
-"nazwa": "La Clusaz",
-"min": 1030,
-"max": 2475.7,
-"trasy": {
-"advanced": 9.3,
-"easy": 47.2,
-"intermediate": 31.8,
-"novice": 8.1,
-"other": 0.0
-},
+"km": 125,
+"kolory": [
+0.084,
+0.49,
+0.33,
+0.096
+],
+"kolory_z": "openskimap",
+"gora": 2485,
+"dol": 1030,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 14,
@@ -1068,20 +1043,18 @@
 "05ec7627488328fb30e0d502b021045a348af622": {
 "n": "Val d'Allos - La Foux",
 "c": "FR",
+"osm": "Val d'Allos - La Foux",
 "odl_km": 2.7,
-"k_apka": 96.1,
-"nazwa": "Val d'Allos - La Foux",
-"min": 1702.1,
-"max": 2591.8,
-"trasy": {
-"advanced": 7.5,
-"easy": 21.8,
-"expert": 1.9,
-"freeride": 37.8,
-"intermediate": 23.2,
-"novice": 3.3,
-"other": 0.5
-},
+"km": 96.1,
+"kolory": [
+0.057,
+0.378,
+0.402,
+0.163
+],
+"kolory_z": "openskimap",
+"gora": 2592,
+"dol": 1702.1,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 4,
@@ -1093,18 +1066,18 @@
 "b2d026c49e73f7b49e043de835baa5622adc2e47": {
 "n": "Les Gets-Morzine",
 "c": "FR",
+"osm": "Les Gets",
 "odl_km": 0.8,
-"k_apka": 95.1,
-"nazwa": "Les Gets",
-"min": 1113.5,
-"max": 1815.6,
-"trasy": {
-"advanced": 4.9,
-"easy": 30.2,
-"intermediate": 16.9,
-"novice": 2.1,
-"other": 0.0
-},
+"km": 95.1,
+"kolory": [
+0.039,
+0.558,
+0.312,
+0.091
+],
+"kolory_z": "openskimap",
+"gora": 1985,
+"dol": 1113.5,
 "wyciagi": {
 "chair_lift": 11,
 "drag_lift": 7,
@@ -1116,18 +1089,18 @@
 "60bf2e0677cb20240633a22d4f82730130629872": {
 "n": "Stubai",
 "c": "AT",
+"osm": "Stubai",
 "odl_km": 3.3,
-"k_apka": 65,
-"nazwa": "Stubai",
-"min": 958.7,
-"max": 3208.3,
-"trasy": {
-"advanced": 5.9,
-"easy": 43.0,
-"freeride": 9.0,
-"intermediate": 44.1,
-"novice": 1.1
-},
+"km": 65,
+"kolory": [
+0.012,
+0.444,
+0.484,
+0.06
+],
+"kolory_z": "apka",
+"gora": 3210,
+"dol": 958.7,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 10,
@@ -1140,18 +1113,18 @@
 "df4c0541e78ace196a344e169cb23e9464c26224": {
 "n": "Obersaxen",
 "c": "CH",
+"osm": "Obersaxen",
 "odl_km": 1.0,
-"k_apka": 120,
-"nazwa": "Obersaxen",
-"min": 1244.9,
-"max": 2269,
-"trasy": {
-"advanced": 4.5,
-"easy": 46.6,
-"intermediate": 39.9,
-"novice": 0.4,
-"other": 0.2
-},
+"km": 120,
+"kolory": [
+0.004,
+0.469,
+0.452,
+0.076
+],
+"kolory_z": "apka",
+"gora": 2310,
+"dol": 1244.9,
 "wyciagi": {
 "chair_lift": 9,
 "drag_lift": 1,
@@ -1164,20 +1137,18 @@
 "17756f8437ab9269dabffdd3f26a4fd045a4ae74": {
 "n": "Aletsch Arena",
 "c": "CH",
+"osm": "Aletsch Arena",
 "odl_km": 0.9,
-"k_apka": 104,
-"nazwa": "Aletsch Arena",
-"min": 1074.6,
-"max": 2866.7,
-"trasy": {
-"advanced": 6.9,
-"easy": 41.7,
-"expert": 0.9,
-"freeride": 6.3,
-"intermediate": 39.3,
-"novice": 0.2,
-"other": 3.8
-},
+"km": 104,
+"kolory": [
+0.006,
+0.487,
+0.402,
+0.106
+],
+"kolory_z": "apka",
+"gora": 2869,
+"dol": 1074.6,
 "wyciagi": {
 "cable_car": 5,
 "chair_lift": 8,
@@ -1193,18 +1164,18 @@
 "4236aff4e09a8a34af56ec12b7c0085e579204db": {
 "n": "Pra-Loup 1600",
 "c": "FR",
+"osm": "Pra-Loup 1600",
 "odl_km": 0.6,
-"k_apka": 89.3,
-"nazwa": "Pra-Loup 1600",
-"min": 1495.3,
-"max": 2496.6,
-"trasy": {
-"advanced": 5.8,
-"easy": 24.6,
-"freeride": 21.0,
-"intermediate": 33.5,
-"novice": 4.3
-},
+"km": 89.3,
+"kolory": [
+0.063,
+0.361,
+0.491,
+0.085
+],
+"kolory_z": "openskimap",
+"gora": 2497,
+"dol": 1495.3,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 2,
@@ -1217,20 +1188,18 @@
 "de350ad7968df87ff7ca6ef38f27963ca0c2ec2a": {
 "n": "Val Cenis",
 "c": "FR",
+"osm": "Val Cenis",
 "odl_km": 0.2,
-"k_apka": 125,
-"nazwa": "Val Cenis",
-"min": 1305.8,
-"max": 2737.2,
-"trasy": {
-"advanced": 3.4,
-"easy": 38.1,
-"expert": 0.3,
-"freeride": 1.8,
-"intermediate": 25.4,
-"novice": 22.4,
-"other": 0.4
-},
+"km": 125,
+"kolory": [
+0.25,
+0.425,
+0.283,
+0.041
+],
+"kolory_z": "openskimap",
+"gora": 2800,
+"dol": 1305.8,
 "wyciagi": {
 "chair_lift": 13,
 "gondola": 2,
@@ -1242,18 +1211,18 @@
 "1d111e0379650f6a9186eaa3d21dadf973340c88": {
 "n": "Grindelwald - Wengen",
 "c": "CH",
+"osm": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
 "odl_km": 0.6,
-"k_apka": 102,
-"nazwa": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
-"min": 937.9,
-"max": 2394.1,
-"trasy": {
-"advanced": 12.6,
-"easy": 34.7,
-"freeride": 2.1,
-"intermediate": 39.0,
-"novice": 0.2
-},
+"km": 102,
+"kolory": [
+0.005,
+0.401,
+0.45,
+0.144
+],
+"kolory_z": "apka",
+"gora": 2400,
+"dol": 937.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 9,
@@ -1267,19 +1236,18 @@
 "b28af962323890eb2dc4f2705ed7b6893d894add": {
 "n": "Obertauern",
 "c": "AT",
+"osm": "Obertauern",
 "odl_km": 1.6,
-"k_apka": 100,
-"nazwa": "Obertauern",
-"min": 1627.6,
-"max": 2296.9,
-"trasy": {
-"advanced": 3.7,
-"easy": 40.4,
-"expert": 1.4,
-"intermediate": 25.5,
-"novice": 0.2,
-"other": 16.6
-},
+"km": 100,
+"kolory": [
+0.003,
+0.57,
+0.373,
+0.055
+],
+"kolory_z": "apka",
+"gora": 2313,
+"dol": 1627.6,
 "wyciagi": {
 "chair_lift": 17,
 "drag_lift": 2,
@@ -1293,18 +1261,18 @@
 "aa87548d9445d366123e7ef7aee40af9d4a78dff": {
 "n": "Les Portes du Mont-Blanc",
 "c": "FR",
+"osm": "Les Portes du Mont-Blanc",
 "odl_km": 1.5,
-"k_apka": 89,
-"nazwa": "Les Portes du Mont-Blanc",
-"min": 1031.3,
-"max": 1925.2,
-"trasy": {
-"advanced": 8.6,
-"easy": 35.3,
-"intermediate": 35.0,
-"novice": 5.5,
-"other": 0.7
-},
+"km": 89,
+"kolory": [
+0.065,
+0.418,
+0.415,
+0.102
+],
+"kolory_z": "openskimap",
+"gora": 1930,
+"dol": 1031.3,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 7,
@@ -1317,17 +1285,18 @@
 "42e7619de4170fbbc68d4be51114f7cf54fb0d30": {
 "n": "Adelboden - Lenk",
 "c": "CH",
+"osm": "Adelboden - Lenk",
 "odl_km": 0.6,
-"k_apka": 86,
-"nazwa": "Adelboden - Lenk",
-"min": 1262.7,
-"max": 2193,
-"trasy": {
-"advanced": 6.7,
-"easy": 44.1,
-"freeride": 0.4,
-"intermediate": 32.5
-},
+"km": 86,
+"kolory": [
+0.0,
+0.529,
+0.39,
+0.08
+],
+"kolory_z": "openskimap",
+"gora": 2200,
+"dol": 1262.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 7,
@@ -1342,19 +1311,18 @@
 "4c87ad2b81e6af13513c56907fa5850c59fa5e32": {
 "n": "Livigno",
 "c": "IT",
+"osm": "Livigno",
 "odl_km": 2.6,
-"k_apka": 115,
-"nazwa": "Livigno",
-"min": 1811.3,
-"max": 2790.7,
-"trasy": {
-"advanced": 8.9,
-"easy": 26.0,
-"extreme": 0.2,
-"intermediate": 47.2,
-"novice": 0.0,
-"other": 0.4
-},
+"km": 115,
+"kolory": [
+0.0,
+0.317,
+0.574,
+0.109
+],
+"kolory_z": "apka",
+"gora": 2798,
+"dol": 1811.3,
 "wyciagi": {
 "chair_lift": 14,
 "gondola": 6,
@@ -1365,18 +1333,18 @@
 "31ba9e7c28dd9574c86fa6e4c0ead48553e45ba7": {
 "n": "Hochkönig",
 "c": "AT",
+"osm": "Hochkönig",
 "odl_km": 3.5,
-"k_apka": 120,
-"nazwa": "Hochkönig",
-"min": 801,
-"max": 1889.5,
-"trasy": {
-"advanced": 7.4,
-"easy": 42.1,
-"freeride": 0.2,
-"intermediate": 32.1,
-"other": 0.1
-},
+"km": 120,
+"kolory": [
+0.002,
+0.522,
+0.399,
+0.077
+],
+"kolory_z": "apka",
+"gora": 1900,
+"dol": 801,
 "wyciagi": {
 "chair_lift": 8,
 "gondola": 7,
@@ -1389,16 +1357,18 @@
 "0295b1657f53d93d0eb1fd692993c0d2909d6d73": {
 "n": "Kronplatz - Plan de Corones",
 "c": "IT",
+"osm": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
 "odl_km": 1.2,
-"k_apka": 125,
-"nazwa": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
-"min": 924.8,
-"max": 2272.8,
-"trasy": {
-"advanced": 15.4,
-"easy": 38.6,
-"intermediate": 28.3
-},
+"km": 125,
+"kolory": [
+0.0,
+0.467,
+0.348,
+0.185
+],
+"kolory_z": "apka",
+"gora": 2275,
+"dol": 924.8,
 "wyciagi": {
 "chair_lift": 5,
 "gondola": 21,
@@ -1408,18 +1378,18 @@
 "18fc59dac7fcada9451a1b4487a95f2285ac4930": {
 "n": "Avoriaz",
 "c": "FR,CH",
+"osm": "Avoriaz",
 "odl_km": 3.0,
-"k_apka": 81.8,
-"nazwa": "Avoriaz",
-"min": 1155.9,
-"max": 2223.9,
-"trasy": {
-"advanced": 6.0,
-"easy": 55.8,
-"intermediate": 13.1,
-"novice": 9.1,
-"other": 2.7
-},
+"km": 81.8,
+"kolory": [
+0.108,
+0.664,
+0.156,
+0.071
+],
+"kolory_z": "openskimap",
+"gora": 2250,
+"dol": 1155.9,
 "wyciagi": {
 "chair_lift": 18,
 "drag_lift": 7,
@@ -1430,16 +1400,18 @@
 "99cef648d8c6f7231b60448092fb29de26069d0f": {
 "n": "Hochzillertal-Hochfügen",
 "c": "AT",
+"osm": "Hochzillertal-Hochfügen",
 "odl_km": 0.6,
-"k_apka": 89.1,
-"nazwa": "Hochzillertal-Hochfügen",
-"min": 553,
-"max": 2373.8,
-"trasy": {
-"advanced": 17.3,
-"easy": 30.3,
-"intermediate": 33.7
-},
+"km": 89.1,
+"kolory": [
+0.0,
+0.358,
+0.439,
+0.203
+],
+"kolory_z": "apka",
+"gora": 2378,
+"dol": 553,
 "wyciagi": {
 "chair_lift": 11,
 "gondola": 6,
@@ -1452,17 +1424,18 @@
 "403c8d67ddd348bfa3f7d02c6c21163479964926": {
 "n": "Parsenn",
 "c": "CH",
+"osm": "Parsenn",
 "odl_km": 5.0,
-"k_apka": 95.5,
-"nazwa": "Parsenn",
-"min": 1000.2,
-"max": 2810.9,
-"trasy": {
-"advanced": 11.3,
-"easy": 16.7,
-"freeride": 1.8,
-"intermediate": 51.2
-},
+"km": 95.5,
+"kolory": [
+0.0,
+0.231,
+0.637,
+0.132
+],
+"kolory_z": "apka",
+"gora": 2844,
+"dol": 1000.2,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 6,
@@ -1476,19 +1449,18 @@
 "f83cb97ace9308e949a7638a1922ba589f5cc40d": {
 "n": "Skigebiet Damüls-Mellau",
 "c": "AT",
+"osm": "Skigebiet Damüls-Mellau",
 "odl_km": 0.9,
-"k_apka": 75.8,
-"nazwa": "Skigebiet Damüls-Mellau",
-"min": 689.3,
-"max": 2021.1,
-"trasy": {
-"advanced": 14.7,
-"easy": 25.1,
-"expert": 4.7,
-"intermediate": 26.2,
-"novice": 4.9,
-"other": 4.5
-},
+"km": 75.8,
+"kolory": [
+0.065,
+0.332,
+0.347,
+0.257
+],
+"kolory_z": "openskimap",
+"gora": 2050,
+"dol": 689.3,
 "wyciagi": {
 "chair_lift": 13,
 "drag_lift": 1,
@@ -1501,20 +1473,18 @@
 "064c258440982ec02bbffeb24ad3acffc7fa5ef0": {
 "n": "La Thuile ski",
 "c": "IT,FR",
+"osm": "La Thuile ski",
 "odl_km": 1.1,
-"k_apka": 78.6,
-"nazwa": "La Thuile ski",
-"min": 1468,
-"max": 2608.4,
-"trasy": {
-"advanced": 11.1,
-"easy": 23.9,
-"expert": 0.4,
-"freeride": 0.1,
-"intermediate": 42.4,
-"novice": 0.5,
-"other": 0.3
-},
+"km": 78.6,
+"kolory": [
+0.006,
+0.305,
+0.542,
+0.147
+],
+"kolory_z": "apka",
+"gora": 2608,
+"dol": 1468,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 3,
@@ -1525,18 +1495,18 @@
 "e615b3d384f0063fb20af785b477a97fdce907bc": {
 "n": "Val di Fassa",
 "c": "IT",
+"osm": "Val di Fassa",
 "odl_km": 0.8,
-"k_apka": 78.1,
-"nazwa": "Val di Fassa",
-"min": 1330.6,
-"max": 2434.9,
-"trasy": {
-"advanced": 9.7,
-"easy": 13.5,
-"intermediate": 47.3,
-"novice": 0.4,
-"other": 7.6
-},
+"km": 78.1,
+"kolory": [
+0.006,
+0.19,
+0.667,
+0.137
+],
+"kolory_z": "openskimap",
+"gora": 2435,
+"dol": 1330.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 19,
@@ -1548,18 +1518,18 @@
 "7764d597cda909bb1bc7fd66a07bbfa6bb8ab695": {
 "n": "Crans-Montana",
 "c": "CH",
+"osm": "Crans-Montana",
 "odl_km": 0.5,
-"k_apka": 140,
-"nazwa": "Crans-Montana",
-"min": 1427.3,
-"max": 2872.3,
-"trasy": {
-"advanced": 11.7,
-"easy": 14.4,
-"freeride": 3.8,
-"intermediate": 44.0,
-"novice": 0.1
-},
+"km": 140,
+"kolory": [
+0.001,
+0.178,
+0.613,
+0.208
+],
+"kolory_z": "apka",
+"gora": 2927,
+"dol": 1427.3,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 5,
@@ -1571,18 +1541,18 @@
 "8ebbe708c3f7b24aac9cd9d3293dc3b53d405f92": {
 "n": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
 "c": "AT",
+"osm": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
 "odl_km": 0.4,
-"k_apka": 82.7,
-"nazwa": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
-"min": 843.3,
-"max": 2294,
-"trasy": {
-"advanced": 3.3,
-"easy": 33.4,
-"freeride": 1.5,
-"intermediate": 35.0,
-"novice": 0.4
-},
+"km": 82.7,
+"kolory": [
+0.004,
+0.418,
+0.513,
+0.065
+],
+"kolory_z": "apka",
+"gora": 2300,
+"dol": 843.3,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 7,
@@ -1594,18 +1564,18 @@
 "1a132aee8f40c3ea1e676d4c270d212e1f991dc4": {
 "n": "Saint-Lary",
 "c": "FR",
+"osm": "Saint-Lary",
 "odl_km": 1.1,
-"k_apka": 105,
-"nazwa": "Saint-Lary",
-"min": 1594.9,
-"max": 2461.8,
-"trasy": {
-"advanced": 9.2,
-"easy": 40.6,
-"intermediate": 17.9,
-"novice": 3.4,
-"other": 1.3
-},
+"km": 105,
+"kolory": [
+0.048,
+0.571,
+0.252,
+0.129
+],
+"kolory_z": "openskimap",
+"gora": 2515,
+"dol": 1594.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 10,
@@ -1617,17 +1587,18 @@
 "5ffd86e2374dc98261a846de36bfc510ab758dfc": {
 "n": "Monterosa Ski",
 "c": "IT",
+"osm": "Monterosa Ski",
 "odl_km": 1.4,
-"k_apka": 132,
-"nazwa": "Monterosa Ski",
-"min": 1207.2,
-"max": 3030.3,
-"trasy": {
-"advanced": 15.4,
-"easy": 10.7,
-"intermediate": 44.8,
-"novice": 0.6
-},
+"km": 132,
+"kolory": [
+0.04,
+0.25,
+0.557,
+0.154
+],
+"kolory_z": "apka",
+"gora": 3275,
+"dol": 1207.2,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 12,
@@ -1640,19 +1611,18 @@
 "7fda1758b582daf60bb505e31bc3b7d5e4ce009b": {
 "n": "Zinal / Grimentz",
 "c": "CH",
+"osm": "Zinal / Grimentz",
 "odl_km": 0.6,
-"k_apka": 115,
-"nazwa": "Zinal / Grimentz",
-"min": 1552,
-"max": 2872.9,
-"trasy": {
-"advanced": 22.2,
-"easy": 22.3,
-"freeride": 2.4,
-"intermediate": 24.7,
-"novice": 0.1,
-"other": 1.8
-},
+"km": 115,
+"kolory": [
+0.001,
+0.339,
+0.422,
+0.238
+],
+"kolory_z": "apka",
+"gora": 2900,
+"dol": 1552,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 5,
@@ -1665,19 +1635,18 @@
 "8e5dbdde0808be45e5e47253e905635c9f867c3b": {
 "n": "Dévoluy",
 "c": "FR",
+"osm": "Dévoluy",
 "odl_km": 0.6,
-"k_apka": 100,
-"nazwa": "Dévoluy",
-"min": 1457.6,
-"max": 2494.2,
-"trasy": {
-"advanced": 4.6,
-"easy": 42.3,
-"freeride": 3.2,
-"intermediate": 17.1,
-"novice": 3.0,
-"other": 0.3
-},
+"km": 100,
+"kolory": [
+0.045,
+0.631,
+0.255,
+0.069
+],
+"kolory_z": "openskimap",
+"gora": 2500,
+"dol": 1457.6,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 1,
@@ -1690,18 +1659,18 @@
 "5dc251b4f21c4dba246f745b3d00859d183d5d06": {
 "n": "Nassfeld",
 "c": "AT,IT",
+"osm": "Nassfeld, Mokrine",
 "odl_km": 1.2,
-"k_apka": 110,
-"nazwa": "Nassfeld, Mokrine",
-"min": 612.3,
-"max": 1996.3,
-"trasy": {
-"advanced": 2.8,
-"easy": 21.7,
-"freeride": 0.6,
-"intermediate": 51.3,
-"novice": 0.0
-},
+"km": 110,
+"kolory": [
+0.006,
+0.297,
+0.656,
+0.041
+],
+"kolory_z": "apka",
+"gora": 2002,
+"dol": 612.3,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 6,
@@ -1713,18 +1682,18 @@
 "4ae8be1df66f9e30fd3ba0b03cd191cda44665bc": {
 "n": "Ski Juwel Alpbachtal-Wildschönau",
 "c": "AT",
+"osm": "Ski Juwel Alpbachtal-Wildschönau",
 "odl_km": 1.8,
-"k_apka": 97.7,
-"nazwa": "Ski Juwel Alpbachtal-Wildschönau",
-"min": 819.7,
-"max": 2025.7,
-"trasy": {
-"advanced": 4.2,
-"easy": 19.9,
-"intermediate": 45.3,
-"novice": 0.1,
-"other": 0.0
-},
+"km": 97.7,
+"kolory": [
+0.002,
+0.304,
+0.591,
+0.102
+],
+"kolory_z": "apka",
+"gora": 2030,
+"dol": 819.7,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 7,
@@ -1736,17 +1705,18 @@
 "df2bd5abc7c60af896261373af4d7b9d6085e5bf": {
 "n": "Wildkogel",
 "c": "AT",
+"osm": "Wildkogel",
 "odl_km": 0.9,
-"k_apka": 75,
-"nazwa": "Wildkogel",
-"min": 813.8,
-"max": 2125.2,
-"trasy": {
-"advanced": 3.8,
-"easy": 50.6,
-"intermediate": 14.0,
-"novice": 0.1
-},
+"km": 75,
+"kolory": [
+0.001,
+0.742,
+0.202,
+0.055
+],
+"kolory_z": "apka",
+"gora": 2150,
+"dol": 813.8,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 5,
@@ -1760,18 +1730,18 @@
 "b0a93ffd62df6dae4750a71875f77e24250d4169": {
 "n": "Bad Kleinkirchheim",
 "c": "AT",
+"osm": "Bad Kleinkirchheim",
 "odl_km": 0.4,
-"k_apka": 103,
-"nazwa": "Bad Kleinkirchheim",
-"min": 1012.4,
-"max": 2036.5,
-"trasy": {
-"advanced": 4.0,
-"easy": 20.6,
-"intermediate": 40.8,
-"novice": 4.2,
-"other": 0.1
-},
+"km": 103,
+"kolory": [
+0.055,
+0.298,
+0.595,
+0.052
+],
+"kolory_z": "apka",
+"gora": 2055,
+"dol": 1012.4,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 2,
@@ -1784,19 +1754,18 @@
 "f8176e48416adcfc9118014d5c390cd2099a6a18": {
 "n": "La Rosière",
 "c": "FR,IT",
+"osm": "La Rosière",
 "odl_km": 1.4,
-"k_apka": 67.8,
-"nazwa": "La Rosière",
-"min": 1191.7,
-"max": 2798.7,
-"trasy": {
-"advanced": 4.8,
-"easy": 29.3,
-"freeride": 2.9,
-"intermediate": 24.1,
-"novice": 6.5,
-"other": 0.3
-},
+"km": 67.8,
+"kolory": [
+0.1,
+0.453,
+0.372,
+0.074
+],
+"kolory_z": "apka",
+"gora": 2806,
+"dol": 1191.7,
 "wyciagi": {
 "chair_lift": 10,
 "drag_lift": 1,
@@ -1807,18 +1776,18 @@
 "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02": {
 "n": "Corviglia",
 "c": "CH",
+"osm": "Corviglia",
 "odl_km": 0.5,
-"k_apka": 155,
-"nazwa": "Corviglia",
-"min": 1733.4,
-"max": 3020.6,
-"trasy": {
-"advanced": 9.7,
-"easy": 24.4,
-"expert": 0.6,
-"intermediate": 31.0,
-"other": 1.7
-},
+"km": 155,
+"kolory": [
+0.0,
+0.24,
+0.595,
+0.165
+],
+"kolory_z": "apka",
+"gora": 3057,
+"dol": 1733.4,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 12,
@@ -1833,19 +1802,18 @@
 "12680fc9a50678784c430e16dd665faa22a6c47c": {
 "n": "Roccaraso - Rivisondoli",
 "c": "IT",
+"osm": "Roccaraso - Rivisondoli",
 "odl_km": 0.3,
-"k_apka": 90.5,
-"nazwa": "Roccaraso - Rivisondoli",
-"min": 1297.6,
-"max": 2128.9,
-"trasy": {
-"advanced": 13.0,
-"easy": 33.5,
-"expert": 0.0,
-"intermediate": 18.6,
-"novice": 0.1,
-"other": 1.3
-},
+"km": 90.5,
+"kolory": [
+0.003,
+0.51,
+0.288,
+0.2
+],
+"kolory_z": "apka",
+"gora": 2141,
+"dol": 1297.6,
 "wyciagi": {
 "chair_lift": 10,
 "drag_lift": 4,
@@ -1858,17 +1826,18 @@
 "f94a892361e284e65c670fa761f010ba207ff189": {
 "n": "Obergurgl-Hochgurgl",
 "c": "AT",
+"osm": "Obergurgl-Hochgurgl",
 "odl_km": 0.3,
-"k_apka": 112.2,
-"nazwa": "Obergurgl-Hochgurgl",
-"min": 1784.1,
-"max": 3023.5,
-"trasy": {
-"advanced": 8.4,
-"easy": 40.5,
-"intermediate": 17.4,
-"other": 0.4
-},
+"km": 112.2,
+"kolory": [
+0.0,
+0.611,
+0.262,
+0.127
+],
+"kolory_z": "apka",
+"gora": 3030,
+"dol": 1784.1,
 "wyciagi": {
 "chair_lift": 7,
 "funicular": 1,
@@ -1882,19 +1851,18 @@
 "a52b30a524e35adb64e78425a0a8e62dad0f0006": {
 "n": "Planai & Hochwurzen",
 "c": "AT",
+"osm": "Planai & Hochwurzen",
 "odl_km": 0.2,
-"k_apka": 65.4,
-"nazwa": "Planai & Hochwurzen",
-"min": 742.9,
-"max": 1900.7,
-"trasy": {
-"advanced": 4.2,
-"easy": 27.2,
-"freeride": 2.0,
-"intermediate": 32.8,
-"novice": 1.2,
-"other": 0.9
-},
+"km": 65.4,
+"kolory": [
+0.018,
+0.416,
+0.502,
+0.064
+],
+"kolory_z": "openskimap",
+"gora": 1904,
+"dol": 742.9,
 "wyciagi": {
 "chair_lift": 8,
 "funicular": 1,
@@ -1908,18 +1876,18 @@
 "1b306639a276ae1103bb8f7f682db30d717d65be": {
 "n": "Aramón Cerler",
 "c": "ES",
+"osm": "Aramón Cerler",
 "odl_km": 1.6,
-"k_apka": 64.8,
-"nazwa": "Aramón Cerler",
-"min": 1503.1,
-"max": 2617.6,
-"trasy": {
-"advanced": 9.5,
-"easy": 25.4,
-"intermediate": 24.1,
-"novice": 3.3,
-"other": 2.8
-},
+"km": 64.8,
+"kolory": [
+0.053,
+0.408,
+0.387,
+0.152
+],
+"kolory_z": "openskimap",
+"gora": 2618,
+"dol": 1503.1,
 "wyciagi": {
 "chair_lift": 10,
 "drag_lift": 2,
@@ -1931,19 +1899,18 @@
 "b1a655113e872a26a397061747cc833b8a6932b2": {
 "n": "Montgenèvre",
 "c": "FR,IT",
+"osm": "Montgenèvre",
 "odl_km": 0.3,
-"k_apka": 62,
-"nazwa": "Montgenèvre",
-"min": 1795.2,
-"max": 2581.2,
-"trasy": {
-"advanced": 7.1,
-"easy": 26.6,
-"freeride": 5.4,
-"intermediate": 17.2,
-"novice": 14.4,
-"other": 1.1
-},
+"km": 62,
+"kolory": [
+0.22,
+0.404,
+0.268,
+0.108
+],
+"kolory_z": "apka",
+"gora": 2581,
+"dol": 1795.2,
 "wyciagi": {
 "chair_lift": 9,
 "drag_lift": 3,
@@ -1956,18 +1923,18 @@
 "46e449b1b9a7bcdaf078066b4aee6b3fabd1fb32": {
 "n": "Auron",
 "c": "FR",
+"osm": "Auron",
 "odl_km": 1.0,
-"k_apka": 135,
-"nazwa": "Auron",
-"min": 1597,
-"max": 2444.9,
-"trasy": {
-"advanced": 7.8,
-"easy": 32.2,
-"freeride": 0.6,
-"intermediate": 20.0,
-"novice": 1.6
-},
+"km": 135,
+"kolory": [
+0.026,
+0.523,
+0.325,
+0.127
+],
+"kolory_z": "openskimap",
+"gora": 2450,
+"dol": 1597,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 9,
@@ -1981,19 +1948,18 @@
 "b63d5d59b7283cde4430ef60dc439bd31b07214d": {
 "n": "Villars/Gryon/Les Diablerets",
 "c": "CH",
+"osm": "Villars/Gryon/Les Diablerets",
 "odl_km": 1.6,
-"k_apka": 87,
-"nazwa": "Villars/Gryon/Les Diablerets",
-"min": 1127.1,
-"max": 2097,
-"trasy": {
-"advanced": 2.1,
-"easy": 39.2,
-"freeride": 5.9,
-"intermediate": 17.1,
-"novice": 1.3,
-"other": 0.1
-},
+"km": 87,
+"kolory": [
+0.022,
+0.657,
+0.286,
+0.035
+],
+"kolory_z": "openskimap",
+"gora": 2120,
+"dol": 1127.1,
 "wyciagi": {
 "chair_lift": 8,
 "gondola": 3,
@@ -2006,16 +1972,18 @@
 "d68b7ce7be8a7b5b3a0e020eeb9dce4770f0da6b": {
 "n": "Klausberg Skiarena",
 "c": "IT",
+"osm": "Klausberg Skiarena",
 "odl_km": 1.6,
-"k_apka": 60.4,
-"nazwa": "Klausberg Skiarena",
-"min": 938,
-"max": 2472.9,
-"trasy": {
-"advanced": 8.0,
-"easy": 30.6,
-"intermediate": 24.2
-},
+"km": 60.4,
+"kolory": [
+0.0,
+0.487,
+0.385,
+0.127
+],
+"kolory_z": "openskimap",
+"gora": 2477,
+"dol": 938,
 "wyciagi": {
 "chair_lift": 8,
 "gondola": 6,
@@ -2026,17 +1994,18 @@
 "dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90": {
 "n": "Seiser Alm - Mont de Sëuc - Alpe di Siusi",
 "c": "IT",
+"osm": "Seiser Alm - Mont de Sëuc - Alpe di Siusi, Seiser Alm, Alpe di Siusi, Mont de Sëuc",
 "odl_km": 1.3,
-"k_apka": 73,
-"nazwa": "Seiser Alm - Mont de Sëuc - Alpe di Siusi, Seiser Alm, Alpe di Siusi, Mont de Sëuc",
-"min": 1221.4,
-"max": 2220.6,
-"trasy": {
-"advanced": 3.1,
-"easy": 22.5,
-"intermediate": 37.3,
-"novice": 0.1
-},
+"km": 73,
+"kolory": [
+0.002,
+0.362,
+0.587,
+0.049
+],
+"kolory_z": "apka",
+"gora": 2220,
+"dol": 1221.4,
 "wyciagi": {
 "chair_lift": 15,
 "gondola": 2,
@@ -2048,18 +2017,18 @@
 "f9d49079770850663f3c200a1956a203489c57ac": {
 "n": "Flumserberg",
 "c": "CH",
+"osm": "Flumserberg",
 "odl_km": 0.8,
-"k_apka": 65,
-"nazwa": "Flumserberg",
-"min": 667.2,
-"max": 2218.1,
-"trasy": {
-"advanced": 8.8,
-"easy": 12.5,
-"freeride": 4.8,
-"intermediate": 32.2,
-"other": 1.1
-},
+"km": 65,
+"kolory": [
+0.0,
+0.234,
+0.602,
+0.164
+],
+"kolory_z": "apka",
+"gora": 2222,
+"dol": 667.2,
 "wyciagi": {
 "chair_lift": 8,
 "gondola": 4,
@@ -2071,17 +2040,18 @@
 "6ecf3eac97891cee8e38aa2e836e878db6ebe5a3": {
 "n": "Schmittenhöhe Zell am See",
 "c": "AT",
+"osm": "Schmittenhöhe Zell am See",
 "odl_km": 0.7,
-"k_apka": 77,
-"nazwa": "Schmittenhöhe Zell am See",
-"min": 756.9,
-"max": 1963.7,
-"trasy": {
-"advanced": 7.9,
-"easy": 23.8,
-"freeride": 5.7,
-"intermediate": 24.6
-},
+"km": 77,
+"kolory": [
+0.018,
+0.427,
+0.331,
+0.225
+],
+"kolory_z": "apka",
+"gora": 2000,
+"dol": 756.9,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 10,
@@ -2097,18 +2067,18 @@
 "8af93a64c41b59fca4705d30c106ef29fb24e042": {
 "n": "Le Grand-Bornand",
 "c": "FR",
+"osm": "Le Grand-Bornand",
 "odl_km": 0.9,
-"k_apka": 90,
-"nazwa": "Le Grand-Bornand",
-"min": 930.9,
-"max": 2026.7,
-"trasy": {
-"advanced": 2.1,
-"easy": 19.3,
-"intermediate": 16.1,
-"novice": 19.9,
-"other": 3.0
-},
+"km": 90,
+"kolory": [
+0.347,
+0.336,
+0.28,
+0.037
+],
+"kolory_z": "openskimap",
+"gora": 2100,
+"dol": 930.9,
 "wyciagi": {
 "chair_lift": 10,
 "drag_lift": 3,
@@ -2120,17 +2090,18 @@
 "7512fc8f0f012bbc88e7e68cb48fdf60b8053429": {
 "n": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
 "c": "CH",
+"osm": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
 "odl_km": 1.9,
-"k_apka": 105,
-"nazwa": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
-"min": 944.4,
-"max": 2001.9,
-"trasy": {
-"advanced": 5.3,
-"easy": 36.6,
-"freeride": 1.8,
-"intermediate": 16.9
-},
+"km": 105,
+"kolory": [
+0.008,
+0.607,
+0.3,
+0.085
+],
+"kolory_z": "apka",
+"gora": 2011,
+"dol": 944.4,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 4,
@@ -2141,18 +2112,18 @@
 "870daba91bf45e41f76102b45565876b61861a50": {
 "n": "Super Besse",
 "c": "FR",
+"osm": "Super Besse",
 "odl_km": 1.5,
-"k_apka": 30,
-"nazwa": "Super Besse",
-"min": 1280.7,
-"max": 1829.5,
-"trasy": {
-"advanced": 5.4,
-"easy": 15.3,
-"intermediate": 10.1,
-"novice": 5.4,
-"other": 0.0
-},
+"km": 30,
+"kolory": [
+0.149,
+0.423,
+0.279,
+0.149
+],
+"kolory_z": "openskimap",
+"gora": 1850,
+"dol": 1280.7,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 1,
@@ -2164,18 +2135,18 @@
 "10f2ef5a778b65fdea26f0662b08e83c8b979356": {
 "n": "Les Contamines",
 "c": "FR",
+"osm": "Megève",
 "odl_km": 6.0,
-"k_apka": 120,
-"nazwa": "Megève",
-"min": 819.7,
-"max": 2370.7,
-"trasy": {
-"advanced": 13.1,
-"easy": 42.2,
-"freeride": 7.8,
-"intermediate": 50.4,
-"novice": 23.8
-},
+"km": 120,
+"kolory": [
+0.184,
+0.326,
+0.389,
+0.101
+],
+"kolory_z": "openskimap",
+"gora": 2437,
+"dol": 819.7,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 18,
@@ -2189,19 +2160,18 @@
 "35a6ed0e1f5424feddcbc15b62e84b1b97f07624": {
 "n": "Sestriere",
 "c": "IT",
+"osm": "Sestriere",
 "odl_km": 1.1,
-"k_apka": 57.5,
-"nazwa": "Sestriere",
-"min": 1600,
-"max": 2786.2,
-"trasy": {
-"advanced": 9.8,
-"easy": 25.2,
-"freeride": 0.2,
-"intermediate": 21.9,
-"novice": 1.6,
-"other": 0.4
-},
+"km": 57.5,
+"kolory": [
+0.027,
+0.388,
+0.415,
+0.169
+],
+"kolory_z": "apka",
+"gora": 2786,
+"dol": 1600,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 8,
@@ -2213,18 +2183,18 @@
 "a82f34f376325886d7e9645f44a5f0e20084e78f": {
 "n": "Sauze D'Oulx",
 "c": "IT",
+"osm": "Sauze D'Oulx",
 "odl_km": 1.1,
-"k_apka": 57.3,
-"nazwa": "Sauze D'Oulx",
-"min": 1385.2,
-"max": 2554.6,
-"trasy": {
-"advanced": 2.6,
-"easy": 14.7,
-"intermediate": 41.3,
-"novice": 0.3,
-"other": 0.4
-},
+"km": 57.3,
+"kolory": [
+0.005,
+0.25,
+0.701,
+0.044
+],
+"kolory_z": "apka",
+"gora": 2688,
+"dol": 1385.2,
 "wyciagi": {
 "chair_lift": 10,
 "magic_carpet": 5,
@@ -2234,18 +2204,18 @@
 "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f": {
 "n": "Madonna di Campiglio",
 "c": "IT",
+"osm": "Campiglio Dolomiti di Brenta",
 "odl_km": 1.1,
-"k_apka": 56,
-"nazwa": "Campiglio Dolomiti di Brenta",
-"min": 1512.6,
-"max": 2510.9,
-"trasy": {
-"advanced": 7.4,
-"easy": 29.9,
-"intermediate": 20.3,
-"novice": 0.1,
-"other": 0.7
-},
+"km": 56,
+"kolory": [
+0.002,
+0.518,
+0.352,
+0.128
+],
+"kolory_z": "openskimap",
+"gora": 2504,
+"dol": 1512.6,
 "wyciagi": {
 "chair_lift": 11,
 "drag_lift": 2,
@@ -2257,18 +2227,18 @@
 "bffad13dcc96a8c292c819dc670726b0be3a7f5d": {
 "n": "Ponte di Legno - Passo Tonale",
 "c": "IT",
+"osm": "Ponte di Legno - Passo Tonale",
 "odl_km": 1.5,
-"k_apka": 100,
-"nazwa": "Ponte di Legno - Passo Tonale",
-"min": 1119.9,
-"max": 2993.4,
-"trasy": {
-"advanced": 10.5,
-"easy": 14.8,
-"expert": 0.1,
-"intermediate": 31.7,
-"novice": 0.1
-},
+"km": 100,
+"kolory": [
+0.004,
+0.254,
+0.556,
+0.187
+],
+"kolory_z": "apka",
+"gora": 3000,
+"dol": 1119.9,
 "wyciagi": {
 "chair_lift": 17,
 "gondola": 7,
@@ -2279,19 +2249,18 @@
 "92676053fdc889afa65b91206f5158532b3fafcc": {
 "n": "Villard de Lans - Corrençon",
 "c": "FR",
+"osm": "Villard de Lans - Corrençon",
 "odl_km": 0.4,
-"k_apka": 125,
-"nazwa": "Villard de Lans - Corrençon",
-"min": 1107.6,
-"max": 2055.3,
-"trasy": {
-"advanced": 8.6,
-"easy": 18.6,
-"expert": 0.3,
-"freeride": 1.5,
-"intermediate": 13.0,
-"novice": 19.9
-},
+"km": 125,
+"kolory": [
+0.329,
+0.308,
+0.215,
+0.147
+],
+"kolory_z": "openskimap",
+"gora": 2050,
+"dol": 1107.6,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 9,
@@ -2305,17 +2274,18 @@
 "80f1b9fb69d6d58d8c0211a019de956673e86a18": {
 "n": "Pila ski",
 "c": "IT",
+"osm": "Pila ski",
 "odl_km": 2.2,
-"k_apka": 70,
-"nazwa": "Pila ski",
-"min": 1533.2,
-"max": 2723.2,
-"trasy": {
-"advanced": 7.7,
-"easy": 9.4,
-"intermediate": 38.2,
-"novice": 0.3
-},
+"km": 70,
+"kolory": [
+0.005,
+0.169,
+0.687,
+0.138
+],
+"kolory_z": "apka",
+"gora": 2740,
+"dol": 1533.2,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 6,
@@ -2326,17 +2296,18 @@
 "170c8c0d276b50ceeb50658829c7dcd487fcd18c": {
 "n": "Saint-Luc - Chandolin",
 "c": "CH",
+"osm": "Saint-Luc - Chandolin",
 "odl_km": 0.6,
-"k_apka": 60,
-"nazwa": "Saint-Luc - Chandolin",
-"min": 1681.6,
-"max": 2972.8,
-"trasy": {
-"advanced": 7.3,
-"easy": 20.4,
-"freeride": 1.5,
-"intermediate": 26.4
-},
+"km": 60,
+"kolory": [
+0.001,
+0.375,
+0.501,
+0.122
+],
+"kolory_z": "apka",
+"gora": 2980,
+"dol": 1681.6,
 "wyciagi": {
 "chair_lift": 3,
 "funicular": 2,
@@ -2348,18 +2319,18 @@
 "c349bb235a74def4c527ddf3fdb200ce99c18fe2": {
 "n": "Les 7 Laux",
 "c": "FR",
+"osm": "Les 7 Laux",
 "odl_km": 0.3,
-"k_apka": 120,
-"nazwa": "Les 7 Laux",
-"min": 1332.6,
-"max": 2371.6,
-"trasy": {
-"advanced": 16.6,
-"easy": 18.3,
-"intermediate": 16.2,
-"novice": 10.2,
-"other": 0.0
-},
+"km": 120,
+"kolory": [
+0.166,
+0.299,
+0.264,
+0.271
+],
+"kolory_z": "openskimap",
+"gora": 2400,
+"dol": 1332.6,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 6,
@@ -2372,18 +2343,18 @@
 "6a9f3afdd5d590a14770fdb7a8e90c6285b18035": {
 "n": "Isola 2000",
 "c": "FR",
+"osm": "Isola 2000",
 "odl_km": 0.4,
-"k_apka": 120,
-"nazwa": "Isola 2000",
-"min": 1827.7,
-"max": 2601,
-"trasy": {
-"advanced": 4.5,
-"easy": 24.7,
-"freeride": 1.3,
-"intermediate": 14.5,
-"novice": 9.9
-},
+"km": 120,
+"kolory": [
+0.185,
+0.461,
+0.271,
+0.084
+],
+"kolory_z": "openskimap",
+"gora": 2603,
+"dol": 1827.7,
 "wyciagi": {
 "chair_lift": 7,
 "funicular": 1,
@@ -2395,18 +2366,18 @@
 "ac19567d24dc4579c52d9eeef24309e3665dfa89": {
 "n": "Hochoetz-Kühtai",
 "c": "AT",
+"osm": "Hochoetz-Kühtai",
 "odl_km": 1.3,
-"k_apka": 54.2,
-"nazwa": "Hochoetz-Kühtai",
-"min": 1407.5,
-"max": 2507.2,
-"trasy": {
-"advanced": 7.4,
-"easy": 14.4,
-"intermediate": 34.5,
-"novice": 0.8,
-"other": 2.0
-},
+"km": 54.2,
+"kolory": [
+0.014,
+0.252,
+0.604,
+0.13
+],
+"kolory_z": "openskimap",
+"gora": 2507,
+"dol": 1407.5,
 "wyciagi": {
 "chair_lift": 12,
 "gondola": 3,
@@ -2419,18 +2390,18 @@
 "4d9c0191491227da58bc418ee8633c62485f29c8": {
 "n": "Grand Tourmalet",
 "c": "FR",
+"osm": "Grand Tourmalet",
 "odl_km": 0.8,
-"k_apka": 100,
-"nazwa": "Grand Tourmalet",
-"min": 1458.7,
-"max": 2463.8,
-"trasy": {
-"advanced": 5.1,
-"easy": 30.3,
-"freeride": 1.8,
-"intermediate": 10.6,
-"novice": 6.5
-},
+"km": 100,
+"kolory": [
+0.124,
+0.577,
+0.202,
+0.097
+],
+"kolory_z": "openskimap",
+"gora": 2500,
+"dol": 1458.7,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 14,
@@ -2442,19 +2413,18 @@
 "fc29dc943652ee283066ab19aa9eb0a74e5ef8e9": {
 "n": "Domaine skiable Valberg",
 "c": "FR",
+"osm": "Domaine skiable Valberg",
 "odl_km": 1.0,
-"k_apka": 90,
-"nazwa": "Domaine skiable Valberg",
-"min": 1414.4,
-"max": 2012.3,
-"trasy": {
-"advanced": 4.2,
-"easy": 13.6,
-"freeride": 0.5,
-"intermediate": 22.1,
-"novice": 14.0,
-"other": 0.2
-},
+"km": 90,
+"kolory": [
+0.26,
+0.252,
+0.41,
+0.078
+],
+"kolory_z": "openskimap",
+"gora": 2020,
+"dol": 1414.4,
 "wyciagi": {
 "chair_lift": 7,
 "magic_carpet": 4,
@@ -2465,17 +2435,18 @@
 "d42aa81cb4e1cba7f24c0f4f19a158df01fe6086": {
 "n": "Les Orres",
 "c": "FR",
+"osm": "Les Orres",
 "odl_km": 0.6,
-"k_apka": 100,
-"nazwa": "Les Orres",
-"min": 1553.5,
-"max": 2699.6,
-"trasy": {
-"advanced": 5.1,
-"easy": 8.8,
-"intermediate": 25.4,
-"novice": 14.4
-},
+"km": 100,
+"kolory": [
+0.268,
+0.164,
+0.473,
+0.095
+],
+"kolory_z": "openskimap",
+"gora": 2720,
+"dol": 1553.5,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 1,
@@ -2486,18 +2457,18 @@
 "0e32d9bd72195acaa33ba6c2d18ba4ad1562a055": {
 "n": "Le Sauze 1400 / Le Super-Sauze 1700",
 "c": "FR",
+"osm": "Le Sauze 1400 / Le Super-Sauze 1700",
 "odl_km": 0.7,
-"k_apka": 65,
-"nazwa": "Le Sauze 1400 / Le Super-Sauze 1700",
-"min": 1374.2,
-"max": 2388.3,
-"trasy": {
-"advanced": 2.7,
-"easy": 17.5,
-"freeride": 9.5,
-"intermediate": 18.2,
-"novice": 5.5
-},
+"km": 65,
+"kolory": [
+0.125,
+0.399,
+0.415,
+0.062
+],
+"kolory_z": "openskimap",
+"gora": 2450,
+"dol": 1374.2,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 1,
@@ -2507,17 +2478,18 @@
 "00e3880c19b3ca1bb412d2274d3c15bf4a2598f9": {
 "n": "Ski Civetta",
 "c": "IT",
+"osm": "Ski Civetta",
 "odl_km": 0.5,
-"k_apka": 72,
-"nazwa": "Ski Civetta",
-"min": 983.5,
-"max": 2078.3,
-"trasy": {
-"advanced": 4.2,
-"easy": 22.0,
-"intermediate": 26.2,
-"novice": 0.6
-},
+"km": 72,
+"kolory": [
+0.011,
+0.415,
+0.494,
+0.079
+],
+"kolory_z": "apka",
+"gora": 2100,
+"dol": 983.5,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 3,
@@ -2528,17 +2500,18 @@
 "26affab63c6efa3eb88812bf68e50db4ff988dbe": {
 "n": "Ski Area San Pellegrino - Falcade",
 "c": "IT",
+"osm": "Ski Area San Pellegrino - Falcade",
 "odl_km": 1.0,
-"k_apka": 67.5,
-"nazwa": "Ski Area San Pellegrino - Falcade",
-"min": 1215.8,
-"max": 2512.8,
-"trasy": {
-"advanced": 6.5,
-"easy": 20.8,
-"intermediate": 25.3,
-"novice": 0.0
-},
+"km": 67.5,
+"kolory": [
+0.0,
+0.395,
+0.481,
+0.124
+],
+"kolory_z": "apka",
+"gora": 2513,
+"dol": 1215.8,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 9,
@@ -2550,16 +2523,18 @@
 "723611e5c6bd7d52526c22a4eb1040eb82a0b759": {
 "n": "Katschberg-Aineck",
 "c": "AT",
+"osm": "Katschberg-Aineck",
 "odl_km": 1.2,
-"k_apka": 80,
-"nazwa": "Katschberg-Aineck",
-"min": 1062,
-"max": 2210.7,
-"trasy": {
-"advanced": 6.0,
-"easy": 10.1,
-"intermediate": 31.3
-},
+"km": 80,
+"kolory": [
+0.002,
+0.438,
+0.455,
+0.105
+],
+"kolory_z": "apka",
+"gora": 2220,
+"dol": 1062,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 1,
@@ -2572,19 +2547,18 @@
 "fc89413ef26e4479473070112eb1e72e15b3d23f": {
 "n": "Großarltal-Dorfgastein",
 "c": "AT",
+"osm": "Großarltal-Dorfgastein",
 "odl_km": 0.8,
-"k_apka": 67.5,
-"nazwa": "Großarltal-Dorfgastein",
-"min": 847.4,
-"max": 2027.1,
-"trasy": {
-"advanced": 1.2,
-"easy": 22.7,
-"expert": 1.5,
-"intermediate": 27.4,
-"novice": 0.3,
-"other": 0.4
-},
+"km": 67.5,
+"kolory": [
+0.006,
+0.427,
+0.515,
+0.053
+],
+"kolory_z": "apka",
+"gora": 2033,
+"dol": 847.4,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 6,
@@ -2596,18 +2570,18 @@
 "03fcc0299c9030bf81bf077f9a94ee0b327040d9": {
 "n": "Masella",
 "c": "ES",
+"osm": "Masella",
 "odl_km": 0.2,
-"k_apka": 51.6,
-"nazwa": "Masella",
-"min": 1615.4,
-"max": 2508.9,
-"trasy": {
-"advanced": 2.9,
-"easy": 24.0,
-"expert": 1.2,
-"intermediate": 22.3,
-"novice": 1.4
-},
+"km": 51.6,
+"kolory": [
+0.027,
+0.463,
+0.431,
+0.079
+],
+"kolory_z": "openskimap",
+"gora": 2510,
+"dol": 1615.4,
 "wyciagi": {
 "chair_lift": 5,
 "drag_lift": 5,
@@ -2619,17 +2593,18 @@
 "13e89a4b35899c5870e686d3481b0c3f25892320": {
 "n": "Chamrousse",
 "c": "FR",
+"osm": "Chamrousse",
 "odl_km": 0.1,
-"k_apka": 90,
-"nazwa": "Chamrousse",
-"min": 1411.1,
-"max": 2245.5,
-"trasy": {
-"advanced": 6.8,
-"easy": 22.3,
-"intermediate": 18.6,
-"novice": 4.8
-},
+"km": 90,
+"kolory": [
+0.091,
+0.425,
+0.354,
+0.13
+],
+"kolory_z": "openskimap",
+"gora": 2250,
+"dol": 1411.1,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 2,
@@ -2641,17 +2616,18 @@
 "73a929fdb6f99344480b7fc4e7f2e457e444b217": {
 "n": "Meiringen - Hasliberg",
 "c": "CH",
+"osm": "Meiringen - Hasliberg",
 "odl_km": 0.9,
-"k_apka": 60,
-"nazwa": "Meiringen - Hasliberg",
-"min": 1051.6,
-"max": 2432.6,
-"trasy": {
-"advanced": 5.4,
-"easy": 18.4,
-"intermediate": 26.9,
-"novice": 0.2
-},
+"km": 60,
+"kolory": [
+0.004,
+0.361,
+0.528,
+0.106
+],
+"kolory_z": "apka",
+"gora": 2433,
+"dol": 1051.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -2664,18 +2640,18 @@
 "cb17ba3f010488194237ab23a00c94f211bf46da": {
 "n": "Ax 3 Domaines",
 "c": "FR",
+"osm": "Ax 3 Domaines",
 "odl_km": 1.3,
-"k_apka": 80,
-"nazwa": "Ax 3 Domaines",
-"min": 1376.3,
-"max": 2344.7,
-"trasy": {
-"advanced": 5.1,
-"easy": 20.5,
-"intermediate": 10.5,
-"novice": 14.6,
-"other": 0.1
-},
+"km": 80,
+"kolory": [
+0.288,
+0.404,
+0.207,
+0.101
+],
+"kolory_z": "openskimap",
+"gora": 2346,
+"dol": 1376.3,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 3,
@@ -2688,17 +2664,18 @@
 "3669872cd370e40a419797142ee6045858777407": {
 "n": "Kals-Matrei",
 "c": "AT",
+"osm": "Kals-Matrei",
 "odl_km": 0.3,
-"k_apka": 40,
-"nazwa": "Kals-Matrei",
-"min": 927.8,
-"max": 2421.6,
-"trasy": {
-"advanced": 12.3,
-"easy": 21.5,
-"intermediate": 17.7,
-"other": 0.8
-},
+"km": 40,
+"kolory": [
+0.0,
+0.417,
+0.344,
+0.239
+],
+"kolory_z": "apka",
+"gora": 2426,
+"dol": 927.8,
 "wyciagi": {
 "chair_lift": 5,
 "funicular": 1,
@@ -2711,17 +2688,18 @@
 "293ceddf2ced898a483558519740f4f0dee9225f": {
 "n": "Orcières Merlette",
 "c": "FR",
+"osm": "Orcières Merlette",
 "odl_km": 0.5,
-"k_apka": 100,
-"nazwa": "Orcières Merlette",
-"min": 1825.7,
-"max": 2731,
-"trasy": {
-"advanced": 4.6,
-"easy": 22.4,
-"intermediate": 19.4,
-"novice": 3.0
-},
+"km": 100,
+"kolory": [
+0.061,
+0.453,
+0.393,
+0.093
+],
+"kolory_z": "openskimap",
+"gora": 2725,
+"dol": 1825.7,
 "wyciagi": {
 "chair_lift": 5,
 "drag_lift": 13,
@@ -2733,17 +2711,18 @@
 "fd2502303c53c45c2a6c5dd332f5105bb3c95179": {
 "n": "Hintertuxer Gletscher",
 "c": "AT",
+"osm": "Hintertuxer Gletscher",
 "odl_km": 0.8,
-"k_apka": 64,
-"nazwa": "Hintertuxer Gletscher",
-"min": 1499.6,
-"max": 3245.3,
-"trasy": {
-"advanced": 4.7,
-"easy": 17.9,
-"intermediate": 31.4,
-"other": 1.2
-},
+"km": 64,
+"kolory": [
+0.0,
+0.331,
+0.581,
+0.087
+],
+"kolory_z": "apka",
+"gora": 3250,
+"dol": 1499.6,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 1,
@@ -2756,19 +2735,18 @@
 "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f": {
 "n": "Nauders Bergkastel",
 "c": "AT",
+"osm": "Nauders Bergkastel",
 "odl_km": 2.3,
-"k_apka": 75,
-"nazwa": "Nauders Bergkastel",
-"min": 1342.1,
-"max": 2734.5,
-"trasy": {
-"advanced": 5.1,
-"easy": 12.4,
-"expert": 0.6,
-"freeride": 5.6,
-"intermediate": 25.4,
-"novice": 0.0
-},
+"km": 75,
+"kolory": [
+0.0,
+0.285,
+0.584,
+0.131
+],
+"kolory_z": "apka",
+"gora": 2750,
+"dol": 1342.1,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 1,
@@ -2780,17 +2758,18 @@
 "29248afecbb89253d31145bb08025956c1bfb71a": {
 "n": "Warth-Schröcken",
 "c": "AT",
+"osm": "Warth-Schröcken",
 "odl_km": 1.2,
-"k_apka": 48.9,
-"nazwa": "Warth-Schröcken",
-"min": 1513.2,
-"max": 2050.9,
-"trasy": {
-"advanced": 8.1,
-"easy": 26.6,
-"intermediate": 14.5,
-"other": 0.0
-},
+"km": 48.9,
+"kolory": [
+0.0,
+0.544,
+0.29,
+0.166
+],
+"kolory_z": "apka",
+"gora": 2051,
+"dol": 1513.2,
 "wyciagi": {
 "chair_lift": 12,
 "gondola": 1,
@@ -2800,17 +2779,18 @@
 "6eebeff16c8b480fc1335c8bed596286706cb776": {
 "n": "La Molina",
 "c": "ES",
+"osm": "La Molina",
 "odl_km": 0.7,
-"k_apka": 48.6,
-"nazwa": "La Molina",
-"min": 1652.8,
-"max": 2518.4,
-"trasy": {
-"advanced": 4.7,
-"easy": 19.5,
-"intermediate": 17.9,
-"novice": 6.9
-},
+"km": 48.6,
+"kolory": [
+0.141,
+0.398,
+0.365,
+0.096
+],
+"kolory_z": "openskimap",
+"gora": 2518,
+"dol": 1652.8,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 3,
@@ -2821,18 +2801,18 @@
 "fc37a3084eeca48d1ce164dc7a5862723aaf2013": {
 "n": "Saas Fee",
 "c": "CH",
+"osm": "Saas Fee",
 "odl_km": 0.5,
-"k_apka": 101,
-"nazwa": "Saas Fee",
-"min": 1779.6,
-"max": 3555.9,
-"trasy": {
-"advanced": 2.3,
-"easy": 21.6,
-"freeride": 3.2,
-"intermediate": 21.4,
-"other": 0.0
-},
+"km": 101,
+"kolory": [
+0.003,
+0.376,
+0.587,
+0.034
+],
+"kolory_z": "apka",
+"gora": 3573,
+"dol": 1779.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 2,
@@ -2847,19 +2827,18 @@
 "17a2aed27cfa6b593c5df9770900555623db6adf": {
 "n": "Praz de Lys Sommand",
 "c": "FR",
+"osm": "Praz de Lys Sommand",
 "odl_km": 0.1,
-"k_apka": 72,
-"nazwa": "Praz de Lys Sommand",
-"min": 1246.1,
-"max": 1960,
-"trasy": {
-"advanced": 5.1,
-"easy": 24.7,
-"expert": 1.3,
-"intermediate": 12.0,
-"novice": 4.3,
-"other": 0.1
-},
+"km": 72,
+"kolory": [
+0.091,
+0.521,
+0.253,
+0.135
+],
+"kolory_z": "openskimap",
+"gora": 1966,
+"dol": 1246.1,
 "wyciagi": {
 "chair_lift": 7,
 "magic_carpet": 2,
@@ -2869,17 +2848,18 @@
 "cd6cd576ac1a8785d423d174200b9a4a920df1e1": {
 "n": "Jasna Low Tatras",
 "c": "SK",
+"osm": "Jasna Low Tatras",
 "odl_km": 0.1,
-"k_apka": 47,
-"nazwa": "Jasna Low Tatras",
-"min": 943,
-"max": 2003.1,
-"trasy": {
-"advanced": 4.7,
-"easy": 28.0,
-"intermediate": 13.9,
-"novice": 0.4
-},
+"km": 47,
+"kolory": [
+0.009,
+0.596,
+0.296,
+0.1
+],
+"kolory_z": "openskimap",
+"gora": 2004,
+"dol": 943,
 "wyciagi": {
 "chair_lift": 8,
 "funicular": 1,
@@ -2892,17 +2872,18 @@
 "712f8e147bed9e60894d62fb3dad2619ac81966a": {
 "n": "Folgaria",
 "c": "IT",
+"osm": "Folgaria, Area sciistica Folgaria",
 "odl_km": 0.2,
-"k_apka": 74,
-"nazwa": "Folgaria, Area sciistica Folgaria",
-"min": 1176.3,
-"max": 1811.2,
-"trasy": {
-"advanced": 2.0,
-"easy": 31.2,
-"intermediate": 17.0,
-"novice": 0.2
-},
+"km": 74,
+"kolory": [
+0.005,
+0.582,
+0.355,
+0.058
+],
+"kolory_z": "apka",
+"gora": 1824,
+"dol": 1176.3,
 "wyciagi": {
 "chair_lift": 17,
 "drag_lift": 2,
@@ -2914,18 +2895,18 @@
 "bc0361849d0e6e33ef5d9cd035522200a3125df1": {
 "n": "Kaprun - Kitzsteinhorn/Maiskogel",
 "c": "AT",
+"osm": "Kaprun - Kitzsteinhorn/Maiskogel",
 "odl_km": 3.5,
-"k_apka": 62.5,
-"nazwa": "Kaprun - Kitzsteinhorn/Maiskogel",
-"min": 765,
-"max": 2925.1,
-"trasy": {
-"advanced": 7.3,
-"easy": 20.1,
-"freeride": 7.5,
-"intermediate": 11.1,
-"other": 0.7
-},
+"km": 62.5,
+"kolory": [
+0.052,
+0.453,
+0.342,
+0.153
+],
+"kolory_z": "apka",
+"gora": 3029,
+"dol": 765,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 6,
@@ -2940,17 +2921,18 @@
 "ab7961704073ef3c88692eee6638c6622112defc": {
 "n": "Arabba",
 "c": "IT",
+"osm": "Arabba",
 "odl_km": 0.4,
-"k_apka": 63,
-"nazwa": "Arabba",
-"min": 1607.3,
-"max": 2485.1,
-"trasy": {
-"advanced": 5.9,
-"easy": 13.7,
-"intermediate": 14.0,
-"other": 12.1
-},
+"km": 63,
+"kolory": [
+0.0,
+0.368,
+0.473,
+0.158
+],
+"kolory_z": "apka",
+"gora": 3269,
+"dol": 1607.3,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 9,
@@ -2961,19 +2943,18 @@
 "38b6ee8843fc22a5b81e90354754e0a7f8312db9": {
 "n": "Le Lioran",
 "c": "FR",
+"osm": "Le Lioran",
 "odl_km": 1.7,
-"k_apka": 60,
-"nazwa": "Le Lioran",
-"min": 1161,
-"max": 1822.4,
-"trasy": {
-"advanced": 5.5,
-"easy": 16.8,
-"freeride": 1.2,
-"intermediate": 10.9,
-"novice": 12.3,
-"other": 0.1
-},
+"km": 60,
+"kolory": [
+0.27,
+0.369,
+0.24,
+0.121
+],
+"kolory_z": "openskimap",
+"gora": 1820,
+"dol": 1161,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 8,
@@ -2984,18 +2965,18 @@
 "a3f181286a5893208aa7d7b7d1704bb923673003": {
 "n": "Les Karellis",
 "c": "FR",
+"osm": "Les Karellis",
 "odl_km": 0.2,
-"k_apka": 60,
-"nazwa": "Les Karellis",
-"min": 1549.9,
-"max": 2483.8,
-"trasy": {
-"advanced": 4.0,
-"easy": 11.4,
-"freeride": 0.8,
-"intermediate": 15.8,
-"novice": 13.2
-},
+"km": 60,
+"kolory": [
+0.297,
+0.257,
+0.356,
+0.09
+],
+"kolory_z": "openskimap",
+"gora": 2482,
+"dol": 1549.9,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 2,
@@ -3006,17 +2987,18 @@
 "8209eb8445fb31f73b7de8b2a3c022ea8d2cdf3b": {
 "n": "Brandnertal – Brand/​Bürserberg",
 "c": "AT",
+"osm": "Brandnertal – Brand/Bürserberg",
 "odl_km": 0.3,
-"k_apka": 47.6,
-"nazwa": "Brandnertal – Brand/Bürserberg",
-"min": 888.5,
-"max": 1971.3,
-"trasy": {
-"easy": 23.6,
-"expert": 1.7,
-"intermediate": 24.2,
-"other": 0.2
-},
+"km": 47.6,
+"kolory": [
+0.0,
+0.488,
+0.478,
+0.034
+],
+"kolory_z": "apka",
+"gora": 2000,
+"dol": 888.5,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -3029,19 +3011,18 @@
 "41a3d206c05cc02a76b6de6325ca161b1762cb2d": {
 "n": "Skiarena Andermatt-Sedrun",
 "c": "CH",
+"osm": "Skiarena Andermatt-Sedrun",
 "odl_km": 1.2,
-"k_apka": 70,
-"nazwa": "Skiarena Andermatt-Sedrun",
-"min": 1436.5,
-"max": 2595.4,
-"trasy": {
-"advanced": 1.6,
-"easy": 23.6,
-"expert": 0.5,
-"freeride": 4.3,
-"intermediate": 17.9,
-"novice": 0.7
-},
+"km": 70,
+"kolory": [
+0.011,
+0.406,
+0.444,
+0.139
+],
+"kolory_z": "apka",
+"gora": 2600,
+"dol": 1436.5,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 8,
@@ -3053,18 +3034,18 @@
 "2cbe407409b5340a8a35266314043918b4f7526f": {
 "n": "Savognin",
 "c": "CH",
+"osm": "Savognin",
 "odl_km": 1.5,
-"k_apka": 73.5,
-"nazwa": "Savognin",
-"min": 1591.8,
-"max": 2699.8,
-"trasy": {
-"advanced": 1.9,
-"easy": 18.7,
-"intermediate": 21.3,
-"novice": 2.3,
-"other": 0.0
-},
+"km": 73.5,
+"kolory": [
+0.056,
+0.464,
+0.441,
+0.039
+],
+"kolory_z": "apka",
+"gora": 2713,
+"dol": 1591.8,
 "wyciagi": {
 "chair_lift": 1,
 "gondola": 1,
@@ -3074,17 +3055,18 @@
 "583dbc4651db7ebcc7875a11180b634ec108ba8a": {
 "n": "Skiresort Černá Hora-Pec",
 "c": "CZ",
+"osm": "Skiresort Černá Hora-Pec",
 "odl_km": 3.1,
-"k_apka": 44,
-"nazwa": "Skiresort Černá Hora-Pec",
-"min": 563.1,
-"max": 1279.9,
-"trasy": {
-"advanced": 1.2,
-"easy": 20.0,
-"intermediate": 21.7,
-"novice": 1.1
-},
+"km": 44,
+"kolory": [
+0.025,
+0.455,
+0.493,
+0.027
+],
+"kolory_z": "apka",
+"gora": 1280,
+"dol": 563.1,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 1,
@@ -3099,16 +3081,18 @@
 "71c073dc36516a01f114c98708db04e208feafd1": {
 "n": "Flachau",
 "c": "AT",
+"osm": "Flachau",
 "odl_km": 0.4,
-"k_apka": 43.7,
-"nazwa": "Flachau",
-"min": 882.4,
-"max": 1976.5,
-"trasy": {
-"advanced": 1.7,
-"easy": 9.7,
-"intermediate": 34.3
-},
+"km": 43.7,
+"kolory": [
+0.0,
+0.212,
+0.751,
+0.037
+],
+"kolory_z": "openskimap",
+"gora": 1976,
+"dol": 882.4,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 7,
@@ -3123,18 +3107,18 @@
 "851128bb56a54648e73d41ecdaca409350648f33": {
 "n": "Peyragudes",
 "c": "FR",
+"osm": "Peyragudes",
 "odl_km": 0.7,
-"k_apka": 42,
-"nazwa": "Peyragudes",
-"min": 1388.8,
-"max": 2359.7,
-"trasy": {
-"advanced": 6.5,
-"easy": 17.1,
-"intermediate": 15.9,
-"novice": 3.4,
-"other": 0.8
-},
+"km": 42,
+"kolory": [
+0.079,
+0.399,
+0.371,
+0.152
+],
+"kolory_z": "openskimap",
+"gora": 2400,
+"dol": 1388.8,
 "wyciagi": {
 "chair_lift": 9,
 "drag_lift": 1,
@@ -3146,17 +3130,18 @@
 "c9f7bd1feef91e49dbdae4831ed347243b5dfa33": {
 "n": "Scuol Motta Naluns",
 "c": "CH",
+"osm": "Scuol Motta Naluns",
 "odl_km": 1.7,
-"k_apka": 70,
-"nazwa": "Scuol Motta Naluns",
-"min": 1294,
-"max": 2792.2,
-"trasy": {
-"advanced": 3.3,
-"easy": 17.5,
-"intermediate": 21.7,
-"novice": 0.9
-},
+"km": 70,
+"kolory": [
+0.025,
+0.401,
+0.498,
+0.076
+],
+"kolory_z": "apka",
+"gora": 2785,
+"dol": 1294,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 1,
@@ -3167,17 +3152,18 @@
 "f93e740601821a663803ec50529854339b744b27": {
 "n": "Courmayeur",
 "c": "IT",
+"osm": "Courmayeur",
 "odl_km": 0.8,
-"k_apka": 41.5,
-"nazwa": "Courmayeur",
-"min": 1204.3,
-"max": 2749.3,
-"trasy": {
-"advanced": 5.0,
-"easy": 16.3,
-"intermediate": 21.3,
-"other": 0.2
-},
+"km": 41.5,
+"kolory": [
+0.0,
+0.383,
+0.5,
+0.117
+],
+"kolory_z": "apka",
+"gora": 2755,
+"dol": 1204.3,
 "wyciagi": {
 "cable_car": 6,
 "chair_lift": 7,
@@ -3189,17 +3175,18 @@
 "11b4273361f22eb084db41a3270d66fe1db2e7c1": {
 "n": "San Martino di Castrozza - Passo Rolle",
 "c": "IT",
+"osm": "San Martino di Castrozza - Passo Rolle",
 "odl_km": 0.7,
-"k_apka": 60,
-"nazwa": "San Martino di Castrozza - Passo Rolle",
-"min": 1401.6,
-"max": 2351.1,
-"trasy": {
-"advanced": 2.9,
-"easy": 20.7,
-"intermediate": 19.2,
-"other": 0.4
-},
+"km": 60,
+"kolory": [
+0.0,
+0.482,
+0.447,
+0.071
+],
+"kolory_z": "apka",
+"gora": 2357,
+"dol": 1401.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 11,
@@ -3211,16 +3198,18 @@
 "c8df10ba59b2c80f2302566b5b0b9958292c8075": {
 "n": "Riserva Bianca",
 "c": "IT",
+"osm": "Riserva Bianca",
 "odl_km": 1.0,
-"k_apka": 52,
-"nazwa": "Riserva Bianca",
-"min": 1063.5,
-"max": 2053.7,
-"trasy": {
-"advanced": 10.4,
-"easy": 8.5,
-"intermediate": 23.6
-},
+"km": 52,
+"kolory": [
+0.0,
+0.208,
+0.571,
+0.222
+],
+"kolory_z": "apka",
+"gora": 2060,
+"dol": 1063.5,
 "wyciagi": {
 "chair_lift": 11,
 "gondola": 1,
@@ -3231,18 +3220,18 @@
 "97e9df8fc8d999cf9e62628866e49af00598fba0": {
 "n": "Engelberg Titlis",
 "c": "CH",
+"osm": "Engelberg Titlis",
 "odl_km": 0.4,
-"k_apka": 70,
-"nazwa": "Engelberg Titlis",
-"min": 997.3,
-"max": 3039.5,
-"trasy": {
-"advanced": 3.7,
-"easy": 16.7,
-"intermediate": 20.4,
-"novice": 0.2,
-"other": 1.2
-},
+"km": 70,
+"kolory": [
+0.029,
+0.42,
+0.459,
+0.093
+],
+"kolory_z": "apka",
+"gora": 3020,
+"dol": 997.3,
 "wyciagi": {
 "cable_car": 5,
 "chair_lift": 8,
@@ -3257,18 +3246,18 @@
 "abd8fc58a269e575731226a78d77a13b2e38a673": {
 "n": "Puy-Saint-Vincent",
 "c": "FR",
+"osm": "Puy-Saint-Vincent",
 "odl_km": 0.9,
-"k_apka": 75,
-"nazwa": "Puy-Saint-Vincent",
-"min": 1410.9,
-"max": 2664.3,
-"trasy": {
-"advanced": 2.1,
-"easy": 19.3,
-"intermediate": 12.8,
-"novice": 6.6,
-"other": 0.9
-},
+"km": 75,
+"kolory": [
+0.162,
+0.473,
+0.314,
+0.051
+],
+"kolory_z": "openskimap",
+"gora": 2677,
+"dol": 1410.9,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 1,
@@ -3279,19 +3268,18 @@
 "c2fba992cc1711880d5f8d8ffa661f71eab950cf": {
 "n": "Brévent/Flégère (Chamonix)",
 "c": "FR",
+"osm": "Brévent/Flégère (Chamonix)",
 "odl_km": 0.4,
-"k_apka": 56,
-"nazwa": "Brévent/Flégère (Chamonix)",
-"min": 1046.6,
-"max": 2485.8,
-"trasy": {
-"advanced": 12.8,
-"easy": 10.4,
-"freeride": 0.5,
-"intermediate": 12.4,
-"novice": 4.9,
-"other": 0.7
-},
+"km": 56,
+"kolory": [
+0.121,
+0.257,
+0.306,
+0.316
+],
+"kolory_z": "openskimap",
+"gora": 2525,
+"dol": 1046.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 8,
@@ -3303,18 +3291,18 @@
 "29b30f99e12f6399919a7bbd34ab3ad948bf6ede": {
 "n": "Folgarida-Marilleva",
 "c": "IT",
+"osm": "Folgarida-Marilleva",
 "odl_km": 0.9,
-"k_apka": 62,
-"nazwa": "Folgarida-Marilleva",
-"min": 1290.2,
-"max": 2167.1,
-"trasy": {
-"advanced": 6.1,
-"easy": 23.7,
-"intermediate": 11.8,
-"novice": 0.3,
-"other": 0.1
-},
+"km": 62,
+"kolory": [
+0.007,
+0.557,
+0.307,
+0.129
+],
+"kolory_z": "apka",
+"gora": 2175,
+"dol": 1290.2,
 "wyciagi": {
 "chair_lift": 12,
 "gondola": 7,
@@ -3325,18 +3313,18 @@
 "5c965369d0727ccd79ab98ae91909542a33c7fe6": {
 "n": "Claviere",
 "c": "IT,FR",
+"osm": "Claviere",
 "odl_km": 0.9,
-"k_apka": 40.8,
-"nazwa": "Claviere",
-"min": 1359.2,
-"max": 2399.4,
-"trasy": {
-"advanced": 1.1,
-"easy": 17.5,
-"freeride": 4.2,
-"intermediate": 18.2,
-"novice": 0.6
-},
+"km": 40.8,
+"kolory": [
+0.016,
+0.468,
+0.487,
+0.029
+],
+"kolory_z": "apka",
+"gora": 2544,
+"dol": 1359.2,
 "wyciagi": {
 "chair_lift": 9,
 "magic_carpet": 1
@@ -3345,19 +3333,18 @@
 "3c30eddac708122c98a1ad904d7a67fc8499b342": {
 "n": "Pizol",
 "c": "CH",
+"osm": "Pizol",
 "odl_km": 1.6,
-"k_apka": 53,
-"nazwa": "Pizol",
-"min": 512.5,
-"max": 2250,
-"trasy": {
-"advanced": 5.9,
-"easy": 16.6,
-"freeride": 3.7,
-"intermediate": 14.1,
-"novice": 0.1,
-"other": 0.3
-},
+"km": 53,
+"kolory": [
+0.002,
+0.462,
+0.391,
+0.144
+],
+"kolory_z": "apka",
+"gora": 2250,
+"dol": 512.5,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 2,
@@ -3370,17 +3357,18 @@
 "748fee00e468b5d11016d8f9dab6e2e214ea78f5": {
 "n": "Latemar Dolomites",
 "c": "IT",
+"osm": "Latemar Dolomites",
 "odl_km": 1.1,
-"k_apka": 49,
-"nazwa": "Latemar Dolomites",
-"min": 1539.1,
-"max": 2422.5,
-"trasy": {
-"advanced": 4.8,
-"easy": 10.5,
-"intermediate": 26.8,
-"novice": 0.2
-},
+"km": 49,
+"kolory": [
+0.028,
+0.374,
+0.503,
+0.095
+],
+"kolory_z": "apka",
+"gora": 2388,
+"dol": 1539.1,
 "wyciagi": {
 "chair_lift": 12,
 "gondola": 3,
@@ -3392,17 +3380,18 @@
 "c85b6de868247191eb8068ee3e485ab9df0dbfee": {
 "n": "Kreischberg",
 "c": "AT",
+"osm": "Kreischberg",
 "odl_km": 0.9,
-"k_apka": 42.5,
-"nazwa": "Kreischberg",
-"min": 863.3,
-"max": 2115.6,
-"trasy": {
-"advanced": 7.9,
-"easy": 16.4,
-"intermediate": 14.7,
-"other": 1.5
-},
+"km": 42.5,
+"kolory": [
+0.0,
+0.417,
+0.383,
+0.199
+],
+"kolory_z": "apka",
+"gora": 2118,
+"dol": 863.3,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 3,
@@ -3413,19 +3402,18 @@
 "e9c0a197353bef2c6ed47d85c268582cae8ad8ea": {
 "n": "Belalp",
 "c": "CH",
+"osm": "Belalp",
 "odl_km": 0.7,
-"k_apka": 38.1,
-"nazwa": "Belalp",
-"min": 1331.5,
-"max": 3100.5,
-"trasy": {
-"advanced": 10.2,
-"easy": 19.8,
-"freeride": 0.3,
-"intermediate": 9.2,
-"novice": 0.0,
-"other": 0.3
-},
+"km": 38.1,
+"kolory": [
+0.0,
+0.505,
+0.235,
+0.26
+],
+"kolory_z": "apka",
+"gora": 3118,
+"dol": 1331.5,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 3,
@@ -3438,18 +3426,18 @@
 "13756027a3c85c2f3e1b8742865baa4f2469a277": {
 "n": "Corvatsch-Furtschellas",
 "c": "CH",
+"osm": "Corviglia",
 "odl_km": 9.9,
-"k_apka": 120,
-"nazwa": "Corviglia",
-"min": 1733.4,
-"max": 3020.6,
-"trasy": {
-"advanced": 9.7,
-"easy": 24.4,
-"expert": 0.6,
-"intermediate": 31.0,
-"other": 1.7
-},
+"km": 120,
+"kolory": [
+0.0,
+0.371,
+0.472,
+0.157
+],
+"kolory_z": "openskimap",
+"gora": 3303,
+"dol": 1733.4,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 12,
@@ -3464,19 +3452,18 @@
 "1871bd97633b45248e93e03d11f44d94caae83fc": {
 "n": "Grindelwald First",
 "c": "CH",
+"osm": "Grindelwald First",
 "odl_km": 0.8,
-"k_apka": 49,
-"nazwa": "Grindelwald First",
-"min": 1061.2,
-"max": 2497.2,
-"trasy": {
-"advanced": 4.3,
-"easy": 17.2,
-"expert": 2.9,
-"freeride": 0.8,
-"intermediate": 13.7,
-"other": 0.6
-},
+"km": 49,
+"kolory": [
+0.0,
+0.516,
+0.3,
+0.184
+],
+"kolory_z": "apka",
+"gora": 2500,
+"dol": 1061.2,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 3,
@@ -3486,16 +3473,18 @@
 "d9ac8983541d7960d801802ce64751267338b5e4": {
 "n": "Mürren/Schilthorn",
 "c": "CH",
+"osm": "Mürren/Schilthorn",
 "odl_km": 1.2,
-"k_apka": 54,
-"nazwa": "Mürren/Schilthorn",
-"min": 863.2,
-"max": 2949,
-"trasy": {
-"advanced": 7.7,
-"easy": 16.6,
-"intermediate": 15.0
-},
+"km": 54,
+"kolory": [
+0.003,
+0.421,
+0.381,
+0.195
+],
+"kolory_z": "apka",
+"gora": 2970,
+"dol": 863.2,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 7,
@@ -3507,18 +3496,18 @@
 "5ecb06388006e4740e7ce8234e26d036ce85edb7": {
 "n": "Pal-Arinsal",
 "c": "AD,ES",
+"osm": "Pal-Arinsal",
 "odl_km": 2.2,
-"k_apka": 39.2,
-"nazwa": "Pal-Arinsal",
-"min": 1554,
-"max": 2493.6,
-"trasy": {
-"advanced": 2.9,
-"easy": 20.8,
-"intermediate": 12.1,
-"novice": 3.2,
-"other": 0.1
-},
+"km": 39.2,
+"kolory": [
+0.082,
+0.533,
+0.31,
+0.074
+],
+"kolory_z": "openskimap",
+"gora": 2494,
+"dol": 1554,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 12,
@@ -3531,18 +3520,18 @@
 "7563abecd5cc2164f89cd67a02eac49bf45e2365": {
 "n": "Cortina Tofane",
 "c": "IT",
+"osm": "Cortina Tofane",
 "odl_km": 0.2,
-"k_apka": 39.2,
-"nazwa": "Cortina Tofane",
-"min": 1211.5,
-"max": 2739,
-"trasy": {
-"advanced": 4.3,
-"easy": 24.1,
-"freeride": 2.9,
-"intermediate": 10.1,
-"novice": 0.7
-},
+"km": 39.2,
+"kolory": [
+0.018,
+0.615,
+0.258,
+0.11
+],
+"kolory_z": "openskimap",
+"gora": 2739,
+"dol": 1211.5,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 7,
@@ -3553,17 +3542,18 @@
 "6706227f52c321acb67f28aea019d52a65fdbeb0": {
 "n": "Gstaad - Saanen - Rougemont",
 "c": "CH",
+"osm": "Gstaad - Saanen - Rougemont",
 "odl_km": 1.2,
-"k_apka": 53,
-"nazwa": "Gstaad - Saanen - Rougemont",
-"min": 967.8,
-"max": 2152.1,
-"trasy": {
-"advanced": 5.4,
-"easy": 23.8,
-"intermediate": 6.5,
-"other": 0.1
-},
+"km": 53,
+"kolory": [
+0.0,
+0.584,
+0.237,
+0.179
+],
+"kolory_z": "apka",
+"gora": 2151,
+"dol": 967.8,
 "wyciagi": {
 "chair_lift": 3,
 "drag_lift": 3,
@@ -3574,17 +3564,18 @@
 "7346bb5d22b8259e978183dc0a4b375a3351ac90": {
 "n": "Wagrain",
 "c": "AT",
+"osm": "Wagrain",
 "odl_km": 0.6,
-"k_apka": 39,
-"nazwa": "Wagrain",
-"min": 735.4,
-"max": 1804.1,
-"trasy": {
-"advanced": 3.8,
-"easy": 21.0,
-"intermediate": 13.1,
-"other": 1.1
-},
+"km": 39,
+"kolory": [
+0.0,
+0.554,
+0.346,
+0.1
+],
+"kolory_z": "openskimap",
+"gora": 1804,
+"dol": 735.4,
 "wyciagi": {
 "chair_lift": 8,
 "drag_lift": 1,
@@ -3598,19 +3589,18 @@
 "715c1aff70ef02d1fa240ac06ba41da891cf93b4": {
 "n": "Area Sciistica Abetone",
 "c": "IT",
+"osm": "Area Sciistica Abetone",
 "odl_km": 0.4,
-"k_apka": 44.1,
-"nazwa": "Area Sciistica Abetone",
-"min": 1257.7,
-"max": 1888.7,
-"trasy": {
-"advanced": 1.5,
-"easy": 12.6,
-"extreme": 1.0,
-"freeride": 0.7,
-"intermediate": 25.3,
-"novice": 1.3
-},
+"km": 44.1,
+"kolory": [
+0.032,
+0.31,
+0.622,
+0.037
+],
+"kolory_z": "apka",
+"gora": 1892,
+"dol": 1257.7,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 1,
@@ -3621,17 +3611,18 @@
 "54b7a2ec9a61d19cd3a9431ddc23cc9ad5fc306e": {
 "n": "Skiregion Dachstein West",
 "c": "AT",
+"osm": "Skiregion Dachstein West",
 "odl_km": 0.3,
-"k_apka": 51,
-"nazwa": "Skiregion Dachstein West",
-"min": 744.7,
-"max": 1616,
-"trasy": {
-"advanced": 1.4,
-"easy": 8.9,
-"intermediate": 30.4,
-"other": 0.8
-},
+"km": 51,
+"kolory": [
+0.0,
+0.219,
+0.747,
+0.034
+],
+"kolory_z": "apka",
+"gora": 1617,
+"dol": 744.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 9,
@@ -3645,17 +3636,18 @@
 "f7dc751e2a702b78afc47b42214106bc336a0f97": {
 "n": "Artesina",
 "c": "IT",
+"osm": "Artesina",
 "odl_km": 0.7,
-"k_apka": 38.8,
-"nazwa": "Artesina",
-"min": 801.4,
-"max": 2090.8,
-"trasy": {
-"advanced": 3.5,
-"easy": 12.0,
-"intermediate": 23.3,
-"other": 4.6
-},
+"km": 38.8,
+"kolory": [
+0.0,
+0.309,
+0.601,
+0.09
+],
+"kolory_z": "openskimap",
+"gora": 2091,
+"dol": 801.4,
 "wyciagi": {
 "chair_lift": 8,
 "magic_carpet": 4,
@@ -3665,18 +3657,18 @@
 "fe93095197fc1a4226c781072a9ce1c877bc18b2": {
 "n": "Aprica",
 "c": "IT",
+"osm": "Aprica",
 "odl_km": 0.3,
-"k_apka": 50,
-"nazwa": "Aprica",
-"min": 1157.1,
-"max": 2254,
-"trasy": {
-"advanced": 6.0,
-"easy": 18.6,
-"intermediate": 13.0,
-"novice": 0.1,
-"other": 0.6
-},
+"km": 50,
+"kolory": [
+0.003,
+0.493,
+0.345,
+0.159
+],
+"kolory_z": "apka",
+"gora": 2270,
+"dol": 1157.1,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 2,
@@ -3687,19 +3679,18 @@
 "5715439988a962bab375e89d7fcaa86583215933": {
 "n": "Anzère",
 "c": "CH",
+"osm": "Anzère",
 "odl_km": 0.5,
-"k_apka": 58,
-"nazwa": "Anzère",
-"min": 1515.7,
-"max": 2411.2,
-"trasy": {
-"advanced": 7.1,
-"easy": 13.4,
-"freeride": 1.1,
-"intermediate": 16.3,
-"novice": 0.2,
-"other": 1.4
-},
+"km": 58,
+"kolory": [
+0.005,
+0.362,
+0.441,
+0.192
+],
+"kolory_z": "apka",
+"gora": 2420,
+"dol": 1515.7,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 2,
@@ -3711,19 +3702,18 @@
 "6d73101c0c82f1695199dfb0d9f3a2aa16b8b133": {
 "n": "Arêches Beaufort",
 "c": "FR",
+"osm": "Arêches Beaufort",
 "odl_km": 0.3,
-"k_apka": 50,
-"nazwa": "Arêches Beaufort",
-"min": 1022,
-"max": 2318.7,
-"trasy": {
-"advanced": 3.6,
-"easy": 21.2,
-"freeride": 2.6,
-"intermediate": 13.7,
-"novice": 0.9,
-"other": 0.9
-},
+"km": 50,
+"kolory": [
+0.023,
+0.538,
+0.348,
+0.091
+],
+"kolory_z": "openskimap",
+"gora": 2300,
+"dol": 1022,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -3734,19 +3724,18 @@
 "4d065e674fc26a1c1142f9449bee9528e741468b": {
 "n": "Axamer Lizum - Muttereralm",
 "c": "AT",
+"osm": "Axamer Lizum - Muttereralm",
 "odl_km": 1.2,
-"k_apka": 37.9,
-"nazwa": "Axamer Lizum - Muttereralm",
-"min": 892.3,
-"max": 2333.8,
-"trasy": {
-"advanced": 2.8,
-"easy": 11.0,
-"expert": 1.7,
-"freeride": 2.4,
-"intermediate": 20.0,
-"other": 0.4
-},
+"km": 37.9,
+"kolory": [
+0.0,
+0.465,
+0.449,
+0.087
+],
+"kolory_z": "apka",
+"gora": 2334,
+"dol": 892.3,
 "wyciagi": {
 "chair_lift": 4,
 "funicular": 3,
@@ -3759,17 +3748,18 @@
 "6fc2b7bd9404c7cf68e49ca9fd83600e3de149d4": {
 "n": "Sörenberg",
 "c": "CH",
+"osm": "Sörenberg",
 "odl_km": 0.7,
-"k_apka": 42,
-"nazwa": "Sörenberg",
-"min": 1118.8,
-"max": 2257.3,
-"trasy": {
-"advanced": 5.5,
-"easy": 16.3,
-"intermediate": 13.8,
-"novice": 2.2
-},
+"km": 42,
+"kolory": [
+0.051,
+0.403,
+0.389,
+0.156
+],
+"kolory_z": "apka",
+"gora": 2298,
+"dol": 1118.8,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 3,
@@ -3782,18 +3772,18 @@
 "c1bb41346278aa404c3e62769608553e1d22d149": {
 "n": "Zauchensee-Flachauwinkl",
 "c": "AT",
+"osm": "Zauchensee-Flachauwinkl",
 "odl_km": 0.7,
-"k_apka": 45,
-"nazwa": "Zauchensee-Flachauwinkl",
-"min": 1010.6,
-"max": 2108.8,
-"trasy": {
-"advanced": 2.4,
-"easy": 23.8,
-"freeride": 1.6,
-"intermediate": 12.2,
-"other": 0.3
-},
+"km": 45,
+"kolory": [
+0.0,
+0.624,
+0.313,
+0.062
+],
+"kolory_z": "apka",
+"gora": 2176,
+"dol": 1010.6,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 3,
@@ -3804,17 +3794,18 @@
 "fa473fa12ab6059b9e93af8498afa0efdea2cff6": {
 "n": "Skigebiet Garmisch-Classic",
 "c": "DE",
+"osm": "Skigebiet Garmisch-Classic",
 "odl_km": 0.3,
-"k_apka": 37.8,
-"nazwa": "Skigebiet Garmisch-Classic",
-"min": 727.1,
-"max": 2047.2,
-"trasy": {
-"advanced": 6.9,
-"easy": 12.1,
-"intermediate": 18.7,
-"novice": 0.1
-},
+"km": 37.8,
+"kolory": [
+0.003,
+0.32,
+0.495,
+0.183
+],
+"kolory_z": "openskimap",
+"gora": 2047,
+"dol": 727.1,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 4,
@@ -3827,17 +3818,18 @@
 "0ed67f04f2e5d0f8e1b8be3507c577fcfcb60215": {
 "n": "Unterbäch - Eischoll",
 "c": "CH",
+"osm": "Unterbäch - Eischoll",
 "odl_km": 0.1,
-"k_apka": 37.5,
-"nazwa": "Unterbäch - Eischoll",
-"min": 1231.9,
-"max": 2431.9,
-"trasy": {
-"advanced": 5.4,
-"easy": 21.0,
-"intermediate": 11.0,
-"novice": 0.1
-},
+"km": 37.5,
+"kolory": [
+0.002,
+0.51,
+0.309,
+0.179
+],
+"kolory_z": "apka",
+"gora": 2432,
+"dol": 1231.9,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 3,
@@ -3850,18 +3842,18 @@
 "337c8cd2d65a8c5457b0ed96d99891837d17af68": {
 "n": "Skigebiet Steinplatte Winklmoosalm",
 "c": "AT,DE",
+"osm": "Skigebiet Steinplatte Winklmoosalm",
 "odl_km": 5.0,
-"k_apka": 42,
-"nazwa": "Skigebiet Steinplatte Winklmoosalm",
-"min": 767.6,
-"max": 1853.3,
-"trasy": {
-"advanced": 1.7,
-"easy": 20.4,
-"freeride": 5.2,
-"intermediate": 13.6,
-"other": 1.1
-},
+"km": 42,
+"kolory": [
+0.0,
+0.578,
+0.353,
+0.068
+],
+"kolory_z": "apka",
+"gora": 1860,
+"dol": 767.6,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 2,
@@ -3873,18 +3865,18 @@
 "2c18b6812e9d8dc10b1d843bbf1b23f68ed30ff4": {
 "n": "Gerlitzen Alpe",
 "c": "AT",
+"osm": "Gerlitzen Alpe",
 "odl_km": 0.4,
-"k_apka": 52.9,
-"nazwa": "Gerlitzen Alpe",
-"min": 1002.3,
-"max": 1907.7,
-"trasy": {
-"advanced": 5.4,
-"easy": 12.3,
-"intermediate": 18.9,
-"novice": 2.8,
-"other": 0.1
-},
+"km": 52.9,
+"kolory": [
+0.071,
+0.312,
+0.48,
+0.137
+],
+"kolory_z": "apka",
+"gora": 1911,
+"dol": 1002.3,
 "wyciagi": {
 "chair_lift": 7,
 "drag_lift": 2,
@@ -3898,19 +3890,18 @@
 "8a5063e32476ab3ab529dd524a0debe563e08f28": {
 "n": "Skigebiet Fellhorn/Kanzelwand",
 "c": "DE,AT",
+"osm": "Skigebiet Fellhorn/Kanzelwand",
 "odl_km": 0.5,
-"k_apka": 36.9,
-"nazwa": "Skigebiet Fellhorn/Kanzelwand",
-"min": 917.6,
-"max": 1965.1,
-"trasy": {
-"advanced": 2.2,
-"easy": 13.3,
-"freeride": 5.4,
-"intermediate": 15.6,
-"novice": 0.6,
-"other": 0.1
-},
+"km": 36.9,
+"kolory": [
+0.019,
+0.42,
+0.492,
+0.069
+],
+"kolory_z": "openskimap",
+"gora": 1966,
+"dol": 917.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 5,
@@ -3923,17 +3914,18 @@
 "43f7d8df941a946e395669e6f8873afa581c9851": {
 "n": "L'Alpe du Grand Serre",
 "c": "FR",
+"osm": "L'Alpe du Grand Serre",
 "odl_km": 0.1,
-"k_apka": 55,
-"nazwa": "L'Alpe du Grand Serre",
-"min": 1362.8,
-"max": 2166.4,
-"trasy": {
-"advanced": 1.3,
-"easy": 20.1,
-"intermediate": 12.7,
-"novice": 2.5
-},
+"km": 55,
+"kolory": [
+0.068,
+0.549,
+0.347,
+0.036
+],
+"kolory_z": "openskimap",
+"gora": 2184,
+"dol": 1362.8,
 "wyciagi": {
 "chair_lift": 3,
 "platter": 11
@@ -3942,17 +3934,18 @@
 "fb20868f99b43dbfe8cf7195c47619680ac21f37": {
 "n": "See",
 "c": "AT",
+"osm": "See",
 "odl_km": 0.5,
-"k_apka": 42.5,
-"nazwa": "See",
-"min": 1037.4,
-"max": 2566.9,
-"trasy": {
-"advanced": 2.7,
-"easy": 7.3,
-"intermediate": 26.0,
-"novice": 0.2
-},
+"km": 42.5,
+"kolory": [
+0.005,
+0.217,
+0.696,
+0.082
+],
+"kolory_z": "apka",
+"gora": 2570,
+"dol": 1037.4,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 3,
@@ -3963,18 +3956,18 @@
 "3150d08706183824af7f70226eaa2222400b8a64": {
 "n": "Valfréjus",
 "c": "FR",
+"osm": "Valfréjus",
 "odl_km": 0.5,
-"k_apka": 70,
-"nazwa": "Valfréjus",
-"min": 1551.5,
-"max": 2723.9,
-"trasy": {
-"advanced": 4.5,
-"easy": 19.6,
-"freeride": 0.9,
-"intermediate": 10.6,
-"novice": 0.8
-},
+"km": 70,
+"kolory": [
+0.023,
+0.552,
+0.299,
+0.127
+],
+"kolory_z": "openskimap",
+"gora": 2737,
+"dol": 1551.5,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -3985,17 +3978,18 @@
 "ea9dfe26da36c33e8cf007b22b628c153ac69ab4": {
 "n": "Les Houches - Saint-Gervais",
 "c": "FR",
+"osm": "Les Houches - Saint-Gervais",
 "odl_km": 0.3,
-"k_apka": 55,
-"nazwa": "Les Houches - Saint-Gervais",
-"min": 978.4,
-"max": 1886.6,
-"trasy": {
-"advanced": 4.6,
-"easy": 17.1,
-"intermediate": 13.5,
-"novice": 0.8
-},
+"km": 55,
+"kolory": [
+0.022,
+0.475,
+0.375,
+0.128
+],
+"kolory_z": "openskimap",
+"gora": 1900,
+"dol": 978.4,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 8,
@@ -4009,17 +4003,18 @@
 "9159a8a28bc8accd268e8eeb330ae53c379b1391": {
 "n": "Skigebiet Diedamskopf",
 "c": "AT",
+"osm": "Skigebiet Diedamskopf",
 "odl_km": 0.7,
-"k_apka": 40,
-"nazwa": "Skigebiet Diedamskopf",
-"min": 838.4,
-"max": 2056.1,
-"trasy": {
-"advanced": 5.6,
-"easy": 15.8,
-"expert": 0.9,
-"intermediate": 13.5
-},
+"km": 40,
+"kolory": [
+0.008,
+0.462,
+0.356,
+0.174
+],
+"kolory_z": "apka",
+"gora": 2060,
+"dol": 838.4,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 2,
@@ -4031,17 +4026,18 @@
 "4a30e21219abb7c297eea39860578ad22572d0eb": {
 "n": "Font-Romeu Pyrénées 2000",
 "c": "FR",
+"osm": "Font-Romeu Pyrénées 2000, Font-Romeu",
 "odl_km": 1.1,
-"k_apka": 58,
-"nazwa": "Font-Romeu Pyrénées 2000, Font-Romeu",
-"min": 1716.4,
-"max": 2215.3,
-"trasy": {
-"advanced": 6.8,
-"easy": 9.2,
-"intermediate": 6.8,
-"novice": 13.1
-},
+"km": 58,
+"kolory": [
+0.365,
+0.256,
+0.189,
+0.189
+],
+"kolory_z": "openskimap",
+"gora": 2213,
+"dol": 1716.4,
 "wyciagi": {
 "chair_lift": 9,
 "drag_lift": 3,
@@ -4053,18 +4049,18 @@
 "3fe9a6b2c3b2fddc054259af7b561d7d91f7b9f0": {
 "n": "Skiarea Valchiavenna Madesimo/Campodolcino",
 "c": "IT",
+"osm": "Skiarea Valchiavenna Madesimo/Campodolcino",
 "odl_km": 0.5,
-"k_apka": 36,
-"nazwa": "Skiarea Valchiavenna Madesimo/Campodolcino",
-"min": 1537.3,
-"max": 2233.3,
-"trasy": {
-"advanced": 2.6,
-"easy": 14.8,
-"freeride": 2.7,
-"intermediate": 14.8,
-"other": 0.4
-},
+"km": 36,
+"kolory": [
+0.0,
+0.46,
+0.46,
+0.081
+],
+"kolory_z": "apka",
+"gora": 2948,
+"dol": 1537.3,
 "wyciagi": {
 "chair_lift": 7,
 "funicular": 3,
@@ -4075,17 +4071,18 @@
 "c2ef03c6a32c3c95862890abf492cd0f8c4ebfd2": {
 "n": "Bardonecchia",
 "c": "IT",
+"osm": "Bardonecchia",
 "odl_km": 0.3,
-"k_apka": 100,
-"nazwa": "Bardonecchia",
-"min": 1273.7,
-"max": 2383.5,
-"trasy": {
-"advanced": 2.5,
-"easy": 16.0,
-"intermediate": 16.7,
-"novice": 1.0
-},
+"km": 100,
+"kolory": [
+0.019,
+0.288,
+0.613,
+0.08
+],
+"kolory_z": "apka",
+"gora": 2800,
+"dol": 1273.7,
 "wyciagi": {
 "chair_lift": 7,
 "magic_carpet": 2,
@@ -4095,17 +4092,18 @@
 "b0bddc47ef4ca3986252ef0f2a22daa242427f15": {
 "n": "Skigebiet Hinterstoder",
 "c": "AT",
+"osm": "Skigebiet Hinterstoder",
 "odl_km": 2.1,
-"k_apka": 39.9,
-"nazwa": "Skigebiet Hinterstoder",
-"min": 588.5,
-"max": 1986.7,
-"trasy": {
-"advanced": 4.3,
-"easy": 14.3,
-"freeride": 0.5,
-"intermediate": 16.6
-},
+"km": 39.9,
+"kolory": [
+0.0,
+0.426,
+0.452,
+0.122
+],
+"kolory_z": "apka",
+"gora": 2000,
+"dol": 588.5,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 2,
@@ -4117,17 +4115,18 @@
 "cb461faaed3fbddd289cb3d86c6d8a7bbb4649bd": {
 "n": "Smučišča Mariborsko Pohorje",
 "c": "SI",
+"osm": "Smučišča Mariborsko Pohorje",
 "odl_km": 0.6,
-"k_apka": 35,
-"nazwa": "Smučišča Mariborsko Pohorje",
-"min": 326.7,
-"max": 1316.6,
-"trasy": {
-"advanced": 3.1,
-"easy": 20.1,
-"intermediate": 11.3,
-"novice": 0.6
-},
+"km": 35,
+"kolory": [
+0.017,
+0.573,
+0.322,
+0.088
+],
+"kolory_z": "openskimap",
+"gora": 1317,
+"dol": 326.7,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 6,
@@ -4139,17 +4138,18 @@
 "a2fed1f3149f7c9e4f9ccaac4b8e29f0bfccd632": {
 "n": "Les Angles",
 "c": "FR",
+"osm": "Les Angles, Els Angles",
 "odl_km": 0.3,
-"k_apka": 50,
-"nazwa": "Les Angles, Els Angles",
-"min": 1635.2,
-"max": 2357.9,
-"trasy": {
-"advanced": 3.1,
-"easy": 6.7,
-"intermediate": 15.3,
-"novice": 9.9
-},
+"km": 50,
+"kolory": [
+0.283,
+0.191,
+0.437,
+0.089
+],
+"kolory_z": "openskimap",
+"gora": 2376,
+"dol": 1635.2,
 "wyciagi": {
 "chair_lift": 3,
 "drag_lift": 9,
@@ -4161,19 +4161,18 @@
 "98392622932b17cf8ecfbcdb9ccfef413473fc77": {
 "n": "Tauplitz / Bad Mitterndorf",
 "c": "AT",
+"osm": "Tauplitz / Bad Mitterndorf",
 "odl_km": 0.7,
-"k_apka": 43.5,
-"nazwa": "Tauplitz / Bad Mitterndorf",
-"min": 921.4,
-"max": 1963.8,
-"trasy": {
-"advanced": 1.6,
-"easy": 17.7,
-"freeride": 1.9,
-"intermediate": 14.5,
-"novice": 0.3,
-"other": 0.0
-},
+"km": 43.5,
+"kolory": [
+0.008,
+0.501,
+0.442,
+0.049
+],
+"kolory_z": "apka",
+"gora": 1965,
+"dol": 921.4,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -4186,18 +4185,18 @@
 "52c9c35a9f63939f43b957b39196aa77ec0013c7": {
 "n": "Boí Taüll",
 "c": "ES",
+"osm": "Boí Taüll",
 "odl_km": 0.1,
-"k_apka": 34.9,
-"nazwa": "Boí Taüll",
-"min": 2039.3,
-"max": 2747.3,
-"trasy": {
-"advanced": 5.5,
-"easy": 7.1,
-"expert": 4.7,
-"intermediate": 14.9,
-"novice": 3.6
-},
+"km": 34.9,
+"kolory": [
+0.101,
+0.198,
+0.416,
+0.285
+],
+"kolory_z": "openskimap",
+"gora": 2747,
+"dol": 2039.3,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 1,
@@ -4207,18 +4206,18 @@
 "7e2b2e2ae39a8764945229ed9d6314ee6d0aae47": {
 "n": "Astun",
 "c": "ES",
+"osm": "Astun",
 "odl_km": 0.0,
-"k_apka": 34.7,
-"nazwa": "Astun",
-"min": 1659.3,
-"max": 2272.1,
-"trasy": {
-"advanced": 7.6,
-"easy": 10.7,
-"intermediate": 13.7,
-"novice": 1.7,
-"other": 1.1
-},
+"km": 34.7,
+"kolory": [
+0.05,
+0.318,
+0.407,
+0.226
+],
+"kolory_z": "openskimap",
+"gora": 2272,
+"dol": 1659.3,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 7,
@@ -4228,18 +4227,18 @@
 "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a": {
 "n": "Hochzeiger",
 "c": "AT",
+"osm": "Hochzeiger",
 "odl_km": 0.3,
-"k_apka": 54,
-"nazwa": "Hochzeiger",
-"min": 1467.1,
-"max": 2482.8,
-"trasy": {
-"advanced": 9.5,
-"easy": 9.6,
-"freeride": 0.6,
-"intermediate": 17.7,
-"other": 0.1
-},
+"km": 54,
+"kolory": [
+0.0,
+0.277,
+0.471,
+0.253
+],
+"kolory_z": "apka",
+"gora": 2488,
+"dol": 1467.1,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -4250,17 +4249,18 @@
 "7bbe4370de755694437795af4d89234c73ed73d4": {
 "n": "St Johann in Tirol",
 "c": "AT",
+"osm": "St Johann in Tirol",
 "odl_km": 0.5,
-"k_apka": 40,
-"nazwa": "St Johann in Tirol",
-"min": 665.7,
-"max": 1600.9,
-"trasy": {
-"advanced": 0.4,
-"easy": 20.3,
-"intermediate": 13.1,
-"novice": 0.6
-},
+"km": 40,
+"kolory": [
+0.017,
+0.594,
+0.378,
+0.012
+],
+"kolory_z": "apka",
+"gora": 1604,
+"dol": 665.7,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 5,
@@ -4272,18 +4272,18 @@
 "64aee63c9ac051c8e37df33f4bc3e5549876880d": {
 "n": "Paganella",
 "c": "IT",
+"osm": "Paganella, Area sciistica Andalo Fai della Paganella",
 "odl_km": 0.4,
-"k_apka": 40,
-"nazwa": "Paganella, Area sciistica Andalo Fai della Paganella",
-"min": 1024.5,
-"max": 2123.6,
-"trasy": {
-"advanced": 1.1,
-"easy": 11.5,
-"freeride": 0.4,
-"intermediate": 22.8,
-"other": 0.3
-},
+"km": 40,
+"kolory": [
+0.046,
+0.264,
+0.647,
+0.043
+],
+"kolory_z": "apka",
+"gora": 2125,
+"dol": 1024.5,
 "wyciagi": {
 "chair_lift": 11,
 "gondola": 4,
@@ -4293,18 +4293,18 @@
 "bd7b3458f542e69b67d1aadb4d474ffe5f5aa157": {
 "n": "Sansicario",
 "c": "IT",
+"osm": "Sansicario",
 "odl_km": 0.3,
-"k_apka": 34.2,
-"nazwa": "Sansicario",
-"min": 1548.8,
-"max": 2684.8,
-"trasy": {
-"advanced": 3.6,
-"easy": 6.6,
-"intermediate": 25.2,
-"novice": 0.2,
-"other": 0.3
-},
+"km": 34.2,
+"kolory": [
+0.006,
+0.185,
+0.708,
+0.101
+],
+"kolory_z": "apka",
+"gora": 2675,
+"dol": 1548.8,
 "wyciagi": {
 "chair_lift": 3,
 "funicular": 1,
@@ -4316,16 +4316,18 @@
 "7382bc3c80658564db8fc3dc0e2f8d8f7c709fe0": {
 "n": "Lagazuoi - 5 Torri",
 "c": "IT",
+"osm": "Lagazuoi - 5 Torri",
 "odl_km": 1.1,
-"k_apka": 34,
-"nazwa": "Lagazuoi - 5 Torri",
-"min": 1725,
-"max": 2727.4,
-"trasy": {
-"easy": 10.8,
-"intermediate": 17.0,
-"other": 6.1
-},
+"km": 34,
+"kolory": [
+0.0,
+0.388,
+0.612,
+0.0
+],
+"kolory_z": "apka",
+"gora": 2731,
+"dol": 1725,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 5,
@@ -4336,17 +4338,18 @@
 "f04f5c36668c9ba4e5256ccbd611698f3df75688": {
 "n": "Melchsee-Frutt",
 "c": "CH",
+"osm": "Melchsee-Frutt",
 "odl_km": 1.2,
-"k_apka": 36,
-"nazwa": "Melchsee-Frutt",
-"min": 1079.7,
-"max": 2231.6,
-"trasy": {
-"advanced": 5.6,
-"easy": 19.6,
-"intermediate": 8.1,
-"novice": 0.5
-},
+"km": 36,
+"kolory": [
+0.015,
+0.585,
+0.237,
+0.164
+],
+"kolory_z": "apka",
+"gora": 2255,
+"dol": 1079.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -4359,18 +4362,18 @@
 "75013e890fb113df12278e9402b86cb3d0d8dd84": {
 "n": "Turracher Höhe",
 "c": "AT",
+"osm": "Turracher Höhe",
 "odl_km": 0.4,
-"k_apka": 42.7,
-"nazwa": "Turracher Höhe",
-"min": 1391.5,
-"max": 2192.6,
-"trasy": {
-"advanced": 0.8,
-"easy": 13.3,
-"freeride": 0.5,
-"intermediate": 19.5,
-"other": 1.2
-},
+"km": 42.7,
+"kolory": [
+0.0,
+0.396,
+0.58,
+0.024
+],
+"kolory_z": "apka",
+"gora": 2205,
+"dol": 1391.5,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 1,
@@ -4383,19 +4386,18 @@
 "45625a91e8f6714ebecb456492ca9e39b1bc677b": {
 "n": "Sulden",
 "c": "IT",
+"osm": "Sulden",
 "odl_km": 0.1,
-"k_apka": 40.2,
-"nazwa": "Sulden",
-"min": 1843.2,
-"max": 3211.8,
-"trasy": {
-"advanced": 7.1,
-"easy": 13.2,
-"freeride": 1.1,
-"intermediate": 11.0,
-"novice": 0.7,
-"other": 0.0
-},
+"km": 40.2,
+"kolory": [
+0.022,
+0.412,
+0.344,
+0.222
+],
+"kolory_z": "apka",
+"gora": 3250,
+"dol": 1843.2,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 5,
@@ -4407,17 +4409,18 @@
 "696bb1ffa7c5cbea2123abdb0821791dfaaad100": {
 "n": "Chäserrugg-Alt St. Johann",
 "c": "CH",
+"osm": "Chäserrugg-Alt St. Johann",
 "odl_km": 1.3,
-"k_apka": 50,
-"nazwa": "Chäserrugg-Alt St. Johann",
-"min": 891.1,
-"max": 2260.1,
-"trasy": {
-"advanced": 1.5,
-"easy": 7.2,
-"freeride": 2.7,
-"intermediate": 24.5
-},
+"km": 50,
+"kolory": [
+0.0,
+0.27,
+0.693,
+0.037
+],
+"kolory_z": "apka",
+"gora": 2262,
+"dol": 891.1,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 1,
@@ -4430,18 +4433,18 @@
 "304d72fa57c50cd759b4ebeff3e48dbee4789b17": {
 "n": "Candanchu",
 "c": "ES,FR",
+"osm": "Candanchu",
 "odl_km": 0.2,
-"k_apka": 32.9,
-"nazwa": "Candanchu",
-"min": 1514.4,
-"max": 2238.4,
-"trasy": {
-"advanced": 6.6,
-"easy": 7.8,
-"freeride": 4.0,
-"intermediate": 11.0,
-"novice": 3.4
-},
+"km": 32.9,
+"kolory": [
+0.118,
+0.271,
+0.382,
+0.229
+],
+"kolory_z": "openskimap",
+"gora": 2238,
+"dol": 1514.4,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 13,
@@ -4452,17 +4455,18 @@
 "a69a57ca1f64eda684455dfe6c096108b9b5dee7": {
 "n": "Schnalstal",
 "c": "IT,AT",
+"osm": "Schnalstal",
 "odl_km": 0.5,
-"k_apka": 42,
-"nazwa": "Schnalstal",
-"min": 2004.9,
-"max": 3199.8,
-"trasy": {
-"advanced": 7.2,
-"easy": 8.0,
-"intermediate": 18.0,
-"novice": 0.1
-},
+"km": 42,
+"kolory": [
+0.003,
+0.282,
+0.497,
+0.218
+],
+"kolory_z": "apka",
+"gora": 3212,
+"dol": 2004.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 5,
@@ -4473,18 +4477,18 @@
 "e803e6b7f511dd24e94cbe8882324020e9cc013f": {
 "n": "Piau-Engaly",
 "c": "FR",
+"osm": "Piau-Engaly",
 "odl_km": 0.5,
-"k_apka": 33,
-"nazwa": "Piau-Engaly",
-"min": 1762,
-"max": 2526.5,
-"trasy": {
-"advanced": 2.9,
-"easy": 20.7,
-"intermediate": 6.3,
-"novice": 2.0,
-"other": 0.2
-},
+"km": 33,
+"kolory": [
+0.063,
+0.649,
+0.197,
+0.091
+],
+"kolory_z": "openskimap",
+"gora": 2528,
+"dol": 1762,
 "wyciagi": {
 "chair_lift": 4,
 "platter": 3,
@@ -4494,19 +4498,18 @@
 "c4b221a54713b4e084b5bae02668c68dfaf6c1e3": {
 "n": "Les Rousses",
 "c": "FR,CH",
+"osm": "Les Rousses",
 "odl_km": 1.7,
-"k_apka": 31.9,
-"nazwa": "Les Rousses",
-"min": 1059.9,
-"max": 1662.5,
-"trasy": {
-"advanced": 0.8,
-"easy": 7.4,
-"freeride": 10.0,
-"intermediate": 4.0,
-"novice": 9.4,
-"other": 0.3
-},
+"km": 31.9,
+"kolory": [
+0.425,
+0.331,
+0.199,
+0.046
+],
+"kolory_z": "apka",
+"gora": 1662,
+"dol": 1059.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -4519,17 +4522,18 @@
 "f1ae030e9b17ac258bb0eb30a0f769106518dfcd": {
 "n": "Pitztaler Gletscher",
 "c": "AT",
+"osm": "Pitztaler Gletscher",
 "odl_km": 1.2,
-"k_apka": 41,
-"nazwa": "Pitztaler Gletscher",
-"min": 1727.9,
-"max": 3423.7,
-"trasy": {
-"advanced": 0.7,
-"easy": 8.7,
-"intermediate": 21.5,
-"other": 0.5
-},
+"km": 41,
+"kolory": [
+0.0,
+0.338,
+0.581,
+0.081
+],
+"kolory_z": "apka",
+"gora": 3440,
+"dol": 1727.9,
 "wyciagi": {
 "chair_lift": 1,
 "funicular": 1,
@@ -4542,18 +4546,18 @@
 "d45b83e0e69c153a4880dd640f9e6c00a53401a7": {
 "n": "Bormio Ski",
 "c": "IT",
+"osm": "Bormio Ski",
 "odl_km": 0.9,
-"k_apka": 50,
-"nazwa": "Bormio Ski",
-"min": 1196.6,
-"max": 3010.4,
-"trasy": {
-"advanced": 2.4,
-"easy": 6.7,
-"intermediate": 21.6,
-"novice": 0.2,
-"other": 1.3
-},
+"km": 50,
+"kolory": [
+0.003,
+0.178,
+0.746,
+0.073
+],
+"kolory_z": "apka",
+"gora": 3017,
+"dol": 1196.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -4565,17 +4569,18 @@
 "94a0f07cbc6591aa34fe575a16264667d2821934": {
 "n": "Freesports Arena Dachstein Krippenstein",
 "c": "AT",
+"osm": "Freesports Arena Dachstein Krippenstein",
 "odl_km": 2.9,
-"k_apka": 31.1,
-"nazwa": "Freesports Arena Dachstein Krippenstein",
-"min": 598.7,
-"max": 2072.4,
-"trasy": {
-"advanced": 1.3,
-"easy": 4.0,
-"intermediate": 18.3,
-"other": 7.5
-},
+"km": 31.1,
+"kolory": [
+0.0,
+0.169,
+0.775,
+0.055
+],
+"kolory_z": "apka",
+"gora": 2708,
+"dol": 598.7,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 1,
@@ -4587,17 +4592,18 @@
 "2826e74d5f33a0bd943b7353dcda7e1419c36ace": {
 "n": "Brigels-Waltensburg-Andiast",
 "c": "CH",
+"osm": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
 "odl_km": 0.4,
-"k_apka": 40,
-"nazwa": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
-"min": 1102.1,
-"max": 2412.3,
-"trasy": {
-"advanced": 3.8,
-"easy": 6.3,
-"intermediate": 20.7,
-"novice": 0.2
-},
+"km": 40,
+"kolory": [
+0.006,
+0.203,
+0.668,
+0.123
+],
+"kolory_z": "apka",
+"gora": 2418,
+"dol": 1102.1,
 "wyciagi": {
 "chair_lift": 4,
 "j-bar": 1,
@@ -4609,16 +4615,18 @@
 "1bba0722fca7212bd8f83bb2be93a17087299287": {
 "n": "Kaunertaler Gletscher",
 "c": "AT",
+"osm": "Kaunertaler Gletscher",
 "odl_km": 0.4,
-"k_apka": 55,
-"nazwa": "Kaunertaler Gletscher",
-"min": 2174.9,
-"max": 3106.7,
-"trasy": {
-"advanced": 5.4,
-"easy": 13.8,
-"intermediate": 11.5
-},
+"km": 55,
+"kolory": [
+0.0,
+0.45,
+0.375,
+0.176
+],
+"kolory_z": "apka",
+"gora": 3113,
+"dol": 2174.9,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 2,
@@ -4631,18 +4639,18 @@
 "a044deedf9fb7f84d9cd7c15b0d503403da71c2e": {
 "n": "Wildhaus",
 "c": "CH",
+"osm": "Wildhaus",
 "odl_km": 2.8,
-"k_apka": 28,
-"nazwa": "Wildhaus",
-"min": 1015.6,
-"max": 2069.6,
-"trasy": {
-"advanced": 3.0,
-"easy": 4.7,
-"freeride": 10.2,
-"intermediate": 12.7,
-"novice": 0.2
-},
+"km": 28,
+"kolory": [
+0.009,
+0.296,
+0.562,
+0.133
+],
+"kolory_z": "apka",
+"gora": 2076,
+"dol": 1015.6,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 2,
@@ -4654,18 +4662,18 @@
 "3f17bde187966cb8ca14255520bda39eb25e5baa": {
 "n": "Balme - Vallorcine",
 "c": "FR,CH",
+"osm": "Balme - Vallorcine",
 "odl_km": 0.2,
-"k_apka": 29,
-"nazwa": "Balme - Vallorcine",
-"min": 1262,
-"max": 2251.6,
-"trasy": {
-"advanced": 1.0,
-"easy": 13.6,
-"intermediate": 15.7,
-"novice": 0.1,
-"other": 0.7
-},
+"km": 29,
+"kolory": [
+0.003,
+0.447,
+0.516,
+0.033
+],
+"kolory_z": "apka",
+"gora": 2250,
+"dol": 1262,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 2,
@@ -4675,16 +4683,18 @@
 "3ab1f00071a8139f49182b9e7e68ecd37c35ecfc": {
 "n": "Sonnenkopf",
 "c": "AT",
+"osm": "Sonnenkopf",
 "odl_km": 0.2,
-"k_apka": 29.5,
-"nazwa": "Sonnenkopf",
-"min": 998.1,
-"max": 2287.3,
-"trasy": {
-"advanced": 0.7,
-"easy": 12.2,
-"intermediate": 17.5
-},
+"km": 29.5,
+"kolory": [
+0.0,
+0.424,
+0.556,
+0.02
+],
+"kolory_z": "apka",
+"gora": 2300,
+"dol": 998.1,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -4696,18 +4706,18 @@
 "f5f2c00bd39ea5b35e0c6a65ce696b312c94e0c6": {
 "n": "Bergbahnen Disentis",
 "c": "CH",
+"osm": "Bergbahnen Disentis",
 "odl_km": 1.1,
-"k_apka": 60,
-"nazwa": "Bergbahnen Disentis",
-"min": 1222.6,
-"max": 2769.6,
-"trasy": {
-"advanced": 4.6,
-"easy": 16.6,
-"freeride": 4.3,
-"intermediate": 8.2,
-"novice": 0.8
-},
+"km": 60,
+"kolory": [
+0.025,
+0.58,
+0.253,
+0.142
+],
+"kolory_z": "apka",
+"gora": 2833,
+"dol": 1222.6,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 3,
@@ -4720,18 +4730,18 @@
 "21def33c68a75c001d3342fc3e711e0f1e997637": {
 "n": "Skigebiet Heuberg Arena/Walmendingerhorn",
 "c": "AT",
+"osm": "Skigebiet Heuberg Arena/Walmendingerhorn",
 "odl_km": 0.7,
-"k_apka": 33.7,
-"nazwa": "Skigebiet Heuberg Arena/Walmendingerhorn",
-"min": 1067,
-"max": 1936.1,
-"trasy": {
-"advanced": 1.8,
-"easy": 13.8,
-"expert": 1.1,
-"intermediate": 12.7,
-"novice": 0.9
-},
+"km": 33.7,
+"kolory": [
+0.017,
+0.481,
+0.367,
+0.134
+],
+"kolory_z": "apka",
+"gora": 1946,
+"dol": 1067,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -4747,18 +4757,18 @@
 "59daf3cc15cc3c231203bce41e59f1258093568a": {
 "n": "Superbagnères",
 "c": "FR",
+"osm": "Superbagnères",
 "odl_km": 0.8,
-"k_apka": 32,
-"nazwa": "Superbagnères",
-"min": 1463.1,
-"max": 2122.2,
-"trasy": {
-"advanced": 5.6,
-"easy": 14.8,
-"intermediate": 5.3,
-"novice": 4.3,
-"other": 0.1
-},
+"km": 32,
+"kolory": [
+0.143,
+0.493,
+0.177,
+0.187
+],
+"kolory_z": "openskimap",
+"gora": 2125,
+"dol": 1463.1,
 "wyciagi": {
 "chair_lift": 5,
 "drag_lift": 5,
@@ -4771,18 +4781,18 @@
 "756e0502aecee6a9d48efb3419be7efaac92341d": {
 "n": "Aussois",
 "c": "FR",
+"osm": "Aussois",
 "odl_km": 0.4,
-"k_apka": 55,
-"nazwa": "Aussois",
-"min": 1531.9,
-"max": 2680.2,
-"trasy": {
-"advanced": 5.1,
-"easy": 8.3,
-"intermediate": 9.2,
-"novice": 6.6,
-"other": 0.8
-},
+"km": 55,
+"kolory": [
+0.226,
+0.284,
+0.315,
+0.175
+],
+"kolory_z": "openskimap",
+"gora": 2705,
+"dol": 1531.9,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 3,
@@ -4794,17 +4804,18 @@
 "542b6410fa9c7dabb463c928c8a8f6b1b2087c9b": {
 "n": "Szczyrk",
 "c": "PL",
+"osm": "Szczyrk Mountain Resort",
 "odl_km": 0.4,
-"k_apka": 29.1,
-"nazwa": "Szczyrk Mountain Resort",
-"min": 590.5,
-"max": 1207.1,
-"trasy": {
-"advanced": 1.4,
-"easy": 12.3,
-"intermediate": 4.4,
-"other": 0.5
-},
+"km": 29.1,
+"kolory": [
+0.009,
+0.583,
+0.252,
+0.156
+],
+"kolory_z": "apka",
+"gora": 1255,
+"dol": 590.5,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 1,
@@ -4816,17 +4827,18 @@
 "fd0ec06eda21e684cc4b06fe2d8d2b4f685ca07f": {
 "n": "Zieleniec",
 "c": "PL",
+"osm": "Zieleniec",
 "odl_km": 0.1,
-"k_apka": 20.1,
-"nazwa": "Zieleniec",
-"min": 738.6,
-"max": 1015.3,
-"trasy": {
-"advanced": 0.3,
-"easy": 14.0,
-"intermediate": 6.4,
-"novice": 0.2
-},
+"km": 20.1,
+"kolory": [
+0.007,
+0.686,
+0.259,
+0.047
+],
+"kolory_z": "apka",
+"gora": 1015,
+"dol": 738.6,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 5,
@@ -4838,17 +4850,18 @@
 "0bd87c732c1cffdf2ef8743e9b73c520a67e6bf4": {
 "n": "Skiareál Špindlerův Mlýn - Medvědín",
 "c": "CZ",
+"osm": "Špindlerův Mlýn",
 "odl_km": 1.6,
-"k_apka": 19.6,
-"nazwa": "Špindlerův Mlýn",
-"min": 693,
-"max": 1232.9,
-"trasy": {
-"advanced": 2.0,
-"easy": 9.3,
-"intermediate": 17.1,
-"other": 2.6
-},
+"km": 19.6,
+"kolory": [
+0.012,
+0.552,
+0.37,
+0.067
+],
+"kolory_z": "apka",
+"gora": 1233,
+"dol": 693,
 "wyciagi": {
 "chair_lift": 7,
 "j-bar": 1,
@@ -4859,16 +4872,18 @@
 "0f8835a2f4fdcb5d19a63c665a77e9e99f8aa42a": {
 "n": "Ośrodek Narciarski Kotelnica Białczańska",
 "c": "PL",
+"osm": "Ośrodek Narciarski Kotelnica Białczańska, Kotelnica Białczańska Ski Resort",
 "odl_km": 0.0,
-"k_apka": 17.5,
-"nazwa": "Ośrodek Narciarski Kotelnica Białczańska, Kotelnica Białczańska Ski Resort",
-"min": 704.9,
-"max": 942.9,
-"trasy": {
-"easy": 13.5,
-"intermediate": 3.4,
-"novice": 0.8
-},
+"km": 17.5,
+"kolory": [
+0.045,
+0.763,
+0.192,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 942,
+"dol": 704.9,
 "wyciagi": {
 "chair_lift": 9,
 "drag_lift": 2,
@@ -4880,17 +4895,18 @@
 "e440360d8662ceeb6c358b6d5ad9f9614014a8a7": {
 "n": "Veľká Rača",
 "c": "SK",
+"osm": "Veľká Rača",
 "odl_km": 1.2,
-"k_apka": 12.4,
-"nazwa": "Veľká Rača",
-"min": 636.5,
-"max": 1043.5,
-"trasy": {
-"advanced": 1.1,
-"easy": 5.5,
-"intermediate": 4.9,
-"novice": 1.0
-},
+"km": 12.4,
+"kolory": [
+0.08,
+0.44,
+0.392,
+0.088
+],
+"kolory_z": "openskimap",
+"gora": 1039,
+"dol": 636.5,
 "wyciagi": {
 "chair_lift": 2,
 "mixed_lift": 1,
@@ -4902,16 +4918,18 @@
 "c2efaa85c65b61e420ad763f405b3e66c8256cb8": {
 "n": "Kompleks Pilsko-Jontek",
 "c": "PL",
+"osm": "Kompleks Pilsko-Jontek",
 "odl_km": 0.3,
-"k_apka": 10,
-"nazwa": "Kompleks Pilsko-Jontek",
-"min": 711.1,
-"max": 1432.6,
-"trasy": {
-"easy": 3.3,
-"intermediate": 6.7,
-"novice": 0.7
-},
+"km": 10,
+"kolory": [
+0.076,
+0.277,
+0.647,
+0.0
+],
+"kolory_z": "apka",
+"gora": 1433,
+"dol": 711.1,
 "wyciagi": {
 "chair_lift": 3,
 "platter": 2,
@@ -4921,15 +4939,18 @@
 "a12b471bc19ea23fb51bbf32dcc1c37acda7231d": {
 "n": "Kasprowy Wierch",
 "c": "PL",
+"osm": "Kasprowy Wierch",
 "odl_km": 1.1,
-"k_apka": 9.9,
-"nazwa": "Kasprowy Wierch",
-"min": 1039.3,
-"max": 1957.7,
-"trasy": {
-"advanced": 6.3,
-"easy": 3.6
-},
+"km": 9.9,
+"kolory": [
+0.018,
+0.404,
+0.0,
+0.578
+],
+"kolory_z": "apka",
+"gora": 1958,
+"dol": 1039.3,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 2,
@@ -4939,17 +4960,18 @@
 "40c749774f4d6927ff84663843fbd19da9a5b4b7": {
 "n": "Czarna Góra",
 "c": "PL",
+"osm": "Czarna Góra Resort",
 "odl_km": 0.3,
-"k_apka": 9.7,
-"nazwa": "Czarna Góra Resort",
-"min": 788.1,
-"max": 1159.8,
-"trasy": {
-"advanced": 0.5,
-"easy": 0.8,
-"intermediate": 5.6,
-"novice": 2.8
-},
+"km": 9.7,
+"kolory": [
+0.255,
+0.155,
+0.545,
+0.045
+],
+"kolory_z": "apka",
+"gora": 1160,
+"dol": 788.1,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 4,
@@ -4959,16 +4981,18 @@
 "ff5fc21811a019eb62ce83b0b8b8220dd63faec7": {
 "n": "Dwie Doliny Muszyna-Wierchomla",
 "c": "PL",
+"osm": "Dwie Doliny Muszyna-Wierchomla",
 "odl_km": 0.6,
-"k_apka": 9.5,
-"nazwa": "Dwie Doliny Muszyna-Wierchomla",
-"min": 591.6,
-"max": 987.2,
-"trasy": {
-"easy": 5.6,
-"intermediate": 2.8,
-"novice": 1.1
-},
+"km": 9.5,
+"kolory": [
+0.116,
+0.589,
+0.295,
+0.0
+],
+"kolory_z": "apka",
+"gora": 987,
+"dol": 591.6,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 8
@@ -4977,17 +5001,18 @@
 "cfa186f0b18634684fa4889ca1a1e0a4545a25d8": {
 "n": "Szrenica Ski Arena",
 "c": "PL",
+"osm": "Szrenica Ski Arena",
 "odl_km": 0.6,
-"k_apka": 8.9,
-"nazwa": "Szrenica Ski Arena",
-"min": 707.5,
-"max": 1305.8,
-"trasy": {
-"advanced": 1.3,
-"easy": 1.8,
-"intermediate": 6.2,
-"other": 0.9
-},
+"km": 8.9,
+"kolory": [
+0.051,
+0.184,
+0.633,
+0.133
+],
+"kolory_z": "apka",
+"gora": 1306,
+"dol": 707.5,
 "wyciagi": {
 "chair_lift": 3,
 "t-bar": 4
@@ -4996,17 +5021,18 @@
 "0db577978d2d6cad099d38cdd8e7f4a9da2c8dd3": {
 "n": "Jaworzyna Krynicka",
 "c": "PL",
+"osm": "Jaworzyna Krynicka",
 "odl_km": 0.3,
-"k_apka": 8.5,
-"nazwa": "Jaworzyna Krynicka",
-"min": 642.6,
-"max": 1108,
-"trasy": {
-"advanced": 0.8,
-"easy": 2.9,
-"intermediate": 4.6,
-"other": 0.0
-},
+"km": 8.5,
+"kolory": [
+0.0,
+0.349,
+0.554,
+0.096
+],
+"kolory_z": "apka",
+"gora": 1110,
+"dol": 642.6,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -5017,17 +5043,18 @@
 "5bf24db989106f3eac5533e9e82b082a2edc473e": {
 "n": "Słotwiny Arena",
 "c": "PL",
+"osm": "Słotwiny Arena",
 "odl_km": 0.2,
-"k_apka": 7.5,
-"nazwa": "Słotwiny Arena",
-"min": 692.9,
-"max": 860.7,
-"trasy": {
-"advanced": 0.3,
-"easy": 3.7,
-"intermediate": 2.3,
-"novice": 0.1
-},
+"km": 7.5,
+"kolory": [
+0.009,
+0.54,
+0.425,
+0.027
+],
+"kolory_z": "apka",
+"gora": 876,
+"dol": 692.9,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 2
@@ -5036,15 +5063,18 @@
 "eec2998c17e39ed31d916fb6aee12d2585b46ef8": {
 "n": "Master-Ski",
 "c": "PL",
+"osm": "Master Ski",
 "odl_km": 0.4,
-"k_apka": 7.4,
-"nazwa": "Master Ski",
-"min": 566.3,
-"max": 684.5,
-"trasy": {
-"easy": 4.8,
-"intermediate": 1.6
-},
+"km": 7.4,
+"kolory": [
+0.0,
+0.75,
+0.25,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 684,
+"dol": 566.3,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 2,
@@ -5055,16 +5085,18 @@
 "696c90a567b6b3dbd36e7e1d92c0aad4d8a8f858": {
 "n": "Karpacz Ski Arena",
 "c": "PL",
+"osm": "Karpacz Ski Arena",
 "odl_km": 0.3,
-"k_apka": 7,
-"nazwa": "Karpacz Ski Arena",
-"min": 832.6,
-"max": 1350,
-"trasy": {
-"advanced": 0.8,
-"easy": 4.7,
-"intermediate": 1.4
-},
+"km": 7,
+"kolory": [
+0.034,
+0.648,
+0.227,
+0.091
+],
+"kolory_z": "apka",
+"gora": 1350,
+"dol": 832.6,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 2,
@@ -5076,16 +5108,18 @@
 "6cd36457c09b291433ae3aed935c90e77836ac6e": {
 "n": "Deštné v Orlických horách",
 "c": "CZ",
+"osm": "Deštné v Orlických horách",
 "odl_km": 6.6,
-"k_apka": 5.8,
-"nazwa": "Deštné v Orlických horách",
-"min": 645.2,
-"max": 872.1,
-"trasy": {
-"advanced": 1.1,
-"easy": 4.0,
-"intermediate": 0.8
-},
+"km": 5.8,
+"kolory": [
+0.0,
+0.678,
+0.136,
+0.186
+],
+"kolory_z": "openskimap",
+"gora": 872,
+"dol": 645.2,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 1,
@@ -5097,16 +5131,18 @@
 "e5fb16a7f569ff8d6a0201e790b3b4ff32d30450": {
 "n": "Cieńków",
 "c": "PL",
+"osm": "Cieńków",
 "odl_km": 0.2,
-"k_apka": 5.3,
-"nazwa": "Cieńków",
-"min": 517.3,
-"max": 719.6,
-"trasy": {
-"easy": 3.2,
-"intermediate": 2.1,
-"novice": 0.1
-},
+"km": 5.3,
+"kolory": [
+0.031,
+0.646,
+0.323,
+0.0
+],
+"kolory_z": "apka",
+"gora": 720,
+"dol": 517.3,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 1,
@@ -5117,20 +5153,18 @@
 "r-whistler-blackcomb": {
 "n": "Whistler Blackcomb",
 "c": "CA",
+"osm": "Whistler Blackcomb",
 "odl_km": 3.2,
-"k_apka": 200,
-"nazwa": "Whistler Blackcomb",
-"min": 653.2,
-"max": 2259.4,
-"trasy": {
-"advanced": 99.6,
-"easy": 74.1,
-"expert": 29.8,
-"freeride": 6.9,
-"intermediate": 125.2,
-"novice": 2.2,
-"other": 1.0
-},
+"km": 200,
+"kolory": [
+0.007,
+0.224,
+0.378,
+0.391
+],
+"kolory_z": "openskimap",
+"gora": 2284,
+"dol": 653.2,
 "wyciagi": {
 "chair_lift": 17,
 "gondola": 9,
@@ -5141,17 +5175,18 @@
 "r-revelstoke-mountain-resort": {
 "n": "Revelstoke Mountain Resort",
 "c": "CA",
+"osm": "Revelstoke Mountain Resort",
 "odl_km": 5.6,
-"k_apka": 75,
-"nazwa": "Revelstoke Mountain Resort",
-"min": 514.4,
-"max": 2223.6,
-"trasy": {
-"advanced": 25.3,
-"easy": 29.2,
-"expert": 4.3,
-"intermediate": 29.0
-},
+"km": 75,
+"kolory": [
+0.0,
+0.333,
+0.33,
+0.337
+],
+"kolory_z": "openskimap",
+"gora": 2225,
+"dol": 514.4,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 2,
@@ -5161,19 +5196,18 @@
 "r-lake-louise": {
 "n": "Lake Louise",
 "c": "CA",
+"osm": "Lake Louise Ski Area",
 "odl_km": 2.5,
-"k_apka": 100,
-"nazwa": "Lake Louise Ski Area",
-"min": 1647.3,
-"max": 2642.5,
-"trasy": {
-"advanced": 39.9,
-"easy": 29.4,
-"expert": 10.3,
-"intermediate": 22.3,
-"novice": 0.4,
-"other": 0.4
-},
+"km": 100,
+"kolory": [
+0.004,
+0.287,
+0.218,
+0.491
+],
+"kolory_z": "openskimap",
+"gora": 2637,
+"dol": 1647.3,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 1,
@@ -5183,18 +5217,18 @@
 "r-sunshine-village": {
 "n": "Sunshine Village",
 "c": "CA",
+"osm": "Banff Sunshine Village",
 "odl_km": 1.3,
-"k_apka": 50,
-"nazwa": "Banff Sunshine Village",
-"min": 1661.4,
-"max": 2686.2,
-"trasy": {
-"advanced": 31.6,
-"easy": 23.9,
-"expert": 6.3,
-"freeride": 8.7,
-"intermediate": 22.2
-},
+"km": 50,
+"kolory": [
+0.0,
+0.285,
+0.264,
+0.451
+],
+"kolory_z": "openskimap",
+"gora": 2730,
+"dol": 1661.4,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 3,
@@ -5204,17 +5238,18 @@
 "r-kicking-horse": {
 "n": "Kicking Horse",
 "c": "CA",
+"osm": "Kicking Horse Resort",
 "odl_km": 2.2,
-"k_apka": 70,
-"nazwa": "Kicking Horse Resort",
-"min": 1261.6,
-"max": 2423.5,
-"trasy": {
-"advanced": 16.3,
-"easy": 16.2,
-"expert": 2.1,
-"intermediate": 14.8
-},
+"km": 70,
+"kolory": [
+0.0,
+0.328,
+0.3,
+0.372
+],
+"kolory_z": "openskimap",
+"gora": 2450,
+"dol": 1261.6,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 1,
@@ -5224,18 +5259,18 @@
 "r-fernie-alpine-resort": {
 "n": "Fernie Alpine Resort",
 "c": "CA",
+"osm": "Fernie Alpine Resort",
 "odl_km": 1.3,
-"k_apka": 70,
-"nazwa": "Fernie Alpine Resort",
-"min": 1058.9,
-"max": 2097.5,
-"trasy": {
-"advanced": 24.0,
-"easy": 18.8,
-"expert": 8.7,
-"intermediate": 39.3,
-"other": 0.7
-},
+"km": 70,
+"kolory": [
+0.0,
+0.207,
+0.433,
+0.36
+],
+"kolory_z": "openskimap",
+"gora": 2152,
+"dol": 1058.9,
 "wyciagi": {
 "chair_lift": 7,
 "magic_carpet": 1,
@@ -5246,19 +5281,18 @@
 "r-panorama-mountain-resort": {
 "n": "Panorama Mountain Resort",
 "c": "CA",
+"osm": "Panorama Mountain Resort",
 "odl_km": 2.0,
-"k_apka": 50,
-"nazwa": "Panorama Mountain Resort",
-"min": 1151.6,
-"max": 2368.1,
-"trasy": {
-"advanced": 23.3,
-"easy": 8.4,
-"expert": 24.4,
-"intermediate": 46.6,
-"novice": 0.4,
-"other": 1.3
-},
+"km": 50,
+"kolory": [
+0.004,
+0.081,
+0.452,
+0.463
+],
+"kolory_z": "openskimap",
+"gora": 2375,
+"dol": 1151.6,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 1,
@@ -5269,19 +5303,18 @@
 "r-big-white": {
 "n": "Big White",
 "c": "CA",
+"osm": "Big White Ski Resort",
 "odl_km": 2.1,
-"k_apka": 70,
-"nazwa": "Big White Ski Resort",
-"min": 1512.2,
-"max": 2271.2,
-"trasy": {
-"advanced": 26.9,
-"easy": 29.3,
-"expert": 2.2,
-"intermediate": 39.8,
-"novice": 0.1,
-"other": 0.1
-},
+"km": 70,
+"kolory": [
+0.001,
+0.298,
+0.405,
+0.296
+],
+"kolory_z": "openskimap",
+"gora": 2319,
+"dol": 1512.2,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 1,
@@ -5293,19 +5326,18 @@
 "r-sun-peaks": {
 "n": "Sun Peaks",
 "c": "CA",
+"osm": "Sun Peaks Resort",
 "odl_km": 0.7,
-"k_apka": 80,
-"nazwa": "Sun Peaks Resort",
-"min": 1200.1,
-"max": 2087.3,
-"trasy": {
-"advanced": 41.4,
-"easy": 38.9,
-"expert": 10.0,
-"intermediate": 70.8,
-"novice": 0.0,
-"other": 0.6
-},
+"km": 80,
+"kolory": [
+0.0,
+0.241,
+0.439,
+0.319
+],
+"kolory_z": "openskimap",
+"gora": 2152,
+"dol": 1200.1,
 "wyciagi": {
 "chair_lift": 8,
 "magic_carpet": 3,
@@ -5315,20 +5347,18 @@
 "r-silverstar": {
 "n": "SilverStar",
 "c": "CA",
+"osm": "Silver Star Mountain Resort",
 "odl_km": 1.2,
-"k_apka": 70,
-"nazwa": "Silver Star Mountain Resort",
-"min": 1146.3,
-"max": 1885.9,
-"trasy": {
-"advanced": 25.0,
-"easy": 33.7,
-"expert": 8.7,
-"freeride": 2.1,
-"intermediate": 45.0,
-"novice": 0.2,
-"other": 1.1
-},
+"km": 70,
+"kolory": [
+0.002,
+0.299,
+0.4,
+0.299
+],
+"kolory_z": "openskimap",
+"gora": 1915,
+"dol": 1146.3,
 "wyciagi": {
 "chair_lift": 5,
 "gondola": 1,
@@ -5339,18 +5369,18 @@
 "r-red-mountain": {
 "n": "Red Mountain",
 "c": "CA",
+"osm": "Red Mountain Resort",
 "odl_km": 0.2,
-"k_apka": 60,
-"nazwa": "Red Mountain Resort",
-"min": 1155.2,
-"max": 2037.3,
-"trasy": {
-"advanced": 15.0,
-"easy": 22.4,
-"expert": 9.6,
-"intermediate": 25.2,
-"other": 1.3
-},
+"km": 60,
+"kolory": [
+0.0,
+0.31,
+0.349,
+0.341
+],
+"kolory_z": "openskimap",
+"gora": 2075,
+"dol": 1155.2,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 1,
@@ -5360,18 +5390,18 @@
 "r-marmot-basin": {
 "n": "Marmot Basin",
 "c": "CA",
+"osm": "Marmot Basin",
 "odl_km": 1.6,
-"k_apka": 50,
-"nazwa": "Marmot Basin",
-"min": 1723.7,
-"max": 2503.9,
-"trasy": {
-"advanced": 18.5,
-"easy": 9.6,
-"expert": 7.0,
-"intermediate": 8.1,
-"other": 1.0
-},
+"km": 50,
+"kolory": [
+0.0,
+0.222,
+0.187,
+0.59
+],
+"kolory_z": "openskimap",
+"gora": 2612,
+"dol": 1723.7,
 "wyciagi": {
 "chair_lift": 6
 }
@@ -5379,18 +5409,18 @@
 "r-castle-mountain": {
 "n": "Castle Mountain",
 "c": "CA",
+"osm": "Castle Mountain Resort",
 "odl_km": 1.4,
-"k_apka": 50,
-"nazwa": "Castle Mountain Resort",
-"min": 1408.7,
-"max": 2258.6,
-"trasy": {
-"advanced": 31.0,
-"easy": 19.9,
-"expert": 7.3,
-"intermediate": 15.0,
-"other": 4.4
-},
+"km": 50,
+"kolory": [
+0.0,
+0.272,
+0.205,
+0.523
+],
+"kolory_z": "openskimap",
+"gora": 2300,
+"dol": 1408.7,
 "wyciagi": {
 "chair_lift": 5,
 "magic_carpet": 1,
@@ -5400,19 +5430,18 @@
 "r-mount-washington": {
 "n": "Mount Washington",
 "c": "CA",
+"osm": "Mount Washington Alpine Resort",
 "odl_km": 0.8,
-"k_apka": 50,
-"nazwa": "Mount Washington Alpine Resort",
-"min": 1080.7,
-"max": 1568.9,
-"trasy": {
-"advanced": 13.4,
-"easy": 11.4,
-"expert": 6.9,
-"intermediate": 22.8,
-"novice": 0.5,
-"other": 12.6
-},
+"km": 50,
+"kolory": [
+0.009,
+0.207,
+0.415,
+0.369
+],
+"kolory_z": "openskimap",
+"gora": 1588,
+"dol": 1080.7,
 "wyciagi": {
 "chair_lift": 5,
 "rope_tow": 5
@@ -5421,19 +5450,18 @@
 "r-mont-tremblant": {
 "n": "Mont Tremblant",
 "c": "CA",
+"osm": "Mont Tremblant Resort, Station Mont Tremblant",
 "odl_km": 1.2,
-"k_apka": 40,
-"nazwa": "Mont Tremblant Resort, Station Mont Tremblant",
-"min": 256.7,
-"max": 873.2,
-"trasy": {
-"advanced": 27.5,
-"easy": 24.2,
-"expert": 9.2,
-"intermediate": 25.7,
-"novice": 0.5,
-"other": 0.3
-},
+"km": 40,
+"kolory": [
+0.006,
+0.278,
+0.295,
+0.421
+],
+"kolory_z": "openskimap",
+"gora": 875,
+"dol": 256.7,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 2,
@@ -5443,19 +5471,18 @@
 "r-mont-sainte-anne": {
 "n": "Mont-Sainte-Anne",
 "c": "CA",
+"osm": "Mont-Sainte-Anne",
 "odl_km": 1.8,
-"k_apka": 40,
-"nazwa": "Mont-Sainte-Anne",
-"min": 178,
-"max": 803.1,
-"trasy": {
-"advanced": 11.0,
-"easy": 16.4,
-"expert": 9.2,
-"intermediate": 32.7,
-"novice": 0.2,
-"other": 0.6
-},
+"km": 40,
+"kolory": [
+0.003,
+0.236,
+0.471,
+0.291
+],
+"kolory_z": "openskimap",
+"gora": 800,
+"dol": 178,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1,
@@ -5466,19 +5493,18 @@
 "r-le-massif-de-charlevoix": {
 "n": "Le Massif de Charlevoix",
 "c": "CA",
+"osm": "Le Massif",
 "odl_km": 5.2,
-"k_apka": 30,
-"nazwa": "Le Massif",
-"min": 37.4,
-"max": 791.5,
-"trasy": {
-"advanced": 13.8,
-"easy": 9.0,
-"expert": 5.1,
-"intermediate": 18.1,
-"novice": 0.9,
-"other": 4.5
-},
+"km": 30,
+"kolory": [
+0.019,
+0.192,
+0.386,
+0.403
+],
+"kolory_z": "openskimap",
+"gora": 806,
+"dol": 37.4,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 1,
@@ -5489,17 +5515,18 @@
 "r-vail": {
 "n": "Vail",
 "c": "US",
+"osm": "Vail",
 "odl_km": 2.2,
-"k_apka": 240,
-"nazwa": "Vail",
-"min": 2451.7,
-"max": 3525.5,
-"trasy": {
-"advanced": 80.7,
-"easy": 54.0,
-"expert": 7.0,
-"intermediate": 79.9
-},
+"km": 240,
+"kolory": [
+0.0,
+0.244,
+0.361,
+0.396
+],
+"kolory_z": "openskimap",
+"gora": 3527,
+"dol": 2451.7,
 "wyciagi": {
 "chair_lift": 20,
 "gondola": 2,
@@ -5511,18 +5538,18 @@
 "r-beaver-creek": {
 "n": "Beaver Creek",
 "c": "US",
+"osm": "Beaver Creek Resort (Arrowhead Mountain)",
 "odl_km": 1.1,
-"k_apka": 150,
-"nazwa": "Beaver Creek Resort (Arrowhead Mountain)",
-"min": 2258.7,
-"max": 3483.5,
-"trasy": {
-"advanced": 30.1,
-"easy": 88.5,
-"expert": 4.4,
-"intermediate": 44.2,
-"other": 0.1
-},
+"km": 150,
+"kolory": [
+0.0,
+0.529,
+0.264,
+0.206
+],
+"kolory_z": "openskimap",
+"gora": 3490,
+"dol": 2258.7,
 "wyciagi": {
 "chair_lift": 15,
 "gondola": 2,
@@ -5533,18 +5560,18 @@
 "r-breckenridge": {
 "n": "Breckenridge",
 "c": "US",
+"osm": "Breckenridge Ski Resort",
 "odl_km": 2.6,
-"k_apka": 220,
-"nazwa": "Breckenridge Ski Resort",
-"min": 2918,
-"max": 3913.8,
-"trasy": {
-"advanced": 38.1,
-"easy": 28.0,
-"expert": 5.5,
-"extreme": 1.8,
-"intermediate": 50.0
-},
+"km": 220,
+"kolory": [
+0.0,
+0.23,
+0.411,
+0.359
+],
+"kolory_z": "openskimap",
+"gora": 3914,
+"dol": 2918,
 "wyciagi": {
 "chair_lift": 20,
 "gondola": 1,
@@ -5556,18 +5583,18 @@
 "r-keystone": {
 "n": "Keystone",
 "c": "US",
+"osm": "Keystone",
 "odl_km": 2.9,
-"k_apka": 140,
-"nazwa": "Keystone",
-"min": 2829,
-"max": 3742.2,
-"trasy": {
-"advanced": 57.0,
-"easy": 22.6,
-"extreme": 7.2,
-"intermediate": 43.9,
-"novice": 0.2
-},
+"km": 140,
+"kolory": [
+0.002,
+0.183,
+0.355,
+0.461
+],
+"kolory_z": "openskimap",
+"gora": 3730,
+"dol": 2829,
 "wyciagi": {
 "chair_lift": 11,
 "gondola": 2,
@@ -5577,17 +5604,18 @@
 "r-copper-mountain": {
 "n": "Copper Mountain",
 "c": "US",
+"osm": "Copper Mountain",
 "odl_km": 1.4,
-"k_apka": 100,
-"nazwa": "Copper Mountain",
-"min": 2958.9,
-"max": 3755.8,
-"trasy": {
-"advanced": 36.7,
-"easy": 32.0,
-"expert": 10.9,
-"intermediate": 35.4
-},
+"km": 100,
+"kolory": [
+0.0,
+0.278,
+0.308,
+0.414
+],
+"kolory_z": "openskimap",
+"gora": 3753,
+"dol": 2958.9,
 "wyciagi": {
 "chair_lift": 15,
 "drag_lift": 1,
@@ -5600,18 +5628,18 @@
 "r-winter-park": {
 "n": "Winter Park",
 "c": "US",
+"osm": "Winter Park Resort",
 "odl_km": 2.7,
-"k_apka": 140,
-"nazwa": "Winter Park Resort",
-"min": 2770.8,
-"max": 3654.1,
-"trasy": {
-"advanced": 40.7,
-"easy": 30.4,
-"expert": 11.1,
-"intermediate": 41.6,
-"other": 1.9
-},
+"km": 140,
+"kolory": [
+0.0,
+0.246,
+0.336,
+0.418
+],
+"kolory_z": "openskimap",
+"gora": 3676,
+"dol": 2770.8,
 "wyciagi": {
 "chair_lift": 18,
 "gondola": 2,
@@ -5623,18 +5651,18 @@
 "r-steamboat": {
 "n": "Steamboat",
 "c": "US",
+"osm": "Steamboat Ski Resort",
 "odl_km": 2.4,
-"k_apka": 150,
-"nazwa": "Steamboat Ski Resort",
-"min": 2102.1,
-"max": 3212.9,
-"trasy": {
-"advanced": 47.9,
-"easy": 25.2,
-"expert": 6.4,
-"intermediate": 41.1,
-"other": 0.4
-},
+"km": 150,
+"kolory": [
+0.0,
+0.209,
+0.341,
+0.45
+],
+"kolory_z": "openskimap",
+"gora": 3221,
+"dol": 2102.1,
 "wyciagi": {
 "chair_lift": 15,
 "gondola": 4,
@@ -5644,18 +5672,18 @@
 "r-aspen-snowmass": {
 "n": "Aspen Snowmass",
 "c": "US",
+"osm": "Aspen Snowmass",
 "odl_km": 1.1,
-"k_apka": 300,
-"nazwa": "Aspen Snowmass",
-"min": 2473.8,
-"max": 3815,
-"trasy": {
-"advanced": 30.1,
-"easy": 8.9,
-"expert": 26.0,
-"extreme": 0.3,
-"intermediate": 77.9
-},
+"km": 300,
+"kolory": [
+0.0,
+0.062,
+0.545,
+0.393
+],
+"kolory_z": "openskimap",
+"gora": 3813,
+"dol": 2473.8,
 "wyciagi": {
 "chair_lift": 12,
 "funicular": 1,
@@ -5667,18 +5695,18 @@
 "r-telluride": {
 "n": "Telluride",
 "c": "US",
+"osm": "Telluride Ski Area",
 "odl_km": 2.8,
-"k_apka": 130,
-"nazwa": "Telluride Ski Area",
-"min": 2662,
-"max": 3811.5,
-"trasy": {
-"advanced": 21.1,
-"easy": 26.1,
-"expert": 26.1,
-"intermediate": 42.5,
-"other": 0.1
-},
+"km": 130,
+"kolory": [
+0.0,
+0.225,
+0.367,
+0.408
+],
+"kolory_z": "openskimap",
+"gora": 3831,
+"dol": 2662,
 "wyciagi": {
 "chair_lift": 11,
 "funicular": 1,
@@ -5691,18 +5719,18 @@
 "r-crested-butte": {
 "n": "Crested Butte",
 "c": "US",
+"osm": "Crested Butte Mountain Resort",
 "odl_km": 1.3,
-"k_apka": 85,
-"nazwa": "Crested Butte Mountain Resort",
-"min": 2782.5,
-"max": 3620.8,
-"trasy": {
-"advanced": 13.0,
-"easy": 17.5,
-"expert": 11.1,
-"extreme": 4.7,
-"intermediate": 29.9
-},
+"km": 85,
+"kolory": [
+0.0,
+0.245,
+0.418,
+0.337
+],
+"kolory_z": "openskimap",
+"gora": 3707,
+"dol": 2782.5,
 "wyciagi": {
 "chair_lift": 10,
 "magic_carpet": 3,
@@ -5712,19 +5740,18 @@
 "r-purgatory": {
 "n": "Purgatory",
 "c": "US",
+"osm": "Purgatory Resort",
 "odl_km": 1.2,
-"k_apka": 100,
-"nazwa": "Purgatory Resort",
-"min": 2695.8,
-"max": 3290.9,
-"trasy": {
-"advanced": 21.1,
-"easy": 16.2,
-"expert": 4.9,
-"extreme": 2.4,
-"intermediate": 34.7,
-"other": 0.5
-},
+"km": 100,
+"kolory": [
+0.0,
+0.211,
+0.451,
+0.338
+],
+"kolory_z": "openskimap",
+"gora": 3314,
+"dol": 2695.8,
 "wyciagi": {
 "chair_lift": 10,
 "magic_carpet": 2
@@ -5733,18 +5760,18 @@
 "r-arapahoe-basin": {
 "n": "Arapahoe Basin",
 "c": "US",
+"osm": "Arapahoe Basin",
 "odl_km": 1.3,
-"k_apka": 70,
-"nazwa": "Arapahoe Basin",
-"min": 3288.9,
-"max": 3802.5,
-"trasy": {
-"advanced": 23.6,
-"easy": 3.1,
-"expert": 12.5,
-"extreme": 10.0,
-"intermediate": 17.9
-},
+"km": 70,
+"kolory": [
+0.0,
+0.054,
+0.313,
+0.632
+],
+"kolory_z": "openskimap",
+"gora": 3978,
+"dol": 3288.9,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 2,
@@ -5754,18 +5781,18 @@
 "r-loveland": {
 "n": "Loveland",
 "c": "US",
+"osm": "Loveland Basin Ski Area",
 "odl_km": 1.0,
-"k_apka": 70,
-"nazwa": "Loveland Basin Ski Area",
-"min": 3318,
-"max": 3866,
-"trasy": {
-"advanced": 10.9,
-"easy": 7.1,
-"expert": 10.2,
-"extreme": 0.7,
-"intermediate": 26.9
-},
+"km": 70,
+"kolory": [
+0.0,
+0.129,
+0.488,
+0.383
+],
+"kolory_z": "openskimap",
+"gora": 3870,
+"dol": 3318,
 "wyciagi": {
 "chair_lift": 7
 }
@@ -5773,19 +5800,18 @@
 "r-park-city-mountain": {
 "n": "Park City Mountain",
 "c": "US",
+"osm": "Park City Mountain Resort",
 "odl_km": 2.6,
-"k_apka": 330,
-"nazwa": "Park City Mountain Resort",
-"min": 2101.2,
-"max": 3040.9,
-"trasy": {
-"advanced": 58.1,
-"easy": 22.6,
-"expert": 40.6,
-"freeride": 0.8,
-"intermediate": 136.1,
-"other": 3.1
-},
+"km": 330,
+"kolory": [
+0.0,
+0.088,
+0.529,
+0.383
+],
+"kolory_z": "openskimap",
+"gora": 3049,
+"dol": 2101.2,
 "wyciagi": {
 "chair_lift": 32,
 "funicular": 2,
@@ -5797,18 +5823,18 @@
 "r-deer-valley": {
 "n": "Deer Valley",
 "c": "US",
+"osm": "Deer Valley Resort",
 "odl_km": 1.1,
-"k_apka": 110,
-"nazwa": "Deer Valley Resort",
-"min": 1963.9,
-"max": 2911.8,
-"trasy": {
-"advanced": 39.4,
-"easy": 64.0,
-"expert": 2.5,
-"intermediate": 81.5,
-"other": 2.2
-},
+"km": 110,
+"kolory": [
+0.0,
+0.342,
+0.435,
+0.224
+],
+"kolory_z": "openskimap",
+"gora": 2917,
+"dol": 1963.9,
 "wyciagi": {
 "chair_lift": 30,
 "funicular": 3,
@@ -5819,19 +5845,18 @@
 "r-alta": {
 "n": "Alta",
 "c": "US",
+"osm": "Snowbird",
 "odl_km": 1.9,
-"k_apka": 90,
-"nazwa": "Snowbird",
-"min": 2365,
-"max": 3339.6,
-"trasy": {
-"advanced": 40.2,
-"easy": 9.7,
-"expert": 22.5,
-"intermediate": 30.3,
-"novice": 0.2,
-"other": 1.1
-},
+"km": 90,
+"kolory": [
+0.002,
+0.094,
+0.294,
+0.609
+],
+"kolory_z": "openskimap",
+"gora": 3216,
+"dol": 2365,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 10,
@@ -5841,19 +5866,18 @@
 "r-snowbird": {
 "n": "Snowbird",
 "c": "US",
+"osm": "Snowbird",
 "odl_km": 1.7,
-"k_apka": 140,
-"nazwa": "Snowbird",
-"min": 2365,
-"max": 3339.6,
-"trasy": {
-"advanced": 40.2,
-"easy": 9.7,
-"expert": 22.5,
-"intermediate": 30.3,
-"novice": 0.2,
-"other": 1.1
-},
+"km": 140,
+"kolory": [
+0.002,
+0.094,
+0.294,
+0.609
+],
+"kolory_z": "openskimap",
+"gora": 3353,
+"dol": 2365,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 10,
@@ -5863,17 +5887,18 @@
 "r-brighton": {
 "n": "Brighton",
 "c": "US",
+"osm": "Brighton Resort",
 "odl_km": 0.4,
-"k_apka": 70,
-"nazwa": "Brighton Resort",
-"min": 2666.2,
-"max": 3184.9,
-"trasy": {
-"advanced": 11.1,
-"easy": 10.6,
-"expert": 2.7,
-"intermediate": 20.5
-},
+"km": 70,
+"kolory": [
+0.0,
+0.236,
+0.457,
+0.307
+],
+"kolory_z": "openskimap",
+"gora": 3111,
+"dol": 2666.2,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 2
@@ -5882,18 +5907,18 @@
 "r-solitude": {
 "n": "Solitude",
 "c": "US",
+"osm": "Solitude Mountain Resort",
 "odl_km": 1.0,
-"k_apka": 80,
-"nazwa": "Solitude Mountain Resort",
-"min": 2438.9,
-"max": 3051.2,
-"trasy": {
-"advanced": 12.7,
-"easy": 2.8,
-"expert": 5.6,
-"freeride": 1.3,
-"intermediate": 27.1
-},
+"km": 80,
+"kolory": [
+0.0,
+0.058,
+0.562,
+0.38
+],
+"kolory_z": "openskimap",
+"gora": 3050,
+"dol": 2438.9,
 "wyciagi": {
 "chair_lift": 8,
 "magic_carpet": 1
@@ -5902,18 +5927,18 @@
 "r-snowbasin": {
 "n": "Snowbasin",
 "c": "US",
+"osm": "Snowbasin Resort",
 "odl_km": 1.7,
-"k_apka": 100,
-"nazwa": "Snowbasin Resort",
-"min": 1938.6,
-"max": 2835.2,
-"trasy": {
-"advanced": 35.4,
-"easy": 7.8,
-"expert": 3.5,
-"intermediate": 44.4,
-"other": 0.1
-},
+"km": 100,
+"kolory": [
+0.0,
+0.086,
+0.487,
+0.427
+],
+"kolory_z": "openskimap",
+"gora": 2926,
+"dol": 1938.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 7,
@@ -5925,20 +5950,18 @@
 "r-powder-mountain": {
 "n": "Powder Mountain",
 "c": "US",
+"osm": "Powder Mountain Ski Resort",
 "odl_km": 1.5,
-"k_apka": 100,
-"nazwa": "Powder Mountain Ski Resort",
-"min": 2022.6,
-"max": 2744.6,
-"trasy": {
-"advanced": 80.5,
-"easy": 49.8,
-"expert": 2.8,
-"freeride": 2.7,
-"intermediate": 45.7,
-"novice": 1.7,
-"other": 0.0
-},
+"km": 100,
+"kolory": [
+0.009,
+0.276,
+0.253,
+0.461
+],
+"kolory_z": "openskimap",
+"gora": 2700,
+"dol": 2022.6,
 "wyciagi": {
 "chair_lift": 11,
 "platter": 1,
@@ -5948,19 +5971,18 @@
 "r-mammoth-mountain": {
 "n": "Mammoth Mountain",
 "c": "US",
+"osm": "Mammoth Mountain",
 "odl_km": 2.5,
-"k_apka": 180,
-"nazwa": "Mammoth Mountain",
-"min": 2456.9,
-"max": 3359.7,
-"trasy": {
-"advanced": 16.2,
-"easy": 7.1,
-"expert": 12.6,
-"intermediate": 52.2,
-"novice": 9.3,
-"other": 3.9
-},
+"km": 180,
+"kolory": [
+0.095,
+0.073,
+0.536,
+0.296
+],
+"kolory_z": "openskimap",
+"gora": 3369,
+"dol": 2456.9,
 "wyciagi": {
 "chair_lift": 22,
 "gondola": 3,
@@ -5971,19 +5993,18 @@
 "r-palisades-tahoe": {
 "n": "Palisades Tahoe",
 "c": "US",
+"osm": "Palisades Tahoe Olympic Valley",
 "odl_km": 0.9,
-"k_apka": 220,
-"nazwa": "Palisades Tahoe Olympic Valley",
-"min": 1889.7,
-"max": 2666.5,
-"trasy": {
-"advanced": 33.3,
-"easy": 8.2,
-"expert": 2.9,
-"extreme": 0.5,
-"intermediate": 31.1,
-"novice": 0.2
-},
+"km": 220,
+"kolory": [
+0.003,
+0.108,
+0.411,
+0.478
+],
+"kolory_z": "openskimap",
+"gora": 2750,
+"dol": 1889.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 21,
@@ -5994,18 +6015,18 @@
 "r-heavenly": {
 "n": "Heavenly",
 "c": "US",
+"osm": "Heavenly Mountain Resort",
 "odl_km": 2.5,
-"k_apka": 180,
-"nazwa": "Heavenly Mountain Resort",
-"min": 2024.7,
-"max": 3036.6,
-"trasy": {
-"advanced": 21.6,
-"easy": 6.7,
-"expert": 11.0,
-"intermediate": 55.2,
-"other": 0.3
-},
+"km": 180,
+"kolory": [
+0.0,
+0.071,
+0.584,
+0.345
+],
+"kolory_z": "openskimap",
+"gora": 3068,
+"dol": 2024.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 18,
@@ -6018,17 +6039,18 @@
 "r-northstar": {
 "n": "Northstar",
 "c": "US",
+"osm": "Northstar at Tahoe Resort",
 "odl_km": 1.6,
-"k_apka": 130,
-"nazwa": "Northstar at Tahoe Resort",
-"min": 1920.7,
-"max": 2625.1,
-"trasy": {
-"advanced": 25.6,
-"easy": 6.4,
-"intermediate": 52.4,
-"other": 1.3
-},
+"km": 130,
+"kolory": [
+0.0,
+0.076,
+0.621,
+0.303
+],
+"kolory_z": "openskimap",
+"gora": 2625,
+"dol": 1920.7,
 "wyciagi": {
 "chair_lift": 11,
 "gondola": 2,
@@ -6039,17 +6061,18 @@
 "r-kirkwood": {
 "n": "Kirkwood",
 "c": "US",
+"osm": "Kirkwood Mountain Resort",
 "odl_km": 0.7,
-"k_apka": 100,
-"nazwa": "Kirkwood Mountain Resort",
-"min": 2381.5,
-"max": 2884.3,
-"trasy": {
-"advanced": 19.4,
-"easy": 5.3,
-"expert": 7.0,
-"intermediate": 16.5
-},
+"km": 100,
+"kolory": [
+0.0,
+0.11,
+0.342,
+0.548
+],
+"kolory_z": "openskimap",
+"gora": 3000,
+"dol": 2381.5,
 "wyciagi": {
 "chair_lift": 10,
 "magic_carpet": 2,
@@ -6059,20 +6082,18 @@
 "r-sugar-bowl": {
 "n": "Sugar Bowl",
 "c": "US",
+"osm": "Sugar Bowl Resort",
 "odl_km": 0.4,
-"k_apka": 70,
-"nazwa": "Sugar Bowl Resort",
-"min": 2107.6,
-"max": 2550.2,
-"trasy": {
-"advanced": 10.8,
-"easy": 6.8,
-"expert": 4.7,
-"freeride": 0.8,
-"intermediate": 21.3,
-"novice": 0.1,
-"other": 0.5
-},
+"km": 70,
+"kolory": [
+0.002,
+0.156,
+0.487,
+0.355
+],
+"kolory_z": "openskimap",
+"gora": 2570,
+"dol": 2107.6,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 1,
@@ -6083,18 +6104,18 @@
 "r-mt-rose": {
 "n": "Mt. Rose",
 "c": "US",
+"osm": "Mount Rose Ski Tahoe",
 "odl_km": 0.7,
-"k_apka": 70,
-"nazwa": "Mount Rose Ski Tahoe",
-"min": 2419.2,
-"max": 2915.9,
-"trasy": {
-"advanced": 9.8,
-"easy": 7.9,
-"expert": 4.8,
-"intermediate": 10.3,
-"other": 0.6
-},
+"km": 70,
+"kolory": [
+0.0,
+0.241,
+0.314,
+0.445
+],
+"kolory_z": "openskimap",
+"gora": 2998,
+"dol": 2419.2,
 "wyciagi": {
 "chair_lift": 6,
 "magic_carpet": 2
@@ -6103,18 +6124,18 @@
 "r-jackson-hole": {
 "n": "Jackson Hole",
 "c": "US",
+"osm": "Jackson Hole Mountain Resort",
 "odl_km": 2.5,
-"k_apka": 155,
-"nazwa": "Jackson Hole Mountain Resort",
-"min": 1928.8,
-"max": 3169.2,
-"trasy": {
-"advanced": 31.8,
-"easy": 7.3,
-"expert": 10.6,
-"extreme": 0.4,
-"intermediate": 46.5
-},
+"km": 155,
+"kolory": [
+0.0,
+0.076,
+0.483,
+0.441
+],
+"kolory_z": "openskimap",
+"gora": 3185,
+"dol": 1928.8,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 10,
@@ -6126,17 +6147,18 @@
 "r-grand-targhee": {
 "n": "Grand Targhee",
 "c": "US",
+"osm": "Grand Targhee Resort",
 "odl_km": 0.9,
-"k_apka": 100,
-"nazwa": "Grand Targhee Resort",
-"min": 2317.7,
-"max": 2999.4,
-"trasy": {
-"advanced": 19.9,
-"easy": 13.9,
-"expert": 1.5,
-"intermediate": 36.7
-},
+"km": 100,
+"kolory": [
+0.0,
+0.193,
+0.51,
+0.297
+],
+"kolory_z": "openskimap",
+"gora": 3007,
+"dol": 2317.7,
 "wyciagi": {
 "chair_lift": 5,
 "magic_carpet": 1
@@ -6145,19 +6167,18 @@
 "r-big-sky": {
 "n": "Big Sky",
 "c": "US",
+"osm": "Big Sky Resort",
 "odl_km": 1.9,
-"k_apka": 400,
-"nazwa": "Big Sky Resort",
-"min": 2077.5,
-"max": 3402.2,
-"trasy": {
-"advanced": 66.3,
-"easy": 66.8,
-"expert": 16.4,
-"extreme": 10.9,
-"intermediate": 90.8,
-"other": 0.4
-},
+"km": 400,
+"kolory": [
+0.0,
+0.278,
+0.378,
+0.344
+],
+"kolory_z": "openskimap",
+"gora": 3403,
+"dol": 2077.5,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 25,
@@ -6169,17 +6190,18 @@
 "r-whitefish-mountain": {
 "n": "Whitefish Mountain",
 "c": "US",
+"osm": "Whitefish Mountain Resort",
 "odl_km": 1.6,
-"k_apka": 105,
-"nazwa": "Whitefish Mountain Resort",
-"min": 1364,
-"max": 2062.5,
-"trasy": {
-"advanced": 20.8,
-"easy": 16.8,
-"expert": 3.1,
-"intermediate": 44.6
-},
+"km": 105,
+"kolory": [
+0.0,
+0.197,
+0.523,
+0.28
+],
+"kolory_z": "openskimap",
+"gora": 2073,
+"dol": 1364,
 "wyciagi": {
 "chair_lift": 12,
 "magic_carpet": 2,
@@ -6189,18 +6211,18 @@
 "r-bridger-bowl": {
 "n": "Bridger Bowl",
 "c": "US",
+"osm": "Bridger Bowl",
 "odl_km": 1.2,
-"k_apka": 75,
-"nazwa": "Bridger Bowl",
-"min": 1865.3,
-"max": 2598.5,
-"trasy": {
-"advanced": 8.7,
-"easy": 11.0,
-"expert": 0.4,
-"intermediate": 22.6,
-"novice": 0.1
-},
+"km": 75,
+"kolory": [
+0.002,
+0.257,
+0.528,
+0.213
+],
+"kolory_z": "openskimap",
+"gora": 2652,
+"dol": 1865.3,
 "wyciagi": {
 "chair_lift": 8,
 "magic_carpet": 3,
@@ -6210,19 +6232,18 @@
 "r-sun-valley": {
 "n": "Sun Valley",
 "c": "US",
+"osm": "Sun Valley - Bald Mountain",
 "odl_km": 4.6,
-"k_apka": 100,
-"nazwa": "Sun Valley - Bald Mountain",
-"min": 1755.6,
-"max": 2780.3,
-"trasy": {
-"advanced": 29.4,
-"easy": 32.8,
-"expert": 6.7,
-"freeride": 1.6,
-"intermediate": 19.0,
-"novice": 0.0
-},
+"km": 100,
+"kolory": [
+0.0,
+0.373,
+0.216,
+0.411
+],
+"kolory_z": "openskimap",
+"gora": 2788,
+"dol": 1755.6,
 "wyciagi": {
 "chair_lift": 10,
 "gondola": 1,
@@ -6232,18 +6253,18 @@
 "r-schweitzer": {
 "n": "Schweitzer",
 "c": "US",
+"osm": "Schweitzer Mountain Resort",
 "odl_km": 2.1,
-"k_apka": 100,
-"nazwa": "Schweitzer Mountain Resort",
-"min": 1221.1,
-"max": 1949.1,
-"trasy": {
-"advanced": 30.7,
-"easy": 1.4,
-"expert": 4.3,
-"intermediate": 39.1,
-"other": 2.7
-},
+"km": 100,
+"kolory": [
+0.0,
+0.019,
+0.518,
+0.464
+],
+"kolory_z": "openskimap",
+"gora": 1913,
+"dol": 1221.1,
 "wyciagi": {
 "chair_lift": 8,
 "magic_carpet": 1,
@@ -6253,19 +6274,18 @@
 "r-taos-ski-valley": {
 "n": "Taos Ski Valley",
 "c": "US",
+"osm": "Taos Ski Valley",
 "odl_km": 2.0,
-"k_apka": 70,
-"nazwa": "Taos Ski Valley",
-"min": 2850.3,
-"max": 3794.2,
-"trasy": {
-"advanced": 13.7,
-"easy": 16.7,
-"expert": 21.4,
-"intermediate": 10.1,
-"novice": 0.5,
-"other": 1.2
-},
+"km": 70,
+"kolory": [
+0.008,
+0.268,
+0.162,
+0.562
+],
+"kolory_z": "openskimap",
+"gora": 3804,
+"dol": 2850.3,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 1,
@@ -6275,19 +6295,18 @@
 "r-crystal-mountain": {
 "n": "Crystal Mountain",
 "c": "US",
+"osm": "Crystal Mountain",
 "odl_km": 1.2,
-"k_apka": 85,
-"nazwa": "Crystal Mountain",
-"min": 1337.7,
-"max": 2121.5,
-"trasy": {
-"advanced": 16.5,
-"easy": 6.1,
-"expert": 11.6,
-"extreme": 0.3,
-"intermediate": 19.2,
-"other": 1.4
-},
+"km": 85,
+"kolory": [
+0.0,
+0.114,
+0.36,
+0.526
+],
+"kolory_z": "openskimap",
+"gora": 2134,
+"dol": 1337.7,
 "wyciagi": {
 "chair_lift": 9,
 "gondola": 1,
@@ -6297,20 +6316,18 @@
 "r-stevens-pass": {
 "n": "Stevens Pass",
 "c": "US",
+"osm": "Stevens Pass",
 "odl_km": 0.8,
-"k_apka": 70,
-"nazwa": "Stevens Pass",
-"min": 1165.8,
-"max": 1727.1,
-"trasy": {
-"advanced": 8.4,
-"easy": 4.5,
-"expert": 3.4,
-"freeride": 4.5,
-"intermediate": 19.7,
-"novice": 0.2,
-"other": 0.8
-},
+"km": 70,
+"kolory": [
+0.006,
+0.124,
+0.544,
+0.326
+],
+"kolory_z": "openskimap",
+"gora": 1348,
+"dol": 1165.8,
 "wyciagi": {
 "chair_lift": 10,
 "magic_carpet": 2,
@@ -6320,16 +6337,18 @@
 "r-mt-bachelor": {
 "n": "Mt. Bachelor",
 "c": "US",
+"osm": "Mt. Bachelor",
 "odl_km": 1.7,
-"k_apka": 120,
-"nazwa": "Mt. Bachelor",
-"min": 1737.8,
-"max": 2723.7,
-"trasy": {
-"advanced": 27.6,
-"easy": 14.9,
-"intermediate": 52.2
-},
+"km": 120,
+"kolory": [
+0.0,
+0.157,
+0.551,
+0.291
+],
+"kolory_z": "openskimap",
+"gora": 2763,
+"dol": 1737.8,
 "wyciagi": {
 "chair_lift": 12,
 "magic_carpet": 3
@@ -6338,18 +6357,18 @@
 "r-killington": {
 "n": "Killington",
 "c": "US",
+"osm": "Killington Resort",
 "odl_km": 2.2,
-"k_apka": 150,
-"nazwa": "Killington Resort",
-"min": 354.4,
-"max": 1261.5,
-"trasy": {
-"advanced": 20.5,
-"easy": 37.1,
-"expert": 11.6,
-"intermediate": 43.5,
-"novice": 0.2
-},
+"km": 150,
+"kolory": [
+0.002,
+0.329,
+0.385,
+0.284
+],
+"kolory_z": "openskimap",
+"gora": 1293,
+"dol": 354.4,
 "wyciagi": {
 "chair_lift": 14,
 "gondola": 4,
@@ -6360,18 +6379,18 @@
 "r-stowe": {
 "n": "Stowe",
 "c": "US",
+"osm": "Stowe Mountain Resort",
 "odl_km": 0.6,
-"k_apka": 100,
-"nazwa": "Stowe Mountain Resort",
-"min": 399.7,
-"max": 1111.5,
-"trasy": {
-"advanced": 7.6,
-"easy": 15.6,
-"expert": 7.8,
-"intermediate": 38.9,
-"other": 0.2
-},
+"km": 100,
+"kolory": [
+0.0,
+0.223,
+0.557,
+0.22
+],
+"kolory_z": "openskimap",
+"gora": 1339,
+"dol": 399.7,
 "wyciagi": {
 "chair_lift": 8,
 "gondola": 2,
@@ -6381,18 +6400,18 @@
 "r-sugarbush": {
 "n": "Sugarbush",
 "c": "US",
+"osm": "Sugarbush Resort",
 "odl_km": 1.5,
-"k_apka": 90,
-"nazwa": "Sugarbush Resort",
-"min": 460.5,
-"max": 1238.3,
-"trasy": {
-"advanced": 28.0,
-"easy": 13.2,
-"expert": 3.9,
-"intermediate": 35.2,
-"novice": 0.3
-},
+"km": 90,
+"kolory": [
+0.004,
+0.164,
+0.437,
+0.396
+],
+"kolory_z": "openskimap",
+"gora": 1245,
+"dol": 460.5,
 "wyciagi": {
 "chair_lift": 13,
 "magic_carpet": 2,
@@ -6403,17 +6422,18 @@
 "r-jay-peak": {
 "n": "Jay Peak",
 "c": "US",
+"osm": "Jay Peak Resort",
 "odl_km": 0.9,
-"k_apka": 80,
-"nazwa": "Jay Peak Resort",
-"min": 560.2,
-"max": 1165.6,
-"trasy": {
-"advanced": 16.9,
-"easy": 11.3,
-"extreme": 0.2,
-"intermediate": 21.1
-},
+"km": 80,
+"kolory": [
+0.0,
+0.229,
+0.428,
+0.343
+],
+"kolory_z": "openskimap",
+"gora": 1177,
+"dol": 560.2,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 6,
@@ -6423,20 +6443,18 @@
 "r-okemo": {
 "n": "Okemo",
 "c": "US",
+"osm": "Okemo Mountain",
 "odl_km": 0.8,
-"k_apka": 90,
-"nazwa": "Okemo Mountain",
-"min": 352.6,
-"max": 1012.3,
-"trasy": {
-"advanced": 20.3,
-"easy": 25.3,
-"expert": 5.3,
-"freeride": 1.3,
-"intermediate": 25.0,
-"novice": 0.1,
-"other": 0.3
-},
+"km": 90,
+"kolory": [
+0.001,
+0.333,
+0.329,
+0.337
+],
+"kolory_z": "openskimap",
+"gora": 1000,
+"dol": 352.6,
 "wyciagi": {
 "chair_lift": 13,
 "magic_carpet": 7,
@@ -6446,19 +6464,18 @@
 "r-sunday-river": {
 "n": "Sunday River",
 "c": "US",
+"osm": "Sunday River",
 "odl_km": 1.5,
-"k_apka": 100,
-"nazwa": "Sunday River",
-"min": 248.9,
-"max": 955,
-"trasy": {
-"advanced": 12.8,
-"easy": 31.7,
-"expert": 13.3,
-"freeride": 1.5,
-"intermediate": 26.1,
-"other": 0.2
-},
+"km": 100,
+"kolory": [
+0.0,
+0.378,
+0.311,
+0.311
+],
+"kolory_z": "openskimap",
+"gora": 965,
+"dol": 248.9,
 "wyciagi": {
 "chair_lift": 15,
 "magic_carpet": 3,
@@ -6469,19 +6486,18 @@
 "r-sugarloaf": {
 "n": "Sugarloaf",
 "c": "US",
+"osm": "Sugarloaf",
 "odl_km": 1.6,
-"k_apka": 80,
-"nazwa": "Sugarloaf",
-"min": 425.4,
-"max": 1268.7,
-"trasy": {
-"advanced": 14.5,
-"easy": 33.5,
-"expert": 6.7,
-"intermediate": 23.3,
-"novice": 0.4,
-"other": 0.0
-},
+"km": 80,
+"kolory": [
+0.005,
+0.427,
+0.297,
+0.27
+],
+"kolory_z": "openskimap",
+"gora": 1291,
+"dol": 425.4,
 "wyciagi": {
 "chair_lift": 13,
 "magic_carpet": 1,
@@ -6491,17 +6507,18 @@
 "r-niseko-united": {
 "n": "Niseko United",
 "c": "JP",
+"osm": "ニセコユナイテッド, Niseko United",
 "odl_km": 1.9,
-"k_apka": 50,
-"nazwa": "ニセコユナイテッド, Niseko United",
-"min": 257,
-"max": 1183.2,
-"trasy": {
-"advanced": 13.5,
-"easy": 32.4,
-"expert": 1.8,
-"intermediate": 18.1
-},
+"km": 50,
+"kolory": [
+0.0,
+0.492,
+0.275,
+0.233
+],
+"kolory_z": "openskimap",
+"gora": 1308,
+"dol": 257,
 "wyciagi": {
 "chair_lift": 20,
 "gondola": 6,
@@ -6512,18 +6529,18 @@
 "r-rusutsu": {
 "n": "Rusutsu",
 "c": "JP",
+"osm": "ルスツリゾートスキー場, Rusutsu Resort Ski Area",
 "odl_km": 2.8,
-"k_apka": 37,
-"nazwa": "ルスツリゾートスキー場, Rusutsu Resort Ski Area",
-"min": 422.1,
-"max": 987.8,
-"trasy": {
-"advanced": 6.6,
-"easy": 9.8,
-"expert": 2.8,
-"freeride": 0.6,
-"intermediate": 17.4
-},
+"km": 37,
+"kolory": [
+0.0,
+0.268,
+0.475,
+0.257
+],
+"kolory_z": "openskimap",
+"gora": 994,
+"dol": 422.1,
 "wyciagi": {
 "chair_lift": 14,
 "gondola": 4
@@ -6532,18 +6549,18 @@
 "r-hakuba-valley": {
 "n": "Hakuba Valley",
 "c": "JP",
+"osm": "白馬八方尾根, Hakuba Happo One",
 "odl_km": 0.9,
-"k_apka": 135,
-"nazwa": "白馬八方尾根, Hakuba Happo One",
-"min": 750.6,
-"max": 1826.9,
-"trasy": {
-"advanced": 5.6,
-"easy": 14.5,
-"expert": 2.1,
-"intermediate": 9.8,
-"other": 0.5
-},
+"km": 135,
+"kolory": [
+0.0,
+0.453,
+0.306,
+0.241
+],
+"kolory_z": "openskimap",
+"gora": 1831,
+"dol": 750.6,
 "wyciagi": {
 "chair_lift": 21,
 "gondola": 1
@@ -6552,16 +6569,18 @@
 "r-nozawa-onsen": {
 "n": "Nozawa Onsen",
 "c": "JP",
+"osm": "野沢温泉スキー場, Nozawa Onsen",
 "odl_km": 2.1,
-"k_apka": 50,
-"nazwa": "野沢温泉スキー場, Nozawa Onsen",
-"min": 565.3,
-"max": 1643.9,
-"trasy": {
-"advanced": 11.9,
-"easy": 17.1,
-"intermediate": 12.9
-},
+"km": 50,
+"kolory": [
+0.0,
+0.408,
+0.308,
+0.284
+],
+"kolory_z": "openskimap",
+"gora": 1650,
+"dol": 565.3,
 "wyciagi": {
 "chair_lift": 14,
 "gondola": 2,
@@ -6571,17 +6590,18 @@
 "r-shiga-kogen": {
 "n": "Shiga Kogen",
 "c": "JP",
+"osm": "志賀高原 焼額山スキー場, Shiga Kogen Yakebitaiyama Ski Area, 焼額山スキー場",
 "odl_km": 3.0,
-"k_apka": 80,
-"nazwa": "志賀高原 焼額山スキー場, Shiga Kogen Yakebitaiyama Ski Area, 焼額山スキー場",
-"min": 1548.1,
-"max": 1997.9,
-"trasy": {
-"advanced": 3.4,
-"easy": 4.9,
-"expert": 0.3,
-"intermediate": 10.3
-},
+"km": 80,
+"kolory": [
+0.0,
+0.259,
+0.545,
+0.196
+],
+"kolory_z": "openskimap",
+"gora": 2307,
+"dol": 1548.1,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 2
@@ -6590,17 +6610,18 @@
 "r-myoko-kogen": {
 "n": "Myoko Kogen",
 "c": "JP",
+"osm": "妙高杉ノ原スキー場, Myoko Suginohara Ski Resort",
 "odl_km": 5.8,
-"k_apka": 45,
-"nazwa": "妙高杉ノ原スキー場, Myoko Suginohara Ski Resort",
-"min": 739.1,
-"max": 1856.6,
-"trasy": {
-"advanced": 2.7,
-"easy": 13.0,
-"intermediate": 4.9,
-"other": 0.8
-},
+"km": 45,
+"kolory": [
+0.0,
+0.631,
+0.238,
+0.131
+],
+"kolory_z": "openskimap",
+"gora": 1855,
+"dol": 739.1,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 1
@@ -6609,17 +6630,18 @@
 "r-zao-onsen": {
 "n": "Zao Onsen",
 "c": "JP",
+"osm": "蔵王温泉スキー場, Zao Onsen Ski Resort",
 "odl_km": 2.6,
-"k_apka": 40,
-"nazwa": "蔵王温泉スキー場, Zao Onsen Ski Resort",
-"min": 792.2,
-"max": 1660.7,
-"trasy": {
-"advanced": 2.4,
-"easy": 13.7,
-"intermediate": 7.1,
-"novice": 16.1
-},
+"km": 40,
+"kolory": [
+0.41,
+0.349,
+0.181,
+0.061
+],
+"kolory_z": "openskimap",
+"gora": 1661,
+"dol": 792.2,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 31,
@@ -6629,17 +6651,18 @@
 "r-malbun": {
 "n": "Malbun",
 "c": "LI",
+"osm": "Malbun",
 "odl_km": 0.4,
-"k_apka": 23,
-"nazwa": "Malbun",
-"min": 1474.2,
-"max": 1990.7,
-"trasy": {
-"advanced": 1.1,
-"easy": 8.1,
-"intermediate": 8.1,
-"novice": 0.1
-},
+"km": 23,
+"kolory": [
+0.0,
+0.478,
+0.391,
+0.13
+],
+"kolory_z": "apka",
+"gora": 2000,
+"dol": 1474.2,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 2,
@@ -6651,15 +6674,18 @@
 "r-zugspitze": {
 "n": "Zugspitze (Zugspitzplatt)",
 "c": "DE",
+"osm": "Gletscher-Skigebiet Zugspitze, Ski resort Zugspitze",
 "odl_km": 0.2,
-"k_apka": 17,
-"nazwa": "Gletscher-Skigebiet Zugspitze, Ski resort Zugspitze",
-"min": 994.7,
-"max": 2627.4,
-"trasy": {
-"easy": 3.9,
-"intermediate": 11.8
-},
+"km": 17,
+"kolory": [
+0.0,
+0.248,
+0.752,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 2650,
+"dol": 994.7,
 "wyciagi": {
 "cable_car": 4,
 "chair_lift": 2,
@@ -6670,18 +6696,18 @@
 "r-oberjoch": {
 "n": "Oberjoch (Iseler)",
 "c": "DE",
+"osm": "Hindelang Oberjoch",
 "odl_km": 0.3,
-"k_apka": 32,
-"nazwa": "Hindelang Oberjoch",
-"min": 1127.9,
-"max": 1556.4,
-"trasy": {
-"advanced": 1.0,
-"easy": 3.3,
-"expert": 1.3,
-"intermediate": 19.9,
-"other": 0.2
-},
+"km": 32,
+"kolory": [
+0.0,
+0.129,
+0.78,
+0.09
+],
+"kolory_z": "openskimap",
+"gora": 1559,
+"dol": 1127.9,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 1
@@ -6690,16 +6716,18 @@
 "r-sudelfeld": {
 "n": "Sudelfeld",
 "c": "DE",
+"osm": "Sudelfeld - Bayrischzell",
 "odl_km": 2.9,
-"k_apka": 31.5,
-"nazwa": "Sudelfeld - Bayrischzell",
-"min": 864.9,
-"max": 1507.1,
-"trasy": {
-"advanced": 4.8,
-"easy": 12.0,
-"intermediate": 10.2
-},
+"km": 31.5,
+"kolory": [
+0.0,
+0.444,
+0.378,
+0.178
+],
+"kolory_z": "openskimap",
+"gora": 1563,
+"dol": 864.9,
 "wyciagi": {
 "chair_lift": 5,
 "platter": 1,
@@ -6709,17 +6737,18 @@
 "r-brauneck": {
 "n": "Brauneck – Wegscheid",
 "c": "DE",
+"osm": "Brauneck",
 "odl_km": 3.8,
-"k_apka": 30.7,
-"nazwa": "Brauneck",
-"min": 714.7,
-"max": 1594,
-"trasy": {
-"advanced": 4.6,
-"easy": 4.1,
-"intermediate": 14.7,
-"novice": 0.1
-},
+"km": 30.7,
+"kolory": [
+0.004,
+0.174,
+0.626,
+0.196
+],
+"kolory_z": "openskimap",
+"gora": 1712,
+"dol": 714.7,
 "wyciagi": {
 "chair_lift": 5,
 "gondola": 1,
@@ -6731,19 +6760,18 @@
 "r-balderschwang": {
 "n": "Balderschwang",
 "c": "DE",
+"osm": "Balderschwang – Hochschelpen/Riedberger Horn",
 "odl_km": 3.4,
-"k_apka": 41,
-"nazwa": "Balderschwang – Hochschelpen/Riedberger Horn",
-"min": 1002.4,
-"max": 1487.2,
-"trasy": {
-"advanced": 3.0,
-"easy": 14.4,
-"expert": 0.7,
-"freeride": 1.3,
-"intermediate": 8.5,
-"other": 0.2
-},
+"km": 41,
+"kolory": [
+0.0,
+0.541,
+0.32,
+0.139
+],
+"kolory_z": "openskimap",
+"gora": 1500,
+"dol": 1002.4,
 "wyciagi": {
 "chair_lift": 3,
 "platter": 2,
@@ -6753,16 +6781,18 @@
 "r-nebelhorn": {
 "n": "Nebelhorn",
 "c": "DE",
+"osm": "Skigebiet Nebelhorn",
 "odl_km": 1.2,
-"k_apka": 12.9,
-"nazwa": "Skigebiet Nebelhorn",
-"min": 822.8,
-"max": 2213.1,
-"trasy": {
-"advanced": 4.3,
-"easy": 2.5,
-"intermediate": 4.8
-},
+"km": 12.9,
+"kolory": [
+0.0,
+0.216,
+0.414,
+0.371
+],
+"kolory_z": "openskimap",
+"gora": 2224,
+"dol": 822.8,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 2,
@@ -6774,18 +6804,18 @@
 "r-elm": {
 "n": "Elm",
 "c": "CH",
+"osm": "Elm",
 "odl_km": 2.2,
-"k_apka": 40,
-"nazwa": "Elm",
-"min": 1016,
-"max": 2100,
-"trasy": {
-"advanced": 4.7,
-"easy": 12.8,
-"freeride": 0.8,
-"intermediate": 8.8,
-"novice": 0.4
-},
+"km": 40,
+"kolory": [
+0.015,
+0.479,
+0.33,
+0.176
+],
+"kolory_z": "apka",
+"gora": 2105,
+"dol": 1016,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 1,
@@ -6796,17 +6826,18 @@
 "r-jakobshorn": {
 "n": "Jakobshorn",
 "c": "CH",
+"osm": "Jakobshorn",
 "odl_km": 1.8,
-"k_apka": 41.2,
-"nazwa": "Jakobshorn",
-"min": 1531.3,
-"max": 2561.9,
-"trasy": {
-"advanced": 2.5,
-"easy": 21.9,
-"freeride": 6.6,
-"intermediate": 6.3
-},
+"km": 41.2,
+"kolory": [
+0.02,
+0.705,
+0.212,
+0.062
+],
+"kolory_z": "apka",
+"gora": 2568,
+"dol": 1531.3,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 6,
@@ -6818,17 +6849,18 @@
 "r-rinerhorn": {
 "n": "Rinerhorn",
 "c": "CH",
+"osm": "Jakobshorn",
 "odl_km": 4.8,
-"k_apka": 51.5,
-"nazwa": "Jakobshorn",
-"min": 1531.3,
-"max": 2561.9,
-"trasy": {
-"advanced": 2.5,
-"easy": 21.9,
-"freeride": 6.6,
-"intermediate": 6.3
-},
+"km": 51.5,
+"kolory": [
+0.0,
+0.713,
+0.205,
+0.081
+],
+"kolory_z": "openskimap",
+"gora": 2490,
+"dol": 1531.3,
 "wyciagi": {
 "cable_car": 3,
 "chair_lift": 6,
@@ -6840,16 +6872,18 @@
 "r-hoch-ybrig": {
 "n": "Hoch-Ybrig",
 "c": "CH",
+"osm": "Hoch-Ybrig",
 "odl_km": 1.7,
-"k_apka": 50,
-"nazwa": "Hoch-Ybrig",
-"min": 1039.3,
-"max": 1830.5,
-"trasy": {
-"advanced": 4.2,
-"easy": 10.6,
-"intermediate": 9.7
-},
+"km": 50,
+"kolory": [
+0.0,
+0.517,
+0.337,
+0.146
+],
+"kolory_z": "apka",
+"gora": 1820,
+"dol": 1039.3,
 "wyciagi": {
 "chair_lift": 5,
 "gondola": 1,
@@ -6859,17 +6893,18 @@
 "r-stoos": {
 "n": "Stoos",
 "c": "CH",
+"osm": "Stoos",
 "odl_km": 0.3,
-"k_apka": 35,
-"nazwa": "Stoos",
-"min": 1252.7,
-"max": 1927.6,
-"trasy": {
-"advanced": 5.0,
-"easy": 1.9,
-"intermediate": 12.3,
-"novice": 0.2
-},
+"km": 35,
+"kolory": [
+0.01,
+0.098,
+0.634,
+0.258
+],
+"kolory_z": "apka",
+"gora": 1935,
+"dol": 1252.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 3,
@@ -6882,17 +6917,18 @@
 "r-braunwald": {
 "n": "Braunwald",
 "c": "CH",
+"osm": "Braunwald",
 "odl_km": 1.2,
-"k_apka": 32,
-"nazwa": "Braunwald",
-"min": 1233.7,
-"max": 1891,
-"trasy": {
-"advanced": 0.9,
-"easy": 4.8,
-"intermediate": 9.1,
-"novice": 0.3
-},
+"km": 32,
+"kolory": [
+0.019,
+0.356,
+0.569,
+0.056
+],
+"kolory_z": "apka",
+"gora": 1910,
+"dol": 1233.7,
 "wyciagi": {
 "chair_lift": 1,
 "funicular": 14,
@@ -6903,19 +6939,18 @@
 "r-schoeneben-haideralm": {
 "n": "Schöneben-Haideralm",
 "c": "IT",
+"osm": "Nauders Bergkastel",
 "odl_km": 4.4,
-"k_apka": 65,
-"nazwa": "Nauders Bergkastel",
-"min": 1342.1,
-"max": 2734.5,
-"trasy": {
-"advanced": 5.1,
-"easy": 12.4,
-"expert": 0.6,
-"freeride": 5.6,
-"intermediate": 25.4,
-"novice": 0.0
-},
+"km": 65,
+"kolory": [
+0.0,
+0.285,
+0.584,
+0.131
+],
+"kolory_z": "openskimap",
+"gora": 2390,
+"dol": 1342.1,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 1,
@@ -6927,18 +6962,18 @@
 "r-klewenalp-stockhuette": {
 "n": "Klewenalp-Stockhütte",
 "c": "CH",
+"osm": "Klewenalp - Stockhütte",
 "odl_km": 3.4,
-"k_apka": 40,
-"nazwa": "Klewenalp - Stockhütte",
-"min": 1198.9,
-"max": 1933.7,
-"trasy": {
-"easy": 12.4,
-"freeride": 0.8,
-"intermediate": 4.7,
-"novice": 0.7,
-"other": 0.2
-},
+"km": 40,
+"kolory": [
+0.027,
+0.625,
+0.347,
+0.0
+],
+"kolory_z": "apka",
+"gora": 1938,
+"dol": 1198.9,
 "wyciagi": {
 "cable_car": 5,
 "chair_lift": 3,
@@ -6952,16 +6987,18 @@
 "r-mythenregion": {
 "n": "Mythenregion",
 "c": "CH",
+"osm": "Hoch-Ybrig",
 "odl_km": 6.4,
-"k_apka": 50,
-"nazwa": "Hoch-Ybrig",
-"min": 1039.3,
-"max": 1830.5,
-"trasy": {
-"advanced": 4.2,
-"easy": 10.6,
-"intermediate": 9.7
-},
+"km": 50,
+"kolory": [
+0.001,
+0.522,
+0.428,
+0.049
+],
+"kolory_z": "apka",
+"gora": 1593,
+"dol": 1039.3,
 "wyciagi": {
 "chair_lift": 5,
 "gondola": 1,
@@ -6971,18 +7008,18 @@
 "r-krvavec": {
 "n": "Krvavec",
 "c": "SI",
+"osm": "Krvavec",
 "odl_km": 0.1,
-"k_apka": 30,
-"nazwa": "Krvavec",
-"min": 1474.4,
-"max": 1962.5,
-"trasy": {
-"advanced": 2.0,
-"easy": 4.8,
-"intermediate": 7.7,
-"novice": 0.4,
-"other": 1.1
-},
+"km": 30,
+"kolory": [
+0.027,
+0.322,
+0.517,
+0.134
+],
+"kolory_z": "openskimap",
+"gora": 1971,
+"dol": 1474.4,
 "wyciagi": {
 "chair_lift": 7,
 "gondola": 1,
@@ -6993,18 +7030,18 @@
 "r-kanin": {
 "n": "Kanin - Sella Nevea",
 "c": "SI,IT",
+"osm": "Sella Nevea - Kanin, Sella Nevea - Canin, Kanin - Sella Nevea",
 "odl_km": 0.7,
-"k_apka": 30,
-"nazwa": "Sella Nevea - Kanin, Sella Nevea - Canin, Kanin - Sella Nevea",
-"min": 1106.6,
-"max": 2136.6,
-"trasy": {
-"advanced": 1.6,
-"easy": 2.3,
-"freeride": 8.3,
-"intermediate": 5.7,
-"novice": 0.4
-},
+"km": 30,
+"kolory": [
+0.04,
+0.23,
+0.57,
+0.16
+],
+"kolory_z": "openskimap",
+"gora": 2292,
+"dol": 1106.6,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 1,
@@ -7015,17 +7052,18 @@
 "r-vogel": {
 "n": "Vogel",
 "c": "SI",
+"osm": "Vogel",
 "odl_km": 1.5,
-"k_apka": 22,
-"nazwa": "Vogel",
-"min": 572.2,
-"max": 1731.4,
-"trasy": {
-"easy": 6.1,
-"intermediate": 8.5,
-"novice": 0.1,
-"other": 1.6
-},
+"km": 22,
+"kolory": [
+0.007,
+0.415,
+0.578,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 1800,
+"dol": 572.2,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 2,
@@ -7037,17 +7075,18 @@
 "r-kranjska-gora": {
 "n": "Kranjska Gora",
 "c": "SI",
+"osm": "Kranjska Gora",
 "odl_km": 3.0,
-"k_apka": 20,
-"nazwa": "Kranjska Gora",
-"min": 806.7,
-"max": 1568,
-"trasy": {
-"advanced": 2.2,
-"easy": 9.7,
-"intermediate": 10.3,
-"novice": 0.0
-},
+"km": 20,
+"kolory": [
+0.0,
+0.437,
+0.464,
+0.099
+],
+"kolory_z": "openskimap",
+"gora": 1295,
+"dol": 806.7,
 "wyciagi": {
 "chair_lift": 6,
 "funicular": 2,
@@ -7058,16 +7097,18 @@
 "r-cerkno": {
 "n": "Cerkno",
 "c": "SI",
+"osm": "Cerkno",
 "odl_km": 0.7,
-"k_apka": 18,
-"nazwa": "Cerkno",
-"min": 945.8,
-"max": 1289.7,
-"trasy": {
-"easy": 3.7,
-"intermediate": 4.3,
-"novice": 1.3
-},
+"km": 18,
+"kolory": [
+0.14,
+0.398,
+0.462,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 1287,
+"dol": 945.8,
 "wyciagi": {
 "chair_lift": 4,
 "platter": 1,
@@ -7077,17 +7118,18 @@
 "r-rogla": {
 "n": "Rogla",
 "c": "SI",
+"osm": "Rogla",
 "odl_km": 1.5,
-"k_apka": 12,
-"nazwa": "Rogla",
-"min": 1066.4,
-"max": 1511.3,
-"trasy": {
-"advanced": 1.7,
-"easy": 5.9,
-"intermediate": 4.4,
-"novice": 0.4
-},
+"km": 12,
+"kolory": [
+0.032,
+0.476,
+0.355,
+0.137
+],
+"kolory_z": "openskimap",
+"gora": 1517,
+"dol": 1066.4,
 "wyciagi": {
 "chair_lift": 3,
 "drag_lift": 5,
@@ -7098,16 +7140,18 @@
 "3ca9c1a3c449f1c43d3f1c0ba534fb209cfb4744": {
 "n": "Sucha Dolina (Piwniczna-Zdrój)",
 "c": "PL",
+"osm": "Dwie Doliny Muszyna-Wierchomla",
 "odl_km": 14.6,
-"k_apka": 10,
-"nazwa": "Dwie Doliny Muszyna-Wierchomla",
-"min": 591.6,
-"max": 987.2,
-"trasy": {
-"easy": 5.6,
-"intermediate": 2.8,
-"novice": 1.1
-},
+"km": 10,
+"kolory": [
+0.116,
+0.589,
+0.295,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 728,
+"dol": 591.6,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 8
@@ -7116,15 +7160,18 @@
 "161af806174f0b47264e8ab3b486381ce7ccc27a": {
 "n": "Bieszczadzki (Wańkowa)",
 "c": "PL",
+"osm": "Bieszczad Ski Wańkowa",
 "odl_km": 1.0,
-"k_apka": 7.4,
-"nazwa": "Bieszczad Ski Wańkowa",
-"min": 407.5,
-"max": 616.5,
-"trasy": {
-"easy": 2.5,
-"novice": 0.2
-},
+"km": 7.4,
+"kolory": [
+0.074,
+0.926,
+0.0,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 441,
+"dol": 407.5,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 3,
@@ -7134,15 +7181,18 @@
 "96ed0d07c7871a5ae3497bcc54200aeeb0145194": {
 "n": "Węgierski (Brenna)",
 "c": "PL",
+"osm": "Czantoria",
 "odl_km": 7.7,
-"k_apka": 6.8,
-"nazwa": "Czantoria",
-"min": 388.1,
-"max": 850.6,
-"trasy": {
-"easy": 2.9,
-"intermediate": 2.0
-},
+"km": 6.8,
+"kolory": [
+0.0,
+0.592,
+0.408,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 477,
+"dol": 388.1,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7154,15 +7204,18 @@
 "7713563441513912df18a40372d4e498063142e7": {
 "n": "Ski Dolina Brenna",
 "c": "PL",
+"osm": "Stacja Narciarska Świniorka",
 "odl_km": 0.4,
-"k_apka": 2,
-"nazwa": "Stacja Narciarska Świniorka",
-"min": 497.3,
-"max": 694.7,
-"trasy": {
-"easy": 1.3,
-"intermediate": 0.6
-},
+"km": 2,
+"kolory": [
+0.0,
+0.85,
+0.15,
+0.0
+],
+"kolory_z": "apka",
+"gora": 699,
+"dol": 497.3,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7173,15 +7226,18 @@
 "fc998739ed2c48543bc8284695c0693ccc61b868": {
 "n": "Tylicz",
 "c": "PL",
+"osm": "Master Ski",
 "odl_km": 0.5,
-"k_apka": 6,
-"nazwa": "Master Ski",
-"min": 566.3,
-"max": 684.5,
-"trasy": {
-"easy": 4.8,
-"intermediate": 1.6
-},
+"km": 6,
+"kolory": [
+0.0,
+0.75,
+0.25,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 589,
+"dol": 566.3,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 2,
@@ -7192,17 +7248,18 @@
 "83d458d3188f89accd91adef57fbd823aa207aec": {
 "n": "Hawrań (Jurgów)",
 "c": "PL",
+"osm": "Jurgów Ski",
 "odl_km": 3.2,
-"k_apka": 5.6,
-"nazwa": "Jurgów Ski",
-"min": 819.2,
-"max": 1023.2,
-"trasy": {
-"advanced": 1.0,
-"easy": 1.9,
-"intermediate": 0.8,
-"novice": 0.2
-},
+"km": 5.6,
+"kolory": [
+0.046,
+0.6,
+0.2,
+0.154
+],
+"kolory_z": "apka",
+"gora": 775,
+"dol": 819.2,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 2,
@@ -7212,17 +7269,18 @@
 "3f62a4472b4a45fc5ad3dc311b10d683fd61d407": {
 "n": "Soszów (Wisła)",
 "c": "PL",
+"osm": "Soszów",
 "odl_km": 0.2,
-"k_apka": 5.6,
-"nazwa": "Soszów",
-"min": 597.4,
-"max": 877.4,
-"trasy": {
-"advanced": 0.2,
-"easy": 3.0,
-"intermediate": 0.7,
-"novice": 0.1
-},
+"km": 5.6,
+"kolory": [
+0.025,
+0.75,
+0.175,
+0.05
+],
+"kolory_z": "openskimap",
+"gora": 781,
+"dol": 597.4,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 3,
@@ -7232,16 +7290,18 @@
 "860d34a5ea17a7e0b324f88655cfdc60e0073ee9": {
 "n": "Rachowiec (Zwardoń)",
 "c": "PL",
+"osm": "Zwardoń Ski",
 "odl_km": 1.9,
-"k_apka": 5.1,
-"nazwa": "Zwardoń Ski",
-"min": 689.4,
-"max": 952.8,
-"trasy": {
-"easy": 2.6,
-"intermediate": 2.0,
-"novice": 0.1
-},
+"km": 5.1,
+"kolory": [
+0.021,
+0.553,
+0.426,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 684,
+"dol": 689.4,
 "wyciagi": {
 "chair_lift": 1,
 "rope_tow": 1,
@@ -7251,15 +7311,18 @@
 "807c6be6487a3de1772fc68b040f5f15e29fcb98": {
 "n": "Czantoria (Ustroń)",
 "c": "PL",
+"osm": "Czantoria",
 "odl_km": 4.2,
-"k_apka": 4.6,
-"nazwa": "Czantoria",
-"min": 388.1,
-"max": 850.6,
-"trasy": {
-"easy": 2.9,
-"intermediate": 2.0
-},
+"km": 4.6,
+"kolory": [
+0.0,
+0.509,
+0.491,
+0.0
+],
+"kolory_z": "apka",
+"gora": 629,
+"dol": 388.1,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7271,14 +7334,18 @@
 "eb05b27f907875899da82bdcabd8edf2137c7947": {
 "n": "Czorsztyn-Ski (Kluszkowce)",
 "c": "PL",
+"osm": "Czorsztyn-Ski Kluszkowce",
 "odl_km": 1.5,
-"k_apka": 4.6,
-"nazwa": "Czorsztyn-Ski Kluszkowce",
-"min": 613.7,
-"max": 760,
-"trasy": {
-"intermediate": 2.6
-},
+"km": 4.6,
+"kolory": [
+0.0,
+0.0,
+1.0,
+0.0
+],
+"kolory_z": "apka",
+"gora": 558,
+"dol": 613.7,
 "wyciagi": {
 "chair_lift": 3,
 "drag_lift": 1,
@@ -7289,29 +7356,35 @@
 "4807a4425c3f438dc4da50419cbbc68469e21432": {
 "n": "Łysa Góra (Dziwiszów)",
 "c": "PL",
+"osm": "Łysa Góra",
 "odl_km": 3.1,
-"k_apka": 4.5,
-"nazwa": "Łysa Góra",
-"min": 522.3,
-"max": 685.1,
-"trasy": {
-"easy": 0.9
-},
+"km": 4.5,
+"kolory": [
+0.0,
+1.0,
+0.0,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 434,
+"dol": 522.3,
 "wyciagi": {}
 },
 "ce273b664dc1a8d6441c5079d75259228cbfc308": {
 "n": "Ochodzita (Koniaków)",
 "c": "PL",
+"osm": "Zwardoń Ski",
 "odl_km": 6.3,
-"k_apka": 4.3,
-"nazwa": "Zwardoń Ski",
-"min": 689.4,
-"max": 952.8,
-"trasy": {
-"easy": 2.6,
-"intermediate": 2.0,
-"novice": 0.1
-},
+"km": 4.3,
+"kolory": [
+0.021,
+0.553,
+0.426,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 747,
+"dol": 689.4,
 "wyciagi": {
 "chair_lift": 1,
 "rope_tow": 1,
@@ -7321,15 +7394,18 @@
 "43358fa4b8818a4de371826e981729555dcc10ed": {
 "n": "Szymoszkowa (Zakopane)",
 "c": "PL",
+"osm": "Polana Szymoszkowa",
 "odl_km": 0.7,
-"k_apka": 4,
-"nazwa": "Polana Szymoszkowa",
-"min": 860.8,
-"max": 1128.4,
-"trasy": {
-"easy": 1.0,
-"intermediate": 0.8
-},
+"km": 4,
+"kolory": [
+0.103,
+0.517,
+0.379,
+0.0
+],
+"kolory_z": "apka",
+"gora": 871,
+"dol": 860.8,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 1
@@ -7338,16 +7414,18 @@
 "fcab541e546bf8244bbafaf258a6814917163643": {
 "n": "Harenda (Zakopane)",
 "c": "PL",
+"osm": "Harenda",
 "odl_km": 0.4,
-"k_apka": 4,
-"nazwa": "Harenda",
-"min": 771.1,
-"max": 963,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.3,
-"intermediate": 0.6
-},
+"km": 4,
+"kolory": [
+0.0,
+0.327,
+0.558,
+0.115
+],
+"kolory_z": "apka",
+"gora": 767,
+"dol": 771.1,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 2,
@@ -7357,17 +7435,18 @@
 "becbf9734a98a470f57c88967441e93307d03f03": {
 "n": "Nartraj (Chrzanów)",
 "c": "PL",
+"osm": "Nartraj",
 "odl_km": 0.1,
-"k_apka": 4,
-"nazwa": "Nartraj",
-"min": 260.2,
-"max": 329.8,
-"trasy": {
-"easy": 0.4,
-"intermediate": 1.1,
-"novice": 0.5,
-"other": 0.0
-},
+"km": 4,
+"kolory": [
+0.25,
+0.2,
+0.55,
+0.0
+],
+"kolory_z": "apka",
+"gora": 263,
+"dol": 260.2,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 4,
@@ -7377,14 +7456,18 @@
 "0c1cd0f160b107cc5bab55eae739e51bf652c533": {
 "n": "Małe Ciche",
 "c": "PL",
+"osm": "Stacja narciarska Małe Ciche",
 "odl_km": 0.9,
-"k_apka": 3.8,
-"nazwa": "Stacja narciarska Małe Ciche",
-"min": 874.8,
-"max": 1089.9,
-"trasy": {
-"easy": 3.9
-},
+"km": 3.8,
+"kolory": [
+0.0,
+1.0,
+0.0,
+0.0
+],
+"kolory_z": "apka",
+"gora": 865,
+"dol": 874.8,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 1,
@@ -7394,17 +7477,18 @@
 "ed9e4452c5740687c5539782a61561efff85c532": {
 "n": "Palenica (Szczawnica)",
 "c": "PL",
+"osm": "Palenica",
 "odl_km": 0.7,
-"k_apka": 3.7,
-"nazwa": "Palenica",
-"min": 452.5,
-"max": 730.3,
-"trasy": {
-"easy": 2.0,
-"intermediate": 1.2,
-"novice": 0.0,
-"other": 0.3
-},
+"km": 3.7,
+"kolory": [
+0.0,
+0.625,
+0.375,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 710,
+"dol": 452.5,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7415,15 +7499,18 @@
 "715acbf05aeaf98f0bc89296f2a9794b36e546e5": {
 "n": "Nowa Osada (Wisła)",
 "c": "PL",
+"osm": "Nowa Osada",
 "odl_km": 0.1,
-"k_apka": 3.6,
-"nazwa": "Nowa Osada",
-"min": 492.5,
-"max": 679.8,
-"trasy": {
-"easy": 2.6,
-"intermediate": 0.9
-},
+"km": 3.6,
+"kolory": [
+0.0,
+0.743,
+0.257,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 554,
+"dol": 492.5,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 1,
@@ -7434,15 +7521,18 @@
 "3b300a87b85a337b744583962124af3b3005cbd6": {
 "n": "Kiczera (Rymanów)",
 "c": "PL",
+"osm": "Kiczera Ski",
 "odl_km": 0.7,
-"k_apka": 3.5,
-"nazwa": "Kiczera Ski",
-"min": 472.8,
-"max": 630.9,
-"trasy": {
-"easy": 2.3,
-"intermediate": 1.2
-},
+"km": 3.5,
+"kolory": [
+0.0,
+0.657,
+0.343,
+0.0
+],
+"kolory_z": "apka",
+"gora": 486,
+"dol": 472.8,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7452,16 +7542,18 @@
 "71f4ff0c2f92da18605b413e3c0d6b8988cfbc6c": {
 "n": "Jugów (Rymarz)",
 "c": "PL",
+"osm": "Jugow Park",
 "odl_km": 2.1,
-"k_apka": 3.3,
-"nazwa": "Jugow Park",
-"min": 688.7,
-"max": 893.3,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.9,
-"intermediate": 0.7
-},
+"km": 3.3,
+"kolory": [
+0.0,
+0.683,
+0.171,
+0.146
+],
+"kolory_z": "apka",
+"gora": 504,
+"dol": 688.7,
 "wyciagi": {
 "platter": 2
 }
@@ -7469,19 +7561,18 @@
 "3149c25828d240e992e952b8c9b3825fcc806664": {
 "n": "Klínovec",
 "c": "CZ",
+"osm": "Skiareál Klínovec",
 "odl_km": 1.4,
-"k_apka": 31.5,
-"nazwa": "Skiareál Klínovec",
-"min": 751.8,
-"max": 1240.3,
-"trasy": {
-"advanced": 1.0,
-"easy": 13.9,
-"freeride": 2.5,
-"intermediate": 9.1,
-"novice": 0.1,
-"other": 0.8
-},
+"km": 31.5,
+"kolory": [
+0.004,
+0.577,
+0.378,
+0.041
+],
+"kolory_z": "openskimap",
+"gora": 1243,
+"dol": 751.8,
 "wyciagi": {
 "chair_lift": 5,
 "magic_carpet": 4,
@@ -7492,16 +7583,18 @@
 "fd0973862224f6a4547a3b1004a3d077d054894d": {
 "n": "Lipno",
 "c": "CZ",
+"osm": "Ski areál Lipno-Kramolín",
 "odl_km": 1.7,
-"k_apka": 13.5,
-"nazwa": "Ski areál Lipno-Kramolín",
-"min": 708.5,
-"max": 898.7,
-"trasy": {
-"easy": 4.4,
-"intermediate": 1.7,
-"other": 1.3
-},
+"km": 13.5,
+"kolory": [
+0.0,
+0.721,
+0.279,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 779,
+"dol": 708.5,
 "wyciagi": {
 "chair_lift": 4
 }
@@ -7509,16 +7602,18 @@
 "fdde63df354d35f9126d77531c2a461ecc0a87ea": {
 "n": "Nahoru Resort Rokytnice",
 "c": "CZ",
+"osm": "Skiareál Horní Domky - Lysá Hora",
 "odl_km": 2.8,
-"k_apka": 11.9,
-"nazwa": "Skiareál Horní Domky - Lysá Hora",
-"min": 651.3,
-"max": 1308.1,
-"trasy": {
-"advanced": 0.9,
-"easy": 4.5,
-"intermediate": 3.6
-},
+"km": 11.9,
+"kolory": [
+0.0,
+0.5,
+0.4,
+0.1
+],
+"kolory_z": "openskimap",
+"gora": 587,
+"dol": 651.3,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 6
@@ -7527,17 +7622,18 @@
 "cf1b36f38c04f18230a3d5696381f723b74ef0f2": {
 "n": "Herlíkovice-Bubákov",
 "c": "CZ",
+"osm": "Herlíkovice",
 "odl_km": 0.3,
-"k_apka": 11.9,
-"nazwa": "Herlíkovice",
-"min": 535.4,
-"max": 1004.8,
-"trasy": {
-"advanced": 1.7,
-"easy": 4.2,
-"intermediate": 2.7,
-"novice": 1.2
-},
+"km": 11.9,
+"kolory": [
+0.122,
+0.429,
+0.276,
+0.173
+],
+"kolory_z": "openskimap",
+"gora": 548,
+"dol": 535.4,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 1,
@@ -7549,15 +7645,18 @@
 "9b64953f69f0fe1346283a9c8302d785d8f0507a": {
 "n": "Kouty nad Desnou",
 "c": "CZ",
+"osm": "Kouty",
 "odl_km": 4.4,
-"k_apka": 11.5,
-"nazwa": "Kouty",
-"min": 568.1,
-"max": 1093.4,
-"trasy": {
-"easy": 2.5,
-"intermediate": 3.5
-},
+"km": 11.5,
+"kolory": [
+0.0,
+0.417,
+0.583,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 961,
+"dol": 568.1,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 1,
@@ -7568,16 +7667,18 @@
 "7883927c9cc1e7ab9a35bd0788e11be75f9408b3": {
 "n": "Plešivec (Abertamy)",
 "c": "CZ",
+"osm": "Skiareál Plešivec",
 "odl_km": 0.6,
-"k_apka": 11.3,
-"nazwa": "Skiareál Plešivec",
-"min": 707.4,
-"max": 1012,
-"trasy": {
-"advanced": 0.8,
-"easy": 8.9,
-"intermediate": 1.0
-},
+"km": 11.3,
+"kolory": [
+0.0,
+0.832,
+0.093,
+0.075
+],
+"kolory_z": "openskimap",
+"gora": 1017,
+"dol": 707.4,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 2,
@@ -7587,16 +7688,18 @@
 "eeda5df3ac6cb3b03fd76bac45c559bf83944478": {
 "n": "Ještěd (Liberec)",
 "c": "CZ",
+"osm": "Skiareál Ještěd, Jeschken",
 "odl_km": 1.2,
-"k_apka": 10.6,
-"nazwa": "Skiareál Ještěd, Jeschken",
-"min": 537.1,
-"max": 923.8,
-"trasy": {
-"advanced": 0.6,
-"easy": 2.3,
-"intermediate": 6.2
-},
+"km": 10.6,
+"kolory": [
+0.0,
+0.253,
+0.681,
+0.066
+],
+"kolory_z": "openskimap",
+"gora": 965,
+"dol": 537.1,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 1,
@@ -7607,15 +7710,18 @@
 "c6e9f916d92c1876ca25fa9e2399821dca6c5afa": {
 "n": "Praděd/Myšák (Ski Karlov)",
 "c": "CZ",
+"osm": "Skiarena Karlov",
 "odl_km": 0.5,
-"k_apka": 10.4,
-"nazwa": "Skiarena Karlov",
-"min": 684.8,
-"max": 848.6,
-"trasy": {
-"easy": 3.6,
-"intermediate": 2.7
-},
+"km": 10.4,
+"kolory": [
+0.0,
+0.571,
+0.429,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 729,
+"dol": 684.8,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 2,
@@ -7626,18 +7732,18 @@
 "5bf4f34b3007d37ce0ad73ea6f1f05d41a2ce939": {
 "n": "Dolní Morava",
 "c": "CZ",
+"osm": "Dolní Morava sport & relax resort",
 "odl_km": 1.4,
-"k_apka": 10.4,
-"nazwa": "Dolní Morava sport & relax resort",
-"min": 663.1,
-"max": 1231.8,
-"trasy": {
-"advanced": 0.6,
-"easy": 5.4,
-"intermediate": 2.9,
-"novice": 0.1,
-"other": 0.0
-},
+"km": 10.4,
+"kolory": [
+0.011,
+0.6,
+0.322,
+0.067
+],
+"kolory_z": "openskimap",
+"gora": 738,
+"dol": 663.1,
 "wyciagi": {
 "chair_lift": 3,
 "magic_carpet": 3,
@@ -7648,15 +7754,18 @@
 "cbeecb531ae4e18ad9a4a1705fb60cac636d8929": {
 "n": "Paseky nad Jizerou",
 "c": "CZ",
+"osm": "Paseky nad Jizerou",
 "odl_km": 1.8,
-"k_apka": 10.3,
-"nazwa": "Paseky nad Jizerou",
-"min": 615.5,
-"max": 859.1,
-"trasy": {
-"easy": 4.4,
-"intermediate": 3.0
-},
+"km": 10.3,
+"kolory": [
+0.0,
+0.595,
+0.405,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 847,
+"dol": 615.5,
 "wyciagi": {
 "chair_lift": 2,
 "drag_lift": 1,
@@ -7666,16 +7775,18 @@
 "4abe63a4eb129ea31ab0ac94e42ce947fe2ba536": {
 "n": "Buková hora (Čenkovice)",
 "c": "CZ",
+"osm": "Horský resort Buková hora",
 "odl_km": 0.0,
-"k_apka": 8.5,
-"nazwa": "Horský resort Buková hora",
-"min": 553.8,
-"max": 954.7,
-"trasy": {
-"easy": 4.0,
-"intermediate": 3.3,
-"novice": 0.8
-},
+"km": 8.5,
+"kolory": [
+0.099,
+0.494,
+0.407,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 962,
+"dol": 553.8,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 1,
@@ -7685,15 +7796,18 @@
 "b22edb9f8ee4a5bdf8c204a16a4f2b558369b92e": {
 "n": "Černý Důl",
 "c": "CZ",
+"osm": "Černý Důl",
 "odl_km": 0.9,
-"k_apka": 8.5,
-"nazwa": "Černý Důl",
-"min": 616.1,
-"max": 891.6,
-"trasy": {
-"easy": 1.6,
-"intermediate": 3.1
-},
+"km": 8.5,
+"kolory": [
+0.0,
+0.34,
+0.66,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 604,
+"dol": 616.1,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 2,
@@ -7703,16 +7817,18 @@
 "a11638a35d7263b64c78cd751dec3dfed416c0be": {
 "n": "Ramzová (Šerák)",
 "c": "CZ",
+"osm": "Ramzová",
 "odl_km": 1.8,
-"k_apka": 8.4,
-"nazwa": "Ramzová",
-"min": 764,
-"max": 1328.4,
-"trasy": {
-"advanced": 1.0,
-"easy": 1.4,
-"intermediate": 4.4
-},
+"km": 8.4,
+"kolory": [
+0.0,
+0.206,
+0.647,
+0.147
+],
+"kolory_z": "openskimap",
+"gora": 745,
+"dol": 764,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 1
@@ -7721,16 +7837,18 @@
 "231385ef4acc9ba326452c823adaa7a760057b9e": {
 "n": "Tanvaldský Špičák",
 "c": "CZ",
+"osm": "Tanvaldský Špičák",
 "odl_km": 0.6,
-"k_apka": 8.2,
-"nazwa": "Tanvaldský Špičák",
-"min": 538.9,
-"max": 806.7,
-"trasy": {
-"advanced": 0.4,
-"easy": 3.9,
-"intermediate": 2.1
-},
+"km": 8.2,
+"kolory": [
+0.0,
+0.609,
+0.328,
+0.062
+],
+"kolory_z": "openskimap",
+"gora": 794,
+"dol": 538.9,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 5
@@ -7739,17 +7857,18 @@
 "56299ed781586d02c3281c6516bb08990cbeab6c": {
 "n": "Špičák (Železná Ruda)",
 "c": "CZ",
+"osm": "Ski&Bike Špičák",
 "odl_km": 1.3,
-"k_apka": 8,
-"nazwa": "Ski&Bike Špičák",
-"min": 842.4,
-"max": 1200.4,
-"trasy": {
-"advanced": 0.8,
-"easy": 3.8,
-"intermediate": 2.9,
-"other": 0.1
-},
+"km": 8,
+"kolory": [
+0.0,
+0.507,
+0.387,
+0.107
+],
+"kolory_z": "openskimap",
+"gora": 828,
+"dol": 842.4,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 3,
@@ -7760,17 +7879,18 @@
 "a1124f8385a01ceca62d484794f4d8e787871661": {
 "n": "Čertova hora (Harrachov)",
 "c": "CZ",
+"osm": "Harrachov",
 "odl_km": 0.4,
-"k_apka": 7.7,
-"nazwa": "Harrachov",
-"min": 669.3,
-"max": 1021.3,
-"trasy": {
-"advanced": 1.0,
-"easy": 3.3,
-"intermediate": 2.1,
-"novice": 0.1
-},
+"km": 7.7,
+"kolory": [
+0.015,
+0.508,
+0.323,
+0.154
+],
+"kolory_z": "openskimap",
+"gora": 1008,
+"dol": 669.3,
 "wyciagi": {
 "chair_lift": 2,
 "platter": 3,
@@ -7780,16 +7900,18 @@
 "a084d8d1f35c67ce95d5361a0096dbb2066cad28": {
 "n": "Bouřňák",
 "c": "CZ",
+"osm": "Bouřňák",
 "odl_km": 0.8,
-"k_apka": 7,
-"nazwa": "Bouřňák",
-"min": 587.3,
-"max": 870.3,
-"trasy": {
-"advanced": 0.8,
-"easy": 2.9,
-"intermediate": 3.0
-},
+"km": 7,
+"kolory": [
+0.0,
+0.433,
+0.448,
+0.119
+],
+"kolory_z": "openskimap",
+"gora": 862,
+"dol": 587.3,
 "wyciagi": {
 "platter": 3,
 "rope_tow": 1,
@@ -7799,16 +7921,18 @@
 "a64c95255d75665f256913db66cfd79aceac1f3b": {
 "n": "Malá Úpa",
 "c": "CZ",
+"osm": "Malá Úpa",
 "odl_km": 1.4,
-"k_apka": 6.8,
-"nazwa": "Malá Úpa",
-"min": 982,
-"max": 1240.6,
-"trasy": {
-"advanced": 0.0,
-"easy": 3.3,
-"intermediate": 2.1
-},
+"km": 6.8,
+"kolory": [
+0.0,
+0.611,
+0.389,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 995,
+"dol": 982,
 "wyciagi": {
 "platter": 3,
 "rope_tow": 1,
@@ -7818,17 +7942,18 @@
 "0c7d3f87c8a4ecc2c21d23dba82276cc52053b01": {
 "n": "Kněžický vrch (Vrchlabí)",
 "c": "CZ",
+"osm": "Herlíkovice",
 "odl_km": 2.6,
-"k_apka": 6.6,
-"nazwa": "Herlíkovice",
-"min": 535.4,
-"max": 1004.8,
-"trasy": {
-"advanced": 1.7,
-"easy": 4.2,
-"intermediate": 2.7,
-"novice": 1.2
-},
+"km": 6.6,
+"kolory": [
+0.122,
+0.429,
+0.276,
+0.173
+],
+"kolory_z": "openskimap",
+"gora": 702,
+"dol": 535.4,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 1,
@@ -7840,17 +7965,18 @@
 "65639c104b9c404737a2f134a65d8ba05dc5da7e": {
 "n": "Kohútka",
 "c": "CZ",
+"osm": "Kohútka",
 "odl_km": 0.5,
-"k_apka": 6.5,
-"nazwa": "Kohútka",
-"min": 701.3,
-"max": 938.6,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.7,
-"intermediate": 3.9,
-"novice": 0.2
-},
+"km": 6.5,
+"kolory": [
+0.031,
+0.266,
+0.609,
+0.094
+],
+"kolory_z": "openskimap",
+"gora": 911,
+"dol": 701.3,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 6,
@@ -7860,16 +7986,18 @@
 "67cdfa460b5607b7f0f04a84af1df6b44092471b": {
 "n": "Kraličák (Hynčice pod Sušinou)",
 "c": "CZ",
+"osm": "Ski Králičák",
 "odl_km": 1.7,
-"k_apka": 6.1,
-"nazwa": "Ski Králičák",
-"min": 621.8,
-"max": 863.2,
-"trasy": {
-"advanced": 0.7,
-"easy": 4.4,
-"intermediate": 3.4
-},
+"km": 6.1,
+"kolory": [
+0.0,
+0.518,
+0.4,
+0.082
+],
+"kolory_z": "openskimap",
+"gora": 674,
+"dol": 621.8,
 "wyciagi": {
 "chair_lift": 2,
 "drag_lift": 1,
@@ -7880,17 +8008,18 @@
 "7c30d2ca650ce320b8a8b4ad469db040d43cd62a": {
 "n": "Vranča",
 "c": "CZ",
+"osm": "Kohútka",
 "odl_km": 2.7,
-"k_apka": 5.9,
-"nazwa": "Kohútka",
-"min": 701.3,
-"max": 938.6,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.7,
-"intermediate": 3.9,
-"novice": 0.2
-},
+"km": 5.9,
+"kolory": [
+0.031,
+0.266,
+0.609,
+0.094
+],
+"kolory_z": "openskimap",
+"gora": 524,
+"dol": 701.3,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 6,
@@ -7900,16 +8029,18 @@
 "89b4a33b6de1b1d1037ddf08ad9fe7f6563a4f97": {
 "n": "Bílá (Beskydy)",
 "c": "CZ",
+"osm": "Bílá, Bila",
 "odl_km": 0.7,
-"k_apka": 5.6,
-"nazwa": "Bílá, Bila",
-"min": 535.7,
-"max": 767.3,
-"trasy": {
-"easy": 2.1,
-"intermediate": 2.2,
-"other": 0.5
-},
+"km": 5.6,
+"kolory": [
+0.0,
+0.488,
+0.512,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 547,
+"dol": 535.7,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -7920,16 +8051,18 @@
 "83d9c4a0d1f14698ed8f60bd973c95063e7c2bae": {
 "n": "Vrátna",
 "c": "SK",
+"osm": "Vrátna",
 "odl_km": 2.7,
-"k_apka": 14.6,
-"nazwa": "Vrátna",
-"min": 612.3,
-"max": 1529.3,
-"trasy": {
-"advanced": 4.6,
-"easy": 2.3,
-"intermediate": 4.8
-},
+"km": 14.6,
+"kolory": [
+0.0,
+0.197,
+0.41,
+0.393
+],
+"kolory_z": "openskimap",
+"gora": 595,
+"dol": 612.3,
 "wyciagi": {
 "chair_lift": 1,
 "gondola": 1,
@@ -7941,16 +8074,18 @@
 "44d3b4d6e4b7cb98aa0d03b514ca50e34e5e9fa6": {
 "n": "Kubínska hoľa",
 "c": "SK",
+"osm": "Kubínská hola",
 "odl_km": 2.2,
-"k_apka": 13,
-"nazwa": "Kubínská hola",
-"min": 742,
-"max": 1390.3,
-"trasy": {
-"advanced": 1.9,
-"easy": 4.7,
-"intermediate": 5.6
-},
+"km": 13,
+"kolory": [
+0.0,
+0.385,
+0.459,
+0.156
+],
+"kolory_z": "openskimap",
+"gora": 1132,
+"dol": 742,
 "wyciagi": {
 "chair_lift": 2,
 "drag_lift": 1,
@@ -7961,16 +8096,18 @@
 "2bc95e684bce1429f167d4ce27e2f3710db9f262": {
 "n": "Tatranská Lomnica",
 "c": "SK",
+"osm": "Vysoké Tatry - Tatranská Lomnica",
 "odl_km": 2.5,
-"k_apka": 11.8,
-"nazwa": "Vysoké Tatry - Tatranská Lomnica",
-"min": 888.1,
-"max": 2182.1,
-"trasy": {
-"advanced": 1.2,
-"easy": 6.0,
-"intermediate": 5.5
-},
+"km": 11.8,
+"kolory": [
+0.0,
+0.472,
+0.433,
+0.094
+],
+"kolory_z": "openskimap",
+"gora": 850,
+"dol": 888.1,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -7982,16 +8119,18 @@
 "1c33ac98a543aab03579e82596d54d48afac11ce": {
 "n": "Donovaly",
 "c": "SK",
+"osm": "Park snow Donovaly",
 "odl_km": 0.4,
-"k_apka": 11,
-"nazwa": "Park snow Donovaly",
-"min": 905.8,
-"max": 1356.3,
-"trasy": {
-"advanced": 0.2,
-"easy": 5.3,
-"intermediate": 4.1
-},
+"km": 11,
+"kolory": [
+0.0,
+0.552,
+0.427,
+0.021
+],
+"kolory_z": "openskimap",
+"gora": 988,
+"dol": 905.8,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -8004,16 +8143,18 @@
 "a843f58a735d643ed5d24b61efcf3098bcfc9287": {
 "n": "Bachledova Dolina",
 "c": "SK",
+"osm": "Bachledova dolina",
 "odl_km": 1.2,
-"k_apka": 11,
-"nazwa": "Bachledova dolina",
-"min": 885.3,
-"max": 1151.2,
-"trasy": {
-"advanced": 0.7,
-"easy": 2.6,
-"intermediate": 3.4
-},
+"km": 11,
+"kolory": [
+0.0,
+0.388,
+0.507,
+0.104
+],
+"kolory_z": "openskimap",
+"gora": 933,
+"dol": 885.3,
 "wyciagi": {
 "chair_lift": 1,
 "drag_lift": 1,
@@ -8026,16 +8167,18 @@
 "e8a127aa0d3bba1fe9a8ce0855b3e30e0aafa403": {
 "n": "Šachtičky",
 "c": "SK",
+"osm": "Šachtičky",
 "odl_km": 0.1,
-"k_apka": 10.2,
-"nazwa": "Šachtičky",
-"min": 805.5,
-"max": 1102.3,
-"trasy": {
-"advanced": 1.3,
-"easy": 4.2,
-"intermediate": 2.2
-},
+"km": 10.2,
+"kolory": [
+0.0,
+0.545,
+0.286,
+0.169
+],
+"kolory_z": "openskimap",
+"gora": 984,
+"dol": 805.5,
 "wyciagi": {
 "platter": 4,
 "rope_tow": 1
@@ -8044,16 +8187,18 @@
 "bd905b959df8f3f7313332724f550e404b46828e": {
 "n": "Malinô Brdo (Ružomberok)",
 "c": "SK",
+"osm": "Malinô Brdo",
 "odl_km": 0.1,
-"k_apka": 9.6,
-"nazwa": "Malinô Brdo",
-"min": 543,
-"max": 1205.6,
-"trasy": {
-"advanced": 1.1,
-"easy": 2.2,
-"intermediate": 5.5
-},
+"km": 9.6,
+"kolory": [
+0.0,
+0.25,
+0.625,
+0.125
+],
+"kolory_z": "openskimap",
+"gora": 884,
+"dol": 543,
 "wyciagi": {
 "chair_lift": 1,
 "gondola": 1,
@@ -8063,16 +8208,18 @@
 "4488dbbe079f429d6f24cf5836c1f553ce78cca1": {
 "n": "Orava Snow (Oravská Lesná)",
 "c": "SK",
+"osm": "Orava Snow",
 "odl_km": 1.4,
-"k_apka": 9.5,
-"nazwa": "Orava Snow",
-"min": 790.4,
-"max": 945.4,
-"trasy": {
-"advanced": 0.4,
-"easy": 4.2,
-"intermediate": 1.9
-},
+"km": 9.5,
+"kolory": [
+0.0,
+0.646,
+0.292,
+0.062
+],
+"kolory_z": "openskimap",
+"gora": 783,
+"dol": 790.4,
 "wyciagi": {
 "chair_lift": 2,
 "drag_lift": 1,
@@ -8082,17 +8229,18 @@
 "316fe70da4be7bfa21785e396bec79a7a1dc5b00": {
 "n": "Lysá",
 "c": "SK",
+"osm": "Kohútka",
 "odl_km": 11.6,
-"k_apka": 9,
-"nazwa": "Kohútka",
-"min": 701.3,
-"max": 938.6,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.7,
-"intermediate": 3.9,
-"novice": 0.2
-},
+"km": 9,
+"kolory": [
+0.031,
+0.266,
+0.609,
+0.094
+],
+"kolory_z": "openskimap",
+"gora": 368,
+"dol": 701.3,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 6,
@@ -8102,16 +8250,18 @@
 "d65c2bd951eba6334b452e1c800a7ce0399432c7": {
 "n": "Štrbské Pleso",
 "c": "SK",
+"osm": "Štrbské Pleso",
 "odl_km": 1.7,
-"k_apka": 8.3,
-"nazwa": "Štrbské Pleso",
-"min": 1377.8,
-"max": 1822.4,
-"trasy": {
-"easy": 2.2,
-"intermediate": 4.3,
-"novice": 0.6
-},
+"km": 8.3,
+"kolory": [
+0.085,
+0.31,
+0.606,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 1335,
+"dol": 1377.8,
 "wyciagi": {
 "chair_lift": 4,
 "magic_carpet": 1,
@@ -8121,15 +8271,18 @@
 "cbd3615c46d0c7531169521b3b8920605cc2fbd2": {
 "n": "Martinské Hole",
 "c": "SK",
+"osm": "Martinské hole",
 "odl_km": 0.3,
-"k_apka": 7.9,
-"nazwa": "Martinské hole",
-"min": 1149.3,
-"max": 1443.5,
-"trasy": {
-"easy": 3.2,
-"intermediate": 4.6
-},
+"km": 7.9,
+"kolory": [
+0.0,
+0.41,
+0.59,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 1320,
+"dol": 1149.3,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 3
@@ -8138,15 +8291,18 @@
 "72ad3be862783447367fc10368ef6a856af1b791": {
 "n": "Meander Skipark (Oravice)",
 "c": "SK",
+"osm": "Skipark Meander Oravice",
 "odl_km": 0.8,
-"k_apka": 7.5,
-"nazwa": "Skipark Meander Oravice",
-"min": 784.4,
-"max": 1014.1,
-"trasy": {
-"easy": 3.8,
-"intermediate": 1.1
-},
+"km": 7.5,
+"kolory": [
+0.0,
+0.776,
+0.224,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 788,
+"dol": 784.4,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 1,
@@ -8156,15 +8312,18 @@
 "aabb80ee1b079806d95cb7e301c6adf47645c6d0": {
 "n": "Skipark Racibor (Oravský Podzámok)",
 "c": "SK",
+"osm": "Racibor",
 "odl_km": 2.0,
-"k_apka": 7,
-"nazwa": "Racibor",
-"min": 509.9,
-"max": 746.5,
-"trasy": {
-"easy": 0.9,
-"intermediate": 2.2
-},
+"km": 7,
+"kolory": [
+0.0,
+0.29,
+0.71,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 521,
+"dol": 509.9,
 "wyciagi": {
 "chair_lift": 1,
 "rope_tow": 1
@@ -8173,17 +8332,18 @@
 "4e41327190b4def62336df2d3b993f86072f2494": {
 "n": "Telgárt",
 "c": "SK",
+"osm": "Ski Telgárt",
 "odl_km": 2.0,
-"k_apka": 6.9,
-"nazwa": "Ski Telgárt",
-"min": 905,
-"max": 1307.8,
-"trasy": {
-"advanced": 1.5,
-"easy": 1.7,
-"intermediate": 3.7,
-"novice": 0.0
-},
+"km": 6.9,
+"kolory": [
+0.0,
+0.246,
+0.536,
+0.217
+],
+"kolory_z": "openskimap",
+"gora": 884,
+"dol": 905,
 "wyciagi": {
 "platter": 6,
 "rope_tow": 1
@@ -8192,15 +8352,18 @@
 "07fc6c6fbd8d27b156042235b0d7a1da845afe1b": {
 "n": "Janovky (Zuberec)",
 "c": "SK",
+"osm": "Zuberec - Janovky",
 "odl_km": 1.2,
-"k_apka": 6.3,
-"nazwa": "Zuberec - Janovky",
-"min": 742,
-"max": 976.3,
-"trasy": {
-"easy": 2.9,
-"intermediate": 2.2
-},
+"km": 6.3,
+"kolory": [
+0.0,
+0.569,
+0.431,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 764,
+"dol": 742,
 "wyciagi": {
 "magic_carpet": 1,
 "platter": 2,
@@ -8211,15 +8374,18 @@
 "47fb25ad1bce05dac4af23e221496d6365e1e961": {
 "n": "Makov",
 "c": "SK",
+"osm": "Ski Makov",
 "odl_km": 2.7,
-"k_apka": 6.1,
-"nazwa": "Ski Makov",
-"min": 658.9,
-"max": 944.5,
-"trasy": {
-"easy": 0.4,
-"intermediate": 4.2
-},
+"km": 6.1,
+"kolory": [
+0.0,
+0.087,
+0.913,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 605,
+"dol": 658.9,
 "wyciagi": {
 "drag_lift": 1,
 "platter": 2
@@ -8228,15 +8394,18 @@
 "20dfb3efb2b0603f04fd8f610daa6cdc118f92f9": {
 "n": "Jasenská Dolina",
 "c": "SK",
+"osm": "Mýto Ski & Bike",
 "odl_km": 12.9,
-"k_apka": 6,
-"nazwa": "Mýto Ski & Bike",
-"min": 588.2,
-"max": 887.8,
-"trasy": {
-"easy": 0.4,
-"intermediate": 2.9
-},
+"km": 6,
+"kolory": [
+0.0,
+0.121,
+0.879,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 649,
+"dol": 588.2,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 3
@@ -8245,16 +8414,18 @@
 "a08849ba6056aa2458967a9c1973530a7de68ae3": {
 "n": "Fačkovské sedlo",
 "c": "SK",
+"osm": "Skiarena Fačkovské sedlo",
 "odl_km": 0.5,
-"k_apka": 5.8,
-"nazwa": "Skiarena Fačkovské sedlo",
-"min": 790.4,
-"max": 1070.8,
-"trasy": {
-"advanced": 1.2,
-"easy": 1.3,
-"intermediate": 1.6
-},
+"km": 5.8,
+"kolory": [
+0.0,
+0.317,
+0.39,
+0.293
+],
+"kolory_z": "openskimap",
+"gora": 796,
+"dol": 790.4,
 "wyciagi": {
 "drag_lift": 3,
 "t-bar": 1
@@ -8263,16 +8434,18 @@
 "d5689baa962cbd57fdc73f3724c113ee4864f3d8": {
 "n": "Roháče (Spálená)",
 "c": "SK",
+"osm": "Roháče - Spálená",
 "odl_km": 0.3,
-"k_apka": 5.7,
-"nazwa": "Roháče - Spálená",
-"min": 1035.8,
-"max": 1497.5,
-"trasy": {
-"advanced": 0.3,
-"easy": 1.7,
-"intermediate": 3.4
-},
+"km": 5.7,
+"kolory": [
+0.0,
+0.315,
+0.63,
+0.056
+],
+"kolory_z": "openskimap",
+"gora": 1256,
+"dol": 1035.8,
 "wyciagi": {
 "chair_lift": 2,
 "magic_carpet": 1,
@@ -8282,16 +8455,18 @@
 "6d5ed079d0f2f0bffa48cee154db4ea730492f21": {
 "n": "Valčianska Dolina (Valča)",
 "c": "SK",
+"osm": "Valčianska dolina",
 "odl_km": 1.0,
-"k_apka": 5.6,
-"nazwa": "Valčianska dolina",
-"min": 504.9,
-"max": 824.8,
-"trasy": {
-"advanced": 0.5,
-"easy": 1.2,
-"intermediate": 3.2
-},
+"km": 5.6,
+"kolory": [
+0.0,
+0.245,
+0.653,
+0.102
+],
+"kolory_z": "openskimap",
+"gora": 549,
+"dol": 504.9,
 "wyciagi": {
 "chair_lift": 1,
 "magic_carpet": 1,
@@ -8301,17 +8476,18 @@
 "81c4b13631b3589e6c5213937e381b192e6e961b": {
 "n": "Čertov",
 "c": "SK",
+"osm": "Kohútka",
 "odl_km": 1.8,
-"k_apka": 5.3,
-"nazwa": "Kohútka",
-"min": 701.3,
-"max": 938.6,
-"trasy": {
-"advanced": 0.6,
-"easy": 1.7,
-"intermediate": 3.9,
-"novice": 0.2
-},
+"km": 5.3,
+"kolory": [
+0.031,
+0.266,
+0.609,
+0.094
+],
+"kolory_z": "openskimap",
+"gora": 692,
+"dol": 701.3,
 "wyciagi": {
 "chair_lift": 1,
 "platter": 6,
@@ -8321,17 +8497,18 @@
 "b61605e5f50bffc3a0908fbb912a31111b48bf62": {
 "n": "Champéry – Les Crosets – Champoussin",
 "c": "CH",
+"osm": "Champéry – Les Crosets – Champoussin – Morgins",
 "odl_km": 0.1,
-"k_apka": 87.7,
-"nazwa": "Champéry – Les Crosets – Champoussin – Morgins",
-"min": 1057.2,
-"max": 2248.6,
-"trasy": {
-"advanced": 5.6,
-"easy": 51.4,
-"expert": 0.9,
-"intermediate": 29.3
-},
+"km": 87.7,
+"kolory": [
+0.0,
+0.601,
+0.325,
+0.074
+],
+"kolory_z": "apka",
+"gora": 2145,
+"dol": 1057.2,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 12,
@@ -8345,18 +8522,18 @@
 "9d79e5920594df28c0b7622a17041a3c9bad89aa": {
 "n": "Leysin",
 "c": "CH",
+"osm": "Leysin",
 "odl_km": 0.0,
-"k_apka": 24.5,
-"nazwa": "Leysin",
-"min": 1236.6,
-"max": 2191.7,
-"trasy": {
-"advanced": 1.5,
-"easy": 17.3,
-"freeride": 0.6,
-"intermediate": 5.5,
-"novice": 0.2
-},
+"km": 24.5,
+"kolory": [
+0.008,
+0.706,
+0.224,
+0.061
+],
+"kolory_z": "apka",
+"gora": 2192,
+"dol": 1236.6,
 "wyciagi": {
 "chair_lift": 6,
 "funicular": 1,
@@ -8368,16 +8545,18 @@
 "76fbc6ed10135d6683a91a5b89dbf01fa757b80b": {
 "n": "Lauchernalp",
 "c": "CH",
+"osm": "Lauchernalp",
 "odl_km": 0.0,
-"k_apka": 20.3,
-"nazwa": "Lauchernalp",
-"min": 1444.7,
-"max": 3083.6,
-"trasy": {
-"advanced": 3.6,
-"easy": 10.6,
-"intermediate": 6.5
-},
+"km": 20.3,
+"kolory": [
+0.0,
+0.522,
+0.305,
+0.172
+],
+"kolory_z": "apka",
+"gora": 3084,
+"dol": 1444.7,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 2,
@@ -8389,17 +8568,18 @@
 "67a84872331001ee2d7615a03eb9d424c66e6006": {
 "n": "Airolo Pesciüm",
 "c": "CH",
+"osm": "Airolo Pesciüm",
 "odl_km": 0.0,
-"k_apka": 20.7,
-"nazwa": "Airolo Pesciüm",
-"min": 1179.4,
-"max": 2252.8,
-"trasy": {
-"advanced": 10.9,
-"easy": 0.4,
-"intermediate": 8.9,
-"novice": 0.5
-},
+"km": 20.7,
+"kolory": [
+0.024,
+0.019,
+0.43,
+0.527
+],
+"kolory_z": "apka",
+"gora": 2253,
+"dol": 1179.4,
 "wyciagi": {
 "cable_car": 2,
 "chair_lift": 1,
@@ -8412,17 +8592,18 @@
 "39daafb4d6541b404e54e01331568e80f40481a7": {
 "n": "Mölltaler Gletscher",
 "c": "AT",
+"osm": "Mölltaler Gletscher",
 "odl_km": 0.0,
-"k_apka": 21.2,
-"nazwa": "Mölltaler Gletscher",
-"min": 2103.4,
-"max": 3083.5,
-"trasy": {
-"advanced": 5.6,
-"easy": 4.8,
-"freeride": 4.8,
-"intermediate": 10.9
-},
+"km": 21.2,
+"kolory": [
+0.0,
+0.222,
+0.542,
+0.236
+],
+"kolory_z": "apka",
+"gora": 3084,
+"dol": 2103.4,
 "wyciagi": {
 "chair_lift": 4,
 "funicular": 2,
@@ -8434,16 +8615,18 @@
 "b6b13fdcf2309d393d1de3f774fa865e4f351ade": {
 "n": "Sportgastein",
 "c": "AT",
+"osm": "Sportgastein",
 "odl_km": 0.2,
-"k_apka": 15.2,
-"nazwa": "Sportgastein",
-"min": 1576.3,
-"max": 2642.4,
-"trasy": {
-"advanced": 1.3,
-"easy": 4.4,
-"intermediate": 9.5
-},
+"km": 15.2,
+"kolory": [
+0.0,
+0.289,
+0.625,
+0.086
+],
+"kolory_z": "apka",
+"gora": 2642,
+"dol": 1576.3,
 "wyciagi": {
 "gondola": 2,
 "t-bar": 1
@@ -8452,16 +8635,18 @@
 "cdf9fe4555d883edac5cf2896c70ca34ab763f95": {
 "n": "Ankogel Mallnitz",
 "c": "AT",
+"osm": "Ankogel Mallnitz",
 "odl_km": 0.0,
-"k_apka": 11.8,
-"nazwa": "Ankogel Mallnitz",
-"min": 1271,
-"max": 2629.7,
-"trasy": {
-"advanced": 3.1,
-"easy": 1.3,
-"intermediate": 7.4
-},
+"km": 11.8,
+"kolory": [
+0.0,
+0.11,
+0.627,
+0.263
+],
+"kolory_z": "apka",
+"gora": 2630,
+"dol": 1271,
 "wyciagi": {
 "cable_car": 2,
 "magic_carpet": 1,
@@ -8472,16 +8657,18 @@
 "1f9b6a3906948d322f4c3334ce7ff06574eff479": {
 "n": "Stuhleck - Semmering",
 "c": "AT",
+"osm": "Stuhleck - Semmering",
 "odl_km": 0.0,
-"k_apka": 21.7,
-"nazwa": "Stuhleck - Semmering",
-"min": 800.3,
-"max": 1767.4,
-"trasy": {
-"easy": 15.8,
-"intermediate": 5.9,
-"other": 0.2
-},
+"km": 21.7,
+"kolory": [
+0.0,
+0.728,
+0.272,
+0.0
+],
+"kolory_z": "apka",
+"gora": 1767,
+"dol": 800.3,
 "wyciagi": {
 "chair_lift": 4,
 "drag_lift": 6,
@@ -8492,17 +8679,18 @@
 "222578468bd24884d04bf5d8d29f7e2fe76a5198": {
 "n": "Schlick 2000",
 "c": "AT",
+"osm": "Schlick 2000",
 "odl_km": 0.0,
-"k_apka": 19.9,
-"nazwa": "Schlick 2000",
-"min": 1007.1,
-"max": 2235.4,
-"trasy": {
-"advanced": 0.4,
-"easy": 14.2,
-"freeride": 0.9,
-"intermediate": 5.3
-},
+"km": 19.9,
+"kolory": [
+0.0,
+0.714,
+0.266,
+0.02
+],
+"kolory_z": "apka",
+"gora": 2235,
+"dol": 1007.1,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 2,
@@ -8513,17 +8701,18 @@
 "0f17e89de28821511c59e184dd520b7d6aea6a51": {
 "n": "Galtür",
 "c": "AT",
+"osm": "Galtür",
 "odl_km": 0.0,
-"k_apka": 30.4,
-"nazwa": "Galtür",
-"min": 1628.2,
-"max": 2295,
-"trasy": {
-"advanced": 7.0,
-"easy": 4.3,
-"intermediate": 19.1,
-"other": 0.5
-},
+"km": 30.4,
+"kolory": [
+0.0,
+0.141,
+0.628,
+0.23
+],
+"kolory_z": "apka",
+"gora": 2295,
+"dol": 1628.2,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 2,
@@ -8535,17 +8724,18 @@
 "5b89c3ba88e8c1263685a34ee3ddeea390a37874": {
 "n": "Kappl",
 "c": "AT",
+"osm": "Kappl",
 "odl_km": 0.0,
-"k_apka": 32.5,
-"nazwa": "Kappl",
-"min": 1172.8,
-"max": 2639.4,
-"trasy": {
-"advanced": 5.0,
-"easy": 7.5,
-"intermediate": 20.0,
-"other": 0.8
-},
+"km": 32.5,
+"kolory": [
+0.0,
+0.231,
+0.615,
+0.154
+],
+"kolory_z": "apka",
+"gora": 2639,
+"dol": 1172.8,
 "wyciagi": {
 "chair_lift": 3,
 "gondola": 1,
@@ -8556,18 +8746,18 @@
 "525c3d6dae6550a31a8fc5d3e576493153863b4e": {
 "n": "Plose - Brixen",
 "c": "IT",
+"osm": "Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone",
 "odl_km": 0.0,
-"k_apka": 22.5,
-"nazwa": "Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone",
-"min": 1038.2,
-"max": 2502.3,
-"trasy": {
-"advanced": 5.7,
-"easy": 11.6,
-"intermediate": 4.6,
-"novice": 0.6,
-"other": 0.1
-},
+"km": 22.5,
+"kolory": [
+0.027,
+0.516,
+0.204,
+0.253
+],
+"kolory_z": "apka",
+"gora": 2502,
+"dol": 1038.2,
 "wyciagi": {
 "chair_lift": 4,
 "gondola": 3,
@@ -8577,17 +8767,18 @@
 "43be2b7a7a7fc12ba084871981485ccd34a5424f": {
 "n": "Ratschings-Jaufen",
 "c": "IT",
+"osm": "Ratschings-Jaufen",
 "odl_km": 0.0,
-"k_apka": 24.9,
-"nazwa": "Ratschings-Jaufen",
-"min": 1290.4,
-"max": 2141.9,
-"trasy": {
-"advanced": 0.6,
-"easy": 6.0,
-"intermediate": 18.0,
-"novice": 0.3
-},
+"km": 24.9,
+"kolory": [
+0.012,
+0.241,
+0.723,
+0.024
+],
+"kolory_z": "apka",
+"gora": 2142,
+"dol": 1290.4,
 "wyciagi": {
 "chair_lift": 6,
 "drag_lift": 1,
@@ -8598,16 +8789,18 @@
 "7a164e4c774d9a66c0d90f9c78b30c340c36ed0c": {
 "n": "Meran 2000",
 "c": "IT",
+"osm": "Meran 2000",
 "odl_km": 0.0,
-"k_apka": 16.3,
-"nazwa": "Meran 2000",
-"min": 1617.1,
-"max": 2294.8,
-"trasy": {
-"advanced": 1.2,
-"easy": 9.7,
-"intermediate": 5.4
-},
+"km": 16.3,
+"kolory": [
+0.0,
+0.595,
+0.331,
+0.074
+],
+"kolory_z": "apka",
+"gora": 2295,
+"dol": 1617.1,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 4,
@@ -8619,17 +8812,18 @@
 "82faebb76e68b9d8589b9cb4f305e739d959c261": {
 "n": "Santa Caterina Valfurva",
 "c": "IT",
+"osm": "Santa Caterina",
 "odl_km": 0.0,
-"k_apka": 25.3,
-"nazwa": "Santa Caterina",
-"min": 1723.1,
-"max": 2879.4,
-"trasy": {
-"advanced": 3.7,
-"easy": 2.5,
-"intermediate": 19.1,
-"other": 0.4
-},
+"km": 25.3,
+"kolory": [
+0.0,
+0.099,
+0.755,
+0.146
+],
+"kolory_z": "apka",
+"gora": 2879,
+"dol": 1723.1,
 "wyciagi": {
 "chair_lift": 2,
 "gondola": 2,
@@ -8640,17 +8834,18 @@
 "7671147d78933eab52cb426f7b13a3246ac334b2": {
 "n": "Zoncolan",
 "c": "IT",
+"osm": "Zoncolan, Çoncolan",
 "odl_km": 0.0,
-"k_apka": 26.6,
-"nazwa": "Zoncolan, Çoncolan",
-"min": 889.5,
-"max": 1962.5,
-"trasy": {
-"advanced": 3.9,
-"easy": 9.1,
-"intermediate": 11.8,
-"novice": 1.8
-},
+"km": 26.6,
+"kolory": [
+0.068,
+0.342,
+0.444,
+0.147
+],
+"kolory_z": "apka",
+"gora": 1962,
+"dol": 889.5,
 "wyciagi": {
 "cable_car": 1,
 "chair_lift": 5,
@@ -8661,16 +8856,18 @@
 "a07cfcee51366ca6c4afed4cfa202038894c14e2": {
 "n": "Pinzolo",
 "c": "IT",
+"osm": "Pinzolo",
 "odl_km": 2.2,
-"k_apka": 30.4,
-"nazwa": "Pinzolo",
-"min": 849.3,
-"max": 2097.1,
-"trasy": {
-"advanced": 6.3,
-"easy": 5.8,
-"intermediate": 11.0
-},
+"km": 30.4,
+"kolory": [
+0.0,
+0.122,
+0.391,
+0.487
+],
+"kolory_z": "apka",
+"gora": 2100,
+"dol": 849.3,
 "wyciagi": {
 "chair_lift": 6,
 "gondola": 5,
