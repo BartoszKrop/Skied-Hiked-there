@@ -1,0 +1,112 @@
+{
+"region": "h-us-death-valley",
+"box": [
+36.3423,
+-117.21625,
+36.74187,
+-116.72331
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-death-valley",
+"i": 0,
+"n": "Mesquite Flat Dunes",
+"key": "Mesquite Flat Dunes",
+"ll": [
+-117.09625,
+36.66187
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Najłatwiej dostępne wydmy w Death Valley, w pobliżu Stovepipe Wells. Najlepsze o wschodzie słońca, a latem trzeba unikać, bo temperatury przekraczają 45°C.",
+"snap": null,
+"szlak": false,
+"wys": -15,
+"gora": -2,
+"kier": 0.92,
+"zasieg": 13.7,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1827,
+"txt": {},
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-us-death-valley",
+"i": 1,
+"n": "Golden Canyon",
+"key": "Golden Canyon",
+"ll": [
+-116.84331,
+36.4223
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz w złotych skałach, popularny o wschodzie i zachodzie słońca.",
+"snap": 5,
+"szlak": false,
+"wys": -1,
+"gora": -27,
+"kier": 0.25,
+"zasieg": 4.9,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 351,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Golden Canyon Parking",
+[
+-116.84698,
+36.42061
+],
+"park"
+],
+"km": 0.9,
+"up": 36,
+"max": -1,
+"h": 0.3,
+"znak": 0.0,
+"asfalt": 0.091,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.0,
+"skala": 0.88,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 60
+}
+]
+}
