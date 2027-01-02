@@ -1,0 +1,216 @@
+{
+"region": "h-etna",
+"box": [
+37.61763,
+14.874030000000001,
+37.83103,
+15.168299999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-etna",
+"i": 0,
+"n": "Kratery szczytowe Etny",
+"key": "Etna – kratery szczytowe",
+"ll": [
+14.99403,
+37.75103
+],
+"d": "trudna",
+"t": "7–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście z górnej stacji kolejki pod krater; powyżej 2900 m tylko z przewodnikiem.",
+"snap": 185,
+"szlak": false,
+"wys": 3269,
+"gora": 138,
+"kier": 0.17,
+"zasieg": 3.4,
+"las500": {
+"las": 0.02,
+"skala": 0.88,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3597,
+"Montagnola"
+],
+"droga": 5567,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Guided Tours",
+[
+14.99939,
+37.71811
+],
+"stop"
+],
+"km": 11.2,
+"up": 788,
+"max": 3271,
+"h": 4.4,
+"znak": 0.617,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.879,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 37
+},
+{
+"hub": "h-etna",
+"i": 1,
+"n": "Crateri Silvestri",
+"key": "Crateri Silvestri",
+"ll": [
+15.00503,
+37.69763
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka pętla wokół wygasłych kraterów na wysokości ok. 1900 m, na Etnie. Dobrze zobaczyć czarną lawę.",
+"snap": 43,
+"szlak": true,
+"wys": 1899,
+"gora": 41,
+"kier": 0.44,
+"zasieg": 9.6,
+"las500": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+569,
+"Monti Silvestri"
+],
+"droga": 108,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+15.00172,
+37.69929
+],
+"park"
+],
+"km": 0.9,
+"up": 17,
+"max": 1904,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.681,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 36
+},
+{
+"hub": "h-etna",
+"i": 2,
+"n": "Valle del Bove",
+"key": "Valle del Bove",
+"ll": [
+15.0483,
+37.72997
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ogromna dolina zapadliskowa na wschodnim zboczu Etny.",
+"snap": 25,
+"szlak": false,
+"wys": 1598,
+"gora": -19,
+"kier": 0.47,
+"zasieg": 4.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4064,
+"Montagnola"
+],
+"droga": 2547,
+"txt": {},
+"start": [
+"?",
+[
+15.1009,
+37.73872
+],
+"park"
+],
+"km": 14.2,
+"up": 667,
+"max": 1596,
+"h": 4.6,
+"znak": 0.434,
+"asfalt": 0.028,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.27,
+"skala": 0.56,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Pietracannone"
+],
+"q": null,
+"zdj": 0
+}
+]
+}
