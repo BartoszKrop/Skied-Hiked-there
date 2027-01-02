@@ -1,0 +1,1085 @@
+{
+"region": "h-karpacz",
+"box": [
+50.6559,
+15.37667,
+50.89356,
+16.02006
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-karpacz",
+"i": 0,
+"n": "Śnieżka",
+"key": "Śnieżka",
+"ll": [
+15.73961,
+50.73603
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Karkonoszy (1603 m), z charakterystyczną kaplicą św. Wawrzyńca i obserwatorium. Z Karpacza przez Strzechę Akademicką, w dobrą pogodę widać Czechy i Śląsk.",
+"snap": 11,
+"szlak": true,
+"wys": 1579,
+"gora": 233,
+"kier": 0.78,
+"zasieg": 11.0,
+"las500": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+94,
+"Sněžka"
+],
+"droga": 3421,
+"txt": {
+"widok": 1
+},
+"start": [
+"Kopa",
+[
+15.72858,
+50.76901
+],
+"stop"
+],
+"km": 11.5,
+"up": 798,
+"max": 1577,
+"h": 4.4,
+"znak": 0.991,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.641,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.5,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [
+"?",
+"Dziki Wodospad"
+],
+"schr_po": [
+"Dom Śląski"
+],
+"q": "Q617511",
+"jez": 53,
+"wysw": 312267,
+"zdj": 186
+},
+{
+"hub": "h-karpacz",
+"i": 2,
+"n": "Wodospad Kamieńczyka",
+"key": "Wodospad Kamieńczyka (Szklarska Poręba)",
+"ll": [
+15.49667,
+50.81356
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "w",
+"rt": null,
+"opis": "Najwyższy wodospad w polskich Sudetach, ok. 27 m, w zacienionym wąwozie, z platformą widokową. Krótka, szybka trasa, ale zimą lodowata.",
+"snap": 17,
+"szlak": true,
+"wys": 850,
+"gora": -27,
+"kier": 0.5,
+"zasieg": 4.8,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Wodospad Kamieńczyka"
+],
+"schronisko": [
+86,
+"Schronisko Kamieńczyk"
+],
+"kolejka": [
+1494,
+"?"
+],
+"droga": 1056,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 3.2,
+"up": 129,
+"max": 853,
+"h": 1.0,
+"znak": 0.978,
+"asfalt": 0.084,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk"
+],
+"q": "Q139934",
+"jez": 7,
+"wysw": 11878,
+"zdj": 34
+},
+{
+"hub": "h-karpacz",
+"i": 3,
+"n": "Szrenica (1362 m)",
+"key": "Szrenica (1362 m)",
+"ll": [
+15.51406,
+50.79148
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Z Szklarskiej Poręby na szczyt w zachodnich Karkonoszach, z widokiem na Śnieżne Kotły i Czechy. Można wjechać wyciągiem.",
+"snap": 48,
+"szlak": true,
+"wys": 1362,
+"gora": 122,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+68,
+"Schronisko Szrenica"
+],
+"kolejka": [
+307,
+"?"
+],
+"droga": 2876,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 9.8,
+"up": 625,
+"max": 1346,
+"h": 3.6,
+"znak": 0.993,
+"asfalt": 0.206,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk",
+"Schronisko PTTK na Hali Szrenickiej",
+"Schronisko Szrenica"
+],
+"q": "Q1424223",
+"jez": 14,
+"wysw": 42802,
+"zdj": 245
+},
+{
+"hub": "h-karpacz",
+"i": 4,
+"n": "Śnieżne Kotły",
+"key": "Śnieżne Kotły",
+"ll": [
+15.56096,
+50.77845
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Polodowcowe kotły ze skalnymi ścianami, widoczne z grani Karkonoszy, popularne wśród wspinaczy. Szlak z Szrenicy, widoki szerokie.",
+"snap": 164,
+"szlak": false,
+"wys": 1345,
+"gora": -22,
+"kier": 0.25,
+"zasieg": 5.1,
+"las500": {
+"las": 0.18,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3073,
+"Davidovky"
+],
+"droga": 4259,
+"txt": {
+"widok": 1,
+"gran": 1,
+"tlum": 1
+},
+"start": [
+"Parking Nad Wodospadem",
+[
+15.60969,
+50.8164
+],
+"park"
+],
+"km": 13.1,
+"up": 891,
+"max": 1473,
+"h": 5.0,
+"znak": 0.996,
+"asfalt": 0.081,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.62,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3493625",
+"jez": 9,
+"wysw": 43171,
+"zdj": 97
+},
+{
+"hub": "h-karpacz",
+"i": 5,
+"n": "Czarny Kocioł Jagniątkowski",
+"key": "Czarny Kocioł Jagniątkowski",
+"ll": [
+15.58538,
+50.78157
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Polodowcowy kocioł nad Jagniątkowem, spokojniejszy odpowiednik Śnieżnych Kotłów. Trasa leśna, widoki na końcu.",
+"snap": 215,
+"szlak": false,
+"wys": 1229,
+"gora": -38,
+"kier": 0.31,
+"zasieg": 5.9,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1857,
+"?"
+],
+"droga": 3535,
+"txt": {
+"widok": 1,
+"las": 1,
+"cisza": 1
+},
+"start": [
+"Parking Nad Wodospadem",
+[
+15.60969,
+50.8164
+],
+"park"
+],
+"km": 9.6,
+"up": 720,
+"max": 1309,
+"h": 3.9,
+"znak": 0.995,
+"asfalt": 0.11,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11691984",
+"jez": 3,
+"wysw": 2111,
+"zdj": 18
+},
+{
+"hub": "h-karpacz",
+"i": 6,
+"n": "Wielki Szyszak (1509 m)",
+"key": "Wielki Szyszak (1509 m)",
+"ll": [
+15.56779,
+50.77692
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w Karkonoszach z szerokim widokiem na Czechy, na szlaku granicznym. Kamienista grań, często wietrznie.",
+"snap": 161,
+"szlak": false,
+"wys": 1509,
+"gora": 142,
+"kier": 0.72,
+"zasieg": 11.9,
+"las500": {
+"las": 0.12,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2565,
+"Davidovky"
+],
+"droga": 4446,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"Parking Nad Wodospadem",
+[
+15.60969,
+50.8164
+],
+"park"
+],
+"km": 12.2,
+"up": 862,
+"max": 1446,
+"h": 4.7,
+"znak": 0.996,
+"asfalt": 0.087,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.66,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1562236",
+"jez": 11,
+"wysw": 14846,
+"zdj": 47
+},
+{
+"hub": "h-karpacz",
+"i": 7,
+"n": "Główny Szlak Sudecki",
+"key": "Karkonosze – Główny Szlak Sudecki",
+"ll": [
+15.64491,
+50.7359
+],
+"d": "trudna",
+"t": "1–2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Fragment słynnej trasy grzbietowej od Szklarskiej Poręby do Karpacza, kilka dni na grani. Dużo widoków, ale pogoda w Karkonoszach jest zmienna.",
+"snap": 434,
+"szlak": false,
+"wys": 1248,
+"gora": 112,
+"kier": 0.22,
+"zasieg": 2.1,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1487,
+"Svatý Petr"
+],
+"droga": 1004,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+15.66825,
+50.79261
+],
+"park"
+],
+"km": 17.4,
+"up": 701,
+"max": 1199,
+"h": 5.0,
+"znak": 0.828,
+"asfalt": 0.645,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.829,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [],
+"schr_po": [
+"Bouda Bílé Labe",
+"Hotel Špindlerova bouda"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-karpacz",
+"i": 8,
+"n": "Szklarska Poręba – Kamieńczyk – Szrenica",
+"key": "Szklarska Poręba – Kamieńczyk – Szrenica",
+"ll": [
+15.51406,
+50.79148
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Wodospad Kamieńczyka (Szklarska Poręba)",
+"Szrenica (1362 m)"
+],
+"opis": "Pętla przez wodospad Kamieńczyka i schronisko na Hali Szrenickiej. Połączenie krótkiej atrakcji z prawdziwą górską trasą.",
+"snap": 48,
+"szlak": true,
+"wys": 1347,
+"gora": 122,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+68,
+"Schronisko Szrenica"
+],
+"kolejka": [
+307,
+"?"
+],
+"droga": 2876,
+"txt": {
+"woda": 1,
+"schron": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 9.8,
+"up": 625,
+"max": 1345,
+"h": 3.2,
+"znak": 0.993,
+"asfalt": 0.206,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk",
+"Schronisko PTTK na Hali Szrenickiej",
+"Schronisko Szrenica"
+],
+"q": "Q1424223",
+"jez": 14,
+"wysw": 42802,
+"zdj": 245
+},
+{
+"hub": "h-karpacz",
+"i": 9,
+"n": "Skalnik (945 m)",
+"key": "Skalnik (945 m)",
+"ll": [
+15.90006,
+50.80848
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Rudaw Janowickich, w Koronie Gór Polski. Łagodne leśne podejście, na szczycie skałki z widokiem na Karkonosze.",
+"snap": 30,
+"szlak": true,
+"wys": 945,
+"gora": 108,
+"kier": 0.97,
+"zasieg": 16.2,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8445,
+"Lesní hřeben"
+],
+"droga": 1016,
+"txt": {
+"widok": 1,
+"las": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+15.90925,
+50.80125
+],
+"park"
+],
+"km": 4.4,
+"up": 194,
+"max": 940,
+"h": 1.4,
+"znak": 1.0,
+"asfalt": 0.076,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.485,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9337576",
+"jez": 4,
+"wysw": 7143,
+"zdj": 4
+},
+{
+"hub": "h-karpacz",
+"i": 10,
+"n": "Samotnia",
+"key": "Samotnia",
+"ll": [
+15.70271,
+50.74904
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Zabytkowe schronisko nad Małym Stawem w drewnianym, alpejskim stylu, jedno z najładniej położonych w Karkonoszach.",
+"snap": 21,
+"szlak": true,
+"wys": 1202,
+"gora": -96,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": [
+67,
+"Mały Staw",
+4.8
+],
+"wodospad": [
+320,
+"?"
+],
+"schronisko": [
+2,
+"Schronisko Samotnia"
+],
+"kolejka": [
+619,
+"?"
+],
+"droga": 2850,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Kopa",
+[
+15.72858,
+50.76901
+],
+"stop"
+],
+"km": 7.4,
+"up": 489,
+"max": 1254,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.842,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"?",
+"Dziki Wodospad",
+"Mały Staw"
+],
+"schr_po": [
+"Schronisko Samotnia",
+"Strzecha Akademicka"
+],
+"q": "Q9334385",
+"jez": 3,
+"wysw": 9210,
+"zdj": 49
+},
+{
+"hub": "h-karpacz",
+"i": 11,
+"n": "Mały Staw",
+"key": "Mały Staw",
+"ll": [
+15.70064,
+50.74866
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Polodowcowy staw w kotle pod Równią pod Śnieżką, otoczony stromymi skalnymi ścianami.",
+"snap": 106,
+"szlak": false,
+"wys": 1188,
+"gora": -126,
+"kier": 0.06,
+"zasieg": 1.6,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": [
+63,
+"Mały Staw",
+4.8
+],
+"wodospad": [
+179,
+"?"
+],
+"schronisko": [
+151,
+"Schronisko Samotnia"
+],
+"kolejka": [
+771,
+"?"
+],
+"droga": 2968,
+"txt": {
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"Kopa",
+[
+15.72858,
+50.76901
+],
+"stop"
+],
+"km": 8.1,
+"up": 386,
+"max": 1197,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.959,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"?",
+"Dziki Wodospad",
+"Mały Staw"
+],
+"schr_po": [
+"Schronisko Samotnia"
+],
+"q": "Q3508724",
+"jez": 6,
+"wysw": 5849,
+"zdj": 0
+},
+{
+"hub": "h-izery",
+"i": 1,
+"n": "Wysoka Kopa (1126 m)",
+"key": "Wysoka Kopa (1126 m)",
+"ll": [
+15.42028,
+50.85
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt polskiej części Gór Izerskich.",
+"snap": 401,
+"szlak": false,
+"wys": 1126,
+"gora": 57,
+"kier": 0.81,
+"zasieg": 11.8,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7662,
+"?"
+],
+"droga": 2313,
+"txt": {},
+"start": [
+"?",
+[
+15.44851,
+50.86496
+],
+"park"
+],
+"km": 5.2,
+"up": 325,
+"max": 1099,
+"h": 1.9,
+"znak": 0.497,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.497,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q3506201",
+"jez": 6,
+"wysw": 13247,
+"zdj": 3
+},
+{
+"hub": "h-izery",
+"i": 2,
+"n": "Jakuszyce – Orle (wokół torfowisk)",
+"key": "Jakuszyce – Orle (wokół torfowisk)",
+"ll": [
+15.38251,
+50.81588
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Orle"
+],
+"opis": "Spokojny szlak przez Hale Izerskie i torfowiska.",
+"snap": 39,
+"szlak": true,
+"wys": 825,
+"gora": -19,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+101,
+"Stacja Turystyczna Orle"
+],
+"kolejka": [
+5669,
+"Harrachov"
+],
+"droga": 3146,
+"txt": {
+"cisza": 1
+},
+"start": [
+"?",
+[
+15.42785,
+50.81348
+],
+"park"
+],
+"km": 9.4,
+"up": 44,
+"max": 884,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.974,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [],
+"schr_po": [
+"Stacja Turystyczna Orle"
+],
+"q": null,
+"zdj": 42
+},
+{
+"hub": "h-izery",
+"i": 4,
+"n": "Orle",
+"key": "Orle",
+"ll": [
+15.38251,
+50.81588
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Osada z popularnym schroniskiem na Hali Izerskiej, punkt wypadowy na piesze i rowerowe wycieczki.",
+"snap": 39,
+"szlak": true,
+"wys": 825,
+"gora": -19,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+101,
+"Stacja Turystyczna Orle"
+],
+"kolejka": [
+5669,
+"Harrachov"
+],
+"droga": 3146,
+"txt": {
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+15.42785,
+50.81348
+],
+"park"
+],
+"km": 9.4,
+"up": 43,
+"max": 884,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.974,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [
+"Stacja Turystyczna Orle"
+],
+"q": null,
+"zdj": 0
+}
+]
+}
