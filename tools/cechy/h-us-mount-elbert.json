@@ -1,0 +1,79 @@
+{
+"region": "h-us-mount-elbert",
+"box": [
+39.03775,
+-106.56538,
+39.19775,
+-106.32538
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mount-elbert",
+"i": 0,
+"n": "Mount Elbert",
+"key": "Mount Elbert",
+"ll": [
+-106.44538,
+39.11775
+],
+"d": "trudna",
+"t": "7–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Długie wejście o dużym przewyższeniu na najwyższy szczyt Gór Skalistych w USA.",
+"snap": 0,
+"szlak": false,
+"wys": 4396,
+"gora": 271,
+"kier": 1.0,
+"zasieg": 17.2,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 5091,
+"txt": {},
+"start": [
+"South Elbert Trailhead",
+[
+-106.36706,
+39.09913
+],
+"park"
+],
+"km": 24.5,
+"up": 1496,
+"max": 4396,
+"h": 8.8,
+"znak": 0.31,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.762,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.34,
+"skala": 0.53,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q657225",
+"jez": 36,
+"wysw": 158769,
+"zdj": 5
+}
+]
+}
