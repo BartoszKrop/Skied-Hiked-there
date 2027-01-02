@@ -1,0 +1,50 @@
+{
+"region": "h-us-antelope",
+"box": [
+36.78257,
+-111.49469,
+36.942569999999996,
+-111.25469
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-antelope",
+"i": 0,
+"n": "Upper Antelope Canyon",
+"key": "Upper Antelope Canyon",
+"ll": [
+-111.37469,
+36.86257
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wąski kanion piaskowcowy, wymaga touru z przewodnikiem. Najlepsze światło w południe.",
+"snap": 0,
+"szlak": false,
+"wys": 1334,
+"gora": -38,
+"kier": 0.08,
+"zasieg": 1.4,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4734,
+"txt": {
+"trudne": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 153
+}
+]
+}
