@@ -1,0 +1,515 @@
+{
+"region": "h-pizol",
+"box": [
+47.07481,
+9.192770000000001,
+47.23823,
+9.45336
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pizol",
+"i": 1,
+"n": "Chäserrugg",
+"key": "Chäserrugg",
+"ll": [
+9.31277,
+47.15481
+],
+"d": "łatwa",
+"t": "wjazd lub 3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Churfirsten z widokiem na Walensee i Alpy. Wjazd kolejką z Unterwasser lub wejście pieszo.",
+"snap": 6,
+"szlak": true,
+"wys": 2249,
+"gora": 222,
+"kier": 0.78,
+"zasieg": 11.0,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+37,
+"Chäserugg (Ruggschopf)"
+],
+"droga": 2195,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.4,
+"up": 918,
+"max": 2249,
+"h": 4.8,
+"znak": 0.984,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.859,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q352243",
+"jez": 12,
+"wysw": 8417,
+"zdj": 95
+},
+{
+"hub": "h-pizol",
+"i": 2,
+"n": "Wildhaus – Gamserrugg",
+"key": "Wildhaus – Gamserrugg",
+"ll": [
+9.33336,
+47.15823
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Gamserrugg"
+],
+"opis": "Szczyt nad Toggenburgiem, z widokiem na Säntis. Dobra jednodniowa wycieczka.",
+"snap": 223,
+"szlak": false,
+"wys": 2073,
+"gora": 159,
+"kier": 0.61,
+"zasieg": 7.2,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+366,
+"Gamserrugg"
+],
+"droga": 3328,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+9.37624,
+47.16277
+],
+"park"
+],
+"km": 10.4,
+"up": 736,
+"max": 1990,
+"h": 3.5,
+"znak": 0.993,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.1,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15056252",
+"jez": 5,
+"wysw": 997,
+"zdj": 3
+},
+{
+"hub": "h-pizol",
+"i": 5,
+"n": "Gamserrugg",
+"key": "Gamserrugg",
+"ll": [
+9.33336,
+47.15823
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z kolejką nad Walensee, z widokiem na jezioro i pasmo Churfirsten.",
+"snap": 223,
+"szlak": false,
+"wys": 2073,
+"gora": 159,
+"kier": 0.61,
+"zasieg": 7.2,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+366,
+"Gamserrugg"
+],
+"droga": 3328,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+9.37624,
+47.16277
+],
+"park"
+],
+"km": 10.4,
+"up": 736,
+"max": 1990,
+"h": 4.1,
+"znak": 0.993,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.1,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15056252",
+"jez": 5,
+"wysw": 997,
+"zdj": 3
+},
+{
+"hub": "h-ch-flumserberg",
+"i": 1,
+"n": "Walensee",
+"key": "Walensee – ścieżka nad brzegiem",
+"ll": [
+9.21988,
+47.12554
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak wzdłuż północnego brzegu jeziora, miejscami wykuty w skale tuż nad wodą i prowadzący tunelami. Mikroklimat sprzyja winnicom i figom; bardzo ładny przy niepewnej pogodzie w górach.",
+"snap": 373,
+"szlak": false,
+"wys": 415,
+"gora": -45,
+"kier": 0.61,
+"zasieg": 5.8,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+368,
+"Walensee",
+4803.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+819,
+"?"
+],
+"droga": 1186,
+"txt": {
+"woda": 1
+},
+"start": [
+"Walenstadtberg alte Post",
+[
+9.29091,
+47.1373
+],
+"stop"
+],
+"km": 13.6,
+"up": 1009,
+"max": 851,
+"h": 4.7,
+"znak": 0.998,
+"asfalt": 0.129,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 1423,
+"przep_max": 73,
+"las": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"?",
+"Walensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 0,
+"n": "Chäserrugg – Hinterrugg (pętla z Unterwasser)",
+"key": "Chäserrugg – Hinterrugg (pętla z Unterwasser)",
+"ll": [
+9.30525,
+47.15364
+],
+"d": "trudna",
+"t": "ok. 8 h",
+"ct": "g",
+"rt": [
+"Chäserrugg",
+"Hinterrugg"
+],
+"opis": "Ok. 17,3 km i 1420 m w górę po grzbiecie Churfirsten; Hinterrugg (2306 m) to najwyższy szczyt grupy.",
+"snap": 8,
+"szlak": true,
+"wys": 2233,
+"gora": 298,
+"kier": 0.69,
+"zasieg": 10.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+572,
+"Chäserrugg (Iltios)"
+],
+"droga": 1908,
+"txt": {},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.2,
+"up": 1001,
+"max": 2284,
+"h": 4.1,
+"znak": 0.886,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.928,
+"widocz": 1,
+"przep45": 115,
+"przep_max": 43,
+"las": {
+"las": 0.13,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q385301",
+"jez": 13,
+"wysw": 1929,
+"zdj": 8
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 6,
+"n": "Chäserrugg",
+"key": "Chäserrugg",
+"ll": [
+9.31277,
+47.15481
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt Churfirsten z kolejką i restauracją, nad Walensee.",
+"snap": 6,
+"szlak": true,
+"wys": 2249,
+"gora": 222,
+"kier": 0.78,
+"zasieg": 11.0,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+37,
+"Chäserugg (Ruggschopf)"
+],
+"droga": 2195,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 11.4,
+"up": 918,
+"max": 2249,
+"h": 4.8,
+"znak": 0.984,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.859,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.9
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q352243",
+"jez": 12,
+"wysw": 8417,
+"zdj": 95
+},
+{
+"hub": "h-ch-toggenburg",
+"i": 7,
+"n": "Hinterrugg",
+"key": "Hinterrugg",
+"ll": [
+9.30525,
+47.15364
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Sąsiad Chäserruggu i najwyższy z Churfirstenów, z panoramą jeziora Walensee.",
+"snap": 8,
+"szlak": true,
+"wys": 2233,
+"gora": 298,
+"kier": 0.69,
+"zasieg": 10.0,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+572,
+"Chäserrugg (Iltios)"
+],
+"droga": 1908,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Iltios",
+[
+9.31231,
+47.18533
+],
+"stop"
+],
+"km": 9.6,
+"up": 967,
+"max": 2267,
+"h": 4.5,
+"znak": 0.755,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 131,
+"przep_max": 46,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q385301",
+"jez": 13,
+"wysw": 1929,
+"zdj": 8
+}
+]
+}
