@@ -1,0 +1,143 @@
+{
+"region": "h-usnp-redwood",
+"box": [
+41.12915,
+-124.18349,
+41.48352,
+-123.8932
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-redwood",
+"i": 0,
+"n": "Tall Trees Grove",
+"key": "Tall Trees Grove",
+"ll": [
+-124.0132,
+41.20915
+],
+"d": "średnia",
+"t": "4 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer do jednych z najwyższych drzew świata. Wymaga pozwolenia.",
+"snap": 36,
+"szlak": false,
+"wys": 37,
+"gora": -79,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3877,
+"txt": {
+"rodzina": 1,
+"trudne": 1
+},
+"start": [
+"Redwood Creek Overlook",
+[
+-123.98892,
+41.25786
+],
+"park"
+],
+"km": 26.0,
+"up": 758,
+"max": 592,
+"h": 7.1,
+"znak": 0.0,
+"asfalt": 0.053,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-usnp-redwood",
+"i": 1,
+"n": "Fern Canyon",
+"key": "Fern Canyon",
+"ll": [
+-124.06349,
+41.40352
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąski kanion o ścianach porośniętych paprociami, z brodzeniem przez potok.",
+"snap": 27,
+"szlak": true,
+"wys": 36,
+"gora": -16,
+"kier": 0.47,
+"zasieg": 9.0,
+"las500": {
+"las": 0.78,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2823,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-124.02294,
+41.36402
+],
+"park"
+],
+"km": 16.3,
+"up": 488,
+"max": 161,
+"h": 4.4,
+"znak": 0.955,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.009,
+"widocz": 1,
+"przep45": 30,
+"przep_max": 28,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 20
+}
+]
+}
