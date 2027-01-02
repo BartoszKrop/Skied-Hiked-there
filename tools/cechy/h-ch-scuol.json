@@ -1,0 +1,568 @@
+{
+"region": "h-ch-scuol",
+"box": [
+46.547090000000004,
+10.172170000000001,
+46.86255,
+10.566619999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-zernez",
+"i": 1,
+"n": "Margunet",
+"key": "Margunet",
+"ll": [
+10.2422,
+46.67638
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla z punktem widokowym nad doliną Ofenpass w Szwajcarskim Parku Narodowym. W parku można spotkać koziorożce i świstaki.",
+"snap": 14,
+"szlak": true,
+"wys": 2323,
+"gora": 20,
+"kier": 0.36,
+"zasieg": 4.6,
+"las500": {
+"las": 0.05,
+"skala": 0.26,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5783,
+"?"
+],
+"droga": 1922,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Stabelchod P8",
+[
+10.22981,
+46.66094
+],
+"stop"
+],
+"km": 6.7,
+"up": 458,
+"max": 2329,
+"h": 2.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.66,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 13
+},
+{
+"hub": "h-ch-scuol",
+"i": 0,
+"n": "Piz Lischana (3105 m)",
+"key": "Piz Lischana (3105 m)",
+"ll": [
+10.34525,
+46.76951
+],
+"d": "trudna",
+"t": "ok. 7,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska wycieczka z S-charl do Scuol, ok. 18,7 km i 1330 m w górę. Ostatni odcinek grzbietem nieoznakowany (T3+/T4), tylko dla doświadczonych.",
+"snap": 5,
+"szlak": false,
+"wys": 3105,
+"gora": 320,
+"kier": 0.89,
+"zasieg": 13.8,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.11,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5143,
+"Scuol"
+],
+"droga": 3452,
+"txt": {
+"trudne": 1
+},
+"start": [
+"S-charl",
+[
+10.33465,
+46.71542
+],
+"stop"
+],
+"km": 17.0,
+"up": 1307,
+"max": 3041,
+"h": 6.8,
+"znak": 0.846,
+"asfalt": 0.0,
+"ubz_m": 144,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 5,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.17,
+"skala": 0.64,
+"lod": 0.3,
+"trawa": 0.18
+},
+"wody_po": [
+"Lajet de Lischana"
+],
+"schr_po": [],
+"q": "Q676012",
+"jez": 13,
+"wysw": 1719,
+"zdj": 7
+},
+{
+"hub": "h-ch-scuol",
+"i": 1,
+"n": "S-charl – Ofenpass (limbowy las Tamangur)",
+"key": "S-charl – Ofenpass (limbowy las Tamangur)",
+"ll": [
+10.33476,
+46.71547
+],
+"d": "średnia",
+"t": "ok. 5,5 h",
+"ct": "g",
+"rt": [
+"Ofenpass"
+],
+"opis": "Ok. 14 km przez Val S-charl i najwyższy w Europie las limby do Ofenpass; wygodny powrót autobusem pocztowym.",
+"snap": 2,
+"szlak": true,
+"wys": 1815,
+"gora": -162,
+"kier": 0.19,
+"zasieg": 1.9,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6365,
+"?"
+],
+"droga": 140,
+"txt": {
+"las": 1
+},
+"start": [
+"?",
+[
+10.29201,
+46.63973
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2162,
+"h": 0.0,
+"znak": 0.476,
+"asfalt": 0.476,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-scuol",
+"i": 2,
+"n": "S-charl – Cruschetta – Müstair",
+"key": "S-charl – Cruschetta – Müstair",
+"ll": [
+10.44662,
+46.62709
+],
+"d": "średnia",
+"t": "ok. 6 h",
+"ct": "k",
+"rt": [
+"Cruschetta",
+"Müstair"
+],
+"opis": "Ok. 15,5 km do Val Müstair z klasztorem św. Jana (UNESCO); max 2297 m, powrót autobusem pocztowym.",
+"snap": 21,
+"szlak": true,
+"wys": 1252,
+"gora": -106,
+"kier": 0.53,
+"zasieg": 4.1,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7104,
+"Belvedere"
+],
+"droga": 16,
+"txt": {},
+"start": [
+"S-charl",
+[
+10.33465,
+46.71542
+],
+"stop"
+],
+"km": 15.7,
+"up": 474,
+"max": 2296,
+"h": 4.3,
+"znak": 0.999,
+"asfalt": 0.204,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.922,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.25,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [
+"Jöchl-Hütte"
+],
+"q": null,
+"zdj": 53
+},
+{
+"hub": "h-ch-scuol",
+"i": 3,
+"n": "Val d'Uina (Uina-Schlucht)",
+"key": "Val d'Uina (Uina-Schlucht)",
+"ll": [
+10.39844,
+46.78255
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "k",
+"rt": null,
+"opis": "Wąwóz Uina w skale nad doliną, jedna z najbardziej widowiskowych tras Engadyny; prowadzi do Schlinig po stronie włoskiej.",
+"snap": 25,
+"szlak": true,
+"wys": 1618,
+"gora": -200,
+"kier": 0.14,
+"zasieg": 2.1,
+"las500": {
+"las": 0.85,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6268,
+"?"
+],
+"droga": 4473,
+"txt": {},
+"start": [
+"Sur En",
+[
+10.3635,
+46.81634
+],
+"stop"
+],
+"km": 10.2,
+"up": 603,
+"max": 1616,
+"h": 3.5,
+"znak": 1.0,
+"asfalt": 0.038,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 74,
+"przep_max": 39,
+"las": {
+"las": 0.84,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.09
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ch-scuol",
+"i": 5,
+"n": "Ofenpass",
+"key": "Ofenpass",
+"ll": [
+10.29217,
+46.63977
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Engadyną a Val Müstair, przy granicy Szwajcarskiego Parku Narodowego.",
+"snap": 0,
+"szlak": true,
+"wys": 2163,
+"gora": -28,
+"kier": 0.42,
+"zasieg": 4.5,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2458,
+"?"
+],
+"droga": 0,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+10.29201,
+46.63973
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2163,
+"h": 0.0,
+"znak": 0.476,
+"asfalt": 0.476,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 29
+},
+{
+"hub": "h-ch-scuol",
+"i": 6,
+"n": "Cruschetta",
+"key": "Cruschetta",
+"ll": [
+10.39419,
+46.691
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Cicha przełęcz na granicy szwajcarsko-włoskiej, w rejonie S-charl w Dolnej Engadynie.",
+"snap": 0,
+"szlak": true,
+"wys": 2296,
+"gora": -92,
+"kier": 0.25,
+"zasieg": 3.0,
+"las500": {
+"las": 0.03,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+349,
+"Jöchl-Hütte"
+],
+"kolejka": [
+6642,
+"?"
+],
+"droga": 4182,
+"txt": {
+"gran": 1,
+"cisza": 1
+},
+"start": [
+"S-charl",
+[
+10.33465,
+46.71542
+],
+"stop"
+],
+"km": 11.7,
+"up": 474,
+"max": 2296,
+"h": 3.6,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.991,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.66
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q33165202",
+"jez": 2,
+"wysw": 249,
+"zdj": 0
+},
+{
+"hub": "h-ch-scuol",
+"i": 7,
+"n": "Müstair",
+"key": "Müstair",
+"ll": [
+10.44662,
+46.62709
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wieś w Val Müstair z klasztorem św. Jana wpisanym na listę UNESCO.",
+"snap": 21,
+"szlak": true,
+"wys": 1252,
+"gora": -106,
+"kier": 0.53,
+"zasieg": 4.1,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7104,
+"Belvedere"
+],
+"droga": 16,
+"txt": {},
+"start": [
+"Müstair Posta",
+[
+10.44604,
+46.62615
+],
+"stop"
+],
+"km": 0.4,
+"up": 0,
+"max": 1261,
+"h": 0.1,
+"znak": 0.91,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
