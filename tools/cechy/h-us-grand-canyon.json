@@ -1,0 +1,309 @@
+{
+"region": "h-us-grand-canyon",
+"box": [
+35.97607,
+-112.25813000000001,
+36.184419999999996,
+-111.96704
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-grand-canyon",
+"i": 0,
+"n": "Bright Angel Trail",
+"key": "Bright Angel – Indian Garden",
+"ll": [
+-112.13749,
+36.05607
+],
+"d": "trudna",
+"t": "4–6 h",
+"ct": "k",
+"rt": null,
+"opis": "Zejście do Indian Garden, powrót wymaga siły; nie schodzić do rzeki bez planu.",
+"snap": 48,
+"szlak": true,
+"wys": 2097,
+"gora": 96,
+"kier": 0.0,
+"zasieg": 0.7,
+"las500": {
+"las": 0.72,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 33,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Center Road",
+[
+-112.13921,
+36.05524
+],
+"stop"
+],
+"km": 0.4,
+"up": 0,
+"max": 2098,
+"h": 0.1,
+"znak": 0.284,
+"asfalt": 0.716,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 500
+},
+{
+"hub": "h-us-grand-canyon",
+"i": 1,
+"n": "Rim Trail",
+"key": "Rim Trail",
+"ll": [
+-112.13813,
+36.05773
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer po krawędzi kanionu między punktami widokowymi. Płaski, z widokiem na Kolorado.",
+"snap": 3,
+"szlak": true,
+"wys": 2100,
+"gora": 157,
+"kier": 0.33,
+"zasieg": 6.1,
+"las500": {
+"las": 0.55,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 42,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-112.1363,
+36.05773
+],
+"park"
+],
+"km": 0.4,
+"up": 8,
+"max": 2111,
+"h": 0.1,
+"znak": 0.192,
+"asfalt": 0.911,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.56
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 500
+},
+{
+"hub": "h-us-grand-canyon",
+"i": 2,
+"n": "Ooh Aah Point",
+"key": "South Kaibab – Ooh Aah Point",
+"ll": [
+-112.08704,
+36.06151
+],
+"d": "średnia",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Zejście na punkt widokowy, najbardziej widokowy szlak z południowego brzegu.",
+"snap": 1,
+"szlak": true,
+"wys": 1959,
+"gora": 249,
+"kier": 0.47,
+"zasieg": 7.9,
+"las500": {
+"las": 0.23,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 465,
+"txt": {
+"widok": 1
+},
+"start": [
+"South Kaibab Trailhead",
+[
+-112.08393,
+36.05295
+],
+"stop"
+],
+"km": 3.0,
+"up": 248,
+"max": 2197,
+"h": 1.1,
+"znak": 0.983,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 920,
+"przep_max": 69,
+"las": {
+"las": 0.5,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 27
+},
+{
+"hub": "h-us-grand-canyon",
+"i": 4,
+"n": "Phantom Ranch",
+"key": "North Kaibab – Phantom Ranch",
+"ll": [
+-112.09532,
+36.10442
+],
+"d": "trudna",
+"t": "2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Zejście z północnej krawędzi do rzeki Kolorado, z noclegiem.",
+"snap": 299,
+"szlak": false,
+"wys": 773,
+"gora": -145,
+"kier": 0.08,
+"zasieg": 1.2,
+"las500": {
+"las": 0.02,
+"skala": 0.51,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4758,
+"txt": {},
+"brak": "dojście",
+"q": null,
+"zdj": 99
+},
+{
+"hub": "h-us-grand-canyon",
+"i": 5,
+"n": "Plateau Point",
+"key": "Plateau Point",
+"ll": [
+-112.11609,
+36.09326
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Dzienna wycieczka z South Rim na platformę z widokiem na rzekę.",
+"snap": 0,
+"szlak": true,
+"wys": 1142,
+"gora": 177,
+"kier": 0.75,
+"zasieg": 5.7,
+"las500": {
+"las": 0.05,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3080,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hermits Rest Route Transfer",
+[
+-112.14395,
+36.05704
+],
+"stop"
+],
+"km": 20.1,
+"up": 1043,
+"max": 2085,
+"h": 6.2,
+"znak": 0.99,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.77,
+"widocz": 1,
+"przep45": 1364,
+"przep_max": 63,
+"las": {
+"las": 0.29,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.66
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 36
+}
+]
+}
