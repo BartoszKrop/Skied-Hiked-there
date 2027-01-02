@@ -1,0 +1,156 @@
+{
+"region": "h-ch-rheinfall",
+"box": [
+47.5968,
+8.49192,
+47.75801,
+8.73485
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-rheinfall",
+"i": 0,
+"n": "Schloss Laufen",
+"key": "Schloss Laufen",
+"ll": [
+8.61485,
+47.6768
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Zamek nad wodospadem z zejściem na platformy tuż przy wodzie.",
+"snap": 26,
+"szlak": true,
+"wys": 378,
+"gora": -37,
+"kier": 0.03,
+"zasieg": 1.0,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": [
+103,
+"Rheinfall"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 142,
+"txt": {
+"woda": 1
+},
+"start": [
+"Schloss Laufen am Rheinfall",
+[
+8.61404,
+47.67649
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 380,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.111,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Rheinfall"
+],
+"schr_po": [],
+"q": "Q7431736",
+"jez": 4,
+"wysw": 1115,
+"zdj": 500
+},
+{
+"hub": "h-ch-rheinfall",
+"i": 1,
+"n": "Schlössli Wörth",
+"key": "Schlössli Wörth",
+"ll": [
+8.61192,
+47.67801
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt na drugim brzegu z widokiem na cały wodospad.",
+"snap": 60,
+"szlak": true,
+"wys": 371,
+"gora": -55,
+"kier": 0.0,
+"zasieg": 0.7,
+"las500": {
+"las": 0.52,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": [
+225,
+"Rheinfall"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 47,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"P1",
+[
+8.60982,
+47.67656
+],
+"park"
+],
+"km": 0.4,
+"up": 0,
+"max": 384,
+"h": 0.1,
+"znak": 0.735,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2245256",
+"jez": 6,
+"wysw": 3824,
+"zdj": 500
+}
+]
+}
