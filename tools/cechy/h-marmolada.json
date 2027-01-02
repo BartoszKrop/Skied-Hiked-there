@@ -1,0 +1,2082 @@
+{
+"region": "h-marmolada",
+"box": [
+46.29836,
+11.67172,
+46.53901,
+11.989799999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-alpe-di-siusi",
+"i": 1,
+"n": "Dookoła Sassolungo",
+"key": "Dookoła Sassolungo",
+"ll": [
+11.75717,
+46.51016
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka wokół masywu Sassolungo (Langkofel), z przełęczami i widokami na Val Gardena. Zajmuje cały dzień, ale nie jest techniczna.",
+"snap": 14,
+"szlak": true,
+"wys": 2173,
+"gora": -28,
+"kier": 0.28,
+"zasieg": 3.0,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1,
+"Sasso Levante"
+],
+"droga": 20,
+"txt": {
+"widok": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 2176,
+"h": 0.0,
+"znak": 0.216,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 4,
+"n": "Rifugio Zallinger",
+"key": "Rifugio Zallinger",
+"ll": [
+11.68783,
+46.51115
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w rejonie Alpe di Siusi, wśród łąk z widokiem na Sassolungo.",
+"snap": 72,
+"szlak": false,
+"wys": 2032,
+"gora": -25,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+547,
+"Florian"
+],
+"droga": 4975,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 6.6,
+"up": 248,
+"max": 2054,
+"h": 1.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.19,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 13,
+"n": "Rifugio Sasso Piatto",
+"key": "Rifugio Sasso Piatto",
+"ll": [
+11.70075,
+46.50443
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na przełęczy Giogo di Fassa (2300 m), u podnóża Sasso Piatto. Widok na całą Alpe di Siusi, dalej prowadzi stąd Friedrich-August-Weg.",
+"snap": 23,
+"szlak": true,
+"wys": 2303,
+"gora": 67,
+"kier": 0.53,
+"zasieg": 5.1,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+11,
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"kolejka": [
+1746,
+"Florian"
+],
+"droga": 3740,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 8.8,
+"up": 487,
+"max": 2304,
+"h": 3.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.18,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"q": "Q2098796",
+"jez": 1,
+"wysw": 847,
+"zdj": 6
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 14,
+"n": "Sasso Piatto (2969 m)",
+"key": "Sasso Piatto (2969 m)",
+"ll": [
+11.71222,
+46.51639
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z charakterystyczną pochyłą płytą opadającą ku Alpe di Siusi. Długie, strome podejście po skale i osypisku od schroniska Sasso Piatto.",
+"snap": 401,
+"szlak": false,
+"wys": 2969,
+"gora": 412,
+"kier": 0.69,
+"zasieg": 10.2,
+"las500": {
+"las": 0.02,
+"skala": 0.85,
+"lod": 0.05,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+938,
+"?"
+],
+"droga": 3441,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 12.3,
+"up": 903,
+"max": 2720,
+"h": 4.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.11,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [
+"Plattkofelhütte - Rifugio Sasso Piatto"
+],
+"q": "Q365711",
+"jez": 9,
+"wysw": 10080,
+"zdj": 11
+},
+{
+"hub": "h-alpe-di-siusi",
+"i": 15,
+"n": "Rifugio Vicenza",
+"key": "Rifugio Vicenza",
+"ll": [
+11.72367,
+46.51991
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2253 m) w skalnym kotle między Sassolungo a Sasso Piatto, otoczone pionowymi ścianami.",
+"snap": 21,
+"szlak": true,
+"wys": 2236,
+"gora": -199,
+"kier": 0.17,
+"zasieg": 2.3,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.06,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Utia de Dantersasc - Langkofelhütte - Rifugio Vicenza"
+],
+"kolejka": [
+22,
+"?"
+],
+"droga": 2740,
+"txt": {
+"schron": 1
+},
+"start": [
+"Prise",
+[
+11.6974,
+46.53397
+],
+"stop"
+],
+"km": 7.6,
+"up": 454,
+"max": 2253,
+"h": 2.7,
+"znak": 0.84,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [
+"Utia de Dantersasc - Langkofelhütte - Rifugio Vicenza"
+],
+"q": "Q1805311",
+"jez": 3,
+"wysw": 3537,
+"zdj": 17
+},
+{
+"hub": "h-marmolada",
+"i": 2,
+"n": "Lago Fedaia",
+"key": "Lago Fedaia",
+"ll": [
+11.8698,
+46.45901
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro zaporowe na przełęczy Fedaia, u stóp Marmolady.",
+"snap": 159,
+"szlak": false,
+"wys": 2025,
+"gora": -131,
+"kier": 0.11,
+"zasieg": 2.2,
+"las500": {
+"las": 0.17,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+146,
+"Lago di Fedaia - Lech de Fedaa",
+155.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1573,
+"Portavescovo"
+],
+"droga": 263,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+11.86538,
+46.45851
+],
+"park"
+],
+"km": 0.5,
+"up": 0,
+"max": 2058,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 44,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago di Fedaia - Lech de Fedaa"
+],
+"schr_po": [
+"Rifugio Cima Undici"
+],
+"q": "Q1399844",
+"jez": 7,
+"wysw": 15619,
+"zdj": 7
+},
+{
+"hub": "h-marmolada",
+"i": 4,
+"n": "Rifugio Contrin",
+"key": "Rifugio Contrin",
+"ll": [
+11.81589,
+46.42976
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka dolinami do schroniska pod Marmoladą, przez łąki i skalne ściany.",
+"snap": 23,
+"szlak": true,
+"wys": 2018,
+"gora": -82,
+"kier": 0.06,
+"zasieg": 2.4,
+"las500": {
+"las": 0.69,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Contrin"
+],
+"kolejka": [
+1950,
+"?"
+],
+"droga": 2985,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.78775,
+46.45803
+],
+"park"
+],
+"km": 9.6,
+"up": 553,
+"max": 2016,
+"h": 3.3,
+"znak": 0.973,
+"asfalt": 0.032,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.945,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.61,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.35
+},
+"wody_po": [],
+"schr_po": [
+"?",
+"Rifugio Contrin"
+],
+"q": "Q3935467",
+"jez": 2,
+"wysw": 1770,
+"zdj": 0
+},
+{
+"hub": "h-marmolada",
+"i": 5,
+"n": "Passo San Pellegrino",
+"key": "Passo San Pellegrino",
+"ll": [
+11.79172,
+46.37836
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez przełęcz i szczyty z widokiem na Pale di San Martino.",
+"snap": 123,
+"szlak": false,
+"wys": 1921,
+"gora": -60,
+"kier": 0.5,
+"zasieg": 4.4,
+"las500": {
+"las": 0.22,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": [
+495,
+"Lago di San Pellegrino",
+2.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+235,
+"Gigante"
+],
+"droga": 0,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Passo San Pellegrino",
+[
+11.79413,
+46.37834
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1914,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q379948",
+"jez": 14,
+"wysw": 26559,
+"zdj": 3
+},
+{
+"hub": "h-marmolada",
+"i": 6,
+"n": "Punta Rocca (3265 m)",
+"key": "Punta Rocca (3265 m)",
+"ll": [
+11.86238,
+46.43365
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Taras widokowy pod wierzchołkiem Marmolady, na który wjeżdża kolejka z Malga Ciapela. Najwyższy punkt Dolomitów dostępny bez wspinaczki.",
+"snap": 471,
+"szlak": false,
+"wys": 3265,
+"gora": 372,
+"kier": 0.56,
+"zasieg": 9.8,
+"las500": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.46,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Punta Rocca"
+],
+"droga": 2618,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.90751,
+46.42524
+],
+"park"
+],
+"km": 11.9,
+"up": 971,
+"max": 2415,
+"h": 5.0,
+"znak": 1.0,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.56,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"cascata pettorina"
+],
+"schr_po": [
+"Rifugio Onorio Falier"
+],
+"q": null,
+"zdj": 21
+},
+{
+"hub": "h-it-rosetta",
+"i": 1,
+"n": "Baita Segantini",
+"key": "Baita Segantini",
+"ll": [
+11.80437,
+46.29859
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer na pastwiska pod Passo Rolle z widokiem na Pale. Chata nazwana od malarza Segantiniego, który malował tu krajobrazy.",
+"snap": 18,
+"szlak": true,
+"wys": 2182,
+"gora": 63,
+"kier": 0.25,
+"zasieg": 4.1,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": [
+22,
+"Laghetto Baita Segantini",
+0.6
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Baita Segantini"
+],
+"kolejka": [
+563,
+"Castellazzo"
+],
+"droga": 2209,
+"txt": {
+"widok": 1,
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"Malga Venegia",
+[
+11.79413,
+46.32117
+],
+"stop"
+],
+"km": 9.5,
+"up": 430,
+"max": 2182,
+"h": 3.0,
+"znak": 0.338,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.497,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.16,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [
+"Laghetto Baita Segantini"
+],
+"schr_po": [
+"Baita Segantini",
+"Capanna Cervino"
+],
+"q": "Q28670163",
+"jez": 2,
+"wysw": 2903,
+"zdj": 32
+},
+{
+"hub": "h-it-rosetta",
+"i": 3,
+"n": "Val Venegia",
+"key": "Val Venegia",
+"ll": [
+11.79992,
+46.31907
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Płaski spacer pięknymi łąkami pod ścianami Pale di San Martino.",
+"snap": 56,
+"szlak": true,
+"wys": 1766,
+"gora": -133,
+"kier": 0.22,
+"zasieg": 1.8,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1884,
+"Castellazzo"
+],
+"droga": 1513,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Malga Venegia",
+[
+11.79413,
+46.32117
+],
+"stop"
+],
+"km": 1.0,
+"up": 16,
+"max": 1771,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-it-altabadia",
+"i": 7,
+"n": "Rifugio Franz Kostner",
+"key": "Rifugio Franz Kostner",
+"ll": [
+11.84852,
+46.51862
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2536 m) na wschodnim tarasie Selli nad Corvarą, w połowie drogi na Piz Boè.",
+"snap": 16,
+"szlak": true,
+"wys": 2512,
+"gora": 25,
+"kier": 0.47,
+"zasieg": 6.9,
+"las500": {
+"las": 0.0,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+3,
+"Rifugio Franz Kostner al Vallon"
+],
+"kolejka": [
+416,
+"Vallon"
+],
+"droga": 1866,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.8722,
+46.5134
+],
+"park"
+],
+"km": 6.5,
+"up": 660,
+"max": 2533,
+"h": 3.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.22,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.51
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Rifugio Bec de Roces",
+"Rifugio Franz Kostner al Vallon"
+],
+"q": "Q1445876",
+"jez": 2,
+"wysw": 1163,
+"zdj": 8
+},
+{
+"hub": "h-it-altabadia",
+"i": 8,
+"n": "Pralongià",
+"key": "Pralongià",
+"ll": [
+11.91388,
+46.53339
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Falujące łąki między Corvarą a San Cassiano, z widokiem na Sellę, Marmoladę i Santa Croce.",
+"snap": 33,
+"szlak": true,
+"wys": 2112,
+"gora": 76,
+"kier": 0.94,
+"zasieg": 8.8,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Pralongià II"
+],
+"droga": 1887,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.88918,
+46.53632
+],
+"park"
+],
+"km": 4.9,
+"up": 394,
+"max": 2108,
+"h": 2.0,
+"znak": 1.0,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.38,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-it-selva",
+"i": 2,
+"n": "Rifugio Pisciadù",
+"key": "Rifugio Pisciadù",
+"ll": [
+11.82139,
+46.53611
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2585 m) przy jeziorku na skalnym tarasie Selli. Z Passo Gardena stromym żlebem z linami.",
+"snap": 6,
+"szlak": true,
+"wys": 2577,
+"gora": 40,
+"kier": 0.31,
+"zasieg": 3.9,
+"las500": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.14,
+"trawa": 0.17
+},
+"jezioro": [
+59,
+"Lech de Pisciadù - Pisciadùsee - Lago del Pisciadù",
+1.5
+],
+"wodospad": null,
+"schronisko": [
+47,
+"Utia Pisciadù - Pisciadù Hütte - Rifugio Franco Cavazza al Pisciadù"
+],
+"kolejka": [
+2649,
+"Vallon"
+],
+"droga": 1934,
+"txt": {
+"woda": 1,
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+11.76669,
+46.50862
+],
+"park"
+],
+"km": 13.4,
+"up": 1101,
+"max": 2920,
+"h": 4.8,
+"znak": 0.92,
+"asfalt": 0.0,
+"ubz_m": 772,
+"sac": 6,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 519,
+"przep_max": 61,
+"las": {
+"las": 0.0,
+"skala": 0.93,
+"lod": 0.19,
+"trawa": 0.07
+},
+"wody_po": [
+"Lech de Pisciadù - Pisciadùsee - Lago del Pisciadù"
+],
+"schr_po": [
+"Utia Pisciadù - Pisciadù Hütte - Rifugio Franco Cavazza al Pisciadù"
+],
+"q": "Q1543381",
+"jez": 4,
+"wysw": 2485,
+"zdj": 48
+},
+{
+"hub": "h-it-selva",
+"i": 3,
+"n": "Passo Sella",
+"key": "Passo Sella",
+"ll": [
+11.75713,
+46.50663
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Sassolungo a masywem Sella, na trasie Sellarondy. Początek Friedrich-August-Weg i obejścia Sassolungo.",
+"snap": 5,
+"szlak": true,
+"wys": 2210,
+"gora": 4,
+"kier": 0.44,
+"zasieg": 4.5,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+76,
+"Carlo Valentini"
+],
+"kolejka": [
+266,
+"Furcela de Saslonch"
+],
+"droga": 1,
+"txt": {},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2211,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini"
+],
+"q": null,
+"zdj": 38
+},
+{
+"hub": "h-it-selva",
+"i": 4,
+"n": "Città dei Sassi",
+"key": "Città dei Sassi",
+"ll": [
+11.7524,
+46.51584
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Labirynt głazów pod ścianą Sassolungo, pozostałość po dawnym obrywie skalnym.",
+"snap": 35,
+"szlak": true,
+"wys": 2254,
+"gora": 0,
+"kier": 0.56,
+"zasieg": 5.6,
+"las500": {
+"las": 0.08,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1,
+"Città dei Sassi"
+],
+"droga": 689,
+"txt": {},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 2.3,
+"up": 60,
+"max": 2239,
+"h": 0.6,
+"znak": 0.943,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.988,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 30
+},
+{
+"hub": "h-it-selva",
+"i": 5,
+"n": "Forcella Sassolungo (2681 m)",
+"key": "Forcella Sassolungo (2681 m)",
+"ll": [
+11.73948,
+46.51449
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąska przełęcz między turniami Sassolungo, do której dojeżdża stara kolejka z Passo Sella. W dół ścieżka schodzi do Rifugio Vicenza.",
+"snap": 0,
+"szlak": true,
+"wys": 2681,
+"gora": 156,
+"kier": 0.47,
+"zasieg": 6.0,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+18,
+"Ütia Toni Demetz"
+],
+"kolejka": [
+0,
+"?"
+],
+"droga": 1389,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 4.5,
+"up": 556,
+"max": 2734,
+"h": 2.4,
+"znak": 0.951,
+"asfalt": 0.0,
+"ubz_m": 256,
+"sac": 3,
+"sac_znane": 0.856,
+"widocz": 1,
+"przep45": 106,
+"przep_max": 48,
+"las": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [],
+"schr_po": [
+"Ütia Toni Demetz"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-selva",
+"i": 6,
+"n": "Ciampinoi",
+"key": "Ciampinoi",
+"ll": [
+11.75242,
+46.53874
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet nad Selvą na wprost północnej ściany Sassolungo, z górną stacją kolejki.",
+"snap": 11,
+"szlak": true,
+"wys": 2226,
+"gora": 185,
+"kier": 0.83,
+"zasieg": 7.7,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Sochers - Ciampinoi"
+],
+"droga": 1337,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Jëuf de Sela - Sellajoch - Passo Sella",
+[
+11.75727,
+46.50949
+],
+"park"
+],
+"km": 8.3,
+"up": 204,
+"max": 2226,
+"h": 2.2,
+"znak": 0.988,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.995,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.09,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [],
+"schr_po": [
+"Emilio-Comici-Hütte - Rifugio Emilio Comici"
+],
+"q": null,
+"zdj": 22
+},
+{
+"hub": "h-it-canazei",
+"i": 0,
+"n": "Piz Boè (3152 m)",
+"key": "Piz Boè (3152 m)",
+"ll": [
+11.82798,
+46.50901
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt masywu Sella, uchodzi za najłatwiejszy trzytysięcznik Dolomitów. Najkrócej z Sass Pordoi, pod szczytem kilka ubezpieczonych miejsc.",
+"snap": 19,
+"szlak": true,
+"wys": 3152,
+"gora": 270,
+"kier": 0.92,
+"zasieg": 13.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.22,
+"trawa": 0.0
+},
+"jezioro": [
+492,
+"Léch Dlacè - Eissee",
+0.6
+],
+"wodospad": null,
+"schronisko": [
+13,
+"Rifugio Capanna Piz Fassa"
+],
+"kolejka": [
+1826,
+"Sass Pordoi"
+],
+"droga": 1794,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+11.82811,
+46.49135
+],
+"park"
+],
+"km": 6.0,
+"up": 904,
+"max": 3105,
+"h": 3.7,
+"znak": 0.838,
+"asfalt": 0.099,
+"ubz_m": 519,
+"sac": 4,
+"sac_znane": 0.764,
+"widocz": 2,
+"przep45": 117,
+"przep_max": 50,
+"las": {
+"las": 0.0,
+"skala": 0.55,
+"lod": 0.12,
+"trawa": 0.45
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Rifugio Capanna Piz Fassa"
+],
+"q": "Q25387188",
+"jez": 3,
+"wysw": 2341,
+"zdj": 27
+},
+{
+"hub": "h-it-canazei",
+"i": 1,
+"n": "Sass Pordoi (2950 m)",
+"key": "Sass Pordoi (2950 m)",
+"ll": [
+11.80659,
+46.50151
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaski skalny taras nad Passo Pordoi, na który wjeżdża kolejka linowa. Panorama od Marmolady po Sassolungo.",
+"snap": 149,
+"szlak": false,
+"wys": 2950,
+"gora": 424,
+"kier": 0.64,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.06,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+146,
+"Rifugio Maria"
+],
+"kolejka": [
+162,
+"Sass Pordoi"
+],
+"droga": 1147,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81174,
+46.48788
+],
+"stop"
+],
+"km": 5.7,
+"up": 691,
+"max": 2922,
+"h": 3.0,
+"znak": 1.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.965,
+"widocz": 2,
+"przep45": 122,
+"przep_max": 47,
+"las": {
+"las": 0.0,
+"skala": 0.67,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Forcella Pordoi"
+],
+"q": "Q2225709",
+"jez": 6,
+"wysw": 15353,
+"zdj": 0
+},
+{
+"hub": "h-it-canazei",
+"i": 2,
+"n": "Passo Pordoi",
+"key": "Passo Pordoi",
+"ll": [
+11.8125,
+46.4875
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz (2239 m) między Canazei a Arabbą, na trasie Sellarondy. Początek szlaku na Piz Boè i ścieżki Viel del Pan.",
+"snap": 4,
+"szlak": true,
+"wys": 2244,
+"gora": -33,
+"kier": 0.33,
+"zasieg": 3.9,
+"las500": {
+"las": 0.0,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+169,
+"Saletei"
+],
+"droga": 4,
+"txt": {},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81197,
+46.48755
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 2244,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1193166",
+"jez": 24,
+"wysw": 42697,
+"zdj": 56
+},
+{
+"hub": "h-it-canazei",
+"i": 3,
+"n": "Rifugio Boè",
+"key": "Rifugio Boè",
+"ll": [
+11.82342,
+46.51462
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2873 m) w środku kamienistego płaskowyżu Sella, w krajobrazie jak na Księżycu.",
+"snap": 10,
+"szlak": true,
+"wys": 2864,
+"gora": 62,
+"kier": 0.06,
+"zasieg": 1.9,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.15,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+10,
+"Rifugio Boé"
+],
+"kolejka": [
+1989,
+"Sass Pordoi"
+],
+"droga": 2468,
+"txt": {
+"schron": 1
+},
+"start": [
+"Jouf de Pordoi - Passo Pordoi - Pordoijoch",
+[
+11.81174,
+46.48788
+],
+"stop"
+],
+"km": 9.2,
+"up": 734,
+"max": 2888,
+"h": 3.7,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": 2,
+"przep45": 86,
+"przep_max": 45,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.21,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Boé",
+"Rifugio Forcella Pordoi"
+],
+"q": "Q3935426",
+"jez": 3,
+"wysw": 3047,
+"zdj": 9
+},
+{
+"hub": "h-it-canazei",
+"i": 4,
+"n": "Friedrich-August-Weg",
+"key": "Friedrich-August-Weg",
+"ll": [
+11.74522,
+46.50026
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Widokowa ścieżka u podnóża Sassolungo i Sasso Piatto, z Passo Sella do schroniska Sasso Piatto. Po drodze kilka schronisk i widok na Marmoladę.",
+"snap": 26,
+"szlak": true,
+"wys": 2282,
+"gora": 19,
+"kier": 0.28,
+"zasieg": 3.7,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+17,
+"Rifugio Federico Augusto"
+],
+"kolejka": [
+101,
+"Gabia"
+],
+"droga": 1092,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 2.7,
+"up": 105,
+"max": 2306,
+"h": 0.8,
+"znak": 0.977,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.91
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini",
+"Rifugio Federico Augusto",
+"Rifugio Salei"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-canazei",
+"i": 5,
+"n": "Col Rodella",
+"key": "Col Rodella",
+"ll": [
+11.75129,
+46.49586
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy nad Campitello i Canazei, z kolejką z doliny. Widać stąd Sellę, Sassolungo, Catinaccio i Marmoladę.",
+"snap": 18,
+"szlak": true,
+"wys": 2400,
+"gora": 205,
+"kier": 0.64,
+"zasieg": 6.9,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+95,
+"Rifugio Des Alpes"
+],
+"kolejka": [
+0,
+"Col Rodella"
+],
+"droga": 1199,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.75687,
+46.50643
+],
+"park"
+],
+"km": 3.3,
+"up": 182,
+"max": 2395,
+"h": 1.1,
+"znak": 0.708,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.932,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.0,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [],
+"schr_po": [
+"Carlo Valentini",
+"Rifugio Des Alpes",
+"Rifugio Salei"
+],
+"q": "Q3682472",
+"jez": 5,
+"wysw": 3452,
+"zdj": 20
+},
+{
+"hub": "h-it-arabba",
+"i": 0,
+"n": "Col di Lana (2462 m)",
+"key": "Col di Lana (2462 m)",
+"ll": [
+11.95917,
+46.49667
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt wysadzony w 1916 roku podczas walk w Dolomitach, z zachowanymi okopami i kaplicą. Szeroki widok na Marmoladę i Sellę.",
+"snap": 11,
+"szlak": true,
+"wys": 2462,
+"gora": 290,
+"kier": 0.94,
+"zasieg": 11.3,
+"las500": {
+"las": 0.02,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4555,
+"Masarei"
+],
+"droga": 1530,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.95408,
+46.48192
+],
+"park"
+],
+"km": 4.1,
+"up": 927,
+"max": 2420,
+"h": 3.4,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 16,
+"sac": 1,
+"sac_znane": 0.419,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.24,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.73
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q428308",
+"jez": 12,
+"wysw": 29898,
+"zdj": 1
+},
+{
+"hub": "h-it-arabba",
+"i": 1,
+"n": "Porta Vescovo",
+"key": "Porta Vescovo",
+"ll": [
+11.86711,
+46.47311
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna stacja kolejki z Arabby na wprost lodowca Marmolady. Stąd odchodzi widokowa ścieżka Viel del Pan.",
+"snap": 35,
+"szlak": true,
+"wys": 2454,
+"gora": 93,
+"kier": 0.58,
+"zasieg": 5.4,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+70,
+"Rifugio Luigi Gorza"
+],
+"kolejka": [
+0,
+"Portavescovo"
+],
+"droga": 1022,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Pian di Fedaia Rifugio Marmolada (Lago di Fedaia)",
+[
+11.8622,
+46.46399
+],
+"stop"
+],
+"km": 3.7,
+"up": 393,
+"max": 2457,
+"h": 1.8,
+"znak": 0.925,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.817,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.95
+},
+"wody_po": [
+"Lago di Fedaia - Lech de Fedaa"
+],
+"schr_po": [
+"Rifugio Luigi Gorza",
+"Rifugio Marmolada Castiglioni"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-arabba",
+"i": 2,
+"n": "Setsas (2571 m)",
+"key": "Setsas (2571 m)",
+"ll": [
+11.95724,
+46.51953
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa skalna grań między Alta Badia a Col di Lana, mało uczęszczana, z widokiem na Lagazuoi i Marmoladę.",
+"snap": 9,
+"szlak": true,
+"wys": 2571,
+"gora": 265,
+"kier": 0.97,
+"zasieg": 11.9,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.03,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3497,
+"Masarei"
+],
+"droga": 2586,
+"txt": {
+"widok": 1,
+"gran": 1,
+"cisza": 1
+},
+"start": [
+"Passo Valparola",
+[
+11.98883,
+46.53161
+],
+"stop"
+],
+"km": 11.5,
+"up": 566,
+"max": 2510,
+"h": 3.5,
+"znak": 0.991,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.996,
+"widocz": 3,
+"przep45": 45,
+"przep_max": 35,
+"las": {
+"las": 0.08,
+"skala": 0.24,
+"lod": 0.02,
+"trawa": 0.66
+},
+"wody_po": [
+"Lago di Valparola"
+],
+"schr_po": [
+"Rifugio \"Passo Valparola\""
+],
+"q": "Q1852642",
+"jez": 4,
+"wysw": 638,
+"zdj": 5
+},
+{
+"hub": "h-it-arabba",
+"i": 3,
+"n": "Passo Campolongo",
+"key": "Passo Campolongo",
+"ll": [
+11.87417,
+46.52
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Łagodna przełęcz (1875 m) między Arabbą a Corvarą, na trasie Sellarondy. Początek szlaków przez łąki Pralongià.",
+"snap": 52,
+"szlak": true,
+"wys": 1844,
+"gora": -105,
+"kier": 0.19,
+"zasieg": 2.2,
+"las500": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+19,
+"Cherz II"
+],
+"droga": 16,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Passo Campolongo",
+[
+11.87374,
+46.51943
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 1849,
+"h": 0.0,
+"znak": 0.844,
+"asfalt": 0.156,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+}
+]
+}
