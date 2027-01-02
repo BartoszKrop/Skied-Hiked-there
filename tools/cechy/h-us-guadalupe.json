@@ -1,0 +1,53 @@
+{
+"region": "h-us-guadalupe",
+"box": [
+31.81146,
+-104.98067,
+31.971459999999997,
+-104.74067
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-guadalupe",
+"i": 0,
+"n": "Guadalupe Peak",
+"key": "Guadalupe Peak",
+"ll": [
+-104.86067,
+31.89146
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Stroma trasa na najwyższy punkt Teksasu, z widokiem na pustynię. Wiatr przy szczycie.",
+"snap": 20,
+"szlak": false,
+"wys": 2669,
+"gora": 370,
+"kier": 0.94,
+"zasieg": 16.1,
+"las500": {
+"las": 0.31,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 11174,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"brak": "dojście",
+"q": "Q32793",
+"jez": 18,
+"wysw": 68663,
+"zdj": 2
+}
+]
+}
