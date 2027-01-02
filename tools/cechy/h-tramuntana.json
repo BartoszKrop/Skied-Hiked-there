@@ -1,0 +1,214 @@
+{
+"region": "h-tramuntana",
+"box": [
+39.55393,
+2.36667,
+39.93226,
+2.92572
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-tramuntana",
+"i": 0,
+"n": "Torrent de Pareis",
+"key": "Torrent de Pareis (Sa Calobra)",
+"ll": [
+2.80572,
+39.85226
+],
+"d": "trudna",
+"t": "5–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz do plaży Sa Calobra; trasa przez rzekę i skalne bloki, tylko w suchej pogodzie.",
+"snap": 48,
+"szlak": false,
+"wys": 30,
+"gora": -104,
+"kier": 0.14,
+"zasieg": 3.3,
+"las500": {
+"las": 0.31,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 731,
+"txt": {},
+"start": [
+"?",
+[
+2.79908,
+39.84861
+],
+"park"
+],
+"km": 1.7,
+"up": 91,
+"max": 50,
+"h": 0.5,
+"znak": 0.0,
+"asfalt": 0.964,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 32,
+"przep_max": 49,
+"las": {
+"las": 0.59,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [
+"Refugi Port de Sa Calobra"
+],
+"q": null,
+"zdj": 135
+},
+{
+"hub": "h-tramuntana",
+"i": 1,
+"n": "Sa Calobra",
+"key": "Cala Tuent – Sa Calobra",
+"ll": [
+2.79985,
+39.85066
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Nadmorski fragment Tramuntany z wąskimi ścieżkami między dwiema zatokami. Najlepiej wiosną i jesienią, bo latem jest bez cienia i bardzo gorąco.",
+"snap": 15,
+"szlak": false,
+"wys": 17,
+"gora": -100,
+"kier": 0.17,
+"zasieg": 3.0,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+56,
+"Refugi Port de Sa Calobra"
+],
+"kolejka": null,
+"droga": 282,
+"txt": {},
+"start": [
+"?",
+[
+2.79908,
+39.84861
+],
+"park"
+],
+"km": 0.6,
+"up": 29,
+"max": 50,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 0.86,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.27
+},
+"wody_po": [],
+"schr_po": [
+"Refugi Port de Sa Calobra"
+],
+"q": null,
+"zdj": 83
+},
+{
+"hub": "h-tramuntana",
+"i": 2,
+"n": "Puig de Galatzó",
+"key": "Puig de Galatzó",
+"ll": [
+2.48667,
+39.63393
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt (ok. 1026 m) na zachód od Palmy, z szeroką panoramą Tramuntany i morza. Trasa pnie się przez las i skały, a ostatni odcinek bywa stromy.",
+"snap": 0,
+"szlak": false,
+"wys": 981,
+"gora": 299,
+"kier": 0.89,
+"zasieg": 15.3,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 496,
+"txt": {
+"widok": 1,
+"las": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+2.49565,
+39.61573
+],
+"park"
+],
+"km": 10.3,
+"up": 669,
+"max": 979,
+"h": 3.8,
+"znak": 0.0,
+"asfalt": 0.507,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.748,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q8538539",
+"jez": 5,
+"wysw": 3295,
+"zdj": 6
+}
+]
+}
