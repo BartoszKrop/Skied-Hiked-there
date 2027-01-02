@@ -1,0 +1,207 @@
+{
+"region": "h-us-new-river",
+"box": [
+37.96692,
+-81.19549,
+38.13478,
+-80.93679
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-new-river",
+"i": 0,
+"n": "Long Point Trail",
+"key": "Long Point Trail",
+"ll": [
+-81.07549,
+38.05334
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak do skalnego punktu widokowego nad rzeką, z widokiem na most. Łatwy.",
+"snap": 6,
+"szlak": true,
+"wys": 584,
+"gora": 112,
+"kier": 0.89,
+"zasieg": 9.6,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 815,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-81.07799,
+38.04156
+],
+"park"
+],
+"km": 3.1,
+"up": 17,
+"max": 598,
+"h": 0.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-new-river",
+"i": 1,
+"n": "Endless Wall",
+"key": "Endless Wall",
+"ll": [
+-81.05679,
+38.05478
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak wzdłuż krawędzi wąwozu rzeki New z punktami widokowymi i wspinaczkowymi skałami.",
+"snap": 40,
+"szlak": true,
+"wys": 546,
+"gora": 96,
+"kier": 0.19,
+"zasieg": 2.1,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 691,
+"txt": {
+"widok": 1
+},
+"start": [
+"Endless Wall Trail Parking (Nuttall Trailhead)",
+[
+-81.04933,
+38.05968
+],
+"park"
+],
+"km": 3.4,
+"up": 52,
+"max": 595,
+"h": 0.9,
+"znak": 0.987,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 139,
+"przep_max": 51,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-us-new-river",
+"i": 2,
+"n": "Kaymoor Miners Trail",
+"key": "Kaymoor Miners Trail",
+"ll": [
+-81.06602,
+38.04692
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Strome zejście przez ślady dawnej kopalni węgla na dno wąwozu.",
+"snap": 7,
+"szlak": true,
+"wys": 465,
+"gora": -17,
+"kier": 0.11,
+"zasieg": 1.7,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 222,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+-81.06828,
+38.04602
+],
+"park"
+],
+"km": 1.7,
+"up": 126,
+"max": 602,
+"h": 0.6,
+"znak": 0.868,
+"asfalt": 0.132,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.179,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+}
+]
+}
