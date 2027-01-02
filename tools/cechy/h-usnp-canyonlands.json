@@ -1,0 +1,313 @@
+{
+"region": "h-usnp-canyonlands",
+"box": [
+38.00846,
+-110.049,
+38.51696,
+-109.71184
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-canyonlands",
+"i": 0,
+"n": "Upheaval Dome",
+"key": "Upheaval Dome",
+"ll": [
+-109.929,
+38.43696
+],
+"d": "średnia",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krater o niepewnym pochodzeniu. Może to uderzenie meteorytu.",
+"snap": null,
+"szlak": false,
+"wys": 1515,
+"gora": -57,
+"kier": 0.03,
+"zasieg": 1.0,
+"las500": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1121,
+"txt": {},
+"q": "Q1409370",
+"jez": 5,
+"wysw": 10117,
+"zdj": 3
+},
+{
+"hub": "h-usnp-canyonlands",
+"i": 1,
+"n": "Druid Arch",
+"key": "Druid Arch",
+"ll": [
+-109.83184,
+38.08846
+],
+"d": "trudna",
+"t": "6 h",
+"ct": "k",
+"rt": null,
+"opis": "Szlak do formacji w kształcie łuku w dzikiej części parku. Wymaga lokalnej wiedzy.",
+"snap": 44,
+"szlak": false,
+"wys": 1802,
+"gora": 25,
+"kier": 0.06,
+"zasieg": 1.4,
+"las500": {
+"las": 0.02,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 5892,
+"txt": {
+"cisza": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-109.82721,
+38.14179
+],
+"park"
+],
+"km": 15.6,
+"up": 343,
+"max": 1762,
+"h": 4.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.01,
+"skala": 0.3,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-usnp-canyonlands",
+"i": 2,
+"n": "Mesa Arch",
+"key": "Mesa Arch",
+"ll": [
+-109.86345,
+38.38805
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótki spacer do łuku nad urwiskiem, szczególnie efektowny o wschodzie słońca.",
+"snap": 11,
+"szlak": false,
+"wys": 1833,
+"gora": 54,
+"kier": 0.25,
+"zasieg": 4.5,
+"las500": {
+"las": 0.02,
+"skala": 0.54,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 379,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Mesa Arch Loop Parking",
+[
+-109.86843,
+38.38949
+],
+"park"
+],
+"km": 1.1,
+"up": 17,
+"max": 1880,
+"h": 0.3,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 14,
+"przep_max": 37,
+"las": {
+"las": 0.15,
+"skala": 0.52,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q6821049",
+"jez": 3,
+"wysw": 4426,
+"zdj": 62
+},
+{
+"hub": "h-usnp-canyonlands",
+"i": 3,
+"n": "Grand View Point",
+"key": "Grand View Point",
+"ll": [
+-109.86782,
+38.30335
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spacer wzdłuż krawędzi mesy z widokiem na kaniony i rzeki.",
+"snap": 0,
+"szlak": false,
+"wys": 1895,
+"gora": 252,
+"kier": 0.83,
+"zasieg": 14.3,
+"las500": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1256,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Grand View Point Parking",
+[
+-109.85681,
+38.31147
+],
+"park"
+],
+"km": 3.0,
+"up": 34,
+"max": 1914,
+"h": 0.7,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 663,
+"przep_max": 73,
+"las": {
+"las": 0.0,
+"skala": 0.78,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 69
+},
+{
+"hub": "h-film-deadhorse",
+"i": 0,
+"n": "Dead Horse Point Rim Trail",
+"key": "Dead Horse Point Rim Trail",
+"ll": [
+-109.7356,
+38.48768
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wzdłuż krawędzi kanionu. W Mission: Impossible 2 Ethan Hunt wspina się tu na ścianę.",
+"snap": 9,
+"szlak": false,
+"wys": 1807,
+"gora": 125,
+"kier": 0.56,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Basin Overlook Parking",
+[
+-109.73624,
+38.48842
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 1810,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 15
+}
+]
+}
