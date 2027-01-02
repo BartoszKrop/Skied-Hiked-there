@@ -1,0 +1,182 @@
+{
+"region": "h-us-ak-wrangell",
+"box": [
+61.40629,
+-143.01387,
+61.67922,
+-142.70933
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-ak-wrangell",
+"i": 0,
+"n": "Root Glacier",
+"key": "Root Glacier",
+"ll": [
+-142.89387,
+61.59922
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak od Kennecott na brzeg lodowca Root; na sam lód wolno wejść tylko z raczkami i najlepiej z przewodnikiem.",
+"snap": null,
+"szlak": false,
+"wys": 1031,
+"gora": -8,
+"kier": 0.75,
+"zasieg": 4.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 1.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-ak-wrangell",
+"i": 1,
+"n": "Kennecott Mines",
+"key": "Kennecott Mines – szlak do kopalni",
+"ll": [
+-142.8864,
+61.48629
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście do pozostałości kopalni miedzi nad dawną osadą, z widokiem na lodowiec Kennicott.",
+"snap": 47,
+"szlak": false,
+"wys": 685,
+"gora": 5,
+"kier": 0.92,
+"zasieg": 9.3,
+"las500": {
+"las": 0.75,
+"skala": 0.2,
+"lod": 0.02,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 6437,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-142.94361,
+61.43437
+],
+"park"
+],
+"km": 17.3,
+"up": 238,
+"max": 674,
+"h": 4.2,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.992,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.8,
+"skala": 0.13,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 328
+},
+{
+"hub": "h-us-ak-wrangell",
+"i": 2,
+"n": "Bonanza Mine Trail",
+"key": "Bonanza Mine Trail",
+"ll": [
+-142.82933,
+61.51128
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście z Kennecott do dawnej kopalni miedzi z widokiem na lodowce.",
+"snap": 10,
+"szlak": false,
+"wys": 1713,
+"gora": 26,
+"kier": 0.25,
+"zasieg": 3.5,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.12,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10414,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-142.94361,
+61.43437
+],
+"park"
+],
+"km": 29.3,
+"up": 1276,
+"max": 1712,
+"h": 9.1,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.626,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.64,
+"skala": 0.2,
+"lod": 0.04,
+"trawa": 0.15
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
