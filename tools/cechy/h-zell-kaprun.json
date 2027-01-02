@@ -1,0 +1,844 @@
+{
+"region": "h-zell-kaprun",
+"box": [
+47.07959,
+12.5675,
+47.40936,
+12.89082
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-heiligenblut",
+"i": 0,
+"n": "Gamsgrubenweg",
+"key": "Gamsgrubenweg (Pasterze)",
+"ll": [
+12.74727,
+47.08114
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Ścieżka nad lodowcem Pasterze, najdłuższym lodowcem Austrii, pod Großglocknerem. Fragmenty są eksponowane.",
+"snap": 1,
+"szlak": true,
+"wys": 2396,
+"gora": -64,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.0,
+"skala": 0.68,
+"lod": 0.09,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10115,
+"Medelz"
+],
+"droga": 1240,
+"txt": {
+"gran": 1
+},
+"start": [
+"Mooserboden",
+[
+12.71507,
+47.16768
+],
+"stop"
+],
+"km": 32.8,
+"up": 1959,
+"max": 3091,
+"h": 10.5,
+"znak": 0.992,
+"asfalt": 0.068,
+"ubz_m": 393,
+"sac": 4,
+"sac_znane": 0.671,
+"widocz": 5,
+"przep45": 954,
+"przep_max": 53,
+"las": {
+"las": 0.02,
+"skala": 0.51,
+"lod": 0.34,
+"trawa": 0.43
+},
+"wody_po": [
+"Mooserboden"
+],
+"schr_po": [
+"Oberwalderhütte"
+],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-heiligenblut",
+"i": 2,
+"n": "Franz-Josefs-Höhe – Pasterze",
+"key": "Franz-Josefs-Höhe – Pasterze",
+"ll": [
+12.7184,
+47.08637
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": [
+"Franz-Josefs-Höhe",
+"Lodowiec Pasterze"
+],
+"opis": "Spacer z platformy Franz-Josefs-Höhe w kierunku lodowca Pasterze. Cały czas widać Großglockner.",
+"snap": null,
+"szlak": false,
+"wys": 2270,
+"gora": -95,
+"kier": 0.14,
+"zasieg": 2.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.91,
+"trawa": 0.0
+},
+"jezioro": [
+495,
+"?",
+21.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7899,
+"Medelz"
+],
+"droga": 3499,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-heiligenblut",
+"i": 3,
+"n": "Edelweißspitze",
+"key": "Edelweißspitze",
+"ll": [
+12.83142,
+47.12377
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótkie wejście na punkt widokowy nad Wielką Drogą Alpejską Grossglockner.",
+"snap": 35,
+"szlak": true,
+"wys": 2572,
+"gora": 212,
+"kier": 0.81,
+"zasieg": 7.1,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3739,
+"?"
+],
+"droga": 9,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.83075,
+47.12363
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 2570,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.43,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1283472",
+"jez": 7,
+"wysw": 10529,
+"zdj": 98
+},
+{
+"hub": "h-heiligenblut",
+"i": 5,
+"n": "Lodowiec Pasterze",
+"key": "Lodowiec Pasterze",
+"ll": [
+12.7184,
+47.08637
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Największy lodowiec Austrii, u stóp Großglocknera.",
+"snap": null,
+"szlak": false,
+"wys": 2270,
+"gora": -95,
+"kier": 0.14,
+"zasieg": 2.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.91,
+"trawa": 0.0
+},
+"jezioro": [
+495,
+"?",
+21.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7899,
+"Medelz"
+],
+"droga": 3499,
+"txt": {},
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-zell-kaprun",
+"i": 0,
+"n": "Schmittenhöhe – Pinzgauer Spaziergang",
+"key": "Schmittenhöhe – Pinzgauer Spaziergang",
+"ll": [
+12.73762,
+47.32936
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Schmittenhöhe"
+],
+"opis": "Widokowy szlak grzbietowy od Schmittenhöhe w stronę Saalbach. Widać Zell am See i Hohe Tauern.",
+"snap": 84,
+"szlak": false,
+"wys": 1963,
+"gora": 207,
+"kier": 0.97,
+"zasieg": 14.3,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+329,
+"Hochzeller-Alm"
+],
+"kolejka": [
+21,
+"?"
+],
+"droga": 2494,
+"txt": {
+"widok": 1
+},
+"start": [
+"Zell am See Hotel Stadt Wien/Waldhof",
+[
+12.79005,
+47.32519
+],
+"stop"
+],
+"km": 15.1,
+"up": 1148,
+"max": 1948,
+"h": 5.3,
+"znak": 0.91,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.788,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Speicher Brunnermais",
+"Speicher Hirschkogel"
+],
+"schr_po": [
+"Breiteckalm",
+"Ebenbergalm",
+"Glockneralm"
+],
+"q": "Q689088",
+"jez": 12,
+"wysw": 10467,
+"zdj": 13
+},
+{
+"hub": "h-zell-kaprun",
+"i": 1,
+"n": "Kitzsteinhorn – Kaprun",
+"key": "Kitzsteinhorn – Kaprun",
+"ll": [
+12.75737,
+47.27139
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Kitzsteinhorn"
+],
+"opis": "Panorama Hohe Tauern z platformy przy lodowcu Kitzsteinhorn. Można wjechać kolejką.",
+"snap": 18,
+"szlak": true,
+"wys": 768,
+"gora": -39,
+"kier": 0.56,
+"zasieg": 4.6,
+"las500": {
+"las": 0.15,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+265,
+"MK Maiskogelbahn"
+],
+"droga": 18,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Gletscher Shuttle",
+[
+12.68478,
+47.18913
+],
+"stop"
+],
+"km": 0.5,
+"up": 152,
+"max": 3187,
+"h": 0.4,
+"znak": 0.0,
+"asfalt": 0.038,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 153,
+"przep_max": 55,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.62,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 46
+},
+{
+"hub": "h-zell-kaprun",
+"i": 2,
+"n": "Kaprun – Mooserboden",
+"key": "Kaprun – Mooserboden",
+"ll": [
+12.75737,
+47.27139
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Mooserboden"
+],
+"opis": "Dolina z zaporami i widokiem na lodowce Hohe Tauern. Zapory są ważnym obiektem inżynierskim.",
+"snap": 18,
+"szlak": true,
+"wys": 768,
+"gora": -39,
+"kier": 0.56,
+"zasieg": 4.6,
+"las500": {
+"las": 0.15,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+265,
+"MK Maiskogelbahn"
+],
+"droga": 18,
+"txt": {
+"widok": 1
+},
+"start": [
+"Mooserboden",
+[
+12.71507,
+47.16768
+],
+"stop"
+],
+"km": 5.4,
+"up": 131,
+"max": 2074,
+"h": 1.4,
+"znak": 0.954,
+"asfalt": 0.415,
+"ubz_m": 59,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 870,
+"przep_max": 59,
+"las": {
+"las": 0.13,
+"skala": 0.28,
+"lod": 0.03,
+"trawa": 0.36
+},
+"wody_po": [
+"Mooserboden"
+],
+"schr_po": [],
+"q": null,
+"zdj": 46
+},
+{
+"hub": "h-zell-kaprun",
+"i": 3,
+"n": "Imbachhorn",
+"key": "Imbachhorn",
+"ll": [
+12.77082,
+47.23245
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Długie, strome wejście nad Zell am See z widokiem na Kitzsteinhorn i Wysokie Taury.",
+"snap": 2,
+"szlak": true,
+"wys": 2467,
+"gora": 334,
+"kier": 0.97,
+"zasieg": 13.8,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3328,
+"Panoramabahn"
+],
+"droga": 2560,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+12.72795,
+47.2292
+],
+"park"
+],
+"km": 15.2,
+"up": 1534,
+"max": 2466,
+"h": 7.2,
+"znak": 0.981,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.032,
+"widocz": null,
+"przep45": 80,
+"przep_max": 43,
+"las": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q21868144",
+"jez": 2,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-zell-kaprun",
+"i": 4,
+"n": "Schmittenhöhe",
+"key": "Schmittenhöhe",
+"ll": [
+12.73762,
+47.32936
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Góra nad Zell am See z widokiem na jezioro i Wysokie Taury.",
+"snap": 84,
+"szlak": false,
+"wys": 1963,
+"gora": 207,
+"kier": 0.97,
+"zasieg": 14.3,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+329,
+"Hochzeller-Alm"
+],
+"kolejka": [
+21,
+"?"
+],
+"droga": 2494,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Zell am See Hotel Stadt Wien/Waldhof",
+[
+12.79005,
+47.32519
+],
+"stop"
+],
+"km": 15.2,
+"up": 1148,
+"max": 1949,
+"h": 6.1,
+"znak": 0.92,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.79,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.53
+},
+"wody_po": [
+"Speicher Brunnermais",
+"Speicher Hirschkogel"
+],
+"schr_po": [
+"Breiteckalm",
+"Ebenbergalm",
+"Glockneralm"
+],
+"q": "Q689088",
+"jez": 12,
+"wysw": 10467,
+"zdj": 13
+},
+{
+"hub": "h-zell-kaprun",
+"i": 5,
+"n": "Kitzsteinhorn",
+"key": "Kitzsteinhorn",
+"ll": [
+12.6875,
+47.18804
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z lodowcem nad Kaprun, dostępny kolejką.",
+"snap": 1,
+"szlak": false,
+"wys": 3197,
+"gora": 431,
+"kier": 1.0,
+"zasieg": 13.7,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.43,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+221,
+"Gipfelbahn"
+],
+"droga": 4202,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Gletscher Shuttle",
+[
+12.68478,
+47.18913
+],
+"stop"
+],
+"km": 0.5,
+"up": 164,
+"max": 3191,
+"h": 0.6,
+"znak": 0.0,
+"asfalt": 0.038,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 76,
+"przep_max": 54,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.71,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q668012",
+"jez": 26,
+"wysw": 46242,
+"zdj": 32
+},
+{
+"hub": "h-zell-kaprun",
+"i": 6,
+"n": "Mooserboden",
+"key": "Mooserboden",
+"ll": [
+12.71579,
+47.15959
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Dolina z wysokogórskimi zbiornikami zaporowymi nad Kaprun.",
+"snap": 225,
+"szlak": false,
+"wys": 2031,
+"gora": -104,
+"kier": 0.44,
+"zasieg": 2.7,
+"las500": {
+"las": 0.05,
+"skala": 0.08,
+"lod": 0.02,
+"trawa": 0.11
+},
+"jezioro": [
+157,
+"Mooserboden",
+435.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4015,
+"Gipfelbahn"
+],
+"droga": 6208,
+"txt": {},
+"start": [
+"Mooserboden",
+[
+12.71507,
+47.16768
+],
+"stop"
+],
+"km": 5.4,
+"up": 153,
+"max": 2074,
+"h": 1.5,
+"znak": 0.954,
+"asfalt": 0.415,
+"ubz_m": 30,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 432,
+"przep_max": 58,
+"las": {
+"las": 0.12,
+"skala": 0.3,
+"lod": 0.06,
+"trawa": 0.36
+},
+"wody_po": [
+"Mooserboden"
+],
+"schr_po": [],
+"q": "Q2334720",
+"jez": 4,
+"wysw": 11327,
+"zdj": 1
+},
+{
+"hub": "h-at-kals",
+"i": 2,
+"n": "Dorfer See",
+"key": "Dorfer See",
+"ll": [
+12.62328,
+47.09339
+],
+"d": "średnia",
+"t": "ok. 6 h",
+"ct": "g",
+"rt": null,
+"opis": "Jezioro w Parku Narodowym Wysokich Taurów, ok. 17 km w obie strony z Dabaklamm przez Kalser Tauernhaus. Najwyższy punkt ok. 1950 m.",
+"snap": 128,
+"szlak": false,
+"wys": 1935,
+"gora": -284,
+"kier": 0.17,
+"zasieg": 1.4,
+"las500": {
+"las": 0.0,
+"skala": 0.38,
+"lod": 0.02,
+"trawa": 0.45
+},
+"jezioro": [
+101,
+"Dorfer See",
+13.1
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2947,
+"Medelz"
+],
+"droga": 10709,
+"txt": {
+"woda": 1
+},
+"start": [
+"Enzingerboden Weißseeseilbahn",
+[
+12.62487,
+47.16958
+],
+"stop"
+],
+"km": 22.9,
+"up": 1654,
+"max": 2512,
+"h": 7.9,
+"znak": 0.976,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.625,
+"widocz": 2,
+"przep45": 45,
+"przep_max": 37,
+"las": {
+"las": 0.09,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [
+"?",
+"Dorfer See",
+"Grünsee",
+"Weißsee"
+],
+"schr_po": [],
+"q": "Q21873798",
+"jez": 4,
+"wysw": 779,
+"zdj": 0
+}
+]
+}

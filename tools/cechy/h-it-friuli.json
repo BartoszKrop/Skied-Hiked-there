@@ -1,0 +1,242 @@
+{
+"region": "h-it-friuli",
+"box": [
+46.30145,
+12.36116,
+46.48072,
+12.60994
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-friuli",
+"i": 0,
+"n": "Campanile di Val Montanaia",
+"key": "Campanile di Val Montanaia",
+"ll": [
+12.48116,
+46.39521
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście do ikonicznej samotnej iglicy skalnej w dzikim kotle. Fragment trudny i odsłonięty.",
+"snap": 73,
+"szlak": false,
+"wys": 1986,
+"gora": 14,
+"kier": 0.22,
+"zasieg": 2.6,
+"las500": {
+"las": 0.17,
+"skala": 0.34,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+252,
+"Bivacco Giuliano Perugini"
+],
+"kolejka": [
+7277,
+"Cimacuta"
+],
+"droga": 5680,
+"txt": {
+"tlum": 1,
+"cisza": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+12.53886,
+46.42765
+],
+"park"
+],
+"km": 16.0,
+"up": 2165,
+"max": 2255,
+"h": 7.4,
+"znak": 0.985,
+"asfalt": 0.005,
+"ubz_m": 408,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 122,
+"przep_max": 45,
+"las": {
+"las": 0.37,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.43
+},
+"wody_po": [],
+"schr_po": [
+"Bivacco Antonio Marchi e Renzo Granzotto",
+"Bivacco Giuliano Perugini",
+"Rifugio Giaf"
+],
+"q": "Q670416",
+"jez": 8,
+"wysw": 6750,
+"zdj": 3
+},
+{
+"hub": "h-it-friuli",
+"i": 1,
+"n": "Forcella Cimoliana",
+"key": "Forcella Cimoliana",
+"ll": [
+12.48445,
+46.40072
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Długa wędrówka przez Val Cimoliana do przełęczy między dolinami.",
+"snap": 0,
+"szlak": true,
+"wys": 2187,
+"gora": 122,
+"kier": 0.42,
+"zasieg": 3.8,
+"las500": {
+"las": 0.02,
+"skala": 0.68,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6845,
+"Cimacuta"
+],
+"droga": 5109,
+"txt": {},
+"start": [
+"?",
+[
+12.53886,
+46.42765
+],
+"park"
+],
+"km": 14.5,
+"up": 1999,
+"max": 2255,
+"h": 7.2,
+"znak": 0.983,
+"asfalt": 0.006,
+"ubz_m": 414,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 118,
+"przep_max": 45,
+"las": {
+"las": 0.39,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [
+"Bivacco Antonio Marchi e Renzo Granzotto",
+"Rifugio Giaf"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-it-friuli",
+"i": 2,
+"n": "Rifugio Pordenone",
+"key": "Rifugio Pordenone",
+"ll": [
+12.48994,
+46.38145
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście do schroniska pod Campanile di Val Montanaia przez dzikie żlebiska.",
+"snap": 13,
+"szlak": true,
+"wys": 1258,
+"gora": -104,
+"kier": 0.22,
+"zasieg": 2.0,
+"las500": {
+"las": 0.69,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": [
+373,
+"Lago di Meluzzo",
+1.1
+],
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Pordenone"
+],
+"kolejka": [
+7366,
+"Cimacuta"
+],
+"droga": 6328,
+"txt": {
+"schron": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+12.53982,
+46.42766
+],
+"park"
+],
+"km": 23.6,
+"up": 1851,
+"max": 1953,
+"h": 8.3,
+"znak": 0.959,
+"asfalt": 0.041,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.976,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.52,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [
+"Casera Meluzzo",
+"Ricovero Casera Valbinon (Valmenon)",
+"Rifugio Pordenone"
+],
+"q": "Q3935603",
+"jez": 2,
+"wysw": 820,
+"zdj": 0
+}
+]
+}

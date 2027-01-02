@@ -1,0 +1,1193 @@
+{
+"region": "h-schladming",
+"box": [
+47.20338,
+13.506110000000001,
+47.548089999999995,
+13.883999999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-hallstatt",
+"i": 2,
+"n": "Hallstätter See – Obertraun",
+"key": "Hallstätter See – Obertraun",
+"ll": [
+13.70115,
+47.52184
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": [
+"Hallstätter See"
+],
+"opis": "Spacer wzdłuż brzegu jeziora do Obertraun, przez lasy i plaże. Dobry na rodzinny dzień.",
+"snap": 188,
+"szlak": false,
+"wys": 1919,
+"gora": 8,
+"kier": 0.28,
+"zasieg": 4.8,
+"las500": {
+"las": 0.11,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+594,
+"?"
+],
+"droga": 2751,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-hallstatt",
+"i": 3,
+"n": "Krippenstein – 5 Fingers",
+"key": "Krippenstein – 5 Fingers",
+"ll": [
+13.69204,
+47.52865
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Krippenstein",
+"5 Fingers"
+],
+"opis": "Platforma widokowa nad Hallstätter See, w kształcie pięciu palców. Wejście kolejką z Obertraun.",
+"snap": 4,
+"szlak": true,
+"wys": 2017,
+"gora": 335,
+"kier": 0.67,
+"zasieg": 8.8,
+"las500": {
+"las": 0.48,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+610,
+"Bergstation Krippenstein"
+],
+"droga": 2190,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+13.70495,
+47.54808
+],
+"park"
+],
+"km": 16.9,
+"up": 1575,
+"max": 2106,
+"h": 6.4,
+"znak": 0.99,
+"asfalt": 0.094,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.929,
+"widocz": 2,
+"przep45": 613,
+"przep_max": 52,
+"las": {
+"las": 0.36,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [],
+"schr_po": [
+"Lodge"
+],
+"q": "Q245432",
+"jez": 6,
+"wysw": 4118,
+"zdj": 15
+},
+{
+"hub": "h-hallstatt",
+"i": 4,
+"n": "Hoher Krippenstein – Gjaidalm",
+"key": "Hoher Krippenstein – Gjaidalm",
+"ll": [
+13.66992,
+47.51788
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Krippenstein",
+"Gjaidalm"
+],
+"opis": "Wędrówka z widokiem na lodowiec Dachstein, do schroniska Gjaidalm. Krasowe plateau.",
+"snap": 19,
+"szlak": true,
+"wys": 1734,
+"gora": -47,
+"kier": 0.11,
+"zasieg": 1.2,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Gjaid Alm"
+],
+"kolejka": [
+40,
+"?"
+],
+"droga": 3103,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+13.70495,
+47.54808
+],
+"park"
+],
+"km": 15.1,
+"up": 1563,
+"max": 2106,
+"h": 6.0,
+"znak": 0.714,
+"asfalt": 0.065,
+"ubz_m": 452,
+"sac": 3,
+"sac_znane": 0.881,
+"widocz": 2,
+"przep45": 630,
+"przep_max": 55,
+"las": {
+"las": 0.4,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.49
+},
+"wody_po": [
+"Hallstätter See"
+],
+"schr_po": [
+"Gjaid Alm",
+"Lodge"
+],
+"q": null,
+"zdj": 24
+},
+{
+"hub": "h-hallstatt",
+"i": 5,
+"n": "Krippenstein",
+"key": "Krippenstein",
+"ll": [
+13.692,
+47.52422
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna stacja kolejki w masywie Dachstein, nad Hallstätter See. Punkt wyjścia na platformy widokowe i płaskowyż.",
+"snap": 7,
+"szlak": true,
+"wys": 2106,
+"gora": 262,
+"kier": 0.92,
+"zasieg": 10.9,
+"las500": {
+"las": 0.09,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+281,
+"Lodge"
+],
+"kolejka": [
+143,
+"?"
+],
+"droga": 2646,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+13.70495,
+47.54808
+],
+"park"
+],
+"km": 15.7,
+"up": 1514,
+"max": 2106,
+"h": 7.2,
+"znak": 0.989,
+"asfalt": 0.064,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.923,
+"widocz": 2,
+"przep45": 208,
+"przep_max": 47,
+"las": {
+"las": 0.39,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [
+"Lodge"
+],
+"q": "Q1789051",
+"jez": 7,
+"wysw": 5631,
+"zdj": 30
+},
+{
+"hub": "h-hallstatt",
+"i": 6,
+"n": "5 Fingers",
+"key": "5 Fingers",
+"ll": [
+13.69204,
+47.52865
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Platforma widokowa w kształcie pięciu palców, wysunięta nad przepaść z widokiem na Hallstätter See.",
+"snap": 4,
+"szlak": true,
+"wys": 2017,
+"gora": 335,
+"kier": 0.67,
+"zasieg": 8.8,
+"las500": {
+"las": 0.48,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+610,
+"Bergstation Krippenstein"
+],
+"droga": 2190,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+13.70495,
+47.54808
+],
+"park"
+],
+"km": 16.6,
+"up": 1567,
+"max": 2091,
+"h": 7.4,
+"znak": 0.99,
+"asfalt": 0.096,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.927,
+"widocz": 2,
+"przep45": 322,
+"przep_max": 52,
+"las": {
+"las": 0.38,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [],
+"schr_po": [
+"Lodge"
+],
+"q": "Q245432",
+"jez": 6,
+"wysw": 4118,
+"zdj": 15
+},
+{
+"hub": "h-hallstatt",
+"i": 7,
+"n": "Gjaidalm",
+"key": "Gjaidalm",
+"ll": [
+13.67077,
+47.51728
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na krasowym płaskowyżu w masywie Dachstein, z widokami w stronę lodowca.",
+"snap": 32,
+"szlak": true,
+"wys": 1744,
+"gora": -41,
+"kier": 0.14,
+"zasieg": 1.4,
+"las500": {
+"las": 0.62,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+93,
+"Gjaid Alm"
+],
+"kolejka": [
+55,
+"?"
+],
+"droga": 3179,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Parkplatz Strandbad",
+[
+13.6636,
+47.54604
+],
+"park"
+],
+"km": 8.8,
+"up": 1333,
+"max": 1773,
+"h": 5.3,
+"znak": 0.038,
+"asfalt": 0.013,
+"ubz_m": 452,
+"sac": 2,
+"sac_znane": 0.728,
+"widocz": 2,
+"przep45": 516,
+"przep_max": 73,
+"las": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [
+"Hallstätter See"
+],
+"schr_po": [
+"Gjaid Alm"
+],
+"q": null,
+"zdj": 24
+},
+{
+"hub": "h-hallstatt",
+"i": 13,
+"n": "Vorderer Gosausee",
+"key": "Vorderer Gosausee",
+"ll": [
+13.50815,
+47.52775
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro z klasycznym widokiem na Dachstein.",
+"snap": 203,
+"szlak": false,
+"wys": 927,
+"gora": -179,
+"kier": 0.08,
+"zasieg": 1.7,
+"las500": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+185,
+"Vorderer Gosausee",
+169.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8891,
+"?"
+],
+"droga": 1938,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+13.50713,
+47.54599
+],
+"park"
+],
+"km": 7.4,
+"up": 627,
+"max": 1155,
+"h": 2.7,
+"znak": 0.193,
+"asfalt": 0.037,
+"ubz_m": 100,
+"sac": 1,
+"sac_znane": 0.612,
+"widocz": 3,
+"przep45": 61,
+"przep_max": 42,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"Staubecken Gosauschmied",
+"Vorderer Gosausee"
+],
+"schr_po": [],
+"q": "Q21863773",
+"jez": 5,
+"wysw": 15224,
+"zdj": 32
+},
+{
+"hub": "h-schladming",
+"i": 0,
+"n": "Planai – Hochwurzen",
+"key": "Planai – Hochwurzen",
+"ll": [
+13.63959,
+47.35999
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Planai",
+"Hochwurzen"
+],
+"opis": "Grzbietem z górnej stacji Planai nad Schladming. Widać Dachstein.",
+"snap": 35,
+"szlak": true,
+"wys": 1848,
+"gora": 263,
+"kier": 0.94,
+"zasieg": 10.8,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"?"
+],
+"droga": 31,
+"txt": {
+"widok": 1
+},
+"start": [
+"Planai Bergstation/Planaistraße",
+[
+13.72175,
+47.37072
+],
+"stop"
+],
+"km": 16.0,
+"up": 988,
+"max": 1842,
+"h": 5.2,
+"znak": 0.923,
+"asfalt": 0.195,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.772,
+"widocz": null,
+"przep45": 107,
+"przep_max": 37,
+"las": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"wody_po": [
+"Speicherteich Bruckmoos"
+],
+"schr_po": [
+"Schladminger Hütte"
+],
+"q": "Q874144",
+"jez": 8,
+"wysw": 1615,
+"zdj": 9
+},
+{
+"hub": "h-schladming",
+"i": 1,
+"n": "Riesachfall",
+"key": "Seewigtal – wodospad Riesachfall",
+"ll": [
+13.764,
+47.32786
+],
+"d": "łatwa",
+"t": "1.5–2.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Wodospad Riesachfall, najwyższy w Styrii (ok. 140 m), w dolinie Seewigtal. Przy końcu doliny jest jezioro.",
+"snap": 9,
+"szlak": true,
+"wys": 1194,
+"gora": -149,
+"kier": 0.22,
+"zasieg": 2.0,
+"las500": {
+"las": 0.71,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": [
+20,
+"Großer Riesachfall"
+],
+"schronisko": null,
+"kolejka": [
+3037,
+"?"
+],
+"droga": 326,
+"txt": {
+"woda": 1
+},
+"start": [
+"PP GH Riesachfall",
+[
+13.7596,
+47.32688
+],
+"park"
+],
+"km": 1.3,
+"up": 124,
+"max": 1205,
+"h": 0.6,
+"znak": 0.958,
+"asfalt": 0.042,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.975,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [
+"Großer Riesachfall",
+"Kleiner Riesachfall"
+],
+"schr_po": [],
+"q": "Q2152297",
+"jez": 3,
+"wysw": 2506,
+"zdj": 8
+},
+{
+"hub": "h-schladming",
+"i": 2,
+"n": "Hunerkogel",
+"key": "Dachstein – Hunerkogel",
+"ll": [
+13.62611,
+47.46809
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Z kolejki Dachstein Gletscherbahn na krawędź lodowca. Wysokość ponad 2700 m.",
+"snap": 15,
+"szlak": true,
+"wys": 2688,
+"gora": 260,
+"kier": 0.64,
+"zasieg": 10.5,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.38,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+21,
+"?"
+],
+"droga": 1957,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+13.61751,
+47.45051
+],
+"park"
+],
+"km": 9.1,
+"up": 997,
+"max": 2686,
+"h": 4.6,
+"znak": 0.947,
+"asfalt": 0.008,
+"ubz_m": 315,
+"sac": 6,
+"sac_znane": 0.947,
+"widocz": 4,
+"przep45": 770,
+"przep_max": 62,
+"las": {
+"las": 0.07,
+"skala": 0.5,
+"lod": 0.01,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [
+"Dachsteinsüdwandhütte"
+],
+"q": "Q21861302",
+"jez": 3,
+"wysw": 340,
+"zdj": 35
+},
+{
+"hub": "h-schladming",
+"i": 3,
+"n": "Planai",
+"key": "Planai",
+"ll": [
+13.72636,
+47.36898
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Góra nad Schladming z kolejką i widokiem na Dachstein.",
+"snap": 145,
+"szlak": false,
+"wys": 1904,
+"gora": 183,
+"kier": 0.94,
+"zasieg": 10.8,
+"las500": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+54,
+"?"
+],
+"droga": 304,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Planai Bergstation/Planaistraße",
+[
+13.72175,
+47.37072
+],
+"stop"
+],
+"km": 1.5,
+"up": 17,
+"max": 1825,
+"h": 0.4,
+"znak": 0.838,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [
+"Schladminger Hütte"
+],
+"q": "Q775252",
+"jez": 11,
+"wysw": 10952,
+"zdj": 1
+},
+{
+"hub": "h-schladming",
+"i": 4,
+"n": "Hochwurzen",
+"key": "Hochwurzen",
+"ll": [
+13.63959,
+47.35999
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Schladming z widokowymi ścieżkami.",
+"snap": 35,
+"szlak": true,
+"wys": 1848,
+"gora": 263,
+"kier": 0.94,
+"zasieg": 10.8,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"?"
+],
+"droga": 31,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+13.63154,
+47.37603
+],
+"park"
+],
+"km": 6.6,
+"up": 580,
+"max": 1843,
+"h": 2.9,
+"znak": 0.718,
+"asfalt": 0.331,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.982,
+"widocz": null,
+"przep45": 87,
+"przep_max": 45,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"Speicherteich Alpenhof"
+],
+"schr_po": [],
+"q": "Q874144",
+"jez": 8,
+"wysw": 1615,
+"zdj": 9
+},
+{
+"hub": "h-schladming",
+"i": 5,
+"n": "Giglachsee",
+"key": "Giglachsee",
+"ll": [
+13.64929,
+47.28338
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeziora w Niskich Taurach z łagodnym dojściem.",
+"snap": 172,
+"szlak": false,
+"wys": 1922,
+"gora": -111,
+"kier": 0.0,
+"zasieg": 1.1,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": [
+26,
+"Unterer Giglachsee",
+59.5
+],
+"wodospad": null,
+"schronisko": [
+169,
+"Ignaz-Mattis-Hütte"
+],
+"kolejka": [
+5730,
+"Hundskogelbahn Bergstation"
+],
+"droga": 2546,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Ursprungalm",
+[
+13.62376,
+47.29689
+],
+"stop"
+],
+"km": 6.8,
+"up": 381,
+"max": 1987,
+"h": 2.4,
+"znak": 0.991,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.04,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.93
+},
+"wody_po": [
+"Oberer Giglachsee",
+"Unterer Giglachsee"
+],
+"schr_po": [
+"?",
+"Giglachsee Hütte",
+"Ignaz-Mattis-Hütte"
+],
+"q": "Q21863667",
+"jez": 3,
+"wysw": 0,
+"zdj": 5
+},
+{
+"hub": "h-at-filzmoos",
+"i": 1,
+"n": "Gosaukamm (pętla)",
+"key": "Gosaukamm (pętla)",
+"ll": [
+13.52226,
+47.51039
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wymagająca pętla w jeden dzień pod postrzępionym grzbietem Gosaukamm, z wyjątkowymi widokami.",
+"snap": 167,
+"szlak": false,
+"wys": 1522,
+"gora": -26,
+"kier": 0.22,
+"zasieg": 2.5,
+"las500": {
+"las": 0.52,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7612,
+"?"
+],
+"droga": 3568,
+"txt": {
+"widok": 1,
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+13.5307,
+47.47806
+],
+"park"
+],
+"km": 11.4,
+"up": 1130,
+"max": 2014,
+"h": 4.4,
+"znak": 0.985,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.999,
+"widocz": null,
+"przep45": 103,
+"przep_max": 43,
+"las": {
+"las": 0.18,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.73
+},
+"wody_po": [
+"Almsee"
+],
+"schr_po": [
+"Hofpürglhütte"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-at-filzmoos",
+"i": 2,
+"n": "Bischofsmütze (2458 m)",
+"key": "Bischofsmütze (2458 m)",
+"ll": [
+13.51113,
+47.49387
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Charakterystyczny szczyt w kształcie biskupiej mitry, symbol Gosaukamm.",
+"snap": 7,
+"szlak": false,
+"wys": 2458,
+"gora": 457,
+"kier": 0.97,
+"zasieg": 14.9,
+"las500": {
+"las": 0.0,
+"skala": 0.63,
+"lod": 0.02,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5746,
+"?"
+],
+"droga": 2242,
+"txt": {},
+"start": [
+"?",
+[
+13.5307,
+47.47806
+],
+"park"
+],
+"km": 7.6,
+"up": 1160,
+"max": 2433,
+"h": 4.7,
+"znak": 0.5,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 6,
+"sac_znane": 0.988,
+"widocz": 3,
+"przep45": 53,
+"przep_max": 43,
+"las": {
+"las": 0.24,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.66
+},
+"wody_po": [
+"Almsee"
+],
+"schr_po": [
+"Hofpürglhütte"
+],
+"q": "Q866184",
+"jez": 13,
+"wysw": 13343,
+"zdj": 5
+},
+{
+"hub": "h-at-ramsau-dachstein",
+"i": 1,
+"n": "Spiegelsee (Reiteralm)",
+"key": "Spiegelsee (Reiteralm)",
+"ll": [
+13.60063,
+47.34631
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro na Reiteralm z odbiciem Dachsteinu, łatwy cel z widokiem.",
+"snap": 31,
+"szlak": true,
+"wys": 1861,
+"gora": 13,
+"kier": 0.14,
+"zasieg": 2.4,
+"las500": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": [
+12,
+"Spiegelsee",
+0.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1141,
+"?"
+],
+"droga": 1198,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+13.59494,
+47.35947
+],
+"park"
+],
+"km": 3.6,
+"up": 120,
+"max": 1868,
+"h": 1.0,
+"znak": 0.917,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 176,
+"przep_max": 49,
+"las": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.69
+},
+"wody_po": [
+"Reiteralmsee",
+"Spiegelsee",
+"Untersee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 3
+}
+]
+}

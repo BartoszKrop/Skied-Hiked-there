@@ -1,0 +1,443 @@
+{
+"region": "h-mayrhofen",
+"box": [
+46.96201,
+11.568370000000002,
+47.22813,
+12.08386
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-mayrhofen",
+"i": 1,
+"n": "Zillergrund",
+"key": "Zillergrund – Zillertal Alpen",
+"ll": [
+11.96386,
+47.14813
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Dolina z wodospadami i schroniskami w Zillertalu. Można pójść krótko albo wydłużyć trasę.",
+"snap": 12,
+"szlak": true,
+"wys": 1051,
+"gora": -280,
+"kier": 0.17,
+"zasieg": 1.8,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4787,
+"?"
+],
+"droga": 12,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Häusling",
+[
+11.96536,
+47.14705
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1053,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 3,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-mayrhofen",
+"i": 2,
+"n": "Schlegeis-Stausee – Friesenberghaus",
+"key": "Schlegeis-Stausee – Friesenberghaus",
+"ll": [
+11.70207,
+47.06765
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Schlegeis-Stausee",
+"Friesenberghaus"
+],
+"opis": "Wysokogórski szlak od zapory Schlegeis do schroniska Friesenberghaus pod lodowcem. Ostatnie podejście jest strome.",
+"snap": 12,
+"szlak": true,
+"wys": 2479,
+"gora": -69,
+"kier": 0.25,
+"zasieg": 3.3,
+"las500": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.06,
+"trawa": 0.26
+},
+"jezioro": [
+142,
+"Friesenbergsee",
+3.2
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Friesenberghaus"
+],
+"kolejka": [
+1723,
+"Gletscherbus 3"
+],
+"droga": 2282,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"brak": "punkty trasy",
+"q": "Q1464680",
+"jez": 2,
+"wysw": 1750,
+"zdj": 12
+},
+{
+"hub": "h-mayrhofen",
+"i": 3,
+"n": "Ahornspitze (2973 m)",
+"key": "Ahornspitze (2973 m)",
+"ll": [
+11.9178,
+47.12922
+],
+"d": "średnia",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na szczyt z kolejki Ahornbahn, z widokiem na Zillertal i lodowce. Dłuższy dzień z przewyższeniem.",
+"snap": 8,
+"szlak": true,
+"wys": 2973,
+"gora": 399,
+"kier": 1.0,
+"zasieg": 14.5,
+"las500": {
+"las": 0.0,
+"skala": 0.6,
+"lod": 0.05,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3475,
+"8er Ahorn"
+],
+"droga": 3504,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.87138,
+47.11957
+],
+"park"
+],
+"km": 17.6,
+"up": 1882,
+"max": 2963,
+"h": 8.6,
+"znak": 1.0,
+"asfalt": 0.064,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.632,
+"widocz": 2,
+"przep45": 492,
+"przep_max": 49,
+"las": {
+"las": 0.08,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [
+"Stillup"
+],
+"schr_po": [
+"Karl-von-Edel-Hütte"
+],
+"q": "Q402568",
+"jez": 9,
+"wysw": 4839,
+"zdj": 2
+},
+{
+"hub": "h-mayrhofen",
+"i": 4,
+"n": "Tristner",
+"key": "Tristner",
+"ll": [
+11.83913,
+47.11354
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Jedno z trudniejszych jednodniowych wejść w okolicy Mayrhofen, z widokiem na Zillertal.",
+"snap": 1,
+"szlak": false,
+"wys": 2762,
+"gora": 516,
+"kier": 1.0,
+"zasieg": 13.4,
+"las500": {
+"las": 0.05,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3059,
+"8er Ahorn"
+],
+"droga": 1933,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+11.81038,
+47.10127
+],
+"park"
+],
+"km": 10.1,
+"up": 1781,
+"max": 2761,
+"h": 6.9,
+"znak": 0.0,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.96,
+"widocz": 2,
+"przep45": 1439,
+"przep_max": 60,
+"las": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5307840",
+"jez": 7,
+"wysw": 360,
+"zdj": 0
+},
+{
+"hub": "h-mayrhofen",
+"i": 6,
+"n": "Friesenberghaus",
+"key": "Friesenberghaus",
+"ll": [
+11.70207,
+47.06765
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórskie schronisko w Alpach Zillertalskich, powyżej jeziora Schlegeis.",
+"snap": 12,
+"szlak": true,
+"wys": 2479,
+"gora": -69,
+"kier": 0.25,
+"zasieg": 3.3,
+"las500": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.06,
+"trawa": 0.26
+},
+"jezioro": [
+142,
+"Friesenbergsee",
+3.2
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Friesenberghaus"
+],
+"kolejka": [
+1723,
+"Gletscherbus 3"
+],
+"droga": 2282,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.70223,
+47.03967
+],
+"park"
+],
+"km": 10.9,
+"up": 679,
+"max": 2476,
+"h": 4.0,
+"znak": 0.997,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.54,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [
+"?",
+"Friesenbergsee",
+"Schlegeisspeicher"
+],
+"schr_po": [
+"Friesenberghaus"
+],
+"q": "Q1464680",
+"jez": 2,
+"wysw": 1750,
+"zdj": 12
+},
+{
+"hub": "h-mayrhofen",
+"i": 7,
+"n": "Olpererhütte",
+"key": "Olpererhütte",
+"ll": [
+11.68837,
+47.04201
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko ze słynnym mostem wiszącym nad Schlegeis.",
+"snap": 14,
+"szlak": true,
+"wys": 2388,
+"gora": 37,
+"kier": 0.53,
+"zasieg": 5.1,
+"las500": {
+"las": 0.02,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Olpererhütte"
+],
+"kolejka": [
+1143,
+"Schlegeis"
+],
+"droga": 1030,
+"txt": {
+"schron": 1
+},
+"start": [
+"P2",
+[
+11.69738,
+47.03176
+],
+"park"
+],
+"km": 6.2,
+"up": 600,
+"max": 2385,
+"h": 2.9,
+"znak": 0.984,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.26,
+"skala": 0.19,
+"lod": 0.0,
+"trawa": 0.53
+},
+"wody_po": [
+"Schlegeisspeicher"
+],
+"schr_po": [
+"Olpererhütte",
+"Winterraum"
+],
+"q": "Q2021175",
+"jez": 1,
+"wysw": 5720,
+"zdj": 66
+}
+]
+}

@@ -1,0 +1,598 @@
+{
+"region": "h-achensee",
+"box": [
+47.334790000000005,
+11.56239,
+47.55955,
+11.913189999999998
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-achensee",
+"i": 0,
+"n": "Seekarspitze",
+"key": "Seekarspitze",
+"ll": [
+11.68239,
+47.47955
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Wejście nad Achensee, największe jezioro Tyrolu, z widokiem na Karwendel. Trasa jest średnio trudna.",
+"snap": 2,
+"szlak": true,
+"wys": 2049,
+"gora": 360,
+"kier": 0.97,
+"zasieg": 12.8,
+"las500": {
+"las": 0.35,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2652,
+"?"
+],
+"droga": 2210,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+11.7019,
+47.5
+],
+"park"
+],
+"km": 8.4,
+"up": 1101,
+"max": 2044,
+"h": 4.7,
+"znak": 0.994,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 78,
+"przep_max": 43,
+"las": {
+"las": 0.69,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [],
+"schr_po": [
+"Seekar-Alm"
+],
+"q": "Q2265074",
+"jez": 6,
+"wysw": 2661,
+"zdj": 0
+},
+{
+"hub": "h-achensee",
+"i": 1,
+"n": "Gaisalm i Pertisau",
+"key": "Gaisalm i Pertisau",
+"ll": [
+11.69901,
+47.44007
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": [
+"Gaisalm"
+],
+"opis": "Wędrówka przez las nad jeziorem do schroniska Gaisalm. Dobra dla rodzin.",
+"snap": 310,
+"szlak": false,
+"wys": 943,
+"gora": -39,
+"kier": 0.56,
+"zasieg": 4.1,
+"las500": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": [
+358,
+"Achensee",
+2258.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+367,
+"Karwendel-Bergbahn"
+],
+"droga": 111,
+"txt": {
+"las": 1,
+"woda": 1,
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+11.70057,
+47.44309
+],
+"park"
+],
+"km": 8.6,
+"up": 69,
+"max": 967,
+"h": 2.0,
+"znak": 0.964,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.83,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 51
+},
+{
+"hub": "h-achensee",
+"i": 2,
+"n": "Gaisalm",
+"key": "Gaisalm",
+"ll": [
+11.70193,
+47.47672
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko nad brzegiem Achensee, dojść można pieszo wzdłuż jeziora.",
+"snap": 15,
+"szlak": true,
+"wys": 937,
+"gora": -184,
+"kier": 0.31,
+"zasieg": 2.1,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+46,
+"Achensee",
+2258.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3183,
+"?"
+],
+"droga": 748,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.70057,
+47.44309
+],
+"park"
+],
+"km": 8.6,
+"up": 67,
+"max": 967,
+"h": 2.0,
+"znak": 0.964,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.83,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": "Q100261614",
+"jez": 1,
+"wysw": 525,
+"zdj": 18
+},
+{
+"hub": "h-achensee",
+"i": 4,
+"n": "Bärenkopf",
+"key": "Bärenkopf",
+"ll": [
+11.71227,
+47.41479
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt nad Achensee.",
+"snap": 2,
+"szlak": true,
+"wys": 1986,
+"gora": 390,
+"kier": 0.83,
+"zasieg": 11.0,
+"las500": {
+"las": 0.83,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1419,
+"?"
+],
+"droga": 1615,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.71858,
+47.42981
+],
+"park"
+],
+"km": 11.2,
+"up": 1054,
+"max": 1987,
+"h": 5.1,
+"znak": 0.981,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.862,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": "Q15108495",
+"jez": 9,
+"wysw": 2518,
+"zdj": 5
+},
+{
+"hub": "h-achensee",
+"i": 5,
+"n": "Rofanspitze",
+"key": "Rofanspitze",
+"ll": [
+11.79319,
+47.45765
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w paśmie Rofan, dostępny od kolejki z Maurach.",
+"snap": 8,
+"szlak": true,
+"wys": 2253,
+"gora": 281,
+"kier": 0.92,
+"zasieg": 15.8,
+"las500": {
+"las": 0.06,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": [
+525,
+"Grubersee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+876,
+"Bergstation Marchalm"
+],
+"droga": 3829,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.75215,
+47.42509
+],
+"park"
+],
+"km": 13.7,
+"up": 1314,
+"max": 2252,
+"h": 6.2,
+"znak": 0.929,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.41,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [
+"Grubersee"
+],
+"schr_po": [],
+"q": "Q1511941",
+"jez": 7,
+"wysw": 4130,
+"zdj": 4
+},
+{
+"hub": "h-at-karwendel",
+"i": 0,
+"n": "Grosser Ahornboden",
+"key": "Grosser Ahornboden",
+"ll": [
+11.57373,
+47.41374
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Łąka z tysiącletnimi klonami pod ścianami Karwendlu, szczególnie piękna jesienią.",
+"snap": 130,
+"szlak": false,
+"wys": 1153,
+"gora": -200,
+"kier": 0.25,
+"zasieg": 2.1,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1902,
+"?"
+],
+"droga": 3447,
+"txt": {},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 2.9,
+"up": 42,
+"max": 1202,
+"h": 0.7,
+"znak": 0.0,
+"asfalt": 0.451,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q402493",
+"jez": 6,
+"wysw": 9769,
+"zdj": 11
+},
+{
+"hub": "h-at-karwendel",
+"i": 1,
+"n": "Eng Alm",
+"key": "Eng Alm",
+"ll": [
+11.5838,
+47.39482
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wśród pastwisk do dawnej wsi pasterskiej, w sercu Karwendel. Słynna jesienią z klonów.",
+"snap": 128,
+"szlak": false,
+"wys": 1644,
+"gora": -121,
+"kier": 0.17,
+"zasieg": 1.6,
+"las500": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1192,
+"?"
+],
+"droga": 2626,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 5.7,
+"up": 455,
+"max": 1662,
+"h": 2.4,
+"znak": 0.96,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 285,
+"przep_max": 48,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [],
+"schr_po": [
+"Binsalm"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-at-karwendel",
+"i": 3,
+"n": "Wolfsklamm",
+"key": "Wolfsklamm",
+"ll": [
+11.70409,
+47.37354
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz rzeki w Karwendlu koło Stans, z pomostami nad wodą i wodospadami.",
+"snap": 15,
+"szlak": true,
+"wys": 656,
+"gora": -164,
+"kier": 0.11,
+"zasieg": 0.9,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+666,
+"?"
+],
+"droga": 459,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+11.7145,
+47.37084
+],
+"park"
+],
+"km": 2.1,
+"up": 94,
+"max": 664,
+"h": 0.7,
+"znak": 0.995,
+"asfalt": 0.387,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2592375",
+"jez": 1,
+"wysw": 1471,
+"zdj": 17
+}
+]
+}

@@ -1,0 +1,364 @@
+{
+"region": "h-stubai",
+"box": [
+46.91817,
+11.01931,
+47.17507,
+11.439509999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-innsbruck",
+"i": 2,
+"n": "Zirbenweg (Patscherkofel – Tulfeinalm)",
+"key": "Zirbenweg (Patscherkofel – Tulfeinalm)",
+"ll": [
+11.28672,
+47.10105
+],
+"d": "łatwa",
+"t": "2,5 h",
+"ct": "g",
+"rt": [
+"Patscherkofel",
+"Tulfeinalm"
+],
+"opis": "Panoramiczny szlak ok. 7 km na wysokości ok. 2000 m, przez jeden z największych lasów limby w Europie. Start przy górnej stacji kolejki Patscherkofel, koniec przy Tulfeinalm (kolejka Glungezer w dół). Najpiękniej w czerwcu i lipcu, gdy kwitną różaneczniki.",
+"snap": 338,
+"szlak": false,
+"wys": 1020,
+"gora": -107,
+"kier": 0.42,
+"zasieg": 3.8,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+557,
+"?"
+],
+"droga": 25,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-stubai",
+"i": 0,
+"n": "Elferhütte",
+"key": "Elferhütte",
+"ll": [
+11.31951,
+47.09507
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Z Neustift na schronisko z widokiem na Stubaital. Łatwa trasa.",
+"snap": 13,
+"szlak": true,
+"wys": 2003,
+"gora": 222,
+"kier": 0.69,
+"zasieg": 6.1,
+"las500": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Elferhütte"
+],
+"kolejka": [
+15,
+"?"
+],
+"droga": 1528,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Karalm",
+[
+11.31728,
+47.06314
+],
+"stop"
+],
+"km": 10.4,
+"up": 595,
+"max": 2160,
+"h": 3.3,
+"znak": 0.984,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.16,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [
+"Elferhütte"
+],
+"q": "Q23689687",
+"jez": 1,
+"wysw": 512,
+"zdj": 2
+},
+{
+"hub": "h-stubai",
+"i": 1,
+"n": "Stubaier Höhenweg",
+"key": "Stubaier Höhenweg – etapy",
+"ll": [
+11.13931,
+46.99817
+],
+"d": "trudna",
+"t": "1–2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska trasa wokół doliny; schroniska i pełne wyposażenie. Cała pętla trwa kilka dni.",
+"snap": 5,
+"szlak": true,
+"wys": 2306,
+"gora": -70,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.0,
+"skala": 0.34,
+"lod": 0.02,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+21,
+"Dresdner Hütte"
+],
+"kolejka": [
+141,
+"Mittelstation Fernau"
+],
+"droga": 1672,
+"txt": {
+"schron": 1,
+"petla": 1
+},
+"start": [
+"Parkplatz Dresdner Hütte/Wilde Gruabe",
+[
+11.15374,
+47.01037
+],
+"park"
+],
+"km": 5.6,
+"up": 552,
+"max": 2306,
+"h": 2.6,
+"znak": 0.072,
+"asfalt": 0.028,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.43,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.49
+},
+"wody_po": [],
+"schr_po": [
+"Dresdner Hütte",
+"Zollhütte"
+],
+"q": null,
+"zdj": 9
+},
+{
+"hub": "h-stubai",
+"i": 2,
+"n": "Grawa Wasserfall",
+"key": "Grawa Wasserfall",
+"ll": [
+11.19023,
+47.01203
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szeroki wodospad przy ścieżce w głębi doliny Stubai.",
+"snap": 35,
+"szlak": true,
+"wys": 1621,
+"gora": -207,
+"kier": 0.17,
+"zasieg": 1.7,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Grawa Wasserfall"
+],
+"schronisko": [
+355,
+"Grawa Alm"
+],
+"kolejka": [
+312,
+"Bergstation Materialseilbahn Sulzenaualm"
+],
+"droga": 356,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+11.18683,
+47.01458
+],
+"park"
+],
+"km": 1.6,
+"up": 113,
+"max": 1610,
+"h": 0.5,
+"znak": 0.841,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.959,
+"widocz": 1,
+"przep45": 20,
+"przep_max": 44,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.04
+},
+"wody_po": [
+"Grawa Wasserfall"
+],
+"schr_po": [
+"Grawa Alm"
+],
+"q": "Q1544013",
+"jez": 4,
+"wysw": 3500,
+"zdj": 13
+},
+{
+"hub": "h-stubai",
+"i": 3,
+"n": "Franz-Senn-Hütte",
+"key": "Franz-Senn-Hütte",
+"ll": [
+11.16869,
+47.08514
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Duże schronisko w dolinie Oberbergtal.",
+"snap": 14,
+"szlak": true,
+"wys": 2148,
+"gora": -135,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.03,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Franz-Senn-Hütte"
+],
+"kolejka": [
+4074,
+"Materialseilbahn Neue Regensburger Hütte Bergstation"
+],
+"droga": 5458,
+"txt": {
+"schron": 1
+},
+"start": [
+"Oberissalm",
+[
+11.19352,
+47.09484
+],
+"stop"
+],
+"km": 6.5,
+"up": 397,
+"max": 2145,
+"h": 2.3,
+"znak": 0.999,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 317,
+"przep_max": 51,
+"las": {
+"las": 0.47,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [],
+"schr_po": [
+"Franz-Senn-Hütte",
+"Oberissalm"
+],
+"q": "Q1445908",
+"jez": 2,
+"wysw": 4391,
+"zdj": 9
+}
+]
+}

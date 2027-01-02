@@ -1,0 +1,258 @@
+{
+"region": "h-krimml",
+"box": [
+47.05896,
+12.050220000000001,
+47.28838,
+12.310889999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-krimml",
+"i": 0,
+"n": "Krimmler Wasserfälle",
+"key": "Krimmler Wasserfälle",
+"ll": [
+12.17022,
+47.20838
+],
+"d": "łatwa",
+"t": "1.5–2.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Trzypoziomowa kaskada o wysokości ok. 380 m, jedna z największych w Europie.",
+"snap": 26,
+"szlak": true,
+"wys": 1070,
+"gora": -241,
+"kier": 0.17,
+"zasieg": 2.2,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+365,
+"?",
+0.6
+],
+"wodospad": [
+112,
+"Unterer Krimmler Wasserfall"
+],
+"schronisko": null,
+"kolejka": [
+2380,
+"?"
+],
+"droga": 533,
+"txt": {},
+"start": [
+"Krimml Wasserfälle",
+[
+12.1691,
+47.21387
+],
+"stop"
+],
+"km": 1.4,
+"up": 18,
+"max": 1087,
+"h": 0.4,
+"znak": 0.97,
+"asfalt": 0.726,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q639731",
+"jez": 36,
+"wysw": 44624,
+"zdj": 281
+},
+{
+"hub": "h-krimml",
+"i": 1,
+"n": "Krimmler Achental – Krimmler Tauernhaus",
+"key": "Krimmler Achental – Krimmler Tauernhaus",
+"ll": [
+12.19089,
+47.13896
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "w",
+"rt": [
+"Krimmler Tauernhaus"
+],
+"opis": "Spokojna dolina nad wodospadami Krimml, odpowiednia dla rodzin. Dalej idzie się do schroniska.",
+"snap": 22,
+"szlak": true,
+"wys": 1622,
+"gora": -163,
+"kier": 0.28,
+"zasieg": 2.2,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": [
+287,
+"?"
+],
+"schronisko": [
+5,
+"Krimmler Tauernhaus"
+],
+"kolejka": [
+5619,
+"?"
+],
+"droga": 8317,
+"txt": {
+"woda": 1,
+"schron": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"Trattenköpfl",
+[
+12.16555,
+47.21213
+],
+"park"
+],
+"km": 21.0,
+"up": 491,
+"max": 1630,
+"h": 5.5,
+"znak": 0.954,
+"asfalt": 0.039,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 238,
+"przep_max": 44,
+"las": {
+"las": 0.5,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [
+"?",
+"Mittlerer Krimmler Wasserfall",
+"Oberer Krimmler Wasserfall",
+"Unterer Krimmler Wasserfall"
+],
+"schr_po": [
+"Krimmler Tauernhaus"
+],
+"q": "Q1734546",
+"jez": 2,
+"wysw": 2635,
+"zdj": 2
+},
+{
+"hub": "h-krimml",
+"i": 2,
+"n": "Krimmler Tauernhaus",
+"key": "Krimmler Tauernhaus",
+"ll": [
+12.19089,
+47.13896
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w dolinie Krimmler Achental, powyżej wodospadów Krimml.",
+"snap": 22,
+"szlak": true,
+"wys": 1622,
+"gora": -163,
+"kier": 0.28,
+"zasieg": 2.2,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": [
+287,
+"?"
+],
+"schronisko": [
+5,
+"Krimmler Tauernhaus"
+],
+"kolejka": [
+5619,
+"?"
+],
+"droga": 8317,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Trattenköpfl",
+[
+12.16555,
+47.21213
+],
+"park"
+],
+"km": 20.7,
+"up": 502,
+"max": 1630,
+"h": 5.4,
+"znak": 0.909,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 126,
+"przep_max": 43,
+"las": {
+"las": 0.47,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [
+"Oberer Krimmler Wasserfall"
+],
+"schr_po": [
+"Krimmler Tauernhaus"
+],
+"q": "Q1734546",
+"jez": 2,
+"wysw": 2635,
+"zdj": 2
+}
+]
+}

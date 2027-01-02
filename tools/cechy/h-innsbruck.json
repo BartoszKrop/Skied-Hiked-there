@@ -1,0 +1,1726 @@
+{
+"region": "h-innsbruck",
+"box": [
+47.02105,
+11.14405,
+47.41,
+11.58061
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-innsbruck",
+"i": 1,
+"n": "Goetheweg – Patscherkofel",
+"key": "Goetheweg – Patscherkofel",
+"ll": [
+11.46061,
+47.20883
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Patscherkofel",
+"Goetheweg"
+],
+"opis": "Panoramiczny spacer z górnej stacji kolejki Patscherkofel. Nazwany od Goethego.",
+"snap": 84,
+"szlak": false,
+"wys": 2244,
+"gora": 277,
+"kier": 1.0,
+"zasieg": 14.1,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+683,
+"Patscherkofelbahn Bergstation"
+],
+"droga": 2638,
+"txt": {
+"widok": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.44009,
+47.18708
+],
+"park"
+],
+"km": 36.0,
+"up": 2773,
+"max": 2246,
+"h": 12.6,
+"znak": 0.677,
+"asfalt": 0.296,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.966,
+"widocz": 2,
+"przep45": 28,
+"przep_max": 39,
+"las": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [
+"Ententeich",
+"Momentanspeicher Lemmenhofwiese"
+],
+"schr_po": [
+"Meißner Haus",
+"Patscherkofel Schutzhaus"
+],
+"q": "Q695264",
+"jez": 17,
+"wysw": 19640,
+"zdj": 15
+},
+{
+"hub": "h-innsbruck",
+"i": 2,
+"n": "Zirbenweg (Patscherkofel – Tulfeinalm)",
+"key": "Zirbenweg (Patscherkofel – Tulfeinalm)",
+"ll": [
+11.28672,
+47.10105
+],
+"d": "łatwa",
+"t": "2,5 h",
+"ct": "g",
+"rt": [
+"Patscherkofel",
+"Tulfeinalm"
+],
+"opis": "Panoramiczny szlak ok. 7 km na wysokości ok. 2000 m, przez jeden z największych lasów limby w Europie. Start przy górnej stacji kolejki Patscherkofel, koniec przy Tulfeinalm (kolejka Glungezer w dół). Najpiękniej w czerwcu i lipcu, gdy kwitną różaneczniki.",
+"snap": 338,
+"szlak": false,
+"wys": 1020,
+"gora": -107,
+"kier": 0.42,
+"zasieg": 3.8,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+557,
+"?"
+],
+"droga": 25,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-innsbruck",
+"i": 4,
+"n": "Höttinger Alm (Seegrube – Hungerburg)",
+"key": "Höttinger Alm (Seegrube – Hungerburg)",
+"ll": [
+11.36662,
+47.29841
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": [
+"Höttinger Alm",
+"Seegrube"
+],
+"opis": "Zejście z Seegruby przez Höttinger Alm na Hungerburg, szlakiem Julius-Prock-Steig pod ścianami Nordkette. Dobra opcja na zejście bez kolejki.",
+"snap": 10,
+"szlak": true,
+"wys": 1485,
+"gora": -37,
+"kier": 0.33,
+"zasieg": 6.6,
+"las500": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": [
+349,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1075,
+"?"
+],
+"droga": 1785,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.37853,
+47.28276
+],
+"park"
+],
+"km": 10.7,
+"up": 1045,
+"max": 1901,
+"h": 4.1,
+"znak": 0.988,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.972,
+"widocz": 2,
+"przep45": 46,
+"przep_max": 39,
+"las": {
+"las": 0.66,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-innsbruck",
+"i": 5,
+"n": "Goetheweg do Pfeishütte (Hafelekar)",
+"key": "Goetheweg do Pfeishütte (Hafelekar)",
+"ll": [
+11.42556,
+47.33
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Hafelekar",
+"Pfeishütte"
+],
+"opis": "Klasyczny wysokogórski szlak Nordkette z Hafelekar do Pfeishütte i przez Arzler Scharte na Hungerburg. Długi dzień, dobra kondycja obowiązkowa.",
+"snap": 14,
+"szlak": true,
+"wys": 1921,
+"gora": -108,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.22,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Pfeishütte"
+],
+"kolejka": [
+3744,
+"Hafelekar"
+],
+"droga": 3838,
+"txt": {},
+"start": [
+"?",
+[
+11.39843,
+47.28666
+],
+"park"
+],
+"km": 16.7,
+"up": 1708,
+"max": 2274,
+"h": 6.6,
+"znak": 0.986,
+"asfalt": 0.015,
+"ubz_m": 1219,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 150,
+"przep_max": 43,
+"las": {
+"las": 0.35,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.55
+},
+"wody_po": [],
+"schr_po": [
+"Notraum",
+"Pfeishütte"
+],
+"q": "Q1516644",
+"jez": 1,
+"wysw": 1273,
+"zdj": 17
+},
+{
+"hub": "h-innsbruck",
+"i": 6,
+"n": "Hoadl – Pleisen – Axamer Kögele",
+"key": "Hoadl – Pleisen – Axamer Kögele",
+"ll": [
+11.27796,
+47.20007
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Hoadl",
+"Pleisen",
+"Axamer Kögele"
+],
+"opis": "Trasa z górnej stacji Hoadlbahn (2340 m) przez Pleisenjöchl na Pleisen i Axamer Kögele, z widokiem na Kalkkögel i wioski nad Innem. Powrót przez Schafalm do Axamer Lizum.",
+"snap": 5,
+"szlak": true,
+"wys": 2093,
+"gora": 268,
+"kier": 0.89,
+"zasieg": 11.6,
+"las500": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+782,
+"Pleisen"
+],
+"droga": 1739,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 6.2,
+"up": 305,
+"max": 2334,
+"h": 1.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.07,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q25807405",
+"jez": 1,
+"wysw": 163,
+"zdj": 3
+},
+{
+"hub": "h-innsbruck",
+"i": 7,
+"n": "Hoadl – Kemater Alm",
+"key": "Hoadl – Kemater Alm",
+"ll": [
+11.2658,
+47.17684
+],
+"d": "średnia",
+"t": "4–4,5 h",
+"ct": "g",
+"rt": [
+"Hoadl",
+"Kemater Alm"
+],
+"opis": "Pętla z Hoadl do Kemater Alm i z powrotem do Axamer Lizum, z wejściem na Hoadlsattel i widokiem na Kalkkögel.",
+"snap": 17,
+"szlak": false,
+"wys": 1672,
+"gora": -128,
+"kier": 0.17,
+"zasieg": 2.5,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Kemater Alm"
+],
+"kolejka": [
+1393,
+"Hoadlbahn Bergstation"
+],
+"droga": 3324,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 9.9,
+"up": 95,
+"max": 2333,
+"h": 2.3,
+"znak": 0.513,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.903,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.59,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [],
+"schr_po": [
+"Kemater Alm"
+],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-innsbruck",
+"i": 9,
+"n": "Hafelekar",
+"key": "Hafelekar",
+"ll": [
+11.39331,
+47.31674
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy na grani Nordkette, wysoko nad Innsbruckiem.",
+"snap": 336,
+"szlak": false,
+"wys": 2103,
+"gora": 53,
+"kier": 0.19,
+"zasieg": 2.0,
+"las500": {
+"las": 0.03,
+"skala": 0.46,
+"lod": 0.03,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+905,
+"Hafelekar"
+],
+"droga": 3294,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+11.39843,
+47.28666
+],
+"park"
+],
+"km": 10.6,
+"up": 1373,
+"max": 2242,
+"h": 5.9,
+"znak": 0.976,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.56,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-innsbruck",
+"i": 10,
+"n": "Gleirschjöchl",
+"key": "Gleirschjöchl",
+"ll": [
+11.39552,
+47.3134
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz w paśmie Nordkette w Karwendelu.",
+"snap": 0,
+"szlak": true,
+"wys": 2207,
+"gora": 195,
+"kier": 0.64,
+"zasieg": 9.4,
+"las500": {
+"las": 0.06,
+"skala": 0.22,
+"lod": 0.05,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+916,
+"Hafelekar"
+],
+"droga": 2912,
+"txt": {},
+"start": [
+"?",
+[
+11.39843,
+47.28666
+],
+"park"
+],
+"km": 10.2,
+"up": 1334,
+"max": 2206,
+"h": 5.7,
+"znak": 0.975,
+"asfalt": 0.018,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-innsbruck",
+"i": 11,
+"n": "Patscherkofel",
+"key": "Patscherkofel",
+"ll": [
+11.46061,
+47.20883
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Innsbruckiem z kolejką i łagodnymi ścieżkami.",
+"snap": 84,
+"szlak": false,
+"wys": 2244,
+"gora": 277,
+"kier": 1.0,
+"zasieg": 14.1,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+683,
+"Patscherkofelbahn Bergstation"
+],
+"droga": 2638,
+"txt": {
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.44009,
+47.18708
+],
+"park"
+],
+"km": 15.9,
+"up": 1167,
+"max": 2246,
+"h": 6.3,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Meißner Haus"
+],
+"q": "Q695264",
+"jez": 17,
+"wysw": 19640,
+"zdj": 15
+},
+{
+"hub": "h-innsbruck",
+"i": 12,
+"n": "Goetheweg",
+"key": "Goetheweg",
+"ll": [
+11.4114,
+47.32216
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Panoramiczna ścieżka przy Patscherkofel, nazwana na cześć Goethego.",
+"snap": 1,
+"szlak": true,
+"wys": 2187,
+"gora": 76,
+"kier": 0.22,
+"zasieg": 4.1,
+"las500": {
+"las": 0.0,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2383,
+"Hafelekar"
+],
+"droga": 3305,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.3987,
+47.28652
+],
+"park"
+],
+"km": 11.2,
+"up": 1315,
+"max": 2185,
+"h": 5.8,
+"znak": 0.947,
+"asfalt": 0.029,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.48,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.47
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 76
+},
+{
+"hub": "h-innsbruck",
+"i": 14,
+"n": "Frau-Hitt-Sattel",
+"key": "Frau-Hitt-Sattel",
+"ll": [
+11.34902,
+47.30501
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz w Nordkette pod skalną figurą zwaną Frau Hitt.",
+"snap": 16,
+"szlak": true,
+"wys": 2222,
+"gora": 151,
+"kier": 0.42,
+"zasieg": 7.1,
+"las500": {
+"las": 0.0,
+"skala": 0.43,
+"lod": 0.08,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2024,
+"?"
+],
+"droga": 3237,
+"txt": {},
+"start": [
+"?",
+[
+11.37853,
+47.28276
+],
+"park"
+],
+"km": 11.6,
+"up": 1349,
+"max": 2218,
+"h": 6.0,
+"znak": 1.0,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 49,
+"przep_max": 42,
+"las": {
+"las": 0.34,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q877602",
+"jez": 10,
+"wysw": 8205,
+"zdj": 0
+},
+{
+"hub": "h-innsbruck",
+"i": 15,
+"n": "Seegrube",
+"key": "Seegrube",
+"ll": [
+11.37866,
+47.30746
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja kolejki na Nordkette z widokiem na Innsbruck.",
+"snap": 108,
+"szlak": false,
+"wys": 1911,
+"gora": -25,
+"kier": 0.36,
+"zasieg": 6.9,
+"las500": {
+"las": 0.08,
+"skala": 0.35,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+76,
+"?"
+],
+"droga": 2345,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.39843,
+47.28666
+],
+"park"
+],
+"km": 8.6,
+"up": 1036,
+"max": 1902,
+"h": 4.6,
+"znak": 0.97,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.965,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.76,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 64
+},
+{
+"hub": "h-innsbruck",
+"i": 16,
+"n": "Höttinger Alm",
+"key": "Höttinger Alm",
+"ll": [
+11.36662,
+47.29841
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Hala z gospodą na zboczach Nordkette nad Innsbruckiem.",
+"snap": 10,
+"szlak": true,
+"wys": 1485,
+"gora": -37,
+"kier": 0.33,
+"zasieg": 6.6,
+"las500": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": [
+349,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1075,
+"?"
+],
+"droga": 1785,
+"txt": {},
+"start": [
+"?",
+[
+11.37853,
+47.28276
+],
+"park"
+],
+"km": 5.7,
+"up": 613,
+"max": 1482,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.64,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-innsbruck",
+"i": 17,
+"n": "Pfeishütte",
+"key": "Pfeishütte",
+"ll": [
+11.42556,
+47.33
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w głębi Karwendelu, za granią Nordkette.",
+"snap": 14,
+"szlak": true,
+"wys": 1921,
+"gora": -108,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.22,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Pfeishütte"
+],
+"kolejka": [
+3744,
+"Hafelekar"
+],
+"droga": 3838,
+"txt": {
+"gran": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.3987,
+47.28652
+],
+"park"
+],
+"km": 14.0,
+"up": 1523,
+"max": 2159,
+"h": 6.3,
+"znak": 0.984,
+"asfalt": 0.023,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.38,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [
+"Notraum",
+"Pfeishütte"
+],
+"q": "Q1516644",
+"jez": 1,
+"wysw": 1273,
+"zdj": 17
+},
+{
+"hub": "h-innsbruck",
+"i": 18,
+"n": "Hoadl",
+"key": "Hoadl",
+"ll": [
+11.28149,
+47.18304
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Axamer Lizum, z górną stacją kolejki w pobliżu.",
+"snap": 0,
+"szlak": true,
+"wys": 2334,
+"gora": 251,
+"kier": 0.78,
+"zasieg": 11.3,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+54,
+"Hoadlbahn Bergstation"
+],
+"droga": 1956,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 0.3,
+"up": 10,
+"max": 2334,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q14531135",
+"jez": 3,
+"wysw": 774,
+"zdj": 18
+},
+{
+"hub": "h-innsbruck",
+"i": 19,
+"n": "Pleisen",
+"key": "Pleisen",
+"ll": [
+11.28078,
+47.1924
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy wierzchołek w okolicy Axamer Lizum.",
+"snap": 14,
+"szlak": true,
+"wys": 2233,
+"gora": 242,
+"kier": 0.83,
+"zasieg": 12.4,
+"las500": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+100,
+"Pleisen"
+],
+"droga": 1521,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 3.8,
+"up": 174,
+"max": 2320,
+"h": 1.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.11,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-innsbruck",
+"i": 20,
+"n": "Axamer Kögele",
+"key": "Axamer Kögele",
+"ll": [
+11.27796,
+47.20007
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalisty szczyt nad Axamer Lizum z panoramą okolicznych Alp.",
+"snap": 5,
+"szlak": true,
+"wys": 2093,
+"gora": 268,
+"kier": 0.89,
+"zasieg": 11.6,
+"las500": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+782,
+"Pleisen"
+],
+"droga": 1739,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 5.8,
+"up": 313,
+"max": 2320,
+"h": 1.8,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.08,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q25807405",
+"jez": 1,
+"wysw": 163,
+"zdj": 3
+},
+{
+"hub": "h-innsbruck",
+"i": 21,
+"n": "Kemater Alm",
+"key": "Kemater Alm",
+"ll": [
+11.26405,
+47.185
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska hala z gospodą w Kalkkögel koło Innsbrucka.",
+"snap": 16,
+"szlak": false,
+"wys": 1579,
+"gora": -131,
+"kier": 0.19,
+"zasieg": 3.1,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1323,
+"Hoadlbahn Bergstation"
+],
+"droga": 2992,
+"txt": {},
+"start": [
+"Hoadl",
+[
+11.28223,
+47.18318
+],
+"stop"
+],
+"km": 7.4,
+"up": 763,
+"max": 2333,
+"h": 2.9,
+"znak": 0.046,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.19,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [
+"Kemater Alm"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-innsbruck",
+"i": 22,
+"n": "Solsteinhaus",
+"key": "Solsteinhaus",
+"ll": [
+11.28818,
+47.30812
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (1805 m) u stóp Großer Solstein w Karwendelu.",
+"snap": 15,
+"szlak": true,
+"wys": 1805,
+"gora": -41,
+"kier": 0.31,
+"zasieg": 5.4,
+"las500": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Solsteinhaus"
+],
+"kolejka": [
+16,
+"Bergstation Materialseilbahn Solsteinhaus"
+],
+"droga": 4160,
+"txt": {
+"schron": 1
+},
+"start": [
+"Wanderparkplatz Hochzirl",
+[
+11.24368,
+47.28513
+],
+"park"
+],
+"km": 13.9,
+"up": 796,
+"max": 1800,
+"h": 4.9,
+"znak": 0.819,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 124,
+"przep_max": 44,
+"las": {
+"las": 0.83,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Solsteinhaus"
+],
+"q": "Q2299354",
+"jez": 4,
+"wysw": 1334,
+"zdj": 1
+},
+{
+"hub": "h-stubai",
+"i": 0,
+"n": "Elferhütte",
+"key": "Elferhütte",
+"ll": [
+11.31951,
+47.09507
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Z Neustift na schronisko z widokiem na Stubaital. Łatwa trasa.",
+"snap": 13,
+"szlak": true,
+"wys": 2003,
+"gora": 222,
+"kier": 0.69,
+"zasieg": 6.1,
+"las500": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Elferhütte"
+],
+"kolejka": [
+15,
+"?"
+],
+"droga": 1528,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Karalm",
+[
+11.31728,
+47.06314
+],
+"stop"
+],
+"km": 10.4,
+"up": 595,
+"max": 2160,
+"h": 3.3,
+"znak": 0.984,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.16,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.84
+},
+"wody_po": [],
+"schr_po": [
+"Elferhütte"
+],
+"q": "Q23689687",
+"jez": 1,
+"wysw": 512,
+"zdj": 2
+},
+{
+"hub": "h-stubai",
+"i": 3,
+"n": "Franz-Senn-Hütte",
+"key": "Franz-Senn-Hütte",
+"ll": [
+11.16869,
+47.08514
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Duże schronisko w dolinie Oberbergtal.",
+"snap": 14,
+"szlak": true,
+"wys": 2148,
+"gora": -135,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.03,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Franz-Senn-Hütte"
+],
+"kolejka": [
+4074,
+"Materialseilbahn Neue Regensburger Hütte Bergstation"
+],
+"droga": 5843,
+"txt": {
+"schron": 1
+},
+"start": [
+"Oberissalm",
+[
+11.19352,
+47.09484
+],
+"stop"
+],
+"km": 6.5,
+"up": 397,
+"max": 2145,
+"h": 2.3,
+"znak": 0.999,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 317,
+"przep_max": 51,
+"las": {
+"las": 0.47,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [],
+"schr_po": [
+"Franz-Senn-Hütte",
+"Oberissalm"
+],
+"q": "Q1445908",
+"jez": 2,
+"wysw": 4391,
+"zdj": 9
+},
+{
+"hub": "h-at-karwendel",
+"i": 2,
+"n": "Falkenhütte",
+"key": "Falkenhütte",
+"ll": [
+11.49893,
+47.39961
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod ścianami Lalidererwände.",
+"snap": 23,
+"szlak": true,
+"wys": 1849,
+"gora": 77,
+"kier": 0.42,
+"zasieg": 3.7,
+"las500": {
+"las": 0.11,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+5,
+"Falkenhütte"
+],
+"kolejka": [
+6771,
+"?"
+],
+"droga": 8500,
+"txt": {
+"schron": 1
+},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 13.6,
+"up": 871,
+"max": 1845,
+"h": 4.7,
+"znak": 0.983,
+"asfalt": 0.141,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.16,
+"skala": 0.03,
+"lod": 0.01,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [
+"Falkenhütte"
+],
+"q": "Q1394246",
+"jez": 2,
+"wysw": 2632,
+"zdj": 10
+},
+{
+"hub": "h-at-seefeld-leutasch",
+"i": 3,
+"n": "Wildmoosalm",
+"key": "Wildmoosalm",
+"ll": [
+11.15777,
+47.33505
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Hala w rezerwacie torfowisk Wildmoos nad Seefeld, spokojny cel na krótki wypad.",
+"snap": 161,
+"szlak": false,
+"wys": 1312,
+"gora": -50,
+"kier": 0.39,
+"zasieg": 3.6,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+118,
+"?",
+1.1
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1620,
+"?"
+],
+"droga": 1402,
+"txt": {
+"cisza": 1
+},
+"start": [
+"Seefeld in Tirol Wildmoos",
+[
+11.16095,
+47.33569
+],
+"stop"
+],
+"km": 0.8,
+"up": 0,
+"max": 1305,
+"h": 0.2,
+"znak": 0.082,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 3,
+"las": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-at-seefeld-leutasch",
+"i": 4,
+"n": "Eppzirler Alm",
+"key": "Eppzirler Alm",
+"ll": [
+11.26724,
+47.33105
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Rustykalna hala w dolinie Eppzirlertal w Karwendlu, łatwa wycieczka z gospodą.",
+"snap": 15,
+"szlak": true,
+"wys": 1459,
+"gora": -133,
+"kier": 0.06,
+"zasieg": 1.9,
+"las500": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Eppzirler Alm"
+],
+"kolejka": [
+2353,
+"Seefelder Joch"
+],
+"droga": 3921,
+"txt": {},
+"start": [
+"Eppzirltal-Parkplatz",
+[
+11.23788,
+47.37622
+],
+"park"
+],
+"km": 12.3,
+"up": 433,
+"max": 1457,
+"h": 3.5,
+"znak": 0.999,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.47,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Eppzirler Alm"
+],
+"q": "Q1347674",
+"jez": 1,
+"wysw": 554,
+"zdj": 2
+}
+]
+}
