@@ -48,5 +48,6 @@ def zapisz(O, ile=4, prog=2.2):
 
 if __name__ == "__main__":
     O = wczytaj()
-    if "--zapisz" in sys.argv: sys.exit(zapisz(O)); a = next(k for k, v in O.items() if sys.argv[1].lower() in v["n"].lower())
+    if "--zapisz" in sys.argv: sys.exit(zapisz(O))
+    a = next(k for k, v in O.items() if sys.argv[1].lower() in v["n"].lower())
     for d, n in sorted((odl(O[a]["o"], v["o"]), v["n"]) for k, v in O.items() if k != a and v["liga"] == O[a]["liga"])[:8]: print(round(d, 2), n)
