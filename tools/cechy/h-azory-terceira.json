@@ -1,0 +1,53 @@
+{
+"region": "h-azory-terceira",
+"box": [
+38.66225,
+-27.439680000000003,
+38.82225,
+-27.19968
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-azory-terceira",
+"i": 0,
+"n": "Serra de Santa Bárbara",
+"key": "Serra de Santa Bárbara",
+"ll": [
+-27.31968,
+38.74225
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na najwyższy szczyt Terceiry (ok. 1020 m) przez las laurowy. Często jest chłodno i wilgotno, a szczyt we mgle.",
+"snap": null,
+"szlak": false,
+"wys": 970,
+"gora": 57,
+"kier": 0.22,
+"zasieg": 4.1,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+343,
+"Lagoa Negra",
+0.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1350,
+"txt": {
+"las": 1
+},
+"q": null,
+"zdj": 2
+}
+]
+}
