@@ -1,0 +1,1466 @@
+{
+"region": "h-flims",
+"box": [
+46.6952,
+9.08778,
+46.96479,
+9.44104
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-flims",
+"i": 0,
+"n": "Caumasee",
+"key": "Caumasee",
+"ll": [
+9.29636,
+46.8214
+],
+"d": "łatwa",
+"t": "1,5–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Turkusowe jezioro w lesie koło Flims, z możliwością kąpieli latem. Woda przybiera różne odcienie w zależności od światła.",
+"snap": 14,
+"szlak": true,
+"wys": 1007,
+"gora": -62,
+"kier": 0.31,
+"zasieg": 2.8,
+"las500": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+30,
+"Lag la Cauma",
+20.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1764,
+"?"
+],
+"droga": 532,
+"txt": {
+"woda": 1
+},
+"start": [
+"Waldhaus / Caumasee",
+[
+9.2901,
+46.82533
+],
+"park"
+],
+"km": 1.6,
+"up": 95,
+"max": 1111,
+"h": 0.5,
+"znak": 0.381,
+"asfalt": 0.529,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.797,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lag la Cauma"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-flims",
+"i": 1,
+"n": "Ruinaulta (Rhein Gorge)",
+"key": "Ruinaulta (Rhein Gorge)",
+"ll": [
+9.20778,
+46.7752
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szwajcarski Grand Canyon nad Renem, z białymi urwiskami i wąską doliną. Trasa jest długa, ale płaska.",
+"snap": 19,
+"szlak": true,
+"wys": 698,
+"gora": -71,
+"kier": 0.64,
+"zasieg": 5.3,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3097,
+"Sasolas"
+],
+"droga": 19,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+9.2084,
+46.77506
+],
+"park"
+],
+"km": 0.0,
+"up": 0,
+"max": 698,
+"h": 0.0,
+"znak": 0.197,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 2,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 134
+},
+{
+"hub": "h-flims",
+"i": 2,
+"n": "Segnas – Naraus",
+"key": "Segnas – Naraus",
+"ll": [
+9.26875,
+46.86036
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Segnas",
+"Naraus"
+],
+"opis": "Widokowa trasa przez Tektonikarena Sardona (UNESCO), z widokiem na nasunięcie skał. Geologia widoczna gołym okiem.",
+"snap": 48,
+"szlak": true,
+"wys": 1847,
+"gora": -17,
+"kier": 0.5,
+"zasieg": 6.5,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+842,
+"Cavrainas"
+],
+"droga": 2343,
+"txt": {
+"widok": 1
+},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 10.5,
+"up": 165,
+"max": 2113,
+"h": 2.6,
+"znak": 0.937,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.891,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.12,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Segneshütte"
+],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-flims",
+"i": 3,
+"n": "Flimserstein (pętla)",
+"key": "Flimserstein (pętla)",
+"ll": [
+9.29186,
+46.86307
+],
+"d": "średnia",
+"t": "ok. 4,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 11 km na platformę Flimserstein nad Rheinschlucht, z widokiem na jeziora Crestasee i Caumasee.",
+"snap": 236,
+"szlak": false,
+"wys": 2278,
+"gora": 49,
+"kier": 0.69,
+"zasieg": 8.9,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1386,
+"Crap da Flem"
+],
+"droga": 2340,
+"txt": {
+"widok": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"Fidaz, Bargis",
+[
+9.32651,
+46.85407
+],
+"stop"
+],
+"km": 8.5,
+"up": 676,
+"max": 2233,
+"h": 3.5,
+"znak": 0.002,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 764,
+"przep_max": 58,
+"las": {
+"las": 0.1,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [
+"Berghaus Bargis"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-flims",
+"i": 4,
+"n": "Cassons – Oberer Segnesboden – Segnes",
+"key": "Cassons – Oberer Segnesboden – Segnes",
+"ll": [
+9.24207,
+46.86759
+],
+"d": "średnia",
+"t": "ok. 3,5 h",
+"ct": "g",
+"rt": [
+"Cassons",
+"Oberer Segnesboden"
+],
+"opis": "Szlak z Cassons przez płaskowyż Segnesboden pod Tschingelhörner w stronę Segnes, w obszarze Sardona (UNESCO).",
+"snap": 99,
+"szlak": false,
+"wys": 2051,
+"gora": 3,
+"kier": 0.47,
+"zasieg": 5.4,
+"las500": {
+"las": 0.05,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+172,
+"Segneshütte"
+],
+"kolejka": [
+155,
+"Segnes"
+],
+"droga": 3957,
+"txt": {},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 12.1,
+"up": 507,
+"max": 2358,
+"h": 3.5,
+"znak": 0.998,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": 2,
+"przep45": 29,
+"przep_max": 37,
+"las": {
+"las": 0.01,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.97
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Segneshütte"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-flims",
+"i": 5,
+"n": "Segnas",
+"key": "Segnas",
+"ll": [
+9.23924,
+46.87738
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórski teren pod Piz Segnas, w tektonicznej strefie Sardona wpisanej na listę UNESCO.",
+"snap": 79,
+"szlak": false,
+"wys": 2174,
+"gora": -43,
+"kier": 0.14,
+"zasieg": 3.4,
+"las500": {
+"las": 0.0,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Segnas"
+],
+"schronisko": null,
+"kolejka": [
+1096,
+"Segnes"
+],
+"droga": 4965,
+"txt": {},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 5.4,
+"up": 174,
+"max": 2113,
+"h": 1.5,
+"znak": 0.997,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.58,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.02,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.94
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Segneshütte"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-flims",
+"i": 6,
+"n": "Naraus",
+"key": "Naraus",
+"ll": [
+9.26875,
+46.86036
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja i gospoda nad Flims z widokiem na dolinę Renu.",
+"snap": 48,
+"szlak": true,
+"wys": 1847,
+"gora": -17,
+"kier": 0.5,
+"zasieg": 6.5,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+842,
+"Cavrainas"
+],
+"droga": 2343,
+"txt": {
+"widok": 1
+},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 8.6,
+"up": 470,
+"max": 2048,
+"h": 2.7,
+"znak": 0.631,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.13,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-flims",
+"i": 7,
+"n": "Cassons",
+"key": "Cassons",
+"ll": [
+9.26049,
+46.87059
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaskowyż pod Flimserstein z otwartym widokiem na góry regionu Flims.",
+"snap": 209,
+"szlak": false,
+"wys": 2131,
+"gora": -36,
+"kier": 0.44,
+"zasieg": 5.2,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1004,
+"Ils Cugns / Cassons"
+],
+"droga": 3593,
+"txt": {
+"widok": 1
+},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 8.2,
+"up": 244,
+"max": 2108,
+"h": 2.2,
+"znak": 0.998,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.721,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.01,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Segneshütte"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-flims",
+"i": 8,
+"n": "Oberer Segnesboden",
+"key": "Oberer Segnesboden",
+"ll": [
+9.24473,
+46.88479
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Równina z meandrującymi strumieniami pod Martinslochem, jeden z najładniejszych krajobrazów Flims.",
+"snap": 446,
+"szlak": false,
+"wys": 2348,
+"gora": -24,
+"kier": 0.03,
+"zasieg": 1.5,
+"las500": {
+"las": 0.0,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1015,
+"Ils Cugns / Cassons"
+],
+"droga": 5489,
+"txt": {},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 8.4,
+"up": 429,
+"max": 2358,
+"h": 2.7,
+"znak": 0.998,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.729,
+"widocz": 2,
+"przep45": 15,
+"przep_max": 41,
+"las": {
+"las": 0.01,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.96
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Segneshütte"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-flims",
+"i": 9,
+"n": "Crestasee",
+"key": "Crestasee",
+"ll": [
+9.32104,
+46.83133
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szmaragdowe leśne jezioro w pobliżu Flims, łatwe na krótki spacer i kąpiel.",
+"snap": 95,
+"szlak": false,
+"wys": 852,
+"gora": -64,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+61,
+"Lag la Cresta",
+7.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1332,
+"Fidaz"
+],
+"droga": 408,
+"txt": {
+"las": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.32341,
+46.82526
+],
+"park"
+],
+"km": 1.8,
+"up": 53,
+"max": 898,
+"h": 0.5,
+"znak": 0.6,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lag la Cresta"
+],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-elm",
+"i": 0,
+"n": "Foopass – Martinsloch",
+"key": "Foopass – Martinsloch",
+"ll": [
+9.22241,
+46.89963
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Foopass",
+"Martinsloch"
+],
+"opis": "Szlak do Martinsloch, otworu w skale, przez który słońce przechodzi dwa razy w roku. Okolica należy do Tektonikarena Sardona (UNESCO).",
+"snap": 305,
+"szlak": false,
+"wys": 2567,
+"gora": 129,
+"kier": 0.53,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.35,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+333,
+"Segnespass Mountain Lodge"
+],
+"kolejka": [
+2320,
+"Elm Tschinglenalp"
+],
+"droga": 3373,
+"txt": {},
+"start": [
+"?",
+[
+9.18314,
+46.9177
+],
+"park"
+],
+"km": 27.8,
+"up": 2747,
+"max": 2582,
+"h": 10.8,
+"znak": 0.993,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.947,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.43,
+"skala": 0.06,
+"lod": 0.01,
+"trawa": 0.51
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Alp Ramin",
+"Segneshütte",
+"Segnespass Mountain Lodge"
+],
+"q": "Q1725154",
+"jez": 4,
+"wysw": 10176,
+"zdj": 5
+},
+{
+"hub": "h-elm",
+"i": 2,
+"n": "Elm Höhenweg (Obererbs – Ämpächli)",
+"key": "Elm Höhenweg (Obererbs – Ämpächli)",
+"ll": [
+9.11696,
+46.89943
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Obererbs",
+"Ämpächli"
+],
+"opis": "Panoramiczny szlak na ok. 1600 m z widokiem na Martinsloch i Hausstock, w rezerwacie Freiberg Kärpf. Powrót kolejką do Ämpächli.",
+"snap": 4,
+"szlak": true,
+"wys": 1665,
+"gora": 47,
+"kier": 0.67,
+"zasieg": 4.3,
+"las500": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.8
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+312,
+"Skihütte Obererbs"
+],
+"kolejka": [
+2533,
+"Mürliböden"
+],
+"droga": 855,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Elm, Obererbs Skihütte",
+[
+9.11411,
+46.89941
+],
+"stop"
+],
+"km": 8.8,
+"up": 130,
+"max": 1706,
+"h": 2.2,
+"znak": 0.925,
+"asfalt": 0.166,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.997,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.59
+},
+"wody_po": [],
+"schr_po": [
+"Skihütte Obererbs"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-elm",
+"i": 3,
+"n": "Martinsmadhütte (pętla z Vorderauen)",
+"key": "Martinsmadhütte (pętla z Vorderauen)",
+"ll": [
+9.18831,
+46.89256
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Martinsmadhütte"
+],
+"opis": "Pętla ok. 10 km do schroniska Martinsmadhütte (2002 m) pod Martinsloch, w obszarze Sardona Tectonic Arena.",
+"snap": 9,
+"szlak": true,
+"wys": 1987,
+"gora": -108,
+"kier": 0.22,
+"zasieg": 3.3,
+"las500": {
+"las": 0.02,
+"skala": 0.14,
+"lod": 0.02,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": [
+148,
+"?"
+],
+"schronisko": [
+1,
+"Martinsmadhütte"
+],
+"kolejka": [
+1500,
+"Elm Tschinglenalp"
+],
+"droga": 2731,
+"txt": {
+"schron": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+9.18314,
+46.9177
+],
+"park"
+],
+"km": 10.4,
+"up": 1045,
+"max": 1992,
+"h": 4.1,
+"znak": 1.0,
+"asfalt": 0.058,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 576,
+"przep_max": 49,
+"las": {
+"las": 0.27,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Martinsmadhütte"
+],
+"q": "Q21037128",
+"jez": 1,
+"wysw": 399,
+"zdj": 1
+},
+{
+"hub": "h-elm",
+"i": 4,
+"n": "Foopass",
+"key": "Foopass",
+"ll": [
+9.23816,
+46.94279
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz na starym szlaku z Elm do Flims, w krajobrazie tektoniki Sardona.",
+"snap": 0,
+"szlak": true,
+"wys": 2192,
+"gora": 50,
+"kier": 0.36,
+"zasieg": 4.4,
+"las500": {
+"las": 0.05,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4710,
+"?"
+],
+"droga": 4819,
+"txt": {},
+"start": [
+"?",
+[
+9.18314,
+46.9177
+],
+"park"
+],
+"km": 15.8,
+"up": 1168,
+"max": 2192,
+"h": 6.3,
+"znak": 0.989,
+"asfalt": 0.041,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.989,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.61,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [],
+"schr_po": [
+"Alp Ramin"
+],
+"q": "Q5465711",
+"jez": 2,
+"wysw": 1648,
+"zdj": 0
+},
+{
+"hub": "h-elm",
+"i": 5,
+"n": "Martinsloch",
+"key": "Martinsloch",
+"ll": [
+9.22241,
+46.89963
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Naturalne okno skalne w grani Tschingelhörner, przez które dwa razy w roku słońce świeci na kościół w Elm.",
+"snap": 305,
+"szlak": false,
+"wys": 2567,
+"gora": 129,
+"kier": 0.53,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.35,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+333,
+"Segnespass Mountain Lodge"
+],
+"kolejka": [
+2320,
+"Elm Tschinglenalp"
+],
+"droga": 3373,
+"txt": {
+"gran": 1
+},
+"start": [
+"Alp Nagens",
+[
+9.23534,
+46.85544
+],
+"stop"
+],
+"km": 12.7,
+"up": 644,
+"max": 2582,
+"h": 4.2,
+"znak": 0.999,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.793,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.01,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [
+"?",
+"Segnas"
+],
+"schr_po": [
+"Segneshütte",
+"Segnespass Mountain Lodge"
+],
+"q": "Q1725154",
+"jez": 4,
+"wysw": 10176,
+"zdj": 5
+},
+{
+"hub": "h-elm",
+"i": 6,
+"n": "Obererbs",
+"key": "Obererbs",
+"ll": [
+9.11308,
+46.89942
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Hala z gospodą nad Elm, spokojne miejsce na rodzinny spacer.",
+"snap": 29,
+"szlak": true,
+"wys": 1703,
+"gora": 18,
+"kier": 0.61,
+"zasieg": 4.1,
+"las500": {
+"las": 0.11,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+42,
+"Skihütte Obererbs"
+],
+"kolejka": [
+2673,
+"Mürliböden"
+],
+"droga": 809,
+"txt": {
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"Elm, Obererbs Skihütte",
+[
+9.11411,
+46.89941
+],
+"stop"
+],
+"km": 0.2,
+"up": 9,
+"max": 1707,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 10,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [
+"Skihütte Obererbs"
+],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-elm",
+"i": 7,
+"n": "Ämpächli",
+"key": "Ämpächli",
+"ll": [
+9.15427,
+46.92197
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Teren przy górnej stacji kolejki z Elm, z jeziorkiem i atrakcjami dla dzieci.",
+"snap": 26,
+"szlak": true,
+"wys": 1522,
+"gora": 58,
+"kier": 0.69,
+"zasieg": 4.5,
+"las500": {
+"las": 0.51,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+83,
+"Ämpächli"
+],
+"droga": 876,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Elm, Sportbahnen",
+[
+9.16247,
+46.91348
+],
+"stop"
+],
+"km": 6.8,
+"up": 507,
+"max": 1530,
+"h": 2.7,
+"znak": 0.957,
+"asfalt": 0.649,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.992,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.47,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-elm",
+"i": 8,
+"n": "Martinsmadhütte",
+"key": "Martinsmadhütte",
+"ll": [
+9.18831,
+46.89256
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko klubu alpejskiego pod Martinslochem, ze stromym podejściem z Elm.",
+"snap": 9,
+"szlak": true,
+"wys": 1987,
+"gora": -108,
+"kier": 0.22,
+"zasieg": 3.3,
+"las500": {
+"las": 0.02,
+"skala": 0.14,
+"lod": 0.02,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": [
+148,
+"?"
+],
+"schronisko": [
+1,
+"Martinsmadhütte"
+],
+"kolejka": [
+1500,
+"Elm Tschinglenalp"
+],
+"droga": 2731,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.18314,
+46.9177
+],
+"park"
+],
+"km": 10.4,
+"up": 1045,
+"max": 1992,
+"h": 4.8,
+"znak": 1.0,
+"asfalt": 0.058,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 288,
+"przep_max": 49,
+"las": {
+"las": 0.27,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Martinsmadhütte"
+],
+"q": "Q21037128",
+"jez": 1,
+"wysw": 399,
+"zdj": 0
+},
+{
+"hub": "h-li-liechtenstein",
+"i": 7,
+"n": "Grauspitz (2599 m)",
+"key": "Grauspitz (2599 m)",
+"ll": [
+9.28624,
+46.94967
+],
+"d": "trudna",
+"t": "cały dzień",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Liechtensteinu. Strome, miejscami nieoznakowane odcinki ze wspinaczką, tylko dla doświadczonych.",
+"snap": 490,
+"szlak": false,
+"wys": 2599,
+"gora": 209,
+"kier": 0.81,
+"zasieg": 7.4,
+"las500": {
+"las": 0.0,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8193,
+"Ils Cugns / Cassons"
+],
+"droga": 6110,
+"txt": {
+"trudne": 1
+},
+"brak": "dojście",
+"q": "Q22418714",
+"jez": 1,
+"wysw": 0,
+"zdj": 13
+},
+{
+"hub": "h-ch-greina-disentis",
+"i": 2,
+"n": "Senda Sursilvana",
+"key": "Senda Sursilvana (Andermatt – Chur)",
+"ll": [
+9.11198,
+46.80758
+],
+"d": "średnia",
+"t": "kilka dni",
+"ct": "g",
+"rt": null,
+"opis": "Trasa SchweizMobil nr 85 doliną Renu od Andermatt do Chur, ok. 560 m na najniższym punkcie.",
+"snap": 115,
+"szlak": false,
+"wys": 1223,
+"gora": -152,
+"kier": 0.19,
+"zasieg": 2.6,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3005,
+"Canischauna"
+],
+"droga": 334,
+"txt": {},
+"start": [
+"?",
+[
+9.11513,
+46.81119
+],
+"park"
+],
+"km": 5.7,
+"up": 165,
+"max": 1347,
+"h": 1.5,
+"znak": 1.0,
+"asfalt": 0.301,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+}
+]
+}
