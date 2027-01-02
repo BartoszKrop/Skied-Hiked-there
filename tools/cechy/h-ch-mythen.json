@@ -1,0 +1,551 @@
+{
+"region": "h-ch-mythen",
+"box": [
+46.94839,
+8.56217,
+47.132,
+8.821549999999998
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-engelberg",
+"i": 4,
+"n": "Brunni Panoramaweg",
+"key": "Brunni Panoramaweg (Ristis)",
+"ll": [
+8.70132,
+47.04402
+],
+"d": "łatwa",
+"t": "ok. 2,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 7 km po słonecznej stronie doliny z widokiem na Titlis i Hahnen, start przy górnej stacji kolejki Brunni.",
+"snap": 32,
+"szlak": true,
+"wys": 1140,
+"gora": -67,
+"kier": 0.03,
+"zasieg": 1.8,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+263,
+"Brunni SZ (Talstation Holzegg)"
+],
+"droga": 6,
+"txt": {
+"widok": 1,
+"kolej": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+8.70373,
+47.04239
+],
+"park"
+],
+"km": 0.6,
+"up": 27,
+"max": 1132,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-luzern",
+"i": 2,
+"n": "Stoos Ridge – Klingenstock – Fronalpstock",
+"key": "Stoos Ridge – Klingenstock – Fronalpstock",
+"ll": [
+8.63738,
+46.96827
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Klingenstock",
+"Fronalpstock"
+],
+"opis": "Grzbiet nad jeziorem Czterech Kantonów z najstromszą kolejką linową świata.",
+"snap": 0,
+"szlak": true,
+"wys": 1897,
+"gora": 327,
+"kier": 1.0,
+"zasieg": 14.8,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+137,
+"Fronalpstock"
+],
+"droga": 1329,
+"txt": {
+"woda": 1,
+"kolej": 1,
+"trudne": 1
+},
+"brak": "punkty trasy",
+"q": "Q235840",
+"jez": 12,
+"wysw": 18591,
+"zdj": 28
+},
+{
+"hub": "h-luzern",
+"i": 3,
+"n": "Fronalpstock",
+"key": "Fronalpstock",
+"ll": [
+8.63738,
+46.96827
+],
+"d": "łatwa",
+"t": "wjazd lub 2 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Brunnen z widokiem na Jezioro Czterech Kantonów. Kolejka lub 2 h wejścia ze Stoos.",
+"snap": 0,
+"szlak": true,
+"wys": 1897,
+"gora": 327,
+"kier": 1.0,
+"zasieg": 14.8,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+137,
+"Fronalpstock"
+],
+"droga": 1329,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Stoos (Stoosbahn)",
+[
+8.66779,
+46.97822
+],
+"stop"
+],
+"km": 8.6,
+"up": 596,
+"max": 1897,
+"h": 3.3,
+"znak": 0.911,
+"asfalt": 0.099,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.892,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q235840",
+"jez": 12,
+"wysw": 18591,
+"zdj": 0
+},
+{
+"hub": "h-ch-mythen",
+"i": 0,
+"n": "Grosser Mythen",
+"key": "Grosser Mythen",
+"ll": [
+8.68853,
+47.02988
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście wąskimi serpentynami na szczyt (1899 m) z restauracją na wierzchołku.",
+"snap": 6,
+"szlak": true,
+"wys": 1767,
+"gora": 445,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.29,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+756,
+"Holzegg"
+],
+"droga": 1087,
+"txt": {},
+"start": [
+"Brunni Talstation LBH",
+[
+8.70303,
+47.0415
+],
+"stop"
+],
+"km": 7.3,
+"up": 803,
+"max": 1782,
+"h": 3.5,
+"znak": 0.996,
+"asfalt": 0.061,
+"ubz_m": 1479,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 1294,
+"przep_max": 49,
+"las": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q91089913",
+"jez": 13,
+"wysw": 11592,
+"zdj": 25
+},
+{
+"hub": "h-ch-mythen",
+"i": 1,
+"n": "Haggenegg – Holzegg",
+"key": "Haggenegg – Holzegg",
+"ll": [
+8.70155,
+47.02839
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Haggenegg",
+"Holzegg"
+],
+"opis": "Łagodniejszy spacer po grzbiecie z widokiem na Mythen. Dobry dla rodzin.",
+"snap": 26,
+"szlak": true,
+"wys": 1406,
+"gora": 30,
+"kier": 0.39,
+"zasieg": 4.9,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+43,
+"?"
+],
+"droga": 1451,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+8.68458,
+47.05154
+],
+"park"
+],
+"km": 6.4,
+"up": 220,
+"max": 1435,
+"h": 1.8,
+"znak": 0.998,
+"asfalt": 0.11,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 173,
+"przep_max": 51,
+"las": {
+"las": 0.33,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 39
+},
+{
+"hub": "h-ch-mythen",
+"i": 2,
+"n": "Haggenegg",
+"key": "Haggenegg",
+"ll": [
+8.68217,
+47.052
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz z gospodą u stóp Mythen, łagodne dojście z widokiem na skalne szczyty.",
+"snap": 19,
+"szlak": true,
+"wys": 1402,
+"gora": 21,
+"kier": 0.42,
+"zasieg": 5.8,
+"las500": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+384,
+"?"
+],
+"droga": 19,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+8.68458,
+47.05154
+],
+"park"
+],
+"km": 0.5,
+"up": 0,
+"max": 1411,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 9
+},
+{
+"hub": "h-ch-mythen",
+"i": 3,
+"n": "Holzegg",
+"key": "Holzegg",
+"ll": [
+8.70155,
+47.02839
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz z gospodą i punkt startowy stromej ścieżki na Grosser Mythen.",
+"snap": 26,
+"szlak": true,
+"wys": 1406,
+"gora": 30,
+"kier": 0.39,
+"zasieg": 4.9,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+43,
+"?"
+],
+"droga": 1451,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Brunni Talstation LBH",
+[
+8.70303,
+47.0415
+],
+"stop"
+],
+"km": 4.2,
+"up": 295,
+"max": 1402,
+"h": 1.6,
+"znak": 0.993,
+"asfalt": 0.106,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 2,
+"n": "Weg der Schweiz",
+"key": "Weg der Schweiz (Seelisberg – Flüelen)",
+"ll": [
+8.62656,
+46.9542
+],
+"d": "łatwa",
+"t": "ok. 2:25 h",
+"ct": "g",
+"rt": [],
+"opis": "Ok. 10 km po brzegu Urnersee, wzdłuż stanowisk kantonów. Wygodna, ale głównie spacerowa.",
+"snap": 5,
+"szlak": true,
+"wys": 674,
+"gora": -69,
+"kier": 0.42,
+"zasieg": 4.1,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": [
+472,
+"Vierwaldstättersee",
+56366.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1061,
+"Bergstation Fron"
+],
+"droga": 43,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Binzenegg",
+[
+8.62824,
+46.95282
+],
+"stop"
+],
+"km": 0.6,
+"up": 37,
+"max": 684,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.543,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+}
+]
+}
