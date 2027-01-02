@@ -907,8 +907,8 @@ function hkTap(p) {
   if (!ML.getLayer("hk-p")) return false;
   const f = ML.queryRenderedFeatures(
     [
-      [p.x - 12, p.y - 12],
-      [p.x + 12, p.y + 12]
+      [p.x - 22, p.y - 22],
+      [p.x + 22, p.y + 22]
     ],
     { layers: ["hk-p"] }
   ).filter(m3mSeen);

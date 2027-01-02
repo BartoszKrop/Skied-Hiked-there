@@ -606,6 +606,11 @@ async function mlStart() {
       );
     } catch (e) {}
   });
+  /* przeciągnięcie mapy zamyka niską kartę, tak jak stuknięcie obok (dwa palce = przybliżanie, karta zostaje) */
+  ML.on("dragstart", e => {
+    const o = e.originalEvent;
+    if (LOW && o && !(o.touches && o.touches.length > 1)) closeSheet();
+  });
   ML.on("click", e => {
     if (trTap(e.point, e.lngLat) || psTap(e.point, e.lngLat) || hkTap(e.point) || tnTap(e.point, e.lngLat)) return;
     const p = e.point,
@@ -928,6 +933,7 @@ function bindMapGestures() {
       vb.x -= (dx / rc.width) * vb.w;
       vb.y -= (dy / rc.height) * vb.h;
       applyVB(true);
+      if (LOW && moved >= 8) closeSheet();
     } else if (ptrs.size === 2) {
       const other = [...ptrs.entries()].find(([id]) => id !== e.pointerId)[1];
       const d0 = Math.hypot(p.x - other.x, p.y - other.y),
