@@ -3,13 +3,16 @@ on:
   workflow_dispatch:
     inputs:
       region:
-        description: "tatry, id huba albo kod kraju (CH: huby po kolei, pomija zmierzone)"
+        description: "tatry, id huba albo kody krajów (\"CH PL\": huby po kolei, pomija zmierzone)"
         default: tatry
   push:
     branches: [main]
     paths: [tools/cechy.py, tools/cechy.zam]
 permissions:
   contents: write
+  actions: write
+concurrency:
+  group: cechy
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,12 +33,9 @@ jobs:
             git add tools/cechy
             git diff --cached --quiet || { git commit -qm "Karty cech: $1"; git pull --rebase --autostash -q; git push -q; }
           }
-          if [[ "$REGION" =~ ^[A-Z]{2}$ ]]; then
-            for h in $(python -c 'import sys; sys.path.insert(0,"tools"); from data import load; print(*[h["id"] for h in load()["hubs"] if h["c"]==sys.argv[1] and any(x.get("ll") and not x.get("del") for x in h.get("hikes",[]))])' "$REGION"); do
-              [ -f "tools/cechy/$h.json" ] && continue
-              echo "== $h"
-              timeout 1200 python -u tools/cechy.py "$h" && zapisz "$h" || echo "!! nieudane: $h"
-            done
+          if [[ "$REGION" =~ ^[A-Z]{2}( [A-Z]{2})*$ ]]; then
+            tools/cechy_kolejka.sh "$REGION"
+            if [ -f .dalej ]; then GH_TOKEN="${{ github.token }}" gh workflow run cechy.yml -f region="$REGION"; fi
           else
             python -u tools/cechy.py "$REGION"; zapisz "$REGION"
           fi
