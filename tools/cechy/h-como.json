@@ -1,0 +1,308 @@
+{
+"region": "h-como",
+"box": [
+45.88509,
+9.082500000000001,
+46.20794,
+9.55581
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-como",
+"i": 0,
+"n": "Monte Grona",
+"key": "Monte Grona",
+"ll": [
+9.21125,
+46.0619
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "j",
+"rt": null,
+"opis": "Strome wejście nad jezioro Como, z panoramą od Alp po Lombardię. Zaczyna się od Menaggio.",
+"snap": 0,
+"szlak": true,
+"wys": 1678,
+"gora": 332,
+"kier": 0.94,
+"zasieg": 13.4,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+616,
+"trasporto viveri rif. Menaggio"
+],
+"droga": 1427,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.22966,
+46.05964
+],
+"park"
+],
+"km": 4.7,
+"up": 629,
+"max": 1691,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.009,
+"ubz_m": 21,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 19,
+"przep_max": 43,
+"las": {
+"las": 0.56,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Menaggio"
+],
+"q": "Q338531",
+"jez": 7,
+"wysw": 2341,
+"zdj": 15
+},
+{
+"hub": "h-como",
+"i": 1,
+"n": "Sentiero del Viandante",
+"key": "Sentiero del Viandante",
+"ll": [
+9.43581,
+46.12794
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "j",
+"rt": null,
+"opis": "Stary szlak wzdłuż wschodniego brzegu jeziora, odcinek Lecco – Varenna. Przez małe wioski nad wodą.",
+"snap": 6,
+"szlak": true,
+"wys": 316,
+"gora": -73,
+"kier": 0.47,
+"zasieg": 6.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2930,
+"?"
+],
+"droga": 182,
+"txt": {
+"woda": 1
+},
+"start": [
+"Tavani (Piantedo, V. Emanuele II/fr. Roma)",
+[
+9.43853,
+46.13187
+],
+"stop"
+],
+"km": 1.6,
+"up": 99,
+"max": 316,
+"h": 0.6,
+"znak": 0.548,
+"asfalt": 0.484,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.638,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.76,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-como",
+"i": 2,
+"n": "Villa del Balbianello",
+"key": "Villa del Balbianello (Lenno)",
+"ll": [
+9.2025,
+45.96509
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wzdłuż brzegu z Lenno do willi, w której kręcono ślub Anakina i Padmé w Ataku klonów. Willa stoi na cyplu nad jeziorem Como.",
+"snap": 12,
+"szlak": false,
+"wys": 197,
+"gora": -1,
+"kier": 0.75,
+"zasieg": 5.3,
+"las500": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+20,
+"Lago di Como",
+98762.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5148,
+"?"
+],
+"droga": 735,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.19455,
+45.96945
+],
+"park"
+],
+"km": 2.3,
+"up": 96,
+"max": 249,
+"h": 0.7,
+"znak": 0.012,
+"asfalt": 0.619,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 196,
+"przep_max": 56,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago di Como"
+],
+"schr_po": [],
+"q": "Q1759446",
+"jez": 16,
+"wysw": 119890,
+"zdj": 0
+},
+{
+"hub": "h-como",
+"i": 3,
+"n": "Rifugio Menaggio",
+"key": "Rifugio Menaggio",
+"ll": [
+9.21867,
+46.06025
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko nad Menaggio z widokiem na trzy ramiona jeziora.",
+"snap": 11,
+"szlak": true,
+"wys": 1368,
+"gora": 77,
+"kier": 0.47,
+"zasieg": 7.3,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Menaggio"
+],
+"kolejka": [
+18,
+"trasporto viveri rif. Menaggio"
+],
+"droga": 832,
+"txt": {
+"widok": 1,
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+9.22966,
+46.05964
+],
+"park"
+],
+"km": 2.8,
+"up": 276,
+"max": 1365,
+"h": 1.3,
+"znak": 1.0,
+"asfalt": 0.016,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Menaggio"
+],
+"q": "Q3935563",
+"jez": 1,
+"wysw": 570,
+"zdj": 0
+}
+]
+}
