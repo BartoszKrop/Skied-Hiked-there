@@ -1,0 +1,75 @@
+{
+"region": "h-film-gaztelugatxe",
+"box": [
+43.36741,
+-2.90483,
+43.527409999999996,
+-2.66483
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-film-gaztelugatxe",
+"i": 0,
+"n": "San Juan de Gaztelugatxe",
+"key": "San Juan de Gaztelugatxe",
+"ll": [
+-2.78483,
+43.44741
+],
+"d": "średnia",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak po 241 schodach na wyspę z kaplicą. Przy zdjęciach do Gry o tron to Smocza Skała.",
+"snap": 9,
+"szlak": false,
+"wys": 28,
+"gora": 1,
+"kier": 0.61,
+"zasieg": 10.8,
+"las500": {
+"las": 0.11,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 646,
+"txt": {},
+"start": [
+"?",
+[
+-2.78416,
+43.44091
+],
+"park"
+],
+"km": 2.8,
+"up": 198,
+"max": 183,
+"h": 0.9,
+"znak": 0.016,
+"asfalt": 0.355,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.62,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 78
+}
+]
+}
