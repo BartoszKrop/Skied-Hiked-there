@@ -1,0 +1,1986 @@
+{
+"region": "h-interlaken",
+"box": [
+46.61968,
+7.65709,
+46.8671,
+8.16687
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-grindelwald",
+"i": 0,
+"n": "First – Bachalpsee",
+"key": "First – Bachalpsee",
+"ll": [
+7.99991,
+46.67388
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"First",
+"Bachalpsee"
+],
+"opis": "Jezioro z widokiem na Schreckhorn i Wetterhorn, spacer z górnej stacji First.",
+"snap": 10,
+"szlak": true,
+"wys": 2615,
+"gora": 223,
+"kier": 0.83,
+"zasieg": 11.5,
+"las500": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.06,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4056,
+"Oberjoch"
+],
+"droga": 2067,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Glaubenbielen Parkplatz",
+[
+8.08592,
+46.81841
+],
+"stop"
+],
+"km": 36.6,
+"up": 2546,
+"max": 2417,
+"h": 12.4,
+"znak": 0.858,
+"asfalt": 0.191,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.822,
+"widocz": 3,
+"przep45": 392,
+"przep_max": 43,
+"las": {
+"las": 0.21,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [
+"?",
+"Bachalpsee",
+"Bachlägerwasserfall",
+"Brienzersee",
+"Hagelseeli"
+],
+"schr_po": [
+"Alp Tschingelfeld"
+],
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-grindelwald",
+"i": 4,
+"n": "Bussalp – Faulhorn",
+"key": "Bussalp – Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Bussalp",
+"Faulhorn"
+],
+"opis": "Podejście z Bussalp nad Grindelwaldem na Faulhorn (2681 m), z widokiem na Eiger i jezioro Brienz. Na szczycie stoi stare górskie schronisko.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4101,
+"Oberjoch"
+],
+"droga": 2158,
+"txt": {
+"widok": 1,
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 8.5,
+"up": 835,
+"max": 2633,
+"h": 3.3,
+"znak": 0.998,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 5,
+"n": "Glecksteinhütte",
+"key": "Glecksteinhütte",
+"ll": [
+8.09652,
+46.62511
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Trasa do schroniska pod stromą ścianą Wetterhornu. Spore przewyższenie, z widokiem na lodowiec Górny Grindelwald.",
+"snap": 22,
+"szlak": true,
+"wys": 2295,
+"gora": 122,
+"kier": 0.39,
+"zasieg": 4.8,
+"las500": {
+"las": 0.02,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.86
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Glecksteinhütte SAC"
+],
+"kolejka": [
+3566,
+"?"
+],
+"droga": 2073,
+"txt": {
+"widok": 1,
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Abzweigung Gleckstein",
+[
+8.08756,
+46.64432
+],
+"stop"
+],
+"km": 8.9,
+"up": 1177,
+"max": 2306,
+"h": 4.4,
+"znak": 1.0,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2197,
+"przep_max": 61,
+"las": {
+"las": 0.11,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.86
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Glecksteinhütte SAC"
+],
+"q": "Q1530186",
+"jez": 2,
+"wysw": 2010,
+"zdj": 9
+},
+{
+"hub": "h-grindelwald",
+"i": 6,
+"n": "Schynige Platte – Faulhorn",
+"key": "Schynige Platte – Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Schynige Platte",
+"Faulhorn"
+],
+"opis": "Klasyk Oberlandu: z Schynige Platte grzbietem aż do First lub Faulhornu. Tło to Eiger, Mönch i Jungfrau, a trasa ma kilka odcinków wymagających kondycji.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4101,
+"Oberjoch"
+],
+"droga": 2158,
+"txt": {
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"Schynige Platte",
+[
+7.91117,
+46.65226
+],
+"stop"
+],
+"km": 14.7,
+"up": 808,
+"max": 2633,
+"h": 4.6,
+"znak": 0.995,
+"asfalt": 0.023,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.941,
+"widocz": null,
+"przep45": 286,
+"przep_max": 44,
+"las": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.01,
+"trawa": 0.94
+},
+"wody_po": [],
+"schr_po": [
+"Berghaus Männdlenen"
+],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 18
+},
+{
+"hub": "h-grindelwald",
+"i": 7,
+"n": "First Cliff Walk i Bachsee",
+"key": "First Cliff Walk i Bachsee",
+"ll": [
+8.02332,
+46.66984
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": [
+"First Cliff Walk",
+"Bachalpsee"
+],
+"opis": "Kładka przyklejona do skały nad przepaścią przy stacji First, potem spacer do jeziora Bachalpsee. Przy dobrej pogodzie Schreckhorn odbija się w wodzie.",
+"snap": 29,
+"szlak": true,
+"wys": 2278,
+"gora": -86,
+"kier": 0.25,
+"zasieg": 3.6,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.8
+},
+"jezioro": [
+31,
+"Bachalpsee",
+28.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2324,
+"Oberjoch"
+],
+"droga": 2467,
+"txt": {
+"gran": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Waldspitz",
+[
+8.04328,
+46.65093
+],
+"stop"
+],
+"km": 9.1,
+"up": 390,
+"max": 2282,
+"h": 2.7,
+"znak": 0.967,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.776,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [
+"Bachalpsee",
+"Bachlägerwasserfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 23
+},
+{
+"hub": "h-grindelwald",
+"i": 9,
+"n": "Faulhornweg (First – Schynige Platte)",
+"key": "Faulhornweg (First – Schynige Platte)",
+"ll": [
+8.03567,
+46.71815
+],
+"d": "średnia",
+"t": "5 h",
+"ct": "g",
+"rt": [
+"First",
+"Faulhorn",
+"Schynige Platte"
+],
+"opis": "Klasyczny grzbietowy szlak z widokami na Eiger, Mönch i Jungfrau oraz jeziora Thun i Brienz.",
+"snap": 33,
+"szlak": true,
+"wys": 1539,
+"gora": 63,
+"kier": 0.64,
+"zasieg": 6.0,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+140,
+"Axalp (Talstation Windegg)"
+],
+"droga": 114,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Glaubenbielen Parkplatz",
+[
+8.08592,
+46.81841
+],
+"stop"
+],
+"km": 44.9,
+"up": 2924,
+"max": 2633,
+"h": 14.8,
+"znak": 0.891,
+"asfalt": 0.157,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.897,
+"widocz": 3,
+"przep45": 646,
+"przep_max": 44,
+"las": {
+"las": 0.18,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [
+"?",
+"Brienzersee"
+],
+"schr_po": [
+"Alp Tschingelfeld",
+"Berghaus Männdlenen"
+],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-grindelwald",
+"i": 10,
+"n": "Grosse Scheidegg – First",
+"key": "Grosse Scheidegg – First",
+"ll": [
+7.99991,
+46.67388
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Grosse Scheidegg",
+"First"
+],
+"opis": "Łagodny spacer po pastwiskach między Grosse Scheidegg a First. Po drodze krowy z dzwonkami i widok na Wetterhorn.",
+"snap": 10,
+"szlak": true,
+"wys": 2615,
+"gora": 223,
+"kier": 0.83,
+"zasieg": 11.5,
+"las500": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.06,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4056,
+"Oberjoch"
+],
+"droga": 2067,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Grosse Scheidegg",
+[
+8.10182,
+46.65586
+],
+"stop"
+],
+"km": 37.9,
+"up": 2415,
+"max": 2612,
+"h": 12.5,
+"znak": 0.874,
+"asfalt": 0.208,
+"ubz_m": 152,
+"sac": 6,
+"sac_znane": 0.879,
+"widocz": 3,
+"przep45": 241,
+"przep_max": 42,
+"las": {
+"las": 0.21,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [
+"?",
+"Brienzersee"
+],
+"schr_po": [
+"Alp Tschingelfeld"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 11,
+"n": "First",
+"key": "First",
+"ll": [
+8.1115,
+46.78988
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja kolejki nad Grindelwaldem, początek szlaku do Bachalpsee, z widokiem na Eiger i Wetterhorn.",
+"snap": 125,
+"szlak": false,
+"wys": 1775,
+"gora": 27,
+"kier": 0.42,
+"zasieg": 7.2,
+"las500": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1404,
+"Bergstation Luftseilbahn Lungern-Turren"
+],
+"droga": 962,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Glaubenbielen Parkplatz",
+[
+8.08592,
+46.81841
+],
+"stop"
+],
+"km": 12.6,
+"up": 761,
+"max": 2047,
+"h": 4.1,
+"znak": 0.986,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.873,
+"widocz": null,
+"przep45": 171,
+"przep_max": 45,
+"las": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.96
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q22469828",
+"jez": 1,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 12,
+"n": "Bachalpsee",
+"key": "Bachalpsee",
+"ll": [
+8.02095,
+46.66958
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro w którym odbijają się Schreckhorn i okoliczne szczyty, jeden z najpopularniejszych celów regionu.",
+"snap": 124,
+"szlak": false,
+"wys": 2261,
+"gora": -125,
+"kier": 0.19,
+"zasieg": 2.8,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": [
+91,
+"Bachalpsee",
+28.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2507,
+"Oberjoch"
+],
+"droga": 2626,
+"txt": {
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Waldspitz",
+[
+8.04328,
+46.65093
+],
+"stop"
+],
+"km": 7.2,
+"up": 356,
+"max": 2269,
+"h": 2.4,
+"znak": 0.987,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.453,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.98
+},
+"wody_po": [
+"Bachalpsee",
+"Bachlägerwasserfall"
+],
+"schr_po": [],
+"q": "Q690976",
+"jez": 12,
+"wysw": 20130,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 17,
+"n": "Bussalp",
+"key": "Bussalp",
+"ll": [
+7.99104,
+46.65045
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska polana z gospodą nad Grindelwaldem, przy drodze w stronę Faulhornu.",
+"snap": 35,
+"szlak": true,
+"wys": 1796,
+"gora": -21,
+"kier": 0.33,
+"zasieg": 4.6,
+"las500": {
+"las": 0.05,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3539,
+"Grindelwald Terminal"
+],
+"droga": 29,
+"txt": {},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1800,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-grindelwald",
+"i": 18,
+"n": "Faulhorn",
+"key": "Faulhorn",
+"ll": [
+7.99932,
+46.67493
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z historycznym hotelem górskim i szeroką panoramą od Alp Berneńskich po jeziora Thun i Brienz.",
+"snap": 39,
+"szlak": true,
+"wys": 2629,
+"gora": 266,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.37,
+"lod": 0.08,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4101,
+"Oberjoch"
+],
+"droga": 2158,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Bussalp",
+[
+7.99127,
+46.64944
+],
+"stop"
+],
+"km": 8.5,
+"up": 835,
+"max": 2635,
+"h": 4.0,
+"znak": 0.998,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.811,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q674769",
+"jez": 19,
+"wysw": 6164,
+"zdj": 0
+},
+{
+"hub": "h-grindelwald",
+"i": 19,
+"n": "Schynige Platte",
+"key": "Schynige Platte",
+"ll": [
+7.91117,
+46.65226
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet nad Interlaken z koleją zębatą, ogrodem alpejskim i widokiem na Eiger, Mönch i Jungfrau.",
+"snap": 20,
+"szlak": true,
+"wys": 1983,
+"gora": 231,
+"kier": 0.72,
+"zasieg": 10.1,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8755,
+"Grindelwald Terminal"
+],
+"droga": 1920,
+"txt": {
+"widok": 1
+},
+"start": [
+"Schynige Platte",
+[
+7.91117,
+46.65226
+],
+"stop"
+],
+"km": 0.3,
+"up": 9,
+"max": 1984,
+"h": 0.1,
+"znak": 0.813,
+"asfalt": 0.36,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q617181",
+"jez": 11,
+"wysw": 12976,
+"zdj": 136
+},
+{
+"hub": "h-grindelwald",
+"i": 20,
+"n": "First Cliff Walk",
+"key": "First Cliff Walk",
+"ll": [
+8.05327,
+46.65931
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kładka poprowadzona wzdłuż skalnej ściany na First, z tarasem wysuniętym nad dolinę.",
+"snap": 100,
+"szlak": false,
+"wys": 2119,
+"gora": 96,
+"kier": 0.56,
+"zasieg": 5.4,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+73,
+"First"
+],
+"droga": 100,
+"txt": {},
+"start": [
+"Waldspitz",
+[
+8.04328,
+46.65093
+],
+"stop"
+],
+"km": 4.3,
+"up": 238,
+"max": 2156,
+"h": 1.5,
+"znak": 0.908,
+"asfalt": 0.072,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [
+"Bachlägerwasserfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 77
+},
+{
+"hub": "h-grindelwald",
+"i": 22,
+"n": "Grosse Scheidegg",
+"key": "Grosse Scheidegg",
+"ll": [
+8.10187,
+46.65588
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz u stóp Wetterhornu łącząca Grindelwald z doliną Haslital.",
+"snap": 0,
+"szlak": true,
+"wys": 1952,
+"gora": 50,
+"kier": 0.67,
+"zasieg": 6.4,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1666,
+"?"
+],
+"droga": 55,
+"txt": {},
+"start": [
+"Grosse Scheidegg",
+[
+8.10182,
+46.65586
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1952,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q665185",
+"jez": 17,
+"wysw": 9955,
+"zdj": 32
+},
+{
+"hub": "h-meiringen",
+"i": 1,
+"n": "Rosenlaui – Grosse Scheidegg",
+"key": "Rosenlaui – Grosse Scheidegg",
+"ll": [
+8.10187,
+46.65588
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Rosenlaui",
+"Grosse Scheidegg"
+],
+"opis": "Trasa z Rosenlaui do Grosse Scheidegg, z widokiem na Wetterhorn. Po drodze zobaczysz wąwóz Rosenlaui.",
+"snap": 0,
+"szlak": true,
+"wys": 1952,
+"gora": 50,
+"kier": 0.67,
+"zasieg": 6.4,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1666,
+"?"
+],
+"droga": 55,
+"txt": {
+"widok": 1
+},
+"start": [
+"Broch",
+[
+8.14132,
+46.67803
+],
+"stop"
+],
+"km": 7.5,
+"up": 610,
+"max": 1954,
+"h": 2.7,
+"znak": 0.798,
+"asfalt": 0.277,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.95,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.43,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Rosenlaui Wasserfall"
+],
+"schr_po": [],
+"q": "Q665185",
+"jez": 17,
+"wysw": 9955,
+"zdj": 32
+},
+{
+"hub": "h-meiringen",
+"i": 3,
+"n": "Rosenlaui",
+"key": "Rosenlaui",
+"ll": [
+8.15337,
+46.68016
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Alpejska dolina z zabytkowym hotelem i wąwozem, pod ścianami Wellhornu i widokiem na lodowiec.",
+"snap": 13,
+"szlak": true,
+"wys": 1346,
+"gora": -154,
+"kier": 0.19,
+"zasieg": 2.9,
+"las500": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": [
+120,
+"Rosenlaui Wasserfall"
+],
+"schronisko": null,
+"kolejka": [
+5728,
+"?"
+],
+"droga": 4713,
+"txt": {
+"widok": 1
+},
+"start": [
+"Broch",
+[
+8.14132,
+46.67803
+],
+"stop"
+],
+"km": 2.8,
+"up": 96,
+"max": 1434,
+"h": 0.8,
+"znak": 0.988,
+"asfalt": 0.098,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.4,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Rosenlaui Wasserfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-meiringen",
+"i": 4,
+"n": "Grosse Scheidegg",
+"key": "Grosse Scheidegg",
+"ll": [
+8.10187,
+46.65588
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz u stóp Wetterhornu między Haslital a Grindelwaldem.",
+"snap": 0,
+"szlak": true,
+"wys": 1952,
+"gora": 50,
+"kier": 0.67,
+"zasieg": 6.4,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1666,
+"?"
+],
+"droga": 55,
+"txt": {},
+"start": [
+"Grosse Scheidegg",
+[
+8.10182,
+46.65586
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1952,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q665185",
+"jez": 17,
+"wysw": 9955,
+"zdj": 32
+},
+{
+"hub": "h-interlaken",
+"i": 0,
+"n": "Harder Kulm",
+"key": "Harder Kulm",
+"ll": [
+7.85614,
+46.69968
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście nad Interlaken z widokiem na Eiger, Mönch i Jungfrau oraz dwa jeziora. Na szczycie jest platforma widokowa.",
+"snap": 24,
+"szlak": true,
+"wys": 1363,
+"gora": 270,
+"kier": 0.81,
+"zasieg": 9.1,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3578,
+"Talstation Skilift Habkern Sattelegg"
+],
+"droga": 976,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Harder Kulm",
+[
+7.855,
+46.69823
+],
+"stop"
+],
+"km": 1.3,
+"up": 34,
+"max": 1346,
+"h": 0.3,
+"znak": 0.628,
+"asfalt": 0.372,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 25
+},
+{
+"hub": "h-interlaken",
+"i": 1,
+"n": "Niederhorn",
+"key": "Niederhorn",
+"ll": [
+7.77709,
+46.71171
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Balkon nad Jeziorem Thunerskim, można wjechać kolejką ze Beatenbergu. Spacer grzbietem ma dobre widoki na Alpy.",
+"snap": 53,
+"szlak": true,
+"wys": 1917,
+"gora": 299,
+"kier": 0.53,
+"zasieg": 8.4,
+"las500": {
+"las": 0.32,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+114,
+"?"
+],
+"droga": 1067,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+7.75473,
+46.69343
+],
+"park"
+],
+"km": 6.9,
+"up": 754,
+"max": 1929,
+"h": 3.4,
+"znak": 0.999,
+"asfalt": 0.097,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.929,
+"widocz": null,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.79,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q507577",
+"jez": 9,
+"wysw": 8415,
+"zdj": 40
+},
+{
+"hub": "h-interlaken",
+"i": 2,
+"n": "Brienzer Rothorn",
+"key": "Brienzer Rothorn",
+"ll": [
+8.04687,
+46.7871
+],
+"d": "średnia",
+"t": "wjazd lub 5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Jeziorem Brienz, na który jeździ pociąg parowy. Pieszo wejście zajmuje dużo czasu, ale widok jest wart wysiłku.",
+"snap": 2,
+"szlak": true,
+"wys": 2288,
+"gora": 292,
+"kier": 0.97,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+180,
+"Brienzer Rothorn"
+],
+"droga": 2138,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Brienzer Rothorn",
+[
+8.0394,
+46.78746
+],
+"stop"
+],
+"km": 1.4,
+"up": 64,
+"max": 2289,
+"h": 0.4,
+"znak": 0.945,
+"asfalt": 0.508,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15226",
+"jez": 22,
+"wysw": 19500,
+"zdj": 34
+},
+{
+"hub": "h-interlaken",
+"i": 4,
+"n": "Augstmatthorn",
+"key": "Augstmatthorn",
+"ll": [
+7.92863,
+46.74225
+],
+"d": "średnia",
+"t": "3.5–4.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście z szerokimi widokami na jeziora Thun i Brienz oraz Alpy Berneńskie.",
+"snap": 2,
+"szlak": true,
+"wys": 2101,
+"gora": 372,
+"kier": 0.94,
+"zasieg": 12.7,
+"las500": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5265,
+"Talstation Skilift Habkern Sattelegg"
+],
+"droga": 1583,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"Lombachalp",
+[
+7.90766,
+46.74436
+],
+"stop"
+],
+"km": 4.8,
+"up": 544,
+"max": 2102,
+"h": 2.4,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q760606",
+"jez": 9,
+"wysw": 8512,
+"zdj": 9
+},
+{
+"hub": "h-interlaken",
+"i": 5,
+"n": "Giessbachfälle",
+"key": "Giessbachfälle",
+"ll": [
+8.02382,
+46.73355
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kaskady spadające do jeziora Brienz.",
+"snap": 28,
+"szlak": true,
+"wys": 707,
+"gora": -78,
+"kier": 0.53,
+"zasieg": 4.1,
+"las500": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+312,
+"Brienzersee",
+9760.4
+],
+"wodospad": [
+0,
+"Giessbachfälle"
+],
+"schronisko": [
+118,
+"?"
+],
+"kolejka": [
+1716,
+"?"
+],
+"droga": 55,
+"txt": {
+"woda": 1
+},
+"start": [
+"Giessbach",
+[
+8.02634,
+46.73466
+],
+"park"
+],
+"km": 0.6,
+"up": 10,
+"max": 710,
+"h": 0.1,
+"znak": 0.265,
+"asfalt": 0.694,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.935,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Giessbachfall IX",
+"Giessbachfall V",
+"Giessbachfall VI",
+"Giessbachfall VII",
+"Giessbachfall VIII",
+"Giessbachfälle"
+],
+"schr_po": [
+"?"
+],
+"q": "Q680772",
+"jez": 10,
+"wysw": 7560,
+"zdj": 46
+},
+{
+"hub": "h-ch-soerenberg",
+"i": 2,
+"n": "Glaubenbielen – Haglere – Sörenberg",
+"key": "Glaubenbielen – Haglere – Sörenberg",
+"ll": [
+8.03493,
+46.82217
+],
+"d": "średnia",
+"t": "ok. 3:35 h",
+"ct": "g",
+"rt": [
+"Glaubenbielen",
+"Haglere"
+],
+"opis": "Przejście ok. 10 km z przełęczy Glaubenbielen, bagnami i halami, w dół do Sörenberg.",
+"snap": 40,
+"szlak": true,
+"wys": 1159,
+"gora": -83,
+"kier": 0.44,
+"zasieg": 2.9,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+170,
+"Talstation Skilift Schönisei-Rossweid"
+],
+"droga": 21,
+"txt": {},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 17
+},
+{
+"hub": "h-ch-soerenberg",
+"i": 3,
+"n": "Hirsegg – Schrattenfluh – Sörenberg",
+"key": "Hirsegg – Schrattenfluh – Sörenberg",
+"ll": [
+8.03493,
+46.82217
+],
+"d": "trudna",
+"t": "ok. 6:30 h",
+"ct": "g",
+"rt": [
+"Hirsegg",
+"Schrattenfluh"
+],
+"opis": "Długa trasa (ok. 18 km) po krasowych płytach Schrattenfluh (do 2058 m). Wymaga pewnego kroku.",
+"snap": 40,
+"szlak": true,
+"wys": 1159,
+"gora": -83,
+"kier": 0.44,
+"zasieg": 2.9,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+170,
+"Talstation Skilift Schönisei-Rossweid"
+],
+"droga": 21,
+"txt": {
+"trudne": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-soerenberg",
+"i": 5,
+"n": "Brienzer Rothorn",
+"key": "Brienzer Rothorn",
+"ll": [
+8.04687,
+46.7871
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt kantonu Lucerna, z widokiem na jezioro Brienz i Alpy Berneńskie.",
+"snap": 2,
+"szlak": true,
+"wys": 2288,
+"gora": 292,
+"kier": 0.97,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+180,
+"Brienzer Rothorn"
+],
+"droga": 2138,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Brienzer Rothorn",
+[
+8.0394,
+46.78746
+],
+"stop"
+],
+"km": 1.4,
+"up": 64,
+"max": 2289,
+"h": 0.4,
+"znak": 0.945,
+"asfalt": 0.508,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15226",
+"jez": 22,
+"wysw": 19500,
+"zdj": 34
+},
+{
+"hub": "h-ch-soerenberg",
+"i": 6,
+"n": "Eisee",
+"key": "Eisee",
+"ll": [
+8.0659,
+46.79128
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Małe jezioro przy górnej stacji kolejki na Brienzer Rothorn.",
+"snap": 169,
+"szlak": false,
+"wys": 1892,
+"gora": -16,
+"kier": 0.08,
+"zasieg": 1.6,
+"las500": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.8
+},
+"jezioro": [
+36,
+"Eisee",
+13.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+389,
+"Eisee"
+],
+"droga": 1875,
+"txt": {
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Brienzer Rothorn",
+[
+8.0394,
+46.78746
+],
+"stop"
+],
+"km": 5.1,
+"up": 390,
+"max": 2264,
+"h": 1.8,
+"znak": 0.842,
+"asfalt": 0.279,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.993,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.94
+},
+"wody_po": [
+"Eisee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ch-soerenberg",
+"i": 8,
+"n": "Glaubenbielen",
+"key": "Glaubenbielen",
+"ll": [
+8.09317,
+46.81881
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz na widokowej drodze między Sörenbergiem a Obwaldem.",
+"snap": 301,
+"szlak": false,
+"wys": 1616,
+"gora": 56,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+378,
+"Bergstation Skilift Alpoglerberg"
+],
+"droga": 0,
+"txt": {
+"widok": 1
+},
+"start": [
+"Glaubenbielen Parkplatz",
+[
+8.08592,
+46.81841
+],
+"stop"
+],
+"km": 0.9,
+"up": 57,
+"max": 1631,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.039,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.901,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.93
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q388702",
+"jez": 5,
+"wysw": 2810,
+"zdj": 8
+},
+{
+"hub": "h-ch-thun",
+"i": 5,
+"n": "Schwandegg",
+"key": "Schwandegg",
+"ll": [
+7.81494,
+46.86646
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pośrednia stacja kolejki na Niesen, z widokiem na jezioro Thun.",
+"snap": 28,
+"szlak": true,
+"wys": 799,
+"gora": -64,
+"kier": 0.14,
+"zasieg": 1.5,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6397,
+"Talstation Gondelbahn Marbachegg"
+],
+"droga": 476,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
