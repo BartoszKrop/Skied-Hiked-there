@@ -1,0 +1,230 @@
+{
+"region": "h-mala-fatra",
+"box": [
+49.10749,
+18.91085,
+49.330349999999996,
+19.21854
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-mala-fatra",
+"i": 0,
+"n": "Veľký Rozsutec",
+"key": "Veľký Rozsutec",
+"ll": [
+19.09854,
+49.23152
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Charakterystyczny szczyt Małej Fatry, z łańcuchami na ostatnim odcinku.",
+"snap": 15,
+"szlak": true,
+"wys": 1554,
+"gora": 311,
+"kier": 0.81,
+"zasieg": 13.2,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4112,
+"?"
+],
+"droga": 2231,
+"txt": {
+"lanc": 1
+},
+"start": [
+"Terchová, Vrátna, Štefanová",
+[
+19.0622,
+49.23294
+],
+"stop"
+],
+"km": 9.3,
+"up": 959,
+"max": 1589,
+"h": 4.4,
+"znak": 1.0,
+"asfalt": 0.099,
+"ubz_m": 74,
+"sac": null,
+"sac_znane": 0.752,
+"widocz": null,
+"przep45": 183,
+"przep_max": 45,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2298346",
+"jez": 12,
+"wysw": 20710,
+"zdj": 16
+},
+{
+"hub": "h-mala-fatra",
+"i": 1,
+"n": "Veľký Kriváň",
+"key": "Veľký Kriváň",
+"ll": [
+19.03085,
+49.18749
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Krywańskiej Małej Fatry (1709 m). Wejście z Vrátnej doliny jest dość strome, ale nagradza panoramą całego pasma. Wymaga kondycji i dobrej pogody.",
+"snap": 2,
+"szlak": true,
+"wys": 1674,
+"gora": 209,
+"kier": 0.86,
+"zasieg": 16.4,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+862,
+"Vrátna - Chleb (Snilovské sedlo)"
+],
+"droga": 2417,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+19.04306,
+49.20804
+],
+"park"
+],
+"km": 8.0,
+"up": 915,
+"max": 1675,
+"h": 4.1,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.629,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.36,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.64
+},
+"wody_po": [],
+"schr_po": [
+"Chata Vrátna"
+],
+"q": "Q1421203",
+"jez": 12,
+"wysw": 14497,
+"zdj": 46
+},
+{
+"hub": "h-mala-fatra",
+"i": 2,
+"n": "Jánošíkove diery",
+"key": "Jánošíkove diery",
+"ll": [
+19.07325,
+49.25035
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz w Małej Fatrze, z drabinami, kładkami i łańcuchami. Najlepszy latem, bo wiosną i po deszczu jest ślisko. Wejście może być zamknięte zimą.",
+"snap": 8,
+"szlak": true,
+"wys": 659,
+"gora": -99,
+"kier": 0.19,
+"zasieg": 1.8,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+58,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+3652,
+"?"
+],
+"droga": 781,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+19.0669,
+49.25669
+],
+"park"
+],
+"km": 1.8,
+"up": 83,
+"max": 656,
+"h": 0.6,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.96,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q3507656",
+"jez": 5,
+"wysw": 7426,
+"zdj": 52
+}
+]
+}
