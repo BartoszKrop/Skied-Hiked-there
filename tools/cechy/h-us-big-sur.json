@@ -1,0 +1,149 @@
+{
+"region": "h-us-big-sur",
+"box": [
+36.08535,
+-121.90134,
+36.33665,
+-121.54571
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-big-sur",
+"i": 0,
+"n": "Pfeiffer Falls",
+"key": "Pfeiffer Falls – Valley View",
+"ll": [
+-121.78134,
+36.25665
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "w",
+"rt": null,
+"opis": "Las sekwoi i krótki szlak widokowy. Szlak w Pfeiffer Big Sur.",
+"snap": 0,
+"szlak": false,
+"wys": 181,
+"gora": -105,
+"kier": 0.0,
+"zasieg": 0.9,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Pfeiffer Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 525,
+"txt": {
+"widok": 1,
+"las": 1
+},
+"start": [
+"?",
+[
+-121.7866,
+36.25109
+],
+"park"
+],
+"km": 2.8,
+"up": 151,
+"max": 193,
+"h": 0.9,
+"znak": 0.0,
+"asfalt": 0.288,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.94,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Pfeiffer Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-us-big-sur",
+"i": 1,
+"n": "Ewoldsen Trail",
+"key": "Ewoldsen Trail",
+"ll": [
+-121.66571,
+36.16535
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez kanion sekwoi i grzbiet z widokiem na wybrzeże Big Sur.",
+"snap": 5,
+"szlak": false,
+"wys": 230,
+"gora": -90,
+"kier": 0.14,
+"zasieg": 3.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 631,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Julia Pfeiffer Burns State Park",
+[
+-121.66857,
+36.16
+],
+"park"
+],
+"km": 2.3,
+"up": 150,
+"max": 227,
+"h": 0.9,
+"znak": 0.0,
+"asfalt": 0.024,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 25,
+"przep_max": 43,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+}
+]
+}
