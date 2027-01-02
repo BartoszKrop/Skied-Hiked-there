@@ -1,0 +1,224 @@
+{
+"region": "h-lackowa",
+"box": [
+49.34655,
+20.98248,
+49.652049999999996,
+21.50216
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-lackowa",
+"i": 0,
+"n": "Lackowa (997 m)",
+"key": "Lackowa (997 m)",
+"ll": [
+21.10248,
+49.42655
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Korony Gór Polski w Beskidzie Niskim, z widokiem na Beskidy i Słowację. Łagodny i cichy, z lasem bukowym.",
+"snap": 7,
+"szlak": true,
+"wys": 997,
+"gora": 161,
+"kier": 1.0,
+"zasieg": 16.4,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6680,
+"W1"
+],
+"droga": 1483,
+"txt": {
+"widok": 1,
+"las": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+21.06576,
+49.44023
+],
+"stop"
+],
+"km": 8.2,
+"up": 398,
+"max": 991,
+"h": 2.7,
+"znak": 0.991,
+"asfalt": 0.102,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11752559",
+"jez": 5,
+"wysw": 16417,
+"zdj": 0
+},
+{
+"hub": "h-lackowa",
+"i": 1,
+"n": "Magura Wątkowska – Wołowiec",
+"key": "Magura Wątkowska – Wołowiec",
+"ll": [
+21.3535,
+49.51722
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Magura Wątkowska"
+],
+"opis": "Szlak przez łagodne grzbiety Beskidu Niskiego, z drewnianymi cerkwiami po drodze. Spokojny, dla początkujących.",
+"snap": 17,
+"szlak": true,
+"wys": 495,
+"gora": -42,
+"kier": 0.08,
+"zasieg": 1.4,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8944,
+"?"
+],
+"droga": 17,
+"txt": {
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+21.33621,
+49.56246
+],
+"park"
+],
+"km": 9.2,
+"up": 324,
+"max": 824,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.163,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.53,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-lackowa",
+"i": 2,
+"n": "Magura Wątkowska",
+"key": "Magura Wątkowska",
+"ll": [
+21.38216,
+49.57205
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Zalesiony masyw w sercu Magurskiego Parku Narodowego, z cichymi szlakami i bukowymi lasami.",
+"snap": 12,
+"szlak": true,
+"wys": 822,
+"gora": 65,
+"kier": 0.64,
+"zasieg": 10.3,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10471,
+"?"
+],
+"droga": 2872,
+"txt": {
+"cisza": 1
+},
+"start": [
+"?",
+[
+21.33621,
+49.56246
+],
+"park"
+],
+"km": 9.2,
+"up": 324,
+"max": 824,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.163,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.53,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
