@@ -1,0 +1,159 @@
+{
+"region": "h-ch-bergun",
+"box": [
+46.50169,
+9.654490000000001,
+46.669419999999995,
+9.90611
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-bergun",
+"i": 0,
+"n": "Bahnerlebnisweg",
+"key": "Bahnerlebnisweg Preda – Bergün",
+"ll": [
+9.77449,
+46.58942
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": [],
+"opis": "Spacer po zboczu wzdłuż linii Albula, z widokami na wiadukty i pociągi.",
+"snap": 7,
+"szlak": true,
+"wys": 1780,
+"gora": -143,
+"kier": 0.28,
+"zasieg": 2.3,
+"las500": {
+"las": 0.71,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3677,
+"Pros da Darlux"
+],
+"droga": 65,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.7754,
+46.5894
+],
+"park"
+],
+"km": 0.3,
+"up": 0,
+"max": 1787,
+"h": 0.1,
+"znak": 0.849,
+"asfalt": 0.821,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.14,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7239594",
+"jez": 7,
+"wysw": 527,
+"zdj": 68
+},
+{
+"hub": "h-ch-bergun",
+"i": 3,
+"n": "Lai da Palpuogna",
+"key": "Lai da Palpuogna",
+"ll": [
+9.78611,
+46.58169
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro przy drodze na przełęcz Albula.",
+"snap": 34,
+"szlak": true,
+"wys": 1915,
+"gora": -137,
+"kier": 0.17,
+"zasieg": 2.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": [
+28,
+"Lai da Palpuogna",
+9.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4665,
+"Pros da Darlux"
+],
+"droga": 76,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+9.78173,
+46.58347
+],
+"park"
+],
+"km": 0.9,
+"up": 9,
+"max": 1926,
+"h": 0.2,
+"znak": 0.952,
+"asfalt": 0.048,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"Lai da Palpuogna"
+],
+"schr_po": [],
+"q": "Q675812",
+"jez": 7,
+"wysw": 5497,
+"zdj": 16
+}
+]
+}
