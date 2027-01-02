@@ -1,0 +1,313 @@
+{
+"region": "h-ca-sunshine",
+"box": [
+50.9394,
+-115.91434000000001,
+51.14282,
+-115.59065
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-banff",
+"i": 6,
+"n": "Healy Pass",
+"key": "Healy Pass",
+"ll": [
+-115.86516,
+51.09757
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wejście przez lasy i łąki alpejskie na przełęcz z widokiem na Sunshine Meadows, szczególnie piękne w czasie kwitnienia.",
+"snap": 0,
+"szlak": true,
+"wys": 2334,
+"gora": 25,
+"kier": 0.64,
+"zasieg": 5.6,
+"las500": {
+"las": 0.18,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5445,
+"Wawa Quad Chair Top Station"
+],
+"droga": 6924,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-115.76677,
+51.11521
+],
+"park"
+],
+"km": 18.4,
+"up": 631,
+"max": 2335,
+"h": 5.3,
+"znak": 0.173,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.033,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.82,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ca-sunshine",
+"i": 1,
+"n": "Rock Isle Lake",
+"key": "Rock Isle Lake",
+"ll": [
+-115.78353,
+51.06282
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeziorko wśród łąk Sunshine Meadows, ze skalistą wysepką.",
+"snap": 215,
+"szlak": false,
+"wys": 2252,
+"gora": -22,
+"kier": 0.25,
+"zasieg": 2.6,
+"las500": {
+"las": 0.2,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": [
+36,
+"Rock Isle Lake",
+8.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+924,
+"Strawberry Express Quad Top Station"
+],
+"droga": 5822,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 15.2,
+"up": 677,
+"max": 2321,
+"h": 4.6,
+"znak": 0.055,
+"asfalt": 0.052,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.784,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.44,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"Rock Isle Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": "Q22453252",
+"jez": 1,
+"wysw": 0,
+"zdj": 1
+},
+{
+"hub": "h-ca-sunshine",
+"i": 2,
+"n": "Grizzly Lake",
+"key": "Grizzly Lake",
+"ll": [
+-115.79434,
+51.05809
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro na łąkach Sunshine Meadows.",
+"snap": 84,
+"szlak": false,
+"wys": 2170,
+"gora": -33,
+"kier": 0.11,
+"zasieg": 1.6,
+"las500": {
+"las": 0.68,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+64,
+"Grizzly Lake",
+5.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1549,
+"Standish Express Quad Top Station"
+],
+"droga": 6500,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 18.4,
+"up": 803,
+"max": 2321,
+"h": 5.4,
+"znak": 0.065,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.723,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.44,
+"skala": 0.35,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"Grizzly Lake",
+"Rock Isle Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": "Q22649971",
+"jez": 0,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-ca-sunshine",
+"i": 3,
+"n": "Citadel Pass",
+"key": "Citadel Pass",
+"ll": [
+-115.71065,
+51.0194
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Trasa przez kwiatowe łąki i granicę parku na przełęcz pod szczytem Citadel Peak.",
+"snap": 4,
+"szlak": true,
+"wys": 2378,
+"gora": -32,
+"kier": 0.19,
+"zasieg": 2.4,
+"las500": {
+"las": 0.0,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6756,
+"Great Divide Express Quad Top Station"
+],
+"droga": 11143,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 30.0,
+"up": 1195,
+"max": 2406,
+"h": 8.6,
+"znak": 0.52,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.397,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.36,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [
+"?",
+"Citadel Lake",
+"Howard Douglas Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": null,
+"zdj": 0
+}
+]
+}
