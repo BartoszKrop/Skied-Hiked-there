@@ -7005,6 +7005,296 @@
 "t-bar": 1
 }
 },
+"r-bansko": {
+"n": "Bansko",
+"c": "BG",
+"osm": "Bansko",
+"odl_km": 1.5,
+"km": 75,
+"kolory": [
+0.113,
+0.498,
+0.276,
+0.113
+],
+"kolory_z": "openskimap",
+"gora": 2530,
+"dol": 993.2,
+"wyciagi": {
+"chair_lift": 8,
+"drag_lift": 3,
+"gondola": 2,
+"magic_carpet": 1,
+"platter": 1,
+"rope_tow": 4
+}
+},
+"r-borovets": {
+"n": "Borovets",
+"c": "BG",
+"osm": "Borovets",
+"odl_km": 2.5,
+"km": 58,
+"kolory": [
+0.467,
+0.205,
+0.267,
+0.061
+],
+"kolory_z": "openskimap",
+"gora": 2550,
+"dol": 1329.4,
+"wyciagi": {
+"chair_lift": 4,
+"drag_lift": 1,
+"gondola": 2,
+"magic_carpet": 1,
+"platter": 6
+}
+},
+"r-pamporovo": {
+"n": "Pamporovo",
+"c": "BG",
+"osm": "Pamporovo",
+"odl_km": 1.0,
+"km": 30,
+"kolory": [
+0.256,
+0.312,
+0.231,
+0.201
+],
+"kolory_z": "openskimap",
+"gora": 1926,
+"dol": 1454.3,
+"wyciagi": {
+"chair_lift": 6,
+"drag_lift": 2,
+"j-bar": 1,
+"magic_carpet": 2,
+"t-bar": 2
+}
+},
+"r-kopaonik": {
+"n": "Kopaonik",
+"c": "RS",
+"osm": "Kopaonik",
+"odl_km": 1.2,
+"km": 55,
+"kolory": [
+0.014,
+0.461,
+0.324,
+0.201
+],
+"kolory_z": "openskimap",
+"gora": 2017,
+"dol": 1349.2,
+"wyciagi": {
+"chair_lift": 10,
+"gondola": 1,
+"magic_carpet": 3,
+"platter": 8,
+"rope_tow": 3,
+"t-bar": 2
+}
+},
+"r-jahorina": {
+"n": "Jahorina",
+"c": "BA",
+"osm": "Jahorina olimpijski centar, Olympic Center Jahorina, Јахорина олимпијски центар",
+"odl_km": 0.4,
+"km": 52,
+"kolory": [
+0.009,
+0.493,
+0.42,
+0.078
+],
+"kolory_z": "openskimap",
+"gora": 1890,
+"dol": 1305.1,
+"wyciagi": {
+"chair_lift": 5,
+"drag_lift": 2,
+"gondola": 2,
+"magic_carpet": 7,
+"platter": 2,
+"t-bar": 4
+}
+},
+"r-bjelasnica": {
+"n": "Bjelašnica",
+"c": "BA",
+"osm": "OC Bjelašnica ZOI '84",
+"odl_km": 1.5,
+"km": 14,
+"kolory": [
+0.006,
+0.432,
+0.348,
+0.213
+],
+"kolory_z": "openskimap",
+"gora": 2067,
+"dol": 1269.6,
+"wyciagi": {
+"chair_lift": 3,
+"magic_carpet": 1,
+"t-bar": 5
+}
+},
+"r-kolasin": {
+"n": "Kolašin 1450 / 1600",
+"c": "ME",
+"osm": "Kolašin 1600",
+"odl_km": 2.2,
+"km": 45,
+"kolory": [
+0.0,
+0.26,
+0.613,
+0.127
+],
+"kolory_z": "openskimap",
+"gora": 2072,
+"dol": 1501.5,
+"wyciagi": {
+"chair_lift": 2
+}
+},
+"r-popova-sapka": {
+"n": "Popova Šapka",
+"c": "MK",
+"osm": "Скијачки центар Попова шапка",
+"odl_km": 1.8,
+"km": 18,
+"kolory": [
+0.157,
+0.172,
+0.455,
+0.217
+],
+"kolory_z": "openskimap",
+"gora": 2380,
+"dol": 1664.3,
+"wyciagi": {
+"chair_lift": 3,
+"drag_lift": 4,
+"t-bar": 1
+}
+},
+"r-mavrovo": {
+"n": "Mavrovo",
+"c": "MK",
+"osm": "Mavrovo",
+"odl_km": 1.4,
+"km": 16,
+"kolory": [
+0.05,
+0.193,
+0.414,
+0.343
+],
+"kolory_z": "openskimap",
+"gora": 1878,
+"dol": 1268.2,
+"wyciagi": {
+"chair_lift": 3,
+"platter": 11
+}
+},
+"r-brezovica": {
+"n": "Brezovica",
+"c": "XK",
+"osm": "Ski Center Brezovica",
+"odl_km": 4.5,
+"km": 16,
+"kolory": [
+0.0,
+0.306,
+0.306,
+0.389
+],
+"kolory_z": "openskimap",
+"gora": 2500,
+"dol": 1699.9,
+"wyciagi": {
+"chair_lift": 5,
+"drag_lift": 2,
+"funicular": 1
+}
+},
+"r-parnassos": {
+"n": "Parnassos",
+"c": "GR",
+"osm": "Χιονοδρομικό Κέντρο Παρνασσού, Parnassos Ski Centre",
+"odl_km": 0.8,
+"km": 36,
+"kolory": [
+0.0,
+0.537,
+0.463,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 2260,
+"dol": 1586,
+"wyciagi": {
+"chair_lift": 5,
+"gondola": 1,
+"magic_carpet": 1,
+"mixed_lift": 1,
+"platter": 7,
+"rope_tow": 4,
+"t-bar": 1
+}
+},
+"r-kalavryta": {
+"n": "Kalavryta",
+"c": "GR",
+"osm": "Χιονοδρομικό Κέντρο Καλαβρύτων, Kalavrita Ski Resort",
+"odl_km": 1.5,
+"km": 20,
+"kolory": [
+0.0,
+0.297,
+0.161,
+0.542
+],
+"kolory_z": "openskimap",
+"gora": 2340,
+"dol": 1700,
+"wyciagi": {
+"chair_lift": 1,
+"gondola": 1,
+"platter": 2,
+"rope_tow": 2,
+"t-bar": 1
+}
+},
+"r-kaimaktsalan": {
+"n": "Kaimaktsalan",
+"c": "GR",
+"osm": "Καϊμακτσαλάν",
+"odl_km": 2.0,
+"km": 16,
+"kolory": [
+0.0,
+0.489,
+0.511,
+0.0
+],
+"kolory_z": "openskimap",
+"gora": 2480,
+"dol": 2018.8,
+"wyciagi": {
+"chair_lift": 1,
+"platter": 2,
+"rope_tow": 2,
+"t-bar": 1
+}
+},
 "r-krvavec": {
 "n": "Krvavec",
 "c": "SI",
