@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Twarde dane ośrodków narciarskich z OpenSkiMap (ODbL) → tools/narty/pomiary.json. Uruchamia GitHub Actions (narty.yml).
-Wszystkie ośrodki z listy krajów naraz; ośrodek łączony z obszarem OpenSkiMap po odległości i długości tras. Brak dopasowania = brak wpisu."""
+Wszystkie ośrodki z listy krajów w jednym przebiegu; ośrodek łączony z obszarem OpenSkiMap po odległości i długości tras. Brak dopasowania = brak wpisu."""
 import json, math, sys, urllib.request
 sys.path.insert(0, "tools")
 from data import load

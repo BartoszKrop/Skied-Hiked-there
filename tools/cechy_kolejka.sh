@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.."
 zapisz() {
   git add tools/cechy
-  git diff --cached --quiet || { git commit -qm "Karty cech: $1"; git pull --rebase --autostash -q; git push -q; }
+  git diff --cached --quiet || { git commit -qm "Karty cech: $1"; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep $((i * 7)); done; }
 }
 lista=$(python3 - "$1" <<'PY'
 import glob, json, os, sys

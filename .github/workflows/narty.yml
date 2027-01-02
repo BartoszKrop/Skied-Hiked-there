@@ -20,4 +20,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/narty/pomiary.json
-          git diff --cached --quiet || { git commit -qm "Narty: dane ośrodków z OpenSkiMap"; git pull --rebase --autostash -q; git push -q; }
+          git diff --cached --quiet || { git commit -qm "Narty: dane ośrodków z OpenSkiMap"; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep $((i * 7)); done; }
