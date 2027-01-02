@@ -1,0 +1,81 @@
+{
+"region": "h-at-wachau",
+"box": [
+48.31539,
+15.400310000000001,
+48.47539,
+15.64031
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-wachau",
+"i": 1,
+"n": "Dürnstein",
+"key": "Dürnstein",
+"ll": [
+15.52031,
+48.39539
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Miasteczko w Wachau z ruinami zamku nad Dunajem.",
+"snap": 56,
+"szlak": true,
+"wys": 215,
+"gora": -27,
+"kier": 0.31,
+"zasieg": 2.3,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": [
+538,
+"?",
+76.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 62,
+"txt": {},
+"start": [
+"?",
+[
+15.52025,
+48.39481
+],
+"park"
+],
+"km": 0.3,
+"up": 16,
+"max": 229,
+"h": 0.1,
+"znak": 0.568,
+"asfalt": 0.493,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.974,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q188358",
+"jez": 11,
+"wysw": 30852,
+"zdj": 249
+}
+]
+}

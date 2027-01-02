@@ -1,0 +1,401 @@
+{
+"region": "h-film-solden",
+"box": [
+46.86224,
+10.84763,
+47.02224,
+11.087629999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-film-solden",
+"i": 0,
+"n": "Ice Q",
+"key": "Gaislachkogl – Ice Q",
+"ll": [
+10.96763,
+46.94224
+],
+"d": "łatwa",
+"t": "wjazd",
+"ct": "g",
+"rt": null,
+"opis": "Wjazd kolejką na Gaislachkogl do budynku z restauracją. W Spectre to klinika w Alpach.",
+"snap": 13,
+"szlak": true,
+"wys": 3038,
+"gora": 264,
+"kier": 0.94,
+"zasieg": 11.7,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.14,
+"trawa": 0.0
+},
+"jezioro": [
+584,
+"Gaislacher See",
+5.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+42,
+"?"
+],
+"droga": 1646,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Sölden Gaislachalm",
+[
+10.99787,
+46.9342
+],
+"stop"
+],
+"km": 9.4,
+"up": 1073,
+"max": 3043,
+"h": 4.8,
+"znak": 0.992,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.977,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.04,
+"skala": 0.53,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [
+"?",
+"Gaislacher See"
+],
+"schr_po": [
+"Gaislachalm"
+],
+"q": null,
+"zdj": 26
+},
+{
+"hub": "h-at-pitztal",
+"i": 0,
+"n": "Rifflsee",
+"key": "Rifflsee",
+"ll": [
+10.84827,
+46.96547
+],
+"d": "łatwa",
+"t": "1 h",
+"ct": "g",
+"rt": null,
+"opis": "Największe jezioro w Alpach Ötztalskich, na ok. 2230 m, z wygodnym dojazdem kolejką. Krótkie spacery dookoła.",
+"snap": 157,
+"szlak": false,
+"wys": 2232,
+"gora": -85,
+"kier": 0.39,
+"zasieg": 2.7,
+"las500": {
+"las": 0.05,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": [
+145,
+"Rifflsee",
+50.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+313,
+"Hirschtallift"
+],
+"droga": 1587,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"kolej": 1,
+"petla": 1
+},
+"start": [
+"Mittelberg Gletscherbahn",
+[
+10.87136,
+46.95868
+],
+"stop"
+],
+"km": 6.9,
+"up": 510,
+"max": 2238,
+"h": 2.8,
+"znak": 0.148,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.902,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.26,
+"skala": 0.14,
+"lod": 0.02,
+"trawa": 0.57
+},
+"wody_po": [
+"?",
+"Rifflsee"
+],
+"schr_po": [],
+"q": "Q872003",
+"jez": 4,
+"wysw": 16616,
+"zdj": 12
+},
+{
+"hub": "h-at-pitztal",
+"i": 1,
+"n": "Riffelseehütte (2293 m)",
+"key": "Riffelseehütte (2293 m)",
+"ll": [
+10.85749,
+46.96123
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko DAV nad Rifflsee, cel dla spacerowiczów i baza dla wypraw w wyższe partie.",
+"snap": 18,
+"szlak": true,
+"wys": 2293,
+"gora": 184,
+"kier": 0.72,
+"zasieg": 3.9,
+"las500": {
+"las": 0.17,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": [
+372,
+"Rifflsee",
+50.4
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Riffelseehütte"
+],
+"kolejka": [
+347,
+"Muttenkopf"
+],
+"droga": 996,
+"txt": {
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"Mittelberg Gletscherbahn",
+[
+10.87136,
+46.95868
+],
+"stop"
+],
+"km": 6.7,
+"up": 559,
+"max": 2286,
+"h": 2.9,
+"znak": 0.123,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.899,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.27,
+"skala": 0.13,
+"lod": 0.02,
+"trawa": 0.56
+},
+"wody_po": [
+"?",
+"Rifflsee"
+],
+"schr_po": [
+"Riffelseehütte"
+],
+"q": "Q15059357",
+"jez": 1,
+"wysw": 984,
+"zdj": 5
+},
+{
+"hub": "h-at-pitztal",
+"i": 2,
+"n": "Braunschweiger Hütte",
+"key": "Braunschweiger Hütte",
+"ll": [
+10.90915,
+46.93525
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Popularne schronisko z tarasem i widokiem na Alpy Ötztalskie, w wysokogórskim terenie pod Wildspitze.",
+"snap": 17,
+"szlak": true,
+"wys": 2758,
+"gora": 87,
+"kier": 0.28,
+"zasieg": 2.9,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.46,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+4,
+"Braunschweiger Hütte"
+],
+"kolejka": [
+40,
+"?"
+],
+"droga": 1555,
+"txt": {
+"widok": 1,
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+10.92641,
+46.94344
+],
+"park"
+],
+"km": 4.4,
+"up": 448,
+"max": 2992,
+"h": 1.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.731,
+"widocz": 2,
+"przep45": 67,
+"przep_max": 46,
+"las": {
+"las": 0.0,
+"skala": 0.86,
+"lod": 0.58,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [
+"Braunschweiger Hütte"
+],
+"q": "Q901903",
+"jez": 2,
+"wysw": 3506,
+"zdj": 14
+},
+{
+"hub": "h-at-pitztal",
+"i": 4,
+"n": "Wildspitze (3768 m)",
+"key": "Wildspitze (3768 m)",
+"ll": [
+10.86728,
+46.88524
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Tyrolu i drugi w Austrii. Wysokogórska wyprawa przez lodowiec, tylko z doświadczeniem lub przewodnikiem.",
+"snap": 4,
+"szlak": false,
+"wys": 3768,
+"gora": 348,
+"kier": 0.92,
+"zasieg": 14.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.72,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2107,
+"Bergstation Materialseilbahn Breslauer Hütte"
+],
+"droga": 4449,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Tunnelbahn Gletscherexpress Bergstation",
+[
+10.8796,
+46.92699
+],
+"stop"
+],
+"km": 17.7,
+"up": 1404,
+"max": 3751,
+"h": 6.6,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 6,
+"sac_znane": 0.949,
+"widocz": 6,
+"przep45": 55,
+"przep_max": 32,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.96,
+"trawa": 0.0
+},
+"wody_po": [
+"Beschneiungsspeicher"
+],
+"schr_po": [],
+"q": "Q679277",
+"jez": 37,
+"wysw": 51472,
+"zdj": 4
+}
+]
+}

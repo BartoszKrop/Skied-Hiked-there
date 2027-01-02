@@ -1,0 +1,471 @@
+{
+"region": "h-at-ausseerland",
+"box": [
+47.561930000000004,
+13.666690000000001,
+47.72377,
+14.04778
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-ausseerland",
+"i": 0,
+"n": "Toplitzsee",
+"key": "Toplitzsee",
+"ll": [
+13.92778,
+47.64377
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Spacer przez las do jeziora z ciemną wodą i stromymi brzegami. Jezioro znane z historii II wojny światowej.",
+"snap": 259,
+"szlak": false,
+"wys": 718,
+"gora": -204,
+"kier": 0.14,
+"zasieg": 1.6,
+"las500": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+140,
+"Toplitzsee",
+173.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3472,
+"?"
+],
+"droga": 1401,
+"txt": {
+"las": 1,
+"woda": 1,
+"rodzina": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+13.90682,
+47.64124
+],
+"park"
+],
+"km": 3.6,
+"up": 18,
+"max": 749,
+"h": 0.8,
+"znak": 0.554,
+"asfalt": 0.141,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.87,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"Toplitzsee"
+],
+"schr_po": [],
+"q": "Q605796",
+"jez": 23,
+"wysw": 46758,
+"zdj": 0
+},
+{
+"hub": "h-at-ausseerland",
+"i": 2,
+"n": "Altausseer See",
+"key": "Altausseer See",
+"ll": [
+13.78669,
+47.64193
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro z łatwą ścieżką dookoła.",
+"snap": 380,
+"szlak": false,
+"wys": 711,
+"gora": -55,
+"kier": 0.42,
+"zasieg": 3.4,
+"las500": {
+"las": 0.08,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+371,
+"Altausseer See",
+396.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1708,
+"?"
+],
+"droga": 937,
+"txt": {
+"woda": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+13.77079,
+47.6415
+],
+"park"
+],
+"km": 2.3,
+"up": 0,
+"max": 723,
+"h": 0.5,
+"znak": 1.0,
+"asfalt": 0.188,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.71,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"Altausseer See"
+],
+"schr_po": [],
+"q": "Q434688",
+"jez": 8,
+"wysw": 25448,
+"zdj": 4
+},
+{
+"hub": "h-at-filzmoos",
+"i": 0,
+"n": "Rötelstein (2247 m)",
+"key": "Rötelstein (2247 m)",
+"ll": [
+13.84739,
+47.59319
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt zwany też Rettenstein, nad Filzmoos, z widokiem na Dachstein i Gosaukamm.",
+"snap": 2,
+"szlak": true,
+"wys": 2247,
+"gora": 306,
+"kier": 0.94,
+"zasieg": 12.4,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2437,
+"?"
+],
+"droga": 1029,
+"txt": {
+"widok": 1
+},
+"start": [
+"Straßen Radling",
+[
+13.82832,
+47.59226
+],
+"stop"
+],
+"km": 8.2,
+"up": 759,
+"max": 1611,
+"h": 3.7,
+"znak": 0.76,
+"asfalt": 0.237,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.786,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q21865236",
+"jez": 1,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-at-totes-gebirge",
+"i": 2,
+"n": "Schermberg (2396 m)",
+"key": "Schermberg (2396 m)",
+"ll": [
+14.03521,
+47.71537
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z 1400-metrową ścianą północną, drugą co do wielkości w Alpach Wschodnich po ścianie Watzmanna.",
+"snap": 6,
+"szlak": true,
+"wys": 2396,
+"gora": 452,
+"kier": 0.83,
+"zasieg": 12.4,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.05,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+12577,
+"?"
+],
+"droga": 12413,
+"txt": {},
+"start": [
+"GH Veit Toplitzsee",
+[
+13.90647,
+47.64101
+],
+"stop"
+],
+"km": 33.3,
+"up": 2105,
+"max": 2387,
+"h": 11.6,
+"znak": 1.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 321,
+"przep_max": 42,
+"las": {
+"las": 0.27,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [
+"Elmsee",
+"Hinterer Lahngangsee",
+"Vorderer Lahngangsee"
+],
+"schr_po": [
+"Pühringerhütte"
+],
+"q": "Q2233723",
+"jez": 5,
+"wysw": 1339,
+"zdj": 2
+},
+{
+"hub": "h-at-totes-gebirge",
+"i": 4,
+"n": "Wildensee",
+"key": "Wildensee",
+"ll": [
+13.85129,
+47.71286
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro w górach po styryjskiej stronie Totes Gebirge, wśród skalnych ścian.",
+"snap": 117,
+"szlak": false,
+"wys": 1535,
+"gora": -144,
+"kier": 0.0,
+"zasieg": 0.5,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": [
+105,
+"Wildensee",
+10.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2598,
+"?"
+],
+"droga": 7494,
+"txt": {
+"woda": 1
+},
+"start": [
+"Parkplatz Loseralm",
+[
+13.78597,
+47.66079
+],
+"park"
+],
+"km": 20.1,
+"up": 706,
+"max": 1622,
+"h": 5.6,
+"znak": 1.0,
+"asfalt": 0.042,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.444,
+"widocz": 2,
+"przep45": 321,
+"przep_max": 47,
+"las": {
+"las": 0.27,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.72
+},
+"wody_po": [
+"Augstsee",
+"Wildensee"
+],
+"schr_po": [
+"Wildenseehütte"
+],
+"q": "Q389566",
+"jez": 7,
+"wysw": 2502,
+"zdj": 1
+},
+{
+"hub": "h-at-totes-gebirge",
+"i": 5,
+"n": "Steirersee",
+"key": "Steirersee",
+"ll": [
+14.03166,
+47.59877
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro w Totes Gebirge, cel wycieczki z dłuższym dojściem.",
+"snap": 78,
+"szlak": false,
+"wys": 1445,
+"gora": -110,
+"kier": 0.0,
+"zasieg": 0.8,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+38,
+"Steirersee",
+19.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2049,
+"?"
+],
+"droga": 1837,
+"txt": {
+"woda": 1
+},
+"start": [
+"Tauplitzalm Hollhaus",
+[
+13.98583,
+47.59342
+],
+"stop"
+],
+"km": 8.0,
+"up": 275,
+"max": 1653,
+"h": 2.2,
+"znak": 0.989,
+"asfalt": 0.081,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.558,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.16,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [
+"Steirersee",
+"Tauplitzsee"
+],
+"schr_po": [
+"Grazer Hütte",
+"Hollhaus (Theodor-Karl-)"
+],
+"q": "Q16294823",
+"jez": 2,
+"wysw": 2257,
+"zdj": 3
+}
+]
+}

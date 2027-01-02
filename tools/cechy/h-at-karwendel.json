@@ -1,0 +1,1168 @@
+{
+"region": "h-at-karwendel",
+"box": [
+47.29354,
+11.37893,
+47.49841,
+11.82409
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-innsbruck",
+"i": 5,
+"n": "Goetheweg do Pfeishütte (Hafelekar)",
+"key": "Goetheweg do Pfeishütte (Hafelekar)",
+"ll": [
+11.42556,
+47.33
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Hafelekar",
+"Pfeishütte"
+],
+"opis": "Klasyczny wysokogórski szlak Nordkette z Hafelekar do Pfeishütte i przez Arzler Scharte na Hungerburg. Długi dzień, dobra kondycja obowiązkowa.",
+"snap": 14,
+"szlak": true,
+"wys": 1921,
+"gora": -108,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.22,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Pfeishütte"
+],
+"kolejka": [
+3744,
+"Hafelekar"
+],
+"droga": 4149,
+"txt": {},
+"start": [
+"?",
+[
+11.45824,
+47.29922
+],
+"park"
+],
+"km": 22.4,
+"up": 1782,
+"max": 2274,
+"h": 8.0,
+"znak": 0.942,
+"asfalt": 0.001,
+"ubz_m": 1234,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 531,
+"przep_max": 45,
+"las": {
+"las": 0.49,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.43
+},
+"wody_po": [],
+"schr_po": [
+"Notraum",
+"Pfeishütte"
+],
+"q": "Q1516644",
+"jez": 1,
+"wysw": 1273,
+"zdj": 17
+},
+{
+"hub": "h-innsbruck",
+"i": 9,
+"n": "Hafelekar",
+"key": "Hafelekar",
+"ll": [
+11.39331,
+47.31674
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy na grani Nordkette, wysoko nad Innsbruckiem.",
+"snap": 336,
+"szlak": false,
+"wys": 2103,
+"gora": 53,
+"kier": 0.19,
+"zasieg": 2.0,
+"las500": {
+"las": 0.03,
+"skala": 0.46,
+"lod": 0.03,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+905,
+"Hafelekar"
+],
+"droga": 5222,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+11.45824,
+47.29922
+],
+"park"
+],
+"km": 21.2,
+"up": 1534,
+"max": 2242,
+"h": 8.2,
+"znak": 0.945,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.62,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-innsbruck",
+"i": 10,
+"n": "Gleirschjöchl",
+"key": "Gleirschjöchl",
+"ll": [
+11.39552,
+47.3134
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz w paśmie Nordkette w Karwendelu.",
+"snap": 0,
+"szlak": true,
+"wys": 2207,
+"gora": 195,
+"kier": 0.64,
+"zasieg": 9.4,
+"las500": {
+"las": 0.06,
+"skala": 0.22,
+"lod": 0.05,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+916,
+"Hafelekar"
+],
+"droga": 4940,
+"txt": {},
+"start": [
+"?",
+[
+11.45824,
+47.29922
+],
+"park"
+],
+"km": 20.8,
+"up": 1496,
+"max": 2206,
+"h": 8.0,
+"znak": 0.944,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-innsbruck",
+"i": 12,
+"n": "Goetheweg",
+"key": "Goetheweg",
+"ll": [
+11.4114,
+47.32216
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Panoramiczna ścieżka przy Patscherkofel, nazwana na cześć Goethego.",
+"snap": 1,
+"szlak": true,
+"wys": 2187,
+"gora": 76,
+"kier": 0.22,
+"zasieg": 4.1,
+"las500": {
+"las": 0.0,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2383,
+"Hafelekar"
+],
+"droga": 4301,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.45824,
+47.29922
+],
+"park"
+],
+"km": 15.2,
+"up": 1400,
+"max": 2185,
+"h": 6.8,
+"znak": 0.95,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.61,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.34
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 76
+},
+{
+"hub": "h-innsbruck",
+"i": 17,
+"n": "Pfeishütte",
+"key": "Pfeishütte",
+"ll": [
+11.42556,
+47.33
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko w głębi Karwendelu, za granią Nordkette.",
+"snap": 14,
+"szlak": true,
+"wys": 1921,
+"gora": -108,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.22,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Pfeishütte"
+],
+"kolejka": [
+3744,
+"Hafelekar"
+],
+"droga": 4149,
+"txt": {
+"gran": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.45824,
+47.29922
+],
+"park"
+],
+"km": 14.9,
+"up": 1497,
+"max": 2135,
+"h": 6.5,
+"znak": 0.905,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 341,
+"przep_max": 48,
+"las": {
+"las": 0.68,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Notraum",
+"Pfeishütte"
+],
+"q": "Q1516644",
+"jez": 1,
+"wysw": 1273,
+"zdj": 17
+},
+{
+"hub": "h-achensee",
+"i": 0,
+"n": "Seekarspitze",
+"key": "Seekarspitze",
+"ll": [
+11.68239,
+47.47955
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Wejście nad Achensee, największe jezioro Tyrolu, z widokiem na Karwendel. Trasa jest średnio trudna.",
+"snap": 2,
+"szlak": true,
+"wys": 2049,
+"gora": 360,
+"kier": 0.97,
+"zasieg": 12.8,
+"las500": {
+"las": 0.35,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4816,
+"Karwendel-Bergbahn"
+],
+"droga": 2210,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+11.65808,
+47.45318
+],
+"park"
+],
+"km": 11.0,
+"up": 1353,
+"max": 2077,
+"h": 5.4,
+"znak": 0.987,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 319,
+"przep_max": 51,
+"las": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2265074",
+"jez": 6,
+"wysw": 2661,
+"zdj": 0
+},
+{
+"hub": "h-achensee",
+"i": 1,
+"n": "Gaisalm i Pertisau",
+"key": "Gaisalm i Pertisau",
+"ll": [
+11.69901,
+47.44007
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": [
+"Gaisalm"
+],
+"opis": "Wędrówka przez las nad jeziorem do schroniska Gaisalm. Dobra dla rodzin.",
+"snap": 310,
+"szlak": false,
+"wys": 943,
+"gora": -39,
+"kier": 0.56,
+"zasieg": 4.1,
+"las500": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": [
+358,
+"Achensee",
+2258.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+367,
+"Karwendel-Bergbahn"
+],
+"droga": 111,
+"txt": {
+"las": 1,
+"woda": 1,
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+11.70057,
+47.44309
+],
+"park"
+],
+"km": 8.6,
+"up": 69,
+"max": 967,
+"h": 2.0,
+"znak": 0.964,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.83,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 51
+},
+{
+"hub": "h-achensee",
+"i": 2,
+"n": "Gaisalm",
+"key": "Gaisalm",
+"ll": [
+11.70193,
+47.47672
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko nad brzegiem Achensee, dojść można pieszo wzdłuż jeziora.",
+"snap": 15,
+"szlak": true,
+"wys": 937,
+"gora": -184,
+"kier": 0.31,
+"zasieg": 2.1,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+46,
+"Achensee",
+2258.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4191,
+"?"
+],
+"droga": 748,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+11.70057,
+47.44309
+],
+"park"
+],
+"km": 8.6,
+"up": 67,
+"max": 967,
+"h": 2.0,
+"znak": 0.964,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.83,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": "Q100261614",
+"jez": 1,
+"wysw": 525,
+"zdj": 18
+},
+{
+"hub": "h-achensee",
+"i": 4,
+"n": "Bärenkopf",
+"key": "Bärenkopf",
+"ll": [
+11.71227,
+47.41479
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt nad Achensee.",
+"snap": 2,
+"szlak": true,
+"wys": 1986,
+"gora": 390,
+"kier": 0.83,
+"zasieg": 11.0,
+"las500": {
+"las": 0.83,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1419,
+"?"
+],
+"droga": 1615,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.71858,
+47.42981
+],
+"park"
+],
+"km": 11.2,
+"up": 1054,
+"max": 1987,
+"h": 5.1,
+"znak": 0.981,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.862,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"Achensee"
+],
+"schr_po": [],
+"q": "Q15108495",
+"jez": 9,
+"wysw": 2518,
+"zdj": 5
+},
+{
+"hub": "h-achensee",
+"i": 5,
+"n": "Rofanspitze",
+"key": "Rofanspitze",
+"ll": [
+11.79319,
+47.45765
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w paśmie Rofan, dostępny od kolejki z Maurach.",
+"snap": 8,
+"szlak": true,
+"wys": 2253,
+"gora": 281,
+"kier": 0.92,
+"zasieg": 15.8,
+"las500": {
+"las": 0.06,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": [
+525,
+"Grubersee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+876,
+"Bergstation Marchalm"
+],
+"droga": 4232,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+11.75215,
+47.42509
+],
+"park"
+],
+"km": 13.7,
+"up": 1314,
+"max": 2252,
+"h": 6.2,
+"znak": 0.929,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.41,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [
+"Grubersee"
+],
+"schr_po": [],
+"q": "Q1511941",
+"jez": 7,
+"wysw": 4130,
+"zdj": 4
+},
+{
+"hub": "h-at-karwendel",
+"i": 0,
+"n": "Grosser Ahornboden",
+"key": "Grosser Ahornboden",
+"ll": [
+11.57373,
+47.41374
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Łąka z tysiącletnimi klonami pod ścianami Karwendlu, szczególnie piękna jesienią.",
+"snap": 130,
+"szlak": false,
+"wys": 1153,
+"gora": -200,
+"kier": 0.25,
+"zasieg": 2.1,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1902,
+"?"
+],
+"droga": 143,
+"txt": {},
+"start": [
+"?",
+[
+11.56716,
+47.40374
+],
+"park"
+],
+"km": 2.6,
+"up": 34,
+"max": 1192,
+"h": 0.6,
+"znak": 0.0,
+"asfalt": 0.233,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 10,
+"las": {
+"las": 0.1,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q402493",
+"jez": 6,
+"wysw": 9769,
+"zdj": 11
+},
+{
+"hub": "h-at-karwendel",
+"i": 1,
+"n": "Eng Alm",
+"key": "Eng Alm",
+"ll": [
+11.5838,
+47.39482
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wśród pastwisk do dawnej wsi pasterskiej, w sercu Karwendel. Słynna jesienią z klonów.",
+"snap": 128,
+"szlak": false,
+"wys": 1644,
+"gora": -121,
+"kier": 0.17,
+"zasieg": 1.6,
+"las500": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1192,
+"?"
+],
+"droga": 1475,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 5.7,
+"up": 455,
+"max": 1662,
+"h": 2.4,
+"znak": 0.96,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 285,
+"przep_max": 48,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [],
+"schr_po": [
+"Binsalm"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-at-karwendel",
+"i": 2,
+"n": "Falkenhütte",
+"key": "Falkenhütte",
+"ll": [
+11.49893,
+47.39961
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod ścianami Lalidererwände.",
+"snap": 23,
+"szlak": true,
+"wys": 1849,
+"gora": 77,
+"kier": 0.42,
+"zasieg": 3.7,
+"las500": {
+"las": 0.11,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+5,
+"Falkenhütte"
+],
+"kolejka": [
+6771,
+"?"
+],
+"droga": 5088,
+"txt": {
+"schron": 1
+},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 13.6,
+"up": 871,
+"max": 1845,
+"h": 4.7,
+"znak": 0.983,
+"asfalt": 0.141,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.16,
+"skala": 0.03,
+"lod": 0.01,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [
+"Falkenhütte"
+],
+"q": "Q1394246",
+"jez": 2,
+"wysw": 2632,
+"zdj": 10
+},
+{
+"hub": "h-at-karwendel",
+"i": 3,
+"n": "Wolfsklamm",
+"key": "Wolfsklamm",
+"ll": [
+11.70409,
+47.37354
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz rzeki w Karwendlu koło Stans, z pomostami nad wodą i wodospadami.",
+"snap": 15,
+"szlak": true,
+"wys": 656,
+"gora": -164,
+"kier": 0.11,
+"zasieg": 0.9,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+666,
+"?"
+],
+"droga": 459,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+11.7145,
+47.37084
+],
+"park"
+],
+"km": 2.1,
+"up": 94,
+"max": 664,
+"h": 0.7,
+"znak": 0.995,
+"asfalt": 0.387,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2592375",
+"jez": 1,
+"wysw": 1471,
+"zdj": 17
+},
+{
+"hub": "h-at-karwendel",
+"i": 4,
+"n": "Gamsjoch",
+"key": "Gamsjoch",
+"ll": [
+11.54878,
+47.41841
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w Karwendlu z wymagającą wędrówką i szerokimi widokami.",
+"snap": 251,
+"szlak": false,
+"wys": 2448,
+"gora": 456,
+"kier": 0.97,
+"zasieg": 12.1,
+"las500": {
+"las": 0.0,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3055,
+"?"
+],
+"droga": 1988,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Alpengasthof Eng",
+[
+11.56705,
+47.40249
+],
+"stop"
+],
+"km": 9.2,
+"up": 1241,
+"max": 2445,
+"h": 5.3,
+"znak": 0.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 378,
+"przep_max": 50,
+"las": {
+"las": 0.04,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.79
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q874608",
+"jez": 8,
+"wysw": 929,
+"zdj": 1
+},
+{
+"hub": "h-at-schwaz-tuxer",
+"i": 0,
+"n": "Kellerjoch",
+"key": "Kellerjoch",
+"ll": [
+11.71804,
+47.33021
+],
+"d": "średnia",
+"t": "3–3,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 7 km i 590 m przewyższenia na panoramiczny szczyt w Tuxer Alpen.",
+"snap": 170,
+"szlak": false,
+"wys": 1082,
+"gora": 46,
+"kier": 0.64,
+"zasieg": 7.8,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+781,
+"Arzberg"
+],
+"droga": 327,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Parkplatz Grafenast",
+[
+11.72117,
+47.3226
+],
+"park"
+],
+"km": 3.9,
+"up": 199,
+"max": 1373,
+"h": 1.2,
+"znak": 0.859,
+"asfalt": 0.141,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
