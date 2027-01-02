@@ -1,0 +1,2616 @@
+{
+"region": "h-cortina",
+"box": [
+46.40629,
+11.896690000000001,
+46.673989999999996,
+12.343499999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-cortina",
+"i": 0,
+"n": "Lago di Sorapis",
+"key": "Lago di Sorapis",
+"ll": [
+12.2235,
+46.52056
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Mlecznoturkusowe jezioro pod ścianami Sorapis, jedno z najpiękniejszych w Dolomitach. Szlak z Passo Tre Croci zawiera krótkie odcinki z linami i drabinkami, a w lecie bywa tłoczny. Najlepiej wyjść wcześnie.",
+"snap": 63,
+"szlak": false,
+"wys": 1920,
+"gora": -180,
+"kier": 0.0,
+"zasieg": 1.2,
+"las500": {
+"las": 0.51,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.34
+},
+"jezioro": [
+53,
+"Lago del Sorapíss",
+5.8
+],
+"wodospad": null,
+"schronisko": [
+269,
+"Rifugio Vandelli"
+],
+"kolejka": [
+3153,
+"Vitelli"
+],
+"droga": 3163,
+"txt": {
+"lanc": 1,
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Auronzo - Albergo Cristallo",
+[
+12.2486,
+46.54679
+],
+"stop"
+],
+"km": 8.9,
+"up": 675,
+"max": 1938,
+"h": 3.4,
+"znak": 1.0,
+"asfalt": 0.09,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 356,
+"przep_max": 55,
+"las": {
+"las": 0.76,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [
+"Lago del Sorapíss"
+],
+"schr_po": [
+"Rifugio Vandelli"
+],
+"q": "Q15410555",
+"jez": 7,
+"wysw": 51601,
+"zdj": 0
+},
+{
+"hub": "h-cortina",
+"i": 1,
+"n": "Cinque Torri",
+"key": "Cinque Torri",
+"ll": [
+12.05179,
+46.50922
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pięć skalnych wież z okopami i tunelami z I wojny światowej, dziś otwartych jako muzeum plenerowe. Z parkingu przy Passo Falzarego lub z Bai de Dones, łatwa trasa z widokiem na Tofane i Civettę.",
+"snap": 151,
+"szlak": false,
+"wys": 2225,
+"gora": 106,
+"kier": 0.69,
+"zasieg": 6.1,
+"las500": {
+"las": 0.18,
+"skala": 0.25,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+251,
+"Rifugio Cinque Torri"
+],
+"kolejka": [
+418,
+"Cinque Torri"
+],
+"droga": 1453,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.03741,
+46.51882
+],
+"park"
+],
+"km": 5.9,
+"up": 302,
+"max": 2192,
+"h": 2.0,
+"znak": 0.979,
+"asfalt": 0.246,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.827,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.88,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"Lago Bain de Dones"
+],
+"schr_po": [],
+"q": "Q3935455",
+"jez": 2,
+"wysw": 937,
+"zdj": 45
+},
+{
+"hub": "h-cortina",
+"i": 2,
+"n": "Lagazuoi i tunele wojenne",
+"key": "Lagazuoi i tunele wojenne",
+"ll": [
+12.01669,
+46.53586
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak śladami frontu z I wojny światowej, z tunelami wykutymi w skale pod Lagazuoi. Weź latarkę czołową i ciepłą kurtkę. Z góry widok na Cinque Torri i Marmoladę.",
+"snap": 280,
+"szlak": false,
+"wys": 2612,
+"gora": 104,
+"kier": 0.44,
+"zasieg": 6.3,
+"las500": {
+"las": 0.0,
+"skala": 0.95,
+"lod": 0.23,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1099,
+"Funivia Lagazuoi"
+],
+"droga": 1663,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.00841,
+46.51949
+],
+"park"
+],
+"km": 7.4,
+"up": 522,
+"max": 2573,
+"h": 2.7,
+"znak": 0.969,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 78,
+"przep_max": 45,
+"las": {
+"las": 0.0,
+"skala": 0.75,
+"lod": 0.01,
+"trawa": 0.23
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-cortina",
+"i": 4,
+"n": "Cascate di Fanes",
+"key": "Cascate di Fanes",
+"ll": [
+12.08346,
+46.59399
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wodospady i wąwóz w parku Fanes-Sennes-Braies, krótki spacer od wsi Fanes. Dobry w deszczowy dzień, gdy góry są w chmurach.",
+"snap": 84,
+"szlak": false,
+"wys": 1494,
+"gora": -152,
+"kier": 0.22,
+"zasieg": 2.1,
+"las500": {
+"las": 0.85,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": [
+1,
+"Cascate di Fanes"
+],
+"schronisko": null,
+"kolejka": [
+4313,
+"Pian Ra Valles"
+],
+"droga": 2010,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Parcheggio Sant'Uberto",
+[
+12.10656,
+46.60283
+],
+"park"
+],
+"km": 5.4,
+"up": 260,
+"max": 1533,
+"h": 1.6,
+"znak": 0.91,
+"asfalt": 0.148,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [
+"?",
+"Cascate di Fanes"
+],
+"schr_po": [],
+"q": "Q67370898",
+"jez": 0,
+"wysw": 0,
+"zdj": 4
+},
+{
+"hub": "h-cortina",
+"i": 5,
+"n": "Rifugio Nuvolau",
+"key": "Rifugio Nuvolau",
+"ll": [
+12.04573,
+46.49525
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście do jednego z najstarszych schronisk w Dolomitach, położonego na szczycie Nuvolau (2575 m), z panoramą na 360 stopni, w tym Cinque Torri, Marmoladę i Tofane. Można skrócić trasę wyciągiem.",
+"snap": 11,
+"szlak": true,
+"wys": 2498,
+"gora": 213,
+"kier": 0.94,
+"zasieg": 12.0,
+"las500": {
+"las": 0.0,
+"skala": 0.54,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Nuvolau"
+],
+"kolejka": [
+652,
+"Forcella Nuvolau"
+],
+"droga": 995,
+"txt": {
+"widok": 1,
+"schron": 1,
+"kolej": 1
+},
+"start": [
+"Passo Giau",
+[
+12.05359,
+46.48256
+],
+"stop"
+],
+"km": 5.4,
+"up": 322,
+"max": 2498,
+"h": 1.9,
+"znak": 0.934,
+"asfalt": 0.003,
+"ubz_m": 222,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 58,
+"przep_max": 43,
+"las": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.6
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Nuvolau"
+],
+"q": "Q3935576",
+"jez": 2,
+"wysw": 2533,
+"zdj": 11
+},
+{
+"hub": "h-cortina",
+"i": 6,
+"n": "Lago Federa",
+"key": "Lago Federa",
+"ll": [
+12.10452,
+46.48818
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro w Dolomitach pod ścianą Croda da Lago, znane z odbić szczytów w wodzie.",
+"snap": 77,
+"szlak": false,
+"wys": 2038,
+"gora": -42,
+"kier": 0.36,
+"zasieg": 3.8,
+"las500": {
+"las": 0.48,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": [
+51,
+"Lago Fedèra",
+6.7
+],
+"wodospad": null,
+"schronisko": [
+206,
+"Rifugio Croda da Lago"
+],
+"kolejka": [
+3866,
+"Son dei Prade"
+],
+"droga": 2320,
+"txt": {
+"woda": 1
+},
+"start": [
+"Pian del Pantan (Rù Corto)",
+[
+12.07816,
+46.50566
+],
+"stop"
+],
+"km": 7.9,
+"up": 492,
+"max": 2090,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Lago Fedèra"
+],
+"schr_po": [],
+"q": "Q3825692",
+"jez": 1,
+"wysw": 4623,
+"zdj": 5
+},
+{
+"hub": "h-cortina",
+"i": 7,
+"n": "Croda da Lago",
+"key": "Croda da Lago",
+"ll": [
+12.10579,
+46.48629
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalny grzbiet w Dolomitach nad Cortiną d'Ampezzo, pod nim leży jezioro Federa.",
+"snap": 3,
+"szlak": true,
+"wys": 2033,
+"gora": -47,
+"kier": 0.33,
+"zasieg": 4.2,
+"las500": {
+"las": 0.38,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": [
+45,
+"Lago Fedèra",
+6.7
+],
+"wodospad": null,
+"schronisko": [
+26,
+"Rifugio Croda da Lago"
+],
+"kolejka": [
+4086,
+"Son dei Prade"
+],
+"droga": 2484,
+"txt": {
+"woda": 1
+},
+"start": [
+"Pian del Pantan (Rù Corto)",
+[
+12.07816,
+46.50566
+],
+"stop"
+],
+"km": 8.4,
+"up": 492,
+"max": 2090,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"?",
+"Lago Fedèra"
+],
+"schr_po": [
+"Rifugio Croda da Lago"
+],
+"q": "Q3935471",
+"jez": 2,
+"wysw": 1271,
+"zdj": 0
+},
+{
+"hub": "h-cortina",
+"i": 8,
+"n": "Lago d'Ajal",
+"key": "Lago d'Ajal",
+"ll": [
+12.11392,
+46.51733
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer do niewielkiego jeziora w lesie nad Cortiną, z widokiem na Pomagagnon i Cristallo.",
+"snap": 52,
+"szlak": true,
+"wys": 1424,
+"gora": -39,
+"kier": 0.53,
+"zasieg": 3.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+233,
+"Lago Pian del Conte",
+0.8
+],
+"wodospad": null,
+"schronisko": [
+14,
+"Rifugio Lago d'Ajal"
+],
+"kolejka": [
+1188,
+"Olympia"
+],
+"droga": 342,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+12.11457,
+46.52079
+],
+"park"
+],
+"km": 1.3,
+"up": 53,
+"max": 1473,
+"h": 0.4,
+"znak": 0.911,
+"asfalt": 0.089,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.595,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago Pian del Conte"
+],
+"schr_po": [
+"Rifugio Lago d'Ajal"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-cortina",
+"i": 9,
+"n": "Rifugio Dibona",
+"key": "Rifugio Dibona",
+"ll": [
+12.06991,
+46.5324
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście z Pocol do schroniska pod ścianą Tofana, wśród kosodrzewiny i skał.",
+"snap": 19,
+"szlak": true,
+"wys": 2046,
+"gora": -59,
+"kier": 0.47,
+"zasieg": 4.6,
+"las500": {
+"las": 0.62,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Angelo Dibona"
+],
+"kolejka": [
+650,
+"Forcella Pomedes"
+],
+"droga": 902,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+12.08059,
+46.52925
+],
+"park"
+],
+"km": 2.4,
+"up": 111,
+"max": 2043,
+"h": 0.8,
+"znak": 0.906,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.65,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.26
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Angelo Dibona"
+],
+"q": "Q3935402",
+"jez": 2,
+"wysw": 1925,
+"zdj": 3
+},
+{
+"hub": "h-tre-cime",
+"i": 1,
+"n": "Rifugio Locatelli",
+"key": "Rifugio Locatelli (Dreizinnenhütte)",
+"ll": [
+12.3113,
+46.63677
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyczna trasa do schroniska pod północnymi ścianami Tre Cime, jedno z najsłynniejszych miejsc w Dolomitach. Widok na całą trójkę wież z bliska, szczególnie fotogeniczny o wschodzie słońca.",
+"snap": 22,
+"szlak": true,
+"wys": 2395,
+"gora": 49,
+"kier": 0.31,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.05,
+"trawa": 0.45
+},
+"jezioro": [
+160,
+"Bödenseen - Laghi dei Piani",
+7.0
+],
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Locatelli - Bivouac"
+],
+"kolejka": [
+6035,
+"Loita"
+],
+"droga": 2841,
+"txt": {
+"widok": 1,
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 9.1,
+"up": 371,
+"max": 2450,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.02,
+"trawa": 0.14
+},
+"wody_po": [
+"Bödenseen - Laghi dei Piani",
+"Oberer Bödensee - Lago dei Piani superiore"
+],
+"schr_po": [
+"Dreizinnenhütte - Rifugio Antonio Locatelli/Sepp Innerkofler",
+"Rifugio Auronzo",
+"Rifugio Lavaredo",
+"Rifugio Locatelli - Bivouac"
+],
+"q": "Q1258258",
+"jez": 8,
+"wysw": 12656,
+"zdj": 61
+},
+{
+"hub": "h-tre-cime",
+"i": 3,
+"n": "Cadini di Misurina – Rifugio Fonda Savio",
+"key": "Cadini di Misurina – Rifugio Fonda Savio",
+"ll": [
+12.2874,
+46.58528
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Cadini di Misurina",
+"Rifugio Fonda Savio"
+],
+"opis": "Pętla pod iglicami Cadini di Misurina do schroniska Fonda Savio. Z widokiem na Tre Cime, w dobrej pogodzie jedna z najładniejszych tras okolicy.",
+"snap": 18,
+"szlak": true,
+"wys": 2341,
+"gora": 38,
+"kier": 0.44,
+"zasieg": 4.0,
+"las500": {
+"las": 0.03,
+"skala": 0.62,
+"lod": 0.15,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Fonda Savio"
+],
+"kolejka": [
+2007,
+"Loita"
+],
+"droga": 1926,
+"txt": {
+"widok": 1,
+"schron": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+12.29518,
+46.61198
+],
+"park"
+],
+"km": 7.3,
+"up": 354,
+"max": 2346,
+"h": 2.2,
+"znak": 0.975,
+"asfalt": 0.015,
+"ubz_m": 284,
+"sac": 4,
+"sac_znane": 0.989,
+"widocz": 3,
+"przep45": 179,
+"przep_max": 46,
+"las": {
+"las": 0.15,
+"skala": 0.52,
+"lod": 0.04,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Fonda Savio"
+],
+"q": "Q3935490",
+"jez": 4,
+"wysw": 1362,
+"zdj": 9
+},
+{
+"hub": "h-tre-cime",
+"i": 4,
+"n": "Monte Piana",
+"key": "Monte Piana (okopy I wojny)",
+"ll": [
+12.24267,
+46.61586
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak po polach bitewnych z okopami i rowami z I wojny światowej, widok na Tre Cime. Dużo informacji o historii frontu dolomickiego.",
+"snap": 31,
+"szlak": true,
+"wys": 2288,
+"gora": 256,
+"kier": 0.78,
+"zasieg": 6.9,
+"las500": {
+"las": 0.22,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2982,
+"Loita"
+],
+"droga": 975,
+"txt": {
+"widok": 1
+},
+"start": [
+"Lago d'Antorno",
+[
+12.2641,
+46.59439
+],
+"stop"
+],
+"km": 8.6,
+"up": 494,
+"max": 2291,
+"h": 2.9,
+"znak": 0.892,
+"asfalt": 0.426,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.985,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.49,
+"skala": 0.06,
+"lod": 0.01,
+"trawa": 0.45
+},
+"wody_po": [
+"Lago d'Antorno"
+],
+"schr_po": [
+"Rifugio Monte Piana - Angelo Bosi"
+],
+"q": "Q872637",
+"jez": 10,
+"wysw": 16673,
+"zdj": 22
+},
+{
+"hub": "h-tre-cime",
+"i": 5,
+"n": "Cadini di Misurina",
+"key": "Cadini di Misurina",
+"ll": [
+12.29547,
+46.60093
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grupa ostrych skalnych iglic nad jeziorem Misurina, z widokiem na Tre Cime.",
+"snap": 55,
+"szlak": true,
+"wys": 2280,
+"gora": 179,
+"kier": 0.44,
+"zasieg": 5.5,
+"las500": {
+"las": 0.06,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2570,
+"Loita"
+],
+"droga": 615,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+12.29518,
+46.61198
+],
+"park"
+],
+"km": 3.6,
+"up": 139,
+"max": 2331,
+"h": 1.0,
+"znak": 0.955,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.955,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.87,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo"
+],
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-tre-cime",
+"i": 6,
+"n": "Rifugio Fonda Savio",
+"key": "Rifugio Fonda Savio",
+"ll": [
+12.2874,
+46.58528
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko wśród turni grupy Cadini di Misurina.",
+"snap": 18,
+"szlak": true,
+"wys": 2341,
+"gora": 38,
+"kier": 0.44,
+"zasieg": 4.0,
+"las500": {
+"las": 0.03,
+"skala": 0.62,
+"lod": 0.15,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Fonda Savio"
+],
+"kolejka": [
+2007,
+"Loita"
+],
+"droga": 1926,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+12.26322,
+46.59104
+],
+"park"
+],
+"km": 6.2,
+"up": 503,
+"max": 2346,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.35,
+"skala": 0.16,
+"lod": 0.03,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Fonda Savio"
+],
+"q": "Q3935490",
+"jez": 4,
+"wysw": 1362,
+"zdj": 0
+},
+{
+"hub": "h-tre-cime",
+"i": 7,
+"n": "Forcella Lavaredo",
+"key": "Forcella Lavaredo",
+"ll": [
+12.31145,
+46.6225
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz pod Tre Cime z pierwszym widokiem na ich północne ściany.",
+"snap": 0,
+"szlak": true,
+"wys": 2439,
+"gora": 55,
+"kier": 0.58,
+"zasieg": 6.2,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.15,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4878,
+"Loita"
+],
+"droga": 1564,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 5.4,
+"up": 218,
+"max": 2450,
+"h": 1.6,
+"znak": 1.0,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.01,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": null,
+"zdj": 36
+},
+{
+"hub": "h-tre-cime",
+"i": 11,
+"n": "Torre di Toblin (2617 m)",
+"key": "Torre di Toblin (2617 m)",
+"ll": [
+12.30806,
+46.64194
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna turnia nad Rifugio Locatelli z drabinami z czasów I wojny światowej. Z góry widok na wprost Tre Cime, potrzebny sprzęt na via ferratę.",
+"snap": 8,
+"szlak": true,
+"wys": 2617,
+"gora": 133,
+"kier": 0.64,
+"zasieg": 6.7,
+"las500": {
+"las": 0.0,
+"skala": 0.6,
+"lod": 0.08,
+"trawa": 0.4
+},
+"jezioro": [
+594,
+"Bödenseen - Laghi dei Piani",
+7.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6366,
+"Loita"
+],
+"droga": 3262,
+"txt": {
+"widok": 1,
+"lanc": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 10.6,
+"up": 464,
+"max": 2496,
+"h": 3.1,
+"znak": 0.873,
+"asfalt": 0.009,
+"ubz_m": 101,
+"sac": 6,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.84,
+"lod": 0.02,
+"trawa": 0.15
+},
+"wody_po": [
+"Bödenseen - Laghi dei Piani",
+"Oberer Bödensee - Lago dei Piani superiore"
+],
+"schr_po": [
+"Dreizinnenhütte - Rifugio Antonio Locatelli/Sepp Innerkofler",
+"Rifugio Auronzo",
+"Rifugio Lavaredo",
+"Rifugio Locatelli - Bivouac"
+],
+"q": "Q2438167",
+"jez": 8,
+"wysw": 3750,
+"zdj": 10
+},
+{
+"hub": "h-tre-cime",
+"i": 12,
+"n": "Monte Paterno (2744 m)",
+"key": "Monte Paterno (2744 m)",
+"ll": [
+12.31528,
+46.62528
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt naprzeciw Tre Cime, z tunelami wojennymi wewnątrz skały. Potrzebne latarka, kask i sprzęt na via ferratę.",
+"snap": 37,
+"szlak": true,
+"wys": 2744,
+"gora": 131,
+"kier": 0.5,
+"zasieg": 4.9,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.02,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5301,
+"Loita"
+],
+"droga": 1987,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 6.2,
+"up": 288,
+"max": 2510,
+"h": 1.9,
+"znak": 0.964,
+"asfalt": 0.015,
+"ubz_m": 174,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.02,
+"trawa": 0.1
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-tre-cime",
+"i": 13,
+"n": "Rifugio Pian di Cengia",
+"key": "Rifugio Pian di Cengia",
+"ll": [
+12.34137,
+46.63156
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Małe schronisko (2528 m) na uboczu pętli wokół Tre Cime, zwykle spokojniejsze od Locatelli.",
+"snap": 9,
+"szlak": true,
+"wys": 2542,
+"gora": 115,
+"kier": 0.39,
+"zasieg": 4.2,
+"las500": {
+"las": 0.0,
+"skala": 0.86,
+"lod": 0.02,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+6,
+"Büllelejochhütte - Rifugio Pian di Cengia"
+],
+"kolejka": [
+7294,
+"Loita"
+],
+"droga": 4023,
+"txt": {
+"schron": 1,
+"cisza": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 12.1,
+"up": 667,
+"max": 2541,
+"h": 3.8,
+"znak": 0.941,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.76,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [
+"Lago di Cengia"
+],
+"schr_po": [
+"Büllelejochhütte - Rifugio Pian di Cengia",
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": "Q1020713",
+"jez": 3,
+"wysw": 1881,
+"zdj": 12
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 1,
+"n": "Plätzwiese",
+"key": "Plätzwiese (Prato Piazza)",
+"ll": [
+12.17626,
+46.65639
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szeroka polana pod Croda Rossa, ze schroniskiem i widokiem na Seekofel. Łatwa trasa z kilkoma wzniesieniami, kolorowa w czerwcu, gdy kwitną łąki.",
+"snap": 0,
+"szlak": true,
+"wys": 1973,
+"gora": -18,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9676,
+"Loita"
+],
+"droga": 29,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1972,
+"h": 0.0,
+"znak": 0.543,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2099904",
+"jez": 4,
+"wysw": 5436,
+"zdj": 5
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 2,
+"n": "Strudelkopf",
+"key": "Strudelkopf",
+"ll": [
+12.21268,
+46.6445
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Łatwy szczyt nad Plätzwiese z widokiem na Dolomity.",
+"snap": 0,
+"szlak": true,
+"wys": 2281,
+"gora": 165,
+"kier": 0.86,
+"zasieg": 8.9,
+"las500": {
+"las": 0.06,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6890,
+"Loita"
+],
+"droga": 1391,
+"txt": {
+"widok": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 8.6,
+"up": 347,
+"max": 2287,
+"h": 2.6,
+"znak": 0.998,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.01,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16579693",
+"jez": 3,
+"wysw": 2471,
+"zdj": 13
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 3,
+"n": "Lago di Landro",
+"key": "Lago di Landro",
+"ll": [
+12.23102,
+46.6302
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wokół jeziora z widokiem na Cristallo i Tre Cime.",
+"snap": 143,
+"szlak": false,
+"wys": 1400,
+"gora": -208,
+"kier": 0.22,
+"zasieg": 2.0,
+"las500": {
+"las": 0.49,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": [
+103,
+"Dürrensee - Lago di Landro",
+35.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4799,
+"Loita"
+],
+"droga": 167,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+12.22576,
+46.62535
+],
+"park"
+],
+"km": 2.3,
+"up": 51,
+"max": 1453,
+"h": 0.6,
+"znak": 0.38,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.727,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [
+"Dürrensee - Lago di Landro"
+],
+"schr_po": [],
+"q": "Q691103",
+"jez": 10,
+"wysw": 14367,
+"zdj": 7
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 4,
+"n": "Picco di Vallandro (2839 m)",
+"key": "Picco di Vallandro (2839 m)",
+"ll": [
+12.18528,
+46.67268
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Rozległy szczyt nad Plätzwiese z widokiem na Tre Cime i Cristallo. Długie podejście bez trudności, tuż pod wierzchołkiem krótki eksponowany odcinek.",
+"snap": 20,
+"szlak": true,
+"wys": 2839,
+"gora": 431,
+"kier": 0.83,
+"zasieg": 12.2,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.11,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10643,
+"Loita"
+],
+"droga": 1630,
+"txt": {
+"widok": 1,
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 9.1,
+"up": 827,
+"max": 2797,
+"h": 4.1,
+"znak": 0.998,
+"asfalt": 0.019,
+"ubz_m": 14,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.01,
+"skala": 0.52,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q446034",
+"jez": 7,
+"wysw": 4894,
+"zdj": 10
+},
+{
+"hub": "h-it-giau",
+"i": 1,
+"n": "Rifugio Nuvolau",
+"key": "Rifugio Nuvolau",
+"ll": [
+12.04573,
+46.49525
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście z Passo Giau obok Rifugio Averau na jedno z najstarszych schronisk w Dolomitach, z panoramą na 360°.",
+"snap": 11,
+"szlak": true,
+"wys": 2498,
+"gora": 213,
+"kier": 0.94,
+"zasieg": 12.0,
+"las500": {
+"las": 0.0,
+"skala": 0.54,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Nuvolau"
+],
+"kolejka": [
+652,
+"Forcella Nuvolau"
+],
+"droga": 995,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Passo Giau",
+[
+12.05359,
+46.48256
+],
+"stop"
+],
+"km": 5.4,
+"up": 322,
+"max": 2498,
+"h": 1.9,
+"znak": 0.934,
+"asfalt": 0.003,
+"ubz_m": 222,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 58,
+"przep_max": 43,
+"las": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.6
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Nuvolau"
+],
+"q": "Q3935576",
+"jez": 2,
+"wysw": 2533,
+"zdj": 11
+},
+{
+"hub": "h-it-giau",
+"i": 2,
+"n": "Lago di Federa",
+"key": "Lago di Federa",
+"ll": [
+12.10574,
+46.48651
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer do jeziora pod Croda da Lago, z odbiciem skał w wodzie.",
+"snap": 12,
+"szlak": true,
+"wys": 2035,
+"gora": -43,
+"kier": 0.36,
+"zasieg": 4.2,
+"las500": {
+"las": 0.43,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": [
+28,
+"Lago Fedèra",
+6.7
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Croda da Lago"
+],
+"kolejka": [
+4061,
+"Son dei Prade"
+],
+"droga": 2472,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Pian del Pantan (Rù Corto)",
+[
+12.07816,
+46.50566
+],
+"stop"
+],
+"km": 8.4,
+"up": 492,
+"max": 2090,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.93,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"?",
+"Lago Fedèra"
+],
+"schr_po": [
+"Rifugio Croda da Lago"
+],
+"q": "Q3935471",
+"jez": 2,
+"wysw": 1271,
+"zdj": 2
+},
+{
+"hub": "h-it-giau",
+"i": 3,
+"n": "Croda da Lago",
+"key": "Croda da Lago",
+"ll": [
+12.10579,
+46.48629
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla dookoła skalnego grzbietu, z jeziorami i widokiem na Pelmo i Civettę.",
+"snap": 3,
+"szlak": true,
+"wys": 2033,
+"gora": -47,
+"kier": 0.33,
+"zasieg": 4.2,
+"las500": {
+"las": 0.38,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": [
+45,
+"Lago Fedèra",
+6.7
+],
+"wodospad": null,
+"schronisko": [
+26,
+"Rifugio Croda da Lago"
+],
+"kolejka": [
+4086,
+"Son dei Prade"
+],
+"droga": 2484,
+"txt": {
+"widok": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"Pian del Pantan (Rù Corto)",
+[
+12.07816,
+46.50566
+],
+"stop"
+],
+"km": 8.4,
+"up": 492,
+"max": 2090,
+"h": 2.8,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"?",
+"Lago Fedèra"
+],
+"schr_po": [
+"Rifugio Croda da Lago"
+],
+"q": "Q3935471",
+"jez": 2,
+"wysw": 1271,
+"zdj": 0
+},
+{
+"hub": "h-it-altabadia",
+"i": 0,
+"n": "Rifugio Fanes",
+"key": "Rifugio Fanes",
+"ll": [
+12.01416,
+46.61219
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście na płaskowyż Fanes do schroniska wśród skalnych ścian, z jeziorami i polami alpejskich kwiatów.",
+"snap": 17,
+"szlak": true,
+"wys": 2055,
+"gora": -54,
+"kier": 0.19,
+"zasieg": 2.3,
+"las500": {
+"las": 0.52,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": [
+228,
+"Lé Sëch",
+3.6
+],
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Fanes"
+],
+"kolejka": [
+5939,
+"La Crusc 2"
+],
+"droga": 3581,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 10.8,
+"up": 627,
+"max": 2057,
+"h": 3.7,
+"znak": 0.986,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.45,
+"skala": 0.25,
+"lod": 0.01,
+"trawa": 0.28
+},
+"wody_po": [
+"Cascata",
+"Lago Piciodel",
+"Lé Sëch"
+],
+"schr_po": [
+"Rifugio Fanes",
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü"
+],
+"q": "Q1395510",
+"jez": 3,
+"wysw": 2310,
+"zdj": 8
+},
+{
+"hub": "h-it-altabadia",
+"i": 1,
+"n": "Fodara Vedla",
+"key": "Fodara Vedla",
+"ll": [
+12.05998,
+46.63612
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer przez łąki Sennes do pasterskich chat z widokiem na Croda del Becco.",
+"snap": 12,
+"szlak": true,
+"wys": 1967,
+"gora": -55,
+"kier": 0.31,
+"zasieg": 2.9,
+"las500": {
+"las": 0.58,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+91,
+"Üćia de Fodara Vedla - Schutzhütte Fodara Vedla - Rifugio Fodara Vedla"
+],
+"kolejka": [
+9150,
+"Pian Ra Valles"
+],
+"droga": 1432,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 5.1,
+"up": 501,
+"max": 1966,
+"h": 2.3,
+"znak": 0.938,
+"asfalt": 0.27,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": 2,
+"przep45": 416,
+"przep_max": 54,
+"las": {
+"las": 0.67,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü",
+"Üćia de Fodara Vedla - Schutzhütte Fodara Vedla - Rifugio Fodara Vedla"
+],
+"q": "Q2252315",
+"jez": 1,
+"wysw": 313,
+"zdj": 0
+},
+{
+"hub": "h-it-altabadia",
+"i": 2,
+"n": "Santa Croce",
+"key": "Santa Croce",
+"ll": [
+11.93855,
+46.61452
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście od Badia do sanktuarium pod ścianą Santa Croce, z widokiem na Dolomity.",
+"snap": 11,
+"szlak": true,
+"wys": 2034,
+"gora": -44,
+"kier": 0.44,
+"zasieg": 6.2,
+"las500": {
+"las": 0.6,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.32
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+7,
+"Heiligkreuz-Hospitz"
+],
+"kolejka": [
+151,
+"La Crusc 2"
+],
+"droga": 1937,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.9214,
+46.59833
+],
+"park"
+],
+"km": 6.3,
+"up": 362,
+"max": 2036,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.084,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.56
+},
+"wody_po": [],
+"schr_po": [
+"Heiligkreuz-Hospitz"
+],
+"q": null,
+"zdj": 61
+},
+{
+"hub": "h-it-altabadia",
+"i": 3,
+"n": "Lago di Limides",
+"key": "Lago di Limides",
+"ll": [
+12.02299,
+46.51169
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wędrówka od Lagazuoi do jeziorka w kotle pod Fanes, z wojennymi tunelami po drodze.",
+"snap": 24,
+"szlak": true,
+"wys": 2175,
+"gora": 5,
+"kier": 0.17,
+"zasieg": 2.4,
+"las500": {
+"las": 0.42,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": [
+14,
+"Lago de Limedes",
+0.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+619,
+"Falzarego"
+],
+"droga": 830,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+12.00922,
+46.51861
+],
+"park"
+],
+"km": 2.8,
+"up": 70,
+"max": 2175,
+"h": 0.7,
+"znak": 0.989,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.07,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.86
+},
+"wody_po": [
+"Lago de Limedes"
+],
+"schr_po": [],
+"q": "Q55978735",
+"jez": 1,
+"wysw": 109,
+"zdj": 0
+},
+{
+"hub": "h-it-altabadia",
+"i": 5,
+"n": "Sasso di Santa Croce (2907 m)",
+"key": "Sasso di Santa Croce (2907 m)",
+"ll": [
+11.95125,
+46.61433
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad ogromną zachodnią ścianą, która o zachodzie robi się czerwona. Wejście od sanktuarium ubezpieczoną ścieżką przez skały.",
+"snap": 7,
+"szlak": true,
+"wys": 2907,
+"gora": 355,
+"kier": 0.89,
+"zasieg": 12.1,
+"las500": {
+"las": 0.0,
+"skala": 0.91,
+"lod": 0.14,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1123,
+"La Crusc 2"
+],
+"droga": 2854,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+11.92776,
+46.5842
+],
+"park"
+],
+"km": 16.2,
+"up": 1299,
+"max": 2848,
+"h": 6.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 222,
+"przep_max": 47,
+"las": {
+"las": 0.31,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-it-altabadia",
+"i": 6,
+"n": "Rifugio Lavarella",
+"key": "Rifugio Lavarella",
+"ll": [
+12.00709,
+46.61119
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2042 m) na płaskowyżu Fanes, wśród łąk i małych jezior. Dobra baza na okoliczne szczyty.",
+"snap": 17,
+"szlak": true,
+"wys": 2048,
+"gora": -109,
+"kier": 0.17,
+"zasieg": 1.8,
+"las500": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": [
+97,
+"Lé Sëch",
+3.6
+],
+"wodospad": null,
+"schronisko": [
+9,
+"Lavarellahütte - Rifugio Lavarella"
+],
+"kolejka": [
+5405,
+"La Crusc 2"
+],
+"droga": 3998,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 11.4,
+"up": 618,
+"max": 2047,
+"h": 3.7,
+"znak": 0.986,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.43,
+"skala": 0.24,
+"lod": 0.01,
+"trawa": 0.31
+},
+"wody_po": [
+"Cascata",
+"Lago Piciodel",
+"Lé Sëch"
+],
+"schr_po": [
+"Lavarellahütte - Rifugio Lavarella",
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü"
+],
+"q": "Q1606681",
+"jez": 2,
+"wysw": 2188,
+"zdj": 12
+},
+{
+"hub": "h-it-altabadia",
+"i": 8,
+"n": "Pralongià",
+"key": "Pralongià",
+"ll": [
+11.91388,
+46.53339
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Falujące łąki między Corvarą a San Cassiano, z widokiem na Sellę, Marmoladę i Santa Croce.",
+"snap": 33,
+"szlak": true,
+"wys": 2112,
+"gora": 76,
+"kier": 0.94,
+"zasieg": 8.8,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+0,
+"Pralongià II"
+],
+"droga": 3103,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.93899,
+46.56615
+],
+"park"
+],
+"km": 12.5,
+"up": 560,
+"max": 2119,
+"h": 3.9,
+"znak": 0.987,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.19,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-arabba",
+"i": 0,
+"n": "Col di Lana (2462 m)",
+"key": "Col di Lana (2462 m)",
+"ll": [
+11.95917,
+46.49667
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt wysadzony w 1916 roku podczas walk w Dolomitach, z zachowanymi okopami i kaplicą. Szeroki widok na Marmoladę i Sellę.",
+"snap": 11,
+"szlak": true,
+"wys": 2462,
+"gora": 290,
+"kier": 0.94,
+"zasieg": 11.3,
+"las500": {
+"las": 0.02,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4518,
+"Funivia Lagazuoi"
+],
+"droga": 1530,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.99226,
+46.50567
+],
+"park"
+],
+"km": 7.3,
+"up": 688,
+"max": 2422,
+"h": 3.3,
+"znak": 0.999,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.27,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q428308",
+"jez": 12,
+"wysw": 29898,
+"zdj": 0
+},
+{
+"hub": "h-it-arabba",
+"i": 2,
+"n": "Setsas (2571 m)",
+"key": "Setsas (2571 m)",
+"ll": [
+11.95724,
+46.51953
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa skalna grań między Alta Badia a Col di Lana, mało uczęszczana, z widokiem na Lagazuoi i Marmoladę.",
+"snap": 9,
+"szlak": true,
+"wys": 2571,
+"gora": 265,
+"kier": 0.97,
+"zasieg": 11.9,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.03,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3497,
+"Masarei"
+],
+"droga": 2586,
+"txt": {
+"widok": 1,
+"gran": 1,
+"cisza": 1
+},
+"start": [
+"Passo Valparola",
+[
+11.98883,
+46.53161
+],
+"stop"
+],
+"km": 11.5,
+"up": 566,
+"max": 2510,
+"h": 3.5,
+"znak": 0.991,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.996,
+"widocz": 3,
+"przep45": 45,
+"przep_max": 35,
+"las": {
+"las": 0.08,
+"skala": 0.24,
+"lod": 0.02,
+"trawa": 0.66
+},
+"wody_po": [
+"Lago di Valparola"
+],
+"schr_po": [
+"Rifugio \"Passo Valparola\""
+],
+"q": "Q1852642",
+"jez": 4,
+"wysw": 638,
+"zdj": 5
+}
+]
+}
