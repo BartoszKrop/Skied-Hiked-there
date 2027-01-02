@@ -1,0 +1,89 @@
+{
+"region": "h-ca-icefields",
+"box": [
+51.57289,
+-116.61839,
+51.73289,
+-116.37839
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-icefields",
+"i": 0,
+"n": "Bow Glacier Falls",
+"key": "Bow Glacier Falls",
+"ll": [
+-116.49839,
+51.65289
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "w",
+"rt": null,
+"opis": "Szlak do wodospadu spadającego z lodowca Bow. Idzie się przez morenę.",
+"snap": 47,
+"szlak": false,
+"wys": 2205,
+"gora": -59,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.02,
+"skala": 0.78,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+112,
+"Bow glacier Lake",
+52.6
+],
+"wodospad": [
+0,
+"Bow Glacier Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 3530,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-116.46441,
+51.67914
+],
+"park"
+],
+"km": 11.1,
+"up": 518,
+"max": 2363,
+"h": 3.3,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.506,
+"widocz": null,
+"przep45": 46,
+"przep_max": 43,
+"las": {
+"las": 0.54,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.04
+},
+"wody_po": [
+"?",
+"Bow Glacier Falls",
+"Bow Lake",
+"Bow glacier Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
