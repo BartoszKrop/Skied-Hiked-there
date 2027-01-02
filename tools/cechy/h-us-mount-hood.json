@@ -1,0 +1,308 @@
+{
+"region": "h-us-mount-hood",
+"box": [
+45.21698,
+-121.91278,
+45.48101,
+-121.46938
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mount-hood",
+"i": 0,
+"n": "Ramona Falls",
+"key": "Ramona Falls",
+"ll": [
+-121.77626,
+45.38
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "w",
+"rt": null,
+"opis": "Pętla przez las do wodospadu spływającego po bazaltowych kolumnach. Przejście przez rzekę.",
+"snap": 22,
+"szlak": true,
+"wys": 1057,
+"gora": -100,
+"kier": 0.19,
+"zasieg": 2.1,
+"las500": {
+"las": 0.95,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Ramona Falls"
+],
+"schronisko": null,
+"kolejka": [
+6017,
+"?"
+],
+"droga": 2962,
+"txt": {
+"las": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-121.83224,
+45.38695
+],
+"park"
+],
+"km": 10.8,
+"up": 310,
+"max": 1057,
+"h": 2.9,
+"znak": 0.561,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.561,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.97,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"Ramona Falls"
+],
+"schr_po": [],
+"q": "Q37605",
+"jez": 5,
+"wysw": 1211,
+"zdj": 0
+},
+{
+"hub": "h-us-mount-hood",
+"i": 1,
+"n": "Mirror Lake",
+"key": "Mirror Lake",
+"ll": [
+-121.79278,
+45.29698
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Krótki szlak do jeziora z odbiciem Mount Hood. Dobry w bezwietrzny ranek.",
+"snap": 104,
+"szlak": false,
+"wys": 1253,
+"gora": -17,
+"kier": 0.22,
+"zasieg": 2.1,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+68,
+"Mirror Lake",
+3.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1230,
+"?"
+],
+"droga": 1341,
+"txt": {
+"woda": 1
+},
+"start": [
+"Ski Bowl West",
+[
+-121.77315,
+45.30205
+],
+"stop"
+],
+"km": 6.7,
+"up": 182,
+"max": 1257,
+"h": 1.8,
+"znak": 0.895,
+"asfalt": 0.203,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Mirror Lake"
+],
+"schr_po": [],
+"q": "Q3215062",
+"jez": 6,
+"wysw": 1438,
+"zdj": 5
+},
+{
+"hub": "h-us-mount-hood",
+"i": 2,
+"n": "Timberline Trail",
+"key": "Timberline Trail",
+"ll": [
+-121.73045,
+45.32366
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pętla wokół Mount Hood, zwykle w kilka dni, z przeprawami przez rzeki lodowcowe.",
+"snap": 16,
+"szlak": false,
+"wys": 1577,
+"gora": 9,
+"kier": 0.58,
+"zasieg": 7.5,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1869,
+"?"
+],
+"droga": 823,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+-121.70936,
+45.33078
+],
+"park"
+],
+"km": 5.1,
+"up": 240,
+"max": 1812,
+"h": 1.5,
+"znak": 0.0,
+"asfalt": 0.075,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.145,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.26,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-mount-hood",
+"i": 3,
+"n": "Tamanawas Falls",
+"key": "Tamanawas Falls",
+"ll": [
+-121.58938,
+45.40101
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak wzdłuż potoku do szerokiego wodospadu, atrakcyjny także zimą.",
+"snap": 66,
+"szlak": false,
+"wys": 1070,
+"gora": -79,
+"kier": 0.19,
+"zasieg": 1.5,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Tamanawas Falls"
+],
+"schronisko": null,
+"kolejka": [
+7877,
+"?"
+],
+"droga": 1454,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-121.57159,
+45.39714
+],
+"park"
+],
+"km": 5.3,
+"up": 146,
+"max": 1050,
+"h": 1.4,
+"znak": 0.0,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.009,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.93,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [
+"Tamanawas Falls"
+],
+"schr_po": [],
+"q": "Q132042506",
+"jez": 0,
+"wysw": 0,
+"zdj": 1
+}
+]
+}
