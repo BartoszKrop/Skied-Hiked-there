@@ -1,0 +1,279 @@
+{
+"region": "h-us-boulder",
+"box": [
+39.88024,
+-105.42528,
+40.11437,
+-105.16615
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-boulder",
+"i": 0,
+"n": "Chautauqua Trail",
+"key": "Chautauqua Trail",
+"ll": [
+-105.28615,
+39.99602
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak łąkami do punktu widokowego pod ścianami Flatirons. Zaczyna się w Boulder.",
+"snap": 5,
+"szlak": false,
+"wys": 1794,
+"gora": -15,
+"kier": 0.39,
+"zasieg": 6.3,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 331,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-105.28236,
+39.99921
+],
+"park"
+],
+"km": 1.2,
+"up": 60,
+"max": 1793,
+"h": 0.4,
+"znak": 0.0,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.138,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-us-boulder",
+"i": 1,
+"n": "Royal Arch",
+"key": "Royal Arch",
+"ll": [
+-105.29149,
+39.98196
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "k",
+"rt": null,
+"opis": "Wejście do skalnego łuku z widokiem na Boulder. Przez las i skały.",
+"snap": 1,
+"szlak": false,
+"wys": 2116,
+"gora": 28,
+"kier": 0.47,
+"zasieg": 9.2,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 950,
+"txt": {
+"widok": 1,
+"las": 1
+},
+"start": [
+"?",
+[
+-105.28212,
+39.99555
+],
+"park"
+],
+"km": 4.8,
+"up": 411,
+"max": 2115,
+"h": 2.0,
+"znak": 0.0,
+"asfalt": 0.097,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.145,
+"widocz": null,
+"przep45": 10,
+"przep_max": 37,
+"las": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.04
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-us-boulder",
+"i": 2,
+"n": "Mount Sanitas",
+"key": "Mount Sanitas",
+"ll": [
+-105.30528,
+40.03437
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stroma pętla nad miastem z widokiem na równinę i Flatirons.",
+"snap": 7,
+"szlak": false,
+"wys": 2077,
+"gora": 175,
+"kier": 0.94,
+"zasieg": 13.9,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 489,
+"txt": {
+"widok": 1,
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-105.29385,
+40.04098
+],
+"park"
+],
+"km": 5.3,
+"up": 359,
+"max": 2076,
+"h": 2.0,
+"znak": 0.0,
+"asfalt": 0.556,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.996,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [
+"Maxwell Reservoir"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-us-boulder",
+"i": 3,
+"n": "Bear Peak",
+"key": "Bear Peak",
+"ll": [
+-105.29522,
+39.96024
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa wycieczka z Chautauqua na szczyt z szerokim widokiem na równinę Kolorado.",
+"snap": 0,
+"szlak": false,
+"wys": 2570,
+"gora": 266,
+"kier": 0.97,
+"zasieg": 16.4,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2365,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-105.27379,
+39.97927
+],
+"park"
+],
+"km": 8.6,
+"up": 834,
+"max": 2570,
+"h": 3.8,
+"znak": 0.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.406,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q4876523",
+"jez": 6,
+"wysw": 2070,
+"zdj": 4
+}
+]
+}
