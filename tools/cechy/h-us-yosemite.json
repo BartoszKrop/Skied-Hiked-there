@@ -1,0 +1,583 @@
+{
+"region": "h-us-yosemite",
+"box": [
+37.42902,
+-119.72461,
+37.95345,
+-119.25864999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-yosemite",
+"i": 0,
+"n": "Mist Trail",
+"key": "Mist Trail – Vernal Fall",
+"ll": [
+-119.54375,
+37.72755
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak z mokrymi stopniami obok wodospadów Vernal i Nevada. Mgiełka z wodospadu moczy ubranie.",
+"snap": 47,
+"szlak": true,
+"wys": 1523,
+"gora": -209,
+"kier": 0.08,
+"zasieg": 1.2,
+"las500": {
+"las": 0.74,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+0,
+"Emerald Pool",
+1.5
+],
+"wodospad": [
+0,
+"Vernal Fall"
+],
+"schronisko": null,
+"kolejka": [
+12703,
+"?"
+],
+"droga": 1605,
+"txt": {
+"woda": 1
+},
+"start": [
+"Happy Isles",
+[
+-119.55983,
+37.73242
+],
+"stop"
+],
+"km": 5.2,
+"up": 341,
+"max": 1549,
+"h": 1.9,
+"znak": 1.0,
+"asfalt": 0.69,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.941,
+"widocz": null,
+"przep45": 332,
+"przep_max": 59,
+"las": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"Emerald Pool",
+"Vernal Fall"
+],
+"schr_po": [],
+"q": "Q2620166",
+"jez": 14,
+"wysw": 9878,
+"zdj": 128
+},
+{
+"hub": "h-us-yosemite",
+"i": 1,
+"n": "Half Dome",
+"key": "Half Dome",
+"ll": [
+-119.53325,
+37.746
+],
+"d": "trudna",
+"t": "10–14 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyk Yosemite z linami ostatniego odcinka; wymaga pozwolenia i kondycji.",
+"snap": 6,
+"szlak": true,
+"wys": 2690,
+"gora": 635,
+"kier": 0.86,
+"zasieg": 11.9,
+"las500": {
+"las": 0.32,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14674,
+"?"
+],
+"droga": 2678,
+"txt": {
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"Happy Isles",
+[
+-119.55983,
+37.73242
+],
+"stop"
+],
+"km": 23.3,
+"up": 1542,
+"max": 2691,
+"h": 8.7,
+"znak": 1.0,
+"asfalt": 0.154,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.643,
+"widocz": 2,
+"przep45": 676,
+"przep_max": 52,
+"las": {
+"las": 0.79,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [
+"Emerald Pool",
+"Silver Apron",
+"Vernal Fall"
+],
+"schr_po": [],
+"q": "Q925252",
+"jez": 35,
+"wysw": 181950,
+"zdj": 39
+},
+{
+"hub": "h-us-yosemite",
+"i": 2,
+"n": "Cathedral Lakes",
+"key": "Cathedral Lakes",
+"ll": [
+-119.37865,
+37.87345
+],
+"d": "średnia",
+"t": "6–8 h",
+"ct": "j",
+"rt": null,
+"opis": "Wysokogórskie jeziora koło Tuolumne Meadows, pod szczytem Cathedral Peak. Dobre na łagodniejszy dzień wysoko.",
+"snap": 217,
+"szlak": false,
+"wys": 2612,
+"gora": -29,
+"kier": 0.56,
+"zasieg": 5.0,
+"las500": {
+"las": 0.52,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 37,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-119.37463,
+37.87242
+],
+"park"
+],
+"km": 1.0,
+"up": 37,
+"max": 2659,
+"h": 0.3,
+"znak": 0.17,
+"asfalt": 0.024,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.024,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-us-yosemite",
+"i": 3,
+"n": "Four Mile Trail",
+"key": "Four Mile Trail – Glacier Point",
+"ll": [
+-119.57367,
+37.73067
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Stromy szlak z doliny na punkt widokowy Glacier Point. Widać Half Dome i wodospady.",
+"snap": 162,
+"szlak": false,
+"wys": 2043,
+"gora": 233,
+"kier": 0.56,
+"zasieg": 5.9,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10891,
+"?"
+],
+"droga": 346,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-119.57549,
+37.72732
+],
+"park"
+],
+"km": 0.9,
+"up": 9,
+"max": 2197,
+"h": 0.2,
+"znak": 0.296,
+"asfalt": 0.796,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.823,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3108318",
+"jez": 10,
+"wysw": 13866,
+"zdj": 168
+},
+{
+"hub": "h-us-yosemite",
+"i": 4,
+"n": "Mariposa Grove",
+"key": "Mariposa Grove",
+"ll": [
+-119.60185,
+37.50902
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wśród gigantycznych sekwoi w południowej części Yosemite. Drzewa mają ponad 2000 lat.",
+"snap": 92,
+"szlak": false,
+"wys": 1896,
+"gora": 13,
+"kier": 0.5,
+"zasieg": 4.5,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2050,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Mariposa Grove, Mariposa County, CA, USA",
+[
+-119.61095,
+37.50159
+],
+"stop"
+],
+"km": 5.4,
+"up": 196,
+"max": 1912,
+"h": 1.6,
+"znak": 0.956,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.195,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-us-yosemite",
+"i": 5,
+"n": "Upper Yosemite Fall",
+"key": "Upper Yosemite Fall",
+"ll": [
+-119.59677,
+37.75697
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "w",
+"rt": null,
+"opis": "Stroma trasa na szczyt jednego z najwyższych wodospadów na świecie.",
+"snap": 12,
+"szlak": true,
+"wys": 1975,
+"gora": 98,
+"kier": 0.36,
+"zasieg": 3.7,
+"las500": {
+"las": 0.25,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Upper Yosemite Fall"
+],
+"schronisko": null,
+"kolejka": [
+11998,
+"?"
+],
+"droga": 1244,
+"txt": {
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"#7. Yosemite Valley Lodge",
+[
+-119.6006,
+37.74161
+],
+"stop"
+],
+"km": 10.9,
+"up": 1030,
+"max": 2042,
+"h": 4.6,
+"znak": 0.968,
+"asfalt": 0.032,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.045,
+"widocz": null,
+"przep45": 713,
+"przep_max": 52,
+"las": {
+"las": 0.68,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [
+"Lower Yosemite Fall",
+"Upper Yosemite Fall"
+],
+"schr_po": [],
+"q": "Q142409454",
+"jez": 0,
+"wysw": 0,
+"zdj": 27
+},
+{
+"hub": "h-us-yosemite",
+"i": 6,
+"n": "Taft Point",
+"key": "Taft Point",
+"ll": [
+-119.60461,
+37.71311
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka trasa do skalnego tarasu na krawędzi klifu nad doliną Yosemite, ok. 1000 m nad dnem. Bariery są tylko miejscami, więc uważaj z dziećmi. Dobre miejsce na zachód słońca.",
+"snap": 65,
+"szlak": false,
+"wys": 2271,
+"gora": 207,
+"kier": 0.36,
+"zasieg": 4.7,
+"las500": {
+"las": 0.46,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7604,
+"?"
+],
+"droga": 1463,
+"txt": {},
+"start": [
+"?",
+[
+-119.5882,
+37.71063
+],
+"park"
+],
+"km": 3.3,
+"up": 82,
+"max": 2357,
+"h": 0.9,
+"znak": 0.528,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 112,
+"przep_max": 72,
+"las": {
+"las": 0.76,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7675044",
+"jez": 3,
+"wysw": 24657,
+"zdj": 9
+},
+{
+"hub": "h-us-yosemite",
+"i": 7,
+"n": "Panorama Trail",
+"key": "Panorama Trail",
+"ll": [
+-119.57034,
+37.72008
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak z Glacier Point do doliny wzdłuż wodospadów Nevada i Vernal.",
+"snap": 6,
+"szlak": true,
+"wys": 2119,
+"gora": 56,
+"kier": 0.47,
+"zasieg": 6.2,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10333,
+"?"
+],
+"droga": 240,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-119.57549,
+37.72732
+],
+"park"
+],
+"km": 3.2,
+"up": 123,
+"max": 2218,
+"h": 0.9,
+"znak": 0.862,
+"asfalt": 0.085,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 16
+}
+]
+}
