@@ -1,0 +1,207 @@
+{
+"region": "h-it-ortler",
+"box": [
+46.431470000000004,
+10.42342,
+46.61009,
+10.749049999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-ortler",
+"i": 0,
+"n": "Rifugio Payer",
+"key": "Rifugio Payer (Payerhütte)",
+"ll": [
+10.54342,
+46.52771
+],
+"d": "trudna",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórskie wejście do schroniska na ścianie Ortlera. Lodowcowy krajobraz, długie podejście.",
+"snap": 11,
+"szlak": true,
+"wys": 2979,
+"gora": 258,
+"kier": 0.78,
+"zasieg": 9.1,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.35,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Payerhütte - Rifugio Payer"
+],
+"kolejka": [
+2347,
+"Des Alpes"
+],
+"droga": 2078,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+10.58226,
+46.52723
+],
+"park"
+],
+"km": 14.1,
+"up": 1159,
+"max": 2982,
+"h": 5.9,
+"znak": 0.991,
+"asfalt": 0.013,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 186,
+"przep_max": 45,
+"las": {
+"las": 0.27,
+"skala": 0.55,
+"lod": 0.11,
+"trawa": 0.17
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Payerhütte - Rifugio Payer",
+"Tabarettahütte - Rifugio Tabaretta"
+],
+"q": "Q2065333",
+"jez": 3,
+"wysw": 4158,
+"zdj": 11
+},
+{
+"hub": "h-it-ortler",
+"i": 1,
+"n": "Ortler Höhenweg",
+"key": "Ortler Höhenweg",
+"ll": [
+10.62905,
+46.51147
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak widokowy po dolinie Solda z widokami na lodowce Ortlera. Kilka dni lub krótsze odcinki.",
+"snap": null,
+"szlak": false,
+"wys": 2819,
+"gora": -47,
+"kier": 0.31,
+"zasieg": 3.2,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.71,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1039,
+"Schöntauf II - Beltovo II"
+],
+"droga": 2430,
+"txt": {
+"widok": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-it-ortler",
+"i": 2,
+"n": "Tabarettahütte",
+"key": "Tabarettahütte",
+"ll": [
+10.55077,
+46.53009
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod północną ścianą Ortlera.",
+"snap": 10,
+"szlak": true,
+"wys": 2542,
+"gora": 45,
+"kier": 0.44,
+"zasieg": 5.2,
+"las500": {
+"las": 0.02,
+"skala": 0.78,
+"lod": 0.23,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Tabarettahütte - Rifugio Tabaretta"
+],
+"kolejka": [
+2053,
+"Des Alpes"
+],
+"droga": 1457,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+10.58226,
+46.52723
+],
+"park"
+],
+"km": 9.1,
+"up": 684,
+"max": 2545,
+"h": 3.7,
+"znak": 0.986,
+"asfalt": 0.014,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.4,
+"skala": 0.34,
+"lod": 0.08,
+"trawa": 0.25
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Tabarettahütte - Rifugio Tabaretta"
+],
+"q": "Q1544290",
+"jez": 2,
+"wysw": 1246,
+"zdj": 5
+}
+]
+}
