@@ -1,0 +1,83 @@
+{
+"region": "h-us-ak-anchorage",
+"box": [
+61.00963,
+-149.78841,
+61.16963,
+-149.54841
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-ak-anchorage",
+"i": 0,
+"n": "Flattop Mountain",
+"key": "Flattop Mountain",
+"ll": [
+-149.66841,
+61.08963
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Najczęściej odwiedzany szlak Alaski: krótkie, strome podejście z widokiem na miasto, zatokę Cook Inlet i góry. Na końcu krótka wspinaczka po skałach.",
+"snap": 88,
+"szlak": false,
+"wys": 1079,
+"gora": 256,
+"kier": 0.94,
+"zasieg": 12.0,
+"las500": {
+"las": 0.0,
+"skala": 0.65,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6577,
+"?"
+],
+"droga": 1069,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Glen Alps Overlook",
+[
+-149.68413,
+61.10306
+],
+"park"
+],
+"km": 4.9,
+"up": 394,
+"max": 1079,
+"h": 2.1,
+"znak": 0.969,
+"asfalt": 0.031,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.099,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.15,
+"skala": 0.37,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5457992",
+"jez": 6,
+"wysw": 3840,
+"zdj": 4
+}
+]
+}
