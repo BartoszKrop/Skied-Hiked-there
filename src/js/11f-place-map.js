@@ -1244,7 +1244,7 @@ function placeCard(r, v) {
       ),
     about = phAbout(null, wx);
   hero.remove();
-  [nm, desc, link, ...act, mine, ...(W ? [lead, who, runs] : [hikes, lead, who]), visit, q(":scope>.rcat"), about]
+  [nm, desc, link, ...act, mine, ...(W ? [lead, who, runs, simResorts(r)] : [hikes, lead, who]), visit, q(":scope>.rcat"), about]
     .filter(Boolean)
     .forEach(e => close.before(e));
   fitName(h2);

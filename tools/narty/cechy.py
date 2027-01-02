@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Twarde dane ośrodków narciarskich z OpenSkiMap (ODbL) → tools/narty/pomiary.json. Uruchamia GitHub Actions (narty.yml).
-Wszystkie ośrodki z listy krajów w jednym przebiegu; ośrodek łączony z obszarem OpenSkiMap po odległości i długości tras. Brak dopasowania = brak wpisu."""
+Wszystkie ośrodki z aplikacji w jednym przebiegu; ośrodek łączony z obszarem OpenSkiMap po odległości i długości tras. Brak dopasowania = brak wpisu."""
 import json, math, sys, urllib.request
 sys.path.insert(0, "tools")
 from data import load
 
-KRAJE = "AT CH FR IT DE SI LI PL CZ ES SK US CA JP".split()
 URL = "https://tiles.openskimap.org/geojson/ski_areas.geojson"
 
 
@@ -51,7 +50,6 @@ def main():
     print("obszarów z trasami zjazdowymi:", len(A))
     out, brak = {}, []
     for r in load()["resorts"]:
-        if not set(r["c"].split(",")) & set(KRAJE): continue
         k = [(abs(math.log(dl / max(r.get("k") or dl, 1))) + km((r["x"], r["y"]), ll) / 10, ll, c) for ll, dl, c in A if km((r["x"], r["y"]), ll) < 15]
         if not k: brak.append(r["n"]); continue
         _, ll, c = min(k, key=lambda x: x[0])

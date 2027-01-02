@@ -19,12 +19,36 @@ function simSec(r, i) {
     const b = ev.target.closest("[data-k]");
     if (b) simGo(b.dataset.id, +b.dataset.k);
   };
+  simLoad(draw);
+  return e;
+}
+/* lista podobnych (cele i ośrodki w jednym pliku) dociąga się przy pierwszej potrzebie */
+function simLoad(draw) {
   if (SIM) draw();
   else if (window.PODOB_URL)
     fetch(window.PODOB_URL)
       .then(x => x.json())
       .then(d => ((SIM = d), draw()))
       .catch(() => {});
+}
+/* „Podobne ośrodki” na stronie ośrodka (tools/narty/podobne.py) */
+function simResorts(r) {
+  const e = phEl("sect simsec"),
+    draw = () => {
+      const L = (SIM[r.id] || []).map(id => byId[id]).filter(Boolean);
+      e.hidden = !L.length;
+      if (!L.length) return;
+      e.innerHTML = `<div class="sh"><b>${tr("Podobne ośrodki")}</b></div>${L.map(h => {
+        const on = wVisits[h.id] && wVisits[h.id].s === "v";
+        return `<button type="button" class="simr" data-id="${esc(h.id)}">${flag(h.c.split(",")[0])}<span><b>${esc(sname(h))}</b><small>${[h.k ? Math.round(h.k) + " km " + tr("tras") : "", h.e ? tr("do") + " " + h.e + " m" : ""].filter(Boolean).join(" · ")}</small></span>${on ? `<em title="${tr("Byłem")}">${CHK}</em>` : ""}${IC.chev}</button>`;
+      }).join("")}`;
+    };
+  e.hidden = true;
+  e.onclick = ev => {
+    const b = ev.target.closest("[data-id]");
+    if (b) openSheet1(b.dataset.id);
+  };
+  simLoad(draw);
   return e;
 }
 /* otwiera podobne miejsce; „wstecz” wraca do strony, z której się przyszło, w to samo miejsce przewinięcia */

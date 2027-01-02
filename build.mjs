@@ -34,7 +34,7 @@ if (existsSync("assets")) rmSync("assets", { recursive: true });
 mkdirSync("assets");
 const ctry = simplifyCountries(rd("src/countries.json")); // uproszczone przy buildzie (tools/ctry_simplify.mjs)
 const out = {};
-for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry], ["hdesc", "json", hdesc], ["trasy", "json", trasy], ["podobne", "json", rd("src/podobne.json")]]) {
+for (const [name, ext, body] of [["app", "js", app], ["data", "js", data], ["app", "css", css], ["countries", "json", ctry], ["hdesc", "json", hdesc], ["trasy", "json", trasy], ["podobne", "json", JSON.stringify({ ...JSON.parse(rd("src/podobne.json")), ...JSON.parse(rd("src/podobne-narty.json")) })]]) {
   const fn = `assets/${name}.${hash(body)}.${ext}`; writeFileSync(fn, body); out[name + "." + ext] = fn;
 }
 
