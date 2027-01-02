@@ -1,0 +1,145 @@
+{
+"region": "h-madeira-porto-santo",
+"box": [
+32.99788,
+-16.4543,
+33.16433,
+-16.20359
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-madeira-porto-santo",
+"i": 0,
+"n": "Pico do Castelo",
+"key": "Pico do Castelo",
+"ll": [
+-16.3343,
+33.07788
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Łatwe wejście na wzgórze nad wyspą, długa plaża po drugiej stronie.",
+"snap": 315,
+"szlak": false,
+"wys": 261,
+"gora": 76,
+"kier": 0.64,
+"zasieg": 11.9,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10,
+"txt": {},
+"start": [
+"?",
+[
+-16.33097,
+33.07285
+],
+"park"
+],
+"km": 1.3,
+"up": 27,
+"max": 157,
+"h": 0.3,
+"znak": 0.48,
+"asfalt": 0.264,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.818,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.56
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q10349549",
+"jez": 6,
+"wysw": 751,
+"zdj": 0
+},
+{
+"hub": "h-madeira-porto-santo",
+"i": 1,
+"n": "Pico do Facho",
+"key": "Pico do Facho",
+"ll": [
+-16.32359,
+33.08433
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla wokół Pico do Facho na Porto Santo, z widokiem na plażę i morze. Ścieżka jest kamienista i bez cienia.",
+"snap": 230,
+"szlak": false,
+"wys": 478,
+"gora": 190,
+"kier": 1.0,
+"zasieg": 19.6,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 633,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-16.34097,
+33.0877
+],
+"park"
+],
+"km": 5.8,
+"up": 205,
+"max": 366,
+"h": 1.7,
+"znak": 0.422,
+"asfalt": 0.827,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.827,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.08,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q4352988",
+"jez": 6,
+"wysw": 1153,
+"zdj": 0
+}
+]
+}
