@@ -1,0 +1,453 @@
+{
+"region": "h-pilsko",
+"box": [
+49.447970000000005,
+19.107429999999997,
+49.64075,
+19.43835
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pilsko",
+"i": 0,
+"n": "Pilsko (1557 m)",
+"key": "Pilsko (1557 m)",
+"ll": [
+19.3168,
+49.52797
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Drugi szczyt Beskidu Żywieckiego, pojawia się przy granicy ze Słowacją.",
+"snap": 0,
+"szlak": true,
+"wys": 1557,
+"gora": 125,
+"kier": 0.67,
+"zasieg": 11.4,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+808,
+"?"
+],
+"droga": 3811,
+"txt": {
+"gran": 1
+},
+"start": [
+"Korbielów Granica",
+[
+19.36725,
+49.54547
+],
+"stop"
+],
+"km": 9.8,
+"up": 732,
+"max": 1545,
+"h": 3.9,
+"znak": 1.0,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.8,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1431424",
+"jez": 13,
+"wysw": 27928,
+"zdj": 0
+},
+{
+"hub": "h-pilsko",
+"i": 1,
+"n": "Hala Miziowa",
+"key": "Hala Miziowa",
+"ll": [
+19.31835,
+49.54079
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod Pilskiem i początek szlaków na Pilsko, łatwy dojazd z Korbielowa. Polana z widokiem na Beskid Żywiecki.",
+"snap": 8,
+"szlak": true,
+"wys": 1270,
+"gora": 19,
+"kier": 0.42,
+"zasieg": 6.0,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+36,
+"Schronisko na Hali Miziowej"
+],
+"kolejka": [
+65,
+"?"
+],
+"droga": 2676,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+19.34645,
+49.5562
+],
+"park"
+],
+"km": 7.9,
+"up": 511,
+"max": 1275,
+"h": 2.9,
+"znak": 0.781,
+"asfalt": 0.055,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.97,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko na Hali Miziowej"
+],
+"q": null,
+"zdj": 7
+},
+{
+"hub": "h-pilsko",
+"i": 2,
+"n": "Rysianka (1322 m)",
+"key": "Rysianka (1322 m)",
+"ll": [
+19.22743,
+49.53644
+],
+"d": "średnia",
+"t": "4 h",
+"ct": "g",
+"rt": null,
+"opis": "Hala Rysianka z widokiem na Tatry, ze schroniskiem. Jedna z najładniejszych hal Beskidu Żywieckiego.",
+"snap": 319,
+"szlak": false,
+"wys": 1322,
+"gora": 132,
+"kier": 0.69,
+"zasieg": 11.6,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6364,
+"?"
+],
+"droga": 2293,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Złatna Huta",
+[
+19.21907,
+49.51226
+],
+"stop"
+],
+"km": 8.9,
+"up": 527,
+"max": 1269,
+"h": 3.1,
+"znak": 0.986,
+"asfalt": 0.207,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.915,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK na Hali Lipowskiej"
+],
+"q": "Q9324553",
+"jez": 3,
+"wysw": 13307,
+"zdj": 0
+},
+{
+"hub": "h-pilsko",
+"i": 3,
+"n": "Hala Rysianka – Romanka",
+"key": "Hala Rysianka – Romanka",
+"ll": [
+19.24192,
+49.56075
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Hala Rysianka",
+"Romanka"
+],
+"opis": "Trasa po jednych z najładniejszych hal w Beskidzie Żywieckim, z Romanką (1366 m). Dużo widoków, mało technicznie.",
+"snap": 0,
+"szlak": true,
+"wys": 1368,
+"gora": 188,
+"kier": 0.94,
+"zasieg": 15.9,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5879,
+"?"
+],
+"droga": 1916,
+"txt": {
+"widok": 1
+},
+"start": [
+"Złatna Huta",
+[
+19.21907,
+49.51226
+],
+"stop"
+],
+"km": 11.0,
+"up": 710,
+"max": 1368,
+"h": 3.6,
+"znak": 0.753,
+"asfalt": 0.092,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.742,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Schronisko PTTK na Rysiance"
+],
+"q": "Q11835335",
+"jez": 6,
+"wysw": 3571,
+"zdj": 1
+},
+{
+"hub": "h-pilsko",
+"i": 4,
+"n": "Hala Rysianka",
+"key": "Hala Rysianka",
+"ll": [
+19.23484,
+49.53493
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Duża hala ze schroniskiem PTTK, znana z widoków na Pilsko, Babią Górę i Tatry.",
+"snap": 34,
+"szlak": true,
+"wys": 1238,
+"gora": 59,
+"kier": 0.47,
+"zasieg": 6.4,
+"las500": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+157,
+"Schronisko PTTK na Rysiance"
+],
+"kolejka": [
+5831,
+"?"
+],
+"droga": 2160,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Złatna Huta",
+[
+19.21907,
+49.51226
+],
+"stop"
+],
+"km": 8.2,
+"up": 488,
+"max": 1239,
+"h": 2.9,
+"znak": 0.985,
+"asfalt": 0.224,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.989,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9334398",
+"jez": 2,
+"wysw": 2058,
+"zdj": 0
+},
+{
+"hub": "h-pilsko",
+"i": 5,
+"n": "Romanka",
+"key": "Romanka",
+"ll": [
+19.24192,
+49.56075
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Drugi po Pilsku z wybitnych szczytów Beskidu Żywieckiego, zalesiony i spokojny, ze stromym podejściem.",
+"snap": 0,
+"szlak": true,
+"wys": 1368,
+"gora": 188,
+"kier": 0.94,
+"zasieg": 15.9,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5879,
+"?"
+],
+"droga": 1916,
+"txt": {
+"cisza": 1,
+"trudne": 1
+},
+"start": [
+"Sopotnia Wielka Kamieniec",
+[
+19.30104,
+49.58414
+],
+"stop"
+],
+"km": 11.1,
+"up": 822,
+"max": 1367,
+"h": 4.3,
+"znak": 0.996,
+"asfalt": 0.047,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.411,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"Sopotnia"
+],
+"schr_po": [],
+"q": "Q11835335",
+"jez": 6,
+"wysw": 3571,
+"zdj": 1
+}
+]
+}
