@@ -11,7 +11,7 @@ function flyWarm(c, z, tilt) {
     add = (url, k) => {
       const n = 2 ** k,
         s = 512 * 2 ** (z - k), // bok kafelka na ekranie
-        dx = el.clientWidth / 2 / s,
+        dx = (el.clientWidth / 2 / s) * (tilt ? 1.8 : 1.3), // zapas poza ekran: w pochyleniu widać szerzej
         dy = el.clientHeight / 2 / s;
       for (let x = Math.floor(m.x * n - dx); x <= Math.floor(m.x * n + dx); x++)
         for (let y = Math.max(0, Math.floor(m.y * n - dy * (tilt ? 2 : 1))); y <= Math.min(n - 1, Math.floor(m.y * n + dy)); y++)
@@ -28,7 +28,7 @@ function flyWarm(c, z, tilt) {
   if (src && src.tiles) add(src.tiles[0], Math.min(14, Math.floor(z)));
   add(dem, Math.min(13, Math.round(z)));
   if (tilt) add(dem, Math.min(12, Math.round(z + 1))); // teren 3D ma gęstsze kafelki (m3mDem)
-  [...new Set(L.sort((a, b) => a[0] - b[0]).map(q => q[1]))].slice(0, 48).forEach(u => fetch(u).catch(() => {}));
+  [...new Set(L.sort((a, b) => a[0] - b[0]).map(q => q[1]))].slice(0, 72).forEach(u => fetch(u).catch(() => {}));
 }
 /* mapa leci do c = { center, zoom }; done() po zatrzymaniu. Nowy lot unieważnia poprzedni */
 async function flyRun(c, offset, done) {
@@ -57,6 +57,8 @@ async function flyRun(c, offset, done) {
         m3m.lot = tilt;
         m3Chip();
         flyFlat();
+        /* kafelek przy brzegu potrafił czekać do ruchu palcem: po locie MapLibre dwa razy sam sprawdza, czego brakuje */
+        [1200, 3500].forEach(ms => setTimeout(() => ML && !ML.isMoving() && ML._update && ML._update(true), ms));
       }
       done();
     };
