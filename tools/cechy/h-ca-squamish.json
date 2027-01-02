@@ -1,0 +1,304 @@
+{
+"region": "h-ca-squamish",
+"box": [
+49.596810000000005,
+-123.27431,
+49.8653,
+-122.86881
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-squamish",
+"i": 0,
+"n": "Stawamus Chief",
+"key": "Stawamus Chief",
+"ll": [
+-123.15431,
+49.67757
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście po schodach i łańcuchach na granitowy szczyt nad fiordem Howe Sound.",
+"snap": 102,
+"szlak": false,
+"wys": 74,
+"gora": -91,
+"kier": 0.53,
+"zasieg": 5.8,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": [
+370,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+335,
+"Sea to Sky Gondola Base Terminal"
+],
+"droga": 965,
+"txt": {
+"gran": 1,
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-123.1195,
+49.70542
+],
+"park"
+],
+"km": 10.1,
+"up": 122,
+"max": 78,
+"h": 2.4,
+"znak": 0.0,
+"asfalt": 0.129,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.825,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 9
+},
+{
+"hub": "h-ca-squamish",
+"i": 1,
+"n": "Elfin Lakes",
+"key": "Elfin Lakes",
+"ll": [
+-122.98881,
+49.7853
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak w parku Garibaldi do jezior z widokiem na Mamquam. Dość długi.",
+"snap": 52,
+"szlak": false,
+"wys": 1484,
+"gora": 89,
+"kier": 0.47,
+"zasieg": 5.3,
+"las500": {
+"las": 0.32,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": [
+45,
+"Elfin Lakes",
+2.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 5402,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-123.0537,
+49.75022
+],
+"park"
+],
+"km": 18.9,
+"up": 733,
+"max": 1598,
+"h": 5.4,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.958,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.61,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"Brandvold Falls",
+"Elfin Lakes"
+],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-ca-squamish",
+"i": 2,
+"n": "Shannon Falls",
+"key": "Shannon Falls",
+"ll": [
+-123.15399,
+49.70273
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z najwyższych wodospadów Kolumbii Brytyjskiej, krótki spacer przy drodze Sea to Sky.",
+"snap": 259,
+"szlak": false,
+"wys": 5,
+"gora": -6,
+"kier": 0.83,
+"zasieg": 7.5,
+"las500": {
+"las": 0.37,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3063,
+"Sea to Sky Gondola Base Terminal"
+],
+"droga": 31,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Cleveland at Pemberton",
+[
+-123.15039,
+49.70199
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 5,
+"h": 0.0,
+"znak": 0.183,
+"asfalt": 0.183,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 1,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-squamish",
+"i": 3,
+"n": "Sea to Summit Trail",
+"key": "Sea to Summit Trail",
+"ll": [
+-123.14606,
+49.67681
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Strome schody i ścieżki ze Squamish do górnej stacji gondoli z widokiem na fiord Howe Sound.",
+"snap": 4,
+"szlak": true,
+"wys": 280,
+"gora": -100,
+"kier": 0.17,
+"zasieg": 2.2,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": [
+273,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+810,
+"Sea to Sky Gondola Base Terminal"
+],
+"droga": 1421,
+"txt": {
+"widok": 1,
+"kolej": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-123.1195,
+49.70542
+],
+"park"
+],
+"km": 11.5,
+"up": 327,
+"max": 289,
+"h": 3.1,
+"znak": 0.122,
+"asfalt": 0.113,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.846,
+"widocz": 1,
+"przep45": 101,
+"przep_max": 43,
+"las": {
+"las": 0.7,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+}
+]
+}
