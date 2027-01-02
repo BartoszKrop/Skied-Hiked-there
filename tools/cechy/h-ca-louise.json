@@ -1,0 +1,702 @@
+{
+"region": "h-ca-louise",
+"box": [
+51.23534,
+-116.36422,
+51.49642,
+-116.03276
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-louise",
+"i": 0,
+"n": "Lake Agnes Tea House",
+"key": "Lake Agnes Tea House",
+"ll": [
+-116.24422,
+51.41642
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak ponad jeziorem Louise do herbaciarni nad jeziorem Agnes. Chata istnieje od 1905.",
+"snap": 13,
+"szlak": true,
+"wys": 2165,
+"gora": 5,
+"kier": 0.39,
+"zasieg": 5.2,
+"las500": {
+"las": 0.65,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+22,
+"Lake Agnes",
+15.1
+],
+"wodospad": [
+26,
+"Bridal Veil Falls"
+],
+"schronisko": null,
+"kolejka": [
+6427,
+"Grizzly Express Gondola"
+],
+"droga": 1890,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Banff Explorer Pick-up/Drop Off",
+[
+-116.21487,
+51.41588
+],
+"stop"
+],
+"km": 7.5,
+"up": 400,
+"max": 2161,
+"h": 2.6,
+"znak": 0.874,
+"asfalt": 0.124,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.979,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.93,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"Bridal Veil Falls",
+"Lake Agnes",
+"Lake Louise",
+"Mirror Lake"
+],
+"schr_po": [],
+"q": "Q22522609",
+"jez": 1,
+"wysw": 0,
+"zdj": 37
+},
+{
+"hub": "h-ca-louise",
+"i": 1,
+"n": "Plain of Six Glaciers",
+"key": "Plain of Six Glaciers",
+"ll": [
+-116.23977,
+51.40811
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak nad jeziorem Louise do herbaciarni pod lodowcami. Widok na Victoria Glacier.",
+"snap": 414,
+"szlak": false,
+"wys": 1812,
+"gora": -157,
+"kier": 0.22,
+"zasieg": 2.7,
+"las500": {
+"las": 0.66,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+15,
+"Lake Louise",
+212.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6621,
+"?"
+],
+"droga": 1876,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Banff Explorer Pick-up/Drop Off",
+[
+-116.21487,
+51.41588
+],
+"stop"
+],
+"km": 4.3,
+"up": 193,
+"max": 1959,
+"h": 1.4,
+"znak": 0.779,
+"asfalt": 0.217,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.964,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.85,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [
+"Lake Louise"
+],
+"schr_po": [],
+"q": null,
+"zdj": 27
+},
+{
+"hub": "h-ca-louise",
+"i": 2,
+"n": "Larch Valley – Sentinel Pass",
+"key": "Larch Valley – Sentinel Pass",
+"ll": [
+-116.2219,
+51.34055
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": [
+"Larch Valley",
+"Sentinel Pass"
+],
+"opis": "Złote modrzewie jesienią, przełęcz nad Moraine Lake; w sezonie grupy min. 4 osoby.",
+"snap": 0,
+"szlak": false,
+"wys": 2582,
+"gora": -62,
+"kier": 0.39,
+"zasieg": 2.5,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+525,
+"Minnestima Lakes",
+32.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+11972,
+"?"
+],
+"droga": 8102,
+"txt": {},
+"start": [
+"Moraine Lake",
+[
+-116.18188,
+51.32837
+],
+"stop"
+],
+"km": 11.1,
+"up": 702,
+"max": 2585,
+"h": 3.6,
+"znak": 0.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.345,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.63,
+"skala": 0.27,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"Minnestima Lakes",
+"Moraine Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-louise",
+"i": 3,
+"n": "Consolation Lakes",
+"key": "Consolation Lakes",
+"ll": [
+-116.15276,
+51.31534
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Spokojny spacer z Moraine Lake do dwóch jezior. Dobrze zobaczyć na początku dnia.",
+"snap": 124,
+"szlak": false,
+"wys": 1970,
+"gora": -158,
+"kier": 0.22,
+"zasieg": 2.2,
+"las500": {
+"las": 0.42,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+90,
+"Consolation Lakes",
+25.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13838,
+"Larch Express"
+],
+"droga": 6647,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"Moraine Lake",
+[
+-116.18188,
+51.32837
+],
+"stop"
+],
+"km": 6.8,
+"up": 127,
+"max": 1984,
+"h": 1.7,
+"znak": 0.0,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.052,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.82,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Consolation Lakes",
+"Moraine Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ca-louise",
+"i": 4,
+"n": "Eiffel Lake",
+"key": "Eiffel Lake",
+"ll": [
+-116.24406,
+51.32136
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak nad doliną Dziesięciu Szczytów, z widokiem na Moraine Lake. Dobre w czasie modrzewi jesienią.",
+"snap": 352,
+"szlak": false,
+"wys": 2281,
+"gora": -73,
+"kier": 0.17,
+"zasieg": 2.2,
+"las500": {
+"las": 0.15,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+84,
+"Eiffel Lake",
+12.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14518,
+"?"
+],
+"droga": 10552,
+"txt": {
+"widok": 1
+},
+"start": [
+"Moraine Lake",
+[
+-116.18188,
+51.32837
+],
+"stop"
+],
+"km": 11.1,
+"up": 502,
+"max": 2337,
+"h": 3.4,
+"znak": 0.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.181,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.84,
+"skala": 0.16,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"Moraine Lake"
+],
+"schr_po": [],
+"q": "Q22378173",
+"jez": 1,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-ca-louise",
+"i": 5,
+"n": "Larch Valley",
+"key": "Larch Valley",
+"ll": [
+-116.19009,
+51.32564
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Dolina słynąca z jesiennych, złotych modrzewi nad jeziorem Moraine.",
+"snap": 6,
+"szlak": false,
+"wys": 1964,
+"gora": -68,
+"kier": 0.47,
+"zasieg": 3.6,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+390,
+"Moraine Lake",
+117.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13005,
+"?"
+],
+"droga": 8052,
+"txt": {
+"woda": 1
+},
+"start": [
+"Moraine Lake",
+[
+-116.18188,
+51.32837
+],
+"stop"
+],
+"km": 1.6,
+"up": 73,
+"max": 1963,
+"h": 0.5,
+"znak": 0.0,
+"asfalt": 0.041,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.93,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Moraine Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-ca-louise",
+"i": 6,
+"n": "Sentinel Pass",
+"key": "Sentinel Pass",
+"ll": [
+-116.2219,
+51.34055
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoka przełęcz nad Jeziorem Moraine. W sezonie mogą obowiązywać ograniczenia (niedźwiedzie).",
+"snap": 0,
+"szlak": false,
+"wys": 2582,
+"gora": -62,
+"kier": 0.39,
+"zasieg": 2.5,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+525,
+"Minnestima Lakes",
+32.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+11972,
+"?"
+],
+"droga": 8102,
+"txt": {
+"gran": 1,
+"woda": 1
+},
+"start": [
+"Moraine Lake",
+[
+-116.18188,
+51.32837
+],
+"stop"
+],
+"km": 11.1,
+"up": 694,
+"max": 2584,
+"h": 4.1,
+"znak": 0.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.345,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.64,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"Minnestima Lakes",
+"Moraine Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-louise",
+"i": 7,
+"n": "Lakeshore Trail",
+"key": "Lakeshore Trail",
+"ll": [
+-116.21186,
+51.41582
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Płaski spacer ok. 6 km wzdłuż jeziora Louise, z widokiem na lodowiec w głębi doliny.",
+"snap": 22,
+"szlak": false,
+"wys": 1757,
+"gora": -8,
+"kier": 0.69,
+"zasieg": 8.5,
+"las500": {
+"las": 0.69,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+307,
+"Lake Louise",
+212.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4556,
+"?"
+],
+"droga": 22,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Lake Louise Lakeshore",
+[
+-116.21186,
+51.41582
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1756,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 1,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 163
+},
+{
+"hub": "h-ca-ohara",
+"i": 1,
+"n": "Opabin Plateau",
+"key": "Opabin Plateau",
+"ll": [
+-116.31503,
+51.34122
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak przez płaskowyż z mniejszymi jeziorami i widokiem na Lake O'Hara.",
+"snap": 338,
+"szlak": false,
+"wys": 2295,
+"gora": -106,
+"kier": 0.14,
+"zasieg": 2.2,
+"las500": {
+"las": 0.14,
+"skala": 0.75,
+"lod": 0.03,
+"trawa": 0.06
+},
+"jezioro": [
+138,
+"Opabin Lake",
+5.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10734,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Lake O'Hara",
+[
+-116.33704,
+51.35639
+],
+"stop"
+],
+"km": 4.9,
+"up": 214,
+"max": 2240,
+"h": 1.5,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.01,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.73,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [
+"?",
+"Cascade Lakes",
+"Hungabee Lake",
+"Lake O'Hara",
+"Mary Lake",
+"Moor Lakes"
+],
+"schr_po": [],
+"q": "Q22445765",
+"jez": 5,
+"wysw": 609,
+"zdj": 3
+}
+]
+}
