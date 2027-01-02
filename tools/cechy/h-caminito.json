@@ -1,0 +1,83 @@
+{
+"region": "h-caminito",
+"box": [
+36.85253,
+-4.90899,
+37.01253,
+-4.66899
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-caminito",
+"i": 0,
+"n": "Caminito del Rey",
+"key": "Caminito del Rey",
+"ll": [
+-4.78899,
+36.93253
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "k",
+"rt": null,
+"opis": "Ok. 8 km kładek wiszących nad wąwozem El Chorro; wejście tylko z biletem i rezerwacją.",
+"snap": 3,
+"szlak": true,
+"wys": 306,
+"gora": -107,
+"kier": 0.0,
+"zasieg": 0.7,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": [
+16,
+"Embalse del Gaitanejo",
+62.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 867,
+"txt": {},
+"start": [
+"?",
+[
+-4.79951,
+36.93109
+],
+"park"
+],
+"km": 2.7,
+"up": 104,
+"max": 397,
+"h": 0.8,
+"znak": 0.994,
+"asfalt": 0.352,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"?",
+"Embalse del Conde del Guadalhorce",
+"Embalse del Gaitanejo"
+],
+"schr_po": [],
+"q": null,
+"zdj": 20
+}
+]
+}
