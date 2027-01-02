@@ -1,0 +1,149 @@
+{
+"region": "h-ca-gaspe",
+"box": [
+48.780190000000005,
+-66.08091,
+49.06872,
+-65.82824
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-gaspe",
+"i": 0,
+"n": "Mont Jacques-Cartier",
+"key": "Mont Jacques-Cartier",
+"ll": [
+-65.94824,
+48.98872
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na plateau z karibu i widokiem na Chic-Chocs. Jeden z najwyższych szczytów Quebecu.",
+"snap": 28,
+"szlak": true,
+"wys": 1270,
+"gora": 88,
+"kier": 0.58,
+"zasieg": 9.9,
+"las500": {
+"las": 0.02,
+"skala": 0.63,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4819,
+"txt": {
+"widok": 1
+},
+"start": [
+"Navette Mont-Jacques-Cartier (retour)",
+[
+-65.92254,
+49.00856
+],
+"stop"
+],
+"km": 8.0,
+"up": 465,
+"max": 1270,
+"h": 2.8,
+"znak": 0.996,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.004,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.58,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"Lac à René"
+],
+"schr_po": [],
+"q": "Q1628389",
+"jez": 9,
+"wysw": 12776,
+"zdj": 0
+},
+{
+"hub": "h-ca-gaspe",
+"i": 1,
+"n": "Mont Albert",
+"key": "Mont Albert",
+"ll": [
+-65.96091,
+48.86019
+],
+"d": "trudna",
+"t": "7–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla na płaskowyż alpejski Mont Albert w Gaspésie, ze schroniskiem. Wymagająca, ale z widokiem na tundrę i szczyty.",
+"snap": 492,
+"szlak": false,
+"wys": 778,
+"gora": 37,
+"kier": 0.42,
+"zasieg": 5.9,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 892,
+"txt": {
+"widok": 1,
+"schron": 1,
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-66.04126,
+48.88451
+],
+"park"
+],
+"km": 16.4,
+"up": 184,
+"max": 807,
+"h": 4.0,
+"znak": 0.0,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.976,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.87,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
