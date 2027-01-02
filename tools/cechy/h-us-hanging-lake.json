@@ -1,0 +1,82 @@
+{
+"region": "h-us-hanging-lake",
+"box": [
+39.52141,
+-107.31177000000001,
+39.68141,
+-107.07177
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-hanging-lake",
+"i": 0,
+"n": "Hanging Lake",
+"key": "Hanging Lake",
+"ll": [
+-107.19177,
+39.60141
+],
+"d": "średnia",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Stroma trasa do jeziora z wodospadami, otoczonego klifami. Wymagane pozwolenie.",
+"snap": 23,
+"szlak": false,
+"wys": 2188,
+"gora": -155,
+"kier": 0.11,
+"zasieg": 0.9,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 6389,
+"txt": {
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"Glenwood Canyon Trailhead",
+[
+-107.10544,
+39.62666
+],
+"park"
+],
+"km": 20.8,
+"up": 372,
+"max": 2187,
+"h": 5.3,
+"znak": 0.0,
+"asfalt": 0.832,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.43,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q5647998",
+"jez": 4,
+"wysw": 17083,
+"zdj": 21
+}
+]
+}
