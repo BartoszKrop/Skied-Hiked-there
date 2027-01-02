@@ -1,0 +1,1476 @@
+{
+"region": "h-courmayeur",
+"box": [
+45.61634,
+6.6133,
+45.96472,
+7.18564
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-chamonix",
+"i": 1,
+"n": "Grand Balcon Sud (Planpraz – Flégère)",
+"key": "Grand Balcon Sud (Planpraz – Flégère)",
+"ll": [
+6.84929,
+45.94067
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Planpraz",
+"La Flégère"
+],
+"opis": "Widokowy szlak po południowej stronie doliny, naprzeciw masywu Mont Blanc.",
+"snap": 8,
+"szlak": true,
+"wys": 2059,
+"gora": -10,
+"kier": 0.44,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+224,
+"Parsa"
+],
+"droga": 1875,
+"txt": {
+"widok": 1
+},
+"start": [
+"Parking du Brévent",
+[
+6.86237,
+45.92476
+],
+"park"
+],
+"km": 13.1,
+"up": 1143,
+"max": 1900,
+"h": 4.8,
+"znak": 0.585,
+"asfalt": 0.046,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.926,
+"widocz": 2,
+"przep45": 242,
+"przep_max": 44,
+"las": {
+"las": 0.68,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.27
+},
+"wody_po": [
+"Retenue de la Flégère"
+],
+"schr_po": [
+"La Flégère"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-chamonix",
+"i": 2,
+"n": "Mer de Glace",
+"key": "Montenvers – Mer de Glace",
+"ll": [
+6.93867,
+45.91365
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Z kolejką na Montenvers, potem szlakiem nad lodowiec Mer de Glace.",
+"snap": 23,
+"szlak": false,
+"wys": 1999,
+"gora": -115,
+"kier": 0.25,
+"zasieg": 3.0,
+"las500": {
+"las": 0.0,
+"skala": 0.88,
+"lod": 0.55,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1974,
+"Mer de Glace"
+],
+"droga": 4410,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Montenvers - Mer de Glace",
+[
+6.91742,
+45.93173
+],
+"stop"
+],
+"km": 6.4,
+"up": 364,
+"max": 1996,
+"h": 2.0,
+"znak": 0.103,
+"asfalt": 0.0,
+"ubz_m": 172,
+"sac": 5,
+"sac_znane": 0.864,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.19,
+"skala": 0.63,
+"lod": 0.14,
+"trawa": 0.1
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-chamonix",
+"i": 3,
+"n": "Tour du Mont Blanc",
+"key": "Tour du Mont Blanc",
+"ll": [
+6.7333,
+45.69634
+],
+"d": "trudna",
+"t": "10–11 dni",
+"ct": "g",
+"rt": null,
+"opis": "Klasyczny trekking dookoła Mont Blanc przez Francję, Włochy i Szwajcarię.",
+"snap": 2,
+"szlak": true,
+"wys": 1563,
+"gora": -141,
+"kier": 0.19,
+"zasieg": 1.8,
+"las500": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9512,
+"Télésiège de la Bûche Croisée G2"
+],
+"droga": 33,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+6.7339,
+45.69624
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 1560,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 0.316,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 42
+},
+{
+"hub": "h-chamonix",
+"i": 4,
+"n": "Aiguille du Midi – Plan de l'Aiguille",
+"key": "Aiguille du Midi – Plan de l'Aiguille",
+"ll": [
+6.88921,
+45.89757
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Aiguille du Midi",
+"Plan de l'Aiguille"
+],
+"opis": "Z kolejki zejście do Plan de l'Aiguille z widokiem na Mont Blanc.",
+"snap": 426,
+"szlak": false,
+"wys": 2367,
+"gora": -14,
+"kier": 0.5,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.35,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+545,
+"Aiguille du Midi 2"
+],
+"droga": 2489,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Refuge du Nid d'Aigle",
+[
+6.79936,
+45.85629
+],
+"stop"
+],
+"km": 41.4,
+"up": 4380,
+"max": 4788,
+"h": 16.5,
+"znak": 0.168,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 6,
+"sac_znane": 0.993,
+"widocz": 6,
+"przep45": 916,
+"przep_max": 46,
+"las": {
+"las": 0.03,
+"skala": 0.72,
+"lod": 0.58,
+"trawa": 0.24
+},
+"wody_po": [],
+"schr_po": [
+"Cabane des Rognes",
+"Refuge Vallot",
+"Refuge des Grands Mulets",
+"Refuge du Goûter",
+"Refuge du Nid d'Aigle",
+"Refuge du Plan de L'Aiguille"
+],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-chamonix",
+"i": 6,
+"n": "Grand Balcon Nord",
+"key": "Grand Balcon Nord",
+"ll": [
+6.91596,
+45.92946
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Trasa z Montenvers (dojazd kolejką zębatą) wzdłuż zbocza w stronę Plan de l'Aiguille. Daje widoki na Aiguilles de Chamonix i Mer de Glace bez ostrego podejścia.",
+"snap": 13,
+"szlak": true,
+"wys": 2037,
+"gora": 141,
+"kier": 0.56,
+"zasieg": 4.3,
+"las500": {
+"las": 0.43,
+"skala": 0.26,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+233,
+"Mer de Glace"
+],
+"droga": 1951,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Montenvers - Mer de Glace",
+[
+6.91742,
+45.93173
+],
+"stop"
+],
+"km": 2.0,
+"up": 141,
+"max": 2034,
+"h": 0.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.48,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 89
+},
+{
+"hub": "h-chamonix",
+"i": 8,
+"n": "Aiguillette des Houches",
+"key": "Aiguillette des Houches",
+"ll": [
+6.80539,
+45.92136
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Popularny szczyt nad doliną Chamonix z szerokim widokiem na masyw Mont Blanc.",
+"snap": 17,
+"szlak": true,
+"wys": 2251,
+"gora": 221,
+"kier": 0.97,
+"zasieg": 11.7,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": [
+558,
+"Lac de l'Aiguillette",
+0.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2836,
+"Brévent"
+],
+"droga": 1798,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+6.81165,
+45.90553
+],
+"park"
+],
+"km": 9.2,
+"up": 864,
+"max": 2256,
+"h": 4.2,
+"znak": 1.0,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q113611495",
+"jez": 1,
+"wysw": 792,
+"zdj": 55
+},
+{
+"hub": "h-chamonix",
+"i": 10,
+"n": "Gorges de la Diosaz",
+"key": "Gorges de la Diosaz (Servoz)",
+"ll": [
+6.78564,
+45.93402
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Kładki i schody w wąskim wąwozie z wodospadem, krótka wycieczka przy złej pogodzie.",
+"snap": 274,
+"szlak": false,
+"wys": 1080,
+"gora": -220,
+"kier": 0.14,
+"zasieg": 1.9,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3242,
+"Arc en Ciel"
+],
+"droga": 757,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+6.77134,
+45.93727
+],
+"park"
+],
+"km": 4.0,
+"up": 324,
+"max": 1214,
+"h": 1.7,
+"znak": 1.0,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.85,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-chamonix",
+"i": 12,
+"n": "Planpraz",
+"key": "Planpraz",
+"ll": [
+6.85789,
+45.92995
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pośrednia stacja kolejki na Flégère i początek widokowego balkonu naprzeciw masywu Mont Blanc.",
+"snap": 48,
+"szlak": true,
+"wys": 1498,
+"gora": 33,
+"kier": 0.5,
+"zasieg": 4.8,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+640,
+"Savoy"
+],
+"droga": 564,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Parking du Brévent",
+[
+6.86237,
+45.92476
+],
+"park"
+],
+"km": 3.6,
+"up": 413,
+"max": 1528,
+"h": 1.9,
+"znak": 0.018,
+"asfalt": 0.149,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.48,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-chamonix",
+"i": 13,
+"n": "La Flégère",
+"key": "La Flégère",
+"ll": [
+6.88707,
+45.96054
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górny taras po południowej stronie doliny Chamonix, z widokiem na Mont Blanc i lodowce.",
+"snap": 9,
+"szlak": true,
+"wys": 1881,
+"gora": 109,
+"kier": 0.61,
+"zasieg": 6.5,
+"las500": {
+"las": 0.45,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": [
+93,
+"Retenue de la Flégère",
+1.1
+],
+"wodospad": null,
+"schronisko": [
+63,
+"La Flégère"
+],
+"kolejka": [
+23,
+"Flégère"
+],
+"droga": 1177,
+"txt": {
+"widok": 1
+},
+"start": [
+"Les Tines",
+[
+6.89971,
+45.95077
+],
+"stop"
+],
+"km": 10.8,
+"up": 824,
+"max": 1879,
+"h": 4.3,
+"znak": 0.549,
+"asfalt": 0.061,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.933,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.73,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [
+"Retenue de la Flégère"
+],
+"schr_po": [
+"La Flégère"
+],
+"q": "Q120319187",
+"jez": 0,
+"wysw": 0,
+"zdj": 14
+},
+{
+"hub": "h-chamonix",
+"i": 14,
+"n": "Le Brévent",
+"key": "Le Brévent",
+"ll": [
+6.83783,
+45.93391
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z kolejką nad Chamonix i jednym z najlepszych widoków na Mont Blanc.",
+"snap": 42,
+"szlak": true,
+"wys": 2444,
+"gora": 286,
+"kier": 0.83,
+"zasieg": 8.2,
+"las500": {
+"las": 0.0,
+"skala": 0.54,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+44,
+"Brévent"
+],
+"droga": 1919,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+6.81165,
+45.90553
+],
+"park"
+],
+"km": 12.1,
+"up": 1107,
+"max": 2472,
+"h": 5.4,
+"znak": 1.0,
+"asfalt": 0.001,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.971,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.23,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.61
+},
+"wody_po": [],
+"schr_po": [
+"Refuge de Bellachat"
+],
+"q": "Q995694",
+"jez": 11,
+"wysw": 10988,
+"zdj": 44
+},
+{
+"hub": "h-chamonix",
+"i": 15,
+"n": "Aiguille du Midi",
+"key": "Aiguille du Midi",
+"ll": [
+6.88735,
+45.87864
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna iglica z kolejką z Chamonix, z tarasami na wysokości ponad 3800 m.",
+"snap": 6,
+"szlak": false,
+"wys": 3692,
+"gora": 388,
+"kier": 0.75,
+"zasieg": 8.5,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.77,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+77,
+"Aiguille du Midi 2"
+],
+"droga": 3795,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Refuge du Nid d'Aigle",
+[
+6.79936,
+45.85629
+],
+"stop"
+],
+"km": 31.8,
+"up": 4154,
+"max": 4788,
+"h": 14.0,
+"znak": 0.001,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 6,
+"sac_znane": 0.986,
+"widocz": 6,
+"przep45": 732,
+"przep_max": 48,
+"las": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.66,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [
+"Cabane des Rognes",
+"Refuge Vallot",
+"Refuge du Goûter",
+"Refuge du Nid d'Aigle"
+],
+"q": "Q404728",
+"jez": 41,
+"wysw": 224318,
+"zdj": 0
+},
+{
+"hub": "h-chamonix",
+"i": 16,
+"n": "Plan de l'Aiguille",
+"key": "Plan de l'Aiguille",
+"ll": [
+6.88921,
+45.89757
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pośrednia stacja kolejki na Aiguille du Midi, skąd rozchodzą się szlaki pod lodowcami.",
+"snap": 426,
+"szlak": false,
+"wys": 2367,
+"gora": -14,
+"kier": 0.5,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.35,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+545,
+"Aiguille du Midi 2"
+],
+"droga": 2489,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Montenvers - Mer de Glace",
+[
+6.91742,
+45.93173
+],
+"stop"
+],
+"km": 13.8,
+"up": 740,
+"max": 2292,
+"h": 4.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.14,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [
+"Refuge du Plan de L'Aiguille"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-chamonix",
+"i": 17,
+"n": "Tête Rousse",
+"key": "Tête Rousse",
+"ll": [
+6.82036,
+45.85607
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na popularnej drodze na Mont Blanc. Wyżej potrzebne doświadczenie wysokogórskie.",
+"snap": 19,
+"szlak": false,
+"wys": 3183,
+"gora": 120,
+"kier": 0.44,
+"zasieg": 8.4,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.62,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+219,
+"Refuge d'hiver de Tête Rousse"
+],
+"kolejka": [
+3696,
+"Mont Blanc"
+],
+"droga": 3291,
+"txt": {
+"schron": 1,
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"Refuge du Nid d'Aigle",
+[
+6.79936,
+45.85629
+],
+"stop"
+],
+"km": 6.1,
+"up": 787,
+"max": 3176,
+"h": 3.4,
+"znak": 0.004,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.927,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.0,
+"skala": 0.92,
+"lod": 0.29,
+"trawa": 0.08
+},
+"wody_po": [],
+"schr_po": [
+"Cabane des Rognes",
+"Refuge du Nid d'Aigle"
+],
+"q": "Q1152206",
+"jez": 6,
+"wysw": 7319,
+"zdj": 6
+},
+{
+"hub": "h-courmayeur",
+"i": 0,
+"n": "Rifugio Bonatti",
+"key": "Rifugio Bonatti (Val Ferret)",
+"ll": [
+7.03364,
+45.84691
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak w stronę Mont Blanc przez Val Ferret, częsty fragment Tour du Mont Blanc.",
+"snap": 32,
+"szlak": true,
+"wys": 2017,
+"gora": -5,
+"kier": 0.5,
+"zasieg": 4.1,
+"las500": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Walter Bonatti"
+],
+"kolejka": [
+6783,
+"Pavillon/The Mountain"
+],
+"droga": 790,
+"txt": {},
+"start": [
+"Bivio rifugio Bonatti",
+[
+7.02777,
+45.85339
+],
+"stop"
+],
+"km": 3.3,
+"up": 324,
+"max": 2021,
+"h": 1.5,
+"znak": 0.997,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Walter Bonatti"
+],
+"q": "Q478064",
+"jez": 4,
+"wysw": 2399,
+"zdj": 23
+},
+{
+"hub": "h-courmayeur",
+"i": 1,
+"n": "Rifugio Elena",
+"key": "Rifugio Elena",
+"ll": [
+7.06564,
+45.88472
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak pod lodowiec Pré de Bar, w Val Ferret. Widoki na Mont Blanc po włoskiej stronie.",
+"snap": 14,
+"szlak": true,
+"wys": 2037,
+"gora": -105,
+"kier": 0.39,
+"zasieg": 3.2,
+"las500": {
+"las": 0.03,
+"skala": 0.25,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Elena"
+],
+"kolejka": [
+5761,
+"Arpalle II"
+],
+"droga": 1589,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+7.05485,
+45.87247
+],
+"park"
+],
+"km": 3.8,
+"up": 251,
+"max": 2039,
+"h": 1.4,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.02,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.93
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Elena"
+],
+"q": "Q889026",
+"jez": 6,
+"wysw": 1546,
+"zdj": 0
+},
+{
+"hub": "h-courmayeur",
+"i": 3,
+"n": "Tour du Mont Blanc (etap włoski)",
+"key": "Tour du Mont Blanc (etap włoski)",
+"ll": [
+6.7333,
+45.69634
+],
+"d": "trudna",
+"t": "1–2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Włoski odcinek klasycznej pętli wokół Mont Blanc, zwykle z noclegiem w schronisku.",
+"snap": 2,
+"szlak": true,
+"wys": 1563,
+"gora": -141,
+"kier": 0.19,
+"zasieg": 1.8,
+"las500": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9512,
+"Télésiège de la Bûche Croisée G2"
+],
+"droga": 33,
+"txt": {
+"schron": 1,
+"petla": 1
+},
+"start": [
+"La Visaille",
+[
+6.90026,
+45.78556
+],
+"stop"
+],
+"km": 38.5,
+"up": 1884,
+"max": 2511,
+"h": 11.7,
+"znak": 0.996,
+"asfalt": 0.358,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.987,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.09,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [
+"?",
+"Lago del Miage"
+],
+"schr_po": [
+"La Casermetta",
+"Refuge des Mottets"
+],
+"q": null,
+"zdj": 42
+},
+{
+"hub": "h-courmayeur",
+"i": 4,
+"n": "Rifugio Bertone",
+"key": "Rifugio Bertone",
+"ll": [
+6.97886,
+45.80924
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko nad Courmayeur z widokiem na masyw Mont Blanc.",
+"snap": 18,
+"szlak": true,
+"wys": 1991,
+"gora": 231,
+"kier": 0.86,
+"zasieg": 6.7,
+"las500": {
+"las": 0.43,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Bertone"
+],
+"kolejka": [
+1749,
+"Val Veny"
+],
+"droga": 928,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Parcheggio della Val Sapin",
+[
+6.98381,
+45.80098
+],
+"park"
+],
+"km": 5.3,
+"up": 592,
+"max": 1992,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.79,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Bertone",
+"Rifugio Giorgio Bertone"
+],
+"q": "Q1777546",
+"jez": 2,
+"wysw": 532,
+"zdj": 29
+},
+{
+"hub": "h-contamines",
+"i": 0,
+"n": "Notre-Dame de la Gorge",
+"key": "Notre-Dame de la Gorge",
+"ll": [
+6.71524,
+45.79205
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer starą drogą rzymską do kaplicy w głębi doliny Bonnant.",
+"snap": 84,
+"szlak": false,
+"wys": 1219,
+"gora": -204,
+"kier": 0.14,
+"zasieg": 2.3,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1048,
+"Gorge"
+],
+"droga": 46,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+6.71579,
+45.79212
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 1214,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.148,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.185,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-contamines",
+"i": 1,
+"n": "Refuge de Tré-la-Tête",
+"key": "Refuge de Tré-la-Tête",
+"ll": [
+6.73478,
+45.79175
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście nad dolinę Tré-la-Tête z widokiem na lodowce Mont Blanc.",
+"snap": 9,
+"szlak": true,
+"wys": 1946,
+"gora": 119,
+"kier": 0.69,
+"zasieg": 5.6,
+"las500": {
+"las": 0.46,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Refuge de Tré la Tête"
+],
+"kolejka": [
+462,
+"Station supérieure"
+],
+"droga": 1347,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+6.71579,
+45.79212
+],
+"park"
+],
+"km": 8.4,
+"up": 736,
+"max": 1950,
+"h": 3.7,
+"znak": 0.926,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.985,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.79,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"?",
+"Cascade de Combe Noire"
+],
+"schr_po": [
+"Refuge de Tré la Tête"
+],
+"q": "Q2028701",
+"jez": 3,
+"wysw": 889,
+"zdj": 0
+},
+{
+"hub": "h-contamines",
+"i": 3,
+"n": "Col du Bonhomme",
+"key": "Col du Bonhomme",
+"ll": [
+6.7066,
+45.73501
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz na trasie Tour du Mont Blanc.",
+"snap": 0,
+"szlak": true,
+"wys": 2329,
+"gora": -17,
+"kier": 0.33,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.34,
+"lod": 0.02,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4765,
+"Télésiège de la Bûche Croisée G2"
+],
+"droga": 4284,
+"txt": {},
+"start": [
+"?",
+[
+6.72437,
+45.69767
+],
+"park"
+],
+"km": 12.4,
+"up": 895,
+"max": 2477,
+"h": 4.4,
+"znak": 1.0,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.997,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.25,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [
+"Refuge du Col de la Croix du Bonhomme"
+],
+"q": "Q961339",
+"jez": 4,
+"wysw": 2160,
+"zdj": 18
+}
+]
+}
