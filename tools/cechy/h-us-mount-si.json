@@ -1,0 +1,80 @@
+{
+"region": "h-us-mount-si",
+"box": [
+47.42689,
+-121.85902,
+47.58689,
+-121.61901999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mount-si",
+"i": 0,
+"n": "Mount Si",
+"key": "Mount Si",
+"ll": [
+-121.73902,
+47.50689
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście na szczyt z widokiem na dolinę Snoqualmie. Ulubione wejście mieszkańców Seattle.",
+"snap": 0,
+"szlak": true,
+"wys": 1262,
+"gora": 275,
+"kier": 0.69,
+"zasieg": 10.8,
+"las500": {
+"las": 0.95,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1866,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Little Si Trailhead Parking",
+[
+-121.75373,
+47.48679
+],
+"park"
+],
+"km": 10.6,
+"up": 1102,
+"max": 1261,
+"h": 5.1,
+"znak": 0.998,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 75,
+"przep_max": 40,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q6923639",
+"jez": 8,
+"wysw": 12814,
+"zdj": 46
+}
+]
+}
