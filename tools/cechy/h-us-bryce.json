@@ -1,0 +1,143 @@
+{
+"region": "h-us-bryce",
+"box": [
+37.541810000000005,
+-112.28461,
+37.729569999999995,
+-112.02747
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-bryce",
+"i": 0,
+"n": "Navajo Loop",
+"key": "Navajo Loop – Queen's Garden",
+"ll": [
+-112.16461,
+37.62181
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka pętla zejściowa między hoodoo w amfiteatrze Bryce, z formacją Thor's Hammer. Z powrotem trzeba podejść pod górę. Rano jest mniej ludzi.",
+"snap": 5,
+"szlak": true,
+"wys": 2373,
+"gora": 5,
+"kier": 0.19,
+"zasieg": 4.4,
+"las500": {
+"las": 0.12,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 297,
+"txt": {
+"petla": 1
+},
+"start": [
+"Sunset Point",
+[
+-112.16712,
+37.62343
+],
+"stop"
+],
+"km": 1.3,
+"up": 78,
+"max": 2438,
+"h": 0.4,
+"znak": 0.804,
+"asfalt": 0.196,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.038,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.03,
+"skala": 0.91,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 217
+},
+{
+"hub": "h-us-bryce",
+"i": 1,
+"n": "Fairyland Loop",
+"key": "Fairyland Loop",
+"ll": [
+-112.14747,
+37.64957
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla wśród hoodoos, mniej tłoczna niż Navajo Loop. Dłuższa, ok. 13 km.",
+"snap": 27,
+"szlak": true,
+"wys": 2370,
+"gora": 27,
+"kier": 0.64,
+"zasieg": 10.3,
+"las500": {
+"las": 0.4,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 6,
+"txt": {
+"tlum": 1,
+"petla": 1
+},
+"start": [
+"Fairyland Canyon Parking",
+[
+-112.14786,
+37.64956
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2370,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 5,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 19
+}
+]
+}
