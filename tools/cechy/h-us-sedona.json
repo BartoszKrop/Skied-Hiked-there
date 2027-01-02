@@ -1,0 +1,339 @@
+{
+"region": "h-us-sedona",
+"box": [
+34.7203,
+-111.97508,
+35.112159999999996,
+-111.6446
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-sedona",
+"i": 0,
+"n": "Cathedral Rock",
+"key": "Cathedral Rock",
+"ll": [
+-111.79321,
+34.82002
+],
+"d": "średnia",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście po skale na sedło między wieżami. Z widokiem na Sedonę.",
+"snap": 126,
+"szlak": false,
+"wys": 1502,
+"gora": 216,
+"kier": 0.89,
+"zasieg": 10.0,
+"las500": {
+"las": 0.18,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 900,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-111.80815,
+34.82179
+],
+"park"
+],
+"km": 6.1,
+"up": 259,
+"max": 1453,
+"h": 1.8,
+"znak": 0.969,
+"asfalt": 0.024,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.204,
+"widocz": null,
+"przep45": 47,
+"przep_max": 34,
+"las": {
+"las": 0.36,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.53
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5052274",
+"jez": 6,
+"wysw": 20964,
+"zdj": 55
+},
+{
+"hub": "h-us-sedona",
+"i": 1,
+"n": "Devil's Bridge",
+"key": "Devil's Bridge",
+"ll": [
+-111.80771,
+34.89766
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak do największego naturalnego łuku skalnego w okolicy. Można przejść po nim.",
+"snap": 0,
+"szlak": true,
+"wys": 1500,
+"gora": -26,
+"kier": 0.33,
+"zasieg": 2.9,
+"las500": {
+"las": 0.75,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1400,
+"txt": {},
+"start": [
+"?",
+[
+-111.827,
+34.90162
+],
+"park"
+],
+"km": 6.5,
+"up": 164,
+"max": 1515,
+"h": 1.7,
+"znak": 0.918,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.017,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.48,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 28
+},
+{
+"hub": "h-us-sedona",
+"i": 2,
+"n": "West Fork Oak Creek",
+"key": "West Fork Oak Creek",
+"ll": [
+-111.85508,
+35.03216
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wzdłuż strumienia przez kanion, szczególnie piękny jesienią. Wielokrotne przejścia przez wodę.",
+"snap": 70,
+"szlak": false,
+"wys": 1977,
+"gora": -76,
+"kier": 0.0,
+"zasieg": 0.4,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10232,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-111.73351,
+35.03058
+],
+"park"
+],
+"km": 43.4,
+"up": 521,
+"max": 2213,
+"h": 10.5,
+"znak": 0.0,
+"asfalt": 0.087,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.73,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"?",
+"Fry Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-sedona",
+"i": 3,
+"n": "Bell Rock",
+"key": "Bell Rock",
+"ll": [
+-111.7646,
+34.8003
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótkie wejście po czerwonych skałach na formację w kształcie dzwonu.",
+"snap": 182,
+"szlak": false,
+"wys": 1461,
+"gora": 111,
+"kier": 0.64,
+"zasieg": 7.6,
+"las500": {
+"las": 0.12,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1161,
+"txt": {},
+"start": [
+"?",
+[
+-111.76195,
+34.7919
+],
+"stop"
+],
+"km": 2.1,
+"up": 34,
+"max": 1315,
+"h": 0.5,
+"znak": 0.736,
+"asfalt": 0.086,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.086,
+"widocz": null,
+"przep45": 0,
+"przep_max": 10,
+"las": {
+"las": 0.08,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q4883249",
+"jez": 7,
+"wysw": 7719,
+"zdj": 7
+},
+{
+"hub": "h-us-sedona",
+"i": 4,
+"n": "Boynton Canyon",
+"key": "Boynton Canyon",
+"ll": [
+-111.85065,
+34.91025
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak kanionem między czerwonymi ścianami, uważany za miejsce o wyjątkowej energii.",
+"snap": 93,
+"szlak": false,
+"wys": 1383,
+"gora": -42,
+"kier": 0.31,
+"zasieg": 2.6,
+"las500": {
+"las": 0.62,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 55,
+"txt": {},
+"start": [
+"?",
+[
+-111.85089,
+34.91233
+],
+"park"
+],
+"km": 0.8,
+"up": 0,
+"max": 1392,
+"h": 0.2,
+"znak": 0.742,
+"asfalt": 0.071,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.071,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 27
+}
+]
+}
