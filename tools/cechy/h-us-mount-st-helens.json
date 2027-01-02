@@ -1,0 +1,83 @@
+{
+"region": "h-us-mount-st-helens",
+"box": [
+46.20593,
+-122.39551,
+46.36593,
+-122.15550999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mount-st-helens",
+"i": 1,
+"n": "Hummocks Trail",
+"key": "Hummocks Trail",
+"ll": [
+-122.27551,
+46.28593
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez pagórki z osuwiska po erupcji w 1980 r.",
+"snap": 15,
+"szlak": true,
+"wys": 743,
+"gora": -5,
+"kier": 0.61,
+"zasieg": 4.7,
+"las500": {
+"las": 0.82,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": [
+395,
+"?",
+5.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 295,
+"txt": {
+"petla": 1
+},
+"start": [
+"Hummocks/Boundary Trailhead",
+[
+-122.2716,
+46.28667
+],
+"park"
+],
+"km": 1.2,
+"up": 34,
+"max": 783,
+"h": 0.3,
+"znak": 0.952,
+"asfalt": 0.048,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.109,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
