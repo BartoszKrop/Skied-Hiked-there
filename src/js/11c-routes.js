@@ -12,11 +12,6 @@ const RT_STARTS = {
     ["Kiry (Dolina Kościeliska)", 19.8688, 49.2755],
     ["Siwa Polana (Chochołowska)", 19.8456, 49.2767]
   ],
-  "h-madeira": [
-    ["Rabaçal (parking przy ER105)", -17.1339, 32.7548],
-    ["Queimadas (park leśny)", -16.9065, 32.7837],
-    ["Ribeiro Frio", -16.8867, 32.7351]
-  ],
   "h-landmannalaugar": [["Landmannalaugar (schronisko)", -19.061, 63.9933]],
   "h-skaftafell": [["Skaftafell (centrum i parking)", -16.9665, 64.016]],
   "h-nz-aoraki": [["White Horse Hill (parking)", 170.0915, -43.7196]],
