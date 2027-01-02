@@ -1,0 +1,291 @@
+{
+"region": "h-ca-kananaskis",
+"box": [
+50.73172,
+-115.51949,
+51.20359,
+-114.99808999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-kananaskis",
+"i": 1,
+"n": "Grassi Lakes",
+"key": "Grassi Lakes (Canmore)",
+"ll": [
+-115.39505,
+51.08132
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "j",
+"rt": null,
+"opis": "Turkusowe jeziorka nad Canmore. Przy ścieżce są ślady dawnych robót.",
+"snap": 13,
+"szlak": true,
+"wys": 1426,
+"gora": -53,
+"kier": 0.44,
+"zasieg": 5.0,
+"las500": {
+"las": 0.82,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+99,
+"Rundle Forebay",
+247.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 9,
+"txt": {
+"woda": 1
+},
+"start": [
+"Grassi Lakes",
+[
+-115.39505,
+51.08132
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 1426,
+"h": 0.0,
+"znak": 0.755,
+"asfalt": 0.245,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Rundle Forebay"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-kananaskis",
+"i": 2,
+"n": "Ha Ling Peak",
+"key": "Ha Ling Peak",
+"ll": [
+-115.39949,
+51.06428
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście z widokiem na Canmore i Dolinę Bow. Blisko miasta.",
+"snap": 0,
+"szlak": true,
+"wys": 2318,
+"gora": 350,
+"kier": 0.67,
+"zasieg": 9.1,
+"las500": {
+"las": 0.14,
+"skala": 0.86,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1068,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-115.41863,
+51.06174
+],
+"park"
+],
+"km": 7.7,
+"up": 746,
+"max": 2375,
+"h": 3.4,
+"znak": 0.968,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.99,
+"widocz": null,
+"przep45": 179,
+"przep_max": 57,
+"las": {
+"las": 0.68,
+"skala": 0.3,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-ca-kananaskis",
+"i": 3,
+"n": "Chester Lake",
+"key": "Chester Lake",
+"ll": [
+-115.27401,
+50.81172
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak do jeziora w alpejskiej dolinie z modrzewiami. Dobry na jesieni.",
+"snap": 89,
+"szlak": false,
+"wys": 2212,
+"gora": -150,
+"kier": 0.17,
+"zasieg": 2.4,
+"las500": {
+"las": 0.46,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+83,
+"Chester Lake",
+7.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4601,
+"?"
+],
+"droga": 2967,
+"txt": {
+"woda": 1
+},
+"start": [
+"Chester Lake Trailhead Parking",
+[
+-115.30073,
+50.79051
+],
+"park"
+],
+"km": 7.1,
+"up": 300,
+"max": 2210,
+"h": 2.2,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [
+"Chester Lake"
+],
+"schr_po": [],
+"q": "Q5093632",
+"jez": 4,
+"wysw": 1096,
+"zdj": 1
+},
+{
+"hub": "h-ca-kananaskis",
+"i": 4,
+"n": "Yamnuska",
+"key": "Yamnuska",
+"ll": [
+-115.11809,
+51.12359
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wymagające wejście na wapienną ścianę nad Bow Valley, z szerokimi widokami na prerię i góry.",
+"snap": 18,
+"szlak": false,
+"wys": 2087,
+"gora": 274,
+"kier": 0.47,
+"zasieg": 8.5,
+"las500": {
+"las": 0.2,
+"skala": 0.8,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2187,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Yamnuska Parking",
+[
+-115.08556,
+51.12119
+],
+"park"
+],
+"km": 9.0,
+"up": 770,
+"max": 2100,
+"h": 3.9,
+"znak": 0.0,
+"asfalt": 0.016,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.867,
+"widocz": null,
+"przep45": 108,
+"przep_max": 45,
+"las": {
+"las": 0.82,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+}
+]
+}
