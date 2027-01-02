@@ -1,0 +1,84 @@
+{
+"region": "h-us-timpanogos",
+"box": [
+40.31083,
+-111.76606000000001,
+40.47083,
+-111.52606
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-timpanogos",
+"i": 0,
+"n": "Mount Timpanogos",
+"key": "Mount Timpanogos",
+"ll": [
+-111.64606,
+40.39083
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa wycieczka na szczyt w paśmie Wasatch, z łąkami kwiatów i śnieżnymi polami.",
+"snap": 0,
+"szlak": false,
+"wys": 3576,
+"gora": 324,
+"kier": 0.94,
+"zasieg": 17.5,
+"las500": {
+"las": 0.02,
+"skala": 0.92,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+498,
+"Emerald Lake",
+1.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4755,
+"?"
+],
+"droga": 3049,
+"txt": {},
+"start": [
+"?",
+[
+-111.68192,
+40.38602
+],
+"park"
+],
+"km": 15.1,
+"up": 1416,
+"max": 3575,
+"h": 6.6,
+"znak": 0.551,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.841,
+"widocz": null,
+"przep45": 235,
+"przep_max": 47,
+"las": {
+"las": 0.54,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q129705",
+"jez": 13,
+"wysw": 29462,
+"zdj": 10
+}
+]
+}
