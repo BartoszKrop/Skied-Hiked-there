@@ -1,5 +1,5 @@
 /* === oceny i opinie społeczności (RATE, RATEH, opinie, polubienia) === */
-/* opinie społeczności (Supabase: get_place_opinions + opinion_likes) */
+/* opinie społeczności (Supabase: get_place_opinions + like_opinion) */
 const OPN = {},
   OPS = { sort: "likes" };
 let RATE = { w: {}, s: {} },
@@ -310,9 +310,7 @@ async function likeOpinion(id, author) {
   x.likes += x.liked ? 1 : -1;
   paintOpinions(id);
   try {
-    const r = x.liked
-      ? await store.sb.from("opinion_likes").insert({ author, place_id: id, mode: MODE, liker: store.uid })
-      : await store.sb.from("opinion_likes").delete().eq("author", author).eq("place_id", id).eq("mode", MODE).eq("liker", store.uid);
+    const r = await store.sb.rpc("like_opinion", { author, pid: id, md: MODE, hk: null, ison: x.liked }); // „Anonim” ma identyfikator zastępczy, prawdziwy zna tylko baza
     if (r && r.error) throw r.error;
   } catch (e) {
     x.liked = was;

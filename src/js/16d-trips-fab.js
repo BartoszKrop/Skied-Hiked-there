@@ -50,7 +50,7 @@ function openQuickShop(t) {
     t.shop.push({ id: newTripId(), n, by: meName() || "ja", ok: false, fo: qshared ? forRead(ovBox(), qppl) : undefined });
     tripSave();
     closeAccount();
-    toast("Dodano do listy zakupów: " + n);
+    toast(tr("Dodano do listy zakupów") + ": " + n);
     renderTrips();
   };
   forWire(ovBox());
@@ -336,7 +336,7 @@ function openQuickVisit(pre, st0) {
     scheduleSave();
     renderAll();
     closeAccount();
-    toast("Dodano: " + sel.n);
+    toast(tr("Dodano") + ": " + sel.n);
   };
 }
 /* szybki wydatek: kategoria wypełnia „Co”, waluta to lista do wyboru (najpierw waluta wyjazdu i już użyte), a wiersz „Płacisz Ty, na N osób” mówi, co jest w rozwinięciu */
@@ -522,7 +522,7 @@ function openQuickCost(st) {
     } catch (e) {}
     tripSave();
     closeAccount();
-    toast("Dodano: " + w + " · " + money(a, cu));
+    toast(tr("Dodano") + ": " + w + " · " + money(a, cu));
     /* w otwartym wyjeździe nic się nie przewija: przy rzeczy z „Do kupienia” ta sekcja zostaje na swoim miejscu, choć wyżej przybył wiersz */
     if (show._t === "wyjazdy" && tripOpen === t.id) {
       const sc = $("v-wyjazdy"),
@@ -602,7 +602,7 @@ function openTripOther(t, day0) {
     tripSave();
     closeAccount();
     renderTrips();
-    toast("Dodano: " + n);
+    toast(tr("Dodano") + ": " + n);
   };
   $("toa").onclick = go;
   inp.onkeydown = e => {

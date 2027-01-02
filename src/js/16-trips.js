@@ -557,7 +557,6 @@ for (const p of Object.values(PACK_PRESETS)) {
   p.items = p.items.map(x => x[0]);
 }
 const PACK_KIND = m => (m === "w" ? "ski" : PACK_PRESETS[m] ? m : "lato");
-const packDef = m => PACK_PRESETS[PACK_KIND(m)].items;
 function applyTheme() {
   let v = "light";
   try {

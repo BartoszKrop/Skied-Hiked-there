@@ -1,0 +1,43 @@
+name: Testy aplikacji
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "lib/**", build.mjs, package.json, tools/smoke.py, tools/test3d.py, tools/ekrany.py, tools/test_nawigacja.py, .github/workflows/testy.yml]
+permissions:
+  contents: read
+concurrency:
+  group: testy
+  cancel-in-progress: true   # liczy się tylko najnowsza wersja
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm install --silent && npm run --silent build
+      - run: pip install -q playwright pillow && playwright install --with-deps chromium
+      - name: Start aplikacji, zima i lato
+        run: python tools/smoke.py MODE w && python tools/smoke.py MODE s
+      - name: Nawigacja na szlaku
+        if: success() || failure()
+        run: python tools/test_nawigacja.py
+      - name: Góry w 3D
+        if: success() || failure()
+        run: python tools/test3d.py h-zakopane s || python tools/test3d.py h-zakopane s
+      - name: Wszystkie ekrany
+        if: success() || failure()
+        run: python tools/ekrany.py zrzuty -t light
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: zrzuty
+          path: zrzuty
+          retention-days: 14
+          if-no-files-found: ignore

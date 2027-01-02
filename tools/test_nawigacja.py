@@ -32,7 +32,7 @@ def check(name, ok, info=""):
     if not ok: bad.append(name)
 
 with sync_playwright() as p:
-    br = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+    br = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"])
     cx = br.new_context(viewport={"width": 390, "height": 800}, service_workers="block", permissions=["geolocation"], geolocation={"latitude": 0, "longitude": 0, "accuracy": 10})
     pg = cx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))

@@ -1,6 +1,7 @@
 # Testy (Playwright)
 
 - `tools/smoke.py` sam uruchamia serwer wewnątrz procesu (wolny port); kod wyjścia 1 przy błędach strony.
+- Testy nie mają dostępu do sieci (`--host-resolver-rules`), więc nie dotykają prawdziwej bazy. Po każdym wypchnięciu `src/` Actions → „Testy aplikacji” (`testy.yml`) puszcza smoke, nawigację, 3D i wszystkie ekrany (zrzuty do pobrania, 14 dni).
 - Gotowy skrypt: `python3 tools/smoke.py "kod JS" [w|s]` (serwer, splash, pierwsze wejście, błędy strony).
 - Trasy, „Jestem na trasie” i trasa w wyjeździe: `python3 tools/test_nawigacja.py` (udawany GPS, najpierw build).
 - Nagrywanie (zjazdy, punkty, awarie; ok. 5 min): `python3 tools/test_nagrywanie.py`, sztuczne ślady w `tools/nagrywanie_sim.js`.

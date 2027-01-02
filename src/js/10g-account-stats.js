@@ -248,9 +248,23 @@ function bindAccount() {
         m.textContent = "Nazwa: 3–20 znaków, małe litery, cyfry, _ lub -.";
         return;
       }
+      const old = (store.prof && store.prof.username) || "";
+      if (old === u) return void (m.textContent = "Zapisano ✓");
+      if (
+        old &&
+        !(await dlgBox(tr("Zmienić nazwę użytkownika? Znajomi i wspólne wyjazdy zostaną, ale stary link do Twojego profilu przestanie działać."), [
+          { t: tr("Anuluj"), v: false },
+          { t: tr("Zmień"), v: true, pri: true }
+        ]))
+      )
+        return;
+      us.disabled = true;
       if (await saveProf({ username: u }, m)) {
+        /* baza przepisała nick u znajomych i w wyjazdach (social347): wczytaj wszystko od nowa, żeby nie odesłać danych ze starym */
+        if (old) return (noSplash(), location.reload());
         openAccount();
       }
+      us.disabled = false;
     };
   const up = $("upriv");
   if (up)

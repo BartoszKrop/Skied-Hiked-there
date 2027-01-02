@@ -802,7 +802,7 @@ async function pmStart(M, box, live) {
       M.ok = true;
       if (d3) m3Hide(map);
       (MODE === "w" ? pmWinter : pmSummer)(map, M.r, D);
-      if (D.tr) pmLate(map, D, () => (live ? pmBig : MINI) === M);
+      if (D.tr) pmLate(map, D, () => MINI === M);
       pmMarks();
       if (!d3) map.once("idle", () => mmShown(M));
       else setTimeout(() => mmShown(M), 8000); // słaba sieć: nie trzymaj ekranu wczytywania w nieskończoność
@@ -1204,23 +1204,13 @@ function pmSummer(map, r, D) {
 const pmFav = map => ["pfc", "pf"].forEach(l => map.setFilter(l, psKeyFilter([...new Set([...Object.keys(FAVR), ...psTop()])])));
 /* serca i „byłem” zmieniają tylko filtr albo kolory, mapa zostaje */
 function pmMarks() {
-  [MINI, pmBig].forEach(M => {
+  [MINI].forEach(M => {
     if (!M || !M.ok || !M.map) return;
     try {
       if (M.map.getLayer("pf")) pmFav(M.map);
       if (M.map.getSource("pt")) M.map.getSource("pt").setData(pmPts(M.r));
     } catch (e) {}
   });
-}
-/* ta sama mapa większa, do przesuwania i przybliżania */
-let pmBig = null;
-function openPlaceMap(r) {
-  const ov = ovBox();
-  ov.innerHTML = `<div class="card hmc"><button type="button" class="ovx" id="hmx" aria-label="Zamknij">✕</button><h3>${esc(r.n)}</h3><div class="hmmap pmbig"></div></div>`;
-  $("hmx").onclick = () => closeAccount();
-  const box = ov.querySelector(".pmbig");
-  pmBig = { r, el: box, map: null };
-  pmStart(pmBig, box, true);
 }
 
 /* ---------- układ pełnego widoku ---------- */

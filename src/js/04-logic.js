@@ -73,11 +73,11 @@ function arBackPlace(id) {
   const days = [...(e.stays || []).map(x => String(x.y || "")), ...Object.values(e.hd || {})].filter(Boolean).sort();
   return { r: rated, d: days.pop() };
 }
-/* „Wróciła Twoja ocena z 2025” */
+/* „Wróciła Twoja ocena · 2025” */
 function arSay(x) {
   const y = (String(x.d || "").match(/^\d{4}/) || [])[0];
   $("udbar") && $("udbar").remove(); // „Cofnij” po ponownym zaznaczeniu nie ma już czego cofać
-  toast("Wróciła Twoja " + (x.r ? "ocena" : "notatka") + (y ? " z " + y : ""));
+  toast(tr(x.r ? "Wróciła Twoja ocena" : "Wróciła Twoja notatka") + (y ? " · " + y : ""));
 }
 /* „Usuń na stałe” z menu ⋮: cel (i) albo całe miejsce */
 async function arForget(id, i) {
@@ -116,7 +116,7 @@ function setStatus(id, st) {
         if (!R.some(r => r.id !== id && isVis(r.id))) track("pierwsze-bylem");
         else track("bylem");
       } catch (e) {}
-      if (!LOW) toast("Zapisano na mapie ✓ · " + R.filter(r => isVis(r.id)).length + " z " + R.length);
+      if (!LOW) toast(tr("Zapisano na mapie") + " ✓ · " + R.filter(r => isVis(r.id)).length + " " + tr("z") + " " + R.length);
     } else if (st === "p" && !LOW) toast("Dodano do planów");
   }
   if (back) arSay(back);
@@ -128,7 +128,6 @@ const isLink = h => !!(h.rt && !h.own); /* połączenie „A – B”; szlak z w
    więc kropka nic by nie mówiła. Gdy będą trasy (linie w src/trasy.json): MAP_LINKS = true i rysować linię zamiast pinezki. */
 const MAP_LINKS = false;
 const onMap = h => !!(h && !h.del && h.ll && h.ll.length === 2 && (MAP_LINKS || !isLink(h)));
-const isRoute = (r, i) => !!(r.hikes && r.hikes[i] && isLink(r.hikes[i]));
 /* odhaczone punkty wpisu e w hubie r: bez usuniętych i bez połączeń „A – B”; ta sama liczba wszędzie */
 const doneIx = (r, e) => Object.keys((e && e.done) || {}).filter(i => e.done[i] && r.hikes && r.hikes[i] && !r.hikes[i].del && !isLink(r.hikes[i]));
 function splitSync() {

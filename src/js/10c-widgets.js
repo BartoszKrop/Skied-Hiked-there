@@ -276,54 +276,6 @@ function dlgBox(msg, btns) {
 window.alert = m => {
   dlgBox(String(m), [{ t: "OK", pri: 1, v: true }]);
 };
-const appCode = (m, code) =>
-  new Promise(res => {
-    const old = $("appdlg");
-    if (old) old.remove();
-    const o = document.createElement("div");
-    o.id = "appdlg";
-    o.innerHTML =
-      '<div class="dlgc" role="alertdialog"><div class="dlgm" style="white-space:pre-line"></div><input class="lin dlgi" inputmode="numeric" autocomplete="off" style="margin:10px 0 0;text-align:center;letter-spacing:3px"><div class="dlgb"></div></div>';
-    o.querySelector(".dlgm").textContent = m + "\nWpisz " + code + ", aby potwierdzić.";
-    const inp = o.querySelector(".dlgi");
-    const bb = o.querySelector(".dlgb");
-    const fin = v => {
-      o.remove();
-      document.removeEventListener("keydown", kd, true);
-      res(v);
-    };
-    const kd = e => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        fin(false);
-      } else if (e.key === "Enter" && inp.value.trim() === code) fin(true);
-    };
-    const no = document.createElement("button");
-    no.className = "btn";
-    no.textContent = "Anuluj";
-    no.onclick = () => fin(false);
-    const ok = document.createElement("button");
-    ok.className = "btn pri";
-    ok.textContent = "Potwierdź";
-    ok.disabled = true;
-    ok.style.opacity = ".45";
-    ok.onclick = () => {
-      if (inp.value.trim() === code) fin(true);
-    };
-    inp.oninput = () => {
-      const g = inp.value.trim() === code;
-      ok.disabled = !g;
-      ok.style.opacity = g ? "" : ".45";
-    };
-    bb.append(no, ok);
-    o.addEventListener("click", e => {
-      if (e.target === o) fin(false);
-    });
-    document.addEventListener("keydown", kd, true);
-    o._x = () => fin(false);
-    document.body.append(o);
-    setTimeout(() => inp.focus(), 50);
-  });
 /* pytanie: przycisk mówi, co zrobi (ok), rezygnacja no, bad = groźne (czerwony, obok „Zostaw”) */
 const appConfirm = (m, { ok = "Potwierdź", bad = false, no = bad ? "Zostaw" : "Anuluj" } = {}) => {
   const p = dlgBox(String(m), [

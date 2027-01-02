@@ -13,7 +13,7 @@ threading.Thread(target=srv.serve_forever,daemon=True).start()
 b=io.BytesIO();Image.new("RGB",(256,256),(134,0,0)).save(b,"PNG");DEM=b.getvalue()
 ST=json.dumps({"version":8,"sources":{"openmaptiles":{"type":"vector","tiles":["https://x.invalid/{z}/{x}/{y}.pbf"],"maxzoom":14}},"glyphs":"https://x.invalid/{fontstack}/{range}.pbf","layers":[{"id":"background","type":"background","paint":{"background-color":"#eee"}}]})
 with sync_playwright() as p:
-    br=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"]);pg=br.new_page(viewport={'width':390,'height':800},service_workers='block');errs=[]
+    br=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]);pg=br.new_page(viewport={'width':390,'height':800},service_workers='block');errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     def h(r):
         u=r.request.url

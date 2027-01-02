@@ -399,9 +399,7 @@ async function likeHikeOp(k, author) {
   x.likes = (+x.likes || 0) + (x.liked ? 1 : -1);
   hikeRedraw(hs);
   try {
-    const r = x.liked
-      ? await store.sb.from("hike_opinion_likes").insert({ author, place_id: pid, hike: hs, liker: store.uid })
-      : await store.sb.from("hike_opinion_likes").delete().eq("author", author).eq("place_id", pid).eq("hike", hs).eq("liker", store.uid);
+    const r = await store.sb.rpc("like_opinion", { author, pid, md: "s", hk: hs, ison: x.liked });
     if (r && r.error) throw r.error;
   } catch (e) {
     x.liked = was;
@@ -1863,7 +1861,7 @@ function trvPhotos() {
           h.ph = next;
           draw(list);
         } catch (e) {
-          toast("Nie udało się zapisać: " + String((e && e.message) || e).slice(0, 60));
+          toast(tr("Nie udało się zapisać") + ": " + String((e && e.message) || e).slice(0, 60));
         }
       };
       el.querySelectorAll(".trvpha button").forEach(

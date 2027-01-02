@@ -133,8 +133,9 @@ srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 want = [x for x in A.e.split(",") if x]
 tot = {k: collections.defaultdict(dict) for k in ("fs", "br", "tap", "con", "over", "pri")}
+zle = 0   # błędy strony i ekrany, które się nie otworzyły: kod wyjścia 1
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"])
     for mode in A.m.split(","):
         for th in A.t.split(","):
             cx = b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=1, has_touch=VW < 700, service_workers="block")
@@ -170,9 +171,11 @@ with sync_playwright() as p:
                         if len(o["pri"]) > 1: tot["pri"][" + ".join(o["pri"])][key] = 1
                     else:
                         f = os.path.join(A.out, f"{mode}-{th}-{nm}.png"); pg.screenshot(path=f); files.append((nm, f))
-                except Exception as e: print("!!", mode, th, nm, str(e)[:160].replace("\n", " "))
+                except Exception as e: zle += 1; print("!!", mode, th, nm, str(e)[:160].replace("\n", " "))
             for i in range(0, len(files), A.k * 2): sheet(files[i:i + A.k * 2], os.path.join(A.out, f"arkusz-{mode}-{th}-{i // (A.k * 2) + 1}.png"))
+            zle += len(errs)
             if errs: print("błędy strony", mode, th, sorted(set(errs)))
             cx.close()
     b.close()
 if A.audyt: json.dump({k: v for k, v in tot.items()}, open(os.path.join(A.out, "audyt.json"), "w"), ensure_ascii=False, indent=1); print({k: len(v) for k, v in tot.items()}, "px:", sorted(map(float, tot["fs"])), "rogi:", sorted(tot["br"]))
+raise SystemExit(1 if zle else 0)

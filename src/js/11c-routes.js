@@ -739,7 +739,7 @@ function rtWent(r, t, P, o) {
     renderAll();
     if (curId) renderSheet();
     back();
-    toast("Zaliczone ✓ · " + I.length + " " + plur(I.length, "punkt", "punkty", "punktów"));
+    toast(tr("Zaliczone") + " ✓ · " + I.length + " " + tr(plur(I.length, "punkt", "punkty", "punktów")));
   };
 }
 /* czat: propozycja z jednego huba → przycisk „Otwórz w kreatorze” */

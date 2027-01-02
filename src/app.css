@@ -307,7 +307,6 @@ nav button{font-family:var(--fd);font-size:var(--t13);font-weight:800;letter-spa
 @keyframes cf{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 30px)) scale(1) rotate(var(--rot));opacity:0}}
 @keyframes selp{0%{transform:scale(.7);opacity:.5}100%{transform:scale(1.5);opacity:0}}
 .selp{transform-box:fill-box;transform-origin:center;animation:selp 1.6s ease-out infinite}
-@keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:no-preference){
 .hike,.frow{transition:transform .15s,background .2s}.hike:active{transform:scale(.99)}
 .view.on .frow:active{transform:scale(.99)}
@@ -2024,6 +2023,8 @@ html.kbon .nwt #nwok{position:sticky;bottom:12px;z-index:4;width:calc(100% - 36p
 #tmm{margin-top:8px}#tmm:empty{display:none}
 /* okno wyjazdu: okładka na górze (ovCover) */
 .okb{position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:92px;margin:-16px -16px 14px;padding:13px 16px;border-radius:var(--r3) var(--r3) 0 0;overflow:hidden;color:var(--white)}
+/* okno ma od boków 14 px: nagłówek z rysunkiem dokładnie do krawędzi, bez przewijania w bok */
+#acctov>.card.okw:not(.fcard) .okb{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}#acctov>.card.okw.mfm .okb{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
 .okb .tpca::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov),transparent 80%);opacity:.72}.okb .grt{display:none}
 .okb.dk{color:#2a1408}.okb>:not(.tpca){position:relative}
 #acctov>.card.okw .okb h3{margin:0 44px 0 0;color:inherit}#acctov>.card.okw .okb .sub{margin:3px 44px 0 0;color:inherit;font-weight:600}

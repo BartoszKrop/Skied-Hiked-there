@@ -980,10 +980,11 @@ function openSuggest(q, fix) {
   };
 }
 async function openAdmin() {
-  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><div id="aimp"></div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="nwl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
+  ovBox().innerHTML = `<div class="card"><h3>Statystyki</h3><div id="astat" class="small">Wczytuję…</div><div id="aimp"></div><div id="aerr"></div><h3 style="margin-top:16px">Zgłoszone miejsca</h3><button class="btn pri" id="anew" style="width:100%;margin-bottom:10px">+ Dodaj nowe miejsce</button><div class="small" id="nwl">Wczytuję…</div><div id="aex"></div><button class="btn" id="lclose" style="width:100%;margin-top:10px">Zamknij</button></div>`;
   $("lclose").onclick = closeAccount;
   $("anew").onclick = () => openAddPlace(null);
   adminStats();
+  adminErrors();
   adminImports();
   try {
     const ex = await store.sb.from("extra_places").select("id,mode,data,created_at").order("created_at", { ascending: false }).limit(20);
@@ -1551,6 +1552,39 @@ function openAddPlace(sg) {
   };
 }
 
+/* panel admina: błędy z telefonów użytkowników (02b-bledy, tabela app_errors z social347.sql), najnowsze u góry */
+async function adminErrors() {
+  const el = $("aerr");
+  if (!el) return;
+  const r = await Promise.resolve(store.sb.from("app_errors").select("sig,ver,msg,stack,env,n,last_at").order("last_at", { ascending: false }).limit(40)).catch(
+    error => ({ error })
+  );
+  if (!$("aerr")) return;
+  const L = r.data || [];
+  el.innerHTML = `<h3 style="margin-top:16px">Błędy u użytkowników${L.length ? " · " + L.length : ""}</h3>${
+    r.error
+      ? `<div class="small">Wymaga social347.sql w Supabase.</div>`
+      : L.length
+        ? L.map(
+            x =>
+              `<details class="frow" style="display:block"><summary style="overflow-wrap:anywhere">${esc(x.msg)}</summary><div class="small">${esc(x.ver)} · ${x.n}× · ${esc(new Date(x.last_at).toLocaleString("pl-PL"))} · ${esc(x.env)}</div><div class="small" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.stack)}</div></details>`
+          ).join("") + `<button type="button" class="btn sm" id="aerrx" style="margin-top:8px">Wyczyść listę</button>`
+        : `<div class="small">Brak błędów.</div>`
+  }`;
+  const b = $("aerrx");
+  if (b)
+    b.onclick = async () => {
+      const q = await store.sb
+        .from("app_errors")
+        .delete()
+        .in(
+          "sig",
+          L.map(x => x.sig)
+        );
+      if (q.error) return toast("Nie udało się: " + q.error.message.slice(0, 80));
+      adminErrors();
+    };
+}
 /* panel admina: liczby kont, aktywność, źródła wejść (RPC admin_stats z social14.sql) */
 async function adminStats() {
   const el = $("astat");

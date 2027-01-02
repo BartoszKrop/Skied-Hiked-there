@@ -37,3 +37,10 @@ Pomiar: Playwright, procesor spowolniony 4×, sztuczny teren i pusty podkład, o
 13. Wybieg mapy: domyślny MapLibre. Do próby dłuższe, łagodniejsze wytracanie.
 14. Ok. 38 różnych czasów i 11 krzywych w CSS. Cztery czasy (0,12 / 0,18 / 0,26 / 0,4) i trzy krzywe (wejście, wyjście, sprężyste) jako zmienne.
 15. Menu, listy wyboru i okna: wejście jest animowane, zamknięcie zwykle natychmiastowe. Wyjście 0,12 s.
+
+## Przegląd techniczny (2.01.2027, 21:00)
+Sprawdzone: definicje funkcji i reguły RLS w bazie, funkcje brzegowe, waga plików, start, martwy kod, tłumaczenia, audyt ekranów, repo. Danych użytkowników nie czytano (same liczby).
+
+Wdrożone: kopie zapasowe, zmiana nicku i opinie kont prywatnych (`docs/supabase.md`, 346 i 347), zgłaszanie błędów, testy w Actions, bot „Karty cech” zapisuje co 10 miejsc albo 15 minut, brakujące tłumaczenia, okna bez przewijania w bok, 4 martwe funkcje.
+
+Zostało: 47 klas CSS bez użycia (sprawdzić klasy składane dynamicznie). Wysokości 38/39 px w rozwinięciach zostają: decyzja właściciela (`docs/ui.md`).
