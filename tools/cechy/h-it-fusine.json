@@ -1,0 +1,90 @@
+{
+"region": "h-it-fusine",
+"box": [
+46.399770000000004,
+13.403500000000001,
+46.55977,
+13.6435
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-fusine",
+"i": 1,
+"n": "Monte Lussari",
+"key": "Monte Lussari",
+"ll": [
+13.5235,
+46.47977
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wzgórze z sanktuarium i panoramą Alp Julijskich.",
+"snap": 5,
+"szlak": true,
+"wys": 1756,
+"gora": 204,
+"kier": 0.86,
+"zasieg": 11.5,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+67,
+"Rifugio al Santuario"
+],
+"kolejka": [
+290,
+"Prasnig"
+],
+"droga": 2176,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+13.49096,
+46.49139
+],
+"park"
+],
+"km": 8.8,
+"up": 974,
+"max": 1756,
+"h": 4.4,
+"znak": 0.946,
+"asfalt": 0.13,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.694,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.74,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Al Santuario",
+"Rifugio Locanda al Convento",
+"Rifugio Monte Lussari",
+"Rifugio al Santuario"
+],
+"q": "Q6535375",
+"jez": 5,
+"wysw": 34342,
+"zdj": 0
+}
+]
+}
