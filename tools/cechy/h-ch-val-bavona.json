@@ -1,0 +1,160 @@
+{
+"region": "h-ch-val-bavona",
+"box": [
+46.293890000000005,
+8.381060000000002,
+46.50202,
+8.667209999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-val-bavona",
+"i": 0,
+"n": "Sentiero Val Bavona (Bignasco – Foroglio)",
+"key": "Sentiero Val Bavona (Bignasco – Foroglio)",
+"ll": [
+8.50106,
+46.42202
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Foroglio"
+],
+"opis": "Spacer wzdłuż rzeki Bavona przez zabytkowe wioski z kamiennymi domami. Kończy się przy wodospadzie Foroglio.",
+"snap": 7,
+"szlak": false,
+"wys": 2393,
+"gora": 170,
+"kier": 0.5,
+"zasieg": 3.2,
+"las500": {
+"las": 0.0,
+"skala": 0.82,
+"lod": 0.26,
+"trawa": 0.18
+},
+"jezioro": [
+140,
+"?",
+1.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2499,
+"Robiei"
+],
+"droga": 2192,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Foroglio",
+[
+8.54824,
+46.37358
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 691,
+"h": 0.0,
+"znak": 0.846,
+"asfalt": 0.726,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ch-val-bavona",
+"i": 2,
+"n": "Foroglio",
+"key": "Foroglio",
+"ll": [
+8.54721,
+46.37389
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kamienna wioska z wysokim wodospadem, jeden z symboli doliny Bavona.",
+"snap": 32,
+"szlak": true,
+"wys": 703,
+"gora": -218,
+"kier": 0.28,
+"zasieg": 2.9,
+"las500": {
+"las": 0.74,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": [
+383,
+"Cascata di Foroglio"
+],
+"schronisko": null,
+"kolejka": [
+4219,
+"San Carlo"
+],
+"droga": 36,
+"txt": {
+"woda": 1
+},
+"start": [
+"Foroglio",
+[
+8.54824,
+46.37358
+],
+"stop"
+],
+"km": 0.2,
+"up": 9,
+"max": 693,
+"h": 0.1,
+"znak": 0.846,
+"asfalt": 0.726,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q107863185",
+"jez": 1,
+"wysw": 575,
+"zdj": 27
+}
+]
+}
