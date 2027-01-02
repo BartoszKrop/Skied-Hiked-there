@@ -1,0 +1,220 @@
+{
+"region": "h-us-ak-hatcher",
+"box": [
+61.71022,
+-149.4057,
+61.90983,
+-149.05658
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-ak-hatcher",
+"i": 0,
+"n": "Gold Cord Lake",
+"key": "Gold Cord Lake",
+"ll": [
+-149.26509,
+61.79695
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Krótki szlak do jeziora w kotle skalnym pod ośnieżonymi graniami, startuje przy Independence Mine.",
+"snap": 143,
+"szlak": false,
+"wys": 1213,
+"gora": -59,
+"kier": 0.11,
+"zasieg": 1.4,
+"las500": {
+"las": 0.0,
+"skala": 0.69,
+"lod": 0.05,
+"trawa": 0.28
+},
+"jezioro": [
+75,
+"Gold Cord Lake",
+6.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 910,
+"txt": {
+"gran": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-149.28313,
+61.79149
+],
+"park"
+],
+"km": 3.4,
+"up": 143,
+"max": 1213,
+"h": 1.0,
+"znak": 0.0,
+"asfalt": 0.147,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.159,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.0,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [
+"Gold Cord Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-ak-hatcher",
+"i": 1,
+"n": "Independence Mine",
+"key": "Independence Mine – spacer",
+"ll": [
+-149.2857,
+61.79022
+],
+"d": "łatwa",
+"t": "1 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wśród zabytkowych zabudowań kopalni złota w alpejskim krajobrazie.",
+"snap": 19,
+"szlak": false,
+"wys": 1057,
+"gora": -83,
+"kier": 0.11,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 165,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-149.28313,
+61.79149
+],
+"park"
+],
+"km": 0.5,
+"up": 0,
+"max": 1062,
+"h": 0.1,
+"znak": 0.0,
+"asfalt": 0.193,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.155,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.86,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-us-ak-hatcher",
+"i": 2,
+"n": "Reed Lakes",
+"key": "Reed Lakes",
+"ll": [
+-149.17658,
+61.82983
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wycieczka doliną w górach Talkeetna do jezior pod lodowcem.",
+"snap": 2,
+"szlak": false,
+"wys": 1037,
+"gora": -80,
+"kier": 0.17,
+"zasieg": 2.3,
+"las500": {
+"las": 0.03,
+"skala": 0.38,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": [
+508,
+"?",
+2.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2991,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-149.20272,
+61.80403
+],
+"park"
+],
+"km": 7.2,
+"up": 325,
+"max": 1037,
+"h": 2.2,
+"znak": 0.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.007,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.23,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
