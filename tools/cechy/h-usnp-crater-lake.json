@@ -1,0 +1,254 @@
+{
+"region": "h-usnp-crater-lake",
+"box": [
+42.824020000000004,
+-122.2924,
+43.05626,
+-121.89621
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-crater-lake",
+"i": 0,
+"n": "Garfield Peak",
+"key": "Garfield Peak",
+"ll": [
+-122.12308,
+42.90402
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście od Crater Lake Lodge na szczyt (ok. 2455 m) z widokiem na jezioro Crater Lake i wyspę Wizard Island. Ok. 5 km w obie strony.",
+"snap": 5,
+"szlak": false,
+"wys": 2455,
+"gora": 281,
+"kier": 0.94,
+"zasieg": 12.5,
+"las500": {
+"las": 0.23,
+"skala": 0.48,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 885,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Crater Lake Lodge Parking",
+[
+-122.14127,
+42.90941
+],
+"park"
+],
+"km": 5.6,
+"up": 320,
+"max": 2455,
+"h": 1.9,
+"znak": 0.0,
+"asfalt": 0.134,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.136,
+"widocz": 1,
+"przep45": 287,
+"przep_max": 58,
+"las": {
+"las": 0.36,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q21010068",
+"jez": 2,
+"wysw": 1072,
+"zdj": 4
+},
+{
+"hub": "h-usnp-crater-lake",
+"i": 1,
+"n": "Cleetwood Cove",
+"key": "Cleetwood Cove",
+"ll": [
+-122.07806,
+42.97626
+],
+"d": "średnia",
+"t": "2 h",
+"ct": "k",
+"rt": null,
+"opis": "Jedyne zejście do jeziora. Wejście z powrotem ma 220 m przewyższenia.",
+"snap": null,
+"szlak": false,
+"wys": 1882,
+"gora": -87,
+"kier": 0.31,
+"zasieg": 2.9,
+"las500": {
+"las": 0.25,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+211,
+"Crater Lake",
+7687.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 509,
+"txt": {
+"woda": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-usnp-crater-lake",
+"i": 2,
+"n": "Mount Scott",
+"key": "Mount Scott",
+"ll": [
+-122.01621,
+42.923
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy punkt parku (2721 m) z widokiem na całe jezioro kraterowe.",
+"snap": 17,
+"szlak": false,
+"wys": 2719,
+"gora": 288,
+"kier": 0.97,
+"zasieg": 17.1,
+"las500": {
+"las": 0.2,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.38
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1288,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-122.02952,
+42.9294
+],
+"park"
+],
+"km": 7.2,
+"up": 375,
+"max": 2715,
+"h": 2.4,
+"znak": 0.0,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.017,
+"widocz": 1,
+"przep45": 52,
+"przep_max": 39,
+"las": {
+"las": 0.43,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-usnp-crater-lake",
+"i": 3,
+"n": "Watchman Peak",
+"key": "Watchman Peak",
+"ll": [
+-122.1724,
+42.94295
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótkie wejście na punkt widokowy z wieżą, jedna z najlepszych perspektyw na Wizard Island.",
+"snap": 8,
+"szlak": false,
+"wys": 2440,
+"gora": 257,
+"kier": 0.94,
+"zasieg": 13.8,
+"las500": {
+"las": 0.37,
+"skala": 0.49,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 215,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-122.16929,
+42.94593
+],
+"park"
+],
+"km": 2.9,
+"up": 114,
+"max": 2439,
+"h": 0.9,
+"znak": 0.0,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.02,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.58,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q49083077",
+"jez": 1,
+"wysw": 0,
+"zdj": 21
+}
+]
+}
