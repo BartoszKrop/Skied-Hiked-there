@@ -1,0 +1,78 @@
+{
+"region": "h-ca-sooke",
+"box": [
+48.26859,
+-123.77966,
+48.42859,
+-123.53966
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-sooke",
+"i": 0,
+"n": "Coast Trail, East Sooke",
+"key": "Coast Trail, East Sooke",
+"ll": [
+-123.65966,
+48.34859
+],
+"d": "trudna",
+"t": "5–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Trudna trasa po skałach wzdłuż brzegu z widokami na cieśninę Juan de Fuca.",
+"snap": 71,
+"szlak": false,
+"wys": 103,
+"gora": -8,
+"kier": 0.25,
+"zasieg": 2.6,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 71,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"E Sooke Rd at Parkheights",
+[
+-123.65595,
+48.35838
+],
+"stop"
+],
+"km": 3.1,
+"up": 73,
+"max": 102,
+"h": 0.8,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
