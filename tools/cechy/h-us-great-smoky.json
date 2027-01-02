@@ -1,0 +1,237 @@
+{
+"region": "h-us-great-smoky",
+"box": [
+35.573170000000005,
+-83.71313,
+35.7575,
+-83.31885
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-great-smoky",
+"i": 0,
+"n": "Mount LeConte",
+"key": "Alum Cave Trail – Mount LeConte",
+"ll": [
+-83.43885,
+35.65317
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyk Smoky z tunelem skalnym i schroniskiem. Jedyne schronisko w parku.",
+"snap": 22,
+"szlak": true,
+"wys": 1968,
+"gora": 186,
+"kier": 0.64,
+"zasieg": 9.6,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+285,
+"LeConte Lodge"
+],
+"kolejka": [
+8718,
+"?"
+],
+"droga": 3689,
+"txt": {
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+-83.48659,
+35.67588
+],
+"park"
+],
+"km": 21.2,
+"up": 1184,
+"max": 1967,
+"h": 7.4,
+"znak": 0.99,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.01,
+"widocz": null,
+"przep45": 42,
+"przep_max": 43,
+"las": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [
+"Rainbow Falls"
+],
+"schr_po": [
+"LeConte Lodge"
+],
+"q": "Q31674143",
+"jez": 1,
+"wysw": 0,
+"zdj": 4
+},
+{
+"hub": "h-us-great-smoky",
+"i": 1,
+"n": "Laurel Falls",
+"key": "Laurel Falls",
+"ll": [
+-83.59313,
+35.6775
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Asfaltowy szlak do ulubionego wodospadu parku. Łatwy, często tłoczny.",
+"snap": 5,
+"szlak": true,
+"wys": 794,
+"gora": -86,
+"kier": 0.17,
+"zasieg": 1.4,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Laurel Falls"
+],
+"schronisko": null,
+"kolejka": [
+3415,
+"?"
+],
+"droga": 999,
+"txt": {
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Laurel Falls Trail - traillhead",
+[
+-83.5805,
+35.67193
+],
+"park"
+],
+"km": 4.0,
+"up": 100,
+"max": 806,
+"h": 1.1,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 45,
+"las": {
+"las": 0.99,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Laurel Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-us-great-smoky",
+"i": 3,
+"n": "Rainbow Falls",
+"key": "Rainbow Falls",
+"ll": [
+-83.46344,
+35.66234
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "w",
+"rt": null,
+"opis": "Szlak do wodospadu spadającego z klifu, z mgiełką pod tęczą. Wodospad 24 m.",
+"snap": 63,
+"szlak": false,
+"wys": 1309,
+"gora": -118,
+"kier": 0.11,
+"zasieg": 2.3,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": [
+1,
+"Rainbow Falls"
+],
+"schronisko": null,
+"kolejka": [
+6502,
+"?"
+],
+"droga": 1912,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-83.48659,
+35.67588
+],
+"park"
+],
+"km": 8.5,
+"up": 500,
+"max": 1284,
+"h": 3.0,
+"znak": 0.976,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.024,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [
+"Rainbow Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
