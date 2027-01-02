@@ -1,0 +1,171 @@
+{
+"region": "h-us-franconia",
+"box": [
+44.02013,
+-71.821,
+44.21982,
+-71.54965
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-franconia",
+"i": 1,
+"n": "Flume Gorge",
+"key": "Flume Gorge",
+"ll": [
+-71.66965,
+44.10013
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kładki przez granitowy wąwóz z wodospadami i mostem krytym.",
+"snap": 10,
+"szlak": true,
+"wys": 464,
+"gora": -50,
+"kier": 0.47,
+"zasieg": 4.0,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+40,
+"Avalanche Falls"
+],
+"schronisko": null,
+"kolejka": [
+6001,
+"?"
+],
+"droga": 934,
+"txt": {
+"gran": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-71.68119,
+44.0965
+],
+"park"
+],
+"km": 2.6,
+"up": 118,
+"max": 460,
+"h": 0.8,
+"znak": 0.82,
+"asfalt": 0.153,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.122,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Avalanche Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 23
+},
+{
+"hub": "h-us-franconia",
+"i": 2,
+"n": "Lonesome Lake",
+"key": "Lonesome Lake",
+"ll": [
+-71.701,
+44.13982
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spacer do jeziora z widokiem na Franconia Ridge i schroniskiem AMC.",
+"snap": 197,
+"szlak": false,
+"wys": 834,
+"gora": -2,
+"kier": 0.39,
+"zasieg": 2.4,
+"las500": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+81,
+"Lonesome Lake",
+9.6
+],
+"wodospad": null,
+"schronisko": [
+234,
+"Lonesome Lake Hut"
+],
+"kolejka": [
+1987,
+"?"
+],
+"droga": 3814,
+"txt": {
+"widok": 1,
+"woda": 1,
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"Lafayette Campground",
+[
+-71.683,
+44.14306
+],
+"stop"
+],
+"km": 4.9,
+"up": 303,
+"max": 841,
+"h": 1.8,
+"znak": 0.015,
+"asfalt": 0.156,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.985,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lonesome Lake"
+],
+"schr_po": [
+"Lonesome Lake Hut"
+],
+"q": "Q6671724",
+"jez": 1,
+"wysw": 2229,
+"zdj": 5
+}
+]
+}
