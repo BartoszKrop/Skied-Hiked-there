@@ -1,0 +1,229 @@
+{
+"region": "h-garda",
+"box": [
+45.646390000000004,
+10.69632,
+45.918679999999995,
+10.979989999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-garda",
+"i": 1,
+"n": "Busatte-Tempesta",
+"key": "Busatte – Tempesta",
+"ll": [
+10.85999,
+45.83868
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Ścieżka tuż nad brzegiem jeziora Garda, częściowo po ścianie. Widoki na jezioro i góry.",
+"snap": 228,
+"szlak": false,
+"wys": 72,
+"gora": -95,
+"kier": 0.64,
+"zasieg": 6.4,
+"las500": {
+"las": 0.46,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+26,
+"Lago di Garda",
+140503.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7470,
+"Bucaneve"
+],
+"droga": 56,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Tempesta",
+[
+10.86004,
+45.83731
+],
+"stop"
+],
+"km": 2.2,
+"up": 144,
+"max": 204,
+"h": 0.8,
+"znak": 0.692,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.755,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago di Garda"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-garda",
+"i": 2,
+"n": "Cima Valdritta",
+"key": "Cima Valdritta",
+"ll": [
+10.84388,
+45.72639
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt masywu Monte Baldo, z widokiem na jezioro Garda.",
+"snap": 130,
+"szlak": false,
+"wys": 2179,
+"gora": 254,
+"kier": 0.86,
+"zasieg": 15.5,
+"las500": {
+"las": 0.31,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2852,
+"?"
+],
+"droga": 893,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+10.85546,
+45.71928
+],
+"park"
+],
+"km": 6.3,
+"up": 644,
+"max": 2130,
+"h": 2.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.45,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.45
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1945737",
+"jez": 19,
+"wysw": 96655,
+"zdj": 1
+},
+{
+"hub": "h-garda",
+"i": 3,
+"n": "Punta Larici",
+"key": "Punta Larici",
+"ll": [
+10.81632,
+45.83526
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy wysoko nad jeziorem Garda.",
+"snap": 96,
+"szlak": false,
+"wys": 832,
+"gora": 257,
+"kier": 0.61,
+"zasieg": 6.6,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7433,
+"San Michele"
+],
+"droga": 689,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Parcheggio Pregasina",
+[
+10.82406,
+45.85028
+],
+"park"
+],
+"km": 5.0,
+"up": 370,
+"max": 872,
+"h": 1.9,
+"znak": 0.935,
+"asfalt": 0.476,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.943,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16269318",
+"jez": 3,
+"wysw": 315,
+"zdj": 0
+}
+]
+}
