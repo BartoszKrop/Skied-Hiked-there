@@ -1,0 +1,297 @@
+{
+"region": "h-ch-schnebelhorn",
+"box": [
+47.255,
+8.802000000000001,
+47.451,
+9.104
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-schnebelhorn",
+"i": 0,
+"n": "Schnebelhorn",
+"key": "Steg – Schnebelhorn (pętla)",
+"ll": [
+8.922,
+47.349
+],
+"d": "średnia",
+"t": "ok. 5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla od stacji w Steg przez Schnebelhorn i Strahlegg; około 720 m podejścia.",
+"snap": 93,
+"szlak": false,
+"wys": 866,
+"gora": 33,
+"kier": 0.17,
+"zasieg": 1.0,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+937,
+"?"
+],
+"droga": 556,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+8.93409,
+47.34965
+],
+"park"
+],
+"km": 3.2,
+"up": 194,
+"max": 881,
+"h": 1.1,
+"znak": 0.985,
+"asfalt": 0.206,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.559,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.47,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ch-schnebelhorn",
+"i": 1,
+"n": "Hörnli",
+"key": "Schnebelhorn – Hörnli (pętla)",
+"ll": [
+8.94174,
+47.37092
+],
+"d": "trudna",
+"t": "ok. 6 h",
+"ct": "g",
+"rt": null,
+"opis": "Długa graniowa wędrówka przez dwa najlepsze punkty widokowe okolicy; około 960 m podejścia.",
+"snap": 29,
+"szlak": true,
+"wys": 1109,
+"gora": 165,
+"kier": 1.0,
+"zasieg": 14.5,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": [
+371,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1409,
+"?"
+],
+"droga": 614,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+8.94131,
+47.37681
+],
+"park"
+],
+"km": 2.3,
+"up": 168,
+"max": 1105,
+"h": 0.9,
+"znak": 0.95,
+"asfalt": 0.121,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.879,
+"widocz": null,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q442082",
+"jez": 11,
+"wysw": 6675,
+"zdj": 0
+},
+{
+"hub": "h-ch-schnebelhorn",
+"i": 2,
+"n": "Schnebelhorn (1292 m)",
+"key": "Schnebelhorn (1292 m)",
+"ll": [
+8.984,
+47.335
+],
+"d": "średnia",
+"t": "",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt kantonu Zurych z szeroką panoramą.",
+"snap": 387,
+"szlak": false,
+"wys": 1292,
+"gora": -85,
+"kier": 0.08,
+"zasieg": 1.1,
+"las500": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3659,
+"?"
+],
+"droga": 251,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+8.96126,
+47.32286
+],
+"park"
+],
+"km": 5.6,
+"up": 294,
+"max": 1169,
+"h": 1.7,
+"znak": 0.534,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.73,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-schnebelhorn",
+"i": 3,
+"n": "Hörnli (1133 m)",
+"key": "Hörnli (1133 m)",
+"ll": [
+8.939,
+47.371
+],
+"d": "łatwa",
+"t": "",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z gospodą i widokiem na Alpy.",
+"snap": 18,
+"szlak": true,
+"wys": 1133,
+"gora": 78,
+"kier": 0.53,
+"zasieg": 6.2,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": [
+169,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1569,
+"?"
+],
+"droga": 639,
+"txt": {
+"widok": 1
+},
+"start": [
+"Gfell",
+[
+8.93313,
+47.38218
+],
+"stop"
+],
+"km": 3.3,
+"up": 226,
+"max": 1025,
+"h": 1.1,
+"znak": 1.0,
+"asfalt": 0.146,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q442082",
+"jez": 11,
+"wysw": 6675,
+"zdj": 0
+}
+]
+}
