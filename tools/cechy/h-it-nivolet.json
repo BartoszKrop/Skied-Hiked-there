@@ -1,0 +1,328 @@
+{
+"region": "h-it-nivolet",
+"box": [
+45.37934,
+7.00605,
+45.55921,
+7.26232
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-nivolet",
+"i": 0,
+"n": "Lago Agnel i Lago Serrù",
+"key": "Lago Agnel i Lago Serrù",
+"ll": [
+7.12605,
+45.45934
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "j",
+"rt": [
+"Lago Agnel",
+"Lago Serrù"
+],
+"opis": "Szlak po wysokogórskich jeziorach z widokiem na lodowce Gran Paradiso.",
+"snap": 224,
+"szlak": false,
+"wys": 2252,
+"gora": -117,
+"kier": 0.11,
+"zasieg": 2.0,
+"las500": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+189,
+"Lago Serrù",
+100.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6185,
+"?"
+],
+"droga": 643,
+"txt": {
+"widok": 1,
+"gran": 1,
+"woda": 1
+},
+"start": [
+"Ceresole (Lago Agnel)",
+[
+7.13871,
+45.46803
+],
+"stop"
+],
+"km": 4.7,
+"up": 105,
+"max": 2344,
+"h": 1.2,
+"znak": 0.328,
+"asfalt": 0.745,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.0,
+"skala": 0.5,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"Lago Agnel",
+"Lago Serrù"
+],
+"schr_po": [],
+"q": "Q3825791",
+"jez": 4,
+"wysw": 4664,
+"zdj": 0
+},
+{
+"hub": "h-it-nivolet",
+"i": 1,
+"n": "Col del Nivolet",
+"key": "Col del Nivolet",
+"ll": [
+7.14232,
+45.47921
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer po płaskowyżu z jeziorami i kozicami. Dojazd wąską drogą z Valsavarenche.",
+"snap": 13,
+"szlak": true,
+"wys": 2605,
+"gora": 64,
+"kier": 0.42,
+"zasieg": 3.4,
+"las500": {
+"las": 0.0,
+"skala": 0.63,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": [
+592,
+"Lago Agnel",
+34.5
+],
+"wodospad": null,
+"schronisko": [
+76,
+"Rifugio Città di Chivasso"
+],
+"kolejka": [
+8626,
+"?"
+],
+"droga": 0,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+7.1423,
+45.47912
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 2608,
+"h": 0.0,
+"znak": 0.591,
+"asfalt": 0.409,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Città di Chivasso"
+],
+"q": "Q1061556",
+"jez": 7,
+"wysw": 27341,
+"zdj": 7
+},
+{
+"hub": "h-it-nivolet",
+"i": 2,
+"n": "Lago Agnel",
+"key": "Lago Agnel",
+"ll": [
+7.13916,
+45.47099
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Wysokogórskie jezioro przy przełęczy Nivolet, w Gran Paradiso.",
+"snap": 345,
+"szlak": false,
+"wys": 2288,
+"gora": -103,
+"kier": 0.28,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.26,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": [
+158,
+"Lago Agnel",
+34.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7809,
+"?"
+],
+"droga": 185,
+"txt": {
+"gran": 1,
+"woda": 1
+},
+"start": [
+"Ceresole (Lago Agnel)",
+[
+7.13871,
+45.46803
+],
+"stop"
+],
+"km": 2.4,
+"up": 52,
+"max": 2344,
+"h": 0.6,
+"znak": 0.141,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.0,
+"skala": 0.63,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [
+"Lago Agnel"
+],
+"schr_po": [],
+"q": "Q3825617",
+"jez": 4,
+"wysw": 2175,
+"zdj": 3
+},
+{
+"hub": "h-it-nivolet",
+"i": 3,
+"n": "Lago Serrù",
+"key": "Lago Serrù",
+"ll": [
+7.12605,
+45.45934
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Jezioro zaporowe pod przełęczą Nivolet z widokiem na lodowce.",
+"snap": 224,
+"szlak": false,
+"wys": 2252,
+"gora": -117,
+"kier": 0.11,
+"zasieg": 2.0,
+"las500": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+189,
+"Lago Serrù",
+100.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6185,
+"?"
+],
+"droga": 643,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+7.13182,
+45.46337
+],
+"park"
+],
+"km": 1.2,
+"up": 0,
+"max": 2304,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.0,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [
+"Lago Serrù"
+],
+"schr_po": [],
+"q": "Q3825791",
+"jez": 4,
+"wysw": 4664,
+"zdj": 1
+}
+]
+}
