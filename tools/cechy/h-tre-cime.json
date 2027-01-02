@@ -1,0 +1,1232 @@
+{
+"region": "h-tre-cime",
+"box": [
+46.50528,
+12.122670000000001,
+46.73138,
+12.478309999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-cortina",
+"i": 0,
+"n": "Lago di Sorapis",
+"key": "Lago di Sorapis",
+"ll": [
+12.2235,
+46.52056
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Mlecznoturkusowe jezioro pod ścianami Sorapis, jedno z najpiękniejszych w Dolomitach. Szlak z Passo Tre Croci zawiera krótkie odcinki z linami i drabinkami, a w lecie bywa tłoczny. Najlepiej wyjść wcześnie.",
+"snap": 63,
+"szlak": false,
+"wys": 1920,
+"gora": -180,
+"kier": 0.0,
+"zasieg": 1.2,
+"las500": {
+"las": 0.51,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.34
+},
+"jezioro": [
+53,
+"Lago del Sorapíss",
+5.8
+],
+"wodospad": null,
+"schronisko": [
+269,
+"Rifugio Vandelli"
+],
+"kolejka": [
+3153,
+"Vitelli"
+],
+"droga": 3163,
+"txt": {
+"lanc": 1,
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Auronzo - Albergo Cristallo",
+[
+12.2486,
+46.54679
+],
+"stop"
+],
+"km": 8.9,
+"up": 675,
+"max": 1938,
+"h": 3.4,
+"znak": 1.0,
+"asfalt": 0.09,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 356,
+"przep_max": 55,
+"las": {
+"las": 0.76,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [
+"Lago del Sorapíss"
+],
+"schr_po": [
+"Rifugio Vandelli"
+],
+"q": "Q15410555",
+"jez": 7,
+"wysw": 51601,
+"zdj": 21
+},
+{
+"hub": "h-tre-cime",
+"i": 1,
+"n": "Rifugio Locatelli",
+"key": "Rifugio Locatelli (Dreizinnenhütte)",
+"ll": [
+12.3113,
+46.63677
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyczna trasa do schroniska pod północnymi ścianami Tre Cime, jedno z najsłynniejszych miejsc w Dolomitach. Widok na całą trójkę wież z bliska, szczególnie fotogeniczny o wschodzie słońca.",
+"snap": 22,
+"szlak": true,
+"wys": 2395,
+"gora": 49,
+"kier": 0.31,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.05,
+"trawa": 0.45
+},
+"jezioro": [
+160,
+"Bödenseen - Laghi dei Piani",
+7.0
+],
+"wodospad": null,
+"schronisko": [
+0,
+"Rifugio Locatelli - Bivouac"
+],
+"kolejka": [
+5303,
+"?"
+],
+"droga": 2841,
+"txt": {
+"widok": 1,
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 9.1,
+"up": 371,
+"max": 2450,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.02,
+"trawa": 0.14
+},
+"wody_po": [
+"Bödenseen - Laghi dei Piani",
+"Oberer Bödensee - Lago dei Piani superiore"
+],
+"schr_po": [
+"Dreizinnenhütte - Rifugio Antonio Locatelli/Sepp Innerkofler",
+"Rifugio Auronzo",
+"Rifugio Lavaredo",
+"Rifugio Locatelli - Bivouac"
+],
+"q": "Q1258258",
+"jez": 8,
+"wysw": 12656,
+"zdj": 0
+},
+{
+"hub": "h-tre-cime",
+"i": 3,
+"n": "Cadini di Misurina – Rifugio Fonda Savio",
+"key": "Cadini di Misurina – Rifugio Fonda Savio",
+"ll": [
+12.2874,
+46.58528
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Cadini di Misurina",
+"Rifugio Fonda Savio"
+],
+"opis": "Pętla pod iglicami Cadini di Misurina do schroniska Fonda Savio. Z widokiem na Tre Cime, w dobrej pogodzie jedna z najładniejszych tras okolicy.",
+"snap": 18,
+"szlak": true,
+"wys": 2341,
+"gora": 38,
+"kier": 0.44,
+"zasieg": 4.0,
+"las500": {
+"las": 0.03,
+"skala": 0.62,
+"lod": 0.15,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Fonda Savio"
+],
+"kolejka": [
+2007,
+"Loita"
+],
+"droga": 1926,
+"txt": {
+"widok": 1,
+"schron": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+12.29518,
+46.61198
+],
+"park"
+],
+"km": 7.3,
+"up": 354,
+"max": 2346,
+"h": 2.2,
+"znak": 0.975,
+"asfalt": 0.015,
+"ubz_m": 284,
+"sac": 4,
+"sac_znane": 0.989,
+"widocz": 3,
+"przep45": 179,
+"przep_max": 46,
+"las": {
+"las": 0.15,
+"skala": 0.52,
+"lod": 0.04,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Fonda Savio"
+],
+"q": "Q3935490",
+"jez": 4,
+"wysw": 1362,
+"zdj": 9
+},
+{
+"hub": "h-tre-cime",
+"i": 4,
+"n": "Monte Piana",
+"key": "Monte Piana (okopy I wojny)",
+"ll": [
+12.24267,
+46.61586
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak po polach bitewnych z okopami i rowami z I wojny światowej, widok na Tre Cime. Dużo informacji o historii frontu dolomickiego.",
+"snap": 31,
+"szlak": true,
+"wys": 2288,
+"gora": 256,
+"kier": 0.78,
+"zasieg": 6.9,
+"las500": {
+"las": 0.22,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2982,
+"Loita"
+],
+"droga": 975,
+"txt": {
+"widok": 1
+},
+"start": [
+"Lago d'Antorno",
+[
+12.2641,
+46.59439
+],
+"stop"
+],
+"km": 8.6,
+"up": 494,
+"max": 2291,
+"h": 2.9,
+"znak": 0.892,
+"asfalt": 0.426,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.985,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.49,
+"skala": 0.06,
+"lod": 0.01,
+"trawa": 0.45
+},
+"wody_po": [
+"Lago d'Antorno"
+],
+"schr_po": [
+"Rifugio Monte Piana - Angelo Bosi"
+],
+"q": "Q872637",
+"jez": 10,
+"wysw": 16673,
+"zdj": 22
+},
+{
+"hub": "h-tre-cime",
+"i": 5,
+"n": "Cadini di Misurina",
+"key": "Cadini di Misurina",
+"ll": [
+12.29547,
+46.60093
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grupa ostrych skalnych iglic nad jeziorem Misurina, z widokiem na Tre Cime.",
+"snap": 55,
+"szlak": true,
+"wys": 2280,
+"gora": 179,
+"kier": 0.44,
+"zasieg": 5.5,
+"las500": {
+"las": 0.06,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2570,
+"Loita"
+],
+"droga": 615,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+12.29518,
+46.61198
+],
+"park"
+],
+"km": 3.6,
+"up": 139,
+"max": 2331,
+"h": 1.0,
+"znak": 0.955,
+"asfalt": 0.06,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.955,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.87,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-tre-cime",
+"i": 6,
+"n": "Rifugio Fonda Savio",
+"key": "Rifugio Fonda Savio",
+"ll": [
+12.2874,
+46.58528
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko wśród turni grupy Cadini di Misurina.",
+"snap": 18,
+"szlak": true,
+"wys": 2341,
+"gora": 38,
+"kier": 0.44,
+"zasieg": 4.0,
+"las500": {
+"las": 0.03,
+"skala": 0.62,
+"lod": 0.15,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Rifugio Fonda Savio"
+],
+"kolejka": [
+2007,
+"Loita"
+],
+"droga": 1926,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+12.26322,
+46.59104
+],
+"park"
+],
+"km": 6.2,
+"up": 503,
+"max": 2346,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.35,
+"skala": 0.16,
+"lod": 0.03,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Fonda Savio"
+],
+"q": "Q3935490",
+"jez": 4,
+"wysw": 1362,
+"zdj": 0
+},
+{
+"hub": "h-tre-cime",
+"i": 7,
+"n": "Forcella Lavaredo",
+"key": "Forcella Lavaredo",
+"ll": [
+12.31145,
+46.6225
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz pod Tre Cime z pierwszym widokiem na ich północne ściany.",
+"snap": 0,
+"szlak": true,
+"wys": 2439,
+"gora": 55,
+"kier": 0.58,
+"zasieg": 6.2,
+"las500": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.15,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4878,
+"Loita"
+],
+"droga": 1564,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 5.4,
+"up": 218,
+"max": 2450,
+"h": 1.6,
+"znak": 1.0,
+"asfalt": 0.017,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.01,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": null,
+"zdj": 36
+},
+{
+"hub": "h-tre-cime",
+"i": 10,
+"n": "Val Fiscalina – Rifugio Fondovalle",
+"key": "Val Fiscalina – Rifugio Fondovalle",
+"ll": [
+12.35387,
+46.65138
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Płaski spacer doliną Sesto, z widokiem na Cima Undici i Croda dei Toni.",
+"snap": 19,
+"szlak": true,
+"wys": 1529,
+"gora": -161,
+"kier": 0.25,
+"zasieg": 2.5,
+"las500": {
+"las": 0.66,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Talschlusshütte Fischleintal - Rifugio Fondovalle Val Fiscalina"
+],
+"kolejka": [
+1709,
+"?"
+],
+"droga": 1523,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Fischleintalboden - Pian di Val Fiscalina",
+[
+12.35394,
+46.66633
+],
+"stop"
+],
+"km": 3.7,
+"up": 63,
+"max": 1526,
+"h": 0.9,
+"znak": 0.983,
+"asfalt": 0.2,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 10,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [
+"Talschlusshütte Fischleintal - Rifugio Fondovalle Val Fiscalina"
+],
+"q": "Q113433241",
+"jez": 1,
+"wysw": 43,
+"zdj": 0
+},
+{
+"hub": "h-tre-cime",
+"i": 11,
+"n": "Torre di Toblin (2617 m)",
+"key": "Torre di Toblin (2617 m)",
+"ll": [
+12.30806,
+46.64194
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna turnia nad Rifugio Locatelli z drabinami z czasów I wojny światowej. Z góry widok na wprost Tre Cime, potrzebny sprzęt na via ferratę.",
+"snap": 8,
+"szlak": true,
+"wys": 2617,
+"gora": 133,
+"kier": 0.64,
+"zasieg": 6.7,
+"las500": {
+"las": 0.0,
+"skala": 0.6,
+"lod": 0.08,
+"trawa": 0.4
+},
+"jezioro": [
+594,
+"Bödenseen - Laghi dei Piani",
+7.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5255,
+"?"
+],
+"droga": 3262,
+"txt": {
+"widok": 1,
+"lanc": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 10.6,
+"up": 464,
+"max": 2496,
+"h": 3.1,
+"znak": 0.873,
+"asfalt": 0.009,
+"ubz_m": 101,
+"sac": 6,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.84,
+"lod": 0.02,
+"trawa": 0.15
+},
+"wody_po": [
+"Bödenseen - Laghi dei Piani",
+"Oberer Bödensee - Lago dei Piani superiore"
+],
+"schr_po": [
+"Dreizinnenhütte - Rifugio Antonio Locatelli/Sepp Innerkofler",
+"Rifugio Auronzo",
+"Rifugio Lavaredo",
+"Rifugio Locatelli - Bivouac"
+],
+"q": "Q2438167",
+"jez": 8,
+"wysw": 3750,
+"zdj": 10
+},
+{
+"hub": "h-tre-cime",
+"i": 12,
+"n": "Monte Paterno (2744 m)",
+"key": "Monte Paterno (2744 m)",
+"ll": [
+12.31528,
+46.62528
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt naprzeciw Tre Cime, z tunelami wojennymi wewnątrz skały. Potrzebne latarka, kask i sprzęt na via ferratę.",
+"snap": 37,
+"szlak": true,
+"wys": 2744,
+"gora": 131,
+"kier": 0.5,
+"zasieg": 4.9,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.02,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5301,
+"Loita"
+],
+"droga": 1987,
+"txt": {
+"lanc": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 6.2,
+"up": 288,
+"max": 2510,
+"h": 1.9,
+"znak": 0.964,
+"asfalt": 0.015,
+"ubz_m": 174,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.02,
+"trawa": 0.1
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-tre-cime",
+"i": 13,
+"n": "Rifugio Pian di Cengia",
+"key": "Rifugio Pian di Cengia",
+"ll": [
+12.34137,
+46.63156
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Małe schronisko (2528 m) na uboczu pętli wokół Tre Cime, zwykle spokojniejsze od Locatelli.",
+"snap": 9,
+"szlak": true,
+"wys": 2542,
+"gora": 115,
+"kier": 0.39,
+"zasieg": 4.2,
+"las500": {
+"las": 0.0,
+"skala": 0.86,
+"lod": 0.02,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+6,
+"Büllelejochhütte - Rifugio Pian di Cengia"
+],
+"kolejka": [
+4004,
+"?"
+],
+"droga": 3781,
+"txt": {
+"schron": 1,
+"cisza": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+12.29519,
+46.61243
+],
+"park"
+],
+"km": 12.1,
+"up": 667,
+"max": 2541,
+"h": 3.8,
+"znak": 0.941,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.76,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [
+"Lago di Cengia"
+],
+"schr_po": [
+"Büllelejochhütte - Rifugio Pian di Cengia",
+"Rifugio Auronzo",
+"Rifugio Lavaredo"
+],
+"q": "Q1020713",
+"jez": 3,
+"wysw": 1881,
+"zdj": 12
+},
+{
+"hub": "h-tre-cime",
+"i": 14,
+"n": "Rifugio Zsigmondy-Comici",
+"key": "Rifugio Zsigmondy-Comici",
+"ll": [
+12.35831,
+46.62844
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2224 m) pod Croda dei Toni, na podejściu z Val Fiscalina.",
+"snap": 31,
+"szlak": true,
+"wys": 2209,
+"gora": -44,
+"kier": 0.08,
+"zasieg": 2.3,
+"las500": {
+"las": 0.06,
+"skala": 0.23,
+"lod": 0.06,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+27,
+"Zsigmondy-Comici Hütte - Rifugio Zsigmondy-Comici"
+],
+"kolejka": [
+3784,
+"?"
+],
+"droga": 4003,
+"txt": {
+"schron": 1
+},
+"start": [
+"Fischleintalboden - Pian di Val Fiscalina",
+[
+12.35394,
+46.66633
+],
+"stop"
+],
+"km": 11.7,
+"up": 765,
+"max": 2222,
+"h": 4.4,
+"znak": 0.995,
+"asfalt": 0.063,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 81,
+"przep_max": 44,
+"las": {
+"las": 0.28,
+"skala": 0.05,
+"lod": 0.01,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [
+"Talschlusshütte Fischleintal - Rifugio Fondovalle Val Fiscalina",
+"Zsigmondy-Comici Hütte - Rifugio Zsigmondy-Comici"
+],
+"q": "Q227316",
+"jez": 3,
+"wysw": 4411,
+"zdj": 7
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 1,
+"n": "Plätzwiese",
+"key": "Plätzwiese (Prato Piazza)",
+"ll": [
+12.17626,
+46.65639
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szeroka polana pod Croda Rossa, ze schroniskiem i widokiem na Seekofel. Łatwa trasa z kilkoma wzniesieniami, kolorowa w czerwcu, gdy kwitną łąki.",
+"snap": 0,
+"szlak": true,
+"wys": 1973,
+"gora": -18,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4064,
+"?"
+],
+"droga": 29,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1972,
+"h": 0.0,
+"znak": 0.543,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2099904",
+"jez": 4,
+"wysw": 5436,
+"zdj": 5
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 2,
+"n": "Strudelkopf",
+"key": "Strudelkopf",
+"ll": [
+12.21268,
+46.6445
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Łatwy szczyt nad Plätzwiese z widokiem na Dolomity.",
+"snap": 0,
+"szlak": true,
+"wys": 2281,
+"gora": 165,
+"kier": 0.86,
+"zasieg": 8.9,
+"las500": {
+"las": 0.06,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6286,
+"?"
+],
+"droga": 1391,
+"txt": {
+"widok": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 8.6,
+"up": 347,
+"max": 2287,
+"h": 2.6,
+"znak": 0.998,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.01,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16579693",
+"jez": 3,
+"wysw": 2471,
+"zdj": 0
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 3,
+"n": "Lago di Landro",
+"key": "Lago di Landro",
+"ll": [
+12.23102,
+46.6302
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer wokół jeziora z widokiem na Cristallo i Tre Cime.",
+"snap": 143,
+"szlak": false,
+"wys": 1400,
+"gora": -208,
+"kier": 0.22,
+"zasieg": 2.0,
+"las500": {
+"las": 0.49,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": [
+103,
+"Dürrensee - Lago di Landro",
+35.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4799,
+"Loita"
+],
+"droga": 167,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+12.22576,
+46.62535
+],
+"park"
+],
+"km": 2.3,
+"up": 51,
+"max": 1453,
+"h": 0.6,
+"znak": 0.38,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.727,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [
+"Dürrensee - Lago di Landro"
+],
+"schr_po": [],
+"q": "Q691103",
+"jez": 10,
+"wysw": 14367,
+"zdj": 7
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 4,
+"n": "Picco di Vallandro (2839 m)",
+"key": "Picco di Vallandro (2839 m)",
+"ll": [
+12.18528,
+46.67268
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Rozległy szczyt nad Plätzwiese z widokiem na Tre Cime i Cristallo. Długie podejście bez trudności, tuż pod wierzchołkiem krótki eksponowany odcinek.",
+"snap": 20,
+"szlak": true,
+"wys": 2839,
+"gora": 431,
+"kier": 0.83,
+"zasieg": 12.2,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.11,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2538,
+"?"
+],
+"droga": 1630,
+"txt": {
+"widok": 1,
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 9.1,
+"up": 827,
+"max": 2797,
+"h": 4.1,
+"znak": 0.998,
+"asfalt": 0.019,
+"ubz_m": 14,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.01,
+"skala": 0.52,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q446034",
+"jez": 7,
+"wysw": 4894,
+"zdj": 10
+}
+]
+}
