@@ -1,0 +1,934 @@
+{
+"region": "h-rabka",
+"box": [
+49.3694,
+19.93967,
+49.84688,
+20.7244
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-szczawnica",
+"i": 0,
+"n": "Wąwóz Homole",
+"key": "Wąwóz Homole",
+"ll": [
+20.54888,
+49.40239
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Skalny wąwóz w Małych Pieninach, z wysokimi ścianami i leśnym potokiem. Krótka i widowiskowa trasa, zwłaszcza w letnim upale.",
+"snap": 8,
+"szlak": true,
+"wys": 637,
+"gora": -5,
+"kier": 0.44,
+"zasieg": 3.2,
+"las500": {
+"las": 0.62,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+674,
+"?"
+],
+"droga": 339,
+"txt": {
+"las": 1,
+"woda": 1
+},
+"start": [
+"Jaworki Homole",
+[
+20.54864,
+49.40623
+],
+"stop"
+],
+"km": 1.1,
+"up": 69,
+"max": 636,
+"h": 0.4,
+"znak": 1.0,
+"asfalt": 0.166,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.166,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9381331",
+"jez": 2,
+"wysw": 9633,
+"zdj": 51
+},
+{
+"hub": "h-szczawnica",
+"i": 1,
+"n": "Wysoka (1050 m)",
+"key": "Wysoka (1050 m)",
+"ll": [
+20.5555,
+49.38026
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Pienin, trasa z Jaworek przez Polanę Przysłop. Z góry widać Tatry, Dunajec i Małe Pieniny.",
+"snap": 0,
+"szlak": true,
+"wys": 1050,
+"gora": 152,
+"kier": 0.97,
+"zasieg": 14.0,
+"las500": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2004,
+"?"
+],
+"droga": 1594,
+"txt": {
+"widok": 1
+},
+"start": [
+"Jaworki Homole",
+[
+20.54864,
+49.40623
+],
+"stop"
+],
+"km": 7.2,
+"up": 448,
+"max": 1017,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.246,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.64,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1955808",
+"jez": 6,
+"wysw": 6458,
+"zdj": 18
+},
+{
+"hub": "h-szczawnica",
+"i": 2,
+"n": "Przełom Dunajca",
+"key": "Przełom Dunajca – spływ i szlak",
+"ll": [
+20.42929,
+49.41053
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spływ tratwami przez przełom Dunajca połączony ze spacerem nad rzeką. Klasyczna atrakcja Pienin, dobra dla rodzin.",
+"snap": 40,
+"szlak": true,
+"wys": 440,
+"gora": -154,
+"kier": 0.0,
+"zasieg": 0.5,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3541,
+"Górna stacja kolei linowej na Palenicę."
+],
+"droga": 1418,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+20.46015,
+49.42454
+],
+"park"
+],
+"km": 9.7,
+"up": 199,
+"max": 454,
+"h": 2.5,
+"znak": 0.925,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK Orlica"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-szczawnica",
+"i": 3,
+"n": "Pieniny – Czerwony Klasztor – Trzy Korony",
+"key": "Pieniny – Czerwony Klasztor – Trzy Korony",
+"ll": [
+20.41716,
+49.3989
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "k",
+"rt": [
+"Trzy Korony",
+"Czerwony Klasztor"
+],
+"opis": "Pętla przez granicę z widokiem na Dunajec i Trzy Korony (982 m), ostatnie metry po schodach. Jedna z najpiękniejszych tras Pienin.",
+"snap": 58,
+"szlak": true,
+"wys": 468,
+"gora": -42,
+"kier": 0.19,
+"zasieg": 2.4,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4832,
+"Górna stacja kolei linowej na Palenicę."
+],
+"droga": 58,
+"txt": {
+"widok": 1,
+"gran": 1,
+"petla": 1
+},
+"start": [
+"Parking u Stóp Trzech Koron",
+[
+20.41115,
+49.40245
+],
+"park"
+],
+"km": 8.9,
+"up": 512,
+"max": 936,
+"h": 2.8,
+"znak": 0.949,
+"asfalt": 0.364,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.544,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK \"Trzy Korony\""
+],
+"q": null,
+"zdj": 41
+},
+{
+"hub": "h-szczawnica",
+"i": 5,
+"n": "Trzy Korony",
+"key": "Trzy Korony",
+"ll": [
+20.41422,
+49.41383
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Najsłynniejszy szczyt Pienin (982 m), z platformą widokową nad przełomem Dunajca i panoramą Tatr.",
+"snap": 95,
+"szlak": false,
+"wys": 921,
+"gora": 219,
+"kier": 0.78,
+"zasieg": 12.1,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4544,
+"Górna stacja kolei linowej na Palenicę."
+],
+"droga": 1001,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"Parking u Stóp Trzech Koron",
+[
+20.41115,
+49.40245
+],
+"park"
+],
+"km": 6.1,
+"up": 480,
+"max": 936,
+"h": 2.5,
+"znak": 1.0,
+"asfalt": 0.113,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.387,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko PTTK \"Trzy Korony\""
+],
+"q": "Q7849064",
+"jez": 12,
+"wysw": 81158,
+"zdj": 0
+},
+{
+"hub": "h-szczawnica",
+"i": 6,
+"n": "Czerwony Klasztor",
+"key": "Czerwony Klasztor",
+"ll": [
+20.41716,
+49.3989
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Dawny klasztor kartuzów po słowackiej stronie Dunajca, dziś muzeum, z widokiem na Trzy Korony. Dojście kładką ze Sromowiec Niżnych.",
+"snap": 58,
+"szlak": true,
+"wys": 468,
+"gora": -42,
+"kier": 0.19,
+"zasieg": 2.4,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4832,
+"Górna stacja kolei linowej na Palenicę."
+],
+"droga": 58,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+20.40956,
+49.39481
+],
+"park"
+],
+"km": 1.9,
+"up": 31,
+"max": 469,
+"h": 0.5,
+"znak": 0.768,
+"asfalt": 0.869,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.82,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 41
+},
+{
+"hub": "h-rabka",
+"i": 0,
+"n": "Turbacz (1310 m)",
+"key": "Turbacz (1310 m)",
+"ll": [
+20.11138,
+49.54282
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Gorców, z Nowego Targu lub Rabki-Zdrój. Na grzbiecie jest schronisko, widok na Tatry i Beskidy.",
+"snap": 2,
+"szlak": true,
+"wys": 1310,
+"gora": 117,
+"kier": 0.94,
+"zasieg": 16.6,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4120,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+20.07735,
+49.50431
+],
+"park"
+],
+"km": 11.1,
+"up": 573,
+"max": 1303,
+"h": 3.7,
+"znak": 0.884,
+"asfalt": 0.012,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.737,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7853729",
+"jez": 11,
+"wysw": 50916,
+"zdj": 0
+},
+{
+"hub": "h-rabka",
+"i": 1,
+"n": "Mogielica (1171 m)",
+"key": "Mogielica (1171 m)",
+"ll": [
+20.27667,
+49.65532
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Beskidu Wyspowego z wieżą widokową, z której widać Tatry i Beskidy. Bardzo spokojna trasa.",
+"snap": 1,
+"szlak": true,
+"wys": 1171,
+"gora": 158,
+"kier": 1.0,
+"zasieg": 16.7,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10371,
+"Kasina SKI"
+],
+"droga": 1981,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+20.30805,
+49.63482
+],
+"park"
+],
+"km": 7.2,
+"up": 311,
+"max": 1154,
+"h": 2.2,
+"znak": 0.982,
+"asfalt": 0.27,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.981,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11784602",
+"jez": 5,
+"wysw": 29489,
+"zdj": 19
+},
+{
+"hub": "h-rabka",
+"i": 2,
+"n": "Radziejowa (1262 m)",
+"key": "Radziejowa (1262 m)",
+"ll": [
+20.6044,
+49.4494
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Beskidu Sądeckiego, z wieżą widokową i szerokim widokiem na Tatry. Łagodne podejście od Rytra.",
+"snap": 23,
+"szlak": true,
+"wys": 1262,
+"gora": 165,
+"kier": 0.92,
+"zasieg": 16.5,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5317,
+"Stacja Narciarska RyterSki"
+],
+"droga": 3291,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+20.61861,
+49.41951
+],
+"park"
+],
+"km": 8.6,
+"up": 410,
+"max": 1260,
+"h": 2.7,
+"znak": 0.988,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.957,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9302749",
+"jez": 5,
+"wysw": 6952,
+"zdj": 12
+},
+{
+"hub": "h-rabka",
+"i": 3,
+"n": "Lubań (1225 m)",
+"key": "Lubań (1225 m)",
+"ll": [
+20.33893,
+49.48932
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt Gorców nad Krościenkiem, z wieżą i widokiem na Pieniny i Tatry. Krótszy odpowiednik Turbacza.",
+"snap": 6,
+"szlak": true,
+"wys": 1225,
+"gora": 147,
+"kier": 0.94,
+"zasieg": 16.7,
+"las500": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3723,
+"?"
+],
+"droga": 2697,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+20.31601,
+49.46084
+],
+"park"
+],
+"km": 9.5,
+"up": 554,
+"max": 1197,
+"h": 3.4,
+"znak": 0.867,
+"asfalt": 0.126,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.819,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.64,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q11762970",
+"jez": 4,
+"wysw": 10701,
+"zdj": 40
+},
+{
+"hub": "h-rabka",
+"i": 4,
+"n": "Kudłoń (1274 m)",
+"key": "Kudłoń (1274 m)",
+"ll": [
+20.17612,
+49.57264
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt w Gorcach z widokiem na Tatry i Pieniny, na trasie z Przełęczy Gorc. Spokojne, leśne podejście.",
+"snap": 5,
+"szlak": true,
+"wys": 1274,
+"gora": 138,
+"kier": 0.94,
+"zasieg": 13.0,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3272,
+"txt": {
+"widok": 1,
+"las": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+20.13365,
+49.59066
+],
+"stop"
+],
+"km": 9.3,
+"up": 628,
+"max": 1270,
+"h": 3.5,
+"znak": 0.996,
+"asfalt": 0.057,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.057,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11750776",
+"jez": 3,
+"wysw": 1213,
+"zdj": 0
+},
+{
+"hub": "h-rabka",
+"i": 5,
+"n": "Gorc (1228 m)",
+"key": "Gorc (1228 m)",
+"ll": [
+20.25301,
+49.56513
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Gorców z wieżą widokową, z widokiem na Tatry. Prosta trasa, dobra na jeden dzień.",
+"snap": 16,
+"szlak": true,
+"wys": 1228,
+"gora": 133,
+"kier": 1.0,
+"zasieg": 13.4,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+12523,
+"?"
+],
+"droga": 2220,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+20.29398,
+49.57166
+],
+"park"
+],
+"km": 7.2,
+"up": 485,
+"max": 1221,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.997,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11708059",
+"jez": 3,
+"wysw": 3279,
+"zdj": 0
+},
+{
+"hub": "h-rabka",
+"i": 7,
+"n": "Lubomir (904 m)",
+"key": "Lubomir (904 m)",
+"ll": [
+20.05967,
+49.76688
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Beskidu Makowskiego, w Koronie Gór Polski. Łagodne leśne podejście, na szczycie obserwatorium astronomiczne.",
+"snap": 8,
+"szlak": true,
+"wys": 904,
+"gora": 128,
+"kier": 0.94,
+"zasieg": 15.9,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+365,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+9534,
+"Kasina SKI"
+],
+"droga": 1018,
+"txt": {
+"las": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+20.07549,
+49.77106
+],
+"park"
+],
+"km": 3.7,
+"up": 289,
+"max": 900,
+"h": 1.5,
+"znak": 0.99,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.461,
+"widocz": null,
+"przep45": 0,
+"przep_max": 25,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q11763126",
+"jez": 4,
+"wysw": 16894,
+"zdj": 0
+}
+]
+}
