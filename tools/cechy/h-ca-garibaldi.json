@@ -1,0 +1,175 @@
+{
+"region": "h-ca-garibaldi",
+"box": [
+49.847750000000005,
+-123.13390000000001,
+50.03412,
+-122.8913
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-garibaldi",
+"i": 0,
+"n": "Garibaldi Lake",
+"key": "Garibaldi Lake",
+"ll": [
+-123.0113,
+49.92775
+],
+"d": "średnia",
+"t": "6–8 h",
+"ct": "j",
+"rt": null,
+"opis": "Ok. 18 km w obie strony do lodowcowego jeziora pod Mount Garibaldi. Woda ma kolor mlecznego turkusu.",
+"snap": null,
+"szlak": false,
+"wys": 1469,
+"gora": -10,
+"kier": 0.5,
+"zasieg": 4.0,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+598,
+"Garibaldi Lake",
+2382.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 11826,
+"txt": {
+"woda": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-garibaldi",
+"i": 1,
+"n": "Panorama Ridge",
+"key": "Panorama Ridge",
+"ll": [
+-123.0139,
+49.95412
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa wycieczka nad Garibaldi Lake z jednym z najlepszych widoków w Kolumbii Brytyjskiej.",
+"snap": 0,
+"szlak": false,
+"wys": 2123,
+"gora": 233,
+"kier": 0.94,
+"zasieg": 11.3,
+"las500": {
+"las": 0.02,
+"skala": 0.89,
+"lod": 0.25,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10096,
+"txt": {
+"widok": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 12
+},
+{
+"hub": "h-ca-whistler",
+"i": 2,
+"n": "Cheakamus Lake",
+"key": "Cheakamus Lake",
+"ll": [
+-122.91859,
+50.0086
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Spokojny spacer wzdłuż jeziora o turkusowej wodzie, przez las. Dobra trasa dla każdego.",
+"snap": null,
+"szlak": false,
+"wys": 832,
+"gora": -39,
+"kier": 0.5,
+"zasieg": 4.0,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+385,
+"Cheakamus Lake",
+1995.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"las": 1,
+"woda": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"q": "Q316723",
+"jez": 8,
+"wysw": 1579,
+"zdj": 0
+},
+{
+"hub": "h-ca-whistler",
+"i": 4,
+"n": "Black Tusk",
+"key": "Black Tusk",
+"ll": [
+-123.04275,
+49.97512
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ciemna wulkaniczna turnia w Parku Garibaldi.",
+"snap": 2,
+"szlak": false,
+"wys": 2268,
+"gora": 306,
+"kier": 0.89,
+"zasieg": 14.1,
+"las500": {
+"las": 0.03,
+"skala": 0.97,
+"lod": 0.54,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 7220,
+"txt": {},
+"brak": "dojście",
+"q": "Q2905485",
+"jez": 8,
+"wysw": 14618,
+"zdj": 2
+}
+]
+}
