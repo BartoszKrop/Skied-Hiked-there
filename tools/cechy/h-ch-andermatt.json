@@ -1,0 +1,613 @@
+{
+"region": "h-ch-andermatt",
+"box": [
+46.47576,
+8.44721,
+46.739959999999996,
+8.79289
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-andermatt",
+"i": 0,
+"n": "Andermatt – Oberalppass",
+"key": "Andermatt – Oberalppass",
+"ll": [
+8.67117,
+46.65874
+],
+"d": "średnia",
+"t": "ok. 3 h",
+"ct": "g",
+"rt": [
+"Oberalppass"
+],
+"opis": "Ok. 8 km i 610 m w górę przez Nätschen i jezioro Oberalpsee do przełęczy na 2042 m; w górę po drodze można się wykąpać.",
+"snap": 5,
+"szlak": true,
+"wys": 2039,
+"gora": -112,
+"kier": 0.17,
+"zasieg": 1.7,
+"las500": {
+"las": 0.03,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": [
+165,
+"Oberalpsee",
+45.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+97,
+"Oberalp-Flyer"
+],
+"droga": 0,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+8.67122,
+46.65841
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2040,
+"h": 0.0,
+"znak": 0.575,
+"asfalt": 0.575,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [
+"Oberalpsee"
+],
+"schr_po": [],
+"q": "Q661013",
+"jez": 25,
+"wysw": 25111,
+"zdj": 123
+},
+{
+"hub": "h-ch-andermatt",
+"i": 2,
+"n": "Tomasee",
+"key": "Tomasee – źródło Renu",
+"ll": [
+8.67289,
+46.63243
+],
+"d": "średnia",
+"t": "ok. 3 h",
+"ct": "j",
+"rt": null,
+"opis": "Od latarni morskiej na przełęczy Oberalp do jeziora Tomasee (2344 m), uznawanego za źródło Renu; 200 m wyżej leży schronisko Badushütte.",
+"snap": 75,
+"szlak": false,
+"wys": 2342,
+"gora": -35,
+"kier": 0.17,
+"zasieg": 2.7,
+"las500": {
+"las": 0.02,
+"skala": 0.26,
+"lod": 0.05,
+"trawa": 0.66
+},
+"jezioro": [
+41,
+"Lai da Tuma",
+5.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2941,
+"Oberalp-Flyer"
+],
+"droga": 1487,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+8.67695,
+46.65471
+],
+"park"
+],
+"km": 6.8,
+"up": 386,
+"max": 2356,
+"h": 2.4,
+"znak": 0.767,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.77,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [
+"Lai da Tuma"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-andermatt",
+"i": 3,
+"n": "Vier-Quellen-Weg",
+"key": "Vier-Quellen-Weg (Szlak Czterech Źródeł)",
+"ll": [
+8.56721,
+46.55576
+],
+"d": "trudna",
+"t": "kilka dni",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórski szlak do źródeł Rodanu, Renu, Reuss i Ticino, w otoczeniu przełęczy Gotthard.",
+"snap": 31,
+"szlak": true,
+"wys": 2089,
+"gora": -65,
+"kier": 0.22,
+"zasieg": 2.3,
+"las500": {
+"las": 0.0,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": [
+34,
+"Lago della Piazza",
+5.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2858,
+"?"
+],
+"droga": 31,
+"txt": {},
+"start": [
+"Gotthard Passhöhe",
+[
+8.56669,
+46.55535
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 2089,
+"h": 0.0,
+"znak": 0.184,
+"asfalt": 0.454,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 3,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago dell'Ospizio",
+"Lago della Piazza"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-andermatt",
+"i": 4,
+"n": "Oberalppass",
+"key": "Oberalppass",
+"ll": [
+8.67117,
+46.65874
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Uri a Gryzonią z koleją, źródłowy rejon Renu.",
+"snap": 5,
+"szlak": true,
+"wys": 2039,
+"gora": -112,
+"kier": 0.17,
+"zasieg": 1.7,
+"las500": {
+"las": 0.03,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.85
+},
+"jezioro": [
+165,
+"Oberalpsee",
+45.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+97,
+"Oberalp-Flyer"
+],
+"droga": 0,
+"txt": {},
+"start": [
+"?",
+[
+8.67122,
+46.65841
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2040,
+"h": 0.0,
+"znak": 0.575,
+"asfalt": 0.575,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q661013",
+"jez": 25,
+"wysw": 25111,
+"zdj": 123
+},
+{
+"hub": "h-ch-andermatt",
+"i": 6,
+"n": "Teufelsbrücke",
+"key": "Teufelsbrücke",
+"ll": [
+8.59029,
+46.64736
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Słynny most nad rwącą Reuss w wąwozie Schöllenen, owiany legendą.",
+"snap": 10,
+"szlak": true,
+"wys": 1416,
+"gora": -194,
+"kier": 0.22,
+"zasieg": 1.6,
+"las500": {
+"las": 0.25,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1126,
+"Talstation Gütsch-Express"
+],
+"droga": 35,
+"txt": {},
+"start": [
+"?",
+[
+8.59037,
+46.64659
+],
+"park"
+],
+"km": 0.4,
+"up": 17,
+"max": 1428,
+"h": 0.1,
+"znak": 0.54,
+"asfalt": 0.713,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q14565076",
+"jez": 9,
+"wysw": 14294,
+"zdj": 0
+},
+{
+"hub": "h-ch-andermatt",
+"i": 7,
+"n": "Oberalpsee",
+"key": "Oberalpsee",
+"ll": [
+8.66382,
+46.65996
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro tuż pod przełęczą Oberalp, z łatwą ścieżką i małą latarnią morską w pobliżu.",
+"snap": 139,
+"szlak": false,
+"wys": 2021,
+"gora": -170,
+"kier": 0.08,
+"zasieg": 1.4,
+"las500": {
+"las": 0.08,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": [
+38,
+"Oberalpsee",
+45.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+617,
+"?"
+],
+"droga": 206,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+8.66761,
+46.6621
+],
+"park"
+],
+"km": 0.8,
+"up": 10,
+"max": 2043,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 0.1,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.753,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [
+"?",
+"Oberalpsee"
+],
+"schr_po": [],
+"q": "Q5822088",
+"jez": 9,
+"wysw": 2685,
+"zdj": 0
+},
+{
+"hub": "h-ch-goescheneralp",
+"i": 0,
+"n": "Göscheneralpsee (pętla wokół jeziora)",
+"key": "Göscheneralpsee (pętla wokół jeziora)",
+"ll": [
+8.48447,
+46.64641
+],
+"d": "łatwa",
+"t": "szac. 2,5–3,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla wokół jeziora (8–12 km, zależnie od wariantu) pod granitowymi ścianami.",
+"snap": 396,
+"szlak": false,
+"wys": 1780,
+"gora": -115,
+"kier": 0.36,
+"zasieg": 3.0,
+"las500": {
+"las": 0.06,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+195,
+"Göscheneralpsee",
+234.6
+],
+"wodospad": [
+263,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+4005,
+"Hutzgenboden"
+],
+"droga": 1320,
+"txt": {
+"gran": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"Dammagletscher",
+[
+8.49915,
+46.64923
+],
+"stop"
+],
+"km": 3.8,
+"up": 177,
+"max": 1932,
+"h": 1.1,
+"znak": 0.593,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.988,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.03,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"wody_po": [
+"Göscheneralpsee"
+],
+"schr_po": [],
+"q": "Q43176",
+"jez": 6,
+"wysw": 5413,
+"zdj": 0
+},
+{
+"hub": "h-ch-goescheneralp",
+"i": 1,
+"n": "Dammahütte",
+"key": "Dammahütte",
+"ll": [
+8.45778,
+46.64487
+],
+"d": "średnia",
+"t": "ok. 4:15 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście ok. 11 km do schroniska SAC Dammahütte pod lodowcem Damma.",
+"snap": 6,
+"szlak": true,
+"wys": 2448,
+"gora": 248,
+"kier": 0.67,
+"zasieg": 5.2,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Dammahütte SAC"
+],
+"kolejka": [
+6043,
+"Hutzgenboden"
+],
+"droga": 3345,
+"txt": {
+"schron": 1
+},
+"start": [
+"Grundablass",
+[
+8.4979,
+46.64752
+],
+"stop"
+],
+"km": 11.1,
+"up": 747,
+"max": 2446,
+"h": 4.1,
+"znak": 0.995,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 345,
+"przep_max": 46,
+"las": {
+"las": 0.04,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.86
+},
+"wody_po": [
+"Göscheneralpsee"
+],
+"schr_po": [
+"Dammahütte SAC"
+],
+"q": "Q1158616",
+"jez": 1,
+"wysw": 604,
+"zdj": 0
+}
+]
+}
