@@ -1,0 +1,955 @@
+{
+"region": "h-ca-banff",
+"box": [
+51.01757,
+-115.98516000000001,
+51.35857,
+-115.37675999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-banff",
+"i": 0,
+"n": "Johnston Canyon – Ink Pots",
+"key": "Johnston Canyon – Ink Pots",
+"ll": [
+-115.82358,
+51.27857
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "k",
+"rt": [
+"Johnston Canyon",
+"Ink Pots"
+],
+"opis": "Pomosty w kanionie z wodospadami i dalej łąki z kolorowymi źródłami Ink Pots.",
+"snap": 4,
+"szlak": false,
+"wys": 1648,
+"gora": -91,
+"kier": 0.39,
+"zasieg": 3.0,
+"las500": {
+"las": 0.77,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3331,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.84137,
+51.2463
+],
+"stop"
+],
+"km": 10.7,
+"up": 349,
+"max": 1722,
+"h": 3.0,
+"znak": 0.0,
+"asfalt": 0.201,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.695,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.96,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [
+"Lower Falls",
+"Marguerite Falls",
+"Stella Falls",
+"Tunnel Falls",
+"Upper Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 18
+},
+{
+"hub": "h-ca-banff",
+"i": 1,
+"n": "Sulphur Mountain",
+"key": "Sulphur Mountain",
+"ll": [
+-115.55503,
+51.12362
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście z Banff na grzbiet z gondolą i panoramą. Obok źródła termalne.",
+"snap": 25,
+"szlak": false,
+"wys": 2410,
+"gora": 311,
+"kier": 1.0,
+"zasieg": 11.3,
+"las500": {
+"las": 0.54,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2679,
+"Banff Gondola Lower Terminal"
+],
+"droga": 2690,
+"txt": {
+"widok": 1,
+"kolej": 1,
+"trudne": 1
+},
+"start": [
+"Banff Upper Hot Springs",
+[
+-115.55923,
+51.14946
+],
+"stop"
+],
+"km": 15.6,
+"up": 933,
+"max": 2413,
+"h": 5.4,
+"znak": 0.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.89,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q842987",
+"jez": 11,
+"wysw": 14528,
+"zdj": 1
+},
+{
+"hub": "h-ca-banff",
+"i": 2,
+"n": "Tunnel Mountain",
+"key": "Tunnel Mountain",
+"ll": [
+-115.55376,
+51.17754
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótkie wejście nad miasteczkiem Banff. Widać dolinę rzeki Bow.",
+"snap": 6,
+"szlak": true,
+"wys": 1541,
+"gora": 91,
+"kier": 0.69,
+"zasieg": 7.1,
+"las500": {
+"las": 0.94,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+487,
+"Underground Reservoir",
+1.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3279,
+"Banff Gondola Lower Terminal"
+],
+"droga": 438,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-115.56027,
+51.17698
+],
+"park"
+],
+"km": 3.6,
+"up": 269,
+"max": 1636,
+"h": 1.2,
+"znak": 0.985,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.015,
+"widocz": null,
+"przep45": 271,
+"przep_max": 48,
+"las": {
+"las": 0.97,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7853288",
+"jez": 6,
+"wysw": 6937,
+"zdj": 12
+},
+{
+"hub": "h-ca-banff",
+"i": 3,
+"n": "Cory Pass",
+"key": "Cory Pass",
+"ll": [
+-115.67724,
+51.20411
+],
+"d": "trudna",
+"t": "6 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez stromą przełęcz pod Mount Edith, z dużymi przewyższeniami.",
+"snap": 0,
+"szlak": false,
+"wys": 2358,
+"gora": 3,
+"kier": 0.28,
+"zasieg": 4.0,
+"las500": {
+"las": 0.06,
+"skala": 0.85,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4368,
+"?"
+],
+"droga": 3670,
+"txt": {
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"Cory Pass Trail Parking",
+[
+-115.65467,
+51.17381
+],
+"park"
+],
+"km": 11.1,
+"up": 945,
+"max": 2360,
+"h": 4.7,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.011,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.7,
+"skala": 0.24,
+"lod": 0.0,
+"trawa": 0.06
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-ca-banff",
+"i": 4,
+"n": "Johnston Canyon",
+"key": "Johnston Canyon",
+"ll": [
+-115.83795,
+51.25361
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Kanion w Banff z pomostami i wodospadami.",
+"snap": 7,
+"szlak": false,
+"wys": 1494,
+"gora": -42,
+"kier": 0.58,
+"zasieg": 5.4,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+145,
+"Lower Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 625,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.84137,
+51.2463
+],
+"stop"
+],
+"km": 1.9,
+"up": 49,
+"max": 1494,
+"h": 0.5,
+"znak": 0.0,
+"asfalt": 0.881,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.164,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 52
+},
+{
+"hub": "h-ca-banff",
+"i": 5,
+"n": "Ink Pots",
+"key": "Ink Pots",
+"ll": [
+-115.82358,
+51.27857
+],
+"d": "średnia",
+"t": null,
+"ct": "k",
+"rt": null,
+"opis": "Kolorowe źródła mineralne na łąkach za kanionem Johnston.",
+"snap": 4,
+"szlak": false,
+"wys": 1648,
+"gora": -91,
+"kier": 0.39,
+"zasieg": 3.0,
+"las500": {
+"las": 0.77,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3331,
+"txt": {},
+"start": [
+"Johnston Canyon Lodge and Bungalows",
+[
+-115.84181,
+51.2464
+],
+"park"
+],
+"km": 10.6,
+"up": 347,
+"max": 1722,
+"h": 2.9,
+"znak": 0.0,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.78,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.94,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"Lower Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 18
+},
+{
+"hub": "h-ca-banff",
+"i": 6,
+"n": "Healy Pass",
+"key": "Healy Pass",
+"ll": [
+-115.86516,
+51.09757
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wejście przez lasy i łąki alpejskie na przełęcz z widokiem na Sunshine Meadows, szczególnie piękne w czasie kwitnienia.",
+"snap": 0,
+"szlak": true,
+"wys": 2334,
+"gora": 25,
+"kier": 0.64,
+"zasieg": 5.6,
+"las500": {
+"las": 0.18,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5445,
+"Wawa Quad Chair Top Station"
+],
+"droga": 6924,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-115.76677,
+51.11521
+],
+"park"
+],
+"km": 18.4,
+"up": 631,
+"max": 2335,
+"h": 5.3,
+"znak": 0.173,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.033,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.82,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-ca-banff",
+"i": 7,
+"n": "Lake Minnewanka",
+"key": "Lake Minnewanka – szlak brzegiem",
+"ll": [
+-115.49676,
+51.24746
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długi szlak wzdłuż największego jeziora w Banff, z widokami na góry i szansą na zwierzynę.",
+"snap": 56,
+"szlak": false,
+"wys": 1520,
+"gora": 8,
+"kier": 0.83,
+"zasieg": 6.8,
+"las500": {
+"las": 0.43,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+39,
+"Lake Minnewanka",
+8868.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8439,
+"?"
+],
+"droga": 56,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Minnewanka Lake",
+[
+-115.50038,
+51.24852
+],
+"park"
+],
+"km": 0.6,
+"up": 17,
+"max": 1518,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 10,
+"las": {
+"las": 0.71,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lake Minnewanka"
+],
+"schr_po": [],
+"q": null,
+"zdj": 40
+},
+{
+"hub": "h-ca-kananaskis",
+"i": 1,
+"n": "Grassi Lakes",
+"key": "Grassi Lakes (Canmore)",
+"ll": [
+-115.39505,
+51.08132
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "j",
+"rt": null,
+"opis": "Turkusowe jeziorka nad Canmore. Przy ścieżce są ślady dawnych robót.",
+"snap": 13,
+"szlak": true,
+"wys": 1426,
+"gora": -53,
+"kier": 0.44,
+"zasieg": 5.0,
+"las500": {
+"las": 0.82,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+99,
+"Rundle Forebay",
+247.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+13409,
+"Banff Gondola Lower Terminal"
+],
+"droga": 9,
+"txt": {
+"woda": 1
+},
+"start": [
+"Grassi Lakes",
+[
+-115.39505,
+51.08132
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 1426,
+"h": 0.0,
+"znak": 0.755,
+"asfalt": 0.245,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Rundle Forebay"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-kananaskis",
+"i": 2,
+"n": "Ha Ling Peak",
+"key": "Ha Ling Peak",
+"ll": [
+-115.39949,
+51.06428
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome wejście z widokiem na Canmore i Dolinę Bow. Blisko miasta.",
+"snap": 0,
+"szlak": true,
+"wys": 2318,
+"gora": 350,
+"kier": 0.67,
+"zasieg": 9.1,
+"las500": {
+"las": 0.14,
+"skala": 0.86,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+14292,
+"Banff Gondola Lower Terminal"
+],
+"droga": 1068,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-115.41863,
+51.06174
+],
+"park"
+],
+"km": 7.7,
+"up": 746,
+"max": 2375,
+"h": 3.4,
+"znak": 0.968,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.99,
+"widocz": null,
+"przep45": 179,
+"przep_max": 57,
+"las": {
+"las": 0.68,
+"skala": 0.3,
+"lod": 0.0,
+"trawa": 0.02
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-ca-sunshine",
+"i": 1,
+"n": "Rock Isle Lake",
+"key": "Rock Isle Lake",
+"ll": [
+-115.78353,
+51.06282
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeziorko wśród łąk Sunshine Meadows, ze skalistą wysepką.",
+"snap": 215,
+"szlak": false,
+"wys": 2252,
+"gora": -22,
+"kier": 0.25,
+"zasieg": 2.6,
+"las500": {
+"las": 0.2,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": [
+36,
+"Rock Isle Lake",
+8.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+924,
+"Strawberry Express Quad Top Station"
+],
+"droga": 5822,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 15.2,
+"up": 677,
+"max": 2321,
+"h": 4.6,
+"znak": 0.055,
+"asfalt": 0.052,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.784,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.44,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"Rock Isle Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": "Q22453252",
+"jez": 1,
+"wysw": 0,
+"zdj": 1
+},
+{
+"hub": "h-ca-sunshine",
+"i": 2,
+"n": "Grizzly Lake",
+"key": "Grizzly Lake",
+"ll": [
+-115.79434,
+51.05809
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro na łąkach Sunshine Meadows.",
+"snap": 84,
+"szlak": false,
+"wys": 2170,
+"gora": -33,
+"kier": 0.11,
+"zasieg": 1.6,
+"las500": {
+"las": 0.68,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+64,
+"Grizzly Lake",
+5.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1549,
+"Standish Express Quad Top Station"
+],
+"droga": 6500,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 18.4,
+"up": 803,
+"max": 2321,
+"h": 5.4,
+"znak": 0.065,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.723,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.44,
+"skala": 0.35,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"Grizzly Lake",
+"Rock Isle Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": "Q22649971",
+"jez": 0,
+"wysw": 0,
+"zdj": 0
+},
+{
+"hub": "h-ca-sunshine",
+"i": 3,
+"n": "Citadel Pass",
+"key": "Citadel Pass",
+"ll": [
+-115.71065,
+51.0194
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Trasa przez kwiatowe łąki i granicę parku na przełęcz pod szczytem Citadel Peak.",
+"snap": 4,
+"szlak": true,
+"wys": 2378,
+"gora": -32,
+"kier": 0.19,
+"zasieg": 2.4,
+"las500": {
+"las": 0.0,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6756,
+"Great Divide Express Quad Top Station"
+],
+"droga": 11143,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+-115.75863,
+51.11604
+],
+"park"
+],
+"km": 30.0,
+"up": 1195,
+"max": 2406,
+"h": 8.6,
+"znak": 0.52,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.397,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.36,
+"skala": 0.31,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [
+"?",
+"Citadel Lake",
+"Howard Douglas Lake"
+],
+"schr_po": [
+"Creekside Lodge"
+],
+"q": null,
+"zdj": 0
+}
+]
+}
