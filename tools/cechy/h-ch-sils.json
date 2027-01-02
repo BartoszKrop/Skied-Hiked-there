@@ -1,0 +1,273 @@
+{
+"region": "h-ch-sils",
+"box": [
+46.32104,
+9.55424,
+46.49733,
+9.895819999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pontresina",
+"i": 4,
+"n": "Piz Corvatsch",
+"key": "Piz Corvatsch – Murtèl",
+"ll": [
+9.81614,
+46.40849
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Z górnej stacji kolejki Corvatsch (3303 m) na platformy widokowe. Krótko, ale na dużej wysokości, więc ubierz się ciepło.",
+"snap": null,
+"szlak": false,
+"wys": 3399,
+"gora": 320,
+"kier": 1.0,
+"zasieg": 12.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.26,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1130,
+"Corvatsch"
+],
+"droga": 3167,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"q": "Q677288",
+"jez": 23,
+"wysw": 10053,
+"zdj": 6
+},
+{
+"hub": "h-pontresina",
+"i": 9,
+"n": "Val Roseg",
+"key": "Val Roseg",
+"ll": [
+9.86627,
+46.43762
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szeroka polodowcowa dolina z rzeką i widokiem na lodowce, łatwa na cały rodzinny spacer.",
+"snap": 13,
+"szlak": true,
+"wys": 2009,
+"gora": -155,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.37,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2626,
+"Mandra"
+],
+"droga": 4487,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Corvatschbahn",
+[
+9.81421,
+46.45515
+],
+"stop"
+],
+"km": 22.0,
+"up": 1622,
+"max": 2747,
+"h": 7.6,
+"znak": 0.972,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.941,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.26,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [
+"?",
+"Lej de la Fuorcla"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-sils",
+"i": 2,
+"n": "Fex Curtins",
+"key": "Fex Curtins",
+"ll": [
+9.77582,
+46.40104
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna osada w spokojnej dolinie Fex, z gospodą i widokiem na lodowiec.",
+"snap": 1,
+"szlak": true,
+"wys": 1968,
+"gora": -157,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.15,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1939,
+"Crap Mellan"
+],
+"droga": 4,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"Sils/Segl Maria, Chesa Cumünela",
+[
+9.76369,
+46.42866
+],
+"stop"
+],
+"km": 7.6,
+"up": 180,
+"max": 1968,
+"h": 2.0,
+"znak": 0.996,
+"asfalt": 0.611,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.998,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.15,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ch-sils",
+"i": 3,
+"n": "Lägh dal Lunghin",
+"key": "Lägh dal Lunghin",
+"ll": [
+9.67424,
+46.41733
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro u źródeł rzeki Inn.",
+"snap": 91,
+"szlak": false,
+"wys": 2485,
+"gora": -89,
+"kier": 0.17,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.02,
+"trawa": 0.17
+},
+"jezioro": [
+65,
+"Lägh dal Lunghin",
+8.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2807,
+"Aela"
+],
+"droga": 2013,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+9.69555,
+46.40533
+],
+"park"
+],
+"km": 7.6,
+"up": 663,
+"max": 2489,
+"h": 3.3,
+"znak": 0.993,
+"asfalt": 0.014,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.917,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.13,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [
+"?",
+"Lägh dal Lunghin"
+],
+"schr_po": [],
+"q": "Q671636",
+"jez": 9,
+"wysw": 8677,
+"zdj": 0
+}
+]
+}
