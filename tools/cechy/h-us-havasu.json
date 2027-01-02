@@ -1,0 +1,58 @@
+{
+"region": "h-us-havasu",
+"box": [
+36.18318,
+-112.82858,
+36.34318,
+-112.58858
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-havasu",
+"i": 0,
+"n": "Havasu Falls i Mooney Falls",
+"key": "Havasu Falls i Mooney Falls",
+"ll": [
+-112.70858,
+36.26318
+],
+"d": "średnia",
+"t": "2 dni",
+"ct": "w",
+"rt": null,
+"opis": "Turkusowe wodospady w kanionie; wymaga rezerwacji pozwolenia w rezerwacie Havasupai.",
+"snap": 64,
+"szlak": false,
+"wys": 817,
+"gora": -226,
+"kier": 0.0,
+"zasieg": 0.5,
+"las500": {
+"las": 0.06,
+"skala": 0.72,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": [
+0,
+"?",
+0.5
+],
+"wodospad": [
+0,
+"Mooney Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"woda": 1,
+"trudne": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 3
+}
+]
+}
