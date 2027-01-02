@@ -1,0 +1,337 @@
+{
+"region": "h-us-moab",
+"box": [
+38.49993,
+-109.74006,
+38.80544,
+-109.18898
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-arches",
+"i": 0,
+"n": "Delicate Arch",
+"key": "Delicate Arch",
+"ll": [
+-109.49932,
+38.74347
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Ikona Utah; ok. 5 km, odsłonięta, upał. Naturalny łuk stoi na krawędzi skalnej niecki.",
+"snap": 4,
+"szlak": false,
+"wys": 1476,
+"gora": 61,
+"kier": 0.64,
+"zasieg": 6.0,
+"las500": {
+"las": 0.0,
+"skala": 0.72,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1050,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Delicate Arch Parking",
+[
+-109.52093,
+38.73559
+],
+"park"
+],
+"km": 5.2,
+"up": 182,
+"max": 1483,
+"h": 1.5,
+"znak": 0.0,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.999,
+"widocz": 2,
+"przep45": 17,
+"przep_max": 36,
+"las": {
+"las": 0.0,
+"skala": 0.69,
+"lod": 0.0,
+"trawa": 0.27
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2300616",
+"jez": 15,
+"wysw": 64527,
+"zdj": 172
+},
+{
+"hub": "h-us-arches",
+"i": 1,
+"n": "Landscape Arch",
+"key": "Devils Garden – Landscape Arch",
+"ll": [
+-109.60722,
+38.79051
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla z kilkoma łukami; Double O Arch dla chętnych. Landscape Arch ma ponad 90 m rozpiętości.",
+"snap": 74,
+"szlak": false,
+"wys": 1637,
+"gora": 47,
+"kier": 0.56,
+"zasieg": 9.6,
+"las500": {
+"las": 0.02,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1363,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+-109.59512,
+38.78253
+],
+"park"
+],
+"km": 3.1,
+"up": 61,
+"max": 1616,
+"h": 0.8,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.96,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.0,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 80
+},
+{
+"hub": "h-us-arches",
+"i": 3,
+"n": "Park Avenue",
+"key": "Park Avenue",
+"ll": [
+-109.59921,
+38.62807
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spacer dnem doliny między ścianami przypominającymi wieżowce.",
+"snap": 106,
+"szlak": false,
+"wys": 1413,
+"gora": 36,
+"kier": 0.39,
+"zasieg": 3.8,
+"las500": {
+"las": 0.0,
+"skala": 0.71,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 345,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-109.59953,
+38.62424
+],
+"park"
+],
+"km": 1.0,
+"up": 25,
+"max": 1386,
+"h": 0.3,
+"znak": 0.0,
+"asfalt": 0.323,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.566,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 14
+},
+{
+"hub": "h-us-moab",
+"i": 0,
+"n": "Corona Arch",
+"key": "Corona Arch",
+"ll": [
+-109.62006,
+38.57993
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "k",
+"rt": null,
+"opis": "Szlak przez kanion, po linach i drabinach do jednego z największych łuków w okolicy.",
+"snap": 5,
+"szlak": false,
+"wys": 1346,
+"gora": -19,
+"kier": 0.31,
+"zasieg": 3.8,
+"las500": {
+"las": 0.0,
+"skala": 0.72,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1211,
+"txt": {
+"lanc": 1
+},
+"start": [
+"Corona Arch Trailhead",
+[
+-109.63259,
+38.57483
+],
+"park"
+],
+"km": 3.7,
+"up": 133,
+"max": 1346,
+"h": 1.1,
+"znak": 0.0,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.047,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.0,
+"trawa": 0.09
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 26
+},
+{
+"hub": "h-us-moab",
+"i": 1,
+"n": "Fisher Towers",
+"key": "Fisher Towers",
+"ll": [
+-109.30898,
+38.72544
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak wzdłuż czerwonych wież skalnych nad kanionem rzeki Kolorado. Wieże wznoszą się do ok. 270 m.",
+"snap": 12,
+"szlak": false,
+"wys": 1441,
+"gora": -51,
+"kier": 0.56,
+"zasieg": 5.2,
+"las500": {
+"las": 0.0,
+"skala": 0.48,
+"lod": 0.0,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2008,
+"txt": {},
+"start": [
+"?",
+[
+-109.32532,
+38.75972
+],
+"park"
+],
+"km": 14.7,
+"up": 261,
+"max": 1439,
+"h": 3.7,
+"znak": 0.0,
+"asfalt": 0.531,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.51,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 7
+}
+]
+}
