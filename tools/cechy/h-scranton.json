@@ -1,0 +1,80 @@
+{
+"region": "h-scranton",
+"box": [
+41.327960000000004,
+-75.79155,
+41.48796,
+-75.55154999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-scranton",
+"i": 1,
+"n": "Steamtown National Historic Site",
+"key": "Steamtown National Historic Site",
+"ll": [
+-75.67155,
+41.40796
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Muzeum i zabytkowe parowozy w dawnej zajezdni kolejowej w Scranton. Spacer po torach i warsztatach, dobry na kilka godzin.",
+"snap": 14,
+"szlak": false,
+"wys": 226,
+"gora": 2,
+"kier": 0.83,
+"zasieg": 6.1,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5539,
+"?"
+],
+"droga": 38,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-75.67219,
+41.40823
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 226,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.663,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 1,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 108
+}
+]
+}
