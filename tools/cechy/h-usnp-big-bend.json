@@ -1,0 +1,207 @@
+{
+"region": "h-usnp-big-bend",
+"box": [
+29.1659,
+-103.43325,
+29.35596,
+-103.15301
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-big-bend",
+"i": 0,
+"n": "Lost Mine Trail",
+"key": "Lost Mine Trail",
+"ll": [
+-103.27301,
+29.2714
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Widoki na Góry Chisos i pustynię Chihuahua. Wysokie punkty widokowe.",
+"snap": 4,
+"szlak": false,
+"wys": 1909,
+"gora": 5,
+"kier": 0.14,
+"zasieg": 1.1,
+"las500": {
+"las": 0.37,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 976,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-103.28682,
+29.27452
+],
+"park"
+],
+"km": 3.7,
+"up": 159,
+"max": 1909,
+"h": 1.1,
+"znak": 0.0,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.026,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 16
+},
+{
+"hub": "h-usnp-big-bend",
+"i": 2,
+"n": "Window Trail",
+"key": "Window Trail",
+"ll": [
+-103.31325,
+29.27596
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak z Chisos Basin do skalnego okna z widokiem na pustynię, wracasz pod górę.",
+"snap": 9,
+"szlak": false,
+"wys": 1458,
+"gora": -116,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 702,
+"txt": {
+"widok": 1
+},
+"start": [
+"Window Trailhead",
+[
+-103.303,
+29.27714
+],
+"park"
+],
+"km": 2.3,
+"up": 85,
+"max": 1551,
+"h": 0.7,
+"znak": 0.0,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.19,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-usnp-big-bend",
+"i": 3,
+"n": "Emory Peak",
+"key": "Emory Peak",
+"ll": [
+-103.3051,
+29.2459
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Chisos (2385 m), z krótkim wspinaczkowym odcinkiem na końcu.",
+"snap": 20,
+"szlak": false,
+"wys": 2375,
+"gora": 274,
+"kier": 0.81,
+"zasieg": 13.6,
+"las500": {
+"las": 0.57,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2485,
+"txt": {},
+"start": [
+"?",
+[
+-103.30245,
+29.26846
+],
+"park"
+],
+"km": 13.6,
+"up": 719,
+"max": 2376,
+"h": 4.6,
+"znak": 0.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.965,
+"widocz": 2,
+"przep45": 45,
+"przep_max": 42,
+"las": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3724770",
+"jez": 11,
+"wysw": 7076,
+"zdj": 9
+}
+]
+}
