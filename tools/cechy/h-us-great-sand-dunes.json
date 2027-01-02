@@ -1,0 +1,77 @@
+{
+"region": "h-us-great-sand-dunes",
+"box": [
+37.669450000000005,
+-105.65407,
+37.82945,
+-105.41407
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-great-sand-dunes",
+"i": 0,
+"n": "High Dune",
+"key": "High Dune",
+"ll": [
+-105.53407,
+37.74945
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście po piachu na najwyższe wydmy w parku. Wymaga walki z sypkim piaskiem.",
+"snap": 0,
+"szlak": false,
+"wys": 2634,
+"gora": 75,
+"kier": 1.0,
+"zasieg": 13.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1841,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Dunes Parking",
+[
+-105.51707,
+37.73946
+],
+"park"
+],
+"km": 4.8,
+"up": 175,
+"max": 2636,
+"h": 1.4,
+"znak": 0.0,
+"asfalt": 0.086,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.068,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.0,
+"skala": 0.81,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+}
+]
+}
