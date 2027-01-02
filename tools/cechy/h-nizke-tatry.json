@@ -1,0 +1,230 @@
+{
+"region": "h-nizke-tatry",
+"box": [
+48.8564,
+19.46302,
+49.05195,
+19.760270000000002
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-nizke-tatry",
+"i": 0,
+"n": "Chopok (2024 m)",
+"key": "Chopok (2024 m)",
+"ll": [
+19.59272,
+48.94301
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najpopularniejszy szczyt Tatr Niżnych, można wjechać kolejką.",
+"snap": 2,
+"szlak": true,
+"wys": 2024,
+"gora": 203,
+"kier": 0.72,
+"zasieg": 12.2,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+96,
+"Kamenná chata pod Chopkom"
+],
+"kolejka": [
+195,
+"Chopok juh"
+],
+"droga": 1968,
+"txt": {
+"tlum": 1,
+"kolej": 1
+},
+"start": [
+"Srdiečko",
+[
+19.60251,
+48.92451
+],
+"stop"
+],
+"km": 7.4,
+"up": 776,
+"max": 1983,
+"h": 3.6,
+"znak": 0.986,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.848,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.28,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [
+"Kamenná chata pod Chopkom"
+],
+"q": "Q1076258",
+"jez": 22,
+"wysw": 34741,
+"zdj": 0
+},
+{
+"hub": "h-nizke-tatry",
+"i": 1,
+"n": "Ďumbier (2043 m)",
+"key": "Ďumbier (2043 m)",
+"ll": [
+19.64027,
+48.9364
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Tatr Niżnych (2043 m), z szerokim widokiem na całe pasmo. Podejście z Chopoku jest łatwe technicznie, a z doliny dłuższe i bardziej męczące.",
+"snap": 2,
+"szlak": true,
+"wys": 2043,
+"gora": 216,
+"kier": 0.69,
+"zasieg": 10.8,
+"las500": {
+"las": 0.0,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3000,
+"Kosodrevina"
+],
+"droga": 2506,
+"txt": {
+"widok": 1
+},
+"start": [
+"Srdiečko",
+[
+19.60251,
+48.92451
+],
+"stop"
+],
+"km": 10.8,
+"up": 809,
+"max": 2003,
+"h": 4.3,
+"znak": 0.859,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.814,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.23,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q341905",
+"jez": 19,
+"wysw": 18469,
+"zdj": 0
+},
+{
+"hub": "h-nizke-tatry",
+"i": 2,
+"n": "Demänovská dolina",
+"key": "Demänovská dolina – jaskinie",
+"ll": [
+19.58302,
+48.97195
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Dolina z kilkoma udostępnionymi jaskiniami, m.in. Demänovská Ľadová i Demänovská jaskyňa slobody. Trasa jest łatwa, a jaskinie są otwarte sezonowo, więc sprawdź godziny.",
+"snap": 3,
+"szlak": true,
+"wys": 1112,
+"gora": -15,
+"kier": 0.5,
+"zasieg": 2.6,
+"las500": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": [
+356,
+"Vrbické pleso",
+4.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+148,
+"Grand"
+],
+"droga": 3,
+"txt": {},
+"start": [
+"Biela Púť Jasná",
+[
+19.5838,
+48.97177
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 1113,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
