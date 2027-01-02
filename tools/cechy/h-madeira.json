@@ -1,0 +1,1139 @@
+{
+"region": "h-madeira",
+"box": [
+32.573350000000005,
+-17.261120000000002,
+32.889559999999996,
+-16.58094
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-madeira",
+"i": 0,
+"n": "Pico do Arieiro – Pico Ruivo",
+"key": "Pico do Arieiro – Pico Ruivo",
+"ll": [
+-16.94353,
+32.76032
+],
+"d": "trudna",
+"t": "5–7 h",
+"ct": "g",
+"rt": [
+"Pico do Arieiro",
+"Pico Ruivo"
+],
+"opis": "Najsłynniejsza trasa Madery: tunele i strome stopnie między dwoma najwyższymi szczytami wyspy.",
+"snap": 3,
+"szlak": true,
+"wys": 1767,
+"gora": 283,
+"kier": 0.67,
+"zasieg": 10.3,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8684,
+"Santana"
+],
+"droga": 1946,
+"txt": {
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-16.9269,
+32.72979
+],
+"park"
+],
+"km": 8.5,
+"up": 658,
+"max": 1792,
+"h": 3.0,
+"znak": 0.892,
+"asfalt": 0.083,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.923,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 44,
+"las": {
+"las": 0.38,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.59
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q473169",
+"jez": 28,
+"wysw": 54847,
+"zdj": 78
+},
+{
+"hub": "h-madeira",
+"i": 1,
+"n": "Levada das 25 Fontes",
+"key": "Levada das 25 Fontes (Rabaçal)",
+"ll": [
+-17.13439,
+32.76299
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wzdłuż lewady do wodospadu z 25 źródłami i Lagoa das Vinte e Cinco Fontes.",
+"snap": 114,
+"szlak": false,
+"wys": 996,
+"gora": -59,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": [
+252,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+9229,
+"?"
+],
+"droga": 634,
+"txt": {
+"woda": 1
+},
+"start": [
+"Rabaçal Van - from ER 105 to Rabaçal House",
+[
+-17.13445,
+32.76162
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1067,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 54
+},
+{
+"hub": "h-madeira",
+"i": 2,
+"n": "Levada do Caldeirão Verde",
+"key": "Levada do Caldeirão Verde",
+"ll": [
+-16.91693,
+32.78079
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Zielona dolina z tunelami i wodospadem na końcu, ok. 12–13 km w obie strony. Latarka obowiązkowa.",
+"snap": 2,
+"szlak": true,
+"wys": 961,
+"gora": -20,
+"kier": 0.31,
+"zasieg": 5.6,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": [
+384,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+5321,
+"Santana"
+],
+"droga": 1008,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-16.90557,
+32.78442
+],
+"park"
+],
+"km": 3.3,
+"up": 127,
+"max": 964,
+"h": 0.9,
+"znak": 0.9,
+"asfalt": 0.012,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.962,
+"widocz": 1,
+"przep45": 152,
+"przep_max": 50,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-madeira",
+"i": 4,
+"n": "Vereda da Ponta de São Lourenço",
+"key": "Vereda da Ponta de São Lourenço (PR8)",
+"ll": [
+-16.70094,
+32.74338
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Skalisty półwysep na wschodnim krańcu wyspy, odsłonięte klify i punkty widokowe.",
+"snap": 4,
+"szlak": true,
+"wys": 76,
+"gora": 46,
+"kier": 0.44,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+9986,
+"Larano"
+],
+"droga": 16,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-16.70116,
+32.74323
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 77,
+"h": 0.0,
+"znak": 0.622,
+"asfalt": 0.378,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 6,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 61
+},
+{
+"hub": "h-madeira",
+"i": 5,
+"n": "Levada dos Piornais",
+"key": "Levada dos Piornais",
+"ll": [
+-16.95777,
+32.65335
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Lewada nad Funchal z widokami na miasto i ocean. Łatwa, bez stromych podejść, w cieniu lasu.",
+"snap": 1,
+"szlak": true,
+"wys": 155,
+"gora": -21,
+"kier": 0.56,
+"zasieg": 6.4,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3277,
+"Rancho"
+],
+"droga": 106,
+"txt": {
+"widok": 1,
+"las": 1,
+"trudne": 1
+},
+"start": [
+"CAM da Cova do Til S5A",
+[
+-16.95925,
+32.65552
+],
+"stop"
+],
+"km": 0.6,
+"up": 9,
+"max": 160,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-madeira",
+"i": 6,
+"n": "Monte – Curral das Freiras",
+"key": "Monte – Curral das Freiras",
+"ll": [
+-16.90379,
+32.67634
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Curral das Freiras"
+],
+"opis": "Szlak do wioski w kotle wulkanicznym, nazywanej Doliną Zakonnic. Ścieżki są wąskie, a zejścia strome. Z wioski można wrócić autobusem.",
+"snap": 56,
+"szlak": true,
+"wys": 576,
+"gora": 12,
+"kier": 0.33,
+"zasieg": 6.8,
+"las500": {
+"las": 0.71,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": [
+254,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+352,
+"Monte"
+],
+"droga": 25,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Bica-Curral das Freiras",
+[
+-16.96608,
+32.72158
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 652,
+"h": 0.0,
+"znak": 0.734,
+"asfalt": 0.706,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q67200467",
+"jez": 0,
+"wysw": 0,
+"zdj": 500
+},
+{
+"hub": "h-madeira",
+"i": 7,
+"n": "Fanal",
+"key": "Las Fanal (Laurisilva)",
+"ll": [
+-17.14112,
+32.80956
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Płaskowyż Fanal ze starymi drzewami laurowymi (UNESCO), które we mgle wyglądają jak z baśni. Do krótkiego spaceru wystarczy godzina.",
+"snap": 10,
+"szlak": true,
+"wys": 1154,
+"gora": 97,
+"kier": 0.47,
+"zasieg": 3.4,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8011,
+"Achadas da Cruz"
+],
+"droga": 10,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-17.14148,
+32.80905
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 1154,
+"h": 0.0,
+"znak": 0.899,
+"asfalt": 0.292,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.899,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 196
+},
+{
+"hub": "h-madeira",
+"i": 8,
+"n": "Vereda dos Balcões",
+"key": "Vereda dos Balcões (PR11)",
+"ll": [
+-16.88683,
+32.74048
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka ścieżka od Ribeiro Frio (ok. 3 km w obie strony) na skalny balkon z widokiem na dolinę i szczyty centrum wyspy.",
+"snap": 3,
+"szlak": true,
+"wys": 877,
+"gora": 66,
+"kier": 0.33,
+"zasieg": 3.3,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7026,
+"Babosas"
+],
+"droga": 90,
+"txt": {
+"widok": 1
+},
+"start": [
+"RIB Frio-Bar Faísca",
+[
+-16.8872,
+32.73914
+],
+"stop"
+],
+"km": 0.5,
+"up": 19,
+"max": 875,
+"h": 0.1,
+"znak": 0.082,
+"asfalt": 0.918,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.259,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q19296457",
+"jez": 1,
+"wysw": 775,
+"zdj": 40
+},
+{
+"hub": "h-madeira",
+"i": 9,
+"n": "Levada do Furado",
+"key": "Levada do Furado (PR10)",
+"ll": [
+-16.86471,
+32.73621
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Jedna z najstarszych lewad wyspy: 11 km przez las laurowy z Ribeiro Frio do Portela. Szlak w jedną stronę, potrzebny transport powrotny. Bywa zamknięty po osuwiskach, sprawdź komunikaty.",
+"snap": 1,
+"szlak": true,
+"wys": 823,
+"gora": -7,
+"kier": 0.36,
+"zasieg": 3.7,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6219,
+"Larano"
+],
+"droga": 1420,
+"txt": {
+"las": 1
+},
+"start": [
+"Poiso",
+[
+-16.88806,
+32.71222
+],
+"stop"
+],
+"km": 10.1,
+"up": 657,
+"max": 1384,
+"h": 3.3,
+"znak": 0.974,
+"asfalt": 0.226,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.694,
+"widocz": 5,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.85,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-madeira",
+"i": 10,
+"n": "Vereda do Larano",
+"key": "Vereda do Larano",
+"ll": [
+-16.81112,
+32.76426
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Ścieżka wzdłuż stromych klifów północno-wschodniego wybrzeża do Boca do Risco, ok. 10–11 km w obie strony od Porto da Cruz. Odsłonięta, w deszczu śliska.",
+"snap": 11,
+"szlak": false,
+"wys": 256,
+"gora": 111,
+"kier": 0.64,
+"zasieg": 10.0,
+"las500": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+543,
+"Fajã do Larano"
+],
+"droga": 11,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+-16.82235,
+32.7633
+],
+"stop"
+],
+"km": 3.1,
+"up": 204,
+"max": 255,
+"h": 1.2,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-madeira",
+"i": 11,
+"n": "Pico Grande",
+"key": "Pico Grande (PR12)",
+"ll": [
+-16.99192,
+32.72097
+],
+"d": "trudna",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Stroma wspinaczka z Boca da Corrida na szczyt (1654 m) z widokiem na Dolinę Zakonnic. Końcówka eksponowana, szlak bywa oficjalnie zamknięty, sprawdź przed wyjściem.",
+"snap": 125,
+"szlak": false,
+"wys": 1188,
+"gora": 83,
+"kier": 0.36,
+"zasieg": 2.8,
+"las500": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": [
+303,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+7555,
+"Rancho"
+],
+"droga": 1203,
+"txt": {
+"widok": 1,
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-16.98679,
+32.71103
+],
+"park"
+],
+"km": 3.0,
+"up": 387,
+"max": 1339,
+"h": 1.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-madeira",
+"i": 12,
+"n": "Pico do Arieiro",
+"key": "Pico do Arieiro",
+"ll": [
+-16.92871,
+32.73573
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z najwyższych szczytów Madery, początek słynnej trasy na Pico Ruivo.",
+"snap": 26,
+"szlak": true,
+"wys": 1789,
+"gora": 262,
+"kier": 0.36,
+"zasieg": 4.5,
+"las500": {
+"las": 0.32,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7040,
+"Babosas"
+],
+"droga": 610,
+"txt": {},
+"start": [
+"?",
+[
+-16.9269,
+32.72979
+],
+"park"
+],
+"km": 1.9,
+"up": 95,
+"max": 1792,
+"h": 0.6,
+"znak": 0.036,
+"asfalt": 0.413,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.604,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1192102",
+"jez": 21,
+"wysw": 53531,
+"zdj": 156
+},
+{
+"hub": "h-madeira",
+"i": 13,
+"n": "Pico Ruivo",
+"key": "Pico Ruivo",
+"ll": [
+-16.94353,
+32.76032
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Madery (1862 m), często ponad morzem chmur.",
+"snap": 3,
+"szlak": true,
+"wys": 1767,
+"gora": 283,
+"kier": 0.67,
+"zasieg": 10.3,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+8684,
+"Santana"
+],
+"droga": 1946,
+"txt": {},
+"start": [
+"Achada do Teixeira",
+[
+-16.92097,
+32.76503
+],
+"park"
+],
+"km": 5.0,
+"up": 275,
+"max": 1783,
+"h": 1.6,
+"znak": 0.992,
+"asfalt": 0.067,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.41,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q473169",
+"jez": 28,
+"wysw": 54847,
+"zdj": 78
+},
+{
+"hub": "h-madeira",
+"i": 14,
+"n": "Achada do Teixeira",
+"key": "Achada do Teixeira",
+"ll": [
+-16.92085,
+32.76533
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Parking i punkt startowy najłatwiejszego wejścia na Pico Ruivo.",
+"snap": 44,
+"szlak": true,
+"wys": 1571,
+"gora": 187,
+"kier": 0.56,
+"zasieg": 7.8,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6852,
+"Santana"
+],
+"droga": 9,
+"txt": {},
+"start": [
+"Achada do Teixeira",
+[
+-16.92097,
+32.76503
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 1576,
+"h": 0.0,
+"znak": 0.621,
+"asfalt": 0.379,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q9580033",
+"jez": 4,
+"wysw": 2441,
+"zdj": 27
+},
+{
+"hub": "h-madeira",
+"i": 16,
+"n": "Curral das Freiras",
+"key": "Curral das Freiras",
+"ll": [
+-16.96571,
+32.72084
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wioska w głębokiej górskiej dolinie na Maderze, zwana Doliną Zakonnic.",
+"snap": 20,
+"szlak": true,
+"wys": 639,
+"gora": -87,
+"kier": 0.14,
+"zasieg": 1.9,
+"las500": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7924,
+"Monte"
+],
+"droga": 46,
+"txt": {},
+"start": [
+"Bica-Curral das Freiras",
+[
+-16.96608,
+32.72158
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 652,
+"h": 0.0,
+"znak": 0.661,
+"asfalt": 0.698,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 46
+},
+{
+"hub": "h-madeira",
+"i": 17,
+"n": "Levada do Risco",
+"key": "Levada do Risco",
+"ll": [
+-17.12318,
+32.7602
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "w",
+"rt": null,
+"opis": "Krótki spacer z Rabaçal wzdłuż lewady do wysokiego wodospadu Risco. Trasa w obie strony tą samą drogą.",
+"snap": 23,
+"szlak": true,
+"wys": 1142,
+"gora": -76,
+"kier": 0.08,
+"zasieg": 1.2,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": [
+24,
+"Risco"
+],
+"schronisko": null,
+"kolejka": [
+8710,
+"?"
+],
+"droga": 919,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Rabaçal Van - from ER 105 to Rabaçal House",
+[
+-17.13445,
+32.76162
+],
+"stop"
+],
+"km": 2.4,
+"up": 116,
+"max": 1131,
+"h": 0.7,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 55,
+"przep_max": 47,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Risco"
+],
+"schr_po": [],
+"q": "Q17029494",
+"jez": 2,
+"wysw": 1435,
+"zdj": 102
+}
+]
+}
