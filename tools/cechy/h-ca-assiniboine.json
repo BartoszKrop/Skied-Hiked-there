@@ -1,0 +1,130 @@
+{
+"region": "h-ca-assiniboine",
+"box": [
+50.79002,
+-115.77787000000001,
+51.01069,
+-115.47439
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-assiniboine",
+"i": 0,
+"n": "Lake Magog",
+"key": "Assiniboine – Lake Magog",
+"ll": [
+-115.65135,
+50.87002
+],
+"d": "trudna",
+"t": "2–3 dni",
+"ct": "j",
+"rt": null,
+"opis": "Trzydniowa trasa przez Sunshine Meadows lub Bryant Creek pod ścianę szczytu.",
+"snap": 24,
+"szlak": false,
+"wys": 3444,
+"gora": 469,
+"kier": 0.86,
+"zasieg": 14.5,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.14,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {},
+"brak": "dojście",
+"q": "Q1818436",
+"jez": 18,
+"wysw": 25496,
+"zdj": 0
+},
+{
+"hub": "h-ca-assiniboine",
+"i": 1,
+"n": "Nub Peak",
+"key": "Nub Peak",
+"ll": [
+-115.65787,
+50.93069
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wzgórze nad Lake Magog z jednym z najlepszych widoków na Mount Assiniboine.",
+"snap": 4,
+"szlak": false,
+"wys": 2741,
+"gora": 309,
+"kier": 0.97,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"widok": 1
+},
+"brak": "dojście",
+"q": "Q22401689",
+"jez": 3,
+"wysw": 264207,
+"zdj": 0
+},
+{
+"hub": "h-ca-assiniboine",
+"i": 2,
+"n": "Wonder Pass",
+"key": "Wonder Pass",
+"ll": [
+-115.59439,
+50.89252
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz nad jeziorami z widokiem na Assiniboine, długi dzień od schroniska.",
+"snap": 14,
+"szlak": true,
+"wys": 2378,
+"gora": -27,
+"kier": 0.36,
+"zasieg": 3.8,
+"las500": {
+"las": 0.09,
+"skala": 0.74,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"widok": 1,
+"woda": 1,
+"schron": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
