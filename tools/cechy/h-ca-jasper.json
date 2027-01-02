@@ -1,0 +1,425 @@
+{
+"region": "h-ca-jasper",
+"box": [
+52.56313,
+-117.90069000000001,
+52.83018,
+-117.37237999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-jasper",
+"i": 1,
+"n": "Skyline Trail",
+"key": "Skyline Trail",
+"ll": [
+-117.78069,
+52.75018
+],
+"d": "trudna",
+"t": "2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska trasa grzbietowa z widokami na Jasper. Dwa dni, z noclegiem.",
+"snap": 3,
+"szlak": true,
+"wys": 2087,
+"gora": 8,
+"kier": 0.33,
+"zasieg": 3.3,
+"las500": {
+"las": 0.52,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 6503,
+"txt": {
+"widok": 1
+},
+"start": [
+"Maligne Lake Parking",
+[
+-117.64458,
+52.72667
+],
+"park"
+],
+"km": 25.2,
+"up": 770,
+"max": 2251,
+"h": 6.9,
+"znak": 0.988,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.012,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.78,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [
+"?",
+"Lorraine Lake",
+"Maligne Lake",
+"Mona Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-jasper",
+"i": 2,
+"n": "Maligne Lake – Spirit Island",
+"key": "Maligne Lake – Spirit Island",
+"ll": [
+-117.49306,
+52.64391
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": [
+"Maligne Lake",
+"Spirit Island"
+],
+"opis": "Rejs i krótkie spacery po jeziorze Maligne. Spirit Island to jedno z najczęściej fotografowanych miejsc w Albercie.",
+"snap": 0,
+"szlak": false,
+"wys": 1695,
+"gora": -24,
+"kier": 0.61,
+"zasieg": 4.8,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+17,
+"Maligne Lake",
+23649.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 13495,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 17
+},
+{
+"hub": "h-ca-jasper",
+"i": 6,
+"n": "Bald Hills",
+"key": "Bald Hills",
+"ll": [
+-117.6836,
+52.69586
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak do polany z widokiem na jezioro Maligne i góry. Stoki pokryte kwiatami.",
+"snap": 5,
+"szlak": false,
+"wys": 2370,
+"gora": 134,
+"kier": 0.89,
+"zasieg": 10.2,
+"las500": {
+"las": 0.15,
+"skala": 0.74,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+585,
+"?",
+0.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4207,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Maligne Lake Parking",
+[
+-117.64458,
+52.72667
+],
+"park"
+],
+"km": 13.0,
+"up": 675,
+"max": 2371,
+"h": 4.4,
+"znak": 0.868,
+"asfalt": 0.014,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.408,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.6,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"Maligne Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-ca-jasper",
+"i": 7,
+"n": "Maligne Lake",
+"key": "Maligne Lake",
+"ll": [
+-117.52821,
+52.6613
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Duże górskie jezioro w Parku Narodowym Jasper.",
+"snap": null,
+"szlak": false,
+"wys": 1679,
+"gora": -20,
+"kier": 0.5,
+"zasieg": 5.1,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+357,
+"Maligne Lake",
+23649.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 10458,
+"txt": {
+"woda": 1
+},
+"q": "Q429646",
+"jez": 15,
+"wysw": 24717,
+"zdj": 2
+},
+{
+"hub": "h-ca-jasper",
+"i": 8,
+"n": "Spirit Island",
+"key": "Spirit Island",
+"ll": [
+-117.49238,
+52.64313
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Mała wysepka na jeziorze Maligne, jeden z najczęściej fotografowanych widoków Kanady.",
+"snap": 85,
+"szlak": false,
+"wys": 1682,
+"gora": -39,
+"kier": 0.53,
+"zasieg": 3.9,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+9,
+"Maligne Lake",
+23649.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 13588,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 17
+},
+{
+"hub": "h-ca-jasper",
+"i": 9,
+"n": "Opal Hills",
+"key": "Opal Hills",
+"ll": [
+-117.62639,
+52.73596
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stroma pętla nad Maligne Lake z widokiem na jezioro i okoliczne szczyty.",
+"snap": 1,
+"szlak": false,
+"wys": 1825,
+"gora": 5,
+"kier": 0.75,
+"zasieg": 6.8,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 742,
+"txt": {
+"widok": 1,
+"woda": 1,
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-117.63514,
+52.73073
+],
+"park"
+],
+"km": 2.0,
+"up": 132,
+"max": 1825,
+"h": 0.8,
+"znak": 0.0,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.065,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-jasper",
+"i": 11,
+"n": "Mary Schäffer Loop",
+"key": "Mary Schäffer Loop",
+"ll": [
+-117.63054,
+52.72766
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótka płaska pętla nad Maligne Lake, bez większych podejść.",
+"snap": 257,
+"szlak": false,
+"wys": 1718,
+"gora": 0,
+"kier": 0.94,
+"zasieg": 7.0,
+"las500": {
+"las": 0.83,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+276,
+"Maligne Lake",
+23649.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 412,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+-117.63725,
+52.72947
+],
+"park"
+],
+"km": 0.9,
+"up": 0,
+"max": 1688,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 0.042,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.501,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 0.62,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [
+"Maligne Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 5
+}
+]
+}
