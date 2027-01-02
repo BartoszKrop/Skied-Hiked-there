@@ -1,0 +1,149 @@
+{
+"region": "h-hrensko",
+"box": [
+50.79029,
+14.16125,
+50.96371,
+14.406809999999998
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-hrensko",
+"i": 0,
+"n": "Pravčická brána",
+"key": "Pravčická brána",
+"ll": [
+14.28125,
+50.88371
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Największy naturalny most skalny w Europie; trasa z Hřenska przez Edmundovu soutěskę.",
+"snap": 22,
+"szlak": true,
+"wys": 404,
+"gora": 57,
+"kier": 0.5,
+"zasieg": 7.3,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+60,
+"?"
+],
+"droga": 563,
+"txt": {},
+"start": [
+"Hřensko, Pravčická brána",
+[
+14.26984,
+50.88091
+],
+"stop"
+],
+"km": 4.6,
+"up": 285,
+"max": 409,
+"h": 1.5,
+"znak": 0.996,
+"asfalt": 0.046,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.986,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q368560",
+"jez": 16,
+"wysw": 48617,
+"zdj": 328
+},
+{
+"hub": "h-hrensko",
+"i": 1,
+"n": "Divoká soutěska i Edmundova soutěska",
+"key": "Divoká soutěska i Edmundova soutěska",
+"ll": [
+14.28681,
+50.87029
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "k",
+"rt": null,
+"opis": "Wąwozy z łodziami i pomostami w Parku Narodowym Czeska Szwajcaria.",
+"snap": 13,
+"szlak": true,
+"wys": 190,
+"gora": -67,
+"kier": 0.03,
+"zasieg": 0.7,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": [
+316,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+1236,
+"?"
+],
+"droga": 394,
+"txt": {},
+"start": [
+"Mezná",
+[
+14.29801,
+50.86848
+],
+"stop"
+],
+"km": 3.3,
+"up": 136,
+"max": 291,
+"h": 1.0,
+"znak": 0.988,
+"asfalt": 0.26,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.283,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 15
+}
+]
+}
