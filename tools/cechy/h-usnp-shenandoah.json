@@ -1,0 +1,217 @@
+{
+"region": "h-usnp-shenandoah",
+"box": [
+38.43875,
+-78.5434,
+38.63536,
+-78.20991
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-shenandoah",
+"i": 0,
+"n": "Old Rag",
+"key": "Old Rag",
+"ll": [
+-78.32991,
+38.55399
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Kamienne wejście na grzbiet z wymagającym trawersem skalnym. Najpopularniejszy w Shenandoah.",
+"snap": 31,
+"szlak": true,
+"wys": 635,
+"gora": -5,
+"kier": 0.44,
+"zasieg": 3.5,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 955,
+"txt": {
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"Berry Hollow Parking",
+[
+-78.33886,
+38.54884
+],
+"park"
+],
+"km": 3.9,
+"up": 171,
+"max": 639,
+"h": 1.2,
+"znak": 0.997,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-usnp-shenandoah",
+"i": 1,
+"n": "Dark Hollow Falls",
+"key": "Dark Hollow Falls",
+"ll": [
+-78.4234,
+38.51875
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "w",
+"rt": null,
+"opis": "Krótki szlak do wodospadu ok. 21 m w lesie przy Skyline Drive. Powrót jest stromy pod górę, a jesienią las ma piękne kolory.",
+"snap": 21,
+"szlak": true,
+"wys": 918,
+"gora": -64,
+"kier": 0.14,
+"zasieg": 1.0,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": [
+1,
+"Dark Hollow Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 467,
+"txt": {
+"las": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"Dark Hollow Falls Parking Area",
+[
+-78.43106,
+38.51951
+],
+"park"
+],
+"km": 1.9,
+"up": 110,
+"max": 1041,
+"h": 0.6,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.96,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Dark Hollow Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 60
+},
+{
+"hub": "h-usnp-shenandoah",
+"i": 2,
+"n": "Hawksbill",
+"key": "Hawksbill",
+"ll": [
+-78.39514,
+38.55536
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wejście na najwyższy punkt parku (ok. 1235 m) z punktem widokowym.",
+"snap": 6,
+"szlak": true,
+"wys": 1229,
+"gora": 188,
+"kier": 0.83,
+"zasieg": 13.8,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 723,
+"txt": {
+"widok": 1
+},
+"start": [
+"Upper Hawksbill Parking",
+[
+-78.39311,
+38.54367
+],
+"park"
+],
+"km": 3.4,
+"up": 141,
+"max": 1231,
+"h": 1.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q5685253",
+"jez": 6,
+"wysw": 11922,
+"zdj": 84
+}
+]
+}
