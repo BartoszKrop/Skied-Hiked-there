@@ -1,0 +1,238 @@
+{
+"region": "h-ca-waterton",
+"box": [
+48.921220000000005,
+-114.12148,
+49.112249999999996,
+-113.72072999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-waterton",
+"i": 0,
+"n": "Crypt Lake",
+"key": "Crypt Lake",
+"ll": [
+-113.84073,
+49.00122
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak z promem, tunelem i wodospadem do jeziora. Jeden z najciekawszych w Kanadzie.",
+"snap": 160,
+"szlak": false,
+"wys": 1941,
+"gora": -166,
+"kier": 0.08,
+"zasieg": 1.4,
+"las500": {
+"las": 0.15,
+"skala": 0.48,
+"lod": 0.03,
+"trawa": 0.05
+},
+"jezioro": [
+144,
+"Crypt Lake",
+24.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 7124,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-113.83631,
+49.11057
+],
+"park"
+],
+"km": 46.3,
+"up": 1156,
+"max": 2005,
+"h": 12.2,
+"znak": 0.0,
+"asfalt": 0.05,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.435,
+"widocz": null,
+"przep45": 153,
+"przep_max": 40,
+"las": {
+"las": 0.6,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [
+"?",
+"Crypt Lake",
+"Lower Waterton Lake",
+"Middle Waterton Lake",
+"Upper Waterton Lake"
+],
+"schr_po": [],
+"q": "Q22546207",
+"jez": 1,
+"wysw": 0,
+"zdj": 3
+},
+{
+"hub": "h-ca-waterton",
+"i": 1,
+"n": "Carthew-Alderson Trail",
+"key": "Carthew – Alderson Trail",
+"ll": [
+-114.00148,
+49.03225
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Przejście przez grań z widokiem na jeziora i szczyty, z powrotem promem.",
+"snap": 7,
+"szlak": false,
+"wys": 2588,
+"gora": 302,
+"kier": 0.89,
+"zasieg": 12.3,
+"las500": {
+"las": 0.02,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2291,
+"txt": {
+"widok": 1,
+"gran": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-114.04545,
+49.0205
+],
+"park"
+],
+"km": 17.7,
+"up": 935,
+"max": 2596,
+"h": 6.0,
+"znak": 0.817,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.01,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.21,
+"skala": 0.65,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"Cameron Lake",
+"Summit Lake"
+],
+"schr_po": [],
+"q": "Q22420910",
+"jez": 3,
+"wysw": 155,
+"zdj": 0
+},
+{
+"hub": "h-ca-waterton",
+"i": 3,
+"n": "Bertha Lake",
+"key": "Bertha Lake",
+"ll": [
+-113.94014,
+49.0246
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak przez las do jeziora Bertha pod stromymi ścianami, z wodospadem po drodze.",
+"snap": 109,
+"szlak": false,
+"wys": 1775,
+"gora": -154,
+"kier": 0.0,
+"zasieg": 1.1,
+"las500": {
+"las": 0.34,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+95,
+"Bertha Lake",
+147.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2897,
+"txt": {
+"las": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-113.91669,
+49.04698
+],
+"park"
+],
+"km": 12.3,
+"up": 483,
+"max": 1786,
+"h": 3.7,
+"znak": 0.223,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.097,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.58,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [
+"?",
+"Bertha Lake",
+"Lower Bertha Falls",
+"Upper Bertha Falls",
+"Upper Waterton Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
