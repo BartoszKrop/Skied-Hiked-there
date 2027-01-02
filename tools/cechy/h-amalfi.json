@@ -1,0 +1,153 @@
+{
+"region": "h-amalfi",
+"box": [
+40.54795,
+14.417610000000002,
+40.72753,
+14.709439999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-amalfi",
+"i": 0,
+"n": "Sentiero degli Dei",
+"key": "Sentiero degli Dei",
+"ll": [
+14.53761,
+40.62795
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Ok. 7 km szlak wysoko nad Amalfi i Positano, z widokiem na Capri. Najlepszy rano, bez upału.",
+"snap": 15,
+"szlak": true,
+"wys": 629,
+"gora": -14,
+"kier": 0.22,
+"zasieg": 3.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7008,
+"Funivia del Faito - stazione a monte"
+],
+"droga": 8,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+14.5402,
+40.62737
+],
+"park"
+],
+"km": 0.8,
+"up": 9,
+"max": 633,
+"h": 0.2,
+"znak": 0.391,
+"asfalt": 0.756,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.44,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-amalfi",
+"i": 1,
+"n": "Valle delle Ferriere",
+"key": "Valle delle Ferriere",
+"ll": [
+14.58944,
+40.64753
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Zielony wąwóz z wodospadami nad Amalfi, rezerwat z rzadkimi paprociami. Chłodniej niż na wybrzeżu.",
+"snap": 2,
+"szlak": true,
+"wys": 225,
+"gora": -232,
+"kier": 0.0,
+"zasieg": 0.8,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": [
+199,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+9872,
+"Funivia del Faito - stazione a monte"
+],
+"droga": 830,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+14.60286,
+40.6431
+],
+"park"
+],
+"km": 4.3,
+"up": 245,
+"max": 311,
+"h": 1.4,
+"znak": 0.847,
+"asfalt": 0.236,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.81,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+}
+]
+}
