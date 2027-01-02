@@ -1,0 +1,255 @@
+{
+"region": "h-it-monviso",
+"box": [
+44.58567,
+6.97339,
+44.78066,
+7.22972
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-monviso",
+"i": 0,
+"n": "Pian del Re",
+"key": "Pian del Re",
+"ll": [
+7.09601,
+44.70066
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Źródło Padu i start szlaków pod Monviso.",
+"snap": 32,
+"szlak": true,
+"wys": 2020,
+"gora": -136,
+"kier": 0.08,
+"zasieg": 1.5,
+"las500": {
+"las": 0.0,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": [
+435,
+"Lago Fiorenza",
+5.3
+],
+"wodospad": null,
+"schronisko": [
+51,
+"Rifugio Albergo Alpino \"Pian del Re\""
+],
+"kolejka": [
+2371,
+"?"
+],
+"droga": 32,
+"txt": {},
+"start": [
+"?",
+[
+7.09562,
+44.70103
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 2024,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Albergo Alpino \"Pian del Re\""
+],
+"q": "Q3382175",
+"jez": 3,
+"wysw": 14459,
+"zdj": 10
+},
+{
+"hub": "h-it-monviso",
+"i": 1,
+"n": "Lago Fiorenza",
+"key": "Lago Fiorenza",
+"ll": [
+7.09339,
+44.69608
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro, w którym odbija się Monviso.",
+"snap": 47,
+"szlak": true,
+"wys": 2119,
+"gora": -92,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.02,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": [
+41,
+"Lago Fiorenza",
+5.3
+],
+"wodospad": [
+284,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+2325,
+"?"
+],
+"droga": 572,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+7.09562,
+44.70103
+],
+"park"
+],
+"km": 2.0,
+"up": 97,
+"max": 2123,
+"h": 0.7,
+"znak": 0.961,
+"asfalt": 0.058,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 26,
+"las": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.92
+},
+"wody_po": [
+"Lago Fiorenza"
+],
+"schr_po": [
+"Rifugio Albergo Alpino \"Pian del Re\""
+],
+"q": "Q48805215",
+"jez": 1,
+"wysw": 1516,
+"zdj": 0
+},
+{
+"hub": "h-it-monviso",
+"i": 2,
+"n": "Rifugio Quintino Sella",
+"key": "Rifugio Quintino Sella",
+"ll": [
+7.10972,
+44.66567
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko pod wschodnią ścianą Monviso.",
+"snap": 17,
+"szlak": true,
+"wys": 2633,
+"gora": -13,
+"kier": 0.33,
+"zasieg": 4.3,
+"las500": {
+"las": 0.0,
+"skala": 0.63,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": [
+112,
+"Lago Grande di Viso",
+14.0
+],
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Quintino Sella"
+],
+"kolejka": [
+2628,
+"?"
+],
+"droga": 3805,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+7.09562,
+44.70103
+],
+"park"
+],
+"km": 11.9,
+"up": 705,
+"max": 2656,
+"h": 4.1,
+"znak": 0.993,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [
+"Lago Chiaretto",
+"Lago Fiorenza",
+"Lago Grande di Viso",
+"Lago di Costagrande"
+],
+"schr_po": [
+"Rifugio Albergo Alpino \"Pian del Re\"",
+"Rifugio Quintino Sella"
+],
+"q": "Q1709973",
+"jez": 2,
+"wysw": 3269,
+"zdj": 3
+}
+]
+}
