@@ -1,0 +1,50 @@
+{
+"region": "h-ca-kootenay",
+"box": [
+51.101510000000005,
+-116.40184,
+51.26151,
+-116.16184
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-kootenay",
+"i": 0,
+"n": "Rockwall Trail",
+"key": "Rockwall Trail",
+"ll": [
+-116.28184,
+51.18151
+],
+"d": "średnia",
+"t": "3–4 dni",
+"ct": "g",
+"rt": null,
+"opis": "Wielodniowa trasa pod Rockwall, wapienną ścianą z wodospadami, łąkami i jeziorami. Uznawana za jedną z najlepszych w Górach Skalistych.",
+"snap": 26,
+"szlak": true,
+"wys": 2059,
+"gora": -69,
+"kier": 0.14,
+"zasieg": 1.5,
+"las500": {
+"las": 0.65,
+"skala": 0.23,
+"lod": 0.02,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
