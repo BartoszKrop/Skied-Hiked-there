@@ -1,0 +1,370 @@
+{
+"region": "h-us-glacier",
+"box": [
+48.576350000000005,
+-113.90692,
+48.89353,
+-113.60677
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-glacier",
+"i": 0,
+"n": "Highline Trail",
+"key": "Highline Trail",
+"ll": [
+-113.74574,
+48.74825
+],
+"d": "średnia",
+"t": "5–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyk ponad doliną Logan Pass; przejście zwykle jednokierunkowe z busami.",
+"snap": 6,
+"szlak": false,
+"wys": 2009,
+"gora": 7,
+"kier": 0.47,
+"zasieg": 5.2,
+"las500": {
+"las": 0.28,
+"skala": 0.45,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 966,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Logan Pass",
+[
+-113.71774,
+48.69579
+],
+"stop"
+],
+"km": 16.4,
+"up": 650,
+"max": 2224,
+"h": 4.7,
+"znak": 0.0,
+"asfalt": 0.013,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.014,
+"widocz": null,
+"przep45": 535,
+"przep_max": 49,
+"las": {
+"las": 0.26,
+"skala": 0.34,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 7
+},
+{
+"hub": "h-us-glacier",
+"i": 1,
+"n": "Grinnell Glacier",
+"key": "Grinnell Glacier",
+"ll": [
+-113.72677,
+48.75092
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Jeden z najpiękniejszych szlaków w parku, do lodowca i jeziora z lodowymi górami.",
+"snap": 246,
+"szlak": false,
+"wys": 2050,
+"gora": -124,
+"kier": 0.17,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.74,
+"lod": 0.48,
+"trawa": 0.0
+},
+"jezioro": [
+165,
+"Upper Grinnell Lake",
+74.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1881,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-113.66837,
+48.79735
+],
+"park"
+],
+"km": 18.0,
+"up": 583,
+"max": 2013,
+"h": 5.0,
+"znak": 0.0,
+"asfalt": 0.121,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.004,
+"widocz": null,
+"przep45": 610,
+"przep_max": 53,
+"las": {
+"las": 0.42,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [
+"Lake Josephine",
+"Swiftcurrent Lake",
+"Upper Grinnell Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-us-glacier",
+"i": 2,
+"n": "Hidden Lake Overlook",
+"key": "Hidden Lake Overlook",
+"ll": [
+-113.74167,
+48.68721
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak z Logan Pass do punktu widokowego, często ze śladami kozic górskich.",
+"snap": 0,
+"szlak": true,
+"wys": 2173,
+"gora": 17,
+"kier": 0.36,
+"zasieg": 3.7,
+"las500": {
+"las": 0.09,
+"skala": 0.42,
+"lod": 0.03,
+"trawa": 0.46
+},
+"jezioro": [
+385,
+"Hidden Lake",
+314.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1756,
+"txt": {
+"widok": 1
+},
+"start": [
+"Logan Pass",
+[
+-113.71774,
+48.69579
+],
+"stop"
+],
+"km": 4.5,
+"up": 169,
+"max": 2185,
+"h": 1.3,
+"znak": 0.936,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.011,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.0,
+"skala": 0.87,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 17
+},
+{
+"hub": "h-us-glacier",
+"i": 3,
+"n": "Avalanche Lake",
+"key": "Avalanche Lake",
+"ll": [
+-113.78692,
+48.65635
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak przez las cedrów do jeziora w kotle lodowcowym. Woda z wodospadów spływa po stromych ścianach.",
+"snap": 133,
+"szlak": false,
+"wys": 1192,
+"gora": -171,
+"kier": 0.22,
+"zasieg": 2.4,
+"las500": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+129,
+"Avalanche Lake",
+53.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3097,
+"txt": {
+"las": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-113.81834,
+48.67885
+],
+"park"
+],
+"km": 7.8,
+"up": 187,
+"max": 1210,
+"h": 2.0,
+"znak": 0.0,
+"asfalt": 0.092,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.064,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?",
+"Avalanche Lake"
+],
+"schr_po": [],
+"q": "Q4827485",
+"jez": 1,
+"wysw": 3220,
+"zdj": 8
+},
+{
+"hub": "h-us-glacier",
+"i": 4,
+"n": "Iceberg Lake",
+"key": "Iceberg Lake",
+"ll": [
+-113.74693,
+48.81353
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Ok. 14 km w obie strony przez łąki Many Glacier do jeziora w cyrku lodowcowym, w którym nawet latem pływają bryły lodu. Teren niedźwiedzi grizzly, więc stosuj się do zasad bezpieczeństwa.",
+"snap": 416,
+"szlak": false,
+"wys": 1859,
+"gora": -249,
+"kier": 0.11,
+"zasieg": 1.5,
+"las500": {
+"las": 0.06,
+"skala": 0.32,
+"lod": 0.06,
+"trawa": 0.0
+},
+"jezioro": [
+186,
+"Iceberg Lake",
+74.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 5202,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+-113.67887,
+48.79942
+],
+"park"
+],
+"km": 15.8,
+"up": 400,
+"max": 1878,
+"h": 4.2,
+"znak": 0.919,
+"asfalt": 0.016,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.016,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.7,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [
+"?",
+"Iceberg Lake",
+"Ptarmigan Falls"
+],
+"schr_po": [],
+"q": "Q5985558",
+"jez": 1,
+"wysw": 1492,
+"zdj": 2
+}
+]
+}
