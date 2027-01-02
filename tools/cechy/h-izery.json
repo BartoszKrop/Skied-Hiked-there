@@ -1,0 +1,551 @@
+{
+"region": "h-izery",
+"box": [
+50.73588,
+15.18382,
+50.971,
+15.54028
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-karpacz",
+"i": 2,
+"n": "Wodospad Kamieńczyka",
+"key": "Wodospad Kamieńczyka (Szklarska Poręba)",
+"ll": [
+15.49667,
+50.81356
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "w",
+"rt": null,
+"opis": "Najwyższy wodospad w polskich Sudetach, ok. 27 m, w zacienionym wąwozie, z platformą widokową. Krótka, szybka trasa, ale zimą lodowata.",
+"snap": 17,
+"szlak": true,
+"wys": 850,
+"gora": -27,
+"kier": 0.5,
+"zasieg": 4.8,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Wodospad Kamieńczyka"
+],
+"schronisko": [
+86,
+"Schronisko Kamieńczyk"
+],
+"kolejka": [
+1494,
+"?"
+],
+"droga": 1056,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 3.2,
+"up": 129,
+"max": 853,
+"h": 1.0,
+"znak": 0.978,
+"asfalt": 0.084,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk"
+],
+"q": "Q139934",
+"jez": 7,
+"wysw": 11878,
+"zdj": 0
+},
+{
+"hub": "h-karpacz",
+"i": 3,
+"n": "Szrenica (1362 m)",
+"key": "Szrenica (1362 m)",
+"ll": [
+15.51406,
+50.79148
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Z Szklarskiej Poręby na szczyt w zachodnich Karkonoszach, z widokiem na Śnieżne Kotły i Czechy. Można wjechać wyciągiem.",
+"snap": 48,
+"szlak": true,
+"wys": 1362,
+"gora": 122,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+68,
+"Schronisko Szrenica"
+],
+"kolejka": [
+307,
+"?"
+],
+"droga": 2876,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 9.8,
+"up": 625,
+"max": 1346,
+"h": 3.6,
+"znak": 0.993,
+"asfalt": 0.206,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk",
+"Schronisko PTTK na Hali Szrenickiej",
+"Schronisko Szrenica"
+],
+"q": "Q1424223",
+"jez": 14,
+"wysw": 42802,
+"zdj": 245
+},
+{
+"hub": "h-karpacz",
+"i": 8,
+"n": "Szklarska Poręba – Kamieńczyk – Szrenica",
+"key": "Szklarska Poręba – Kamieńczyk – Szrenica",
+"ll": [
+15.51406,
+50.79148
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Wodospad Kamieńczyka (Szklarska Poręba)",
+"Szrenica (1362 m)"
+],
+"opis": "Pętla przez wodospad Kamieńczyka i schronisko na Hali Szrenickiej. Połączenie krótkiej atrakcji z prawdziwą górską trasą.",
+"snap": 48,
+"szlak": true,
+"wys": 1347,
+"gora": 122,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+68,
+"Schronisko Szrenica"
+],
+"kolejka": [
+307,
+"?"
+],
+"droga": 2876,
+"txt": {
+"woda": 1,
+"schron": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+15.5074,
+50.82491
+],
+"park"
+],
+"km": 9.8,
+"up": 625,
+"max": 1345,
+"h": 3.2,
+"znak": 0.993,
+"asfalt": 0.206,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"wody_po": [
+"Wodospad Kamieńczyka"
+],
+"schr_po": [
+"Schronisko Kamieńczyk",
+"Schronisko PTTK na Hali Szrenickiej",
+"Schronisko Szrenica"
+],
+"q": "Q1424223",
+"jez": 14,
+"wysw": 42802,
+"zdj": 0
+},
+{
+"hub": "h-izery",
+"i": 0,
+"n": "Stóg Izerski (1107 m)",
+"key": "Stóg Izerski (1107 m)",
+"ll": [
+15.30382,
+50.891
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt Gór Izerskich z widokiem na Karkonosze.",
+"snap": 4,
+"szlak": true,
+"wys": 1107,
+"gora": 104,
+"kier": 0.89,
+"zasieg": 14.1,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+375,
+"Schronisko na Stogu Izerskim"
+],
+"kolejka": [
+434,
+"Górna stacja kolei gondolowej Ski & Sun"
+],
+"droga": 2066,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+15.33594,
+50.90284
+],
+"park"
+],
+"km": 8.4,
+"up": 544,
+"max": 1105,
+"h": 3.1,
+"znak": 0.964,
+"asfalt": 0.531,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.901,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.79,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [],
+"schr_po": [
+"Schronisko na Stogu Izerskim"
+],
+"q": "Q9347609",
+"jez": 5,
+"wysw": 11259,
+"zdj": 42
+},
+{
+"hub": "h-izery",
+"i": 1,
+"n": "Wysoka Kopa (1126 m)",
+"key": "Wysoka Kopa (1126 m)",
+"ll": [
+15.42028,
+50.85
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt polskiej części Gór Izerskich.",
+"snap": 401,
+"szlak": false,
+"wys": 1126,
+"gora": 57,
+"kier": 0.81,
+"zasieg": 11.8,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7662,
+"?"
+],
+"droga": 2313,
+"txt": {},
+"start": [
+"?",
+[
+15.44851,
+50.86496
+],
+"park"
+],
+"km": 5.2,
+"up": 325,
+"max": 1099,
+"h": 1.9,
+"znak": 0.497,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.497,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q3506201",
+"jez": 6,
+"wysw": 13247,
+"zdj": 3
+},
+{
+"hub": "h-izery",
+"i": 2,
+"n": "Jakuszyce – Orle (wokół torfowisk)",
+"key": "Jakuszyce – Orle (wokół torfowisk)",
+"ll": [
+15.38251,
+50.81588
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Orle"
+],
+"opis": "Spokojny szlak przez Hale Izerskie i torfowiska.",
+"snap": 39,
+"szlak": true,
+"wys": 825,
+"gora": -19,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+101,
+"Stacja Turystyczna Orle"
+],
+"kolejka": [
+5669,
+"Harrachov"
+],
+"droga": 2146,
+"txt": {
+"cisza": 1
+},
+"start": [
+"?",
+[
+15.42785,
+50.81348
+],
+"park"
+],
+"km": 9.4,
+"up": 44,
+"max": 884,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.974,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.9,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"wody_po": [],
+"schr_po": [
+"Stacja Turystyczna Orle"
+],
+"q": null,
+"zdj": 42
+},
+{
+"hub": "h-izery",
+"i": 4,
+"n": "Orle",
+"key": "Orle",
+"ll": [
+15.38251,
+50.81588
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Osada z popularnym schroniskiem na Hali Izerskiej, punkt wypadowy na piesze i rowerowe wycieczki.",
+"snap": 39,
+"szlak": true,
+"wys": 825,
+"gora": -19,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+101,
+"Stacja Turystyczna Orle"
+],
+"kolejka": [
+5669,
+"Harrachov"
+],
+"droga": 2146,
+"txt": {
+"schron": 1,
+"tlum": 1
+},
+"start": [
+"?",
+[
+15.42785,
+50.81348
+],
+"park"
+],
+"km": 9.4,
+"up": 43,
+"max": 884,
+"h": 2.2,
+"znak": 1.0,
+"asfalt": 0.974,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [
+"Stacja Turystyczna Orle"
+],
+"q": null,
+"zdj": 42
+}
+]
+}
