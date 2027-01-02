@@ -1,0 +1,702 @@
+{
+"region": "h-braies",
+"box": [
+46.59499,
+11.95264,
+46.774499999999996,
+12.205499999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-braies",
+"i": 0,
+"n": "Lago di Braies dookoła",
+"key": "Lago di Braies dookoła",
+"ll": [
+12.0855,
+46.6945
+],
+"d": "łatwa",
+"t": "1–1,5 h",
+"ct": "j",
+"rt": null,
+"opis": "Pętla wokół jednego z najsłynniejszych jezior Dolomitów, po lesie. Wczesny ranek omija tłumy i daje najlepsze światło, ale trasa jest krótka i łatwa.",
+"snap": 157,
+"szlak": false,
+"wys": 1485,
+"gora": -163,
+"kier": 0.08,
+"zasieg": 1.6,
+"las500": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+145,
+"Pragser Wildsee - Lago di Braies",
+72.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5646,
+"?"
+],
+"droga": 569,
+"txt": {
+"woda": 1,
+"tlum": 1,
+"petla": 1
+},
+"start": [
+"Pragser Wildsee - Lago di Braies",
+[
+12.08556,
+46.70021
+],
+"stop"
+],
+"km": 1.4,
+"up": 28,
+"max": 1511,
+"h": 0.3,
+"znak": 0.935,
+"asfalt": 0.331,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.57,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"Pragser Wildsee - Lago di Braies"
+],
+"schr_po": [],
+"q": "Q445369",
+"jez": 18,
+"wysw": 211812,
+"zdj": 53
+},
+{
+"hub": "h-braies",
+"i": 1,
+"n": "Alta Via 1",
+"key": "Alta Via 1",
+"ll": [
+12.0855,
+46.6945
+],
+"d": "trudna",
+"t": "10–12 dni",
+"ct": "j",
+"rt": null,
+"opis": "Klasyczny trekking po Dolomitach, ok. 120 km, zaczyna się nad Lago di Braies i kończy w Belluno. Noclegi w schroniskach, 10–12 dni, z kilkoma bardziej wymagającymi przejściami.",
+"snap": 157,
+"szlak": false,
+"wys": 1485,
+"gora": -163,
+"kier": 0.08,
+"zasieg": 1.6,
+"las500": {
+"las": 0.38,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+145,
+"Pragser Wildsee - Lago di Braies",
+72.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5646,
+"?"
+],
+"droga": 569,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"start": [
+"Pragser Wildsee - Lago di Braies",
+[
+12.08556,
+46.70021
+],
+"stop"
+],
+"km": 1.4,
+"up": 28,
+"max": 1511,
+"h": 0.3,
+"znak": 0.935,
+"asfalt": 0.331,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.57,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"Pragser Wildsee - Lago di Braies"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-braies",
+"i": 2,
+"n": "Seekofel",
+"key": "Seekofel",
+"ll": [
+12.07264,
+46.67499
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "j",
+"rt": null,
+"opis": "Wejście nad Lago di Braies na szczyt Seekofel (2810 m), z widokiem na jezioro i okolicę. Trasa jest wymagająca i kamienista, ale technicznie prosta.",
+"snap": 0,
+"szlak": true,
+"wys": 2753,
+"gora": 401,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.09,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7152,
+"?"
+],
+"droga": 2892,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"Pragser Wildsee - Lago di Braies",
+[
+12.08556,
+46.70021
+],
+"stop"
+],
+"km": 14.8,
+"up": 1479,
+"max": 2767,
+"h": 6.7,
+"znak": 0.985,
+"asfalt": 0.03,
+"ubz_m": 52,
+"sac": 3,
+"sac_znane": 0.991,
+"widocz": 2,
+"przep45": 293,
+"przep_max": 51,
+"las": {
+"las": 0.33,
+"skala": 0.33,
+"lod": 0.01,
+"trawa": 0.32
+},
+"wody_po": [
+"Pragser Wildsee - Lago di Braies"
+],
+"schr_po": [],
+"q": "Q446041",
+"jez": 8,
+"wysw": 10370,
+"zdj": 2
+},
+{
+"hub": "h-braies",
+"i": 3,
+"n": "Croda del Becco",
+"key": "Croda del Becco",
+"ll": [
+12.07264,
+46.67499
+],
+"d": "trudna",
+"t": "6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wymagające wejście nad Lago di Braies na Croda del Becco (2810 m), z widokiem na Seekofel i Tre Cime. Dla doświadczonych, z odcinkami po osypisku.",
+"snap": 0,
+"szlak": true,
+"wys": 2753,
+"gora": 401,
+"kier": 0.83,
+"zasieg": 13.1,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.09,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7152,
+"?"
+],
+"droga": 2892,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Pragser Wildsee - Lago di Braies",
+[
+12.08556,
+46.70021
+],
+"stop"
+],
+"km": 14.8,
+"up": 1479,
+"max": 2767,
+"h": 6.7,
+"znak": 0.985,
+"asfalt": 0.03,
+"ubz_m": 52,
+"sac": 3,
+"sac_znane": 0.991,
+"widocz": 2,
+"przep45": 293,
+"przep_max": 51,
+"las": {
+"las": 0.33,
+"skala": 0.33,
+"lod": 0.01,
+"trawa": 0.32
+},
+"wody_po": [
+"Pragser Wildsee - Lago di Braies"
+],
+"schr_po": [],
+"q": "Q446041",
+"jez": 8,
+"wysw": 10370,
+"zdj": 2
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 1,
+"n": "Plätzwiese",
+"key": "Plätzwiese (Prato Piazza)",
+"ll": [
+12.17626,
+46.65639
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szeroka polana pod Croda Rossa, ze schroniskiem i widokiem na Seekofel. Łatwa trasa z kilkoma wzniesieniami, kolorowa w czerwcu, gdy kwitną łąki.",
+"snap": 0,
+"szlak": true,
+"wys": 1973,
+"gora": -18,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4064,
+"?"
+],
+"droga": 29,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 1972,
+"h": 0.0,
+"znak": 0.543,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.5
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2099904",
+"jez": 4,
+"wysw": 5436,
+"zdj": 5
+},
+{
+"hub": "h-it-dobbiaco",
+"i": 4,
+"n": "Picco di Vallandro (2839 m)",
+"key": "Picco di Vallandro (2839 m)",
+"ll": [
+12.18528,
+46.67268
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Rozległy szczyt nad Plätzwiese z widokiem na Tre Cime i Cristallo. Długie podejście bez trudności, tuż pod wierzchołkiem krótki eksponowany odcinek.",
+"snap": 20,
+"szlak": true,
+"wys": 2839,
+"gora": 431,
+"kier": 0.83,
+"zasieg": 12.2,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.11,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2538,
+"?"
+],
+"droga": 1630,
+"txt": {
+"widok": 1,
+"gran": 1,
+"trudne": 1
+},
+"start": [
+"Plätzwiese - Prato Piazza",
+[
+12.17618,
+46.65629
+],
+"stop"
+],
+"km": 9.1,
+"up": 827,
+"max": 2797,
+"h": 4.1,
+"znak": 0.998,
+"asfalt": 0.019,
+"ubz_m": 14,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.01,
+"skala": 0.52,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q446034",
+"jez": 7,
+"wysw": 4894,
+"zdj": 0
+},
+{
+"hub": "h-it-altabadia",
+"i": 0,
+"n": "Rifugio Fanes",
+"key": "Rifugio Fanes",
+"ll": [
+12.01416,
+46.61219
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Podejście na płaskowyż Fanes do schroniska wśród skalnych ścian, z jeziorami i polami alpejskich kwiatów.",
+"snap": 17,
+"szlak": true,
+"wys": 2055,
+"gora": -54,
+"kier": 0.19,
+"zasieg": 2.3,
+"las500": {
+"las": 0.52,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": [
+228,
+"Lé Sëch",
+3.6
+],
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Fanes"
+],
+"kolejka": [
+11965,
+"Pré da Peres"
+],
+"droga": 3581,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 10.8,
+"up": 627,
+"max": 2057,
+"h": 3.7,
+"znak": 0.986,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.45,
+"skala": 0.25,
+"lod": 0.01,
+"trawa": 0.28
+},
+"wody_po": [
+"Cascata",
+"Lago Piciodel",
+"Lé Sëch"
+],
+"schr_po": [
+"Rifugio Fanes",
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü"
+],
+"q": "Q1395510",
+"jez": 3,
+"wysw": 2310,
+"zdj": 8
+},
+{
+"hub": "h-it-altabadia",
+"i": 1,
+"n": "Fodara Vedla",
+"key": "Fodara Vedla",
+"ll": [
+12.05998,
+46.63612
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer przez łąki Sennes do pasterskich chat z widokiem na Croda del Becco.",
+"snap": 12,
+"szlak": true,
+"wys": 1967,
+"gora": -55,
+"kier": 0.31,
+"zasieg": 2.9,
+"las500": {
+"las": 0.58,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+91,
+"Üćia de Fodara Vedla - Schutzhütte Fodara Vedla - Rifugio Fodara Vedla"
+],
+"kolejka": [
+10350,
+"?"
+],
+"droga": 1432,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 5.1,
+"up": 501,
+"max": 1966,
+"h": 2.3,
+"znak": 0.938,
+"asfalt": 0.27,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": 2,
+"przep45": 416,
+"przep_max": 54,
+"las": {
+"las": 0.67,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü",
+"Üćia de Fodara Vedla - Schutzhütte Fodara Vedla - Rifugio Fodara Vedla"
+],
+"q": "Q2252315",
+"jez": 1,
+"wysw": 313,
+"zdj": 6
+},
+{
+"hub": "h-it-altabadia",
+"i": 6,
+"n": "Rifugio Lavarella",
+"key": "Rifugio Lavarella",
+"ll": [
+12.00709,
+46.61119
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko (2042 m) na płaskowyżu Fanes, wśród łąk i małych jezior. Dobra baza na okoliczne szczyty.",
+"snap": 17,
+"szlak": true,
+"wys": 2048,
+"gora": -109,
+"kier": 0.17,
+"zasieg": 1.8,
+"las500": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": [
+97,
+"Lé Sëch",
+3.6
+],
+"wodospad": null,
+"schronisko": [
+9,
+"Lavarellahütte - Rifugio Lavarella"
+],
+"kolejka": [
+11935,
+"Pré da Peres"
+],
+"droga": 3998,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"Pederü - Pederù",
+[
+12.04169,
+46.63891
+],
+"stop"
+],
+"km": 11.4,
+"up": 618,
+"max": 2047,
+"h": 3.7,
+"znak": 0.986,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.43,
+"skala": 0.24,
+"lod": 0.01,
+"trawa": 0.31
+},
+"wody_po": [
+"Cascata",
+"Lago Piciodel",
+"Lé Sëch"
+],
+"schr_po": [
+"Lavarellahütte - Rifugio Lavarella",
+"Üćia Pederü - Berggasthaus Pederü - Rifugio Pederü"
+],
+"q": "Q1606681",
+"jez": 2,
+"wysw": 2188,
+"zdj": 0
+}
+]
+}
