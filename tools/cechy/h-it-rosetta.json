@@ -1,0 +1,472 @@
+{
+"region": "h-it-rosetta",
+"box": [
+46.16431,
+11.64531,
+46.39907,
+11.9743
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-marmolada",
+"i": 5,
+"n": "Passo San Pellegrino",
+"key": "Passo San Pellegrino",
+"ll": [
+11.79172,
+46.37836
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez przełęcz i szczyty z widokiem na Pale di San Martino.",
+"snap": 123,
+"szlak": false,
+"wys": 1921,
+"gora": -60,
+"kier": 0.5,
+"zasieg": 4.4,
+"las500": {
+"las": 0.22,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": [
+495,
+"Lago di San Pellegrino",
+2.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+235,
+"Gigante"
+],
+"droga": 0,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Passo San Pellegrino",
+[
+11.79413,
+46.37834
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1914,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": 6,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q379948",
+"jez": 14,
+"wysw": 26559,
+"zdj": 3
+},
+{
+"hub": "h-it-rosetta",
+"i": 0,
+"n": "Rifugio Rosetta",
+"key": "Rifugio Rosetta",
+"ll": [
+11.83902,
+46.26742
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na płaskowyż Pale z widokiem na Cimon della Pala. Szlak z San Martino di Castrozza, krajobraz księżycowy, w pogodę niesamowity.",
+"snap": 12,
+"szlak": true,
+"wys": 2578,
+"gora": 76,
+"kier": 0.39,
+"zasieg": 5.6,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.08,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Rosetta \"Giovanni Pedrotti\""
+],
+"kolejka": [
+549,
+"Stazione Funivia di Rosetta"
+],
+"droga": 2322,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+11.7988,
+46.28939
+],
+"park"
+],
+"km": 12.5,
+"up": 903,
+"max": 2578,
+"h": 4.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.99,
+"widocz": 2,
+"przep45": 22,
+"przep_max": 41,
+"las": {
+"las": 0.12,
+"skala": 0.42,
+"lod": 0.04,
+"trawa": 0.45
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Rosetta \"Giovanni Pedrotti\""
+],
+"q": "Q3935507",
+"jez": 3,
+"wysw": 1460,
+"zdj": 0
+},
+{
+"hub": "h-it-rosetta",
+"i": 1,
+"n": "Baita Segantini",
+"key": "Baita Segantini",
+"ll": [
+11.80437,
+46.29859
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer na pastwiska pod Passo Rolle z widokiem na Pale. Chata nazwana od malarza Segantiniego, który malował tu krajobrazy.",
+"snap": 18,
+"szlak": true,
+"wys": 2182,
+"gora": 63,
+"kier": 0.25,
+"zasieg": 4.1,
+"las500": {
+"las": 0.02,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": [
+22,
+"Laghetto Baita Segantini",
+0.6
+],
+"wodospad": null,
+"schronisko": [
+1,
+"Baita Segantini"
+],
+"kolejka": [
+563,
+"Castellazzo"
+],
+"droga": 1098,
+"txt": {
+"widok": 1,
+"schron": 1,
+"rodzina": 1
+},
+"start": [
+"Passo Rolle (Seggiovia Segantini)",
+[
+11.78898,
+46.2979
+],
+"stop"
+],
+"km": 3.9,
+"up": 216,
+"max": 2182,
+"h": 1.3,
+"znak": 0.948,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.66,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [
+"Laghetto Baita Segantini"
+],
+"schr_po": [
+"Baita Segantini",
+"Capanna Cervino"
+],
+"q": "Q28670163",
+"jez": 2,
+"wysw": 2903,
+"zdj": 0
+},
+{
+"hub": "h-it-rosetta",
+"i": 2,
+"n": "Laghi di Colbricon",
+"key": "Laghi di Colbricon",
+"ll": [
+11.76531,
+46.2817
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Dwa jeziorka przy Passo Rolle z widokiem na Pale.",
+"snap": 62,
+"szlak": false,
+"wys": 1916,
+"gora": -49,
+"kier": 0.31,
+"zasieg": 3.1,
+"las500": {
+"las": 0.34,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": [
+51,
+"Laghi di Colbricon",
+4.6
+],
+"wodospad": null,
+"schronisko": [
+107,
+"Rifugio Laghi di Colbricon"
+],
+"kolejka": [
+903,
+"Valbonetta"
+],
+"droga": 1321,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Malga Rolle",
+[
+11.77609,
+46.29574
+],
+"stop"
+],
+"km": 4.7,
+"up": 100,
+"max": 1946,
+"h": 1.2,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.64,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.34
+},
+"wody_po": [
+"?",
+"Laghi di Colbricon"
+],
+"schr_po": [
+"Rifugio Laghi di Colbricon"
+],
+"q": "Q55375160",
+"jez": 2,
+"wysw": 1746,
+"zdj": 0
+},
+{
+"hub": "h-it-rosetta",
+"i": 3,
+"n": "Val Venegia",
+"key": "Val Venegia",
+"ll": [
+11.79992,
+46.31907
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Płaski spacer pięknymi łąkami pod ścianami Pale di San Martino.",
+"snap": 56,
+"szlak": true,
+"wys": 1766,
+"gora": -133,
+"kier": 0.22,
+"zasieg": 1.8,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1884,
+"Castellazzo"
+],
+"droga": 1513,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Malga Venegia",
+[
+11.79413,
+46.32117
+],
+"stop"
+],
+"km": 1.0,
+"up": 16,
+"max": 1771,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+},
+{
+"hub": "h-it-rosetta",
+"i": 4,
+"n": "Rifugio Pradidali",
+"key": "Rifugio Pradidali",
+"ll": [
+11.8543,
+46.24431
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórskie podejście do schroniska w kotle pod Cima Wilma.",
+"snap": 11,
+"szlak": true,
+"wys": 2275,
+"gora": -106,
+"kier": 0.11,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.74,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Rifugio Pradidali"
+],
+"kolejka": [
+1666,
+"?"
+],
+"droga": 3187,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+11.87772,
+46.21757
+],
+"park"
+],
+"km": 10.8,
+"up": 1263,
+"max": 2275,
+"h": 5.4,
+"znak": 1.0,
+"asfalt": 0.056,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.988,
+"widocz": 2,
+"przep45": 1076,
+"przep_max": 56,
+"las": {
+"las": 0.19,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.48
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Pradidali"
+],
+"q": "Q55450765",
+"jez": 2,
+"wysw": 750,
+"zdj": 0
+}
+]
+}
