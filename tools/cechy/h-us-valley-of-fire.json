@@ -1,0 +1,75 @@
+{
+"region": "h-us-valley-of-fire",
+"box": [
+36.402660000000004,
+-114.64227000000001,
+36.56266,
+-114.40227
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-valley-of-fire",
+"i": 0,
+"n": "Fire Wave",
+"key": "Fire Wave",
+"ll": [
+-114.52227,
+36.48266
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka trasa do falistej formacji w czerwonym piaskowcu. W Valley of Fire.",
+"snap": 13,
+"szlak": true,
+"wys": 565,
+"gora": -27,
+"kier": 0.08,
+"zasieg": 1.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 350,
+"txt": {},
+"start": [
+"?",
+[
+-114.52876,
+36.48845
+],
+"park"
+],
+"km": 2.3,
+"up": 46,
+"max": 620,
+"h": 0.6,
+"znak": 0.974,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.026,
+"widocz": null,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 34
+}
+]
+}
