@@ -1,0 +1,154 @@
+{
+"region": "h-ch-moleson",
+"box": [
+46.45405,
+6.87634,
+46.62894,
+7.1371400000000005
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-moleson",
+"i": 0,
+"n": "Moléson",
+"key": "Moléson",
+"ll": [
+7.01714,
+46.54894
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez pastwiska na szczyt 2002 m i z powrotem. Okolica Gruyères słynie z sera.",
+"snap": 15,
+"szlak": true,
+"wys": 1953,
+"gora": 323,
+"kier": 1.0,
+"zasieg": 16.2,
+"las500": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.86
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+202,
+"Le Moléson"
+],
+"droga": 1165,
+"txt": {
+"petla": 1
+},
+"start": [
+"?",
+[
+7.00339,
+46.55524
+],
+"park"
+],
+"km": 5.0,
+"up": 512,
+"max": 1958,
+"h": 2.4,
+"znak": 0.884,
+"asfalt": 0.1,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.887,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.01,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [],
+"schr_po": [
+"Le Gros Plané"
+],
+"q": "Q16586",
+"jez": 17,
+"wysw": 13584,
+"zdj": 10
+},
+{
+"hub": "h-ch-moleson",
+"i": 1,
+"n": "Teysachaux",
+"key": "Teysachaux",
+"ll": [
+6.99634,
+46.53405
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ostry wierzchołek obok Moléson.",
+"snap": 0,
+"szlak": true,
+"wys": 1843,
+"gora": 271,
+"kier": 0.89,
+"zasieg": 14.2,
+"las500": {
+"las": 0.06,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1496,
+"?"
+],
+"droga": 715,
+"txt": {},
+"start": [
+"?",
+[
+7.00339,
+46.55524
+],
+"park"
+],
+"km": 9.4,
+"up": 526,
+"max": 1843,
+"h": 3.1,
+"znak": 0.938,
+"asfalt": 0.296,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.713,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.12,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [
+"Le Gros Plané"
+],
+"q": "Q3519393",
+"jez": 6,
+"wysw": 898,
+"zdj": 0
+}
+]
+}
