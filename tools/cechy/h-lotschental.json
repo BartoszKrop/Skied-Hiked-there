@@ -1,0 +1,1194 @@
+{
+"region": "h-lotschental",
+"box": [
+46.33625,
+7.5967199999999995,
+46.51538,
+7.98399
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-lauterbrunnen",
+"i": 12,
+"n": "Oberhornsee",
+"key": "Oberhornsee",
+"ll": [
+7.87322,
+46.50359
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokie jezioro na końcu doliny Lauterbrunnen.",
+"snap": 34,
+"szlak": true,
+"wys": 2063,
+"gora": -16,
+"kier": 0.31,
+"zasieg": 3.3,
+"las500": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.02,
+"trawa": 0.85
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10752,
+"Blatten (Lötschen)"
+],
+"droga": 11599,
+"txt": {
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-kandersteg",
+"i": 0,
+"n": "Blüemlisalphütte",
+"key": "Blüemlisalphütte",
+"ll": [
+7.77164,
+46.51016
+],
+"d": "trudna",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Strome podejście z Oeschinensee do schroniska pod lodowcem Blüemlisalp, na ok. 2800 m. Wymaga wcześniejszego startu i kondycji.",
+"snap": 6,
+"szlak": true,
+"wys": 2815,
+"gora": 135,
+"kier": 0.64,
+"zasieg": 7.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.42,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Blüemlisalphütte"
+],
+"kolejka": [
+5093,
+"?"
+],
+"droga": 6896,
+"txt": {
+"schron": 1,
+"trudne": 1
+},
+"brak": "dojście",
+"q": "Q887175",
+"jez": 1,
+"wysw": 1179,
+"zdj": 27
+},
+{
+"hub": "h-kandersteg",
+"i": 1,
+"n": "Oeschinensee",
+"key": "Oeschinensee – górna ścieżka",
+"ll": [
+7.71347,
+46.49731
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla nad jeziorem Oeschinen, jednym z najładniejszych jezior Alp, z widokiem na ściany Blüemlisalp. Fragmenty są eksponowane.",
+"snap": 3,
+"szlak": true,
+"wys": 1604,
+"gora": -62,
+"kier": 0.42,
+"zasieg": 3.3,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+63,
+"Oeschinensee",
+174.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+416,
+"?"
+],
+"droga": 2326,
+"txt": {
+"widok": 1,
+"gran": 1,
+"woda": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+7.68268,
+46.49712
+],
+"park"
+],
+"km": 7.4,
+"up": 450,
+"max": 1604,
+"h": 2.6,
+"znak": 0.992,
+"asfalt": 0.359,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.434,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.66,
+"skala": 0.04,
+"lod": 0.0,
+"trawa": 0.2
+},
+"wody_po": [
+"Oeschinensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 44
+},
+{
+"hub": "h-kandersteg",
+"i": 2,
+"n": "Gasterntal",
+"key": "Gasterntal",
+"ll": [
+7.69374,
+46.45586
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Dzika dolina z potokiem Kander, daleko od tłumów. Do wejścia do doliny dojeżdża się wąską drogą z Kandersteg.",
+"snap": 106,
+"szlak": false,
+"wys": 1358,
+"gora": -294,
+"kier": 0.19,
+"zasieg": 2.1,
+"las500": {
+"las": 0.78,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3128,
+"?"
+],
+"droga": 233,
+"txt": {
+"woda": 1,
+"tlum": 1,
+"cisza": 1
+},
+"start": [
+"Selden, Gasthaus Steinbock",
+[
+7.72517,
+46.44512
+],
+"stop"
+],
+"km": 6.0,
+"up": 215,
+"max": 1548,
+"h": 1.7,
+"znak": 1.0,
+"asfalt": 0.082,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.818,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1495421",
+"jez": 2,
+"wysw": 4522,
+"zdj": 6
+},
+{
+"hub": "h-kandersteg",
+"i": 3,
+"n": "Bunderchrinde",
+"key": "Bunderchrinde",
+"ll": [
+7.626,
+46.48236
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Adelboden a Kandersteg, trasa przez pastwiska i skały. Dobra dla tych, którzy chcą zobaczyć mniej oczywiste zakątki Oberlandu.",
+"snap": 1,
+"szlak": true,
+"wys": 2365,
+"gora": 127,
+"kier": 0.5,
+"zasieg": 6.4,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.06,
+"trawa": 0.12
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2100,
+"Allmenalp"
+],
+"droga": 2650,
+"txt": {},
+"start": [
+"?",
+[
+7.66098,
+46.48931
+],
+"park"
+],
+"km": 10.8,
+"up": 1229,
+"max": 2365,
+"h": 5.4,
+"znak": 1.0,
+"asfalt": 0.009,
+"ubz_m": 452,
+"sac": 2,
+"sac_znane": 0.879,
+"widocz": 2,
+"przep45": 705,
+"przep_max": 59,
+"las": {
+"las": 0.05,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.59
+},
+"wody_po": [
+"Almenbachfälle"
+],
+"schr_po": [],
+"q": "Q1005355",
+"jez": 3,
+"wysw": 758,
+"zdj": 0
+},
+{
+"hub": "h-kandersteg",
+"i": 4,
+"n": "Sunnbüel – Gemmipass",
+"key": "Sunnbüel – Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Sunnbüel",
+"Gemmipass"
+],
+"opis": "Trasa po zboczach z widokiem na Valais i czterotysięczniki, kończy się na przełęczy Gemmi nad Leukerbad. Prowadzi między dwoma kantonami.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+7.66032,
+46.47461
+],
+"park"
+],
+"km": 16.5,
+"up": 1457,
+"max": 2326,
+"h": 6.1,
+"znak": 0.997,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 2996,
+"przep_max": 52,
+"las": {
+"las": 0.21,
+"skala": 0.19,
+"lod": 0.0,
+"trawa": 0.6
+},
+"wody_po": [
+"?",
+"Daubensee"
+],
+"schr_po": [
+"Altelshütte",
+"Stock",
+"Winteregghütte"
+],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-kandersteg",
+"i": 5,
+"n": "Sunnbüel",
+"key": "Sunnbüel",
+"ll": [
+7.65015,
+46.45799
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoko położona łąka nad Kandersteg, z kolejką i szlakami w stronę Gemmipass.",
+"snap": 5,
+"szlak": true,
+"wys": 1919,
+"gora": 22,
+"kier": 0.5,
+"zasieg": 3.9,
+"las500": {
+"las": 0.45,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": [
+371,
+"?"
+],
+"schronisko": [
+268,
+"Winteregghütte"
+],
+"kolejka": [
+20,
+"Sunnbüel"
+],
+"droga": 1399,
+"txt": {
+"kolej": 1
+},
+"start": [
+"?",
+[
+7.66032,
+46.47461
+],
+"park"
+],
+"km": 8.2,
+"up": 718,
+"max": 1919,
+"h": 3.6,
+"znak": 0.993,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Stock",
+"Winteregghütte"
+],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-kandersteg",
+"i": 6,
+"n": "Gemmipass",
+"key": "Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Oberlandem Berneńskim a Valais, stary szlak handlowy zakończony urwiskiem nad Leukerbad.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 7.3,
+"up": 1332,
+"max": 2263,
+"h": 4.4,
+"znak": 0.987,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2039,
+"przep_max": 52,
+"las": {
+"las": 0.19,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-lotschental",
+"i": 0,
+"n": "Fafleralp – Gletscherstafel",
+"key": "Fafleralp – Gletscherstafel",
+"ll": [
+7.86399,
+46.43538
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Fafleralp",
+"Gletscherstafel"
+],
+"opis": "Dolina z widokiem na lodowiec Langgletscher, w mało uczęszczanym Lötschental. Wioski z drewnianymi domami zachowały lokalne tradycje.",
+"snap": 45,
+"szlak": true,
+"wys": 1785,
+"gora": -118,
+"kier": 0.58,
+"zasieg": 4.3,
+"las500": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4804,
+"Blatten (Lötschen)"
+],
+"droga": 6085,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 1.8,
+"up": 35,
+"max": 1806,
+"h": 0.5,
+"znak": 0.933,
+"asfalt": 0.607,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.86,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-lotschental",
+"i": 1,
+"n": "Lötschentaler Höhenweg",
+"key": "Lötschentaler Höhenweg",
+"ll": [
+7.86074,
+46.43511
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska wędrówka z widokami na Bietschhorn i dolinę. Wymaga całego dnia.",
+"snap": 2,
+"szlak": true,
+"wys": 1771,
+"gora": -116,
+"kier": 0.44,
+"zasieg": 3.7,
+"las500": {
+"las": 0.54,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4564,
+"Blatten (Lötschen)"
+],
+"droga": 5854,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 0.4,
+"up": 0,
+"max": 1771,
+"h": 0.1,
+"znak": 0.674,
+"asfalt": 0.26,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.473,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.8
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-lotschental",
+"i": 2,
+"n": "Lötschenpass",
+"key": "Lötschenpass",
+"ll": [
+7.71672,
+46.41625
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Lötschental a Kandersteg, ze starym szlakiem handlowym i widokami na Bernese Alps. Długa trasa, dobra dla mocniejszych.",
+"snap": 0,
+"szlak": true,
+"wys": 2686,
+"gora": 17,
+"kier": 0.33,
+"zasieg": 4.2,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.12,
+"trawa": 0.0
+},
+"jezioro": [
+551,
+"?",
+2.6
+],
+"wodospad": null,
+"schronisko": [
+15,
+"Lötschenpasshütte"
+],
+"kolejka": [
+2828,
+"Hockenhorngrat"
+],
+"droga": 3152,
+"txt": {
+"widok": 1
+},
+"start": [
+"Kummenalp",
+[
+7.74078,
+46.40439
+],
+"stop"
+],
+"km": 6.3,
+"up": 600,
+"max": 2686,
+"h": 2.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.994,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.0,
+"skala": 0.38,
+"lod": 0.0,
+"trawa": 0.62
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Lötschenpasshütte"
+],
+"q": "Q870342",
+"jez": 14,
+"wysw": 7372,
+"zdj": 9
+},
+{
+"hub": "h-lotschental",
+"i": 3,
+"n": "Fafleralp",
+"key": "Fafleralp",
+"ll": [
+7.85456,
+46.43488
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Koniec drogi w dolinie Lötschental, wśród modrzewi i potoków, baza wycieczek pod lodowiec.",
+"snap": 27,
+"szlak": true,
+"wys": 1797,
+"gora": -88,
+"kier": 0.5,
+"zasieg": 3.7,
+"las500": {
+"las": 0.58,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4126,
+"Blatten (Lötschen)"
+],
+"droga": 5424,
+"txt": {
+"woda": 1
+},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 1.5,
+"up": 35,
+"max": 1806,
+"h": 0.4,
+"znak": 0.918,
+"asfalt": 0.744,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.828,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 0.15,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-lotschental",
+"i": 4,
+"n": "Gletscherstafel",
+"key": "Gletscherstafel",
+"ll": [
+7.86399,
+46.43538
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Cel wędrówki w głębi doliny, pod jęzorem lodowca Lang.",
+"snap": 45,
+"szlak": true,
+"wys": 1785,
+"gora": -118,
+"kier": 0.58,
+"zasieg": 4.3,
+"las500": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4804,
+"Blatten (Lötschen)"
+],
+"droga": 6085,
+"txt": {},
+"start": [
+"Fafleralp",
+[
+7.8623,
+46.43434
+],
+"stop"
+],
+"km": 0.3,
+"up": 0,
+"max": 1776,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 0,
+"n": "Gemmipass – Daubensee",
+"key": "Gemmipass – Daubensee",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": [
+"Gemmipass",
+"Daubensee"
+],
+"opis": "Spacer po płaskowyżu z jeziorem Daubensee, z widokiem na Alpy Walijskie.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 12.2,
+"up": 1487,
+"max": 2289,
+"h": 5.2,
+"znak": 0.996,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 4768,
+"przep_max": 52,
+"las": {
+"las": 0.13,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Daubensee"
+],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 1,
+"n": "Torrenthorn",
+"key": "Torrenthorn",
+"ll": [
+7.67893,
+46.37746
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na punkt widokowy z panoramą od Weisshorn po Mont Blanc. Nad Leukerbad.",
+"snap": 0,
+"szlak": true,
+"wys": 2936,
+"gora": 260,
+"kier": 0.89,
+"zasieg": 11.2,
+"las500": {
+"las": 0.0,
+"skala": 0.82,
+"lod": 0.25,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1297,
+"Schwalbennest"
+],
+"droga": 3230,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+7.62292,
+46.36021
+],
+"park"
+],
+"km": 14.5,
+"up": 1426,
+"max": 2952,
+"h": 6.7,
+"znak": 0.999,
+"asfalt": 0.021,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.432,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.09,
+"skala": 0.25,
+"lod": 0.0,
+"trawa": 0.64
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2396021",
+"jez": 14,
+"wysw": 1372,
+"zdj": 0
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 2,
+"n": "Gemmipass",
+"key": "Gemmipass",
+"ll": [
+7.61147,
+46.39628
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Przełęcz nad Leukerbad z kolejką i panoramą czterotysięczników Valais.",
+"snap": 2,
+"szlak": true,
+"wys": 2257,
+"gora": 58,
+"kier": 0.53,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.02,
+"trawa": 0.54
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+417,
+"?"
+],
+"droga": 1534,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 7.3,
+"up": 1332,
+"max": 2263,
+"h": 4.4,
+"znak": 0.987,
+"asfalt": 0.034,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2039,
+"przep_max": 52,
+"las": {
+"las": 0.19,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q389416",
+"jez": 15,
+"wysw": 13745,
+"zdj": 59
+},
+{
+"hub": "h-ch-leukerbad",
+"i": 3,
+"n": "Daubensee",
+"key": "Daubensee",
+"ll": [
+7.61919,
+46.41163
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Górskie jezioro za przełęczą Gemmi, z łatwą ścieżką wzdłuż brzegu.",
+"snap": 184,
+"szlak": false,
+"wys": 2200,
+"gora": -103,
+"kier": 0.14,
+"zasieg": 1.8,
+"las500": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+138,
+"Daubensee",
+128.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1075,
+"Daubensee"
+],
+"droga": 2772,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+7.62493,
+46.38364
+],
+"park"
+],
+"km": 12.1,
+"up": 1474,
+"max": 2289,
+"h": 5.5,
+"znak": 0.992,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 2378,
+"przep_max": 52,
+"las": {
+"las": 0.13,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Daubensee"
+],
+"schr_po": [],
+"q": "Q672064",
+"jez": 10,
+"wysw": 3643,
+"zdj": 10
+}
+]
+}
