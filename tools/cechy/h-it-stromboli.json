@@ -1,0 +1,86 @@
+{
+"region": "h-it-stromboli",
+"box": [
+38.71264,
+15.090850000000001,
+38.87303,
+15.334029999999998
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-stromboli",
+"i": 0,
+"n": "Stromboli, szczyt",
+"key": "Stromboli, szczyt",
+"ll": [
+15.21085,
+38.79303
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście z przewodnikiem na krater, z widokiem na erupcje o zmroku. Wulkan jest stale aktywny.",
+"snap": 242,
+"szlak": false,
+"wys": 780,
+"gora": 183,
+"kier": 0.56,
+"zasieg": 11.0,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"widok": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-it-stromboli",
+"i": 1,
+"n": "La Fossa (Vulcano)",
+"key": "Vulcano – La Fossa",
+"ll": [
+15.21403,
+38.79264
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "w",
+"rt": null,
+"opis": "Wejście na krater z siarkowymi fumarolami nad miasteczkiem Vulcano. Zapach siarki czuć od początku.",
+"snap": 0,
+"szlak": true,
+"wys": 875,
+"gora": 254,
+"kier": 0.86,
+"zasieg": 16.9,
+"las500": {
+"las": 0.0,
+"skala": 0.97,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
