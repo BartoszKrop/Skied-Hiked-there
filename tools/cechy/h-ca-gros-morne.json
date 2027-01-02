@@ -1,0 +1,154 @@
+{
+"region": "h-ca-gros-morne",
+"box": [
+49.39312,
+-58.080659999999995,
+49.83105,
+-57.67154
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-gros-morne",
+"i": 0,
+"n": "Gros Morne Mountain",
+"key": "Gros Morne Mountain",
+"ll": [
+-57.81433,
+49.56872
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na płaskowyż Gros Morne (UNESCO) z widokiem na fiordy. Trasa jest stroma i wymaga kondycji, a pętla ok. 16 km zajmuje 6–8 h.",
+"snap": 7,
+"szlak": true,
+"wys": 150,
+"gora": -28,
+"kier": 0.39,
+"zasieg": 4.6,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4064,
+"txt": {
+"widok": 1,
+"petla": 1,
+"trudne": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-gros-morne",
+"i": 1,
+"n": "Western Brook Pond",
+"key": "Western Brook Pond",
+"ll": [
+-57.79154,
+49.75105
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer do punktu rejsu po słodkowodnym fiordzie. Klify do 600 m.",
+"snap": null,
+"szlak": false,
+"wys": 20,
+"gora": -13,
+"kier": 0.28,
+"zasieg": 2.5,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 9029,
+"txt": {
+"rodzina": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-gros-morne",
+"i": 2,
+"n": "Tablelands Trail",
+"key": "Tablelands Trail",
+"ll": [
+-57.96066,
+49.47312
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spacer po pustynnym płaskowyżu z płaszcza ziemi, jednym z najrzadszych krajobrazów na świecie.",
+"snap": 33,
+"szlak": true,
+"wys": 221,
+"gora": -30,
+"kier": 0.28,
+"zasieg": 3.8,
+"las500": {
+"las": 0.11,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 845,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-57.97418,
+49.4783
+],
+"park"
+],
+"km": 2.3,
+"up": 54,
+"max": 217,
+"h": 0.6,
+"znak": 0.987,
+"asfalt": 0.013,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 8,
+"las": {
+"las": 0.07,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.79
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+}
+]
+}
