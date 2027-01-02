@@ -1,0 +1,77 @@
+{
+"region": "h-usnp-white-sands",
+"box": [
+32.74358,
+-106.41035000000001,
+32.90358,
+-106.17035
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-white-sands",
+"i": 0,
+"n": "Alkali Flat Trail",
+"key": "Alkali Flat Trail",
+"ll": [
+-106.29035,
+32.82358
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 8 km przez białe wydmy gipsowe White Sands, oznaczona słupkami. Brak cienia, więc zabierz dużo wody i nakrycie głowy.",
+"snap": 27,
+"szlak": false,
+"wys": 1212,
+"gora": 0,
+"kier": 0.64,
+"zasieg": 9.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1680,
+"txt": {
+"petla": 1
+},
+"start": [
+"Sunset Stroll Meeting Area",
+[
+-106.24638,
+32.79629
+],
+"park"
+],
+"km": 11.3,
+"up": 0,
+"max": 1220,
+"h": 2.5,
+"znak": 0.0,
+"asfalt": 0.039,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.68,
+"widocz": null,
+"przep45": 0,
+"przep_max": 1,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 6
+}
+]
+}
