@@ -1,0 +1,210 @@
+{
+"region": "h-usnp-hawaii-volcanoes",
+"box": [
+19.333740000000002,
+-155.37574,
+19.494899999999998,
+-155.11727
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-usnp-hawaii-volcanoes",
+"i": 0,
+"n": "Kīlauea Iki",
+"key": "Kīlauea Iki",
+"ll": [
+-155.25574,
+19.4149
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 6 km z zejściem do krateru i przejściem po zastygłym jeziorze lawy z erupcji z 1959 r. Ziemia miejscami paruje. Sprawdź komunikaty o stanie wulkanu.",
+"snap": 474,
+"szlak": false,
+"wys": 1117,
+"gora": 1,
+"kier": 0.31,
+"zasieg": 5.3,
+"las500": {
+"las": 0.49,
+"skala": 0.48,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 710,
+"txt": {
+"woda": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+-155.25731,
+19.42755
+],
+"park"
+],
+"km": 3.0,
+"up": 36,
+"max": 1209,
+"h": 0.7,
+"znak": 0.858,
+"asfalt": 0.737,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.072,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-usnp-hawaii-volcanoes",
+"i": 1,
+"n": "Nāhuku (Thurston Lava Tube)",
+"key": "Nāhuku (Thurston Lava Tube)",
+"ll": [
+-155.23727,
+19.41452
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Krótki spacer przez las paproci i tunel lawowy.",
+"snap": 154,
+"szlak": false,
+"wys": 1201,
+"gora": 36,
+"kier": 0.61,
+"zasieg": 8.4,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 182,
+"txt": {
+"las": 1,
+"rodzina": 1
+},
+"start": [
+"Thurston Lava Tube (Nāhuku)",
+[
+-155.23902,
+19.41372
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 1196,
+"h": 0.0,
+"znak": 0.492,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 62
+},
+{
+"hub": "h-usnp-hawaii-volcanoes",
+"i": 2,
+"n": "Crater Rim Trail",
+"key": "Crater Rim Trail",
+"ll": [
+-155.23851,
+19.41374
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Pętla wokół krateru Kīlauea, z punktami widokowymi i parującymi szczelinami.",
+"snap": 0,
+"szlak": true,
+"wys": 1193,
+"gora": 31,
+"kier": 0.39,
+"zasieg": 5.5,
+"las500": {
+"las": 0.97,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 26,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"Thurston Lava Tube (Nāhuku)",
+[
+-155.23902,
+19.41372
+],
+"park"
+],
+"km": 0.2,
+"up": 0,
+"max": 1196,
+"h": 0.0,
+"znak": 0.44,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 73
+}
+]
+}
