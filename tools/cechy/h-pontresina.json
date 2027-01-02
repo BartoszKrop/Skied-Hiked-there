@@ -1,0 +1,1297 @@
+{
+"region": "h-pontresina",
+"box": [
+46.1925,
+9.696140000000002,
+46.60396,
+10.149659999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pontresina",
+"i": 0,
+"n": "Lodowiec Morteratsch",
+"key": "Lodowiec Morteratsch",
+"ll": [
+9.92673,
+46.3922
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer doliną do czoła lodowca, wzdłuż tabliczek pokazujących jego dawny zasięg. Dobrze widać, jak szybko lodowiec się cofa.",
+"snap": null,
+"szlak": false,
+"wys": 2768,
+"gora": -108,
+"kier": 0.19,
+"zasieg": 2.4,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.95,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3716,
+"Diavolezza"
+],
+"droga": 6561,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 1,
+"n": "Muottas Muragl – Alp Languard",
+"key": "Muottas Muragl – Alp Languard",
+"ll": [
+9.92204,
+46.48774
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Muottas Muragl",
+"Alp Languard"
+],
+"opis": "Panoramiczna trasa wysoko nad doliną Engadyny, z widokiem na jeziora Oberengadyny. Dobry początek: wjazd kolejką na Muottas Muragl.",
+"snap": 11,
+"szlak": true,
+"wys": 2310,
+"gora": 48,
+"kier": 0.58,
+"zasieg": 5.5,
+"las500": {
+"las": 0.14,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7,
+"Languard"
+],
+"droga": 823,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Muottas Muragl",
+[
+9.90184,
+46.52166
+],
+"stop"
+],
+"km": 9.4,
+"up": 259,
+"max": 2496,
+"h": 2.5,
+"znak": 0.892,
+"asfalt": 0.005,
+"ubz_m": 320,
+"sac": 4,
+"sac_znane": 0.844,
+"widocz": 2,
+"przep45": 161,
+"przep_max": 42,
+"las": {
+"las": 0.2,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [
+"Unterer Schafberg"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 2,
+"n": "Piz Languard (3262 m)",
+"key": "Piz Languard (3262 m)",
+"ll": [
+9.95653,
+46.48845
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na trzytysięcznik nad Pontresiną, bez trudności technicznych, ale długie. Ze szczytu widać Bernina, jeziora Engadyny i pasma aż po Włochy.",
+"snap": 1,
+"szlak": true,
+"wys": 3262,
+"gora": 332,
+"kier": 0.97,
+"zasieg": 14.4,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.22,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+153,
+"Chamanna Georgy"
+],
+"kolejka": [
+2652,
+"Languard"
+],
+"droga": 2913,
+"txt": {
+"widok": 1,
+"woda": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.91422,
+46.48248
+],
+"park"
+],
+"km": 10.7,
+"up": 1349,
+"max": 3186,
+"h": 5.8,
+"znak": 0.898,
+"asfalt": 0.005,
+"ubz_m": 483,
+"sac": 4,
+"sac_znane": 0.906,
+"widocz": 2,
+"przep45": 129,
+"przep_max": 46,
+"las": {
+"las": 0.04,
+"skala": 0.61,
+"lod": 0.0,
+"trawa": 0.35
+},
+"wody_po": [],
+"schr_po": [
+"Chamanna Georgy"
+],
+"q": "Q176231",
+"jez": 18,
+"wysw": 4313,
+"zdj": 27
+},
+{
+"hub": "h-pontresina",
+"i": 3,
+"n": "Val Roseg – Hotel Roseg",
+"key": "Val Roseg – Hotel Roseg",
+"ll": [
+9.84419,
+46.2725
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Val Roseg",
+"Hotel Roseg"
+],
+"opis": "Spacer wzdłuż rzeki doliną Val Roseg, do hotelu pod lodowcem. Najczęściej wybierany dzień dla rodzin w Pontresinie.",
+"snap": 11,
+"szlak": true,
+"wys": 1278,
+"gora": 23,
+"kier": 0.58,
+"zasieg": 4.9,
+"las500": {
+"las": 0.77,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+831,
+"Snow Eagle"
+],
+"droga": 11,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.89977,
+46.49037
+],
+"park"
+],
+"km": 63.8,
+"up": 4638,
+"max": 3970,
+"h": 21.9,
+"znak": 0.74,
+"asfalt": 0.099,
+"ubz_m": 1275,
+"sac": 6,
+"sac_znane": 0.971,
+"widocz": 6,
+"przep45": 1222,
+"przep_max": 45,
+"las": {
+"las": 0.47,
+"skala": 0.22,
+"lod": 0.08,
+"trawa": 0.24
+},
+"wody_po": [
+"?",
+"Bacino Enel",
+"Laghi di Campagneda",
+"Lago delle Forbici",
+"Lago di Musella",
+"Palu Granda"
+],
+"schr_po": [
+"Chamanna da Tschierva",
+"Rifugio Alpe Musella",
+"Rifugio Alpe Ponte",
+"Rifugio Carate Brianza",
+"Rifugio Cesare Mitta",
+"Rifugio Cristina",
+"Rifugio Marco e Rosa",
+"Rifugio Marinelli Bombardieri",
+"Vecchia Capanna Marco e Rosa De Marchi"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 4,
+"n": "Piz Corvatsch",
+"key": "Piz Corvatsch – Murtèl",
+"ll": [
+9.81614,
+46.40849
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Z górnej stacji kolejki Corvatsch (3303 m) na platformy widokowe. Krótko, ale na dużej wysokości, więc ubierz się ciepło.",
+"snap": null,
+"szlak": false,
+"wys": 3399,
+"gora": 320,
+"kier": 1.0,
+"zasieg": 12.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.26,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1130,
+"Corvatsch"
+],
+"droga": 3167,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"q": "Q677288",
+"jez": 23,
+"wysw": 10053,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 5,
+"n": "Diavolezza – Munt Pers",
+"key": "Diavolezza – Munt Pers",
+"ll": [
+9.95349,
+46.42143
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Diavolezza",
+"Munt Pers"
+],
+"opis": "Wejście spod Diavolezzy na Munt Pers (3207 m). Z góry widać lodowce Pers i Morteratsch oraz grupę Bernina z Piz Palü.",
+"snap": 0,
+"szlak": true,
+"wys": 3122,
+"gora": 315,
+"kier": 1.0,
+"zasieg": 10.7,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.09,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+951,
+"Diavolezzafirn (Talstation)"
+],
+"droga": 2887,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+10.00387,
+46.41987
+],
+"park"
+],
+"km": 12.5,
+"up": 962,
+"max": 3132,
+"h": 4.4,
+"znak": 0.965,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 0.999,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.0,
+"skala": 0.64,
+"lod": 0.13,
+"trawa": 0.34
+},
+"wody_po": [
+"?",
+"Lej Pitschen",
+"Lej da las Collinas"
+],
+"schr_po": [
+"Berghaus Diavolezza"
+],
+"q": "Q258684",
+"jez": 11,
+"wysw": 2091,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 6,
+"n": "Ospizio Bernina – Lago Bianco",
+"key": "Ospizio Bernina – Lago Bianco",
+"ll": [
+10.02966,
+46.39246
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": [
+"Ospizio Bernina",
+"Lago Bianco"
+],
+"opis": "Spacer wzdłuż Lago Bianco na przełęczy Bernina, przy linii kolejowej Bernina Express (UNESCO). Woda jest mlecznobiała od zawiesiny lodowcowej.",
+"snap": 38,
+"szlak": true,
+"wys": 2223,
+"gora": -98,
+"kier": 0.28,
+"zasieg": 3.1,
+"las500": {
+"las": 0.0,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.42
+},
+"jezioro": [
+3,
+"Lago Bianco",
+505.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4186,
+"Piz Lagalb"
+],
+"droga": 2035,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Ospizio Bernina",
+[
+10.01986,
+46.40876
+],
+"stop"
+],
+"km": 6.5,
+"up": 63,
+"max": 2260,
+"h": 1.6,
+"znak": 0.972,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.0,
+"skala": 0.41,
+"lod": 0.0,
+"trawa": 0.59
+},
+"wody_po": [
+"Lago Bianco",
+"Lej Nair"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 7,
+"n": "Muottas Muragl",
+"key": "Muottas Muragl",
+"ll": [
+9.90983,
+46.52396
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy punkt nad Samedan z panoramą jezior Górnej Engadyny i kolejką linowo-terenową.",
+"snap": 290,
+"szlak": false,
+"wys": 2546,
+"gora": 160,
+"kier": 0.64,
+"zasieg": 7.1,
+"las500": {
+"las": 0.0,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3605,
+"?"
+],
+"droga": 2263,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Muottas Muragl",
+[
+9.90184,
+46.52166
+],
+"stop"
+],
+"km": 1.4,
+"up": 65,
+"max": 2498,
+"h": 0.5,
+"znak": 0.825,
+"asfalt": 0.026,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.332,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q363418",
+"jez": 15,
+"wysw": 10976,
+"zdj": 1
+},
+{
+"hub": "h-pontresina",
+"i": 8,
+"n": "Alp Languard",
+"key": "Alp Languard",
+"ll": [
+9.92204,
+46.48774
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Pontresiną z widokiem na masyw Berniny.",
+"snap": 11,
+"szlak": true,
+"wys": 2310,
+"gora": 48,
+"kier": 0.58,
+"zasieg": 5.5,
+"las500": {
+"las": 0.14,
+"skala": 0.18,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7,
+"Languard"
+],
+"droga": 823,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+9.91422,
+46.48248
+],
+"park"
+],
+"km": 3.3,
+"up": 473,
+"max": 2309,
+"h": 2.0,
+"znak": 0.756,
+"asfalt": 0.018,
+"ubz_m": 318,
+"sac": 4,
+"sac_znane": 0.78,
+"widocz": 2,
+"przep45": 137,
+"przep_max": 56,
+"las": {
+"las": 0.14,
+"skala": 0.16,
+"lod": 0.0,
+"trawa": 0.7
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 9,
+"n": "Val Roseg",
+"key": "Val Roseg",
+"ll": [
+9.86627,
+46.43762
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szeroka polodowcowa dolina z rzeką i widokiem na lodowce, łatwa na cały rodzinny spacer.",
+"snap": 13,
+"szlak": true,
+"wys": 2009,
+"gora": -155,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.37,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.46
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2626,
+"Mandra"
+],
+"droga": 4487,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.89977,
+46.49037
+],
+"park"
+],
+"km": 13.7,
+"up": 271,
+"max": 2018,
+"h": 3.5,
+"znak": 0.996,
+"asfalt": 0.003,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.88,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.09
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 10,
+"n": "Hotel Roseg",
+"key": "Hotel Roseg",
+"ll": [
+9.84419,
+46.2725
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Historyczny hotel w głębi Val Roseg, cel pieszych wycieczek i przejażdżek bryczką.",
+"snap": 11,
+"szlak": true,
+"wys": 1278,
+"gora": 23,
+"kier": 0.58,
+"zasieg": 4.9,
+"las500": {
+"las": 0.77,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+831,
+"Snow Eagle"
+],
+"droga": 11,
+"txt": {},
+"start": [
+"Selva",
+[
+10.05081,
+46.30042
+],
+"stop"
+],
+"km": 48.9,
+"up": 3292,
+"max": 2613,
+"h": 16.4,
+"znak": 0.83,
+"asfalt": 0.186,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.946,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.53,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.35
+},
+"wody_po": [
+"?",
+"Bacino Enel",
+"Laghi di Campagneda",
+"Palu Granda"
+],
+"schr_po": [
+"Rifugio Cristina"
+],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-pontresina",
+"i": 11,
+"n": "Diavolezza",
+"key": "Diavolezza",
+"ll": [
+9.96706,
+46.4107
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja pod Piz Bernina i Piz Palü, z kolejką i tarasem widokowym na lodowce.",
+"snap": 7,
+"szlak": true,
+"wys": 2953,
+"gora": 122,
+"kier": 0.53,
+"zasieg": 3.7,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.48,
+"trawa": 0.0
+},
+"jezioro": [
+416,
+"?",
+1.1
+],
+"wodospad": null,
+"schronisko": [
+230,
+"Berghaus Diavolezza"
+],
+"kolejka": [
+226,
+"Diavolezza"
+],
+"droga": 2979,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+10.00387,
+46.41987
+],
+"park"
+],
+"km": 11.8,
+"up": 813,
+"max": 2999,
+"h": 4.4,
+"znak": 0.956,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.0,
+"skala": 0.62,
+"lod": 0.35,
+"trawa": 0.36
+},
+"wody_po": [
+"?",
+"Lej Pitschen"
+],
+"schr_po": [],
+"q": "Q304897",
+"jez": 16,
+"wysw": 16519,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 12,
+"n": "Munt Pers",
+"key": "Munt Pers",
+"ll": [
+9.95349,
+46.42143
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt ponad 3000 m nad Diavolezzą, z widokiem na lodowiec Pers i Piz Palü.",
+"snap": 0,
+"szlak": true,
+"wys": 3122,
+"gora": 315,
+"kier": 1.0,
+"zasieg": 10.7,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.09,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+951,
+"Diavolezzafirn (Talstation)"
+],
+"droga": 2887,
+"txt": {
+"widok": 1
+},
+"start": [
+"Bernina Diavolezza",
+[
+9.98243,
+46.44173
+],
+"stop"
+],
+"km": 9.1,
+"up": 1059,
+"max": 3122,
+"h": 4.7,
+"znak": 0.96,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 5,
+"sac_znane": 0.997,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.59,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [
+"Lej da las Collinas"
+],
+"schr_po": [],
+"q": "Q258684",
+"jez": 11,
+"wysw": 2091,
+"zdj": 0
+},
+{
+"hub": "h-pontresina",
+"i": 13,
+"n": "Ospizio Bernina",
+"key": "Ospizio Bernina",
+"ll": [
+10.01986,
+46.40876
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Schronienie i stacja na przełęczy Bernina, wśród jezior i wysokich gór.",
+"snap": 8,
+"szlak": true,
+"wys": 2247,
+"gora": -25,
+"kier": 0.33,
+"zasieg": 2.8,
+"las500": {
+"las": 0.0,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": [
+57,
+"Lago Bianco",
+505.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2347,
+"Piz Lagalb"
+],
+"droga": 260,
+"txt": {
+"woda": 1
+},
+"start": [
+"Ospizio Bernina",
+[
+10.01986,
+46.40876
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 2246,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lago Bianco"
+],
+"schr_po": [],
+"q": "Q686930",
+"jez": 12,
+"wysw": 8945,
+"zdj": 99
+},
+{
+"hub": "h-pontresina",
+"i": 14,
+"n": "Lago Bianco",
+"key": "Lago Bianco",
+"ll": [
+10.02113,
+46.40369
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Jasne, polodowcowe jezioro zaporowe na przełęczy Bernina, przy linii kolei Bernina Express.",
+"snap": 241,
+"szlak": false,
+"wys": 2225,
+"gora": -63,
+"kier": 0.22,
+"zasieg": 2.6,
+"las500": {
+"las": 0.0,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": [
+232,
+"Lago Bianco",
+505.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2903,
+"Piz Lagalb"
+],
+"droga": 776,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+10.01291,
+46.4169
+],
+"park"
+],
+"km": 5.3,
+"up": 52,
+"max": 2250,
+"h": 1.3,
+"znak": 0.93,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Lago Bianco",
+"Lej Nair"
+],
+"schr_po": [],
+"q": "Q869695",
+"jez": 20,
+"wysw": 12952,
+"zdj": 0
+},
+{
+"hub": "h-ch-sils",
+"i": 2,
+"n": "Fex Curtins",
+"key": "Fex Curtins",
+"ll": [
+9.77582,
+46.40104
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna osada w spokojnej dolinie Fex, z gospodą i widokiem na lodowiec.",
+"snap": 1,
+"szlak": true,
+"wys": 1968,
+"gora": -157,
+"kier": 0.28,
+"zasieg": 2.4,
+"las500": {
+"las": 0.15,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1939,
+"Crap Mellan"
+],
+"droga": 4,
+"txt": {
+"widok": 1,
+"cisza": 1
+},
+"start": [
+"Sils/Segl Maria, Chesa Cumünela",
+[
+9.76369,
+46.42866
+],
+"stop"
+],
+"km": 7.6,
+"up": 180,
+"max": 1968,
+"h": 2.0,
+"znak": 0.996,
+"asfalt": 0.611,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.998,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.15,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.78
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ch-bergun",
+"i": 0,
+"n": "Bahnerlebnisweg",
+"key": "Bahnerlebnisweg Preda – Bergün",
+"ll": [
+9.77449,
+46.58942
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": [],
+"opis": "Spacer po zboczu wzdłuż linii Albula, z widokami na wiadukty i pociągi.",
+"snap": 7,
+"szlak": true,
+"wys": 1780,
+"gora": -143,
+"kier": 0.28,
+"zasieg": 2.3,
+"las500": {
+"las": 0.71,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7390,
+"Fuorcla Glüna"
+],
+"droga": 65,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+9.7754,
+46.5894
+],
+"park"
+],
+"km": 0.3,
+"up": 0,
+"max": 1787,
+"h": 0.1,
+"znak": 0.849,
+"asfalt": 0.821,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.14,
+"skala": 0.57,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7239594",
+"jez": 7,
+"wysw": 527,
+"zdj": 68
+},
+{
+"hub": "h-ch-bergun",
+"i": 3,
+"n": "Lai da Palpuogna",
+"key": "Lai da Palpuogna",
+"ll": [
+9.78611,
+46.58169
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro przy drodze na przełęcz Albula.",
+"snap": 34,
+"szlak": true,
+"wys": 1915,
+"gora": -137,
+"kier": 0.17,
+"zasieg": 2.1,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": [
+28,
+"Lai da Palpuogna",
+9.9
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+6290,
+"Trais Fluors"
+],
+"droga": 76,
+"txt": {
+"woda": 1
+},
+"start": [
+"?",
+[
+9.78173,
+46.58347
+],
+"park"
+],
+"km": 0.9,
+"up": 9,
+"max": 1926,
+"h": 0.2,
+"znak": 0.952,
+"asfalt": 0.048,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"Lai da Palpuogna"
+],
+"schr_po": [],
+"q": "Q675812",
+"jez": 7,
+"wysw": 5497,
+"zdj": 16
+}
+]
+}
