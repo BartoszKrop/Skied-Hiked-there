@@ -2138,7 +2138,18 @@ function sheetSwipe() {
       if (document.body.classList.contains("wide") || e.touches.length !== 1) return;
       if (e.target.closest(".maplibregl-map:not(.mmbox),#trvmap,input,textarea,select,.szs,.trvphr")) return;
       const t = e.touches[0];
-      g = { x: t.clientX, y: t.clientY, t: e.timeStamp, top: sh.scrollTop <= 0, side: !sideways(e.target), axis: "", d: 0 };
+      g = {
+        x: t.clientX,
+        y: t.clientY,
+        t: e.timeStamp,
+        top: sh.scrollTop <= 0,
+        side: !sideways(e.target),
+        axis: "",
+        d: 0,
+        v: 0,
+        lt: e.timeStamp,
+        ly: t.clientY
+      };
     },
     { passive: true }
   );
@@ -2163,6 +2174,12 @@ function sheetSwipe() {
       e.preventDefault();
       if (g.axis === "y") {
         g.d = Math.max(0, dy);
+        const dt = e.timeStamp - g.lt;
+        if (dt > 8) {
+          g.v = (dy + g.y - g.ly) / dt;
+          g.lt = e.timeStamp;
+          g.ly = dy + g.y;
+        }
         move(`translateY(${g.d}px)`);
         if (toLow()) {
           const c = $("lowc");
@@ -2187,12 +2204,12 @@ function sheetSwipe() {
   );
   const end = e => {
     if (!g || !g.axis) return void (g = null);
-    const { axis, d } = g,
+    const { axis, d, v } = g,
       fast = Math.abs(d) / Math.max(1, e.timeStamp - g.t) > 0.5 && Math.abs(d) > 30,
       go = e.type === "touchend" && (fast || Math.abs(d) > (axis === "y" ? 110 : 80));
     g = null;
     if (axis === "y" && toLow()) {
-      if (go) return sheetBack(); // zjeżdża z tego miejsca w niską kartę
+      if (go) return sheetBack(v); // zjeżdża z tego miejsca w niską kartę
       move("", 200);
       $("sheetbg").style.transition = "opacity .2s";
       sh.style.opacity = $("sheetbg").style.opacity = "1";

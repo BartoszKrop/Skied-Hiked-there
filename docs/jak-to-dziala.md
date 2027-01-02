@@ -69,7 +69,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | Gdzie | Co | Po co |
 |---|---|---|
 | Ekran startowy | trwa tyle, ile ładowanie (najmniej 0,3 s); potem całość łagodnie gaśnie (bez przelotu gór, decyzja właściciela) | nie każe czekać, łączy start z aplikacją |
-| Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; niska karta rośnie za palcem w pełną (można się rozmyślić w połowie), „wstecz” i przeciągnięcie w dół składają ją z powrotem |
+| Niska karta | stuknięcie w punkt mapy: nazwa, liczby, ocena, kółka znajomych, „Byłem” i „Planuję”; wybrany punkt rośnie i ma poświatę w swoim kolorze | mapa zostaje widoczna; niska karta rośnie za palcem w pełną (można się rozmyślić w połowie), „wstecz” i przeciągnięcie w dół składają ją z powrotem; im szybszy palec, tym szybciej karta dojeżdża (`swingMs`, 0,16–0,26 s), a pociągnięta za krótko opada na miejsce |
 | Karta miejsca | z mapy i niskiej karty wjeżdża od dołu, z listy, rankingu i wyjazdu z prawej (widok pod spodem cofa się), zamyka tak samo (na komputerze panel z lewej); w pierwszej klatce nagłówek, przyciski i liczby, reszta tuż po niej, mapa 3D po ruchu; u góry prawdziwa mapa z trasami albo punktami; „wstecz” wraca do niskiej karty | wiadomo, skąd przyszła i jak ją zamknąć, a otwarcie nie przycina |
 | Przejście hub ↔ punkty | stara mapa wygasa płynnie, punkty rozchodzą się z huba i wracają do niego | widać, że to te same miejsca, bez mignięcia |
 | 3D na mapie | mapa się przechyla, kolor rozlewa się od środka: najpierw doliny, potem szczyty, a góry wyrastają; trwa tyle, ile wczytywanie (z pamięci ok. 1,2 s); powrót do 2D zmywa kolor szybciej | ekran ładowania w przenośni: zakrywa chwilę, w której dochodzą kafelki |
@@ -80,7 +80,7 @@ Mają pokazywać, co się właśnie stało, i trwają ułamek sekundy.
 | „Przejdź trasę” | ludzik idzie, linia rośnie za nim, przy zakręcie zwalnia; na końcu kamera odjeżdża na całą trasę; przy ograniczonym ruchu mapa stoi | pokazuje drogę po kolei, a nie gotową kreskę |
 | Śnieżynka | w 3D znika, po powrocie na płasko wraca | w 3D pokazujemy trasy, nie liczby |
 | Zima / lato | przejście kolorem przez ekran; śnieg albo promienie słońca w nagłówku (chmurki zdjęte: wchodziły na liczby) | od razu widać tryb |
-| Zmiana ekranu (strony, zakładki w ekranie, okna, ustawienia, Koszty) | jedno przenikanie 0,16 s bez przesunięcia (`xfade` w `src/app.css`, `xfade()` przy zmianie treści w miejscu); znak i kolor dolnej zakładki reagują w tej samej klatce co palec, menu i listy wyboru mają własne krótkie pojawienie | spokojnie i od razu |
+| Zmiana ekranu (strony, zakładki w ekranie, okna, ustawienia, Koszty) | jedno przenikanie 0,16 s bez przesunięcia (`xfade` w `src/app.css`, `xfade()` przy zmianie treści w miejscu); znak i kolor dolnej zakładki reagują w tej samej klatce co palec, menu i listy wyboru mają własne krótkie pojawienie i zniknięcie (`ghostOut`, 0,12 s) | spokojnie i od razu |
 | Ładowanie | szare migoczące paski | wiadomo, że coś się wczytuje |
 
 Przy włączonym w telefonie „ogranicz ruch” przelot punktów i część animacji są wyłączone.

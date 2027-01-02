@@ -395,6 +395,7 @@ function buildFx() {
     f.appendChild(p);
   }
   f.className = W ? "snow" : "sun";
+  fxNap();
 }
 /* słońce w nagłówku stoi, gdy mapa się rusza (przeliczanie ich w każdej klatce zabierało czas mapie) */
 function fxHold(on) {
@@ -407,6 +408,16 @@ function fxHold(on) {
 function skel(n) {
   return Array.from({ length: n || 4 }, (_, i) => `<span class="sk${i % 3 === 0 ? " l" : ""}" style="width:${88 - ((i * 11) % 40)}%"></span>`).join("");
 }
+/* śnieg i słońce w nagłówku zasypiają po 20 s bez dotyku (bateria), budzi je dotyk, przewinięcie albo klawisz */
+function fxNap() {
+  const f = $("fx");
+  clearTimeout(fxNap.t);
+  if (f) f.classList.remove("nap");
+  fxNap.t = setTimeout(() => $("fx") && $("fx").classList.add("nap"), 20000);
+}
+["pointerdown", "wheel", "scroll", "keydown"].forEach(k =>
+  addEventListener(k, () => Date.now() - (fxNap.at || 0) > 1000 && ((fxNap.at = Date.now()), fxNap()), { passive: true, capture: true })
+);
 let _fxT = 0;
 function flipUI() {
   clearTimeout(_fxT);

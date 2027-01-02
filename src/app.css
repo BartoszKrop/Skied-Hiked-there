@@ -154,7 +154,7 @@ textarea:focus,input[type=date]:focus{border-color:rgba(var(--rsky),.5)}
 .hint{padding:2px 4px 12px;color:var(--mute);font-size:var(--t13)}
 
 /* arkusz */
-#sheetbg{position:fixed;inset:0;background:rgba(var(--rveil),.62);backdrop-filter:blur(2px);display:none;z-index:10}
+#sheetbg{position:fixed;inset:0;background:rgba(var(--rveil),.62);display:none;z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:90%;overflow:auto;background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-bottom:0;border-radius:var(--r3) var(--r3) 0 0;padding:8px 16px calc(18px + var(--safe-b));z-index:11;display:none;box-shadow:0 -20px 60px rgba(var(--rk),.5)}
 #sheet.open{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:720px){#sheet{padding:12px 28px calc(24px + var(--safe-b))}#sheet .hero{gap:18px}#sheet .hero .flg{width:68px;height:68px;font-size:var(--t38);border-radius:var(--r3)}#sheet .hero h2{font-size:var(--t30)}#sheet .hero .meta{font-size:var(--t17);margin-top:4px}#sheet .gpill{font-size:var(--t13);padding:3px 12px}#sheet .hgear{width:42px;height:42px;font-size:var(--t22);border-radius:var(--r2)}#sheet .tiles{gap:12px;margin:18px 0 12px}#sheet .tile{padding:14px 24px;border-radius:var(--r3)}#sheet .tile b{font-size:var(--t30)}#sheet .tile span{font-size:var(--t15)}#sheet .seg{padding:5px}#sheet .seg button{padding:16px 4px;font-size:var(--t17);border-radius:var(--r2)}#sheet .sh b{font-size:var(--t15)}#sheet .small{font-size:var(--t15)}#sheet .two{gap:14px}}
@@ -349,6 +349,8 @@ body.light .hike .bd .d0{background:rgba(var(--rokl),.14);color:var(--lt0)}body.
 @keyframes dpop{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
 details.anim>*:not(summary){animation:dfade .22s ease both}
 .ddm,.dpm{animation:dpop .14s ease both}
+/* zamykane menu: gaśnie kopia (ghostOut), prawdziwe jest już zamknięte */
+body>.ddm.gh{animation:none;pointer-events:none}
 .btn,.tick,.seg button{transition:background .15s,transform .12s,border-color .15s,color .15s}
 .btn:active{transform:scale(.96)}
 details>summary svg{transition:transform .2s}
@@ -376,7 +378,7 @@ body.light span.d1{background:rgba(var(--rwarnl2),.17)!important;color:var(--lt1
 body.light span.d2{background:rgba(var(--rbadl),.15)!important;color:var(--lt2)!important;box-shadow:inset 0 0 0 1px rgba(var(--rbadl),.4)}
 #fx.sun::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(var(--rx37),.22),transparent 65%),repeating-conic-gradient(from 200deg at 100% 0%,rgba(var(--rx38),.09) 0 5deg,transparent 5deg 14deg);-webkit-mask-image:linear-gradient(transparent 8px,var(--black) 56px),radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);mask-image:linear-gradient(transparent 8px,var(--black) 56px),radial-gradient(ellipse 90% 140% at 100% 0%,var(--black) 10%,transparent 75%);-webkit-mask-composite:source-in;mask-composite:intersect;animation:sunb 9s ease-in-out infinite alternate}
 /* ozdoby nagłówka nie liczą się pod ekranem startowym ani (chmury, słońce) w czasie ruchu mapy: fxHold */
-html.spl #fx i,html.spl #fx b,html.spl #fx::before,#fx.hold b,#fx.hold::before,body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx :is(i,b),body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx::before{animation-play-state:paused!important}
+html.spl #fx i,html.spl #fx b,html.spl #fx::before,#fx.hold b,#fx.hold::before,#fx.nap i,#fx.nap::before,body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx :is(i,b),body:is(.shopen,:has(#acctov.full.in)):not(.wide) #fx::before{animation-play-state:paused!important}
 @keyframes sunb{from{opacity:.65}to{opacity:1}}
 body.light #fx.sun::before{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(var(--rx39),.4),transparent 65%),repeating-conic-gradient(from 200deg at 100% 0%,rgba(var(--rx40),.22) 0 5deg,transparent 5deg 14deg)}
 .offl{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;padding:11px 14px;border-radius:var(--r2);background:var(--accentbg);border:1px solid var(--line);color:var(--acctx);text-decoration:none;font-weight:700;font-size:var(--t15)}
@@ -1553,9 +1555,11 @@ body.light #fabx{color:var(--white)}
 /* aktywny wyjazd: napis zamiast plusa */
 /* wielkości legendy mapy i na jej linii (decyzja właściciela); 44 px pola dotyku daje ::after */
 #fabx.fabact{width:auto;height:27px;min-height:27px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:5px;font:600 var(--t11)/1 var(--fb);max-width:calc(100vw - 28px);bottom:calc(var(--navh,64px) + 16px)}#fabx.fabact,body.light #fabx.fabact{color:var(--text)}#fabw.open #fabx.fabact{background:var(--bg2);border-color:var(--accent)}#fabw[data-k=act] #fabm{bottom:calc(var(--navh,64px) + 51px)}
-#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);animation:actping 2.4s ease-out infinite}
-@keyframes actping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}70%,100%{box-shadow:0 0 0 6px transparent}}
-@media (prefers-reduced-motion:reduce){#fabx.fabact::before{animation:none}}
+#fabx.fabact::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent)}
+/* puls kropki samym przekształceniem i kryciem (liczy karta graficzna), bez malowania przycisku nad mapą w każdej klatce */
+#fabx.fabact span{position:relative}#fabx.fabact span::before{content:"";position:absolute;left:-11px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent);opacity:0;pointer-events:none;animation:actping 2.4s ease-out infinite}
+@keyframes actping{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){#fabx.fabact span::before{animation:none}}
 .fabt{padding:6px 10px 8px;margin-bottom:3px;border-bottom:1px solid var(--line);font:700 var(--t13) var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.wide:not(.wtr) #fabx{bottom:18px}body.wide:not(.wtr) #fabm{bottom:80px}body.wide:not(.wtr) #fabx.fabact{bottom:16px}body.wide:not(.wtr) #fabw[data-k=act] #fabm{bottom:51px}
 /* mapa: Lista, Filtry (i „Usuń filtry”) w rzędzie, lupka pod nimi; na szerokim ekranie lupka z lewej, reszta za nią */

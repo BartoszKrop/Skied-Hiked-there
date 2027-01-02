@@ -465,10 +465,10 @@ function m3mBounds(far) {
   const go = far && mlDet.go; // w trakcie lotu dane bierzemy dla celu
   if (!m3m.on && !m3m.out && !go) return ML.getBounds();
   const c = maplibregl.MercatorCoordinate.fromLngLat(go ? go.center : ML.getCenter()),
-    el = ML.getContainer(),
+    T = ML.transform, // rozmiar zna mapa: bez pytania układu strony
     s = 1 / (512 * 2 ** (go ? go.zoom : ML.getZoom())),
-    w = (el.clientWidth || 390) * s,
-    h = (el.clientHeight || 600) * s,
+    w = (T.width || 390) * s,
+    h = (T.height || 600) * s,
     a = (ML.getBearing() * Math.PI) / 180,
     x = c.x + (far ? Math.sin(a) * h * 0.4 : 0),
     y = c.y - (far ? Math.cos(a) * h * 0.4 : 0),

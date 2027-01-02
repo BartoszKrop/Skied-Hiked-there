@@ -1,8 +1,23 @@
 /* === własne dropdowny, okna dialogowe, wybór daty === */
 const DDC =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+/* menu znika krótkim wygaszeniem: kopia gaśnie w miejscu, a prawdziwe zamyka się w tej samej chwili */
+function ghostOut(m) {
+  if (!m.animate || !m.getClientRects().length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const g = m.cloneNode(true),
+    top = m.scrollTop;
+  g.classList.add("gh");
+  g.setAttribute("aria-hidden", "true");
+  document.body.append(g);
+  g.scrollTop = top;
+  g.animate({ opacity: [1, 0] }, { duration: 120, easing: "ease-in", fill: "forwards" }).finished.then(
+    () => g.remove(),
+    () => g.remove()
+  );
+}
 function ddClose() {
-  document.querySelectorAll("body > .ddm").forEach(m => {
+  document.querySelectorAll("body > .ddm:not(.gh)").forEach(m => {
+    ghostOut(m);
     m.style.display = "";
     if (m._w) m._w.append(m);
   });
@@ -137,7 +152,7 @@ function ddEnh(sel) {
   document.addEventListener(
     "keydown",
     e => {
-      const m = document.querySelector("body > .ddm.az");
+      const m = document.querySelector("body > .ddm.az:not(.gh)");
       if (!m) return;
       if (e.key === "Enter") {
         const h = m.querySelector(".hl");

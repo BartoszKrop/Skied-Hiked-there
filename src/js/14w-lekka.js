@@ -2,6 +2,7 @@
    Mierzymy odstępy między klatkami, gdy mapa się rusza. Dwa słabe pomiary z rzędu = poziom wyżej:
    1 bez samoczynnego 3D, 2 bez cieniowania gór, 3 niższa ostrość. Automat wygasa po 30 dniach, ręczny wybór (ustawienia) zostaje. */
 const LITE_KEY = "skibeen.lite",
+  LITE_SOFT = 28 /* od tylu ms na klatkę płaska mapa schodzi z ostrości 1,75 na 1,4 (tylko w tej sesji, bez komunikatu) */,
   LITE_SLOW = 45; /* ms na klatkę (ok. 22 kl./s); tryb oszczędzania energii w telefonie (33 ms) tego nie przekracza */
 var LITE;
 /* ostrość mapy: najwyżej `max` i ok. 4,2 mln pikseli (duże ekrany ze skalowaniem), nigdy poniżej 1 przez sam limit */
@@ -45,7 +46,8 @@ function liteApply() {
         liteApply.hid = false;
       }
     }
-    const full = mapPix(ML.getContainer(), 1.75),
+    const T = ML.transform, // rozmiar zna mapa: bez pytania układu strony przy każdym zatrzymaniu
+      full = mapPix({ clientWidth: T.width, clientHeight: T.height }, liteSoft.on ? 1.4 : 1.75),
       want = l >= 3 ? Math.max(0.75, full * 0.7) : full;
     /* w 3D ostrość ustawia 14k (m3mPix) */
     if (!m3m.live && Math.abs(ML.getPixelRatio() - want) > 0.01) ML.setPixelRatio(want);
@@ -231,6 +233,19 @@ async function warmNear() {
   } catch (e) {}
 }
 liteApply();
+/* lekko niższa ostrość, zanim wyłączymy coś, co widać. Gdy nic nie daje (np. oszczędzanie energii trzyma 30 klatek), wraca pełna i tyle */
+function liteSoft(ms) {
+  if (liteSoft.end || m3m.live) return;
+  if (liteSoft.on) {
+    if (++liteSoft.n < 2) return;
+    liteSoft.end = true;
+    if (ms > liteSoft.was * 0.85) liteSoft.on = false;
+  } else if (ms > LITE_SOFT) {
+    if (++liteSoft.n < 2) return;
+    Object.assign(liteSoft, { on: true, was: ms, n: 0 });
+  } else liteSoft.n = 0;
+}
+liteSoft.n = 0;
 /* pomiar płynności na głównej mapie */
 function liteBind(map) {
   let last = 0,
@@ -254,6 +269,7 @@ function liteBind(map) {
     last = now;
     if (gaps.length < 60) return;
     gaps.sort((a, b) => a - b);
+    liteSoft(gaps[30]); // ostrość zmieni liteApply na postoju
     bad = gaps[30] > LITE_SLOW ? bad + 1 : 0;
     gaps = [];
     if (bad < 2) return;

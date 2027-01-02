@@ -545,6 +545,8 @@ async function mlStart() {
     return;
   }
   ML.touchZoomRotate.disableRotation();
+  /* wybieg po puszczeniu palca: trochę dłuższy i łagodniej gasnący niż domyślny (2500 i 1400) */
+  ML.dragPan.enable({ linearity: 0.3, easing: t => 1 - (1 - t) ** 3, deceleration: 2000, maxSpeed: 1700 });
   liteBind(ML);
   ML.on("moveend", listMoved);
   ML.once("idle", mlRdy);
@@ -591,7 +593,12 @@ async function mlStart() {
   ML.on("moveend", m3Chip);
   (ML.on("moveend", psLoad), ML.on("moveend", tnLoad), ML.on("idle", tnStarts), psHoldBind(), trHoldBind());
   ML.on("idle", () => lfLoad(ML));
-  ML.on("moveend", () => {
+  /* zapis widoku dopiero chwilę po ruchu (i przy chowaniu aplikacji), żeby nie wpadał w klatkę zatrzymania */
+  let vbT = 0;
+  const vbSave = () => {
+    clearTimeout(vbT);
+    vbT = 0;
+    if (!ML) return;
     const b = m3mBounds();
     try {
       localStorage.setItem(
@@ -599,7 +606,9 @@ async function mlStart() {
         JSON.stringify([b.getWest() * COS, -b.getNorth(), (b.getEast() - b.getWest()) * COS, b.getNorth() - b.getSouth()].map(n => +n.toFixed(3)))
       );
     } catch (e) {}
-  });
+  };
+  ML.on("moveend", () => (clearTimeout(vbT), (vbT = setTimeout(vbSave, 350))));
+  document.addEventListener("visibilitychange", () => document.hidden && vbT && vbSave());
   /* przeciągnięcie mapy zamyka niską kartę, tak jak stuknięcie obok (dwa palce = przybliżanie, karta zostaje) */
   ML.on("dragstart", e => {
     const o = e.originalEvent;
