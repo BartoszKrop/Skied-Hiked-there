@@ -1,0 +1,86 @@
+{
+"region": "h-us-enchantments",
+"box": [
+47.41314,
+-120.95325000000001,
+47.573139999999995,
+-120.71325
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-enchantments",
+"i": 0,
+"n": "Colchuck Lake",
+"key": "Colchuck Lake",
+"ll": [
+-120.83325,
+47.49314
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak do turkusowego jeziora pod ścianą Dragontail. Zaczyna się w Leavenworth.",
+"snap": 255,
+"szlak": false,
+"wys": 1699,
+"gora": -125,
+"kier": 0.14,
+"zasieg": 1.9,
+"las500": {
+"las": 0.31,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+177,
+"Colchuck Lake",
+67.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 3942,
+"txt": {
+"woda": 1
+},
+"start": [
+"Stuart Lake Trailhead Parking",
+[
+-120.81994,
+47.52846
+],
+"park"
+],
+"km": 13.0,
+"up": 690,
+"max": 1719,
+"h": 4.4,
+"znak": 0.983,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.999,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.99,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Colchuck Lake",
+"Little Colchuck Lake"
+],
+"schr_po": [],
+"q": "Q105872732",
+"jez": 1,
+"wysw": 5880,
+"zdj": 36
+}
+]
+}
