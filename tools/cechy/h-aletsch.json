@@ -1,0 +1,709 @@
+{
+"region": "h-aletsch",
+"box": [
+46.31048,
+7.90604,
+46.52083,
+8.22199
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-aletsch",
+"i": 0,
+"n": "Aletsch Panoramaweg",
+"key": "Aletsch Panoramaweg",
+"ll": [
+8.04777,
+46.39619
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Trasa wzdłuż największego lodowca Alp, wpisanego na listę UNESCO. Idzie się z Bettmeralp lub Fiescheralp z widokiem na lodowiec.",
+"snap": 2,
+"szlak": true,
+"wys": 2305,
+"gora": 178,
+"kier": 0.97,
+"zasieg": 10.9,
+"las500": {
+"las": 0.02,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.97
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+55,
+"Moosfluh"
+],
+"droga": 2523,
+"txt": {
+"widok": 1
+},
+"start": [
+"Gondelbahn Bettmerhorn",
+[
+8.06446,
+46.39255
+],
+"stop"
+],
+"km": 6.2,
+"up": 317,
+"max": 2309,
+"h": 2.1,
+"znak": 0.975,
+"asfalt": 0.042,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.976,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [
+"Bettmersee",
+"Blausee",
+"Speichersee Scheenebodu"
+],
+"schr_po": [],
+"q": null,
+"zdj": 7
+},
+{
+"hub": "h-aletsch",
+"i": 1,
+"n": "Fiescheralp – Bettmeralp",
+"key": "Fiescheralp – Bettmeralp",
+"ll": [
+8.0628,
+46.39059
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Fiescheralp",
+"Bettmeralp"
+],
+"opis": "Najłatwiejsza trasa lodowcowa, bez trudnych odcinków. Zalecana na dzień, w którym chcesz zobaczyć lodowiec Aletsch bez zmęczenia.",
+"snap": 12,
+"szlak": true,
+"wys": 1955,
+"gora": -5,
+"kier": 0.39,
+"zasieg": 5.7,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": [
+256,
+"Bettmersee",
+12.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+220,
+"Bettmeralp"
+],
+"droga": 1456,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Tennisplatz",
+[
+8.06591,
+46.39241
+],
+"stop"
+],
+"km": 8.0,
+"up": 249,
+"max": 2216,
+"h": 2.2,
+"znak": 0.999,
+"asfalt": 0.229,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.01,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.93
+},
+"wody_po": [
+"Schönboden-See"
+],
+"schr_po": [],
+"q": null,
+"zdj": 25
+},
+{
+"hub": "h-aletsch",
+"i": 2,
+"n": "Aletschwald i Gletscherschlucht",
+"key": "Aletschwald i Gletscherschlucht",
+"ll": [
+8.02604,
+46.39048
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Aletschwald",
+"Gletscherschlucht Massa"
+],
+"opis": "Las sosnowy limbowych z drzewami starszymi niż 800 lat i wąwóz lodowcowy. Spokojny spacer w rezerwacie.",
+"snap": 88,
+"szlak": false,
+"wys": 1996,
+"gora": 65,
+"kier": 0.58,
+"zasieg": 3.9,
+"las500": {
+"las": 0.77,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+501,
+"Hohfluh"
+],
+"droga": 2371,
+"txt": {
+"las": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 30
+},
+{
+"hub": "h-aletsch",
+"i": 3,
+"n": "Moosfluh",
+"key": "Moosfluh",
+"ll": [
+8.04935,
+46.39623
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Punkt widokowy nad lodowcem Aletsch, dojście z Riederalp. Z góry widać, jak lodowiec się kurczy.",
+"snap": 54,
+"szlak": true,
+"wys": 2316,
+"gora": 182,
+"kier": 0.94,
+"zasieg": 10.4,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+93,
+"Moosfluh"
+],
+"droga": 2491,
+"txt": {
+"widok": 1
+},
+"start": [
+"Gondelbahn Bettmerhorn",
+[
+8.06446,
+46.39255
+],
+"stop"
+],
+"km": 5.6,
+"up": 320,
+"max": 2310,
+"h": 2.0,
+"znak": 0.974,
+"asfalt": 0.047,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.594,
+"widocz": null,
+"przep45": 0,
+"przep_max": 27,
+"las": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.97
+},
+"wody_po": [
+"Bettmersee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 12
+},
+{
+"hub": "h-aletsch",
+"i": 4,
+"n": "Märjelensee",
+"key": "Märjelensee",
+"ll": [
+8.09202,
+46.44083
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Jezioro Märjelen przy czole lodowca Aletsch. Dawniej woda z jeziora regularnie wylewała się do doliny.",
+"snap": 52,
+"szlak": true,
+"wys": 2302,
+"gora": -128,
+"kier": 0.22,
+"zasieg": 1.7,
+"las500": {
+"las": 0.0,
+"skala": 0.52,
+"lod": 0.05,
+"trawa": 0.45
+},
+"jezioro": [
+29,
+"Märjelensee",
+0.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1526,
+"Eggishorn"
+],
+"droga": 3991,
+"txt": {
+"woda": 1
+},
+"start": [
+"Tennisplatz",
+[
+8.06591,
+46.39241
+],
+"stop"
+],
+"km": 18.1,
+"up": 955,
+"max": 2571,
+"h": 5.6,
+"znak": 0.99,
+"asfalt": 0.105,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.997,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.0,
+"skala": 0.21,
+"lod": 0.01,
+"trawa": 0.76
+},
+"wody_po": [
+"?",
+"Märjelen-Stausee",
+"Märjelensee",
+"Schönboden-See"
+],
+"schr_po": [
+"Gletscherstube Märjelen"
+],
+"q": "Q677258",
+"jez": 13,
+"wysw": 2790,
+"zdj": 15
+},
+{
+"hub": "h-aletsch",
+"i": 5,
+"n": "Fiescheralp",
+"key": "Fiescheralp",
+"ll": [
+8.10199,
+46.41218
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoko położona osada z kolejką, punkt wyjścia w stronę Märjelensee i lodowca Aletsch.",
+"snap": 18,
+"szlak": true,
+"wys": 2216,
+"gora": 19,
+"kier": 0.53,
+"zasieg": 7.4,
+"las500": {
+"las": 0.05,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.92
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+132,
+"Fiescheralp"
+],
+"droga": 2203,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Tennisplatz",
+[
+8.06591,
+46.39241
+],
+"stop"
+],
+"km": 7.6,
+"up": 249,
+"max": 2216,
+"h": 2.1,
+"znak": 0.999,
+"asfalt": 0.187,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.01,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.95
+},
+"wody_po": [
+"Schönboden-See"
+],
+"schr_po": [],
+"q": null,
+"zdj": 35
+},
+{
+"hub": "h-aletsch",
+"i": 6,
+"n": "Bettmeralp",
+"key": "Bettmeralp",
+"ll": [
+8.0628,
+46.39059
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wieś bez samochodów na słonecznym tarasie nad doliną Rodanu, przy drodze do lodowca Aletsch.",
+"snap": 12,
+"szlak": true,
+"wys": 1955,
+"gora": -5,
+"kier": 0.39,
+"zasieg": 5.7,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": [
+256,
+"Bettmersee",
+12.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+220,
+"Bettmeralp"
+],
+"droga": 1456,
+"txt": {},
+"start": [
+"Alpfrieden",
+[
+8.06355,
+46.39101
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 1958,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 25
+},
+{
+"hub": "h-aletsch",
+"i": 7,
+"n": "Aletschwald",
+"key": "Aletschwald",
+"ll": [
+8.02604,
+46.39048
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Rezerwat ze starymi limbami i modrzewiami nad lodowcem Aletsch.",
+"snap": 88,
+"szlak": false,
+"wys": 1996,
+"gora": 65,
+"kier": 0.58,
+"zasieg": 3.9,
+"las500": {
+"las": 0.77,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+501,
+"Hohfluh"
+],
+"droga": 2371,
+"txt": {},
+"start": [
+"Riederalp West",
+[
+8.02605,
+46.37611
+],
+"stop"
+],
+"km": 5.2,
+"up": 247,
+"max": 2064,
+"h": 1.6,
+"znak": 0.982,
+"asfalt": 0.102,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.897,
+"widocz": null,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.39,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.51
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-aletsch",
+"i": 9,
+"n": "Eggishorn",
+"key": "Eggishorn",
+"ll": [
+8.09423,
+46.43135
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najlepszy punkt widokowy na lodowiec Aletsch.",
+"snap": 0,
+"szlak": true,
+"wys": 2885,
+"gora": 331,
+"kier": 0.97,
+"zasieg": 12.2,
+"las500": {
+"las": 0.0,
+"skala": 0.91,
+"lod": 0.09,
+"trawa": 0.09
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+478,
+"Eggishorn"
+],
+"droga": 3578,
+"txt": {
+"widok": 1
+},
+"start": [
+"Tennisplatz",
+[
+8.06591,
+46.39241
+],
+"stop"
+],
+"km": 13.5,
+"up": 944,
+"max": 2881,
+"h": 5.2,
+"znak": 0.999,
+"asfalt": 0.014,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.879,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.0,
+"skala": 0.39,
+"lod": 0.0,
+"trawa": 0.6
+},
+"wody_po": [
+"?",
+"Schönboden-See"
+],
+"schr_po": [],
+"q": "Q670237",
+"jez": 20,
+"wysw": 6848,
+"zdj": 46
+},
+{
+"hub": "h-aletsch",
+"i": 10,
+"n": "Bettmerhorn",
+"key": "Bettmerhorn",
+"ll": [
+8.0802,
+46.41435
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z widokiem na zakręt lodowca.",
+"snap": 5,
+"szlak": true,
+"wys": 2811,
+"gora": 301,
+"kier": 0.94,
+"zasieg": 12.8,
+"las500": {
+"las": 0.0,
+"skala": 0.82,
+"lod": 0.03,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+500,
+"Bettmerhorn"
+],
+"droga": 3366,
+"txt": {
+"widok": 1
+},
+"start": [
+"Gondelbahn Bettmerhorn",
+[
+8.06446,
+46.39255
+],
+"stop"
+],
+"km": 9.0,
+"up": 815,
+"max": 2805,
+"h": 4.0,
+"znak": 0.994,
+"asfalt": 0.029,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.822,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.0,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [
+"Bettmersee"
+],
+"schr_po": [],
+"q": "Q665169",
+"jez": 13,
+"wysw": 3319,
+"zdj": 4
+}
+]
+}
