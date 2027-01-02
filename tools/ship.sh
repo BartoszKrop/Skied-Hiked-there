@@ -16,5 +16,6 @@ python3 tools/smoke.py "MODE" w
 python3 tools/smoke.py "MODE" s
 git add -A
 if [ -n "$2" ]; then git commit -qm "$1" -m "$2"; else git commit -qm "$1"; fi
-git push -q origin HEAD:main
+# bot dopisuje dane do main: przy odrzuceniu dociągnij i ponów
+git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
 echo "wypchnięte: $(git log -1 --format=%h) $(grep -o 'v[0-9]*' src/js/00-boot.js | head -1)"
