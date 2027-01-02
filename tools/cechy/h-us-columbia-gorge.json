@@ -1,0 +1,164 @@
+{
+"region": "h-us-columbia-gorge",
+"box": [
+45.48411,
+-122.27297,
+45.65595,
+-121.99519
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-columbia-gorge",
+"i": 0,
+"n": "Angels Rest",
+"key": "Angels Rest",
+"ll": [
+-122.15297,
+45.56411
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na skalny klif nad rzeką Columbia, ok. 7 km w obie strony. Na szczycie jest wietrznie, a widok obejmuje cały wąwóz rzeki.",
+"snap": 77,
+"szlak": false,
+"wys": 491,
+"gora": 188,
+"kier": 0.58,
+"zasieg": 9.1,
+"las500": {
+"las": 0.92,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": [
+239,
+"Foxglove Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 687,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-122.17263,
+45.56041
+],
+"stop"
+],
+"km": 5.8,
+"up": 411,
+"max": 450,
+"h": 2.3,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.701,
+"widocz": null,
+"przep45": 65,
+"przep_max": 45,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Coopey Falls",
+"Upper Coopey Falls"
+],
+"schr_po": [],
+"q": "Q49008806",
+"jez": 1,
+"wysw": 0,
+"zdj": 5
+},
+{
+"hub": "h-us-columbia-gorge",
+"i": 1,
+"n": "Multnomah Falls",
+"key": "Multnomah Falls",
+"ll": [
+-122.11519,
+45.57595
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Najsłynniejszy wodospad Oregonu z mostkiem nad dolnym spadem.",
+"snap": 81,
+"szlak": false,
+"wys": 114,
+"gora": -110,
+"kier": 0.44,
+"zasieg": 4.1,
+"las500": {
+"las": 0.82,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+468,
+"Benson Lake",
+12.2
+],
+"wodospad": [
+0,
+"Multnomah Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 243,
+"txt": {
+"woda": 1,
+"tlum": 1
+},
+"start": [
+"Multnomah Falls Parking (Historic US-30)",
+[
+-122.11833,
+45.57768
+],
+"park"
+],
+"km": 1.0,
+"up": 33,
+"max": 48,
+"h": 0.3,
+"znak": 0.802,
+"asfalt": 0.302,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.217,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Benson Lake",
+"Lower Multnomah Falls",
+"Multnomah Falls"
+],
+"schr_po": [],
+"q": "Q37319",
+"jez": 23,
+"wysw": 77948,
+"zdj": 232
+}
+]
+}
