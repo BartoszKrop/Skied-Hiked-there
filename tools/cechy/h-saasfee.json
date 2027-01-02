@@ -1,0 +1,2384 @@
+{
+"region": "h-saasfee",
+"box": [
+45.95545,
+7.72216,
+46.28655,
+8.10477
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-zermatt",
+"i": 0,
+"n": "Five Lakes Walk",
+"key": "Five Lakes Walk (5-Seenweg)",
+"ll": [
+7.7857,
+46.0056
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "j",
+"rt": [
+"Stellisee",
+"Grindjisee",
+"Grünsee",
+"Moosjisee",
+"Leisee"
+],
+"opis": "Pięć jezior z odbiciem Matterhornu, trasa z okolic Blauherd w stronę Zermatt.",
+"snap": 30,
+"szlak": true,
+"wys": 2297,
+"gora": -83,
+"kier": 0.39,
+"zasieg": 4.2,
+"las500": {
+"las": 0.35,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": [
+22,
+"Grünsee",
+0.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+380,
+"Gant"
+],
+"droga": 6131,
+"txt": {
+"woda": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 1,
+"n": "Riffelsee i Gornergrat",
+"key": "Riffelsee i Gornergrat",
+"ll": [
+7.76222,
+45.98333
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Riffelsee",
+"Gornergrat"
+],
+"opis": "Kolejką na Gornergrat, potem spacer w dół do Riffelsee (klasyczne zdjęcie Matterhornu).",
+"snap": 76,
+"szlak": false,
+"wys": 2763,
+"gora": 80,
+"kier": 0.75,
+"zasieg": 6.8,
+"las500": {
+"las": 0.0,
+"skala": 0.78,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": [
+19,
+"Riffelsee",
+0.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1046,
+"Gifthittli"
+],
+"droga": 8928,
+"txt": {
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 7.3,
+"up": 538,
+"max": 3106,
+"h": 2.5,
+"znak": 0.936,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.663,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.05,
+"trawa": 0.11
+},
+"wody_po": [
+"Riffelsee"
+],
+"schr_po": [],
+"q": "Q672967",
+"jez": 14,
+"wysw": 32877,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 4,
+"n": "Edelweissweg",
+"key": "Edelweissweg",
+"ll": [
+7.80724,
+46.08645
+],
+"d": "łatwa",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Łagodna trasa z Riffelalp do Zermatt, cały czas z Matterhornem na wprost. Dobra na dzień po wjeździe kolejką Gornergrat.",
+"snap": 10,
+"szlak": true,
+"wys": 2371,
+"gora": -128,
+"kier": 0.33,
+"zasieg": 2.8,
+"las500": {
+"las": 0.12,
+"skala": 0.58,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+230,
+"Kinhütte"
+],
+"kolejka": [
+5718,
+"Tufternkumme"
+],
+"droga": 1853,
+"txt": {
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Randa",
+[
+7.78378,
+46.10165
+],
+"park"
+],
+"km": 7.9,
+"up": 1041,
+"max": 2366,
+"h": 4.3,
+"znak": 1.0,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.952,
+"widocz": 2,
+"przep45": 478,
+"przep_max": 50,
+"las": {
+"las": 0.51,
+"skala": 0.07,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-zermatt",
+"i": 5,
+"n": "Gornergrat – Riffelalp",
+"key": "Gornergrat – Riffelalp",
+"ll": [
+7.7509,
+46.002
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Gornergrat",
+"Riffelalp"
+],
+"opis": "Zejście z Gornergratu przez Riffelberg do Riffelalp. Matterhorn odbija się po drodze w jeziorze Riffelsee.",
+"snap": 1,
+"szlak": true,
+"wys": 2221,
+"gora": 76,
+"kier": 0.58,
+"zasieg": 5.9,
+"las500": {
+"las": 0.63,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+923,
+"Riffelberg"
+],
+"droga": 7130,
+"txt": {
+"woda": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 8.7,
+"up": 531,
+"max": 3106,
+"h": 2.8,
+"znak": 0.936,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.463,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.0,
+"skala": 0.64,
+"lod": 0.03,
+"trawa": 0.36
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q17100110",
+"jez": 5,
+"wysw": 765,
+"zdj": 30
+},
+{
+"hub": "h-zermatt",
+"i": 6,
+"n": "Charles Kuonen Suspension Bridge",
+"key": "Charles Kuonen Suspension Bridge",
+"ll": [
+7.8032,
+46.1
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Most wiszący o długości 494 m nad doliną Mattertal, jeden z najdłuższych na świecie. Wymaga odcinka Europawegu, więc dzień jest dłuższy niż sam spacer po mostku.",
+"snap": 197,
+"szlak": false,
+"wys": 2064,
+"gora": -149,
+"kier": 0.33,
+"zasieg": 2.9,
+"las500": {
+"las": 0.51,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7118,
+"Längfluh Sessel"
+],
+"droga": 1336,
+"txt": {
+"rodzina": 1,
+"trudne": 1
+},
+"start": [
+"Randa",
+[
+7.78378,
+46.10165
+],
+"park"
+],
+"km": 5.7,
+"up": 655,
+"max": 2100,
+"h": 2.9,
+"znak": 1.0,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.934,
+"widocz": null,
+"przep45": 74,
+"przep_max": 43,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q34048755",
+"jez": 16,
+"wysw": 11920,
+"zdj": 24
+},
+{
+"hub": "h-zermatt",
+"i": 7,
+"n": "Europahütte",
+"key": "Europahütte",
+"ll": [
+7.8041,
+46.1027
+],
+"d": "trudna",
+"t": "2 dni",
+"ct": "g",
+"rt": null,
+"opis": "Dwudniowy Europaweg z Gruben lub Zermatt, jedna z najsłynniejszych tras Valais. Prowadzi wysoko po zboczu doliny, z widokami na cztery tysięczniki i z narażeniem na osuwiska, więc sprawdź otwarcie szlaku.",
+"snap": 10,
+"szlak": true,
+"wys": 2072,
+"gora": -134,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 0.43,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+357,
+"Europahütte"
+],
+"kolejka": [
+7099,
+"Längfluh Sessel"
+],
+"droga": 1377,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"Randa",
+[
+7.78378,
+46.10165
+],
+"park"
+],
+"km": 5.1,
+"up": 632,
+"max": 2072,
+"h": 2.7,
+"znak": 1.0,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q677583",
+"jez": 7,
+"wysw": 1531,
+"zdj": 18
+},
+{
+"hub": "h-zermatt",
+"i": 8,
+"n": "Sunnegga – Blauherd – Findeln",
+"key": "Sunnegga – Blauherd – Findeln",
+"ll": [
+7.7617,
+46.007
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Sunnegga",
+"Blauherd",
+"Findeln"
+],
+"opis": "Łatwy spacer po stokach nad Zermatt z widokiem na Matterhorn. Po drodze mijasz stare drewniane domy w Findeln.",
+"snap": 173,
+"szlak": false,
+"wys": 2113,
+"gora": -53,
+"kier": 0.53,
+"zasieg": 4.6,
+"las500": {
+"las": 0.86,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+681,
+"Eja"
+],
+"droga": 6389,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 5.2,
+"up": 427,
+"max": 2570,
+"h": 1.9,
+"znak": 0.926,
+"asfalt": 0.016,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.917,
+"widocz": 4,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.58
+},
+"wody_po": [
+"Leisee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 9,
+"n": "Gornergrat – Riffelberg – Zermatt (zejście)",
+"key": "Gornergrat – Riffelberg – Zermatt (zejście)",
+"ll": [
+7.78472,
+45.98333
+],
+"d": "łatwa",
+"t": "2.5–3.5 h",
+"ct": "g",
+"rt": [
+"Gornergrat",
+"Riffelberg"
+],
+"opis": "Wjazd kolejką zębatą na Gornergrat (3089 m), potem zejście do Zermatt. Cały czas widać Matterhorn i lodowce Monte Rosa.",
+"snap": 5,
+"szlak": true,
+"wys": 3106,
+"gora": 258,
+"kier": 0.97,
+"zasieg": 10.1,
+"las500": {
+"las": 0.0,
+"skala": 0.83,
+"lod": 0.2,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+803,
+"Gifthittli"
+],
+"droga": 8518,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 6.7,
+"up": 531,
+"max": 3106,
+"h": 2.4,
+"znak": 0.916,
+"asfalt": 0.036,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.3,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.0,
+"skala": 0.91,
+"lod": 0.05,
+"trawa": 0.09
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q666796",
+"jez": 24,
+"wysw": 36434,
+"zdj": 287
+},
+{
+"hub": "h-zermatt",
+"i": 10,
+"n": "Rothorn – Fluhalp",
+"key": "Rothorn – Fluhalp",
+"ll": [
+7.8109,
+46.0127
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Rothorn",
+"Fluhalp"
+],
+"opis": "Spacer z Blauherd przez Stellisee, jeziorko znane z odbicia Matterhornu, do Fluhalp. Najlepsze rano przy bezwietrznej pogodzie.",
+"snap": 20,
+"szlak": true,
+"wys": 2605,
+"gora": -28,
+"kier": 0.42,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.95,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+493,
+"?",
+9.9
+],
+"wodospad": null,
+"schronisko": [
+5,
+"Fluhalp"
+],
+"kolejka": [
+1342,
+"Rothorn"
+],
+"droga": 5023,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 11,
+"n": "Gandegg – Trockener Steg",
+"key": "Gandegg – Trockener Steg",
+"ll": [
+7.72565,
+45.96414
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Gandegghütte",
+"Trockener Steg"
+],
+"opis": "Wysokogórska trasa pod lodowcem Theodul, przy górnej stacji kolejki Matterhorn Glacier Paradise. Wysokość powyżej 3000 m, więc łatwo o zadyszkę i śnieg latem.",
+"snap": 20,
+"szlak": true,
+"wys": 3008,
+"gora": 93,
+"kier": 0.75,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.43,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+5,
+"Gandegghütte"
+],
+"kolejka": [
+793,
+"Trockener Steg"
+],
+"droga": 11721,
+"txt": {
+"kolej": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 12,
+"n": "Europaweg (Grächen – Zermatt)",
+"key": "Europaweg (Grächen – Zermatt)",
+"ll": [
+7.78119,
+46.04132
+],
+"d": "trudna",
+"t": "2 dni",
+"ct": "g",
+"rt": [
+"Europahütte",
+"Charles Kuonen Suspension Bridge"
+],
+"opis": "Wysokogórska trasa nad doliną z widokami na lodowce Matterhornu i Weisshornu.",
+"snap": 19,
+"szlak": true,
+"wys": 2333,
+"gora": 91,
+"kier": 0.64,
+"zasieg": 6.2,
+"las500": {
+"las": 0.28,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.51
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+843,
+"Tufternkumme"
+],
+"droga": 2353,
+"txt": {
+"widok": 1
+},
+"start": [
+"Randa",
+[
+7.78378,
+46.10165
+],
+"park"
+],
+"km": 6.4,
+"up": 727,
+"max": 2102,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.013,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.971,
+"widocz": 2,
+"przep45": 71,
+"przep_max": 44,
+"las": {
+"las": 0.74,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 14,
+"n": "Stellisee",
+"key": "Stellisee",
+"ll": [
+7.80038,
+46.01344
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Jezioro pod Blauherd, słynne z odbicia Matterhornu w tafli wody. Najpiękniej o poranku przy bezwietrznej pogodzie.",
+"snap": 33,
+"szlak": true,
+"wys": 2514,
+"gora": -76,
+"kier": 0.47,
+"zasieg": 4.2,
+"las500": {
+"las": 0.02,
+"skala": 0.6,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": [
+26,
+"Stellisee",
+2.3
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+855,
+"Rothorn"
+],
+"droga": 5010,
+"txt": {
+"woda": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 5.6,
+"up": 271,
+"max": 2537,
+"h": 1.8,
+"znak": 0.985,
+"asfalt": 0.015,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.85,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.0,
+"skala": 0.21,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [
+"Leisee",
+"Stellisee"
+],
+"schr_po": [],
+"q": "Q1626806",
+"jez": 5,
+"wysw": 2672,
+"zdj": 67
+},
+{
+"hub": "h-zermatt",
+"i": 15,
+"n": "Grindjisee",
+"key": "Grindjisee",
+"ll": [
+7.79158,
+46.01147
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Niewielkie jezioro otoczone modrzewiami, jeden z przystanków szlaku pięciu jezior, z widokiem na Matterhorn.",
+"snap": 43,
+"szlak": true,
+"wys": 2336,
+"gora": -101,
+"kier": 0.31,
+"zasieg": 3.5,
+"las500": {
+"las": 0.34,
+"skala": 0.22,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": [
+9,
+"Grindjisee",
+1.1
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+405,
+"Gant"
+],
+"droga": 5375,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 4.5,
+"up": 203,
+"max": 2351,
+"h": 1.3,
+"znak": 0.981,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.755,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.07,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.76
+},
+"wody_po": [
+"Grindjisee",
+"Leisee"
+],
+"schr_po": [],
+"q": "Q109659674",
+"jez": 1,
+"wysw": 264,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 16,
+"n": "Grünsee",
+"key": "Grünsee",
+"ll": [
+7.78566,
+46.00559
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Górskie jezioro o zielonkawej wodzie w pobliżu Findeln, spokojniejsze niż Stellisee.",
+"snap": 29,
+"szlak": true,
+"wys": 2297,
+"gora": -83,
+"kier": 0.39,
+"zasieg": 4.2,
+"las500": {
+"las": 0.35,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": [
+21,
+"Grünsee",
+0.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+383,
+"Gant"
+],
+"droga": 6133,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"Riffelalp",
+[
+7.75427,
+46.00477
+],
+"stop"
+],
+"km": 5.6,
+"up": 151,
+"max": 2300,
+"h": 1.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.347,
+"widocz": null,
+"przep45": 0,
+"przep_max": 42,
+"las": {
+"las": 0.65,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [
+"Grünsee"
+],
+"schr_po": [
+"Grünsee Mountain Lodge"
+],
+"q": "Q607178",
+"jez": 5,
+"wysw": 948,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 18,
+"n": "Leisee",
+"key": "Leisee",
+"ll": [
+7.77268,
+46.01497
+],
+"d": "średnia",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Jezioro przy Sunnegga z plażą i atrakcjami dla dzieci, łatwo dostępne kolejką.",
+"snap": 27,
+"szlak": true,
+"wys": 2234,
+"gora": 14,
+"kier": 0.5,
+"zasieg": 4.2,
+"las500": {
+"las": 0.06,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": [
+11,
+"Leisee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+251,
+"Sunnegga"
+],
+"droga": 5338,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 1.1,
+"up": 29,
+"max": 2274,
+"h": 0.3,
+"znak": 0.922,
+"asfalt": 0.078,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.46,
+"lod": 0.0,
+"trawa": 0.46
+},
+"wody_po": [
+"Leisee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 36
+},
+{
+"hub": "h-zermatt",
+"i": 19,
+"n": "Riffelsee",
+"key": "Riffelsee",
+"ll": [
+7.76205,
+45.98336
+],
+"d": "łatwa",
+"t": null,
+"ct": "j",
+"rt": null,
+"opis": "Małe jezioro pod Gornergratem, w którym przy spokojnej pogodzie odbija się Matterhorn.",
+"snap": 67,
+"szlak": false,
+"wys": 2762,
+"gora": 81,
+"kier": 0.75,
+"zasieg": 6.8,
+"las500": {
+"las": 0.0,
+"skala": 0.75,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+21,
+"Riffelsee",
+0.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1058,
+"Gifthittli"
+],
+"droga": 8928,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 3.1,
+"up": 192,
+"max": 2767,
+"h": 1.1,
+"znak": 0.986,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.963,
+"widocz": null,
+"przep45": 0,
+"przep_max": 14,
+"las": {
+"las": 0.0,
+"skala": 0.7,
+"lod": 0.0,
+"trawa": 0.3
+},
+"wody_po": [
+"Riffelsee"
+],
+"schr_po": [],
+"q": "Q672967",
+"jez": 14,
+"wysw": 32877,
+"zdj": 69
+},
+{
+"hub": "h-zermatt",
+"i": 20,
+"n": "Gornergrat",
+"key": "Gornergrat",
+"ll": [
+7.78499,
+45.98334
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet na ok. 3100 m z panoramą Monte Rosy, lodowca Gorner i Matterhornu. Wjazd koleją zębatą z Zermatt.",
+"snap": 6,
+"szlak": true,
+"wys": 3108,
+"gora": 258,
+"kier": 0.97,
+"zasieg": 9.8,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.15,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+822,
+"Gifthittli"
+],
+"droga": 8512,
+"txt": {
+"widok": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 6.7,
+"up": 531,
+"max": 3107,
+"h": 2.8,
+"znak": 0.916,
+"asfalt": 0.036,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.3,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.0,
+"skala": 0.89,
+"lod": 0.05,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q666796",
+"jez": 24,
+"wysw": 36434,
+"zdj": 284
+},
+{
+"hub": "h-zermatt",
+"i": 21,
+"n": "Riffelalp",
+"key": "Riffelalp",
+"ll": [
+7.75053,
+46.00167
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przystanek kolei Gornergrat na skraju lasu, z kaplicą i widokiem na Matterhorn.",
+"snap": 17,
+"szlak": true,
+"wys": 2220,
+"gora": 72,
+"kier": 0.58,
+"zasieg": 5.9,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+899,
+"Riffelberg"
+],
+"droga": 7173,
+"txt": {
+"widok": 1,
+"las": 1
+},
+"start": [
+"Riffelalp - Resort",
+[
+7.75087,
+46.00193
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 2223,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 0.33,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 26
+},
+{
+"hub": "h-zermatt",
+"i": 22,
+"n": "Sunnegga",
+"key": "Sunnegga",
+"ll": [
+7.76976,
+46.01717
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Taras widokowy nad Zermatt, dostępny kolejką podziemną, z klasycznym widokiem na Matterhorn.",
+"snap": 41,
+"szlak": true,
+"wys": 2265,
+"gora": 101,
+"kier": 0.78,
+"zasieg": 6.5,
+"las500": {
+"las": 0.32,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.58
+},
+"jezioro": [
+242,
+"Leisee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+26,
+"Sunnegga"
+],
+"droga": 5165,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 2274,
+"h": 0.0,
+"znak": 0.397,
+"asfalt": 0.603,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.5,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1771753",
+"jez": 5,
+"wysw": 936,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 23,
+"n": "Blauherd",
+"key": "Blauherd",
+"ll": [
+7.78736,
+46.01685
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górna stacja nad Sunneggą i częsty początek szlaku pięciu jezior.",
+"snap": 9,
+"szlak": true,
+"wys": 2574,
+"gora": 65,
+"kier": 0.69,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.42,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+79,
+"Blauherd"
+],
+"droga": 4919,
+"txt": {
+"woda": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 3.6,
+"up": 292,
+"max": 2571,
+"h": 1.5,
+"znak": 0.976,
+"asfalt": 0.024,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.43,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"Leisee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 44
+},
+{
+"hub": "h-zermatt",
+"i": 24,
+"n": "Findeln",
+"key": "Findeln",
+"ll": [
+7.76743,
+46.01338
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Osada tradycyjnych drewnianych domów i spichlerzy z górskimi restauracjami i widokiem na Matterhorn.",
+"snap": 24,
+"szlak": true,
+"wys": 2147,
+"gora": 6,
+"kier": 0.5,
+"zasieg": 4.6,
+"las500": {
+"las": 0.22,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": [
+380,
+"Leisee",
+1.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+341,
+"Sunegga"
+],
+"droga": 5619,
+"txt": {
+"widok": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 2.2,
+"up": 132,
+"max": 2274,
+"h": 0.7,
+"znak": 0.962,
+"asfalt": 0.038,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.0,
+"skala": 0.3,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [
+"Leisee"
+],
+"schr_po": [],
+"q": "Q1416780",
+"jez": 3,
+"wysw": 1934,
+"zdj": 0
+},
+{
+"hub": "h-zermatt",
+"i": 25,
+"n": "Riffelberg",
+"key": "Riffelberg",
+"ll": [
+7.75508,
+45.99294
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja i płaskowyż nad Zermatt, z otwartym widokiem na Matterhorn i zejściami do Riffelsee.",
+"snap": 14,
+"szlak": true,
+"wys": 2567,
+"gora": 38,
+"kier": 0.75,
+"zasieg": 7.5,
+"las500": {
+"las": 0.03,
+"skala": 0.28,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+52,
+"Riffelberg-Express"
+],
+"droga": 8016,
+"txt": {
+"widok": 1
+},
+"start": [
+"Riffelberg",
+[
+7.75508,
+45.99294
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 2569,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 13,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q17100114",
+"jez": 4,
+"wysw": 992,
+"zdj": 44
+},
+{
+"hub": "h-zermatt",
+"i": 27,
+"n": "Fluhalp",
+"key": "Fluhalp",
+"ll": [
+7.81093,
+46.01273
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górska restauracja w dolinie pod lodowcem Findel, popularny postój przy wycieczkach od Blauherd.",
+"snap": 19,
+"szlak": true,
+"wys": 2605,
+"gora": -29,
+"kier": 0.42,
+"zasieg": 4.7,
+"las500": {
+"las": 0.0,
+"skala": 0.95,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+494,
+"?",
+9.9
+],
+"wodospad": null,
+"schronisko": [
+2,
+"Fluhalp"
+],
+"kolejka": [
+1341,
+"Rothorn"
+],
+"droga": 5019,
+"txt": {
+"tlum": 1
+},
+"start": [
+"Sunnegga Paradise",
+[
+7.77006,
+46.01729
+],
+"stop"
+],
+"km": 7.4,
+"up": 333,
+"max": 2608,
+"h": 2.3,
+"znak": 0.989,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.969,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.0,
+"skala": 0.44,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [
+"Leisee",
+"Stellisee"
+],
+"schr_po": [
+"Fluhalp"
+],
+"q": null,
+"zdj": 54
+},
+{
+"hub": "h-zermatt",
+"i": 28,
+"n": "Gandegghütte",
+"key": "Gandegghütte",
+"ll": [
+7.72565,
+45.96414
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko na ok. 3000 m pod przełęczą Theodul, z widokiem na lodowce i Matterhorn.",
+"snap": 20,
+"szlak": true,
+"wys": 3008,
+"gora": 93,
+"kier": 0.75,
+"zasieg": 7.9,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.43,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+5,
+"Gandegghütte"
+],
+"kolejka": [
+793,
+"Trockener Steg"
+],
+"droga": 11721,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"brak": "dojście",
+"q": "Q1493357",
+"jez": 4,
+"wysw": 1627,
+"zdj": 21
+},
+{
+"hub": "h-zermatt",
+"i": 29,
+"n": "Trockener Steg",
+"key": "Trockener Steg",
+"ll": [
+7.72225,
+45.9714
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska stacja kolejki w stronę Matterhorn Glacier Paradise, w surowym polodowcowym terenie.",
+"snap": 38,
+"szlak": true,
+"wys": 2908,
+"gora": 53,
+"kier": 0.89,
+"zasieg": 8.3,
+"las500": {
+"las": 0.0,
+"skala": 0.95,
+"lod": 0.2,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+30,
+"Trockener Steg"
+],
+"droga": 11065,
+"txt": {
+"kolej": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-saasfee",
+"i": 0,
+"n": "Europaweg",
+"key": "Grächen – Saas-Fee (Europaweg lite)",
+"ll": [
+7.92471,
+46.10734
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [],
+"opis": "Odcinek Europawegu z widokami na cztery tysięczniki. Trasa jest wymagająca, ale mniej niż pełna wersja.",
+"snap": 40,
+"szlak": true,
+"wys": 1801,
+"gora": -109,
+"kier": 0.61,
+"zasieg": 3.8,
+"las500": {
+"las": 0.48,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.18
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+302,
+"Alpin Express I"
+],
+"droga": 707,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"Saas-Fee, Dorfplatz",
+[
+7.92524,
+46.10736
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 1796,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 61
+},
+{
+"hub": "h-saasfee",
+"i": 1,
+"n": "Hannigalp – Grächen",
+"key": "Hannigalp – Grächen",
+"ll": [
+7.84216,
+46.19602
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": [
+"Hannigalp"
+],
+"opis": "Krótka pętla koło Grächen, dobra dla rodzin. Widać Weisshorn i Dom.",
+"snap": 32,
+"szlak": true,
+"wys": 1633,
+"gora": -46,
+"kier": 0.56,
+"zasieg": 4.4,
+"las500": {
+"las": 0.42,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": [
+198,
+"Greechersee",
+1.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+87,
+"Grächen"
+],
+"droga": 113,
+"txt": {
+"widok": 1,
+"rodzina": 1,
+"petla": 1
+},
+"start": [
+"Parkplatz Hannig",
+[
+7.84173,
+46.1964
+],
+"park"
+],
+"km": 6.0,
+"up": 495,
+"max": 2122,
+"h": 2.2,
+"znak": 0.993,
+"asfalt": 0.118,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.62,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [
+"Greechersee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 14
+},
+{
+"hub": "h-saasfee",
+"i": 2,
+"n": "Mittelallalin – Plattjen",
+"key": "Mittelallalin – Plattjen",
+"ll": [
+7.94379,
+46.09026
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Mittelallalin",
+"Plattjen"
+],
+"opis": "Trasa pod lodowcem Fee z panoramą Mischabel. Początek to Mittelallalin, najwyżej położona stacja obrotowej restauracji.",
+"snap": 23,
+"szlak": true,
+"wys": 2566,
+"gora": 216,
+"kier": 0.72,
+"zasieg": 5.2,
+"las500": {
+"las": 0.03,
+"skala": 0.69,
+"lod": 0.03,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+70,
+"Plattjen"
+],
+"droga": 989,
+"txt": {
+"widok": 1
+},
+"start": [
+"Mittelallalin",
+[
+7.90511,
+46.0576
+],
+"stop"
+],
+"km": 9.2,
+"up": 338,
+"max": 3428,
+"h": 2.6,
+"znak": 1.0,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 428,
+"przep_max": 50,
+"las": {
+"las": 0.29,
+"skala": 0.37,
+"lod": 0.14,
+"trawa": 0.33
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1539339",
+"jez": 5,
+"wysw": 438,
+"zdj": 0
+},
+{
+"hub": "h-saasfee",
+"i": 3,
+"n": "Almagelleralp",
+"key": "Almagelleralp",
+"ll": [
+7.98477,
+46.10113
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Trasa do schroniska u stóp Weissmies, przez dolinę Almagellertal. Dla lubiących ciszę i dużo marszu.",
+"snap": 13,
+"szlak": true,
+"wys": 2201,
+"gora": -228,
+"kier": 0.25,
+"zasieg": 2.4,
+"las500": {
+"las": 0.17,
+"skala": 0.4,
+"lod": 0.03,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Almagelleralp"
+],
+"kolejka": [
+1816,
+"?"
+],
+"droga": 1785,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+7.96513,
+46.09212
+],
+"park"
+],
+"km": 5.0,
+"up": 313,
+"max": 2200,
+"h": 1.8,
+"znak": 1.0,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 36,
+"przep_max": 44,
+"las": {
+"las": 0.55,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.42
+},
+"wody_po": [],
+"schr_po": [
+"Almagelleralp"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-saasfee",
+"i": 6,
+"n": "Hannigalp",
+"key": "Hannigalp",
+"ll": [
+7.86793,
+46.20655
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Polana z jeziorkiem nad Grächen, dostępna kolejką i lubiana przez rodziny.",
+"snap": 5,
+"szlak": true,
+"wys": 2122,
+"gora": 133,
+"kier": 0.64,
+"zasieg": 7.3,
+"las500": {
+"las": 0.6,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+22,
+"?"
+],
+"droga": 963,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Parkplatz Hannig",
+[
+7.84173,
+46.1964
+],
+"park"
+],
+"km": 6.0,
+"up": 495,
+"max": 2122,
+"h": 2.5,
+"znak": 0.993,
+"asfalt": 0.118,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.6,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"Greechersee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-saasfee",
+"i": 7,
+"n": "Mittelallalin",
+"key": "Mittelallalin",
+"ll": [
+7.90488,
+46.05755
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska stacja (ok. 3500 m) z obrotową restauracją i lodową grotą, wjazd kolejką i koleją podziemną.",
+"snap": 31,
+"szlak": false,
+"wys": 3424,
+"gora": 130,
+"kier": 0.58,
+"zasieg": 6.1,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.91,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1455,
+"Alpin Express II"
+],
+"droga": 3926,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Mittelallalin",
+[
+7.90511,
+46.0576
+],
+"stop"
+],
+"km": 0.0,
+"up": 0,
+"max": 3428,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 12,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 1.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q691993",
+"jez": 13,
+"wysw": 5480,
+"zdj": 0
+},
+{
+"hub": "h-saasfee",
+"i": 8,
+"n": "Plattjen",
+"key": "Plattjen",
+"ll": [
+7.94379,
+46.09026
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja nad Saas-Fee z widokiem na lodowce i otaczające czterotysięczniki.",
+"snap": 23,
+"szlak": true,
+"wys": 2566,
+"gora": 216,
+"kier": 0.72,
+"zasieg": 5.2,
+"las500": {
+"las": 0.03,
+"skala": 0.69,
+"lod": 0.03,
+"trawa": 0.28
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+70,
+"Plattjen"
+],
+"droga": 989,
+"txt": {
+"widok": 1
+},
+"start": [
+"Saas-Fee, Gletscherbrücke",
+[
+7.92517,
+46.10441
+],
+"stop"
+],
+"km": 9.2,
+"up": 784,
+"max": 2569,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.054,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.38,
+"skala": 0.17,
+"lod": 0.0,
+"trawa": 0.43
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1539339",
+"jez": 5,
+"wysw": 438,
+"zdj": 0
+},
+{
+"hub": "h-saasfee",
+"i": 9,
+"n": "Längfluh",
+"key": "Längfluh",
+"ll": [
+7.89556,
+46.08421
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna wyspa między lodowcami nad Saas-Fee.",
+"snap": 12,
+"szlak": true,
+"wys": 2838,
+"gora": 75,
+"kier": 0.36,
+"zasieg": 5.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.78,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+40,
+"Längfluh"
+],
+"droga": 4071,
+"txt": {},
+"start": [
+"Saas-Fee, Gletscherbrücke",
+[
+7.92517,
+46.10441
+],
+"stop"
+],
+"km": 11.0,
+"up": 1052,
+"max": 2838,
+"h": 5.1,
+"znak": 0.985,
+"asfalt": 0.045,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.945,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.27,
+"skala": 0.34,
+"lod": 0.09,
+"trawa": 0.35
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 15
+},
+{
+"hub": "h-saasfee",
+"i": 10,
+"n": "Mattmarksee",
+"key": "Mattmarksee",
+"ll": [
+7.95999,
+46.03545
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Zbiornik w dolinie Saas z płaską ścieżką dookoła.",
+"snap": 371,
+"szlak": false,
+"wys": 2158,
+"gora": -115,
+"kier": 0.33,
+"zasieg": 3.2,
+"las500": {
+"las": 0.02,
+"skala": 0.31,
+"lod": 0.17,
+"trawa": 0.15
+},
+"jezioro": [
+264,
+"Stausee Mattmark",
+310.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4495,
+"Passo Moro"
+],
+"droga": 1427,
+"txt": {
+"petla": 1
+},
+"start": [
+"Mattmark",
+[
+7.95476,
+46.04816
+],
+"stop"
+],
+"km": 5.0,
+"up": 171,
+"max": 2214,
+"h": 1.4,
+"znak": 0.997,
+"asfalt": 0.027,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.02,
+"skala": 0.63,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [
+"Stausee Mattmark"
+],
+"schr_po": [],
+"q": "Q680976",
+"jez": 11,
+"wysw": 22590,
+"zdj": 3
+}
+]
+}
