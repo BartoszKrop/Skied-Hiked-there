@@ -1,0 +1,78 @@
+{
+"region": "h-ch-bad-ragaz",
+"box": [
+46.89197,
+9.368020000000001,
+47.05197,
+9.60802
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-bad-ragaz",
+"i": 0,
+"n": "Taminaschlucht",
+"key": "Taminaschlucht",
+"ll": [
+9.48802,
+46.97197
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz rzeki Tamina z pomostami pod ścianami skalnymi, do dawnych łaźni w Bad Pfäfers przy źródle termalnym. Wstęp jest płatny, a zimą wąwóz zwykle jest zamknięty.",
+"snap": 71,
+"szlak": false,
+"wys": 833,
+"gora": -153,
+"kier": 0.28,
+"zasieg": 2.7,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1056,
+"?"
+],
+"droga": 182,
+"txt": {},
+"start": [
+"Ragol",
+[
+9.49056,
+46.96979
+],
+"stop"
+],
+"km": 1.5,
+"up": 110,
+"max": 933,
+"h": 0.5,
+"znak": 0.992,
+"asfalt": 0.108,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.635,
+"widocz": null,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.52
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 42
+}
+]
+}
