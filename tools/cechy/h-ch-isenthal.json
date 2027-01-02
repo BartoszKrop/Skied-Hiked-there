@@ -1,0 +1,1687 @@
+{
+"region": "h-ch-isenthal",
+"box": [
+46.76806,
+8.38254,
+46.96018,
+8.64842
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-melchsee",
+"i": 7,
+"n": "Trübsee",
+"key": "Trübsee",
+"ll": [
+8.39086,
+46.79373
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro pod Titlisem, dostępne kolejką z Engelbergu, z łatwą trasą dookoła.",
+"snap": 177,
+"szlak": false,
+"wys": 1755,
+"gora": 3,
+"kier": 0.39,
+"zasieg": 3.3,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": [
+142,
+"Trüebsee",
+59.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+379,
+"Talstation Sessellift Trübsee-Jochpass"
+],
+"droga": 2537,
+"txt": {
+"woda": 1,
+"kolej": 1,
+"petla": 1
+},
+"start": [
+"Gerschnialp",
+[
+8.39247,
+46.81266
+],
+"stop"
+],
+"km": 10.2,
+"up": 672,
+"max": 1778,
+"h": 3.6,
+"znak": 0.825,
+"asfalt": 0.334,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 700,
+"przep_max": 50,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [
+"Trüebsee"
+],
+"schr_po": [],
+"q": "Q670173",
+"jez": 9,
+"wysw": 8486,
+"zdj": 23
+},
+{
+"hub": "h-melchsee",
+"i": 16,
+"n": "Jochpass",
+"key": "Jochpass",
+"ll": [
+8.38409,
+46.7775
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz ok. 2207 m między Engstlensee a Trübsee, przejście w stronę Engelbergu.",
+"snap": 19,
+"szlak": true,
+"wys": 2177,
+"gora": -22,
+"kier": 0.22,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.03,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+97,
+"Talstation Sessellift Jochstock-Xpress"
+],
+"droga": 4403,
+"txt": {},
+"start": [
+"Gerschnialp",
+[
+8.39247,
+46.81266
+],
+"stop"
+],
+"km": 14.2,
+"up": 1115,
+"max": 2202,
+"h": 5.5,
+"znak": 0.873,
+"asfalt": 0.172,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 507,
+"przep_max": 49,
+"las": {
+"las": 0.26,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [
+"Trüebsee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 23
+},
+{
+"hub": "h-engelberg",
+"i": 0,
+"n": "Titlis Cliff Walk",
+"key": "Titlis Cliff Walk",
+"ll": [
+8.42616,
+46.77038
+],
+"d": "łatwa",
+"t": "wjazd",
+"ct": "g",
+"rt": null,
+"opis": "Wiszący most na wysokości 3041 m, jeden z najwyższych w Europie. Wjazd kolejką z Engelbergu, a spacer jest krótki.",
+"snap": 32,
+"szlak": false,
+"wys": 2934,
+"gora": 268,
+"kier": 0.47,
+"zasieg": 6.8,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.46,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+55,
+"Bergstation Sessellift Ice Flyer"
+],
+"droga": 3871,
+"txt": {
+"rodzina": 1,
+"kolej": 1
+},
+"brak": "dojście",
+"q": "Q7810147",
+"jez": 3,
+"wysw": 3254,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 1,
+"n": "Trübsee – Jochpass",
+"key": "Trübsee – Jochpass",
+"ll": [
+8.38858,
+46.77862
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Trübsee",
+"Jochpass"
+],
+"opis": "Trasa z Engelbergu przez jezioro Trübsee na Jochpass. Wzdłuż drogi stoją owce i krowy.",
+"snap": 85,
+"szlak": false,
+"wys": 2210,
+"gora": 23,
+"kier": 0.33,
+"zasieg": 3.7,
+"las500": {
+"las": 0.0,
+"skala": 0.18,
+"lod": 0.02,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+140,
+"Bergstation Sessellift Trüebsee-Jochpass"
+],
+"droga": 4210,
+"txt": {
+"woda": 1
+},
+"start": [
+"Gerschnialp",
+[
+8.39247,
+46.81266
+],
+"stop"
+],
+"km": 15.0,
+"up": 1106,
+"max": 2202,
+"h": 5.2,
+"znak": 0.88,
+"asfalt": 0.205,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 1044,
+"przep_max": 49,
+"las": {
+"las": 0.26,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.68
+},
+"wody_po": [
+"Trüebsee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 2,
+"n": "Brunnistöckli – Hahnen",
+"key": "Brunnistöckli – Hahnen",
+"ll": [
+8.45561,
+46.82389
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": [
+"Brunnistöckli",
+"Hahnen"
+],
+"opis": "Wędrówka nad doliną Engelberg, z widokiem na lodowiec Titlis. Dla tych, którzy lubią grzbiety i mało ludzi.",
+"snap": null,
+"szlak": false,
+"wys": 2445,
+"gora": 355,
+"kier": 0.86,
+"zasieg": 6.4,
+"las500": {
+"las": 0.02,
+"skala": 0.29,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1332,
+"Bergstation Zieblen"
+],
+"droga": 1922,
+"txt": {
+"widok": 1
+},
+"q": "Q16659",
+"jez": 12,
+"wysw": 1334,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 3,
+"n": "Fürenalp – Fürenwand",
+"key": "Fürenalp – Fürenwand",
+"ll": [
+8.46304,
+46.80121
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Fürenalp",
+"Fürenwand"
+],
+"opis": "Spacer ze stacji kolejki Fürenalp do wodospadu Fürenwand, z widokiem na dolinę Engelberg. Dobre na rodzinny dzień.",
+"snap": 283,
+"szlak": false,
+"wys": 1629,
+"gora": 93,
+"kier": 0.5,
+"zasieg": 3.6,
+"las500": {
+"las": 0.34,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": [
+193,
+"Fürenbachfall"
+],
+"schronisko": null,
+"kolejka": [
+235,
+"Vorder Füren"
+],
+"droga": 1023,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Wasserfall",
+[
+8.4452,
+46.80578
+],
+"stop"
+],
+"km": 8.0,
+"up": 771,
+"max": 1833,
+"h": 3.1,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.997,
+"widocz": 2,
+"przep45": 224,
+"przep_max": 46,
+"las": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"wody_po": [
+"Plattenbruchfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 5,
+"n": "Engelberg – Jochpass – Engstlenalp",
+"key": "Engelberg – Jochpass – Engstlenalp",
+"ll": [
+8.38858,
+46.77862
+],
+"d": "średnia",
+"t": "ok. 5 h",
+"ct": "g",
+"rt": [
+"Jochpass",
+"Engstlenalp"
+],
+"opis": "Przejście ok. 13 km w jedną stronę przez Jochpass nad Engstlensee. Wraca się komunikacją.",
+"snap": 85,
+"szlak": false,
+"wys": 2210,
+"gora": 23,
+"kier": 0.33,
+"zasieg": 3.7,
+"las500": {
+"las": 0.0,
+"skala": 0.18,
+"lod": 0.02,
+"trawa": 0.82
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+140,
+"Bergstation Sessellift Trüebsee-Jochpass"
+],
+"droga": 4210,
+"txt": {},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 13
+},
+{
+"hub": "h-engelberg",
+"i": 6,
+"n": "Surenenpass",
+"key": "Surenenpass",
+"ll": [
+8.54569,
+46.83647
+],
+"d": "trudna",
+"t": "ok. 8 h",
+"ct": "g",
+"rt": null,
+"opis": "Długa przeprawa (ok. 24 km) przez przełęcz Surenen do kantonu Uri. Latem, od czerwca do października.",
+"snap": 0,
+"szlak": true,
+"wys": 2265,
+"gora": -43,
+"kier": 0.42,
+"zasieg": 5.5,
+"las500": {
+"las": 0.0,
+"skala": 0.35,
+"lod": 0.02,
+"trawa": 0.65
+},
+"jezioro": [
+559,
+"Blackensee",
+0.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4432,
+"Waldnacht"
+],
+"droga": 6055,
+"txt": {},
+"start": [
+"?",
+[
+8.44911,
+46.80178
+],
+"park"
+],
+"km": 21.5,
+"up": 1180,
+"max": 2264,
+"h": 7.4,
+"znak": 0.99,
+"asfalt": 0.083,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.92,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.13,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.86
+},
+"wody_po": [
+"Stäuberfall I",
+"Stäuberfall II"
+],
+"schr_po": [],
+"q": "Q2368438",
+"jez": 5,
+"wysw": 2737,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 7,
+"n": "Stanserhorn – Engelberg (grań)",
+"key": "Stanserhorn – Engelberg (grań)",
+"ll": [
+8.4044,
+46.82235
+],
+"d": "trudna",
+"t": "ok. 9–10 h",
+"ct": "g",
+"rt": [
+"Stanserhorn"
+],
+"opis": "Bardzo długa wycieczka graniowa (ok. 26 km) z Stanserhorn do Engelbergu. Tylko dla dobrze przygotowanych.",
+"snap": 118,
+"szlak": false,
+"wys": 1020,
+"gora": -112,
+"kier": 0.58,
+"zasieg": 3.4,
+"las500": {
+"las": 0.38,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+414,
+"?"
+],
+"droga": 17,
+"txt": {
+"gran": 1
+},
+"brak": "punkty trasy",
+"q": "Q5377491",
+"jez": 4,
+"wysw": 660,
+"zdj": 184
+},
+{
+"hub": "h-engelberg",
+"i": 8,
+"n": "Trübsee",
+"key": "Trübsee",
+"ll": [
+8.39086,
+46.79373
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro u stóp Titlisa z kolejką, łatwą ścieżką dookoła i wypożyczalnią łódek.",
+"snap": 177,
+"szlak": false,
+"wys": 1755,
+"gora": 3,
+"kier": 0.39,
+"zasieg": 3.3,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": [
+142,
+"Trüebsee",
+59.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+379,
+"Talstation Sessellift Trübsee-Jochpass"
+],
+"droga": 2537,
+"txt": {
+"woda": 1,
+"kolej": 1,
+"petla": 1
+},
+"start": [
+"Gerschnialp",
+[
+8.39247,
+46.81266
+],
+"stop"
+],
+"km": 10.2,
+"up": 672,
+"max": 1778,
+"h": 3.6,
+"znak": 0.825,
+"asfalt": 0.334,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 700,
+"przep_max": 50,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [
+"Trüebsee"
+],
+"schr_po": [],
+"q": "Q670173",
+"jez": 9,
+"wysw": 8486,
+"zdj": 23
+},
+{
+"hub": "h-engelberg",
+"i": 9,
+"n": "Jochpass",
+"key": "Jochpass",
+"ll": [
+8.38409,
+46.7775
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz między Engelbergiem a Melchtalem i Haslital, z widokiem na Titlis.",
+"snap": 19,
+"szlak": true,
+"wys": 2177,
+"gora": -22,
+"kier": 0.22,
+"zasieg": 2.2,
+"las500": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.03,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+97,
+"Talstation Sessellift Jochstock-Xpress"
+],
+"droga": 4403,
+"txt": {
+"widok": 1
+},
+"start": [
+"Gerschnialp",
+[
+8.39247,
+46.81266
+],
+"stop"
+],
+"km": 14.2,
+"up": 1115,
+"max": 2202,
+"h": 5.5,
+"znak": 0.873,
+"asfalt": 0.172,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 507,
+"przep_max": 49,
+"las": {
+"las": 0.26,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [
+"Trüebsee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 10,
+"n": "Brunnistöckli",
+"key": "Brunnistöckli",
+"ll": [
+8.41389,
+46.84175
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy szczyt nad Engelbergiem, dostępny z pomocą kolejki, naprzeciw Titlisa.",
+"snap": 223,
+"szlak": false,
+"wys": 1974,
+"gora": 124,
+"kier": 0.61,
+"zasieg": 5.6,
+"las500": {
+"las": 0.09,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.86
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+265,
+"Brunnihütte SAC"
+],
+"kolejka": [
+198,
+"Bergstation Sessellift Ristis-Brunnihütte"
+],
+"droga": 1703,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Fellenrüti",
+[
+8.39699,
+46.82707
+],
+"stop"
+],
+"km": 7.5,
+"up": 686,
+"max": 1851,
+"h": 3.3,
+"znak": 0.883,
+"asfalt": 0.235,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.758,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.19,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.81
+},
+"wody_po": [],
+"schr_po": [
+"Brunnihütte SAC"
+],
+"q": null,
+"zdj": 31
+},
+{
+"hub": "h-engelberg",
+"i": 11,
+"n": "Hahnen",
+"key": "Hahnen",
+"ll": [
+8.45561,
+46.82389
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalisty szczyt nad doliną Engelbergu, z widokiem na Titlis i otaczające granie.",
+"snap": null,
+"szlak": false,
+"wys": 2445,
+"gora": 355,
+"kier": 0.86,
+"zasieg": 6.4,
+"las500": {
+"las": 0.02,
+"skala": 0.29,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1332,
+"Bergstation Zieblen"
+],
+"droga": 1922,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"q": "Q16659",
+"jez": 12,
+"wysw": 1334,
+"zdj": 0
+},
+{
+"hub": "h-engelberg",
+"i": 12,
+"n": "Fürenalp",
+"key": "Fürenalp",
+"ll": [
+8.46843,
+46.80134
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Zielona hala na tarasie nad doliną, z gospodami i małą kolejką linową.",
+"snap": 9,
+"szlak": true,
+"wys": 1825,
+"gora": 165,
+"kier": 0.61,
+"zasieg": 4.1,
+"las500": {
+"las": 0.22,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+18,
+"Bergstation Fürenalp"
+],
+"droga": 1433,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Wasserfall",
+[
+8.4452,
+46.80578
+],
+"stop"
+],
+"km": 8.0,
+"up": 770,
+"max": 1833,
+"h": 3.7,
+"znak": 1.0,
+"asfalt": 0.006,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.997,
+"widocz": 2,
+"przep45": 112,
+"przep_max": 46,
+"las": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"wody_po": [
+"Plattenbruchfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 26
+},
+{
+"hub": "h-engelberg",
+"i": 13,
+"n": "Fürenwand",
+"key": "Fürenwand",
+"ll": [
+8.46304,
+46.80121
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalna ściana przy Fürenalp, z drogą ubezpieczoną i widokiem na dolinę Engelbergu.",
+"snap": 283,
+"szlak": false,
+"wys": 1629,
+"gora": 93,
+"kier": 0.5,
+"zasieg": 3.6,
+"las500": {
+"las": 0.34,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": null,
+"wodospad": [
+193,
+"Fürenbachfall"
+],
+"schronisko": null,
+"kolejka": [
+235,
+"Vorder Füren"
+],
+"droga": 1023,
+"txt": {
+"widok": 1,
+"lanc": 1
+},
+"start": [
+"Wasserfall",
+[
+8.4452,
+46.80578
+],
+"stop"
+],
+"km": 6.8,
+"up": 741,
+"max": 1800,
+"h": 3.4,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 123,
+"przep_max": 47,
+"las": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"wody_po": [
+"Plattenbruchfall"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 0,
+"n": "Klewenalp – Stockhütte",
+"key": "Klewenalp – Stockhütte",
+"ll": [
+8.50495,
+46.94566
+],
+"d": "łatwa",
+"t": "ok. 2 h",
+"ct": "g",
+"rt": [
+"Klewenalp",
+"Stockhütte"
+],
+"opis": "Spokojna grzbietowa ścieżka nad jeziorem do górnej stacji Stockhütte.",
+"snap": 12,
+"szlak": true,
+"wys": 1279,
+"gora": 115,
+"kier": 0.64,
+"zasieg": 6.4,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+57,
+"Stockhütte"
+],
+"droga": 867,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 14.2,
+"up": 772,
+"max": 1645,
+"h": 4.4,
+"znak": 0.976,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.942,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 2,
+"n": "Weg der Schweiz",
+"key": "Weg der Schweiz (Seelisberg – Flüelen)",
+"ll": [
+8.62656,
+46.9542
+],
+"d": "łatwa",
+"t": "ok. 2:25 h",
+"ct": "g",
+"rt": [],
+"opis": "Ok. 10 km po brzegu Urnersee, wzdłuż stanowisk kantonów. Wygodna, ale głównie spacerowa.",
+"snap": 5,
+"szlak": true,
+"wys": 674,
+"gora": -69,
+"kier": 0.42,
+"zasieg": 4.1,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": [
+472,
+"Vierwaldstättersee",
+56366.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1061,
+"Bergstation Fron"
+],
+"droga": 43,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Binzenegg",
+[
+8.62824,
+46.95282
+],
+"stop"
+],
+"km": 0.6,
+"up": 37,
+"max": 684,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.543,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 3,
+"n": "Klewenalp",
+"key": "Klewenalp",
+"ll": [
+8.47416,
+46.93911
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Słoneczny taras z kolejką z Beckenried i widokiem na Jezioro Czterech Kantonów.",
+"snap": 49,
+"szlak": true,
+"wys": 1572,
+"gora": 141,
+"kier": 0.33,
+"zasieg": 3.5,
+"las500": {
+"las": 0.51,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+59,
+"?"
+],
+"droga": 2624,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 12.0,
+"up": 610,
+"max": 1589,
+"h": 3.9,
+"znak": 1.0,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.27,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.73
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 20
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 4,
+"n": "Stockhütte",
+"key": "Stockhütte",
+"ll": [
+8.50495,
+46.94566
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja i hale nad Emmetten, przy szlaku w stronę Klewenalp.",
+"snap": 12,
+"szlak": true,
+"wys": 1279,
+"gora": 115,
+"kier": 0.64,
+"zasieg": 6.4,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+57,
+"Stockhütte"
+],
+"droga": 867,
+"txt": {},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 7.8,
+"up": 439,
+"max": 1362,
+"h": 2.5,
+"znak": 0.911,
+"asfalt": 0.061,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.85,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-ch-isenthal",
+"i": 0,
+"n": "Biwaldalp (pętla)",
+"key": "Biwaldalp (pętla)",
+"ll": [
+8.52842,
+46.88018
+],
+"d": "średnia",
+"t": "ok. 3:20 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 9 km przez Biwaldalp, z widokami na masyw Uri Rotstock.",
+"snap": 6,
+"szlak": false,
+"wys": 1684,
+"gora": 17,
+"kier": 0.42,
+"zasieg": 2.4,
+"las500": {
+"las": 0.25,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+31,
+"Biwaldalp"
+],
+"droga": 2111,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+8.52182,
+46.89943
+],
+"park"
+],
+"km": 6.8,
+"up": 683,
+"max": 1683,
+"h": 3.2,
+"znak": 0.0,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-ch-isenthal",
+"i": 1,
+"n": "Uri Rotstock",
+"key": "Uri Rotstock",
+"ll": [
+8.50254,
+46.84806
+],
+"d": "trudna",
+"t": "ok. 4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście ok. 9 km na szczyt Uri Rotstock (2928 m). Wymaga dobrej kondycji i doświadczenia.",
+"snap": 5,
+"szlak": false,
+"wys": 2731,
+"gora": 144,
+"kier": 0.44,
+"zasieg": 5.6,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.77,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2648,
+"Schöntal"
+],
+"droga": 5589,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.42046,
+46.88385
+],
+"park"
+],
+"km": 25.7,
+"up": 1947,
+"max": 2736,
+"h": 10.2,
+"znak": 0.915,
+"asfalt": 0.018,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.707,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.24,
+"skala": 0.22,
+"lod": 0.09,
+"trawa": 0.54
+},
+"wody_po": [],
+"schr_po": [
+"Chrüzhütte",
+"Haghütte"
+],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 1,
+"n": "Haldigrat – Brisen",
+"key": "Haldigrat – Brisen",
+"ll": [
+8.45831,
+46.89878
+],
+"d": "trudna",
+"t": "ok. 7 h",
+"ct": "g",
+"rt": [
+"Haldigrat",
+"Brisen"
+],
+"opis": "Długa grań (ok. 14 km) od stacji Haldigrat na Brisen. Tylko przy dobrej pogodzie.",
+"snap": 0,
+"szlak": true,
+"wys": 2339,
+"gora": 294,
+"kier": 0.97,
+"zasieg": 13.0,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.06,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1375,
+"Bergstation Luftseilbahn Spis-Sinsgäu"
+],
+"droga": 2775,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+8.41771,
+46.88761
+],
+"park"
+],
+"km": 16.2,
+"up": 1480,
+"max": 2339,
+"h": 6.1,
+"znak": 0.949,
+"asfalt": 0.077,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.875,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Haldigrat",
+"Haghütte"
+],
+"q": "Q16615",
+"jez": 12,
+"wysw": 2820,
+"zdj": 11
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 2,
+"n": "Buochserhorn (pętla)",
+"key": "Buochserhorn (pętla)",
+"ll": [
+8.4286,
+46.94554
+],
+"d": "trudna",
+"t": "szac. 3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Stroma pętla ok. 7 km na Buochserhorn. Czas jest szacunkowy.",
+"snap": 1,
+"szlak": true,
+"wys": 1773,
+"gora": 355,
+"kier": 1.0,
+"zasieg": 14.0,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+952,
+"Guberen"
+],
+"droga": 2346,
+"txt": {
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"Büren Kirchenplatz",
+[
+8.39714,
+46.94015
+],
+"stop"
+],
+"km": 13.2,
+"up": 1279,
+"max": 1773,
+"h": 6.1,
+"znak": 1.0,
+"asfalt": 0.126,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.821,
+"widocz": 5,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.64
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1010079",
+"jez": 10,
+"wysw": 2021,
+"zdj": 12
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 4,
+"n": "Haldigrat",
+"key": "Haldigrat",
+"ll": [
+8.44441,
+46.90093
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalisty grzbiet ze schroniskiem w rejonie Brisen, z widokiem na środkową Szwajcarię.",
+"snap": 1,
+"szlak": true,
+"wys": 1982,
+"gora": 161,
+"kier": 0.78,
+"zasieg": 10.2,
+"las500": {
+"las": 0.08,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+382,
+"Bergstation Sessellift Alpboden-Haldigrat"
+],
+"droga": 1886,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+8.41771,
+46.88761
+],
+"park"
+],
+"km": 14.8,
+"up": 1150,
+"max": 1982,
+"h": 6.0,
+"znak": 0.894,
+"asfalt": 0.138,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.954,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.28,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Haldigrat"
+],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 5,
+"n": "Brisen",
+"key": "Brisen",
+"ll": [
+8.45831,
+46.89878
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z wybitnych szczytów Nidwalden, z rozległym widokiem i stromymi zboczami.",
+"snap": 0,
+"szlak": true,
+"wys": 2339,
+"gora": 294,
+"kier": 0.97,
+"zasieg": 13.0,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.06,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1375,
+"Bergstation Luftseilbahn Spis-Sinsgäu"
+],
+"droga": 2775,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.42046,
+46.88385
+],
+"park"
+],
+"km": 14.9,
+"up": 1441,
+"max": 2339,
+"h": 6.9,
+"znak": 0.994,
+"asfalt": 0.031,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.774,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [],
+"schr_po": [
+"Haghütte"
+],
+"q": "Q16615",
+"jez": 12,
+"wysw": 2820,
+"zdj": 11
+}
+]
+}
