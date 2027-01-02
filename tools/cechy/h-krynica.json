@@ -1,0 +1,86 @@
+{
+"region": "h-krynica",
+"box": [
+49.33805,
+20.77551,
+49.49805,
+21.015510000000003
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-krynica",
+"i": 0,
+"n": "Jaworzyna Krynicka (1114 m)",
+"key": "Jaworzyna Krynicka (1114 m)",
+"ll": [
+20.89551,
+49.41805
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy punkt Beskidu Sądeckiego z widokiem na całą okolicę, można wjechać kolejką.",
+"snap": 11,
+"szlak": true,
+"wys": 1114,
+"gora": 127,
+"kier": 0.83,
+"zasieg": 14.4,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+371,
+"Schronisko PTTK Jaworzyna Krynicka"
+],
+"kolejka": [
+36,
+"Jaworzyna Krynicka"
+],
+"droga": 2148,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"Czarny Potok - Akademia Rolnicza",
+[
+20.93069,
+49.4108
+],
+"stop"
+],
+"km": 7.4,
+"up": 483,
+"max": 1101,
+"h": 2.8,
+"znak": 0.997,
+"asfalt": 0.009,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.696,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.13
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3163203",
+"jez": 5,
+"wysw": 11197,
+"zdj": 89
+}
+]
+}
