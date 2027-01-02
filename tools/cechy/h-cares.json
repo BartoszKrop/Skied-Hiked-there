@@ -1,0 +1,153 @@
+{
+"region": "h-cares",
+"box": [
+43.17655,
+-5.10615,
+43.34992,
+-4.71409
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-cares",
+"i": 0,
+"n": "Ruta del Cares",
+"key": "Ruta del Cares",
+"ll": [
+-4.83409,
+43.25655
+],
+"d": "średnia",
+"t": "6–7 h",
+"ct": "k",
+"rt": null,
+"opis": "Szlak wąwozem Cares wykutym w skale; ok. 3–4 h w jedną stronę.",
+"snap": 3,
+"szlak": true,
+"wys": 288,
+"gora": -227,
+"kier": 0.14,
+"zasieg": 1.7,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": [
+438,
+"?",
+6.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 103,
+"txt": {},
+"start": [
+"?",
+[
+-4.83347,
+43.25658
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 292,
+"h": 0.0,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 18,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 27
+},
+{
+"hub": "h-cares",
+"i": 1,
+"n": "Lagos de Covadonga",
+"key": "Lagos de Covadonga",
+"ll": [
+-4.98615,
+43.26992
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "k",
+"rt": null,
+"opis": "Spacer wokół jezior Enol i Ercina w Parku Narodowym Picos de Europa.",
+"snap": 126,
+"szlak": false,
+"wys": 1141,
+"gora": 15,
+"kier": 0.36,
+"zasieg": 4.4,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": [
+277,
+"Lago Enol",
+20.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 236,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-4.98251,
+43.27187
+],
+"park"
+],
+"km": 1.1,
+"up": 73,
+"max": 1154,
+"h": 0.4,
+"znak": 0.881,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [
+"Lago de la Ercina"
+],
+"schr_po": [],
+"q": "Q2477016",
+"jez": 11,
+"wysw": 16097,
+"zdj": 48
+}
+]
+}
