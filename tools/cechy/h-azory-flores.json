@@ -1,0 +1,50 @@
+{
+"region": "h-azory-flores",
+"box": [
+39.61961,
+-31.22843,
+39.77961,
+-30.988429999999997
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-azory-flores",
+"i": 1,
+"n": "Caldeirão Corvo",
+"key": "Caldeirão Corvo",
+"ll": [
+-31.10843,
+39.69961
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla przez najmniejszą wyspę Azorów do kaldery z jeziorami.",
+"snap": null,
+"szlak": false,
+"wys": 678,
+"gora": 147,
+"kier": 0.78,
+"zasieg": 15.4,
+"las500": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 861,
+"txt": {
+"woda": 1,
+"petla": 1
+},
+"q": null,
+"zdj": 0
+}
+]
+}
