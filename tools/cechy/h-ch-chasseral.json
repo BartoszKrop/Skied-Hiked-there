@@ -1,0 +1,151 @@
+{
+"region": "h-ch-chasseral",
+"box": [
+47.05299,
+6.91279,
+47.220909999999996,
+7.1793000000000005
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-chasseral",
+"i": 0,
+"n": "Chasseral",
+"key": "Chasseral",
+"ll": [
+7.0593,
+47.13299
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Grzbiet z łąkami i szeroką panoramą.",
+"snap": 5,
+"szlak": true,
+"wys": 1585,
+"gora": 110,
+"kier": 0.83,
+"zasieg": 14.6,
+"las500": {
+"las": 0.06,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4244,
+"?"
+],
+"droga": 1100,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+7.04644,
+47.12752
+],
+"park"
+],
+"km": 2.5,
+"up": 36,
+"max": 1584,
+"h": 0.6,
+"znak": 0.93,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q15229",
+"jez": 14,
+"wysw": 20918,
+"zdj": 5
+},
+{
+"hub": "h-ch-chasseral",
+"i": 1,
+"n": "Combe Grède",
+"key": "Combe Grède",
+"ll": [
+7.03279,
+47.14091
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stromy wąwóz z drabinkami prowadzący na grzbiet.",
+"snap": 30,
+"szlak": true,
+"wys": 1013,
+"gora": -163,
+"kier": 0.08,
+"zasieg": 0.9,
+"las500": {
+"las": 0.94,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3018,
+"?"
+],
+"droga": 928,
+"txt": {
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"Villeret Collège",
+[
+7.01776,
+47.15732
+],
+"stop"
+],
+"km": 5.0,
+"up": 279,
+"max": 1008,
+"h": 1.7,
+"znak": 0.938,
+"asfalt": 0.305,
+"ubz_m": 27,
+"sac": 3,
+"sac_znane": 0.993,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.61,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 4
+}
+]
+}
