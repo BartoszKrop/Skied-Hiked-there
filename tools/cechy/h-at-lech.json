@@ -1,0 +1,740 @@
+{
+"region": "h-at-lech",
+"box": [
+47.08721,
+9.8651,
+47.335119999999996,
+10.46393
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-oberstdorf",
+"i": 0,
+"n": "Heilbronner Weg",
+"key": "Heilbronner Weg",
+"ll": [
+10.2803,
+47.28458
+],
+"d": "trudna",
+"t": "10–12 h",
+"ct": "g",
+"rt": null,
+"opis": "Klasyczna wysokogórska pętla z ubezpieczeniami; w dobrej pogodzie i z wyposażeniem.",
+"snap": 2,
+"szlak": true,
+"wys": 2583,
+"gora": 255,
+"kier": 0.86,
+"zasieg": 14.0,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.12,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4617,
+"Gföllberglift"
+],
+"droga": 3944,
+"txt": {
+"lanc": 1,
+"petla": 1
+},
+"start": [
+"Birgsau Alpe Eschbach",
+[
+10.26748,
+47.33031
+],
+"stop"
+],
+"km": 18.1,
+"up": 1675,
+"max": 2591,
+"h": 8.1,
+"znak": 0.284,
+"asfalt": 0.064,
+"ubz_m": 181,
+"sac": 4,
+"sac_znane": 0.995,
+"widocz": 2,
+"przep45": 1125,
+"przep_max": 61,
+"las": {
+"las": 0.19,
+"skala": 0.28,
+"lod": 0.06,
+"trawa": 0.52
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Waltenbergerhaus"
+],
+"q": "Q131126404",
+"jez": 0,
+"wysw": 0,
+"zdj": 13
+},
+{
+"hub": "h-oberstdorf",
+"i": 3,
+"n": "Mädelegabel",
+"key": "Mädelegabel",
+"ll": [
+10.29568,
+47.29992
+],
+"d": "trudna",
+"t": "8–10 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórski szczyt (2645 m) w Alpach Algawskich, z odcinkami ubezpieczonymi łańcuchami i drabinkami. Wymaga doświadczenia i dobrej pogody.",
+"snap": 245,
+"szlak": false,
+"wys": 2636,
+"gora": 388,
+"kier": 0.97,
+"zasieg": 16.2,
+"las500": {
+"las": 0.0,
+"skala": 0.94,
+"lod": 0.14,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4951,
+"Gföllberglift"
+],
+"droga": 5320,
+"txt": {
+"lanc": 1,
+"trudne": 1
+},
+"start": [
+"Birgsau Alpe Eschbach",
+[
+10.26748,
+47.33031
+],
+"stop"
+],
+"km": 17.2,
+"up": 1620,
+"max": 2514,
+"h": 7.6,
+"znak": 0.278,
+"asfalt": 0.067,
+"ubz_m": 215,
+"sac": 4,
+"sac_znane": 0.995,
+"widocz": 2,
+"przep45": 390,
+"przep_max": 52,
+"las": {
+"las": 0.22,
+"skala": 0.2,
+"lod": 0.05,
+"trawa": 0.57
+},
+"wody_po": [
+"?"
+],
+"schr_po": [
+"Waltenbergerhaus"
+],
+"q": "Q186077",
+"jez": 19,
+"wysw": 9913,
+"zdj": 13
+},
+{
+"hub": "h-at-lech",
+"i": 0,
+"n": "Formarinsee",
+"key": "Formarinsee",
+"ll": [
+9.99132,
+47.16721
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "j",
+"rt": null,
+"opis": "Spacer do alpejskiego jeziora w dolinie Lechtal z widokiem na Rote Wand.",
+"snap": 248,
+"szlak": false,
+"wys": 1790,
+"gora": -155,
+"kier": 0.0,
+"zasieg": 0.9,
+"las500": {
+"las": 0.05,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.65
+},
+"jezioro": [
+126,
+"Formarinsee",
+21.1
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5070,
+"Schilift Paluda"
+],
+"droga": 676,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Zugertal Formarinsee",
+[
+9.9993,
+47.17128
+],
+"stop"
+],
+"km": 1.4,
+"up": 25,
+"max": 1884,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.087,
+"ubz_m": 47,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 41,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.96
+},
+"wody_po": [
+"Formarinsee"
+],
+"schr_po": [],
+"q": "Q701705",
+"jez": 12,
+"wysw": 9682,
+"zdj": 8
+},
+{
+"hub": "h-at-lech",
+"i": 1,
+"n": "Lechweg (etap)",
+"key": "Lechweg (etap)",
+"ll": [
+10.34393,
+47.25512
+],
+"d": "średnia",
+"t": "6 h",
+"ct": "g",
+"rt": null,
+"opis": "Etap długiego szlaku wzdłuż rzeki Lech, z kilkoma schroniskami. Rzeka ma kolor turkusowy.",
+"snap": 82,
+"szlak": false,
+"wys": 1086,
+"gora": -162,
+"kier": 0.42,
+"zasieg": 3.5,
+"las500": {
+"las": 0.54,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"jezioro": null,
+"wodospad": [
+191,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+676,
+"Gföllberglift"
+],
+"droga": 82,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+10.34464,
+47.25919
+],
+"park"
+],
+"km": 0.9,
+"up": 8,
+"max": 1097,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 3
+},
+{
+"hub": "h-at-lech",
+"i": 2,
+"n": "Rote Wand (2704 m)",
+"key": "Rote Wand (2704 m)",
+"ll": [
+9.9851,
+47.18634
+],
+"d": "trudna",
+"t": "7–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórski szczyt w Lechquellengebirge, zwykle z okolic Formarinsee. Wymaga kondycji.",
+"snap": 2,
+"szlak": false,
+"wys": 2704,
+"gora": 411,
+"kier": 1.0,
+"zasieg": 16.0,
+"las500": {
+"las": 0.02,
+"skala": 0.77,
+"lod": 0.14,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5557,
+"?"
+],
+"droga": 1879,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Zugertal Formarinsee",
+[
+9.9993,
+47.17128
+],
+"stop"
+],
+"km": 10.9,
+"up": 1118,
+"max": 2699,
+"h": 4.8,
+"znak": 0.014,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 0.789,
+"widocz": 4,
+"przep45": 697,
+"przep_max": 53,
+"las": {
+"las": 0.0,
+"skala": 0.26,
+"lod": 0.01,
+"trawa": 0.73
+},
+"wody_po": [
+"Formarinsee"
+],
+"schr_po": [],
+"q": "Q688481",
+"jez": 11,
+"wysw": 13382,
+"zdj": 12
+},
+{
+"hub": "h-at-lech",
+"i": 3,
+"n": "Arlberg Trail",
+"key": "Arlberg Trail (3 dni)",
+"ll": [
+10.12867,
+47.21718
+],
+"d": "średnia",
+"t": "3 dni",
+"ct": "g",
+"rt": null,
+"opis": "Trzydniowa wielka pętla łącząca Lech, Zürs, Stuben, St. Christoph i St. Anton; sezon od lipca do września.",
+"snap": 60,
+"szlak": false,
+"wys": 1786,
+"gora": 12,
+"kier": 0.58,
+"zasieg": 3.1,
+"las500": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+78,
+"Kriegerhornbahn"
+],
+"droga": 486,
+"txt": {
+"petla": 1
+},
+"start": [
+"Oberlech Schlössle",
+[
+10.14027,
+47.22265
+],
+"stop"
+],
+"km": 2.6,
+"up": 107,
+"max": 1802,
+"h": 0.8,
+"znak": 1.0,
+"asfalt": 0.221,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.363,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.04,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.94
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 8
+},
+{
+"hub": "h-at-lech",
+"i": 4,
+"n": "Körbersee",
+"key": "Körbersee",
+"ll": [
+10.10899,
+47.25261
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro między Warth a Schröcken, łatwy spacer.",
+"snap": 92,
+"szlak": false,
+"wys": 1655,
+"gora": -13,
+"kier": 0.22,
+"zasieg": 1.7,
+"las500": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"jezioro": [
+60,
+"Körbersee",
+4.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+235,
+"Talstation Skischaukel Falken"
+],
+"droga": 843,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Parkplatz Kälbelesee",
+[
+10.12375,
+47.26691
+],
+"park"
+],
+"km": 4.8,
+"up": 166,
+"max": 1746,
+"h": 1.3,
+"znak": 0.998,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.991,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.01,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.98
+},
+"wody_po": [
+"Kalbelesee",
+"Körbersee"
+],
+"schr_po": [],
+"q": "Q877073",
+"jez": 8,
+"wysw": 7217,
+"zdj": 21
+},
+{
+"hub": "h-at-bregenzerwald",
+"i": 0,
+"n": "Kanisfluh (grań nad Mellau)",
+"key": "Kanisfluh (grań nad Mellau)",
+"ll": [
+9.92543,
+47.33135
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Długi skalny grzbiet nad Mellau i Au, znak rozpoznawczy doliny; z góry widać cały Bregenzerwald.",
+"snap": 7,
+"szlak": false,
+"wys": 1978,
+"gora": 376,
+"kier": 0.75,
+"zasieg": 9.9,
+"las500": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2819,
+"Hohe Wacht"
+],
+"droga": 2748,
+"txt": {
+"widok": 1
+},
+"start": [
+"Au Öberle",
+[
+9.94569,
+47.30745
+],
+"stop"
+],
+"km": 12.3,
+"up": 914,
+"max": 1976,
+"h": 4.9,
+"znak": 0.0,
+"asfalt": 0.603,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 19
+},
+{
+"hub": "h-at-lechtal",
+"i": 0,
+"n": "Hermann-von-Barth-Hütte",
+"key": "Hermann-von-Barth-Hütte",
+"ll": [
+10.3987,
+47.30927
+],
+"d": "średnia",
+"t": "ok. 4 h",
+"ct": "g",
+"rt": null,
+"opis": "Ok. 6,3 km i 1060 m w górę z Elbigenalp do schroniska na 2131 m, najwyżej położonego w regionie.",
+"snap": 10,
+"szlak": true,
+"wys": 2128,
+"gora": 61,
+"kier": 0.39,
+"zasieg": 5.2,
+"las500": {
+"las": 0.06,
+"skala": 0.2,
+"lod": 0.0,
+"trawa": 0.72
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+2,
+"Hermann-von-Barth-Hütte"
+],
+"kolejka": [
+3008,
+"Sonnenlift"
+],
+"droga": 3130,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+10.43065,
+47.28944
+],
+"park"
+],
+"km": 13.2,
+"up": 1051,
+"max": 2127,
+"h": 5.5,
+"znak": 0.998,
+"asfalt": 0.043,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 42,
+"przep_max": 42,
+"las": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.39
+},
+"wody_po": [],
+"schr_po": [
+"Hermann-von-Barth-Hütte"
+],
+"q": "Q1390049",
+"jez": 2,
+"wysw": 1941,
+"zdj": 0
+},
+{
+"hub": "h-at-kleinwalsertal",
+"i": 2,
+"n": "Großer Widderstein (2533 m)",
+"key": "Großer Widderstein (2533 m)",
+"ll": [
+10.12932,
+47.28477
+],
+"d": "trudna",
+"t": "ok. 6 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Kleinwalsertal, wejście z doliny Bärgunttal.",
+"snap": 0,
+"szlak": false,
+"wys": 2533,
+"gora": 481,
+"kier": 1.0,
+"zasieg": 15.0,
+"las500": {
+"las": 0.0,
+"skala": 0.48,
+"lod": 0.02,
+"trawa": 0.52
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1523,
+"Talstation Materialseilbahn Stierlochalpe"
+],
+"droga": 1550,
+"txt": {},
+"start": [
+"Parkplatz Hotel Adler",
+[
+10.13473,
+47.27051
+],
+"park"
+],
+"km": 5.3,
+"up": 859,
+"max": 2529,
+"h": 3.4,
+"znak": 0.503,
+"asfalt": 0.036,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 296,
+"przep_max": 59,
+"las": {
+"las": 0.0,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q458391",
+"jez": 11,
+"wysw": 8241,
+"zdj": 19
+}
+]
+}

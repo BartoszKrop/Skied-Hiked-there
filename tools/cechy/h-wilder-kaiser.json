@@ -1,0 +1,596 @@
+{
+"region": "h-wilder-kaiser",
+"box": [
+47.31886,
+11.95498,
+47.656749999999995,
+12.431059999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-wilder-kaiser",
+"i": 0,
+"n": "Stripsenjoch",
+"key": "Stripsenjoch",
+"ll": [
+12.31006,
+47.57675
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na przełęcz wśród skalnych ścian Kaisergebirge. Schronisko Stripsenjochhaus na górze.",
+"snap": 12,
+"szlak": true,
+"wys": 1575,
+"gora": 60,
+"kier": 0.36,
+"zasieg": 5.7,
+"las500": {
+"las": 0.71,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+49,
+"Stripsenjochhaus"
+],
+"kolejka": [
+2442,
+"?"
+],
+"droga": 1519,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+12.3291,
+47.57953
+],
+"park"
+],
+"km": 5.6,
+"up": 580,
+"max": 1575,
+"h": 2.7,
+"znak": 0.988,
+"asfalt": 0.012,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.989,
+"widocz": null,
+"przep45": 0,
+"przep_max": 43,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"wody_po": [],
+"schr_po": [
+"Stripsenjochhaus",
+"Wildangerhütte"
+],
+"q": "Q2356425",
+"jez": 4,
+"wysw": 2156,
+"zdj": 5
+},
+{
+"hub": "h-wilder-kaiser",
+"i": 1,
+"n": "Adlerweg",
+"key": "Adlerweg (całość)",
+"ll": [
+12.07498,
+47.39886
+],
+"d": "trudna",
+"t": "3–4 tygodnie",
+"ct": "g",
+"rt": null,
+"opis": "Szlak Orła przez cały Tyrol, 24 etapy, dobrze oznaczony i z noclegami w schroniskach.",
+"snap": 8,
+"szlak": false,
+"wys": 1647,
+"gora": 162,
+"kier": 0.78,
+"zasieg": 10.2,
+"las500": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.26
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3012,
+"Schatzbergbahn - Talstation"
+],
+"droga": 1523,
+"txt": {
+"schron": 1
+},
+"start": [
+"Wanderparkplatz Horler Stiege",
+[
+12.06967,
+47.41349
+],
+"park"
+],
+"km": 3.7,
+"up": 183,
+"max": 1661,
+"h": 1.2,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.72,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-wilder-kaiser",
+"i": 2,
+"n": "Hintersteiner See",
+"key": "Hintersteiner See",
+"ll": [
+12.21439,
+47.54103
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Turkusowe jezioro u stóp Wilder Kaiser.",
+"snap": 235,
+"szlak": false,
+"wys": 882,
+"gora": -75,
+"kier": 0.11,
+"zasieg": 1.6,
+"las500": {
+"las": 0.29,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+215,
+"Hintersteiner See",
+97.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2755,
+"?"
+],
+"droga": 316,
+"txt": {
+"woda": 1
+},
+"start": [
+"Jausenstation Maier",
+[
+12.19753,
+47.5407
+],
+"stop"
+],
+"km": 3.2,
+"up": 43,
+"max": 924,
+"h": 0.8,
+"znak": 1.0,
+"asfalt": 0.092,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.787,
+"widocz": null,
+"przep45": 0,
+"przep_max": 20,
+"las": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [
+"Hintersteiner See"
+],
+"schr_po": [],
+"q": "Q1619830",
+"jez": 6,
+"wysw": 21006,
+"zdj": 17
+},
+{
+"hub": "h-wilder-kaiser",
+"i": 3,
+"n": "Gruttenhütte",
+"key": "Gruttenhütte",
+"ll": [
+12.31106,
+47.55357
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoko położone schronisko pod skalnymi ścianami.",
+"snap": 8,
+"szlak": true,
+"wys": 1620,
+"gora": 59,
+"kier": 0.33,
+"zasieg": 6.3,
+"las500": {
+"las": 0.38,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+6,
+"Gruttenhütte"
+],
+"kolejka": [
+1387,
+"?"
+],
+"droga": 1382,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+12.31862,
+47.54104
+],
+"park"
+],
+"km": 5.3,
+"up": 535,
+"max": 1620,
+"h": 2.5,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 71,
+"przep_max": 45,
+"las": {
+"las": 0.7,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.28
+},
+"wody_po": [],
+"schr_po": [
+"Gruttenhütte"
+],
+"q": "Q1551137",
+"jez": 2,
+"wysw": 2241,
+"zdj": 12
+},
+{
+"hub": "h-at-kitzbuhel",
+"i": 0,
+"n": "Kitzbüheler Horn",
+"key": "Kitzbüheler Horn",
+"ll": [
+12.42979,
+47.47612
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście z widokami na Wysokie Taury i Wilder Kaiser. Na szczycie stoi nadajnik.",
+"snap": 30,
+"szlak": true,
+"wys": 1991,
+"gora": 365,
+"kier": 1.0,
+"zasieg": 16.4,
+"las500": {
+"las": 0.28,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+85,
+"Brunelle"
+],
+"droga": 932,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+12.42965,
+47.46671
+],
+"park"
+],
+"km": 3.8,
+"up": 319,
+"max": 1987,
+"h": 1.6,
+"znak": 0.957,
+"asfalt": 0.641,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.703,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.95
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q671193",
+"jez": 11,
+"wysw": 13480,
+"zdj": 367
+},
+{
+"hub": "h-at-kitzbuhel",
+"i": 1,
+"n": "Schwarzsee",
+"key": "Schwarzsee",
+"ll": [
+12.3697,
+47.45771
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ciepłe jezioro pod Kitzbühel z widokiem na Wilder Kaiser.",
+"snap": 134,
+"szlak": false,
+"wys": 780,
+"gora": -33,
+"kier": 0.75,
+"zasieg": 5.7,
+"las500": {
+"las": 0.28,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.35
+},
+"jezioro": [
+108,
+"Schwarzsee",
+31.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1716,
+"Ganslern"
+],
+"droga": 228,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+12.37364,
+47.45795
+],
+"park"
+],
+"km": 0.9,
+"up": 8,
+"max": 791,
+"h": 0.2,
+"znak": 0.0,
+"asfalt": 0.037,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 11,
+"las": {
+"las": 0.7,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"Schwarzsee"
+],
+"schr_po": [],
+"q": "Q874414",
+"jez": 5,
+"wysw": 8453,
+"zdj": 500
+},
+{
+"hub": "h-at-kitzbuhel",
+"i": 2,
+"n": "Hahnenkamm",
+"key": "Hahnenkamm",
+"ll": [
+12.36492,
+47.42379
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Góra nad miastem, znana z trasy Streif.",
+"snap": 74,
+"szlak": false,
+"wys": 1711,
+"gora": 169,
+"kier": 0.72,
+"zasieg": 8.2,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": [
+545,
+"Speichersee Ehrenbachhöhe",
+0.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+64,
+"Walde"
+],
+"droga": 387,
+"txt": {},
+"start": [
+"?",
+[
+12.37066,
+47.4261
+],
+"park"
+],
+"km": 1.3,
+"up": 53,
+"max": 1699,
+"h": 0.4,
+"znak": 0.666,
+"asfalt": 0.701,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 24,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.79
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q697928",
+"jez": 16,
+"wysw": 29359,
+"zdj": 6
+},
+{
+"hub": "h-at-alpbachtal",
+"i": 0,
+"n": "Großer Galtenberg",
+"key": "Großer Galtenberg",
+"ll": [
+11.97588,
+47.33684
+],
+"d": "średnia",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na szczyt (2424 m) z widokiem na Zillertal i Wysokie Taury. Z doliny Alpbach.",
+"snap": 1,
+"szlak": true,
+"wys": 2420,
+"gora": 341,
+"kier": 1.0,
+"zasieg": 14.8,
+"las500": {
+"las": 0.0,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.95
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2352,
+"?"
+],
+"droga": 2890,
+"txt": {
+"widok": 1
+},
+"start": [
+"Hochberg Inneralpbach",
+[
+11.98051,
+47.36544
+],
+"park"
+],
+"km": 14.4,
+"up": 1301,
+"max": 2419,
+"h": 6.4,
+"znak": 0.001,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.825,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.28,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q655945",
+"jez": 10,
+"wysw": 1533,
+"zdj": 0
+}
+]
+}

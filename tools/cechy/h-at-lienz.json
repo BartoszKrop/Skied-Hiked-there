@@ -1,0 +1,171 @@
+{
+"region": "h-at-lienz",
+"box": [
+46.68304,
+12.67666,
+46.887029999999996,
+12.92113
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-lienz",
+"i": 0,
+"n": "Karlsbader Hütte",
+"key": "Karlsbader Hütte",
+"ll": [
+12.80113,
+46.76304
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście do schroniska nad jeziorem Laserzsee, w sercu Lienzer Dolomiten.",
+"snap": 14,
+"szlak": true,
+"wys": 2259,
+"gora": -89,
+"kier": 0.17,
+"zasieg": 3.1,
+"las500": {
+"las": 0.0,
+"skala": 0.51,
+"lod": 0.2,
+"trawa": 0.46
+},
+"jezioro": [
+113,
+"Laserzsee",
+3.1
+],
+"wodospad": null,
+"schronisko": [
+4,
+"Karlsbader Hütte"
+],
+"kolejka": [
+2413,
+"?"
+],
+"droga": 3238,
+"txt": {
+"woda": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+12.78385,
+46.79131
+],
+"park"
+],
+"km": 9.0,
+"up": 647,
+"max": 2256,
+"h": 3.5,
+"znak": 0.667,
+"asfalt": 0.051,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 25,
+"przep_max": 39,
+"las": {
+"las": 0.51,
+"skala": 0.09,
+"lod": 0.01,
+"trawa": 0.39
+},
+"wody_po": [
+"Laserzsee"
+],
+"schr_po": [
+"Dolomitenhütte",
+"Karlsbader Hütte"
+],
+"q": "Q1733894",
+"jez": 1,
+"wysw": 1448,
+"zdj": 4
+},
+{
+"hub": "h-at-lienz",
+"i": 1,
+"n": "Tristacher See",
+"key": "Tristacher See",
+"ll": [
+12.79666,
+46.80703
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kąpielowe jezioro nad Lienzem.",
+"snap": 81,
+"szlak": false,
+"wys": 821,
+"gora": -136,
+"kier": 0.25,
+"zasieg": 3.2,
+"las500": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+77,
+"Tristacher See",
+8.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4155,
+"Zettersfeldbahn"
+],
+"droga": 146,
+"txt": {
+"woda": 1
+},
+"start": [
+"Parkhotel",
+[
+12.79366,
+46.80766
+],
+"stop"
+],
+"km": 0.5,
+"up": 0,
+"max": 825,
+"h": 0.1,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Tristacher See"
+],
+"schr_po": [],
+"q": "Q2454164",
+"jez": 7,
+"wysw": 10560,
+"zdj": 1
+}
+]
+}

@@ -1,0 +1,235 @@
+{
+"region": "h-schafberg",
+"box": [
+47.662510000000005,
+13.231430000000001,
+47.85658,
+13.55349
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-schafberg",
+"i": 0,
+"n": "Schafberg",
+"key": "Schafberg",
+"ll": [
+13.43349,
+47.77658
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Wolfgangsee z zabytkowa kolejką zębatą; można wejść piechotą.",
+"snap": 77,
+"szlak": false,
+"wys": 1758,
+"gora": 365,
+"kier": 0.86,
+"zasieg": 15.3,
+"las500": {
+"las": 0.34,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.66
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5315,
+"Zwölferhorn Seilbahn"
+],
+"droga": 2577,
+"txt": {
+"kolej": 1
+},
+"start": [
+"Schafbergspitze",
+[
+13.43399,
+47.77513
+],
+"stop"
+],
+"km": 0.3,
+"up": 18,
+"max": 1753,
+"h": 0.1,
+"znak": 0.442,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 22,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q682684",
+"jez": 14,
+"wysw": 36903,
+"zdj": 33
+},
+{
+"hub": "h-schafberg",
+"i": 1,
+"n": "Falkensteinwand",
+"key": "Falkensteinwand",
+"ll": [
+13.40051,
+47.75752
+],
+"d": "łatwa",
+"t": "1.5–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Ścieżka nad jeziorem Wolfgangsee z widokiem na St. Gilgen. Prowadzi przez klif.",
+"snap": 32,
+"szlak": true,
+"wys": 710,
+"gora": 48,
+"kier": 0.58,
+"zasieg": 4.6,
+"las500": {
+"las": 0.63,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+78,
+"Wolfgangsee",
+5657.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2839,
+"Zwölferhorn Seilbahn"
+],
+"droga": 700,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+13.3886,
+47.76807
+],
+"park"
+],
+"km": 3.4,
+"up": 185,
+"max": 733,
+"h": 1.2,
+"znak": 1.0,
+"asfalt": 0.222,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 114,
+"przep_max": 59,
+"las": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.1
+},
+"wody_po": [
+"Wolfgangsee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-schafberg",
+"i": 2,
+"n": "Zwölferhorn",
+"key": "Zwölferhorn",
+"ll": [
+13.35143,
+47.74251
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Góra nad St. Gilgen z widokiem na jeziora Salzkammergut.",
+"snap": 4,
+"szlak": true,
+"wys": 1518,
+"gora": 286,
+"kier": 1.0,
+"zasieg": 13.5,
+"las500": {
+"las": 0.6,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.37
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+126,
+"Voit'l Hütte am Zwölferhorn"
+],
+"kolejka": [
+147,
+"Bergstation Zwölferhorn Seilbahn"
+],
+"droga": 69,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+13.35298,
+47.75228
+],
+"park"
+],
+"km": 4.2,
+"up": 461,
+"max": 1517,
+"h": 2.1,
+"znak": 0.909,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 196,
+"przep_max": 51,
+"las": {
+"las": 0.44,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.47
+},
+"wody_po": [],
+"schr_po": [
+"Lärchenhütte",
+"Sausteigalm",
+"Voit'l Hütte am Zwölferhorn"
+],
+"q": "Q245218",
+"jez": 5,
+"wysw": 6921,
+"zdj": 12
+}
+]
+}

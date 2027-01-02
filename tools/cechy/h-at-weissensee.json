@@ -1,0 +1,240 @@
+{
+"region": "h-at-weissensee",
+"box": [
+46.616530000000004,
+13.2462,
+46.818529999999996,
+13.51601
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-weissensee",
+"i": 0,
+"n": "Weissensee, szlak nadbrzeżny",
+"key": "Weissensee, szlak nadbrzeżny",
+"ll": [
+13.3662,
+46.69653
+],
+"d": "łatwa",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Spacer przez lasy i łąki nad jeziorem, z kąpielą po drodze. Najwyżej położone jezioro w Karyntii.",
+"snap": 332,
+"szlak": false,
+"wys": 1138,
+"gora": 37,
+"kier": 0.36,
+"zasieg": 3.5,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": [
+300,
+"Weißensee",
+2903.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3857,
+"?"
+],
+"droga": 2545,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Naggl",
+[
+13.3311,
+46.70374
+],
+"stop"
+],
+"km": 6.6,
+"up": 329,
+"max": 1253,
+"h": 2.1,
+"znak": 0.905,
+"asfalt": 0.095,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.983,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.69,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.27
+},
+"wody_po": [
+"Weißensee"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-at-weissensee",
+"i": 1,
+"n": "Latschur",
+"key": "Latschur",
+"ll": [
+13.39601,
+46.73853
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt z widokiem na jezioro Weissensee, jeden z lepszych punktów widokowych w Karyntii.",
+"snap": 0,
+"szlak": true,
+"wys": 2232,
+"gora": 303,
+"kier": 0.94,
+"zasieg": 15.8,
+"las500": {
+"las": 0.08,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4361,
+"6er SB Bärnbiss"
+],
+"droga": 4094,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+13.45978,
+46.75159
+],
+"park"
+],
+"km": 15.1,
+"up": 1004,
+"max": 2233,
+"h": 5.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.996,
+"widocz": null,
+"przep45": 36,
+"przep_max": 40,
+"las": {
+"las": 0.11,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.89
+},
+"wody_po": [],
+"schr_po": [
+"Gusenalm",
+"Kapelleralm",
+"Wieser Hütte"
+],
+"q": "Q11753210",
+"jez": 7,
+"wysw": 359,
+"zdj": 0
+},
+{
+"hub": "h-at-nassfeld",
+"i": 1,
+"n": "Pressegger See",
+"key": "Pressegger See",
+"ll": [
+13.44125,
+46.62578
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jezioro u podnóża Alp Karnickich, spokojny spacer lub kąpiel latem.",
+"snap": 265,
+"szlak": false,
+"wys": 560,
+"gora": -20,
+"kier": 0.92,
+"zasieg": 6.7,
+"las500": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": [
+250,
+"Pressegger See",
+67.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+12392,
+"?"
+],
+"droga": 411,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"Passriach",
+[
+13.43909,
+46.61987
+],
+"stop"
+],
+"km": 1.1,
+"up": 43,
+"max": 611,
+"h": 0.3,
+"znak": 0.143,
+"asfalt": 0.573,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.893,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.36,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [
+"Pressegger See"
+],
+"schr_po": [],
+"q": "Q871728",
+"jez": 13,
+"wysw": 11794,
+"zdj": 0
+}
+]
+}

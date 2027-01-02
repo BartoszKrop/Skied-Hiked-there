@@ -1,0 +1,86 @@
+{
+"region": "h-at-silvretta",
+"box": [
+46.78828,
+9.99628,
+46.94828,
+10.236279999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-at-silvretta",
+"i": 1,
+"n": "Wiesbadener Hütte",
+"key": "Wiesbadener Hütte",
+"ll": [
+10.11628,
+46.86828
+],
+"d": "średnia",
+"t": "4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście do schroniska pod Piz Buin. Wysokość ponad 2400 m.",
+"snap": 13,
+"szlak": true,
+"wys": 2445,
+"gora": -50,
+"kier": 0.06,
+"zasieg": 1.7,
+"las500": {
+"las": 0.0,
+"skala": 0.8,
+"lod": 0.03,
+"trawa": 0.2
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+1,
+"Wiesbadener Hütte"
+],
+"kolejka": null,
+"droga": 5571,
+"txt": {
+"schron": 1
+},
+"start": [
+"Bielerhöhe Gh Piz Buin",
+[
+10.0973,
+46.91821
+],
+"stop"
+],
+"km": 13.6,
+"up": 403,
+"max": 2445,
+"h": 3.7,
+"znak": 1.0,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.999,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.01,
+"skala": 0.32,
+"lod": 0.0,
+"trawa": 0.66
+},
+"wody_po": [
+"Silvretta-Stausee"
+],
+"schr_po": [
+"Wiesbadener Hütte"
+],
+"q": "Q2569307",
+"jez": 2,
+"wysw": 2462,
+"zdj": 19
+}
+]
+}
