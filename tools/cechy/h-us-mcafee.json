@@ -1,0 +1,208 @@
+{
+"region": "h-us-mcafee",
+"box": [
+37.28054,
+-80.29328000000001,
+37.51781,
+-79.87916
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-mcafee",
+"i": 0,
+"n": "McAfee Knob",
+"key": "McAfee Knob",
+"ll": [
+-80.03682,
+37.39267
+],
+"d": "średnia",
+"t": "4 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak do skalnego występu nad doliną Catawba. Na Appalachian Trail.",
+"snap": 21,
+"szlak": true,
+"wys": 973,
+"gora": 217,
+"kier": 1.0,
+"zasieg": 16.0,
+"las500": {
+"las": 0.97,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1617,
+"txt": {},
+"start": [
+"?",
+[
+-80.08975,
+37.38005
+],
+"park"
+],
+"km": 12.9,
+"up": 490,
+"max": 970,
+"h": 3.7,
+"znak": 0.99,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.01,
+"widocz": null,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.99,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q6799872",
+"jez": 4,
+"wysw": 7858,
+"zdj": 25
+},
+{
+"hub": "h-us-mcafee",
+"i": 1,
+"n": "Dragon's Tooth",
+"key": "Dragon's Tooth",
+"ll": [
+-80.17328,
+37.36054
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stroma wycieczka na skalny kieł z szerokim widokiem na góry Wirginii.",
+"snap": 63,
+"szlak": false,
+"wys": 877,
+"gora": 146,
+"kier": 0.83,
+"zasieg": 10.0,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 807,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+-80.15603,
+37.37876
+],
+"park"
+],
+"km": 7.6,
+"up": 392,
+"max": 877,
+"h": 2.5,
+"znak": 0.74,
+"asfalt": 0.01,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.01,
+"widocz": null,
+"przep45": 0,
+"przep_max": 37,
+"las": {
+"las": 0.99,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-mcafee",
+"i": 2,
+"n": "Tinker Cliffs",
+"key": "Tinker Cliffs",
+"ll": [
+-79.99916,
+37.43781
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Długa wycieczka na klif z widokiem na dolinę, jedna z trzech tras Virginia Triple Crown.",
+"snap": 10,
+"szlak": true,
+"wys": 892,
+"gora": 179,
+"kier": 0.89,
+"zasieg": 14.3,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1687,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-80.00594,
+37.3847
+],
+"park"
+],
+"km": 17.5,
+"up": 734,
+"max": 903,
+"h": 5.1,
+"znak": 0.693,
+"asfalt": 0.004,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.22,
+"widocz": null,
+"przep45": 0,
+"przep_max": 36,
+"las": {
+"las": 0.99,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
