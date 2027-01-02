@@ -1,0 +1,217 @@
+{
+"region": "h-it-gran-sasso",
+"box": [
+42.24803,
+13.43872,
+42.54156,
+13.81077
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-gran-sasso",
+"i": 0,
+"n": "Corno Grande",
+"key": "Corno Grande (via Normale)",
+"ll": [
+13.56423,
+42.46156
+],
+"d": "trudna",
+"t": "8–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na najwyższy szczyt Apeninów (2912 m), z fragmentami wspinaczki. Na szczycie ostatni lodowiec w Apeninach.",
+"snap": 0,
+"szlak": true,
+"wys": 2418,
+"gora": 50,
+"kier": 0.36,
+"zasieg": 5.5,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.0,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+2135,
+"Fontari"
+],
+"droga": 1571,
+"txt": {},
+"start": [
+"Piazzale Campo Imperatore",
+[
+13.55869,
+42.44275
+],
+"park"
+],
+"km": 5.4,
+"up": 351,
+"max": 2418,
+"h": 1.9,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 61,
+"przep_max": 45,
+"las": {
+"las": 0.0,
+"skala": 0.13,
+"lod": 0.0,
+"trawa": 0.87
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 1
+},
+{
+"hub": "h-it-gran-sasso",
+"i": 1,
+"n": "Campo Imperatore",
+"key": "Campo Imperatore",
+"ll": [
+13.55872,
+42.44305
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Spokojny spacer po płaskowyżu z końmi i owcami, zwanym małym Tybetem. Pod Gran Sasso.",
+"snap": 17,
+"szlak": true,
+"wys": 2130,
+"gora": 53,
+"kier": 0.36,
+"zasieg": 6.5,
+"las500": {
+"las": 0.0,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.89
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+87,
+"Campo Imperatore"
+],
+"droga": 17,
+"txt": {
+"gran": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"Piazzale Campo Imperatore",
+[
+13.55869,
+42.44275
+],
+"park"
+],
+"km": 0.0,
+"up": 0,
+"max": 2130,
+"h": 0.0,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 123
+},
+{
+"hub": "h-it-gran-sasso",
+"i": 2,
+"n": "Rocca Calascio",
+"key": "Rocca Calascio",
+"ll": [
+13.69077,
+42.32803
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Ruiny zamku na grzbiecie z widokiem na Gran Sasso.",
+"snap": 5,
+"szlak": true,
+"wys": 1411,
+"gora": 180,
+"kier": 0.89,
+"zasieg": 11.4,
+"las500": {
+"las": 0.18,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.78
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+12856,
+"?"
+],
+"droga": 56,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"?",
+[
+13.69274,
+42.32821
+],
+"park"
+],
+"km": 0.4,
+"up": 38,
+"max": 1410,
+"h": 0.2,
+"znak": 0.652,
+"asfalt": 0.715,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.14,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
