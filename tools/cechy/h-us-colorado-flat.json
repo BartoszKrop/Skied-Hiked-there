@@ -1,0 +1,90 @@
+{
+"region": "h-us-colorado-flat",
+"box": [
+39.00479,
+-107.08747000000001,
+39.164789999999996,
+-106.84747
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-colorado-flat",
+"i": 0,
+"n": "Crater Lake",
+"key": "Maroon Lake – Crater Lake",
+"ll": [
+-106.96747,
+39.08479
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Jedna z najbardziej fotografowanych górskich scen USA. Jeziora z widokiem na Bells.",
+"snap": 443,
+"szlak": false,
+"wys": 3073,
+"gora": -153,
+"kier": 0.14,
+"zasieg": 2.2,
+"las500": {
+"las": 0.49,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": [
+62,
+"Crater Lake",
+22.7
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+10349,
+"?"
+],
+"droga": 2720,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Maroon Bells",
+[
+-106.94222,
+39.09979
+],
+"stop"
+],
+"km": 5.5,
+"up": 174,
+"max": 3099,
+"h": 1.5,
+"znak": 0.833,
+"asfalt": 0.002,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.945,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.75,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.18
+},
+"wody_po": [
+"?",
+"Maroon Lake"
+],
+"schr_po": [],
+"q": "Q5182623",
+"jez": 2,
+"wysw": 1654,
+"zdj": 9
+}
+]
+}
