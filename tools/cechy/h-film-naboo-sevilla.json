@@ -1,0 +1,79 @@
+{
+"region": "h-film-naboo-sevilla",
+"box": [
+37.29658,
+-6.106,
+37.456579999999995,
+-5.866
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-film-naboo-sevilla",
+"i": 0,
+"n": "Plaza de España",
+"key": "Plaza de España",
+"ll": [
+-5.986,
+37.37658
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer po półkolistym placu z kafelkową ławą każdej prowincji. W Ataku klonów to miasto Theed na Naboo.",
+"snap": 392,
+"szlak": false,
+"wys": 15,
+"gora": 2,
+"kier": 0.61,
+"zasieg": 6.6,
+"las500": {
+"las": 0.42,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 64,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Avenida La Borbolla (Doctor Pedro de Castro)",
+[
+-5.9832,
+37.379
+],
+"stop"
+],
+"km": 0.1,
+"up": 0,
+"max": 17,
+"h": 0.0,
+"znak": 0.186,
+"asfalt": 0.814,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q956018",
+"jez": 26,
+"wysw": 215031,
+"zdj": 500
+}
+]
+}
