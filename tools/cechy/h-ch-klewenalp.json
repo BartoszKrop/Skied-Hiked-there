@@ -1,0 +1,1174 @@
+{
+"region": "h-ch-klewenalp",
+"box": [
+46.85911,
+8.35416,
+47.0342,
+8.746559999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-luzern",
+"i": 2,
+"n": "Stoos Ridge – Klingenstock – Fronalpstock",
+"key": "Stoos Ridge – Klingenstock – Fronalpstock",
+"ll": [
+8.63738,
+46.96827
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": [
+"Klingenstock",
+"Fronalpstock"
+],
+"opis": "Grzbiet nad jeziorem Czterech Kantonów z najstromszą kolejką linową świata.",
+"snap": 0,
+"szlak": true,
+"wys": 1897,
+"gora": 327,
+"kier": 1.0,
+"zasieg": 14.8,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+137,
+"Fronalpstock"
+],
+"droga": 1329,
+"txt": {
+"woda": 1,
+"kolej": 1,
+"trudne": 1
+},
+"brak": "punkty trasy",
+"q": "Q235840",
+"jez": 12,
+"wysw": 18591,
+"zdj": 28
+},
+{
+"hub": "h-luzern",
+"i": 3,
+"n": "Fronalpstock",
+"key": "Fronalpstock",
+"ll": [
+8.63738,
+46.96827
+],
+"d": "łatwa",
+"t": "wjazd lub 2 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Brunnen z widokiem na Jezioro Czterech Kantonów. Kolejka lub 2 h wejścia ze Stoos.",
+"snap": 0,
+"szlak": true,
+"wys": 1897,
+"gora": 327,
+"kier": 1.0,
+"zasieg": 14.8,
+"las500": {
+"las": 0.17,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+137,
+"Fronalpstock"
+],
+"droga": 1329,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Stoos (Stoosbahn)",
+[
+8.66779,
+46.97822
+],
+"stop"
+],
+"km": 8.6,
+"up": 596,
+"max": 1897,
+"h": 3.3,
+"znak": 0.911,
+"asfalt": 0.099,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.892,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q235840",
+"jez": 12,
+"wysw": 18591,
+"zdj": 28
+},
+{
+"hub": "h-luzern",
+"i": 7,
+"n": "Rigi Hochflue",
+"key": "Rigi Hochflue",
+"ll": [
+8.55993,
+47.01023
+],
+"d": "trudna",
+"t": "ok. 5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wymagająca wycieczka (skala T5) na ostrą północną kulminację masywu Rigi. Tylko dla doświadczonych, z pewnym krokiem.",
+"snap": 9,
+"szlak": true,
+"wys": 1626,
+"gora": 359,
+"kier": 1.0,
+"zasieg": 15.0,
+"las500": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.25
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1485,
+"Ober Gschwend"
+],
+"droga": 1119,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.55122,
+47.01853
+],
+"park"
+],
+"km": 3.0,
+"up": 428,
+"max": 1627,
+"h": 1.8,
+"znak": 1.0,
+"asfalt": 0.007,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 192,
+"przep_max": 50,
+"las": {
+"las": 0.83,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.15
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q7333787",
+"jez": 9,
+"wysw": 1033,
+"zdj": 13
+},
+{
+"hub": "h-luzern",
+"i": 10,
+"n": "Bürgenstock Felsenweg",
+"key": "Bürgenstock Felsenweg",
+"ll": [
+8.38528,
+46.99807
+],
+"d": "łatwa",
+"t": "ok. 1:45 h",
+"ct": "g",
+"rt": null,
+"opis": "Ścieżka wykuta w skale nad jeziorem (ok. 4,4 km), z mostkami i widokiem na Alpy.",
+"snap": 50,
+"szlak": true,
+"wys": 879,
+"gora": 160,
+"kier": 0.81,
+"zasieg": 11.0,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.2
+},
+"jezioro": [
+531,
+"Vierwaldstättersee",
+56366.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+741,
+"Boden"
+],
+"droga": 173,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"Bürgenstock Zentrum",
+[
+8.38111,
+46.99669
+],
+"stop"
+],
+"km": 0.8,
+"up": 52,
+"max": 847,
+"h": 0.3,
+"znak": 0.778,
+"asfalt": 0.112,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.881,
+"widocz": null,
+"przep45": 95,
+"przep_max": 51,
+"las": {
+"las": 0.45,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-luzern",
+"i": 13,
+"n": "Rigi Scheidegg",
+"key": "Rigi Scheidegg",
+"ll": [
+8.51957,
+47.02744
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Spokojniejszy grzbiet Rigi z łagodną trasą po dawnej linii kolejowej i panoramą Alp.",
+"snap": 78,
+"szlak": false,
+"wys": 1642,
+"gora": 216,
+"kier": 0.92,
+"zasieg": 13.9,
+"las500": {
+"las": 0.57,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.43
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+172,
+"?"
+],
+"droga": 1103,
+"txt": {
+"widok": 1,
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+8.55122,
+47.01853
+],
+"park"
+],
+"km": 6.3,
+"up": 435,
+"max": 1637,
+"h": 2.4,
+"znak": 1.0,
+"asfalt": 0.377,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.96,
+"widocz": null,
+"przep45": 0,
+"przep_max": 28,
+"las": {
+"las": 0.09,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.91
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16887806",
+"jez": 7,
+"wysw": 1285,
+"zdj": 30
+},
+{
+"hub": "h-ch-mythen",
+"i": 0,
+"n": "Grosser Mythen",
+"key": "Grosser Mythen",
+"ll": [
+8.68853,
+47.02988
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście wąskimi serpentynami na szczyt (1899 m) z restauracją na wierzchołku.",
+"snap": 6,
+"szlak": true,
+"wys": 1767,
+"gora": 445,
+"kier": 1.0,
+"zasieg": 14.4,
+"las500": {
+"las": 0.29,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+756,
+"Holzegg"
+],
+"droga": 1087,
+"txt": {},
+"start": [
+"?",
+[
+8.73317,
+47.01805
+],
+"park"
+],
+"km": 10.2,
+"up": 732,
+"max": 1782,
+"h": 3.5,
+"znak": 0.997,
+"asfalt": 0.017,
+"ubz_m": 1482,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 1212,
+"przep_max": 49,
+"las": {
+"las": 0.22,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q91089913",
+"jez": 13,
+"wysw": 11592,
+"zdj": 0
+},
+{
+"hub": "h-ch-mythen",
+"i": 1,
+"n": "Haggenegg – Holzegg",
+"key": "Haggenegg – Holzegg",
+"ll": [
+8.70155,
+47.02839
+],
+"d": "łatwa",
+"t": "3 h",
+"ct": "g",
+"rt": [
+"Haggenegg",
+"Holzegg"
+],
+"opis": "Łagodniejszy spacer po grzbiecie z widokiem na Mythen. Dobry dla rodzin.",
+"snap": 26,
+"szlak": true,
+"wys": 1406,
+"gora": 30,
+"kier": 0.39,
+"zasieg": 4.9,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+43,
+"?"
+],
+"droga": 1763,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"brak": "punkty trasy",
+"q": null,
+"zdj": 39
+},
+{
+"hub": "h-ch-mythen",
+"i": 3,
+"n": "Holzegg",
+"key": "Holzegg",
+"ll": [
+8.70155,
+47.02839
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz z gospodą i punkt startowy stromej ścieżki na Grosser Mythen.",
+"snap": 26,
+"szlak": true,
+"wys": 1406,
+"gora": 30,
+"kier": 0.39,
+"zasieg": 4.9,
+"las500": {
+"las": 0.32,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.68
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+43,
+"?"
+],
+"droga": 1763,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.73317,
+47.01805
+],
+"park"
+],
+"km": 6.0,
+"up": 198,
+"max": 1473,
+"h": 1.7,
+"znak": 0.995,
+"asfalt": 0.029,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.31,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 0,
+"n": "Klewenalp – Stockhütte",
+"key": "Klewenalp – Stockhütte",
+"ll": [
+8.50495,
+46.94566
+],
+"d": "łatwa",
+"t": "ok. 2 h",
+"ct": "g",
+"rt": [
+"Klewenalp",
+"Stockhütte"
+],
+"opis": "Spokojna grzbietowa ścieżka nad jeziorem do górnej stacji Stockhütte.",
+"snap": 12,
+"szlak": true,
+"wys": 1279,
+"gora": 115,
+"kier": 0.64,
+"zasieg": 6.4,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+57,
+"Stockhütte"
+],
+"droga": 867,
+"txt": {
+"woda": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 14.2,
+"up": 772,
+"max": 1645,
+"h": 4.4,
+"znak": 0.976,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.942,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 10
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 2,
+"n": "Weg der Schweiz",
+"key": "Weg der Schweiz (Seelisberg – Flüelen)",
+"ll": [
+8.62656,
+46.9542
+],
+"d": "łatwa",
+"t": "ok. 2:25 h",
+"ct": "g",
+"rt": [],
+"opis": "Ok. 10 km po brzegu Urnersee, wzdłuż stanowisk kantonów. Wygodna, ale głównie spacerowa.",
+"snap": 5,
+"szlak": true,
+"wys": 674,
+"gora": -69,
+"kier": 0.42,
+"zasieg": 4.1,
+"las500": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": [
+472,
+"Vierwaldstättersee",
+56366.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1061,
+"Bergstation Fron"
+],
+"droga": 43,
+"txt": {
+"rodzina": 1
+},
+"start": [
+"Binzenegg",
+[
+8.62824,
+46.95282
+],
+"stop"
+],
+"km": 0.6,
+"up": 37,
+"max": 684,
+"h": 0.2,
+"znak": 1.0,
+"asfalt": 0.543,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 33,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.71
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 5
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 3,
+"n": "Klewenalp",
+"key": "Klewenalp",
+"ll": [
+8.47416,
+46.93911
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Słoneczny taras z kolejką z Beckenried i widokiem na Jezioro Czterech Kantonów.",
+"snap": 49,
+"szlak": true,
+"wys": 1572,
+"gora": 141,
+"kier": 0.33,
+"zasieg": 3.5,
+"las500": {
+"las": 0.51,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+59,
+"?"
+],
+"droga": 1295,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 12.0,
+"up": 610,
+"max": 1589,
+"h": 3.9,
+"znak": 1.0,
+"asfalt": 0.033,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": null,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.27,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.73
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 20
+},
+{
+"hub": "h-ch-klewenalp",
+"i": 4,
+"n": "Stockhütte",
+"key": "Stockhütte",
+"ll": [
+8.50495,
+46.94566
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Stacja i hale nad Emmetten, przy szlaku w stronę Klewenalp.",
+"snap": 12,
+"szlak": true,
+"wys": 1279,
+"gora": 115,
+"kier": 0.64,
+"zasieg": 6.4,
+"las500": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.45
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+57,
+"Stockhütte"
+],
+"droga": 867,
+"txt": {},
+"start": [
+"?",
+[
+8.51266,
+46.93489
+],
+"park"
+],
+"km": 7.8,
+"up": 439,
+"max": 1362,
+"h": 2.5,
+"znak": 0.911,
+"asfalt": 0.061,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.85,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 29,
+"las": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.54
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-isenthal",
+"i": 0,
+"n": "Biwaldalp (pętla)",
+"key": "Biwaldalp (pętla)",
+"ll": [
+8.52842,
+46.88018
+],
+"d": "średnia",
+"t": "ok. 3:20 h",
+"ct": "g",
+"rt": null,
+"opis": "Pętla ok. 9 km przez Biwaldalp, z widokami na masyw Uri Rotstock.",
+"snap": 6,
+"szlak": false,
+"wys": 1684,
+"gora": 17,
+"kier": 0.42,
+"zasieg": 2.4,
+"las500": {
+"las": 0.25,
+"skala": 0.06,
+"lod": 0.02,
+"trawa": 0.69
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+31,
+"Biwaldalp"
+],
+"droga": 2111,
+"txt": {
+"widok": 1,
+"petla": 1
+},
+"start": [
+"?",
+[
+8.52182,
+46.89943
+],
+"park"
+],
+"km": 6.8,
+"up": 683,
+"max": 1683,
+"h": 3.2,
+"znak": 0.0,
+"asfalt": 0.022,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 40,
+"las": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 1,
+"n": "Haldigrat – Brisen",
+"key": "Haldigrat – Brisen",
+"ll": [
+8.45831,
+46.89878
+],
+"d": "trudna",
+"t": "ok. 7 h",
+"ct": "g",
+"rt": [
+"Haldigrat",
+"Brisen"
+],
+"opis": "Długa grań (ok. 14 km) od stacji Haldigrat na Brisen. Tylko przy dobrej pogodzie.",
+"snap": 0,
+"szlak": true,
+"wys": 2339,
+"gora": 294,
+"kier": 0.97,
+"zasieg": 13.0,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.06,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1375,
+"Bergstation Luftseilbahn Spis-Sinsgäu"
+],
+"droga": 2775,
+"txt": {
+"gran": 1
+},
+"start": [
+"?",
+[
+8.41771,
+46.88761
+],
+"park"
+],
+"km": 16.2,
+"up": 1480,
+"max": 2339,
+"h": 6.1,
+"znak": 0.949,
+"asfalt": 0.077,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.875,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.21,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.77
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Haldigrat",
+"Haghütte"
+],
+"q": "Q16615",
+"jez": 12,
+"wysw": 2820,
+"zdj": 11
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 2,
+"n": "Buochserhorn (pętla)",
+"key": "Buochserhorn (pętla)",
+"ll": [
+8.4286,
+46.94554
+],
+"d": "trudna",
+"t": "szac. 3–4 h",
+"ct": "g",
+"rt": null,
+"opis": "Stroma pętla ok. 7 km na Buochserhorn. Czas jest szacunkowy.",
+"snap": 1,
+"szlak": true,
+"wys": 1773,
+"gora": 355,
+"kier": 1.0,
+"zasieg": 14.0,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+952,
+"Guberen"
+],
+"droga": 1560,
+"txt": {
+"petla": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.42291,
+46.96346
+],
+"park"
+],
+"km": 11.2,
+"up": 1151,
+"max": 1773,
+"h": 5.4,
+"znak": 0.99,
+"asfalt": 0.05,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.946,
+"widocz": null,
+"przep45": 0,
+"przep_max": 38,
+"las": {
+"las": 0.55,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1010079",
+"jez": 10,
+"wysw": 2021,
+"zdj": 12
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 4,
+"n": "Haldigrat",
+"key": "Haldigrat",
+"ll": [
+8.44441,
+46.90093
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Skalisty grzbiet ze schroniskiem w rejonie Brisen, z widokiem na środkową Szwajcarię.",
+"snap": 1,
+"szlak": true,
+"wys": 1982,
+"gora": 161,
+"kier": 0.78,
+"zasieg": 10.2,
+"las500": {
+"las": 0.08,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.91
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+382,
+"Bergstation Sessellift Alpboden-Haldigrat"
+],
+"droga": 1886,
+"txt": {
+"widok": 1,
+"schron": 1
+},
+"start": [
+"?",
+[
+8.41771,
+46.88761
+],
+"park"
+],
+"km": 14.8,
+"up": 1150,
+"max": 1982,
+"h": 6.0,
+"znak": 0.894,
+"asfalt": 0.138,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.954,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.28,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.67
+},
+"wody_po": [],
+"schr_po": [
+"Berggasthaus Haldigrat"
+],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ch-nidwalden",
+"i": 5,
+"n": "Brisen",
+"key": "Brisen",
+"ll": [
+8.45831,
+46.89878
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z wybitnych szczytów Nidwalden, z rozległym widokiem i stromymi zboczami.",
+"snap": 0,
+"szlak": true,
+"wys": 2339,
+"gora": 294,
+"kier": 0.97,
+"zasieg": 13.0,
+"las500": {
+"las": 0.0,
+"skala": 0.4,
+"lod": 0.06,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1375,
+"Bergstation Luftseilbahn Spis-Sinsgäu"
+],
+"droga": 2775,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"start": [
+"?",
+[
+8.42046,
+46.88385
+],
+"park"
+],
+"km": 14.9,
+"up": 1441,
+"max": 2339,
+"h": 6.9,
+"znak": 0.994,
+"asfalt": 0.031,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.774,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [],
+"schr_po": [
+"Haghütte"
+],
+"q": "Q16615",
+"jez": 12,
+"wysw": 2820,
+"zdj": 11
+}
+]
+}
