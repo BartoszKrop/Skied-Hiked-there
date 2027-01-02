@@ -1,0 +1,398 @@
+{
+"region": "h-us-zion",
+"box": [
+37.10458,
+-113.17231000000001,
+37.439119999999996,
+-112.82039999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-zion",
+"i": 0,
+"n": "The Narrows",
+"key": "The Narrows",
+"ll": [
+-112.95177,
+37.35912
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "k",
+"rt": null,
+"opis": "Marsz korytem rzeki Virgin w wąskim kanionie; wymaga prognozy pogody. Ściany do 300 m.",
+"snap": 13,
+"szlak": true,
+"wys": 1547,
+"gora": -208,
+"kier": 0.0,
+"zasieg": 0.4,
+"las500": {
+"las": 0.25,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+7740,
+"?"
+],
+"droga": 5181,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Chamberlain's Ranch Trailhead Parking",
+[
+-112.83891,
+37.38543
+],
+"park"
+],
+"km": 28.8,
+"up": 295,
+"max": 1789,
+"h": 6.9,
+"znak": 0.997,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.57
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-zion",
+"i": 1,
+"n": "Angels Landing",
+"key": "Angels Landing",
+"ll": [
+-112.94799,
+37.26931
+],
+"d": "trudna",
+"t": "3–5 h",
+"ct": "k",
+"rt": null,
+"opis": "Grań z łańcuchami i ekspozycją; wymaga pozwolenia na wejście. Jedna z najsłynniejszych tras USA.",
+"snap": 6,
+"szlak": true,
+"wys": 1764,
+"gora": 214,
+"kier": 0.28,
+"zasieg": 2.8,
+"las500": {
+"las": 0.25,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.62
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4769,
+"txt": {
+"gran": 1,
+"lanc": 1,
+"tlum": 1,
+"trudne": 1
+},
+"start": [
+"The Grotto Up-Canyon",
+[
+-112.95097,
+37.25897
+],
+"stop"
+],
+"km": 7.2,
+"up": 572,
+"max": 1763,
+"h": 2.8,
+"znak": 0.99,
+"asfalt": 0.758,
+"ubz_m": 684,
+"sac": 4,
+"sac_znane": 0.976,
+"widocz": 2,
+"przep45": 1484,
+"przep_max": 82,
+"las": {
+"las": 0.22,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.74
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q2563959",
+"jez": 10,
+"wysw": 75034,
+"zdj": 125
+},
+{
+"hub": "h-us-zion",
+"i": 2,
+"n": "Observation Point",
+"key": "Observation Point",
+"ll": [
+-112.9404,
+37.27822
+],
+"d": "trudna",
+"t": "5–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Panoramiczny punkt nad kanionem Zion, z dużym przewyższeniem. Dobry na dzień bez tłumów.",
+"snap": 414,
+"szlak": false,
+"wys": 1988,
+"gora": 334,
+"kier": 0.42,
+"zasieg": 4.0,
+"las500": {
+"las": 0.08,
+"skala": 0.29,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": [
+366,
+"Menu Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 3938,
+"txt": {
+"widok": 1,
+"tlum": 1
+},
+"start": [
+"East Mesa Trailhead Parking;East Mesa / Observation Point Trailhead Parking",
+[
+-112.90007,
+37.29659
+],
+"park"
+],
+"km": 10.3,
+"up": 171,
+"max": 2079,
+"h": 2.6,
+"znak": 0.97,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.03,
+"widocz": null,
+"przep45": 22,
+"przep_max": 31,
+"las": {
+"las": 0.84,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.16
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 13
+},
+{
+"hub": "h-us-zion",
+"i": 3,
+"n": "Emerald Pools",
+"key": "Emerald Pools",
+"ll": [
+-112.95868,
+37.25305
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Wodospady i kaskady blisko rzeki Virgin. Trzy poziomy basenów.",
+"snap": 39,
+"szlak": true,
+"wys": 1359,
+"gora": -155,
+"kier": 0.08,
+"zasieg": 1.4,
+"las500": {
+"las": 0.37,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.6
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4040,
+"txt": {
+"woda": 1
+},
+"start": [
+"Zion Lodge Up-Canyon",
+[
+-112.95599,
+37.25214
+],
+"stop"
+],
+"km": 1.1,
+"up": 9,
+"max": 1317,
+"h": 0.3,
+"znak": 0.388,
+"asfalt": 0.609,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 0.924,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.2,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.64
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 143
+},
+{
+"hub": "h-us-zion",
+"i": 4,
+"n": "The Subway",
+"key": "The Subway",
+"ll": [
+-113.05231,
+37.30929
+],
+"d": "trudna",
+"t": "8–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Kanion Left Fork North Creek z rurą skalną i basenami. Wymagane jest pozwolenie (loteria), a wersja od dołu wymaga brodzenia w wodzie. Wyprawa na cały dzień.",
+"snap": 1,
+"szlak": false,
+"wys": 1647,
+"gora": -173,
+"kier": 0.0,
+"zasieg": 0.6,
+"las500": {
+"las": 0.37,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.57
+},
+"jezioro": null,
+"wodospad": [
+41,
+"?"
+],
+"schronisko": null,
+"kolejka": [
+14014,
+"?"
+],
+"droga": 3964,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Left Fork Trailhead Parking",
+[
+-113.09599,
+37.28465
+],
+"park"
+],
+"km": 11.5,
+"up": 386,
+"max": 1648,
+"h": 3.2,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 107,
+"przep_max": 44,
+"las": {
+"las": 0.79,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [
+"?",
+"Archangel Falls",
+"R3 - Keyhole Falls - Bolted Rappel Anchor: 10 ft."
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+},
+{
+"hub": "h-us-zion",
+"i": 5,
+"n": "The Watchman",
+"key": "The Watchman",
+"ll": [
+-112.97956,
+37.18458
+],
+"d": "średnia",
+"t": "2.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka trasa na wzgórze nad wejściem do Zion Canyon, z widokiem na szczyt Watchman i rzekę Virgin. Dobra o zachodzie słońca.",
+"snap": null,
+"szlak": false,
+"wys": 1986,
+"gora": 373,
+"kier": 0.97,
+"zasieg": 12.0,
+"las500": {
+"las": 0.09,
+"skala": 0.26,
+"lod": 0.0,
+"trawa": 0.63
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1287,
+"txt": {
+"widok": 1
+},
+"q": null,
+"zdj": 0
+}
+]
+}
