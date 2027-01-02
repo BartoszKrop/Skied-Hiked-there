@@ -11,6 +11,10 @@ OSIE = {"wielkosc": 2.5, "przewyzszenie": 1.0, "wysokosc": 1.0, "latwe": 0.8, "t
 def g(x, a, b): return max(0.0, min(10.0, 10 * (x - a) / (b - a)))
 
 
+# dwie ligi (decyzja właściciela 2.01.2027): PL, CZ, SK tylko między sobą; Alpy razem z resztą (US, CA, JP…)
+def liga(c): return "sr" if set(c.split(",")) <= {"PL", "CZ", "SK"} else "glowna"
+
+
 def wczytaj():
     P = json.load(open("tools/narty/pomiary.json", encoding="utf-8")); W = json.load(open("tools/narty/wiedza.json", encoding="utf-8"))
     out = {}
@@ -21,7 +25,7 @@ def wczytaj():
         o["przewyzszenie"] = g(gora - dol, 200, 2000) if gora and dol is not None else None
         o["latwe"] = g(t[0] + t[1], 0.1, 0.8) if t else None
         o["trudne"] = g(t[3], 0, 0.3) if t else None
-        out[k] = {"n": p["n"], "o": o}
+        out[k] = {"n": p["n"], "o": o, "liga": liga(p["c"])}
     return out
 
 
@@ -33,4 +37,4 @@ def odl(a, b):
 
 if __name__ == "__main__":
     O = wczytaj(); a = next(k for k, v in O.items() if sys.argv[1].lower() in v["n"].lower())
-    for d, n in sorted((odl(O[a]["o"], v["o"]), v["n"]) for k, v in O.items() if k != a)[:8]: print(round(d, 2), n)
+    for d, n in sorted((odl(O[a]["o"], v["o"]), v["n"]) for k, v in O.items() if k != a and v["liga"] == O[a]["liga"])[:8]: print(round(d, 2), n)
