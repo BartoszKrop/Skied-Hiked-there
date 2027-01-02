@@ -1,0 +1,83 @@
+{
+"region": "h-it-capri",
+"box": [
+40.46513,
+14.10374,
+40.62513,
+14.343739999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-capri",
+"i": 0,
+"n": "Monte Solaro",
+"key": "Monte Solaro",
+"ll": [
+14.22374,
+40.54513
+],
+"d": "średnia",
+"t": "2 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na najwyższy punkt wyspy (589 m) z widokiem na Faraglioni. Można wjechać wyciągiem z Anacapri.",
+"snap": 7,
+"szlak": true,
+"wys": 565,
+"gora": 299,
+"kier": 1.0,
+"zasieg": 19.4,
+"las500": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.31
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+63,
+"?"
+],
+"droga": 444,
+"txt": {
+"widok": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+14.22011,
+40.55446
+],
+"park"
+],
+"km": 3.5,
+"up": 281,
+"max": 575,
+"h": 1.5,
+"znak": 0.725,
+"asfalt": 0.19,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.907,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q3322117",
+"jez": 14,
+"wysw": 12354,
+"zdj": 42
+}
+]
+}
