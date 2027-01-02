@@ -1,0 +1,90 @@
+{
+"region": "h-it-mottarone",
+"box": [
+45.80154,
+8.33389,
+45.96154,
+8.573889999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-it-mottarone",
+"i": 0,
+"n": "Mottarone, grzbiet",
+"key": "Mottarone, grzbiet",
+"ll": [
+8.45389,
+45.88154
+],
+"d": "średnia",
+"t": "4 h",
+"ct": "g",
+"rt": null,
+"opis": "Spacer grzbietem z panoramą na trzy jeziora i alpejskie lodowce. Można wjechać kolejką ze Stresy.",
+"snap": 4,
+"szlak": true,
+"wys": 1478,
+"gora": 161,
+"kier": 1.0,
+"zasieg": 17.5,
+"las500": {
+"las": 0.43,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+371,
+"Rifugio Genziana"
+],
+"kolejka": [
+6,
+"?"
+],
+"droga": 164,
+"txt": {
+"widok": 1,
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"?",
+[
+8.45042,
+45.8802
+],
+"park"
+],
+"km": 0.7,
+"up": 45,
+"max": 1478,
+"h": 0.3,
+"znak": 1.0,
+"asfalt": 0.169,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 17,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [],
+"schr_po": [
+"Rifugio Genziana"
+],
+"q": "Q926621",
+"jez": 17,
+"wysw": 31161,
+"zdj": 0
+}
+]
+}
