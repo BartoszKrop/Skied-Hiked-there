@@ -3,28 +3,39 @@ on:
   workflow_dispatch:
     inputs:
       region:
-        description: "tatry albo id huba"
+        description: "tatry, id huba albo kod kraju (CH: huby po kolei, pomija zmierzone)"
         default: tatry
   push:
     branches: [main]
-    paths: [tools/cechy.py]
+    paths: [tools/cechy.py, tools/cechy.zam]
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - env:
-          REGION: ${{ inputs.region || 'tatry' }}
+          REGION: ${{ inputs.region }}
         run: |
           pip install -q pillow numpy rasterio
-          python -u tools/cechy.py "$REGION"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/cechy
-          git diff --cached --quiet || { git commit -m "Karty cech: $REGION"; git pull --rebase --autostash -q; git push -q; }
+          REGION="${REGION:-$(cat tools/cechy.zam 2>/dev/null || echo tatry)}"
+          zapisz() {
+            git add tools/cechy
+            git diff --cached --quiet || { git commit -qm "Karty cech: $1"; git pull --rebase --autostash -q; git push -q; }
+          }
+          if [[ "$REGION" =~ ^[A-Z]{2}$ ]]; then
+            for h in $(python -c 'import sys; sys.path.insert(0,"tools"); from data import load; print(*[h["id"] for h in load()["hubs"] if h["c"]==sys.argv[1] and any(x.get("ll") and not x.get("del") for x in h.get("hikes",[]))])' "$REGION"); do
+              [ -f "tools/cechy/$h.json" ] && continue
+              echo "== $h"
+              timeout 1200 python -u tools/cechy.py "$h" && zapisz "$h" || echo "!! nieudane: $h"
+            done
+          else
+            python -u tools/cechy.py "$REGION"; zapisz "$REGION"
+          fi
