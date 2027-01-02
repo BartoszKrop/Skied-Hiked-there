@@ -1,0 +1,126 @@
+{
+"region": "h-ca-revelstoke",
+"box": [
+51.00126,
+-118.23109000000001,
+51.18693,
+-117.78599
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-revelstoke",
+"i": 0,
+"n": "Eva Lake",
+"key": "Eva Lake",
+"ll": [
+-118.11109,
+51.08126
+],
+"d": "średnia",
+"t": "4–5 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak przez las i łąki do jeziora pod szczytem, z widokiem na Selkirki.",
+"snap": 40,
+"szlak": false,
+"wys": 1955,
+"gora": 128,
+"kier": 0.53,
+"zasieg": 6.2,
+"las500": {
+"las": 0.83,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": [
+42,
+"Eva Lake",
+5.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 4305,
+"txt": {
+"widok": 1,
+"las": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-118.14206,
+51.04695
+],
+"stop"
+],
+"km": 12.3,
+"up": 353,
+"max": 1952,
+"h": 3.3,
+"znak": 0.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.81,
+"skala": 0.11,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [
+"Eva Lake",
+"Miller Lake"
+],
+"schr_po": [],
+"q": "Q22446219",
+"jez": 1,
+"wysw": 0,
+"zdj": 1
+},
+{
+"hub": "h-ca-revelstoke",
+"i": 1,
+"n": "Giant Cedars Boardwalk",
+"key": "Giant Cedars Boardwalk",
+"ll": [
+-117.90599,
+51.10693
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Kładka przez las wiekowych cedrów w Mount Revelstoke National Park.",
+"snap": 29,
+"szlak": false,
+"wys": 642,
+"gora": -80,
+"kier": 0.33,
+"zasieg": 3.6,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"las": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 3
+}
+]
+}
