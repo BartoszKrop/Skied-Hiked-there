@@ -1,0 +1,285 @@
+{
+"region": "h-pl-sokoliki",
+"box": [
+50.12962,
+19.43289,
+50.53317,
+19.94948
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pl-sokoliki",
+"i": 0,
+"n": "Ojców – Maczuga Herkulesa",
+"key": "Ojców – Maczuga Herkulesa",
+"ll": [
+19.78299,
+50.2429
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Ojców",
+"Maczuga Herkulesa"
+],
+"opis": "Skałki i jaskinie wokół Ojcowskiego Parku Narodowego.",
+"snap": 28,
+"szlak": true,
+"wys": 392,
+"gora": -41,
+"kier": 0.03,
+"zasieg": 0.6,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+364,
+"?",
+4.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {},
+"start": [
+"Parking \"Pod Zamkiem\"",
+[
+19.83137,
+50.21121
+],
+"park"
+],
+"km": 6.5,
+"up": 149,
+"max": 464,
+"h": 1.7,
+"znak": 0.754,
+"asfalt": 0.589,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.637,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q6725877",
+"jez": 9,
+"wysw": 33211,
+"zdj": 0
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 1,
+"n": "Zamek Ogrodzieniec",
+"key": "Jura – Zamek Ogrodzieniec",
+"ll": [
+19.55289,
+50.45317
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Ruiny średniowiecznego zamku na szlaku Orlich Gniazd.",
+"snap": 70,
+"szlak": false,
+"wys": 459,
+"gora": 18,
+"kier": 0.69,
+"zasieg": 8.8,
+"las500": {
+"las": 0.49,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.29
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 217,
+"txt": {},
+"start": [
+"?",
+[
+19.54807,
+50.45323
+],
+"park"
+],
+"km": 0.8,
+"up": 8,
+"max": 448,
+"h": 0.2,
+"znak": 0.86,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q21155924",
+"jez": 16,
+"wysw": 49805,
+"zdj": 342
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 2,
+"n": "Ojców",
+"key": "Ojców",
+"ll": [
+19.82948,
+50.20962
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wieś w Dolinie Prądnika z ruinami zamku, wapiennymi skałami i siedzibą Ojcowskiego Parku Narodowego.",
+"snap": 26,
+"szlak": true,
+"wys": 333,
+"gora": -69,
+"kier": 0.0,
+"zasieg": 0.5,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.03
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 200,
+"txt": {},
+"start": [
+"Parking \"Pod Zamkiem\"",
+[
+19.83137,
+50.21121
+],
+"park"
+],
+"km": 0.5,
+"up": 9,
+"max": 343,
+"h": 0.1,
+"znak": 1.0,
+"asfalt": 0.019,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.313,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.4,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.4
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 63
+},
+{
+"hub": "h-pl-sokoliki",
+"i": 3,
+"n": "Maczuga Herkulesa",
+"key": "Maczuga Herkulesa",
+"ll": [
+19.78299,
+50.2429
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Samotna wapienna skała pod zamkiem w Pieskowej Skale, najbardziej znany symbol Jury.",
+"snap": 28,
+"szlak": true,
+"wys": 392,
+"gora": -41,
+"kier": 0.03,
+"zasieg": 0.6,
+"las500": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": [
+364,
+"?",
+4.0
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 35,
+"txt": {},
+"start": [
+"?",
+[
+19.78309,
+50.24245
+],
+"park"
+],
+"km": 0.1,
+"up": 0,
+"max": 386,
+"h": 0.0,
+"znak": 0.441,
+"asfalt": 0.407,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.83,
+"widocz": null,
+"przep45": 0,
+"przep_max": 4,
+"las": {
+"las": 0.67,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": "Q6725877",
+"jez": 9,
+"wysw": 33211,
+"zdj": 302
+}
+]
+}
