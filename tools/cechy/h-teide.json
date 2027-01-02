@@ -1,0 +1,213 @@
+{
+"region": "h-teide",
+"box": [
+28.14637,
+-16.9605,
+28.38526,
+-16.49404
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-teide",
+"i": 0,
+"n": "Teide",
+"key": "Teide – Montaña Blanca",
+"ll": [
+-16.61404,
+28.26896
+],
+"d": "trudna",
+"t": "7–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na 3718 m od drogi TF-21; powyżej 3550 m jest odcinek, na który wymagane jest pozwolenie parku.",
+"snap": 254,
+"szlak": false,
+"wys": 2742,
+"gora": 100,
+"kier": 0.58,
+"zasieg": 5.9,
+"las500": {
+"las": 0.0,
+"skala": 0.98,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1965,
+"?"
+],
+"droga": 1027,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+-16.60323,
+28.25948
+],
+"park"
+],
+"km": 8.3,
+"up": 343,
+"max": 2687,
+"h": 2.5,
+"znak": 0.995,
+"asfalt": 0.005,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 23,
+"las": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q6022239",
+"jez": 4,
+"wysw": 4167,
+"zdj": 10
+},
+{
+"hub": "h-teide",
+"i": 1,
+"n": "Roques de García",
+"key": "Roques de García",
+"ll": [
+-16.63465,
+28.22637
+],
+"d": "łatwa",
+"t": "1–1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Krótka pętla wśród formacji skalnych w Parque Nacional del Teide.",
+"snap": 170,
+"szlak": false,
+"wys": 2113,
+"gora": -2,
+"kier": 0.47,
+"zasieg": 3.0,
+"las500": {
+"las": 0.0,
+"skala": 0.66,
+"lod": 0.0,
+"trawa": 0.34
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3236,
+"?"
+],
+"droga": 518,
+"txt": {
+"petla": 1
+},
+"start": [
+"Roques de García",
+[
+-16.62978,
+28.22342
+],
+"park"
+],
+"km": 1.4,
+"up": 8,
+"max": 2150,
+"h": 0.3,
+"znak": 0.866,
+"asfalt": 0.134,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.134,
+"widocz": null,
+"przep45": 0,
+"przep_max": 19,
+"las": {
+"las": 0.0,
+"skala": 0.74,
+"lod": 0.0,
+"trawa": 0.07
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 94
+},
+{
+"hub": "h-teide",
+"i": 2,
+"n": "Wąwóz Masca",
+"key": "Masca – wąwóz",
+"ll": [
+-16.8405,
+28.30526
+],
+"d": "średnia",
+"t": "3–4 h",
+"ct": "k",
+"rt": null,
+"opis": "Zejście wąwozem do morza; powrót łodzią, trzeba zaplanować transport.",
+"snap": 3,
+"szlak": false,
+"wys": 606,
+"gora": -93,
+"kier": 0.03,
+"zasieg": 1.6,
+"las500": {
+"las": 0.37,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 41,
+"txt": {},
+"start": [
+"Masca",
+[
+-16.84038,
+28.3058
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 614,
+"h": 0.1,
+"znak": 0.0,
+"asfalt": 0.068,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.44
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 86
+}
+]
+}
