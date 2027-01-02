@@ -1,0 +1,271 @@
+{
+"region": "h-ca-yoho",
+"box": [
+51.13039,
+-116.71151,
+51.58022,
+-116.35346
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-yoho",
+"i": 0,
+"n": "Emerald Lake Loop",
+"key": "Emerald Lake Loop",
+"ll": [
+-116.54099,
+51.44071
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Pętla ok. 5 km wokół szmaragdowego jeziora w Yoho, z lodge nad brzegiem. Łatwa i płaska, odpowiednia dla rodzin.",
+"snap": 79,
+"szlak": false,
+"wys": 1299,
+"gora": -70,
+"kier": 0.56,
+"zasieg": 4.3,
+"las500": {
+"las": 0.58,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": [
+66,
+"Emerald Lake",
+186.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 151,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"petla": 1
+},
+"start": [
+"Emerald Lake Parking",
+[
+-116.54119,
+51.43895
+],
+"park"
+],
+"km": 0.3,
+"up": 0,
+"max": 1308,
+"h": 0.1,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.2,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.5,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Emerald Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 53
+},
+{
+"hub": "h-ca-yoho",
+"i": 1,
+"n": "Iceline Trail",
+"key": "Iceline Trail",
+"ll": [
+-116.48578,
+51.48729
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak po lodowcach i morenach pod Takakkaw. Widoki na lodowiec Daly.",
+"snap": 0,
+"szlak": false,
+"wys": 1687,
+"gora": -24,
+"kier": 0.39,
+"zasieg": 4.4,
+"las500": {
+"las": 0.91,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.09
+},
+"jezioro": [
+229,
+"Hidden Lakes",
+3.2
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 6557,
+"txt": {
+"widok": 1
+},
+"start": [
+"Emerald Lake Parking",
+[
+-116.54119,
+51.43895
+],
+"park"
+],
+"km": 19.0,
+"up": 691,
+"max": 1836,
+"h": 5.4,
+"znak": 0.0,
+"asfalt": 0.045,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.541,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.84,
+"skala": 0.13,
+"lod": 0.0,
+"trawa": 0.01
+},
+"wody_po": [
+"Emerald Lake",
+"Hidden Lakes",
+"Yoho Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-yoho",
+"i": 2,
+"n": "Takakkaw Falls",
+"key": "Takakkaw Falls",
+"ll": [
+-116.47346,
+51.50022
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Jeden z najwyższych wodospadów Kanady (373 m), krótki spacer od parkingu.",
+"snap": 337,
+"szlak": false,
+"wys": 1859,
+"gora": 40,
+"kier": 0.44,
+"zasieg": 3.5,
+"las500": {
+"las": 0.4,
+"skala": 0.54,
+"lod": 0.0,
+"trawa": 0.06
+},
+"jezioro": null,
+"wodospad": [
+0,
+"Takakkaw Falls"
+],
+"schronisko": null,
+"kolejka": null,
+"droga": 8216,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"Emerald Lake Parking",
+[
+-116.54119,
+51.43895
+],
+"park"
+],
+"km": 23.1,
+"up": 880,
+"max": 1836,
+"h": 6.6,
+"znak": 0.002,
+"asfalt": 0.076,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.53,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.85,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.03
+},
+"wody_po": [
+"Emerald Lake",
+"Hidden Lakes",
+"Yoho Lake"
+],
+"schr_po": [],
+"q": "Q572771",
+"jez": 11,
+"wysw": 14410,
+"zdj": 22
+},
+{
+"hub": "h-ca-yoho",
+"i": 3,
+"n": "Wapta Falls",
+"key": "Wapta Falls",
+"ll": [
+-116.59151,
+51.21039
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szeroki wodospad na rzece Kicking Horse, ok. 2 km w jedną stronę.",
+"snap": 13,
+"szlak": false,
+"wys": 1102,
+"gora": -35,
+"kier": 0.5,
+"zasieg": 4.5,
+"las500": {
+"las": 0.78,
+"skala": 0.08,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
