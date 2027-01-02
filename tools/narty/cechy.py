@@ -30,6 +30,17 @@ def cechy(p):
             "wyciagi": {k: v.get("count") for k, v in wyciagi.items()}}
 
 
+def z_apki(r, c):
+    """liczby z aplikacji (Bergfex i strony ośrodków) są ważniejsze; z OpenSkiMap tylko to, czego w niej brak"""
+    km_ = r.get("k") or round(sum(c["trasy"].values()), 1)
+    d, zr = r.get("d"), "apka"
+    if not (isinstance(d, list) and sum(d)):  # brak podziału na kolory: proporcje z OpenSkiMap na długość z aplikacji
+        t = c["trasy"]; d = [t.get("novice", 0), t.get("easy", 0), t.get("intermediate", 0), t.get("advanced", 0) + t.get("expert", 0)]; zr = "openskimap"
+    s = sum(d)
+    return {"km": km_, "kolory": [round(x / s, 3) for x in d] if s else None, "kolory_z": zr if s else None,
+            "gora": r.get("e") or c["max"], "dol": c["min"], "wyciagi": c["wyciagi"]}
+
+
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "Mountained-cechy/1.0 (https://mountained.pl)"})
     F = json.load(urllib.request.urlopen(req, timeout=600))["features"]
@@ -44,7 +55,7 @@ def main():
         k = [(abs(math.log(dl / max(r.get("k") or dl, 1))) + km((r["x"], r["y"]), ll) / 10, ll, c) for ll, dl, c in A if km((r["x"], r["y"]), ll) < 15]
         if not k: brak.append(r["n"]); continue
         _, ll, c = min(k, key=lambda x: x[0])
-        out[r["id"]] = {"n": r["n"], "c": r["c"], "odl_km": round(km((r["x"], r["y"]), ll), 1), "k_apka": r.get("k"), **c}
+        out[r["id"]] = {"n": r["n"], "c": r["c"], "osm": c["nazwa"], "odl_km": round(km((r["x"], r["y"]), ll), 1), **z_apki(r, c)}
     json.dump(out, open("tools/narty/pomiary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("dopasowane:", len(out), "bez dopasowania:", len(brak), brak[:20])
     assert out, "nic nie dopasowano (zmienił się format danych?)"

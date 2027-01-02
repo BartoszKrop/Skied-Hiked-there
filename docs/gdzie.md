@@ -70,4 +70,4 @@ Styl: `grep -n "komentarz sekcji\|#id\|.klasa" src/app.css`, potem `sed -n` na t
 ## Karty cech i podobieństwo („Podobne miejsca”)
 - `tools/cechy.py` (Actions `cechy.yml`, parametr: `tatry`, id huba albo kody krajów; kraje idą przez `tools/cechy_kolejka.sh`, push `tools/cechy.zam` też uruchamia) → `tools/cechy/<region>.json`: droga od parkingu lub przystanku, trudność, łańcuchy, przepaście, widok, woda, las, popularność. Tylko cele ze współrzędnymi.
 - `tools/podobne.py tatry "Kościelec"`: najbardziej podobne cele; wagi w `OSIE`. Łączy pomiary z `tools/cechy/<region>-wiedza.json` (oceny AI: rodzaj miejsca, skała, łańcuchy, ekspozycja, spokój; `pomin` = tylko dla wspinaczy lub z przewodnikiem). Położenie się nie liczy. Wyniki: projekt, `rekomendacje-gust-koncepcja.md`.
-- `tools/narty/cechy.py` (Actions `narty.yml`): trasy, kolory, wyciągi i wysokości ośrodków z OpenSkiMap → `tools/narty/pomiary.json` (aplikacja tego jeszcze nie czyta).
+- `tools/narty/cechy.py` (Actions `narty.yml`): km, kolory i szczyt z aplikacji (nadrzędne), reszta (wyciągi, dół, brakujące kolory) z OpenSkiMap → `tools/narty/pomiary.json` (aplikacja tego jeszcze nie czyta).
