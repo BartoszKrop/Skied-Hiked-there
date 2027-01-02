@@ -1,0 +1,89 @@
+{
+"region": "h-us-ak-homer",
+"box": [
+59.52562,
+-151.31608,
+59.702619999999996,
+-151.0399
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-ak-homer",
+"i": 0,
+"n": "Grewingk Glacier Lake",
+"key": "Grewingk Glacier Lake",
+"ll": [
+-151.19608,
+59.62262
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "j",
+"rt": null,
+"opis": "Szlak w lesie nad jezioro z krą lodową, dojście łodzią z Homer. Najlepiej sprawdzić rozkład i pływy.",
+"snap": 0,
+"szlak": false,
+"wys": 22,
+"gora": 4,
+"kier": 0.89,
+"zasieg": 11.8,
+"las500": {
+"las": 0.45,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.08
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-us-ak-homer",
+"i": 1,
+"n": "Saddle Trail",
+"key": "Saddle Trail",
+"ll": [
+-151.1599,
+59.60562
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szlak nad zatoką Kachemak do jeziora z widokiem na lodowiec i góry.",
+"snap": 4,
+"szlak": false,
+"wys": 116,
+"gora": -40,
+"kier": 0.36,
+"zasieg": 3.2,
+"las500": {
+"las": 1.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": null,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"brak": "dojście",
+"q": null,
+"zdj": 0
+}
+]
+}
