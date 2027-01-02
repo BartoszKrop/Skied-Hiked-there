@@ -19,6 +19,7 @@ PY
 rm -f .dalej; udane=0
 for h in $lista; do
   if [ $SECONDS -gt 18000 ]; then [ $udane -gt 0 ] && touch .dalej; break; fi
+  [ -f "tools/cechy/$h.json" ] && continue   # zmierzony w międzyczasie przez drugi tor
   echo "== $h"
   if timeout 1500 python3 -u tools/cechy.py "$h"; then zapisz "$h"; udane=$((udane + 1)); else echo "!! nieudane: $h"; fi
 done

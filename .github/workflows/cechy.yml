@@ -12,7 +12,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: cechy
+  group: cechy-${{ inputs.region || 'push' }}   # różne listy krajów idą równolegle
 jobs:
   build:
     runs-on: ubuntu-latest
