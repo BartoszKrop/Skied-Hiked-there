@@ -1,0 +1,79 @@
+{
+"region": "h-wn-pico",
+"box": [
+38.386340000000004,
+-28.521,
+38.54634,
+-28.281
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-wn-pico",
+"i": 0,
+"n": "Montanha do Pico",
+"key": "Montanha do Pico",
+"ll": [
+-28.401,
+38.46634
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Najwyższy szczyt Portugalii (2351 m) zdobywa się po lawie wśród kamiennych znaczników. Rejestracja przed wejściem jest obowiązkowa. Mgła często zasłania widok.",
+"snap": 94,
+"szlak": false,
+"wys": 2237,
+"gora": 249,
+"kier": 0.33,
+"zasieg": 6.7,
+"las500": {
+"las": 0.0,
+"skala": 0.12,
+"lod": 0.0,
+"trawa": 0.88
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2309,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-28.42647,
+38.47066
+],
+"park"
+],
+"km": 6.2,
+"up": 996,
+"max": 2232,
+"h": 4.0,
+"znak": 1.0,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 4,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 0,
+"przep_max": 34,
+"las": {
+"las": 0.0,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.99
+},
+"wody_po": [],
+"schr_po": [
+"Casa da Montanha"
+],
+"q": null,
+"zdj": 15
+}
+]
+}
