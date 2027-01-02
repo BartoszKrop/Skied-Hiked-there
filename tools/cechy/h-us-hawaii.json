@@ -1,0 +1,115 @@
+{
+"region": "h-us-hawaii",
+"box": [
+20.59408,
+-156.29328,
+20.781489999999998,
+-155.93672
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-us-hawaii",
+"i": 0,
+"n": "Sliding Sands Trail",
+"key": "Haleakalā – Sliding Sands",
+"ll": [
+-156.17328,
+20.70149
+],
+"d": "trudna",
+"t": "6–8 h",
+"ct": "g",
+"rt": null,
+"opis": "Zejście do krateru wulkanu na Maui ze startem na ok. 3000 m n.p.m. Księżycowy krajobraz i barwne stożki. Powrót pod górę jest męczący, więc zabierz dużo wody.",
+"snap": null,
+"szlak": false,
+"wys": 2501,
+"gora": 288,
+"kier": 1.0,
+"zasieg": 11.3,
+"las500": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 1.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 7462,
+"txt": {},
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-us-hawaii",
+"i": 4,
+"n": "Pipiwai Trail",
+"key": "Pipiwai Trail",
+"ll": [
+-156.05672,
+20.67408
+],
+"d": "średnia",
+"t": "3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak przez las bambusowy i wodospady Wailua i Waimoku na Maui. Kładki w gęstym lesie.",
+"snap": 19,
+"szlak": true,
+"wys": 191,
+"gora": -165,
+"kier": 0.0,
+"zasieg": 0.4,
+"las500": {
+"las": 0.77,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.23
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1576,
+"txt": {
+"las": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+-156.04517,
+20.66196
+],
+"park"
+],
+"km": 4.5,
+"up": 149,
+"max": 188,
+"h": 1.3,
+"znak": 0.874,
+"asfalt": 0.04,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 243,
+"przep_max": 54,
+"las": {
+"las": 0.89,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"wody_po": [
+"Makahiku Falls"
+],
+"schr_po": [],
+"q": null,
+"zdj": 4
+}
+]
+}
