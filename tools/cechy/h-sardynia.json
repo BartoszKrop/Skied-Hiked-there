@@ -1,0 +1,142 @@
+{
+"region": "h-sardynia",
+"box": [
+40.02828,
+9.37606,
+40.266549999999995,
+9.80978
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-sardynia",
+"i": 0,
+"n": "Cala Goloritzé",
+"key": "Cala Goloritzé",
+"ll": [
+9.68978,
+40.10828
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Szlak ok. 3.5 km do plaży z naturalnym łukiem skalnym; limit wejść w sezonie.",
+"snap": 42,
+"szlak": true,
+"wys": 1,
+"gora": -170,
+"kier": 0.42,
+"zasieg": 8.2,
+"las500": {
+"las": 0.32,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.17
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2896,
+"txt": {},
+"start": [
+"?",
+[
+9.67831,
+40.08314
+],
+"park"
+],
+"km": 7.1,
+"up": 524,
+"max": 468,
+"h": 2.5,
+"znak": 0.333,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.978,
+"widocz": 1,
+"przep45": 162,
+"przep_max": 56,
+"las": {
+"las": 0.75,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.23
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 11
+},
+{
+"hub": "h-sardynia",
+"i": 1,
+"n": "Gola Su Gorropu",
+"key": "Gola Su Gorropu",
+"ll": [
+9.49606,
+40.18655
+],
+"d": "średnia",
+"t": "4–6 h",
+"ct": "g",
+"rt": null,
+"opis": "Wąwóz uznawany za jeden z najgłębszych w Europie, w Sardynii. Wejście do środka wymaga ubrania i butów.",
+"snap": 470,
+"szlak": false,
+"wys": 729,
+"gora": -5,
+"kier": 0.39,
+"zasieg": 2.1,
+"las500": {
+"las": 0.26,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.74
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 2862,
+"txt": {
+"trudne": 1
+},
+"start": [
+"?",
+[
+9.50785,
+40.15865
+],
+"park"
+],
+"km": 8.4,
+"up": 885,
+"max": 1012,
+"h": 3.3,
+"znak": 0.98,
+"asfalt": 0.011,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 3,
+"przep45": 627,
+"przep_max": 62,
+"las": {
+"las": 0.75,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.24
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q1534505",
+"jez": 5,
+"wysw": 13426,
+"zdj": 3
+}
+]
+}
