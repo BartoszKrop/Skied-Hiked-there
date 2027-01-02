@@ -1,0 +1,162 @@
+{
+"region": "h-ch-zinal",
+"box": [
+46.012260000000005,
+7.44975,
+46.206469999999996,
+7.7533
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ch-zinal",
+"i": 1,
+"n": "Lac de Moiry",
+"key": "Lac de Moiry",
+"ll": [
+7.56975,
+46.12647
+],
+"d": "łatwa",
+"t": "2 h",
+"ct": "j",
+"rt": null,
+"opis": "Spacer wokół turkusowego jeziora zaporowego pod lodowcem Moiry. Woda ma charakterystyczny kolor od osadów.",
+"snap": 194,
+"szlak": false,
+"wys": 2223,
+"gora": -122,
+"kier": 0.11,
+"zasieg": 2.1,
+"las500": {
+"las": 0.02,
+"skala": 0.09,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": [
+156,
+"Lac de Moiry",
+233.6
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1966,
+"?"
+],
+"droga": 194,
+"txt": {
+"woda": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+7.57423,
+46.13847
+],
+"park"
+],
+"km": 3.3,
+"up": 120,
+"max": 2277,
+"h": 0.9,
+"znak": 0.996,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 114,
+"przep_max": 53,
+"las": {
+"las": 0.03,
+"skala": 0.62,
+"lod": 0.07,
+"trawa": 0.34
+},
+"wody_po": [
+"Lac de Moiry"
+],
+"schr_po": [],
+"q": "Q870046",
+"jez": 11,
+"wysw": 5918,
+"zdj": 11
+},
+{
+"hub": "h-ch-zinal",
+"i": 2,
+"n": "Cabane du Petit Mountet",
+"key": "Cabane du Petit Mountet",
+"ll": [
+7.6333,
+46.09226
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Schronisko przy morenie lodowca w Zinal.",
+"snap": 11,
+"szlak": true,
+"wys": 2135,
+"gora": -54,
+"kier": 0.44,
+"zasieg": 3.2,
+"las500": {
+"las": 0.17,
+"skala": 0.35,
+"lod": 0.03,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+0,
+"Cabane du Petit Mountet"
+],
+"kolejka": [
+5127,
+"Zinal"
+],
+"droga": 3815,
+"txt": {
+"schron": 1
+},
+"start": [
+"?",
+[
+7.63037,
+46.12727
+],
+"park"
+],
+"km": 8.5,
+"up": 492,
+"max": 2131,
+"h": 3.0,
+"znak": 0.997,
+"asfalt": 0.008,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 331,
+"przep_max": 47,
+"las": {
+"las": 0.43,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.41
+},
+"wody_po": [],
+"schr_po": [
+"Cabane du Petit Mountet"
+],
+"q": null,
+"zdj": 15
+}
+]
+}
