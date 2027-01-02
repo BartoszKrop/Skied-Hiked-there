@@ -1,0 +1,80 @@
+{
+"region": "h-pl-roztocze",
+"box": [
+50.3125,
+23.0552,
+50.4725,
+23.2952
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-pl-roztocze",
+"i": 0,
+"n": "Rezerwat Szumy na Tanwi",
+"key": "Rezerwat Szumy na Tanwi",
+"ll": [
+23.1752,
+50.3925
+],
+"d": "łatwa",
+"t": "1–2 h",
+"ct": "g",
+"rt": null,
+"opis": "Kaskady Tanwi na Roztoczu; spokojny spacer.",
+"snap": 2,
+"szlak": true,
+"wys": 242,
+"gora": -10,
+"kier": 0.19,
+"zasieg": 1.6,
+"las500": {
+"las": 0.95,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.05
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": null,
+"droga": 1324,
+"txt": {
+"rodzina": 1,
+"cisza": 1
+},
+"start": [
+"?",
+[
+23.19723,
+50.39358
+],
+"park"
+],
+"km": 3.8,
+"up": 0,
+"max": 255,
+"h": 0.9,
+"znak": 0.93,
+"asfalt": 0.025,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 0.807,
+"widocz": null,
+"przep45": 0,
+"przep_max": 9,
+"las": {
+"las": 0.88,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"wody_po": [
+"Szumy na Tanwi"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+}
+]
+}
