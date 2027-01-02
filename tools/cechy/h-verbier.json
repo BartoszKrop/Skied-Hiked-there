@@ -1,0 +1,580 @@
+{
+"region": "h-verbier",
+"box": [
+45.9391,
+6.91989,
+46.20241,
+7.43867
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-chamonix",
+"i": 18,
+"n": "Col de Balme",
+"key": "Col de Balme",
+"ll": [
+6.97029,
+46.02637
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Przełęcz na granicy francusko-szwajcarskiej z widokiem na dolinę Chamonix.",
+"snap": 0,
+"szlak": true,
+"wys": 2201,
+"gora": 24,
+"kier": 0.58,
+"zasieg": 5.9,
+"las500": {
+"las": 0.0,
+"skala": 0.02,
+"lod": 0.0,
+"trawa": 0.98
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+39,
+"Refuge du Col de Balme"
+],
+"kolejka": [
+256,
+"Col de Balme"
+],
+"droga": 2431,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"Le Tour",
+[
+6.94662,
+46.00384
+],
+"stop"
+],
+"km": 8.6,
+"up": 711,
+"max": 2201,
+"h": 3.6,
+"znak": 1.0,
+"asfalt": 0.035,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.707,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 31,
+"las": {
+"las": 0.04,
+"skala": 0.06,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [
+"Refuge du Col de Balme"
+],
+"q": "Q2982009",
+"jez": 6,
+"wysw": 3545,
+"zdj": 0
+},
+{
+"hub": "h-verbier",
+"i": 0,
+"n": "Mont Fort (3328 m)",
+"key": "Mont Fort (3328 m)",
+"ll": [
+7.31867,
+46.08096
+],
+"d": "trudna",
+"t": "7–9 h",
+"ct": "g",
+"rt": null,
+"opis": "Wymagający szczyt nad Verbier, z widokiem na Mont Blanc i Matterhorn. Wejście wymaga dobrej kondycji i pogody.",
+"snap": 53,
+"szlak": false,
+"wys": 3328,
+"gora": 265,
+"kier": 1.0,
+"zasieg": 15.8,
+"las500": {
+"las": 0.0,
+"skala": 1.0,
+"lod": 0.52,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+103,
+"Mont-Fort"
+],
+"droga": 4590,
+"txt": {
+"widok": 1,
+"trudne": 1
+},
+"brak": "dojście",
+"q": "Q674001",
+"jez": 13,
+"wysw": 10391,
+"zdj": 54
+},
+{
+"hub": "h-verbier",
+"i": 1,
+"n": "Lac des Vaux – Savoleyres",
+"key": "Lac des Vaux – Savoleyres",
+"ll": [
+7.21229,
+46.12241
+],
+"d": "łatwa",
+"t": "2–3 h",
+"ct": "g",
+"rt": [
+"Lac des Vaux",
+"Savoleyres"
+],
+"opis": "Jezioro Vaux nad Verbier, spacer ze stacji gondoli. Idealny na krótki dzień.",
+"snap": 110,
+"szlak": false,
+"wys": 2336,
+"gora": 183,
+"kier": 0.92,
+"zasieg": 13.0,
+"las500": {
+"las": 0.23,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+28,
+"La Tournelle"
+],
+"droga": 1137,
+"txt": {
+"woda": 1,
+"rodzina": 1,
+"kolej": 1
+},
+"start": [
+"Croix de Coeur",
+[
+7.23243,
+46.12191
+],
+"park"
+],
+"km": 12.5,
+"up": 592,
+"max": 2541,
+"h": 3.8,
+"znak": 0.705,
+"asfalt": 0.0,
+"ubz_m": 225,
+"sac": 3,
+"sac_znane": 0.978,
+"widocz": null,
+"przep45": 625,
+"przep_max": 49,
+"las": {
+"las": 0.04,
+"skala": 0.1,
+"lod": 0.0,
+"trawa": 0.85
+},
+"wody_po": [
+"?",
+"Lac des Vaux"
+],
+"schr_po": [],
+"q": "Q22434249",
+"jez": 1,
+"wysw": 0,
+"zdj": 12
+},
+{
+"hub": "h-verbier",
+"i": 2,
+"n": "Champex-Lac – Fenêtre d'Arpette",
+"key": "Champex-Lac – Fenêtre d'Arpette",
+"ll": [
+7.03989,
+46.0191
+],
+"d": "trudna",
+"t": "6–7 h",
+"ct": "g",
+"rt": [
+"Champex-Lac",
+"Fenêtre d'Arpette"
+],
+"opis": "Jeden z najpiękniejszych wariantów Tour du Mont Blanc, przez przełęcz Fenêtre d'Arpette (2665 m). Odcinek jest trudny, z blokami skalnymi i lodowcem Trient.",
+"snap": 1,
+"szlak": true,
+"wys": 2628,
+"gora": 96,
+"kier": 0.42,
+"zasieg": 5.7,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.02,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4701,
+"Combe de la Breya"
+],
+"droga": 3015,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Champex, Lac",
+[
+7.11637,
+46.03021
+],
+"stop"
+],
+"km": 13.5,
+"up": 1137,
+"max": 2625,
+"h": 4.9,
+"znak": 0.991,
+"asfalt": 0.084,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.958,
+"widocz": 5,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.45,
+"skala": 0.14,
+"lod": 0.0,
+"trawa": 0.36
+},
+"wody_po": [
+"?",
+"Lac de Champex"
+],
+"schr_po": [],
+"q": null,
+"zdj": 25
+},
+{
+"hub": "h-verbier",
+"i": 4,
+"n": "Lac des Vaux",
+"key": "Lac des Vaux",
+"ll": [
+7.2727,
+46.1076
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Górskie jezioro nad Verbier, przy wyciągach, z widokiem na okoliczne szczyty.",
+"snap": 131,
+"szlak": false,
+"wys": 2535,
+"gora": -10,
+"kier": 0.0,
+"zasieg": 0.6,
+"las500": {
+"las": 0.0,
+"skala": 0.23,
+"lod": 0.0,
+"trawa": 0.49
+},
+"jezioro": [
+127,
+"Lac des Vaux",
+16.8
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+411,
+"Lac des Vaux 2"
+],
+"droga": 2418,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Croix de Coeur",
+[
+7.23243,
+46.12191
+],
+"park"
+],
+"km": 9.2,
+"up": 421,
+"max": 2543,
+"h": 2.9,
+"znak": 0.597,
+"asfalt": 0.0,
+"ubz_m": 115,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 282,
+"przep_max": 50,
+"las": {
+"las": 0.04,
+"skala": 0.13,
+"lod": 0.0,
+"trawa": 0.83
+},
+"wody_po": [
+"?",
+"Lac des Vaux"
+],
+"schr_po": [],
+"q": "Q6468040",
+"jez": 3,
+"wysw": 963,
+"zdj": 0
+},
+{
+"hub": "h-verbier",
+"i": 5,
+"n": "Savoleyres",
+"key": "Savoleyres",
+"ll": [
+7.21229,
+46.12241
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Widokowy grzbiet nad Verbier z panoramą doliny Rodanu i masywu Grand Combin.",
+"snap": 110,
+"szlak": false,
+"wys": 2336,
+"gora": 183,
+"kier": 0.92,
+"zasieg": 13.0,
+"las500": {
+"las": 0.23,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.75
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+28,
+"La Tournelle"
+],
+"droga": 1137,
+"txt": {
+"widok": 1,
+"gran": 1
+},
+"start": [
+"Croix de Coeur",
+[
+7.23243,
+46.12191
+],
+"park"
+],
+"km": 3.4,
+"up": 154,
+"max": 2330,
+"h": 1.1,
+"znak": 0.979,
+"asfalt": 0.0,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 0.919,
+"widocz": null,
+"przep45": 0,
+"przep_max": 16,
+"las": {
+"las": 0.07,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.88
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q22434249",
+"jez": 1,
+"wysw": 0,
+"zdj": 12
+},
+{
+"hub": "h-verbier",
+"i": 6,
+"n": "Champex-Lac",
+"key": "Champex-Lac",
+"ll": [
+7.11682,
+46.03058
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Miejscowość nad jeziorem, przystanek na trasie Tour du Mont Blanc.",
+"snap": 54,
+"szlak": true,
+"wys": 1489,
+"gora": -111,
+"kier": 0.25,
+"zasieg": 2.5,
+"las500": {
+"las": 0.65,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.11
+},
+"jezioro": [
+79,
+"Lac de Champex",
+21.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+356,
+"?"
+],
+"droga": 5,
+"txt": {
+"woda": 1
+},
+"start": [
+"Champex, Lac",
+[
+7.11637,
+46.03021
+],
+"stop"
+],
+"km": 0.2,
+"up": 9,
+"max": 1489,
+"h": 0.1,
+"znak": 0.503,
+"asfalt": 0.934,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [
+"Lac de Champex"
+],
+"schr_po": [],
+"q": "Q3301689",
+"jez": 7,
+"wysw": 2263,
+"zdj": 22
+},
+{
+"hub": "h-verbier",
+"i": 7,
+"n": "Fenêtre d'Arpette",
+"key": "Fenêtre d'Arpette",
+"ll": [
+7.03989,
+46.0191
+],
+"d": "trudna",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wysoka, kamienista przełęcz w masywie Mont Blanc, wymagający wariant Tour du Mont Blanc.",
+"snap": 1,
+"szlak": true,
+"wys": 2628,
+"gora": 96,
+"kier": 0.42,
+"zasieg": 5.7,
+"las500": {
+"las": 0.0,
+"skala": 0.85,
+"lod": 0.02,
+"trawa": 0.15
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+4701,
+"Combe de la Breya"
+],
+"droga": 3015,
+"txt": {
+"trudne": 1
+},
+"start": [
+"Champex, télé",
+[
+7.10672,
+46.0317
+],
+"stop"
+],
+"km": 12.6,
+"up": 1127,
+"max": 2626,
+"h": 5.6,
+"znak": 0.989,
+"asfalt": 0.02,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 1.0,
+"widocz": 5,
+"przep45": 0,
+"przep_max": 39,
+"las": {
+"las": 0.46,
+"skala": 0.15,
+"lod": 0.0,
+"trawa": 0.38
+},
+"wody_po": [
+"?"
+],
+"schr_po": [],
+"q": null,
+"zdj": 25
+}
+]
+}
