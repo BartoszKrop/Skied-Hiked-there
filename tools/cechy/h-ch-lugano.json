@@ -1,0 +1,302 @@
+{
+"region": "h-ch-lugano",
+"box": [
+45.897110000000005,
+8.71284,
+46.12052,
+9.127559999999999
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ticino",
+"i": 1,
+"n": "Monte Generoso",
+"key": "Monte Generoso",
+"ll": [
+9.05209,
+45.95216
+],
+"d": "średnia",
+"t": "wjazd lub 4–5 h",
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad jeziorem Lugano, z kolejką zębatą. Ze szczytu widać Alpy, równinę Padu i jeziora.",
+"snap": 6,
+"szlak": true,
+"wys": 1046,
+"gora": -40,
+"kier": 0.28,
+"zasieg": 4.1,
+"las500": {
+"las": 0.52,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.48
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3619,
+"?"
+],
+"droga": 6,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"Monte Generoso Vetta",
+[
+9.01887,
+45.92794
+],
+"stop"
+],
+"km": 11.8,
+"up": 628,
+"max": 1638,
+"h": 3.7,
+"znak": 0.985,
+"asfalt": 0.054,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 30,
+"las": {
+"las": 0.33,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.65
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 12
+},
+{
+"hub": "h-ch-lugano",
+"i": 0,
+"n": "Monte San Salvatore",
+"key": "Monte San Salvatore",
+"ll": [
+8.9473,
+45.97711
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Wejście na szczyt z kościołem i panoramą miasta Lugano i jeziora. Można zjechać kolejką.",
+"snap": 28,
+"szlak": true,
+"wys": 871,
+"gora": 369,
+"kier": 0.97,
+"zasieg": 10.8,
+"las500": {
+"las": 0.86,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.14
+},
+"jezioro": [
+559,
+"Lago di Lugano",
+30454.1
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3370,
+"?"
+],
+"droga": 523,
+"txt": {
+"widok": 1,
+"woda": 1,
+"kolej": 1
+},
+"start": [
+"San Salvatore (Vetta)",
+[
+8.94614,
+45.97677
+],
+"stop"
+],
+"km": 0.2,
+"up": 0,
+"max": 874,
+"h": 0.1,
+"znak": 0.873,
+"asfalt": 0.964,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 21,
+"las": {
+"las": 0.8,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.0
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q16543",
+"jez": 20,
+"wysw": 13685,
+"zdj": 0
+},
+{
+"hub": "h-ch-lugano",
+"i": 1,
+"n": "Monte Boglia",
+"key": "Monte Boglia",
+"ll": [
+9.00756,
+46.02978
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Szczyt nad Lugano z widokiem na jezioro.",
+"snap": 6,
+"szlak": true,
+"wys": 1479,
+"gora": 285,
+"kier": 1.0,
+"zasieg": 13.6,
+"las500": {
+"las": 0.78,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.22
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5712,
+"?"
+],
+"droga": 1316,
+"txt": {
+"widok": 1,
+"woda": 1
+},
+"start": [
+"?",
+[
+8.99829,
+46.01328
+],
+"park"
+],
+"km": 7.7,
+"up": 684,
+"max": 1479,
+"h": 3.4,
+"znak": 0.978,
+"asfalt": 0.055,
+"ubz_m": 0,
+"sac": 3,
+"sac_znane": 0.987,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 32,
+"las": {
+"las": 0.74,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.17
+},
+"wody_po": [],
+"schr_po": [],
+"q": "Q870031",
+"jez": 12,
+"wysw": 2669,
+"zdj": 0
+},
+{
+"hub": "h-ch-lugano",
+"i": 2,
+"n": "Monte Lema",
+"key": "Monte Lema",
+"ll": [
+8.83284,
+46.04052
+],
+"d": "średnia",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Początek grzbietowego szlaku w stronę Monte Tamaro.",
+"snap": 9,
+"szlak": true,
+"wys": 1597,
+"gora": 213,
+"kier": 0.86,
+"zasieg": 13.6,
+"las500": {
+"las": 0.45,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.55
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": [
+200,
+"Ristorante-Ostello Vetta Monte Lema"
+],
+"kolejka": [
+147,
+"Monte Lema"
+],
+"droga": 1656,
+"txt": {},
+"start": [
+"Miglieglia, Paese",
+[
+8.85771,
+46.02418
+],
+"stop"
+],
+"km": 9.4,
+"up": 881,
+"max": 1595,
+"h": 4.3,
+"znak": 0.966,
+"asfalt": 0.154,
+"ubz_m": 0,
+"sac": 2,
+"sac_znane": 1.0,
+"widocz": 2,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.56,
+"skala": 0.01,
+"lod": 0.0,
+"trawa": 0.32
+},
+"wody_po": [],
+"schr_po": [
+"Ristorante-Ostello Vetta Monte Lema"
+],
+"q": "Q674610",
+"jez": 14,
+"wysw": 5329,
+"zdj": 10
+}
+]
+}
