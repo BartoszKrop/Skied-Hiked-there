@@ -1,0 +1,230 @@
+{
+"region": "h-ca-cape-breton",
+"box": [
+46.560500000000005,
+-60.53767,
+46.73993,
+-60.2408
+],
+"data": "2027-01-02",
+"cele": [
+{
+"hub": "h-ca-cape-breton",
+"i": 0,
+"n": "Skyline Trail",
+"key": "Skyline Trail",
+"ll": [
+-60.404,
+46.6405
+],
+"d": "łatwa",
+"t": "1.5 h",
+"ct": "g",
+"rt": null,
+"opis": "Wysokogórska trasa grzbietowa z widokami na Jasper. Dwa dni, z noclegiem.",
+"snap": 21,
+"szlak": false,
+"wys": 18,
+"gora": -5,
+"kier": 0.44,
+"zasieg": 4.9,
+"las500": {
+"las": 0.68,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.12
+},
+"jezioro": [
+197,
+"Freshwater Lake",
+81.5
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+1956,
+"?"
+],
+"droga": 21,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-60.40337,
+46.64163
+],
+"park"
+],
+"km": 0.4,
+"up": 8,
+"max": 16,
+"h": 0.1,
+"znak": 0.0,
+"asfalt": 1.0,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 7,
+"las": {
+"las": 0.0,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.33
+},
+"wody_po": [
+"Freshwater Lake"
+],
+"schr_po": [],
+"q": null,
+"zdj": 2
+},
+{
+"hub": "h-ca-cape-breton",
+"i": 1,
+"n": "Franey Trail",
+"key": "Franey Trail",
+"ll": [
+-60.41767,
+46.65993
+],
+"d": "średnia",
+"t": "2–3 h",
+"ct": "g",
+"rt": null,
+"opis": "Panorama nad doliną i Atlantykiem. Jedna z najładniejszych tras Cape Breton.",
+"snap": 2,
+"szlak": false,
+"wys": 55,
+"gora": -9,
+"kier": 0.42,
+"zasieg": 5.7,
+"las500": {
+"las": 0.98,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.02
+},
+"jezioro": [
+543,
+"?",
+62.4
+],
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+3598,
+"?"
+],
+"droga": 398,
+"txt": {
+"widok": 1
+},
+"start": [
+"?",
+[
+-60.39065,
+46.65121
+],
+"park"
+],
+"km": 6.7,
+"up": 93,
+"max": 55,
+"h": 1.6,
+"znak": 0.0,
+"asfalt": 0.781,
+"ubz_m": 0,
+"sac": null,
+"sac_znane": 1.0,
+"widocz": null,
+"przep45": 0,
+"przep_max": 15,
+"las": {
+"las": 0.34,
+"skala": 0.05,
+"lod": 0.0,
+"trawa": 0.19
+},
+"wody_po": [
+"?",
+"Clyburn Brook"
+],
+"schr_po": [],
+"q": null,
+"zdj": 0
+},
+{
+"hub": "h-ca-cape-breton",
+"i": 3,
+"n": "Middle Head",
+"key": "Middle Head",
+"ll": [
+-60.3608,
+46.65655
+],
+"d": "łatwa",
+"t": null,
+"ct": "g",
+"rt": null,
+"opis": "Wąski przylądek między zatokami z krótkim spacerem i widokami na morze.",
+"snap": 16,
+"szlak": true,
+"wys": 17,
+"gora": 11,
+"kier": 0.78,
+"zasieg": 8.4,
+"las500": {
+"las": 0.28,
+"skala": 0.03,
+"lod": 0.0,
+"trawa": 0.0
+},
+"jezioro": null,
+"wodospad": null,
+"schronisko": null,
+"kolejka": [
+5633,
+"?"
+],
+"droga": 855,
+"txt": {
+"widok": 1,
+"rodzina": 1
+},
+"start": [
+"?",
+[
+-60.37953,
+46.65596
+],
+"park"
+],
+"km": 3.4,
+"up": 44,
+"max": 42,
+"h": 0.8,
+"znak": 0.699,
+"asfalt": 0.301,
+"ubz_m": 0,
+"sac": 1,
+"sac_znane": 1.0,
+"widocz": 1,
+"przep45": 0,
+"przep_max": 35,
+"las": {
+"las": 0.66,
+"skala": 0.0,
+"lod": 0.0,
+"trawa": 0.21
+},
+"wody_po": [],
+"schr_po": [],
+"q": null,
+"zdj": 2
+}
+]
+}
