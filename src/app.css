@@ -2200,7 +2200,7 @@ body.light{--stv:#0a6a4d;--stp:#6b4300}body:not(.light) :is(#lowc .lwb,#sheet #s
 .tiqn{display:block;width:100%;padding:3px 0 11px;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.tiqn b{display:block;font:800 var(--t22)/1.1 var(--fd)}.tiqn small{color:var(--mute);font-size:var(--t13)}
 .tiqb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.tiqb button{height:46px;border:0;border-radius:var(--r2);color:#14203a;font:800 var(--t22) var(--fb);cursor:pointer}.tiqb button:active{transform:scale(.95)}
 .tiqf{display:flex;justify-content:space-between}.tiqf button{min-height:42px;padding:0 2px;border:0;background:none;color:var(--mute);font:600 var(--t13) var(--fb);cursor:pointer}
-#tiers .chip{touch-action:manipulation}.tinx h3 i{font-style:normal;color:var(--mute);font-weight:600;font-size:var(--t15)}#tiers .tinx .box{background:none;border-style:dashed}#tiers .tinx .chip.m{opacity:.75;border-color:var(--line);color:var(--mute)}
+#tiers .chip{touch-action:manipulation}.tinxh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tinxh h3{margin:0}.tinxh .ic{width:18px;height:18px;color:var(--mute)}.tinxh[aria-expanded=false] .ic{transform:rotate(0)}.tinxh[aria-expanded=true] .ic{transform:rotate(180deg)}.tiers .tinx.over{outline:2px solid var(--accent)}.tinx h3 i{font-style:normal;color:var(--mute);font-weight:600;font-size:var(--t15)}#tiers .tinx .box{background:none;border-style:dashed}#tiers .tinx .chip.m{opacity:.75;border-color:var(--line);color:var(--mute)}
 
 /* 3D z kartami (14h): karty przesuwane w bok prowadzą kamerę */
 #acctov.full:has(.m3c){bottom:0}

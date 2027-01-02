@@ -7,7 +7,7 @@
   ten sam wybór w kafelku nagłówka i na obrazkach (`periodData`); tłumaczenia: `tr()`, `I18N`, `I18P`.
 
 ## Tier lista (dolny pasek, `#v-tier`: `#tiers`)
-- Na górze jedno pytanie naraz (`tierAsk`: nazwa i S–D, „Nie do oceny”, „Później”), niżej lista do przeciągania. Dwa dotknięcia nazwy przenoszą ją do „Nie do oceny” na samym dole i z powrotem (`tierSet`; osobne pola `v.nt` / `v.nh[i]`, nie są tierem i nigdzie się nie liczą).
+- Na górze jedno pytanie naraz (`tierAsk`: nazwa i S–D, „Nie do oceny”, „Później”), niżej lista do przeciągania. Dwa dotknięcia nazwy przenoszą ją do „Nie do oceny” na samym dole (domyślnie zwinięte, `TIXO`; przeciągnąć można też na sam nagłówek) i z powrotem (`tierSet`; osobne pola `v.nt` / `v.nh[i]`, nie są tierem i nigdzie się nie liczą).
 - Zawsze rozłożona do układania (cudzy profil tylko do czytania), pod nią lista życzeń i „Gdzie jechać dalej”.
 
 ## Kolory krajobrazu
@@ -35,6 +35,6 @@
   Na cudzym profilu bez ptaszków.
 - **Żadnych rysunków, odcisków ani flag przy nazwach miejsc w Rankingach** (decyzja właściciela).
 - Pieczątki schronisk w „Moich rankingach”: `stampCard` – pieczątki schronisk (test) z pola `sk` szlaków, zebrana = odhaczony szlak do chaty albo szarlotka `v.sz`.
-- „Gdzie jechać dalej” (`07b-recommend.js`, dół zakładki Tier lista, pod tierami i listą życzeń, tylko zima, kraje `REC_CC`): przewidywana ocena = 3,5 + wagi wszystkich×cechy i efekt ośrodka z ocen społeczności (`recBase`) + własne wagi×cechy i podobieństwo (`REC_W`) z tierów (najmocniej)/gwiazdek/„Byłem” (najsłabiej) (jedna regresja grzbietowa; cechy `recFeat`: km, wysokość, udział łatwych i czarnych tras; siła `REC_P`, `REC_L`, `recNoise`; plus `REC_CT` za kraj, w którym ktoś był), pod nazwą kraj, km, wysokość, powód jednym zdaniem (`recWhy`: najbardziej podobny z lubianych i cecha, która go odróżnia; wzorce w `I18R`), pasek tras wg trudności (gdy jest `d`) i ocena użytkowników; prognozy nie pokazujemy; siły wag z ocen ważności właściciela, bez limitu na region; przy <3 lubianych pole dodawania ulubionych jako „Byłem”.
+- „Gdzie jechać dalej” (`07b-recommend.js`, Tier lista, między tierami a „Nie do oceny”, zima i lato): sąsiedzi z „Podobnych ośrodków / miejsc” (`PODOB_URL`) dla tego, co ocenione powyżej 3,5 (tier > gwiazdki > samo „Byłem” = 4). Waga = ocena − 3 i bliskość sąsiada, liczy się najmocniejsze trafienie (`recRank`); po jednej propozycji od każdego ulubionego (`recMix`). Zima dodaje lekko ocenę społeczności. Lato na razie tylko Tatry (tam są podobne miejsca).
 - **Na ten sezon** (`09d-cele.js`): w Staty → Dni, do 3 celów; gotowe liczą się z wizyt z datą (`goalCount`), własne odhaczane ręcznie. `GOALS` na koncie (`data.goals`), znajomi ich nie dostają (RPC zwraca tylko visits/hvisits/favr).
 - Dni → dziennik (`dnRow`): jedna linia na dzień (ok. 46 px), bez ramek; obrazek tylko przy dniu ze śladem, nigdy zastępcza ikona nart czy buta (decyzja właściciela 31.12).

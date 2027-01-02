@@ -2885,4 +2885,7 @@
 "Ten dzień ma tylko kilometry i prędkość. Wczytaj jeszcze raz plik, z którego go dodałeś: dni się nie powtórzą, a jeśli jest w nim ślad GPS, dojdą zjazdy, mapa i film z dnia.":"This day only has kilometres and speed. Load the file you added it from again: days won't be duplicated, and if it contains a GPS track, you'll get the runs, the map and the day film.",
 "Dołóż zjazdy":"Add runs",
 "Otwórz ośrodek":"Open resort",
-"Podobne ośrodki":"Similar resorts"}
+"Podobne ośrodki":"Similar resorts",
+"Na podstawie Twoich ośrodków i ocen.":"Based on your resorts and ratings.",
+"Na podstawie Twoich celów i ocen.":"Based on your destinations and ratings.",
+"Podobne do":"Similar to"}

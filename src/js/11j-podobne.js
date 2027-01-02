@@ -35,7 +35,10 @@ function simLoad(draw) {
 function simResorts(r) {
   const e = phEl("sect simsec"),
     draw = () => {
-      const L = (SIM[r.id] || []).map(id => byId[id]).filter(Boolean);
+      const L = (SIM[r.id] || [])
+        .map(id => byId[id])
+        .filter(Boolean)
+        .slice(0, 4);
       e.hidden = !L.length;
       if (!L.length) return;
       e.innerHTML = `<div class="sh"><b>${tr("Podobne ośrodki")}</b></div>${L.map(h => {

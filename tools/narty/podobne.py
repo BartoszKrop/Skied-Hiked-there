@@ -36,7 +36,7 @@ def odl(a, b):
     return math.sqrt(sum(w * d for w, d in L) / sum(w for w, _ in L))
 
 
-def zapisz(O, ile=4, prog=2.2):
+def zapisz(O, ile=12, prog=2.2):
     """id → najbliższe ośrodki z tej samej ligi; dalej niż prog nie proponujemy"""
     W = {}
     for a, x in O.items():

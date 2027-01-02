@@ -62,6 +62,7 @@ function tierSet(id, hi, t) {
   scheduleSave();
   renderAll();
 }
+let TIXO = false; // „Nie do oceny” rozwinięte
 let TIQ = 0; // które z „Do ułożenia” jest teraz pytane („Później” przesuwa dalej)
 /* jedno pytanie naraz: nazwa i od razu S A B C D */
 function tierAsk(none) {
@@ -118,7 +119,7 @@ function renderTiers() {
     wish +
     recHtml() +
     (vis.length && !RO
-      ? `<div class="card tinx" style="margin-top:14px"><h3>${tr("Nie do oceny")}${skip.length ? ` <i>${skip.length}</i>` : ""}</h3><div class="members box" data-t="x">${skip.map(chip).join("") || `<span class="small">${tr("Dotknij nazwy dwa razy, żeby ją tu przenieść")}</span>`}</div></div>`
+      ? `<div class="card tinx" data-t="x" style="margin-top:14px"><button type="button" class="tinxh" aria-expanded="${TIXO}"><h3>${tr("Nie do oceny")}${skip.length ? ` <i>${skip.length}</i>` : ""}</h3>${IC.chev}</button>${TIXO ? `<div class="members box" data-t="x">${skip.map(chip).join("") || `<span class="small">${tr("Dotknij nazwy dwa razy, żeby ją tu przenieść")}</span>`}</div>` : ""}</div>`
       : "");
   bindRec();
 }
@@ -127,7 +128,7 @@ function renderTiers() {
   const host = $("tiers");
   const boxAt = (x, y) => {
     const el = document.elementFromPoint(x, y);
-    return el && el.closest ? el.closest(".box[data-t]") : null;
+    return el && el.closest ? el.closest(".box[data-t], .tinx[data-t]") : null;
   };
   const noScroll = e => {
     if (drag && drag.on) e.preventDefault();
@@ -242,6 +243,10 @@ function renderTiers() {
       if (host._swallow) {
         e.stopPropagation();
         return;
+      }
+      if (e.target.closest(".tinxh")) {
+        TIXO = !TIXO;
+        return renderTiers();
       }
       const g = e.target.closest("[data-reg]");
       if (g) {
